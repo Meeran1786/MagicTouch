@@ -29,6 +29,7 @@ export default function shapeSorter(area, d) {
   let left = 0;
   let last = "";
   let timer = 0;
+  let cancelNext = () => {};
   const showScore = hud(f);
   showScore(0);
 
@@ -93,12 +94,15 @@ export default function shapeSorter(area, d) {
         ME.celebrate(f.root.querySelector(".ey-pill.score"));
         ME.burst(board);
         MT.speak("You sorted them all!");
-        timer = setTimeout(deal, 2600);
+        cancelNext = MT.whenSaid(2600, deal);
       }, 600);
     }
     return true;
   });
 
   deal();
-  return () => clearTimeout(timer);
+  return () => {
+    clearTimeout(timer);
+    cancelNext();
+  };
 }

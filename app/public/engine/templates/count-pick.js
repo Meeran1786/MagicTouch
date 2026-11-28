@@ -70,6 +70,7 @@ export default function countPick(area, d) {
   let picked = 0;
   let trees = 0;
   let timer = 0;
+  let cancelNext = () => {};
 
   function grow() {
     const pool = d.fruits.filter((x) => x !== fruit);
@@ -138,7 +139,7 @@ export default function countPick(area, d) {
         f.celebrate(side);
         ME.sound.win();
         MT.speak(["You picked", total, total === 1 ? fruit.one : fruit.many]);
-        timer = setTimeout(grow, 3200);
+        cancelNext = MT.whenSaid(3200, grow);
       }, 700);
     }
   }
@@ -147,6 +148,7 @@ export default function countPick(area, d) {
   grow();
   return () => {
     clearTimeout(timer);
+    cancelNext();
     f.stop();
   };
 }

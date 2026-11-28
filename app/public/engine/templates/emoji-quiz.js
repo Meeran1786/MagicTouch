@@ -27,7 +27,7 @@ export default function emojiQuiz(area, d, ctx) {
   let round = [];
   let at = 0;
   let score = 0;
-  let timer = 0;
+  let cancelNext = () => {};
   let tiles = null;
 
   function speakIt() {
@@ -92,15 +92,15 @@ export default function emojiQuiz(area, d, ctx) {
       ME.sound.bad();
       MT.speak(["That's the", chosen.word, "The answer is", q.word]);
     }
-    timer = setTimeout(() => {
+    cancelNext = MT.whenSaid(NEXT_AFTER_MS, () => {
       at++;
       next();
-    }, NEXT_AFTER_MS);
+    });
   }
 
   start();
   return () => {
-    clearTimeout(timer);
+    cancelNext();
     f.stop();
   };
 }
