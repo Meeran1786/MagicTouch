@@ -32,7 +32,17 @@
 // cloud (it puffs) or a flower (petals float up). All sound goes through MagicAudio (§8).
 import { ME, PALETTE } from "/shared/motion-engine.js";
 import { MagicAudio } from "/shared/audio-engine.js";
-import { THEMES, THEME_NAMES, tierOf, sketchLevel, wantsSketch, resolveScene, themeName } from "./scene-themes.js";
+import {
+  THEMES,
+  THEME_NAMES,
+  tierOf,
+  sketchLevel,
+  wantsSketch,
+  resolveScene,
+  themeName,
+  placementOf,
+  backdropModeOf,
+} from "./scene-themes.js";
 
 const H = 900; // every scene is drawn 900 units high and as wide as the stage's aspect ratio
 const PROPS = "<!--props-->"; // in a framed class stage, middle and senior scenes stop here (props would be cut)
@@ -314,16 +324,16 @@ const PAINT = {
     s += sun(u, eggs, W - 150, 140, 58);
     s += cloud(u, eggs, 330, 120, 0.85) + cloud(u, eggs, W * 0.62, 90, 0.6);
     s += hills(W, 720, 130, `url(#${u}h1)`) + hills(W, 800, 70, `url(#${u}h2)`);
-    // barn on the left
+    // barn on the left (kept to the outer fifth: a ground subject stands in the middle)
     s +=
-      `<g transform="translate(40 540)">${shadow(u, 130, 250, 190)}<path d="M0 80 L130 0 L260 80 L260 250 L0 250Z" fill="url(#${u}barn)"/>` +
+      `<g transform="translate(14 610) scale(0.72)">${shadow(u, 130, 250, 190)}<path d="M0 80 L130 0 L260 80 L260 250 L0 250Z" fill="url(#${u}barn)"/>` +
       `<path d="M-14 86 L130 -12 L274 86" stroke="#F7F1F5" stroke-width="14" fill="none" stroke-linejoin="round"/>` +
       `<rect x="80" y="130" width="100" height="120" fill="#8E2C33"/><path d="M80 130 L180 250 M180 130 L80 250" stroke="#F7F1F5" stroke-width="8"/>` +
       `<rect x="80" y="130" width="100" height="120" fill="none" stroke="#F7F1F5" stroke-width="8"/><rect x="108" y="54" width="44" height="40" rx="4" fill="#F7F1F5"/></g>`;
     // windmill tower on the right (the blades turn on the canvas)
-    s += `<g transform="translate(${W - 110} 500)"><path d="M-24 300 L-10 0 L10 0 L24 300Z" fill="#EADBE5"/><path d="M-24 300 L-10 0 L0 0 L0 300Z" fill="#D9C6D3"/><circle r="12" fill="${P.plum}"/></g>`;
+    s += `<g transform="translate(${W - 78} 560) scale(0.8)"><path d="M-24 300 L-10 0 L10 0 L24 300Z" fill="#EADBE5"/><path d="M-24 300 L-10 0 L0 0 L0 300Z" fill="#D9C6D3"/><circle r="12" fill="${P.plum}"/></g>`;
     // haystacks and the fence
-    s += `<g transform="translate(${W - 250} 800)">${shadow(u, 0, 40, 90)}<path d="M-80 40 C-80 -50 80 -50 80 40Z" fill="url(#${u}hay)"/><path d="M-50 0 L-40 30 M0 -20 L4 30 M40 -4 L46 30" stroke="#C9922F" stroke-width="4"/></g>`;
+    s += `<g transform="translate(${W - 190} 812) scale(0.72)">${shadow(u, 0, 40, 90)}<path d="M-80 40 C-80 -50 80 -50 80 40Z" fill="url(#${u}hay)"/><path d="M-50 0 L-40 30 M0 -20 L4 30 M40 -4 L46 30" stroke="#C9922F" stroke-width="4"/></g>`;
     let fence = "";
     for (let x = 0; x < W; x += 70) {
       if (x > W * 0.22 && x < W * 0.78) continue;
@@ -332,11 +342,11 @@ const PAINT = {
     s +=
       `<path d="M0 826 H${f1(W * 0.22)} M0 860 H${f1(W * 0.22)} M${f1(W * 0.78)} 826 H${W} M${f1(W * 0.78)} 860 H${W}" stroke="#B5814F" stroke-width="10"/>` +
       fence;
-    s += flower(eggs, 340, 800, 1.1, P.amber) + flower(eggs, W - 340, 810, 1.05, P.magenta);
+    s += flower(eggs, 250, 810, 1.05, P.amber) + flower(eggs, W - 300, 830, 0.95, P.magenta);
     return {
       svg: s,
       decor: [
-        { k: "windmill", x: W - 110, y: 500, r: 86 },
+        { k: "windmill", x: W - 78, y: 560, r: 68 },
         { k: "grass", col: "rgba(63,140,60,0.45)" },
       ],
       amb: { cloud: 2, bird: 3, butterfly: 1 },
@@ -543,7 +553,7 @@ const PAINT = {
     s += `<path d="M0 700 Q 40 650 80 700 T 160 700 T 240 700 T 320 700 T 400 700 L400 ${H} L0 ${H}Z" fill="url(#${u}hedge)" opacity="0.8"/>`;
     s += `<path d="M${W - 400} 700 Q ${W - 360} 650 ${W - 320} 700 T ${W - 240} 700 T ${W - 160} 700 T ${W - 80} 700 T ${W} 700 L${W} ${H} L${W - 400} ${H}Z" fill="url(#${u}hedge)" opacity="0.8"/>`;
     s += `<rect x="0" y="820" width="${W}" height="80" fill="#B9E0A5"/>`;
-    s += tree(u, 150, 820, 1.15);
+    s += tree(u, 104, 820, 0.9); // the outer fifth: the subject stands in the clean middle
     // raised bed at the bottom
     s += `<g>${shadow(u, W / 2, 880, W * 0.42, 14)}<rect x="${f1(W * 0.12)}" y="836" width="${f1(W * 0.76)}" height="60" rx="10" fill="url(#${u}soil)"/><rect x="${f1(W * 0.12)}" y="830" width="${f1(W * 0.76)}" height="14" rx="6" fill="#C08A5A"/></g>`;
     for (let k = 0; k < 9; k++) {
@@ -557,7 +567,7 @@ const PAINT = {
         petals += `<ellipse cx="0" cy="-26" rx="9" ry="20" fill="${P.amber}" transform="rotate(${k * 30})"/>`;
       return `<g transform="translate(${x} ${y}) scale(${sc})"><path d="M0 0 C6 120 -6 220 0 330" stroke="#2F8F57" stroke-width="9" fill="none"/><path d="M0 160 C30 130 60 140 70 150 C50 170 24 174 0 168Z" fill="#3FAF6C"/>${petals}<circle r="20" fill="#7A4A2E"/></g>`;
     };
-    s += sunflower(W - 130, 500, 1.1) + sunflower(W - 230, 560, 0.9) + sunflower(W - 60, 600, 0.8);
+    s += sunflower(W - 110, 520, 1) + sunflower(W - 180, 590, 0.8) + sunflower(W - 48, 610, 0.75);
     s += flower(eggs, 330, 790, 1, P.magenta) + flower(eggs, W - 330, 800, 1, P.orange);
     return { svg: s, decor: [{ k: "grass", col: "rgba(47,154,92,0.4)" }], amb: { butterfly: 2, pollen: 8 } };
   },
@@ -618,7 +628,8 @@ const PAINT = {
     s += sun(u, eggs, 150, 140, 58);
     s += `<g transform="translate(${W - 230} 150) scale(1.25)"><path d="M-110 20 C-128 20 -132 -8 -108 -12 C-104 -40 -62 -46 -48 -26 C-38 -62 22 -66 34 -30 C54 -48 96 -36 92 -6 C124 -6 126 22 100 22 Z" fill="url(#${u}rain)"/></g>`;
     s += cloud(u, eggs, W * 0.4, 90, 0.6);
-    s += `<path d="M${W - 520} 760 L${W - 380} 560 L${W - 300} 650 L${W - 200} 520 L${W} 760Z" fill="url(#${u}mt)" opacity="0.7"/><path d="M${W - 222} 552 L${W - 200} 520 L${W - 176} 556 L${W - 196} 548Z" fill="#fff"/>`;
+    // distant mountains, kept to the outer fifth (nothing behind a subject in the clean middle)
+    s += `<path d="M${W - 330} 760 L${W - 250} 620 L${W - 200} 670 L${W - 130} 560 L${W} 760Z" fill="url(#${u}mt)" opacity="0.7"/><path d="M${W - 148} 588 L${W - 130} 560 L${W - 111} 590 L${W - 127} 583Z" fill="#fff"/>`;
     s += `<path d="M0 740 C200 700 ${f1(W * 0.4)} 720 ${f1(W * 0.6)} 740 S ${W} 740 ${W} 740 L${W} ${H} L0 ${H}Z" fill="#9CD27E"/>`;
     s += `<path d="M-20 ${H} C10 790 150 770 330 800 C420 820 420 ${H} 420 ${H}Z" fill="url(#${u}lake)"/>`;
     s += `<path d="M60 840 q20 -8 40 0 t40 0 M180 860 q20 -8 40 0 t40 0" stroke="#fff" stroke-width="4" fill="none" opacity="0.7"/>`;
@@ -627,7 +638,7 @@ const PAINT = {
     return {
       svg: s,
       decor: [
-        { k: "rain", x: W - 360, x1: W - 110, y: 180, y1: 700 },
+        { k: "rain", x: W - 340, x1: W - 110, y: 180, y1: 640 },
         { k: "grass", col: "rgba(63,140,60,0.4)" },
       ],
       amb: { cloud: 2, bird: 2, rain: 12 },
@@ -648,9 +659,11 @@ const PAINT = {
     const house = (x, y, w, h, wall, roof) =>
       `<g transform="translate(${x} ${y})">${shadow(u, w / 2, h, w * 0.7)}<rect width="${w}" height="${h}" fill="${wall}"/><path d="M-16 4 L${w / 2} ${-h * 0.55} L${w + 16} 4Z" fill="${roof}"/>` +
       `<rect x="${f1(w * 0.38)}" y="${f1(h * 0.5)}" width="${f1(w * 0.24)}" height="${f1(h * 0.5)}" rx="4" fill="#8E5E36"/><rect x="${f1(w * 0.1)}" y="${f1(h * 0.25)}" width="${f1(w * 0.2)}" height="${f1(w * 0.2)}" rx="3" fill="#BFE7FF" stroke="#fff" stroke-width="4"/><rect x="${f1(w * 0.7)}" y="${f1(h * 0.25)}" width="${f1(w * 0.2)}" height="${f1(w * 0.2)}" rx="3" fill="#BFE7FF" stroke="#fff" stroke-width="4"/></g>`;
-    s += house(30, 560, 190, 200, "#FFE7C2", P.magenta) + house(220, 620, 140, 140, "#F7F1F5", P.orange);
-    s += house(W - 230, 540, 200, 220, "#FBE3D6", P.plum) + house(W - 370, 630, 130, 130, "#FFF3C4", P.green);
-    s += tree(u, 420, 770, 0.6) + tree(u, W - 450, 770, 0.55);
+    // houses and trees keep to the outer fifth on each side: the subject (a car on the road) stands
+    // in the clean middle, and nothing shows through a picture that multiplies into the scene
+    s += tree(u, 196, 700, 0.42) + tree(u, W - 200, 690, 0.4);
+    s += house(150, 655, 96, 100, "#F7F1F5", P.orange) + house(W - 250, 665, 90, 92, "#FFF3C4", P.green);
+    s += house(14, 560, 170, 200, "#FFE7C2", P.magenta) + house(W - 184, 540, 170, 220, "#FBE3D6", P.plum);
     s += `<path d="M0 790 H${W} V${H} H0Z" fill="url(#${u}road)"/><path d="M0 845 H${W}" stroke="#fff" stroke-width="8" stroke-dasharray="50 40"/>`;
     s += flower(eggs, 130, 790, 0.8, P.amber) + flower(eggs, W - 120, 790, 0.8, P.magenta);
     return { svg: s, decor: [], amb: { cloud: 2, bird: 3 } };
@@ -1773,11 +1786,41 @@ function ambientLayer(cv, getScene, opt) {
   return { size, draw, step, burstAt, rebuild: build, still };
 }
 
+/**
+ * The calm surround for a self-contained activity (one that draws its own sky, ground or sun): the
+ * scene's mood only, a soft tint and a faint tier pattern, never a second sun, horizon or hill.
+ */
+function surround(name, W, u, tier) {
+  const dark = !!THEMES[name].dark;
+  const top = dark ? "#3D0E37" : "#FFFFFF",
+    bot = dark ? "#24081F" : P.tint || "#F7F1F5";
+  const ink = dark ? "#FFFFFF" : P.plum || "#631654";
+  let pat = "";
+  if (tier === "middle" || tier === "senior") pat = grid(W, 60, ink, dark ? 0.05 : 0.045);
+  else {
+    // soft confetti dots, kept to the outer edges
+    const rnd = seeded(name + "-calm");
+    for (let i = 0; i < 26; i++) {
+      const side = i % 2 ? W - rnd() * W * 0.16 : rnd() * W * 0.16;
+      const col = [P.magenta, P.orange, P.amber, P.green][i % 4];
+      pat += `<circle cx="${f1(side)}" cy="${f1(rnd() * H)}" r="${f1(4 + rnd() * 8)}" fill="${col}" opacity="${dark ? 0.22 : 0.16}"/>`;
+    }
+  }
+  const svg =
+    `<defs>${lin(u + "calm", [
+      [0, top],
+      [1, bot],
+    ])}</defs>` +
+    `<rect width="${f1(W)}" height="${H}" fill="url(#${u}calm)"/>` +
+    pat;
+  return { svg, decor: [], amb: dark ? { star: 10 } : { sparkle: 5, mote: 4 } };
+}
+
 // ─── mounting ──────────────────────────────────────────────────────────────────────────────────
-function render(name, W, tier, frame) {
+function render(name, W, tier, frame, calm) {
   const u = "sb" + ++seq + "_";
   const eggs = [];
-  const out = PAINT[name](W, u, eggs, seeded(name), tier);
+  const out = calm ? surround(name, W, u, tier) : PAINT[name](W, u, eggs, seeded(name), tier);
   let body = out.svg;
   let decor = out.decor || [];
   // a framed class stage shows only the edges: keep the ground, pattern and light, drop props
@@ -1802,6 +1845,8 @@ function mount(host, activity, opt) {
   const sketch = opt.sketch !== undefined ? !!opt.sketch : wantsSketch(a);
   const eggsOn = opt.eggs !== undefined ? !!opt.eggs : sketchLevel(a.level);
   const frame = !!opt.frame;
+  // a self-contained activity already draws its own world: only a calm surround, no second sun
+  const calm = (opt.mode || backdropModeOf(a)) === "self-contained";
   const low = ME.lowSpec();
 
   host.classList.add("sb-host");
@@ -1836,14 +1881,15 @@ function mount(host, activity, opt) {
 
   function paint() {
     if (!W || !Hpx) return;
-    drawn = render(name, (W / Hpx) * H, tier, frame);
+    drawn = render(name, (W / Hpx) * H, tier, frame, calm);
     root.dataset.scene = name;
+    root.dataset.mode = calm ? "self-contained" : "full";
     root.classList.toggle("sb-dark", !!THEMES[name].dark);
     host.classList.toggle("sb-dark-host", !!THEMES[name].dark);
-    const art = photo ? `<img class="sb-photo" src="${photo}" alt="" draggable="false">` : drawn.svg;
+    const art = photo && !calm ? `<img class="sb-photo" src="${photo}" alt="" draggable="false">` : drawn.svg;
     base.innerHTML = art;
     base.classList.toggle("has-photo", !!photo);
-    if (sketchEl) sketchEl.innerHTML = photo ? art : render(name, (W / Hpx) * H, tier, frame).svg;
+    if (sketchEl) sketchEl.innerHTML = photo && !calm ? art : render(name, (W / Hpx) * H, tier, frame, calm).svg;
     placeEggs();
     amb.size(W, Hpx);
     if (amb.still) amb.draw(0);
@@ -1907,7 +1953,7 @@ function mount(host, activity, opt) {
   measure();
 
   imageFor(name, a.backdropImage).then((src) => {
-    if (!src || !root.isConnected) return;
+    if (!src || calm || !root.isConnected) return;
     const img = new Image();
     img.onload = () => {
       if (!root.isConnected) return;
@@ -1936,6 +1982,7 @@ function mount(host, activity, opt) {
     },
     tier,
     sketch,
+    mode: calm ? "self-contained" : "full",
     setScene(next) {
       next = themeName(next);
       if (!next || next === name) return;
@@ -1943,7 +1990,7 @@ function mount(host, activity, opt) {
       photo = null;
       paint();
       imageFor(name, null).then((src) => {
-        if (src && name === next) {
+        if (src && !calm && name === next) {
           photo = src;
           paint();
         }
@@ -2050,6 +2097,76 @@ function fitPicture(box, img, style) {
   else img.addEventListener("load", go, { once: true });
 }
 
+// ─── placement: ground, sky, water or centre (CLAUDE.md §10) ──────────────────────────────────
+const PLACE = ["ground", "sky", "water", "center"];
+/**
+ * Puts a picture on its own part of the habitat: walking animals, vehicles, plants and objects stand
+ * on the ground with a contact shadow; flyers sit in the sky; swimmers in the water; letters,
+ * numbers, shapes and planets in the centre. Returns the placement it chose.
+ */
+function place(el, item, activity) {
+  if (!el) return "center";
+  const p = placementOf(item, activity || current);
+  PLACE.forEach((k) => el.classList.toggle("sb-place-" + k, k === p));
+  el.dataset.placement = p;
+  // a ground picture stands on its feet: the empty margin under the subject is trimmed away, so
+  // the subject itself (not its picture's white border) meets the contact shadow on the horizon
+  queueMicrotask(() =>
+    el.querySelectorAll("img").forEach((img) => (p === "ground" ? standOnGround(img) : unTrim(img))),
+  );
+  return p;
+}
+const trimmed = new WeakMap();
+/** The empty fraction (white or transparent) under the subject of a picture, 0 … 0.4. */
+function emptyBelow(img) {
+  try {
+    const n = 64;
+    const cv = document.createElement("canvas");
+    cv.width = cv.height = n;
+    const c = cv.getContext("2d", { willReadFrequently: true });
+    c.drawImage(img, 0, 0, n, n);
+    const d = c.getImageData(0, 0, n, n).data;
+    for (let y = n - 1; y > n * 0.6; y--) {
+      let ink = 0;
+      for (let x = 0; x < n; x++) {
+        const i = (y * n + x) * 4;
+        const lo = Math.min(d[i], d[i + 1], d[i + 2]);
+        if (d[i + 3] > 40 && lo < 226) ink++;
+      }
+      if (ink > n * 0.04) return Math.min(0.4, (n - 1 - y) / n);
+    }
+    return 0.4;
+  } catch {
+    return 0;
+  }
+}
+function unTrim(img) {
+  const t = trimmed.get(img);
+  if (t) t.disconnect();
+  trimmed.delete(img);
+  img.style.translate = "";
+}
+function standOnGround(img) {
+  if (trimmed.has(img)) return;
+  const go = () => {
+    const frac = emptyBelow(img);
+    const fit = () => {
+      if (!frac || !img.naturalWidth) return (img.style.translate = "");
+      const r = img.getBoundingClientRect();
+      // object-fit: contain, anchored at the bottom: the drawn picture's height inside the element
+      const h = Math.min(r.height, (r.width * img.naturalHeight) / img.naturalWidth);
+      img.style.translate = `0 ${Math.round(frac * h)}px`;
+    };
+    fit();
+    const ro = window.ResizeObserver ? new ResizeObserver(fit) : { disconnect() {} };
+    if (ro.observe) ro.observe(img);
+    trimmed.set(img, ro);
+  };
+  trimmed.set(img, { disconnect() {} });
+  if (img.complete && img.naturalWidth) go();
+  else img.addEventListener("load", go, { once: true });
+}
+
 export const Backdrops = {
   THEMES,
   THEME_NAMES,
@@ -2067,5 +2184,8 @@ export const Backdrops = {
   attach,
   fitPicture,
   classify,
+  place,
+  placementOf,
+  modeOf: backdropModeOf,
 };
 if (typeof window !== "undefined") window.MagicBackdrops = Backdrops;

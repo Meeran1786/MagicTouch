@@ -1179,9 +1179,13 @@
 /* letter tiles (ME.tiles): bounce in, lift while their letter is spoken */
 .st-letters {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap; /* one crisp line; ME.tiles zooms long words down to fit (CLAUDE.md §10) */
+  justify-content: safe center;
   gap: 8px;
+  max-width: 100%;
+}
+.st-letter {
+  flex: none;
 }
 .st-letter {
   min-width: 64px;
@@ -1209,6 +1213,11 @@
 .st-letter.on {
   background: linear-gradient(180deg, #7d2a6c 0%, var(--mt-plum) 100%);
   transform: translateY(-14px) scale(1.14, 1.08);
+}
+.st-letter.gap.on {
+  /* the space between two words never lights up as a dark bar */
+  background: none;
+  box-shadow: none;
 }
 @keyframes stTileIn {
   from {

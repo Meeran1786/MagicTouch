@@ -132,3 +132,69 @@ export function resolveScene(activity) {
   if (has(w, /cell|plant|health|disease|germ|bio|genetic|organ|body/)) return "bio-microscope";
   return "engineering-grid";
 }
+
+// ─── Pre-freeze QA rules (CLAUDE.md §10) ───────────────────────────────────────────────────────
+
+/** Where a subject stands on its habitat. */
+export const PLACEMENTS = ["ground", "sky", "water", "center"];
+
+const FLY =
+  /\b(parrot|butterfl\w*|aero ?plane|airplane|aircraft|jet|helicopter|hot air balloon|balloon|kite|rocket|bird|birds|eagle|hawk|falcon|crow|raven|pigeon|dove|sparrow|owl|cockatoo|macaw|hummingbird|kingfisher|swallow|bat|bee|honeybee|wasp|dragonfly|fly|mosquito|ladybug|ladybird|firefly|moth|cloud|rainbow|drone|satellite|ufo|angel|fairy)\b/;
+const SWIM =
+  /\b(fish|goldfish|shark|whale|dolphin|octopus|squid|jellyfish|seahorse|starfish|sea star|turtle|tortoise of the sea|crab|lobster|prawn|shrimp|eel|seal|walrus|penguin swimming|coral|submarine|boat|ship|yacht|sailboat|canoe|ferry|duck swimming|swan|frog in water|clownfish|stingray)\b/;
+const CENTER =
+  /\b(earth|globe|moon|sun|planet|star|letter|number|shape|colou?r|circle|square|triangle|heart|diamond|oval)\b/;
+
+/**
+ * The placement of a picture: "placement" on the item, then on the activity, then from its word.
+ * Walking animals, vehicles, plants and objects stand on the ground; flyers sit in the sky; swimmers
+ * in the water; letters, numbers, shapes, swatches and planets in the centre.
+ */
+export function placementOf(item, activity) {
+  const it = item || {};
+  if (PLACEMENTS.includes(it.placement)) return it.placement;
+  if (activity && PLACEMENTS.includes(activity.placement)) return activity.placement;
+  if (it.cover || it.swatch || it.shape || it.number !== undefined) return "center";
+  const w = String(it.word || it.label || "").toLowerCase();
+  if (!w) return "center";
+  if (FLY.test(w)) return "sky";
+  if (SWIM.test(w)) return "water";
+  if (CENTER.test(w)) return "center";
+  return "ground";
+}
+
+/** "full" (a living habitat) or "self-contained" (the activity draws its own world). */
+export const BACKDROP_MODES = ["full", "self-contained"];
+// templates that always draw a complete world of their own: simulations, 3D, lesson packs, games
+const OWN_WORLD = new Set(["simulate", "space3d", "pack", "ball", "reveal", "sound-poster", "animal-3d"]);
+
+/** True when an SVG scene paints its own sky, sun or ground (a full-width background or ground band). */
+export function svgHasWorld(svg) {
+  const s = String(svg || "");
+  if (!s.includes("<svg")) return false;
+  const vb = /viewBox="\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)"/.exec(s);
+  const W = vb ? +vb[1] : 0,
+    Hh = vb ? +vb[2] : 0;
+  if (/id="sky"|sky|<radialGradient[^>]*sun/i.test(s)) return true;
+  // a sun: a yellow circle with rays or a glow
+  if (/<circle[^>]*r="(\d{2,})"[^>]*fill="#(FBD064|F3A328|FFD|FFE|FFC)/i.test(s)) return true;
+  // a full-width rect (background or ground band) at least a fifth of the height
+  const rects = s.match(/<rect[^>]*>/g) || [];
+  return rects.some((r) => {
+    const w = /width="([\d.]+)"/.exec(r),
+      h = /height="([\d.]+)"/.exec(r),
+      f = /fill="([^"]+)"/.exec(r);
+    if (!w || !h || !W) return false;
+    const white = f && /^(#fff(fff)?|white|none)$/i.test(f[1]);
+    return +w[1] >= W * 0.95 && +h[1] >= Hh * 0.2 && !white;
+  });
+}
+
+/** The backdrop mode: "backdropMode" in the file, else self-contained when the activity has its own world. */
+export function backdropModeOf(activity) {
+  const a = activity || {};
+  if (BACKDROP_MODES.includes(a.backdropMode)) return a.backdropMode;
+  if (OWN_WORLD.has(a.template)) return "self-contained";
+  if (svgHasWorld(a.scene)) return "self-contained";
+  return "full";
+}

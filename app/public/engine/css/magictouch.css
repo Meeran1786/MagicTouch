@@ -679,6 +679,11 @@ button {
     min-height: 52px;
     font-size: 19px;
   }
+  /* predict options two to a row, so the sliders below are not cut off at 1366×768 (CLAUDE.md §10) */
+  .sim-opts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .sim-explain {
     font-size: 18px;
   }

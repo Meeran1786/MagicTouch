@@ -287,9 +287,9 @@ export default function space3d(area, d, ctx) {
       "sp-note",
       "Earth is drawn to scale; the satellite is drawn much bigger. 1 second here = 1 hour in space. The yellow dot is over India.",
     );
-    panel.appendChild(note);
+    // the buttons come before the footnote, so they are never pushed off a 1366×768 projector
     const row = el("div", "sp-row");
-    panel.appendChild(row);
+    panel.append(row, note);
 
     // the orbit-time curve, T grows as (R + h)^1.5: drawn as short straight pieces
     const curve = [];

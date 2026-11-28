@@ -168,7 +168,9 @@
 }
 .pr-layer:has(> .sb-img-blend) img,
 .ey-pic.sb-img-blend img {
-  filter: none;
+  /* lifts an off-white ground (#EEE…#F8F8F8) to pure white, so it vanishes instead of leaving a
+     faint grey box when it multiplies into the habitat */
+  filter: brightness(1.08);
 }
 /* a cut-out (transparent) picture keeps a soft contact shadow */
 .ey-pic.sb-img-cutout img {
@@ -218,4 +220,75 @@ html.st-low .ey-pic.sb-img-cutout img {
 /* picture reveal on a habitat: the picture keeps to the clean centre, the habitat frames it */
 .sb-host .pr-layer {
   inset: 7% 13% 15%;
+}
+
+/* ── placement: ground, sky, water or centre (CLAUDE.md §10) ────────────────────────────────── */
+/* ground: the subject stands on the horizon band (72–92 % of the stage) with a contact shadow,
+   never floating; the "Tap me" pill moves to the top so it never covers the feet */
+.pr-card.sb-place-ground .pr-layer {
+  inset: 12% 17% 9%;
+  align-items: flex-end;
+}
+.pr-card.sb-place-ground .pr-layer .ey-pic,
+.pr-card.sb-place-ground .pr-layer .ey-photo {
+  object-position: 50% 100%;
+  align-items: flex-end;
+}
+.pr-card.sb-place-ground .pr-layer::after {
+  left: 24%;
+  right: 24%;
+  bottom: -2.2%;
+  height: 6%;
+  background: radial-gradient(closest-side, rgba(61, 14, 55, 0.3), rgba(61, 14, 55, 0));
+}
+.pr-card.sb-place-ground .pr-hint {
+  top: 2.5%;
+  bottom: auto;
+}
+/* sky: flyers keep to the upper sky zone; only a faint, distant shadow far below */
+.pr-card.sb-place-sky .pr-layer {
+  inset: 3% 15% 30%;
+}
+.pr-card.sb-place-sky .pr-layer::after {
+  bottom: -34%;
+  left: 36%;
+  right: 36%;
+  height: 4%;
+  opacity: 0.45;
+}
+/* water: swimmers sit in the water zone, no ground shadow */
+.pr-card.sb-place-water .pr-layer {
+  inset: 14% 13% 12%;
+}
+.pr-card.sb-place-water .pr-layer::after,
+.pr-card.sb-place-center .pr-layer::after {
+  display: none;
+}
+
+/* the one big picture of a quiz (.ey-hero) */
+.ey-hero.sb-place-ground {
+  position: relative;
+  align-self: flex-end;
+  align-items: flex-end;
+  height: 72%;
+  margin-bottom: 3%;
+  animation: stPop 0.5s var(--mt-spring) both; /* stands still on the ground: no float */
+}
+.ey-hero.sb-place-ground .ey-photo {
+  object-position: 50% 100%;
+}
+.ey-hero.sb-place-ground::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  bottom: -3%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(61, 14, 55, 0.28), rgba(61, 14, 55, 0));
+  z-index: -1;
+}
+.ey-hero.sb-place-sky {
+  align-self: flex-start;
+  height: 64%;
 }
