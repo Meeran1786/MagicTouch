@@ -10,6 +10,7 @@ import { ME } from "/shared/motion-engine.js";
 import { mountMedia } from "./media.js";
 import { emojiImg } from "/shared/studio/emoji.js";
 import { musicWanted, setMusicWanted } from "/shared/studio/music.js";
+import { Backdrops } from "/shared/scene-backdrops.js";
 
 const AMBIENT = ["--mt-amber", "--mt-magenta", "--mt-plum", "--mt-green", "--mt-orange"];
 
@@ -167,6 +168,9 @@ export function picture(item, base = "") {
     img.alt = item.word || "";
     img.draggable = false;
     box.appendChild(img);
+    // no white-box stickers on the habitat (CLAUDE.md §9): white grounds multiply, photos get a window
+    const act = Backdrops.active();
+    Backdrops.fitPicture(box, img, item.imageStyle || (act && act.imageStyle) || "auto");
   } else if (item.number !== undefined) {
     box.classList.add("number");
     box.innerHTML = '<b class="ey-digit"></b><span class="ey-dots"></span>';
@@ -211,14 +215,16 @@ export function spell(word, onLetter = () => {}) {
 /**
  * The split-screen frame of the Gold Standard, for little ones:
  *   top bar      title pill, background-music toggle, the sound switch (ME.soundButton)
- *   left         an elevated living stage (ME.ambient: sparkles, hills, swaying grass)
+ *   left         an elevated living stage: the open activity's Contextual Stage backdrop
+ *                (/shared/scene-backdrops.js, CLAUDE.md §9), or ME.ambient sparkles and grass when
+ *                there is no activity (backdrop: false or "backdrop": "none")
  *   right        the panel: a yellow goal card, the template's own content, a feedback line and
  *                rolling read-outs (stars and question number)
  * With split: false there is only the stage (a poster, a big chart).
- * @returns {{root, stage, panel, body, goal(text), progress(at, total, label), score(n), say(text, kind),
- *            celebrate(el), stop()}}
+ * @returns {{root, stage, panel, body, backdrop, goal(text), progress(at, total, label), score(n),
+ *            say(text, kind), celebrate(el), stop()}}   backdrop: the habitat controller or null
  */
-export function studioFrame(area, { icon, title, split = true, grass = true, stars = true } = {}) {
+export function studioFrame(area, { icon, title, split = true, grass = true, stars = true, backdrop = true } = {}) {
   document.documentElement.classList.toggle("st-low", ME.lowSpec());
   const root = document.createElement("div");
   root.className = "ey ey-studio";
@@ -284,7 +290,9 @@ export function studioFrame(area, { icon, title, split = true, grass = true, sta
   }
   root.append(hud, body);
   area.appendChild(root);
-  const stopAmbient = ME.ambient(stage, { grass, stars });
+  const act = backdrop ? Backdrops.active() : null;
+  const scene = act ? Backdrops.mount(stage, act) : null;
+  const stopAmbient = scene ? scene.stop : ME.ambient(stage, { grass, stars });
 
   const reads = {};
   function read(key, label, accent) {
@@ -304,6 +312,7 @@ export function studioFrame(area, { icon, title, split = true, grass = true, sta
     stage,
     panel: content,
     body,
+    backdrop: scene,
     goal(text) {
       if (!goalEl) return;
       goalEl.hidden = !text;

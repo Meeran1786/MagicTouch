@@ -8,6 +8,9 @@
 //   audio: "assets/apple.mp3" optional per item, played instead of spelling the word
 //   media: optional { type: "mp4" | "webm" | "lottie" | "rive", src } per item, played in place of
 //          the colour picture once revealed (the code picture stays if the file is missing)
+//   scene: optional habitat for this card ("canopy", "ocean" …, CLAUDE.md §9); the activity's own
+//          "scene" otherwise. Nursery to Class 2 open each card as a sepia sketch: the tap floods
+//          the picture AND its habitat into colour and life from the same point (Sketch → Colour).
 import { MT } from "../js/kit.js";
 import { studioFrame, studioButton, picture, spell } from "../js/early.js";
 import { mountMedia } from "../js/media.js";
@@ -17,6 +20,8 @@ export const meta = { fullscreen: true, music: true, styles: ["early", "picture-
 
 export default function pictureReveal(area, d, ctx) {
   const f = studioFrame(area, { icon: d.icon, title: d.title, stars: true, grass: false });
+  const habitat = f.backdrop; // the living backdrop (null without an activity)
+  const home = habitat ? habitat.scene : null;
   const card = document.createElement("button");
   card.type = "button";
   card.className = "pr-card";
@@ -51,6 +56,10 @@ export default function pictureReveal(area, d, ctx) {
     if (media) media.stop();
     media = null;
     const item = items[at];
+    if (habitat) {
+      habitat.sleep();
+      habitat.setScene(item.scene || home);
+    }
     f.progress(at + 1, items.length, "Card");
     f.goal("Touch the picture to bring it to life!");
     f.say("");
@@ -83,7 +92,11 @@ export default function pictureReveal(area, d, ctx) {
     card.style.setProperty("--x", `${x ? x - r.left : r.width / 2}px`);
     card.style.setProperty("--y", `${y ? y - r.top : r.height / 2}px`);
     card.classList.add("is-shown");
-    ME.squash(card);
+    if (habitat) habitat.wake(x, y);
+    // on a habitat the layers bounce, not the card: a transform on the card would isolate them and
+    // bring back the white box around a picture that multiplies into the habitat
+    if (habitat) [grey, colour].forEach((l) => ME.squash(l));
+    else ME.squash(card);
     ME.ripple(card, x, y, ME.PALETTE.amber);
     card.setAttribute("aria-label", items[at].word);
     const item = items[at];

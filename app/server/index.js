@@ -198,6 +198,28 @@ export function createServer({
         JSON.stringify({ sounds }),
       );
     }
+    // The painted backdrops (CLAUDE.md §9): a list of the files in public/assets/backdrops/, so a
+    // <scene>.webp dropped there replaces that scene's code-drawn habitat without any other step.
+    if (url.pathname === "/assets/backdrops/index.json") {
+      const files = {};
+      try {
+        const dir = path.join(publicDir, "assets", "backdrops");
+        for (const ext of [".webp", ".jpg", ".png"])
+          for (const f of fs.readdirSync(dir))
+            if (/^[a-z0-9-]{1,40}\.(webp|jpg|png)$/i.test(f) && f.toLowerCase().endsWith(ext)) {
+              const name = f.slice(0, -ext.length).toLowerCase();
+              if (!files[name]) files[name] = f;
+            }
+      } catch {
+        /* no folder yet: every scene is drawn in code */
+      }
+      return send(
+        res,
+        200,
+        { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache" },
+        JSON.stringify({ files }),
+      );
+    }
     const file = resolveFile(url.pathname);
     if (!file) return send(res, 404, { "Content-Type": "text/plain; charset=utf-8" }, "Not found");
     const ext = path.extname(file).toLowerCase();
