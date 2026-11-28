@@ -12,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { MTExpr as X } from "../public/engine/js/expr.js";
 import { LEVEL_KEYS } from "../public/shared/levels.js";
+import { THEMES, resolveScene } from "../public/shared/scene-themes.js";
 
 const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public");
 const ACT = path.join(PUBLIC, "activities");
@@ -195,6 +196,29 @@ function themeNames(f, a) {
   });
 }
 
+// The Contextual Stage (CLAUDE.md §9): "backdrop" and a theme-named "scene" (on the activity or a
+// picture card) must be one of the scene themes; "imageStyle" one of auto, blend, window, cutout.
+const OWN_SCENE = ["label", "explore", "reveal", "map", "space3d"]; // their "scene" is their own picture
+const IMAGE_STYLES = ["auto", "blend", "window", "cutout"];
+function backdrops(f, a) {
+  const bad = (k, v) => err(f, `"${k}": "${v}" is not a scene (${Object.keys(THEMES).join(", ")})`);
+  if (a.backdrop !== undefined && a.backdrop !== "none" && !THEMES[a.backdrop]) bad("backdrop", a.backdrop);
+  if (typeof a.scene === "string" && !OWN_SCENE.includes(a.template) && !THEMES[a.scene]) bad("scene", a.scene);
+  if (a.backdropImage !== undefined) {
+    if (!/^\/assets\/backdrops\/[a-z0-9-]+\.(webp|jpg|png)$/.test(a.backdropImage))
+      err(f, '"backdropImage" must be /assets/backdrops/<name>.webp (or .jpg / .png)');
+    else if (!fs.existsSync(path.join(PUBLIC, a.backdropImage))) err(f, "names a missing file: " + a.backdropImage);
+  }
+  if (a.imageStyle !== undefined && !IMAGE_STYLES.includes(a.imageStyle))
+    err(f, '"imageStyle" must be one of ' + IMAGE_STYLES.join(", "));
+  (Array.isArray(a.items) ? a.items : []).forEach((it, i) => {
+    if (it && it.scene !== undefined && !THEMES[it.scene]) bad(`items[${i}].scene`, it.scene);
+    if (it && it.imageStyle !== undefined && !IMAGE_STYLES.includes(it.imageStyle))
+      err(f, `items[${i}].imageStyle must be one of ` + IMAGE_STYLES.join(", "));
+  });
+  if (a.backdrop !== "none" && !resolveScene(a)) err(f, "has no backdrop scene");
+}
+
 const folders = fs
   .readdirSync(ACT, { withFileTypes: true })
   .filter((d) => d.isDirectory())
@@ -231,6 +255,7 @@ for (const [id, a] of Object.entries(byId)) {
   deep(f, a, "", byId);
   files(f, path.join(ACT, id), a);
   themeNames(f, a);
+  backdrops(f, a);
 }
 
 // The list the launcher and the engine menu read: one line per activity.

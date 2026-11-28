@@ -15,6 +15,7 @@ import { MagicAudio } from "/shared/audio-engine.js";
 import { LEVELS, levelLabel } from "/shared/levels.js";
 import { startInput } from "/shared/input/pointer.js";
 import { startMusic, stopMusic } from "/shared/studio/music.js";
+import { Backdrops } from "/shared/scene-backdrops.js";
 
 const $ = (id) => document.getElementById(id);
 const menu = $("mt-menu");
@@ -74,6 +75,7 @@ export async function loadActivity(id) {
 }
 
 let ambience = null; // the activity's quiet theme loop ("ambience": "rain"), if it has one
+let stopBackdrops = () => {}; // the living backdrops behind the activity's stages (CLAUDE.md §9)
 
 function stop() {
   MT.clearLater();
@@ -89,6 +91,9 @@ function stop() {
     }
   }
   cleanup = null;
+  stopBackdrops();
+  stopBackdrops = () => {};
+  Backdrops.use(null);
   MT.stopSpeech();
   area.innerHTML = "";
   MT.score("");
@@ -139,7 +144,11 @@ async function run(id) {
     document.documentElement.dataset.music = "1";
     startMusic();
   }
+  // the Contextual Stage (CLAUDE.md §9): early-years frames mount their own living habitat from
+  // Backdrops.active(); every split-screen class stage gets one behind it, so no screen is left blank
+  Backdrops.use(activity);
   cleanup = mount(area, activity, ctx) || null;
+  stopBackdrops = Backdrops.attach(area, activity);
   MagicAudio.preloadActivity(activity);
   // theme sounds (CLAUDE.md §8): "sfx" plays once as the activity opens, "ambience" loops quietly
   // under it; with no file in /assets/sfx/themes/ yet they play nothing
