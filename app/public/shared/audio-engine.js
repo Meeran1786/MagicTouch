@@ -684,7 +684,7 @@ function playBuffer(bufP, opt = {}) {
   };
   bufP
     .then(async (buf) => {
-      if (!buf || stopped || !on || !(await whenRunning(false)) || stopped) return;
+      if (!buf || stopped || !on || !(await whenRunning(false)) || stopped) return void (h.playing = false);
       const c = audioCtx();
       src = c.createBufferSource();
       g = c.createGain();
@@ -712,25 +712,38 @@ async function afterVoice(cancelled) {
 }
 /** Plays the theme sound with this name ("cat", "airplane", "electric"): its recording if there is
  *  one, else the same sound made in code when theme-synth.js has it, else nothing. */
+let lastShot = null; // the one-shot theme sound now waiting or playing
 function playTheme(name, opt = {}) {
   if (name && typeof name === "object") return playTheme(name.name, { ...name, ...opt });
   const key = themeName(name);
   if (!on || !/^[a-z0-9-]{1,40}$/.test(key)) return NO_SOUND;
   let inner = NO_SOUND,
-    stopped = false;
+    stopped = false,
+    waiting = true;
   const h = {
     get playing() {
       return inner.playing;
+    },
+    /** still waiting for the voice to finish, or playing */
+    get busy() {
+      return !stopped && (waiting || !!inner.playing);
     },
     stop(fade) {
       stopped = true;
       inner.stop(fade);
     },
   };
+  // only one picture's sound at a time: a new one-shot ends the one before it (still waiting or
+  // playing), so tapping the next card never lets the last animal's sound run on under its word
+  if (!opt.loop) {
+    if (lastShot) lastShot.stop(0.25);
+    lastShot = h;
+  }
   // a one-shot waits for the voice: the word is said first, then its sound plays (they never
   // talk over each other); a loop (ambience) or { now: true } starts at once, ducked under the voice
   const turn = opt.loop || opt.now ? Promise.resolve() : afterVoice(() => stopped);
   Promise.all([themes(), turn]).then(([idx]) => {
+    waiting = false;
     if (stopped) return;
     // a name, or the name its code-made sound goes by ("aeroplane" → "airplane"), may have a recording
     const file = idx[key] || idx[synthTheme(key)];
@@ -769,6 +782,8 @@ export const MagicAudio = {
   ready: () => whenRunning(false),
   /** Whether the voice is speaking now. */
   speaking: () => talking > 0,
+  /** Whether a picture's theme sound (a one-shot) is waiting for the voice or playing now. */
+  themeBusy: () => !!(lastShot && lastShot.busy),
   /** Lines spoken with the fallback voice because no clip exists yet: [{ text, lang, count }]. */
   misses() {
     try {

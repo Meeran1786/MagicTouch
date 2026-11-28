@@ -53,7 +53,7 @@ export default function balloonPop(area, d) {
   let score = 0;
   let answer = 0;
   let tries = 0;
-  let timer = 0;
+  let cancelNext = () => {};
   const showScore = hud(f);
 
   function group(n, e) {
@@ -122,11 +122,11 @@ export default function balloonPop(area, d) {
       MT.sfx.good();
       ME.squash(sumEl);
       MT.speak(["Yes!", answer]);
-      timer = setTimeout(() => {
+      cancelNext = MT.whenSaid(2600, () => {
         sky.classList.remove("done");
         at++;
         ask();
-      }, 2600);
+      });
     } else {
       tries++;
       btn.disabled = true;
@@ -144,5 +144,7 @@ export default function balloonPop(area, d) {
     ask();
   }
   start();
-  return () => clearTimeout(timer);
+  return () => {
+    cancelNext();
+  };
 }

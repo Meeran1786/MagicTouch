@@ -32,7 +32,7 @@ export default function pictureSpotter(area, d, ctx) {
   let score = 0;
   let rounds = 0;
   let done = false;
-  let timer = 0;
+  let cancelNext = () => {};
   f.score(0);
 
   function speakIt() {
@@ -90,7 +90,7 @@ export default function pictureSpotter(area, d, ctx) {
       MT.theme(target.sfx);
       tiles.light(-1);
       MT.speak(cheer);
-      timer = setTimeout(round, NEXT_AFTER_MS);
+      cancelNext = MT.whenSaid(NEXT_AFTER_MS, round);
     } else {
       markPick(card, false, e);
       f.say(`That's not the ${target.word}. Try again!`, "bad");
@@ -101,7 +101,7 @@ export default function pictureSpotter(area, d, ctx) {
 
   round();
   return () => {
-    clearTimeout(timer);
+    cancelNext();
     f.stop();
   };
 }

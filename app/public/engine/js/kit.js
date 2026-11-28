@@ -30,6 +30,29 @@ export const MT = (function () {
   function stopSpeech() {
     MagicAudio.stop();
   }
+  // Runs fn at least ms from now, and never while the voice or a picture's sound is still playing:
+  // the next question waits for the answer line (and the animal's sound) to finish instead of
+  // cutting them off or talking over them. Returns cancel().
+  function whenSaid(ms, fn) {
+    let id = 0,
+      waited = 0,
+      off = false;
+    const tick = () => {
+      if (off) return;
+      if ((MagicAudio.speaking() || MagicAudio.themeBusy()) && waited < 8000) {
+        waited += 150;
+        id = setTimeout(tick, 150);
+      } else if (waited > 0 && waited < 1e9) {
+        waited = 1e9; // a short breath after the voice ends
+        id = setTimeout(tick, 350);
+      } else fn();
+    };
+    id = setTimeout(tick, ms);
+    return () => {
+      off = true;
+      clearTimeout(id);
+    };
+  }
   // sounds, the sound switch, loops and device checks: see /shared/motion-engine.js
   const sfx = ME.sound;
   const soundOn = ME.sound.on;
@@ -248,6 +271,7 @@ export const MT = (function () {
     theme: theme,
     sound: sound,
     stopSpeech: stopSpeech,
+    whenSaid: whenSaid,
     sfx: sfx,
     toast: toast,
     confetti: confetti,

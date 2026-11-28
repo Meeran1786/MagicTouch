@@ -284,8 +284,23 @@ function startWall() {
     localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...recent().filter((x) => x !== id)].slice(0, 5)));
   }
 
+  // "Good morning" before noon, "Good afternoon" until 5 pm, "Good evening" after that (the wall's own clock)
+  function greeting(now = new Date()) {
+    const h = now.getHours();
+    return h >= 5 && h < 12 ? "Good morning" : h >= 12 && h < 17 ? "Good afternoon" : "Good evening";
+  }
+  function homeGreeting() {
+    return greeting() + (LICENCE.demo ? "" : ", " + LICENCE.school.split(",")[0]);
+  }
+  // the wall often stays on the home screen all day: keep the greeting in step with the clock
+  setInterval(() => {
+    const el = $("crumb").querySelector("[data-greeting]");
+    if (el && el.textContent !== homeGreeting()) el.textContent = homeGreeting();
+  }, 60000);
+
   function renderHome() {
-    crumb([{ label: "Namaste" + (LICENCE.demo ? "" : ", " + LICENCE.school.split(",")[0]) }]);
+    crumb([{ label: homeGreeting() }]);
+    $("crumb").firstElementChild.dataset.greeting = "";
     const rec = recent(),
       last = rec[0] && CAT.byId[rec[0]];
     const shown = levelsShown(),
