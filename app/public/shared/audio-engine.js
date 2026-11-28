@@ -716,6 +716,8 @@ let lastShot = null; // the one-shot theme sound now waiting or playing
 function playTheme(name, opt = {}) {
   if (name && typeof name === "object") return playTheme(name.name, { ...name, ...opt });
   const key = themeName(name);
+  // a picture with no sound (or "sfx": "") still ends the last picture's sound
+  if (!opt.loop && lastShot) lastShot.stop(0.25);
   if (!on || !/^[a-z0-9-]{1,40}$/.test(key)) return NO_SOUND;
   let inner = NO_SOUND,
     stopped = false,
@@ -735,10 +737,7 @@ function playTheme(name, opt = {}) {
   };
   // only one picture's sound at a time: a new one-shot ends the one before it (still waiting or
   // playing), so tapping the next card never lets the last animal's sound run on under its word
-  if (!opt.loop) {
-    if (lastShot) lastShot.stop(0.25);
-    lastShot = h;
-  }
+  if (!opt.loop) lastShot = h;
   // a one-shot waits for the voice: the word is said first, then its sound plays (they never
   // talk over each other); a loop (ambience) or { now: true } starts at once, ducked under the voice
   const turn = opt.loop || opt.now ? Promise.resolve() : afterVoice(() => stopped);
