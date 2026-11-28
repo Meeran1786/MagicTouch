@@ -1196,7 +1196,9 @@ Object.assign(ME, {
 //   ME.ripple(el, x, y, color)      a ring that spreads from a tap point
 //   (rolling numbers: ME.roll from the Class activities kit above)
 //   ME.tiles(host, word)            letter tiles that bounce in; returns {el, light(i)}: light(i) lifts
-//                                   tile i while it is spoken, light(-1) lifts every tile (whole word)
+//                                   tile i while it is spoken, light(-1) lifts every tile (whole word);
+//                                   the row always stays on one line (zoomed down to fit, ≥ 40 %)
+//   ME.fitLine(el, min)             keeps any nowrap row on one line by zooming it down to its space
 //   ME.ambient(host, {grass, stars, hills})  ambient life behind a stage: drifting sparkles, rolling
 //                                   hills and swaying grass on a canvas; ≤ 16 sparkles (6 low-spec),
 //                                   still with reduced motion; pauses when hidden. Returns stop()
@@ -1272,6 +1274,47 @@ function ripple(el, x, y, color) {
   );
   a.onfinish = () => r.remove();
 }
+/**
+ * Keeps a row of letter tiles on ONE line (CLAUDE.md §10): when an 8–14 letter word (Butterfly,
+ * Watermelon, Shopping Bags) is wider than its place, the whole row is zoomed down evenly (to 40 %
+ * at most), so tiles stay crisp and in proportion. Refits when the space changes.
+ */
+function contentWidth(n) {
+  const cs = getComputedStyle(n);
+  return n.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+}
+function fitLine(el, min) {
+  const least = min || 0.4;
+  let ro = null;
+  function fit() {
+    if (!el.isConnected) {
+      if (ro && el.dataset.fitted) ro.disconnect();
+      return;
+    }
+    el.dataset.fitted = "1";
+    el.style.zoom = "";
+    el.style.flexWrap = "";
+    const need = el.scrollWidth;
+    let avail = Infinity;
+    for (let n = el.parentElement, k = 0; n && k < 3; n = n.parentElement, k++) {
+      const w = contentWidth(n);
+      if (w > 0) avail = Math.min(avail, w);
+    }
+    if (!need || !isFinite(avail) || need <= avail) return;
+    const z = Math.floor((avail / need) * 1000) / 1000;
+    el.style.zoom = Math.max(least, z);
+    // a row that cannot fit even at its smallest (very long phrases) wraps rather than clip
+    if (z < least) el.style.flexWrap = "wrap";
+  }
+  if (window.ResizeObserver) {
+    ro = new ResizeObserver(fit);
+    requestAnimationFrame(() => {
+      fit();
+      if (el.parentElement) ro.observe(el.parentElement);
+    });
+  } else requestAnimationFrame(fit);
+  if (el.isConnected) fit();
+}
 function tiles(host, word) {
   const el = document.createElement("div");
   el.className = "st-letters";
@@ -1283,6 +1326,7 @@ function tiles(host, word) {
     el.appendChild(t);
   });
   if (host) host.replaceChildren(el);
+  fitLine(el);
   return {
     el: el,
     light: function (i) {
@@ -1416,4 +1460,4 @@ function ambient(host, opt) {
     if (ro) ro.disconnect();
   };
 }
-Object.assign(ME, { squash: squash, flood: flood, ripple: ripple, tiles: tiles, ambient: ambient });
+Object.assign(ME, { squash: squash, flood: flood, ripple: ripple, tiles: tiles, fitLine: fitLine, ambient: ambient });

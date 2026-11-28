@@ -35,6 +35,15 @@
   justify-content: center;
   gap: 10px;
 }
+/* the word being spelled stays on one line (ME.fitLine); the letter bank may wrap (big targets) */
+.pq-slots {
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  max-width: 100%;
+}
+.pq-slots > * {
+  flex: none;
+}
 .pq-slot,
 .pq-letter {
   width: 72px;

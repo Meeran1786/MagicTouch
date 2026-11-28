@@ -12,6 +12,7 @@
 import { MT } from "../js/kit.js";
 import { studioFrame, studioResult, studioButton, pickCard, markPick, picture, sayWord } from "../js/early.js";
 import { ME } from "/shared/motion-engine.js";
+import { Backdrops } from "/shared/scene-backdrops.js";
 
 export const meta = { fullscreen: true, music: true, styles: ["early", "picture-quiz"] };
 
@@ -52,7 +53,8 @@ export default function pictureQuiz(area, d, ctx) {
   function hero(item) {
     const pic = picture(item, ctx.base);
     pic.classList.add("st-hero", "ey-hero");
-    f.stage.querySelectorAll(":scope > :not(.st-ambient)").forEach((x) => x.remove());
+    Backdrops.place(pic, item); // ground, sky, water or centre (CLAUDE.md §10)
+    f.stage.querySelectorAll(":scope > :not(.st-ambient):not(.sb-root):not(.sb-eggs)").forEach((x) => x.remove());
     f.stage.appendChild(pic);
   }
 
@@ -116,7 +118,7 @@ export default function pictureQuiz(area, d, ctx) {
       b.style.animationDelay = `${k * 70}ms, var(--st-delay)`;
       grid.appendChild(b);
     });
-    f.stage.querySelectorAll(":scope > :not(.st-ambient)").forEach((x) => x.remove());
+    f.stage.querySelectorAll(":scope > :not(.st-ambient):not(.sb-root):not(.sb-eggs)").forEach((x) => x.remove());
     f.stage.appendChild(grid);
   }
 
@@ -175,6 +177,7 @@ export default function pictureQuiz(area, d, ctx) {
       bank.appendChild(b);
     });
     answer.append(slots, bank);
+    ME.fitLine(slots, 0.72); // one line; slots stay ≥ 52 px IR-pen targets (CLAUDE.md §2, §10)
     const check = studioButton("Check ✓", false, () => {
       const ok = [...slots.children].every((s, i) => letters[i] === " " || s.textContent === letters[i]);
       [...slots.children].forEach((s, i) =>

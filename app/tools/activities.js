@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { MTExpr as X } from "../public/engine/js/expr.js";
 import { LEVEL_KEYS } from "../public/shared/levels.js";
-import { THEMES, resolveScene } from "../public/shared/scene-themes.js";
+import { THEMES, resolveScene, PLACEMENTS, BACKDROP_MODES } from "../public/shared/scene-themes.js";
 
 const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public");
 const ACT = path.join(PUBLIC, "activities");
@@ -211,7 +211,14 @@ function backdrops(f, a) {
   }
   if (a.imageStyle !== undefined && !IMAGE_STYLES.includes(a.imageStyle))
     err(f, '"imageStyle" must be one of ' + IMAGE_STYLES.join(", "));
+  // the pre-freeze QA rules (CLAUDE.md §10)
+  if (a.placement !== undefined && !PLACEMENTS.includes(a.placement))
+    err(f, '"placement" must be one of ' + PLACEMENTS.join(", "));
+  if (a.backdropMode !== undefined && !BACKDROP_MODES.includes(a.backdropMode))
+    err(f, '"backdropMode" must be one of ' + BACKDROP_MODES.join(", "));
   (Array.isArray(a.items) ? a.items : []).forEach((it, i) => {
+    if (it && it.placement !== undefined && !PLACEMENTS.includes(it.placement))
+      err(f, `items[${i}].placement must be one of ` + PLACEMENTS.join(", "));
     if (it && it.scene !== undefined && !THEMES[it.scene]) bad(`items[${i}].scene`, it.scene);
     if (it && it.imageStyle !== undefined && !IMAGE_STYLES.includes(it.imageStyle))
       err(f, `items[${i}].imageStyle must be one of ` + IMAGE_STYLES.join(", "));

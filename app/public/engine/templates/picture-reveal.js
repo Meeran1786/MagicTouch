@@ -15,6 +15,7 @@ import { MT } from "../js/kit.js";
 import { studioFrame, studioButton, picture, spell } from "../js/early.js";
 import { mountMedia } from "../js/media.js";
 import { ME } from "/shared/motion-engine.js";
+import { Backdrops } from "/shared/scene-backdrops.js";
 
 export const meta = { fullscreen: true, music: true, styles: ["early", "picture-reveal"] };
 
@@ -56,6 +57,8 @@ export default function pictureReveal(area, d, ctx) {
     if (media) media.stop();
     media = null;
     const item = items[at];
+    // ground, sky, water or centre (CLAUDE.md §10): a donkey stands on the grass, a parrot flies
+    Backdrops.place(card, item, d);
     if (habitat) {
       habitat.sleep();
       habitat.setScene(item.scene || home);
