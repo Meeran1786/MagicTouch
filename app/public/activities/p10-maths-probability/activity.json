@@ -1,0 +1,291 @@
+{
+  "id": "p10-maths-probability",
+  "level": "class-10",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Probability",
+  "icon": "🎲",
+  "topic": "Theoretical probability, equally likely outcomes, sure and impossible events, complementary events",
+  "concept": "maths.probability.classical",
+  "doneText": "Chapter complete! You can work out the chance of an event.",
+  "steps": [
+    {
+      "label": "Counters in a bag",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Put red and blue counters in the bag. There are always 2 green ones. Watch the chances.",
+        "intro": "One counter is picked without looking, so every counter is equally likely.",
+        "sliders": [
+          {
+            "id": "r",
+            "label": "Red counters",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Blue counters",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 5,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "N": "r + b + 2",
+          "P": "r / (r + b + 2)",
+          "Q": "b / (r + b + 2)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"pbgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"pbmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"pbsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"pbds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"pbr\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#F28AA0\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient><radialGradient id=\"pbb\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#8FC3E6\"/><stop offset=\"1\" stop-color=\"#2E86AB\"/></radialGradient><radialGradient id=\"pbg\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#A6E0BF\"/><stop offset=\"1\" stop-color=\"#2FA86A\"/></radialGradient><rect x=\"40\" y=\"35\" width=\"430\" height=\"210\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#pbds)\"/><circle cx=\"70\" cy=\"70\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"70\" cy=\"70\" r=\"16\" fill=\"url(#pbr)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, r - 0))}\"/><circle cx=\"110\" cy=\"70\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"110\" cy=\"70\" r=\"16\" fill=\"url(#pbr)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, r - 1))}\"/><circle cx=\"150\" cy=\"70\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"150\" cy=\"70\" r=\"16\" fill=\"url(#pbr)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, r - 2))}\"/><circle cx=\"190\" cy=\"70\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"190\" cy=\"70\" r=\"16\" fill=\"url(#pbr)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, r - 3))}\"/><circle cx=\"230\" cy=\"70\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"230\" cy=\"70\" r=\"16\" fill=\"url(#pbr)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, r - 4))}\"/><circle cx=\"270\" cy=\"70\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"270\" cy=\"70\" r=\"16\" fill=\"url(#pbr)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, r - 5))}\"/><circle cx=\"310\" cy=\"70\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"310\" cy=\"70\" r=\"16\" fill=\"url(#pbr)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, r - 6))}\"/><circle cx=\"350\" cy=\"70\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"350\" cy=\"70\" r=\"16\" fill=\"url(#pbr)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, r - 7))}\"/><circle cx=\"390\" cy=\"70\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"390\" cy=\"70\" r=\"16\" fill=\"url(#pbr)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, r - 8))}\"/><circle cx=\"430\" cy=\"70\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"430\" cy=\"70\" r=\"16\" fill=\"url(#pbr)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, r - 9))}\"/><circle cx=\"70\" cy=\"140\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"70\" cy=\"140\" r=\"16\" fill=\"url(#pbb)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, b - 0))}\"/><circle cx=\"110\" cy=\"140\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"110\" cy=\"140\" r=\"16\" fill=\"url(#pbb)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, b - 1))}\"/><circle cx=\"150\" cy=\"140\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"150\" cy=\"140\" r=\"16\" fill=\"url(#pbb)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, b - 2))}\"/><circle cx=\"190\" cy=\"140\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"190\" cy=\"140\" r=\"16\" fill=\"url(#pbb)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, b - 3))}\"/><circle cx=\"230\" cy=\"140\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"230\" cy=\"140\" r=\"16\" fill=\"url(#pbb)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, b - 4))}\"/><circle cx=\"270\" cy=\"140\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"270\" cy=\"140\" r=\"16\" fill=\"url(#pbb)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, b - 5))}\"/><circle cx=\"310\" cy=\"140\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"310\" cy=\"140\" r=\"16\" fill=\"url(#pbb)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, b - 6))}\"/><circle cx=\"350\" cy=\"140\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"350\" cy=\"140\" r=\"16\" fill=\"url(#pbb)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, b - 7))}\"/><circle cx=\"390\" cy=\"140\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"390\" cy=\"140\" r=\"16\" fill=\"url(#pbb)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, b - 8))}\"/><circle cx=\"430\" cy=\"140\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"430\" cy=\"140\" r=\"16\" fill=\"url(#pbb)\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, b - 9))}\"/><circle cx=\"70\" cy=\"210\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"70\" cy=\"210\" r=\"16\" fill=\"url(#pbg)\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"210\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"110\" cy=\"210\" r=\"16\" fill=\"url(#pbg)\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"210\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"190\" cy=\"210\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"230\" cy=\"210\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"270\" cy=\"210\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"310\" cy=\"210\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"350\" cy=\"210\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"390\" cy=\"210\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"430\" cy=\"210\" r=\"16\" fill=\"none\" stroke=\"#E2D3DE\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><g font-size=\"18\" font-weight=\"800\" text-anchor=\"end\"><text x=\"36\" y=\"76\" fill=\"#CC3054\">{r}</text><text x=\"36\" y=\"146\" fill=\"#2E86AB\">{b}</text><text x=\"36\" y=\"216\" fill=\"#2FA86A\">2</text></g><g filter=\"url(#pbds)\"><rect x=\"40\" y=\"272\" width=\"{430*r/N}\" height=\"34\" fill=\"#CC3054\"/><rect x=\"{40+430*r/N}\" y=\"272\" width=\"{430*b/N}\" height=\"34\" fill=\"#2E86AB\"/><rect x=\"{40+430*(r+b)/N}\" y=\"272\" width=\"{430*2/N}\" height=\"34\" fill=\"#2FA86A\"/></g><text x=\"255\" y=\"330\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">chance of each colour</text><text x=\"510\" y=\"60\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">P(red) = {r}/{N}</text><text x=\"510\" y=\"100\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">= {P:3}</text><text x=\"510\" y=\"140\" font-size=\"24\" font-weight=\"800\" fill=\"#2E86AB\">P(blue) = {b}/{N}</text><text x=\"510\" y=\"180\" font-size=\"24\" font-weight=\"800\" fill=\"#2E86AB\">= {Q:3}</text><text x=\"510\" y=\"220\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">P(green) = 2/{N}</text></svg>",
+        "solution": {
+          "title": "P(E) = favourable ÷ total",
+          "lines": [
+            "P(red) = {r} ÷ {N} = {P:3}",
+            "P(not red) = 1 − {P:3} = {1-P:3}",
+            "P(red) + P(blue) + P(green) = {P+Q+2/N:0}"
+          ],
+          "note": "The probabilities of all the outcomes add up to 1. P(E) + P(not E) = 1."
+        },
+        "predict": [
+          {
+            "text": "3 red, 5 blue, 2 green. Double the red and the blue counters. P(red) will…",
+            "set": {
+              "r": 3,
+              "b": 5
+            },
+            "then": {
+              "r": 6,
+              "b": 10
+            },
+            "options": ["go up a little", "stay exactly the same", "double"],
+            "answer": 0,
+            "explain": "It goes from 3/10 to 6/18 = 1/3: up a little, because the 2 green counters did not double."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make P(red) = 1/2.",
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 0.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Half the counters are red: red = blue + green."
+          },
+          {
+            "text": "Make picking red impossible.",
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 0
+              }
+            ],
+            "say": "No red counters: P(red) = 0, an impossible event."
+          },
+          {
+            "text": "Make P(blue) = 1/4.",
+            "outputs": [
+              {
+                "id": "Q",
+                "equals": 0.25,
+                "tol": 0.001
+              }
+            ],
+            "say": "One counter in four is blue, for example 2 blue, 4 red and 2 green."
+          }
+        ],
+        "doneText": "Chance = favourable ÷ total!"
+      }
+    },
+    {
+      "label": "How likely?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each event into impossible, certain, or in between.",
+        "intro": "Probability runs from 0 (impossible) to 1 (certain).",
+        "bins": [
+          {
+            "id": "0",
+            "label": "🚫 Impossible (0)"
+          },
+          {
+            "id": "m",
+            "label": "🤔 In between"
+          },
+          {
+            "id": "1",
+            "label": "✅ Certain (1)"
+          }
+        ],
+        "items": [
+          {
+            "text": "Getting 7 on one ordinary die",
+            "bin": "0",
+            "say": "A die only has 1 to 6, so P = 0."
+          },
+          {
+            "text": "Two dice add up to 13",
+            "bin": "0",
+            "say": "The largest total is 6 + 6 = 12."
+          },
+          {
+            "text": "Picking a vowel from the letters of A, E, I, O, U",
+            "bin": "1",
+            "say": "Every letter is a vowel: P = 1."
+          },
+          {
+            "text": "Getting a number less than 7 on a die",
+            "bin": "1",
+            "say": "All six outcomes are less than 7."
+          },
+          {
+            "text": "A head when a coin is tossed",
+            "bin": "m",
+            "say": "P = 1/2."
+          },
+          {
+            "text": "An even number on a die",
+            "bin": "m",
+            "say": "2, 4 or 6: P = 3/6 = 1/2."
+          },
+          {
+            "text": "A king from a well-shuffled pack of 52 cards",
+            "bin": "m",
+            "say": "4 kings in 52 cards: P = 1/13."
+          },
+          {
+            "text": "Two dice add up to at least 2",
+            "bin": "1",
+            "say": "The smallest total is 1 + 1 = 2."
+          }
+        ],
+        "doneText": "From impossible to certain!"
+      }
+    },
+    {
+      "label": "Find the chance",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each event onto its probability.",
+        "intro": "Count the outcomes that suit the event, then divide by all the equally likely outcomes.",
+        "pairs": [
+          [
+            {
+              "icon": "🎲",
+              "text": "A six on one die"
+            },
+            {
+              "text": "1/6"
+            },
+            "One face out of six."
+          ],
+          [
+            {
+              "icon": "🪙",
+              "text": "Two heads when two coins are tossed"
+            },
+            {
+              "text": "1/4"
+            },
+            "HH, HT, TH, TT: one outcome in four."
+          ],
+          [
+            {
+              "icon": "🃏",
+              "text": "An ace from a pack of 52 cards"
+            },
+            {
+              "text": "1/13"
+            },
+            "4 aces in 52 cards: 4/52 = 1/13."
+          ],
+          [
+            {
+              "icon": "🔢",
+              "text": "A prime from the numbers 1 to 10"
+            },
+            {
+              "text": "2/5"
+            },
+            "2, 3, 5 and 7: 4 out of 10."
+          ],
+          [
+            {
+              "icon": "✅",
+              "text": "A sure event"
+            },
+            {
+              "text": "1"
+            },
+            "It always happens."
+          ]
+        ],
+        "doneText": "Chances matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A bag has 3 red and 5 black balls. The probability of drawing a red ball is…",
+            "options": ["3/8", "5/8", "3/5", "1/3"],
+            "answer": 0,
+            "explain": "3 red out of 3 + 5 = 8 balls."
+          },
+          {
+            "q": "If P(E) = 0.05, then P(not E) is…",
+            "options": ["0.95", "0.05", "0.5", "1.05"],
+            "answer": 0,
+            "explain": "P(E) + P(not E) = 1."
+          },
+          {
+            "q": "Two dice are thrown. The probability that the total is 7 is…",
+            "options": ["1/6", "1/12", "7/36", "1/36"],
+            "answer": 0,
+            "explain": "(1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6 of the 36 outcomes, so 1/6."
+          },
+          {
+            "q": "Which of these cannot be a probability?",
+            "options": ["1.5", "0", "2/3", "1"],
+            "answer": 0,
+            "explain": "A probability is always between 0 and 1."
+          },
+          {
+            "type": "truefalse",
+            "q": "If a coin lands heads 5 times in a row, the next toss is more likely to be tails.",
+            "answer": false,
+            "explain": "Each toss is independent: P(tails) is still 1/2."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The probability of getting a number greater than 6 on a die is 0.",
+            "reason": "An event that cannot happen has probability 0.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "A letter is picked from the word MATHEMATICS. P(M) = …",
+            "options": ["2/11", "1/11", "2/10", "1/6"],
+            "answer": 0,
+            "explain": "There are 11 letters and 2 of them are M."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "id": "p10-maths-triangles",
+  "level": "class-10",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Triangles",
+  "icon": "🔺",
+  "topic": "Similar figures, the Basic Proportionality Theorem, criteria for similar triangles",
+  "concept": "maths.geometry.similar-triangles",
+  "doneText": "Chapter complete! You can spot and use similar triangles.",
+  "steps": [
+    {
+      "label": "Parallel line",
+      "activity": {
+        "template": "explore",
+        "instruction": "Tap each glowing circle to see what a line parallel to one side does.",
+        "intro": "DE is drawn parallel to BC. It cuts the other two sides of triangle ABC at D and E.",
+        "scene": "<svg viewBox=\"0 0 700 360\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"bpgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"bpmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"bpsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"bpds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><ellipse cx=\"350\" cy=\"328\" rx=\"260\" ry=\"10\" fill=\"url(#bpsh)\"/><g filter=\"url(#bpds)\"><path d=\"M350 40 L110 320 L590 320 Z\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"4\" stroke-linejoin=\"round\"/></g><path d=\"M350 40 L254 152 L446 152 Z\" fill=\"#FBE3D0\" stroke=\"none\"/><line x1=\"254\" y1=\"152\" x2=\"446\" y2=\"152\" stroke=\"#E96E24\" stroke-width=\"5\"/><g fill=\"#3D0E37\"><circle cx=\"350\" cy=\"40\" r=\"6\"/><circle cx=\"110\" cy=\"320\" r=\"6\"/><circle cx=\"590\" cy=\"320\" r=\"6\"/><circle cx=\"254\" cy=\"152\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"446\" cy=\"152\" r=\"6\" fill=\"#E96E24\"/></g><g font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\"><text x=\"342\" y=\"28\">A</text><text x=\"84\" y=\"338\">B</text><text x=\"600\" y=\"338\">C</text><text x=\"226\" y=\"150\">D</text><text x=\"456\" y=\"150\">E</text></g><g stroke=\"#E96E24\" stroke-width=\"3\" fill=\"none\"><path d=\"M340 146 l10 6 l-10 6\"/><path d=\"M340 314 l10 6 l-10 6\"/></g></svg>",
+        "look": "diagram",
+        "hotspots": [
+          {
+            "x": 50,
+            "y": 53,
+            "label": "DE ∥ BC",
+            "text": "The arrows show that DE is parallel to BC. So ∠ADE = ∠ABC and ∠AED = ∠ACB (corresponding angles)."
+          },
+          {
+            "x": 21.4,
+            "y": 37,
+            "label": "Equal ratios",
+            "text": "Basic Proportionality Theorem (Thales): a line parallel to one side of a triangle divides the other two sides in the same ratio. AD/DB = AE/EC."
+          },
+          {
+            "x": 80,
+            "y": 37,
+            "label": "The converse",
+            "text": "If a line divides two sides of a triangle in the same ratio, it must be parallel to the third side."
+          },
+          {
+            "x": 50,
+            "y": 76,
+            "label": "Two similar triangles",
+            "text": "Triangle ADE and triangle ABC have the same angles, so they are similar: AD/AB = AE/AC = DE/BC."
+          },
+          {
+            "x": 64,
+            "y": 12,
+            "label": "Similar, not congruent",
+            "text": "Similar figures have the same shape but not necessarily the same size. All circles are similar; all squares are similar."
+          }
+        ],
+        "doneText": "Parallel line, equal ratios!"
+      }
+    },
+    {
+      "label": "Slide the line",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Slide DE up and down, and change AB. The two ratios always stay equal.",
+        "intro": "In this triangle AC = 10 cm and BC = 15 cm. DE stays parallel to BC.",
+        "sliders": [
+          {
+            "id": "t",
+            "label": "Where D is on AB (AD ÷ AB)",
+            "min": 0.1,
+            "max": 0.9,
+            "step": 0.1,
+            "value": 0.3,
+            "unit": ""
+          },
+          {
+            "id": "AB",
+            "label": "Length of AB (cm)",
+            "min": 4,
+            "max": 12,
+            "step": 1,
+            "value": 6,
+            "unit": " cm"
+          }
+        ],
+        "formulas": {
+          "AD": "AB * t",
+          "DB": "AB * (1 - t)",
+          "AE": "10 * t",
+          "EC": "10 * (1 - t)",
+          "r": "t / (1 - t)",
+          "DE": "15 * t"
+        },
+        "picture": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"trgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"trmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"trsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"trds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><ellipse cx=\"290\" cy=\"318\" rx=\"250\" ry=\"9\" fill=\"url(#trsh)\"/><g filter=\"url(#trds)\"><path d=\"M290 30 L50 300 L530 300 Z\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"4\" stroke-linejoin=\"round\"/></g><path d=\"M290 30 L{290-240*t} {30+270*t} L{290+240*t} {30+270*t} Z\" fill=\"#FBE3D0\"/><line x1=\"{290-240*t}\" y1=\"{30+270*t}\" x2=\"{290+240*t}\" y2=\"{30+270*t}\" stroke=\"#E96E24\" stroke-width=\"5\"/><circle cx=\"{290-240*t}\" cy=\"{30+270*t}\" r=\"7\" fill=\"#E96E24\"/><circle cx=\"{290+240*t}\" cy=\"{30+270*t}\" r=\"7\" fill=\"#E96E24\"/><g font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\"><text x=\"282\" y=\"22\">A</text><text x=\"24\" y=\"318\">B</text><text x=\"540\" y=\"318\">C</text><text x=\"{262-240*t}\" y=\"{36+270*t}\">D</text><text x=\"{302+240*t}\" y=\"{36+270*t}\">E</text></g><text x=\"290\" y=\"{24+270*t}\" font-size=\"18\" font-weight=\"800\" fill=\"#B4521A\" text-anchor=\"middle\">DE = {DE:1} cm</text><text x=\"560\" y=\"50\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">AD = {AD:1}, DB = {DB:1}</text><text x=\"560\" y=\"90\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">AE = {AE:1}, EC = {EC:1}</text><text x=\"560\" y=\"130\" font-size=\"26\" font-weight=\"800\" fill=\"#2E86AB\">AD/DB = {r:2}</text><text x=\"560\" y=\"170\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\">AE/EC = {r:2}</text></svg>",
+        "solution": {
+          "title": "Basic Proportionality Theorem",
+          "lines": [
+            "AD/DB = {AD:1} ÷ {DB:1} = {r:2}",
+            "AE/EC = {AE:1} ÷ {EC:1} = {r:2}",
+            "DE/BC = {DE:1} ÷ 15 = {t:1} = AD/AB"
+          ],
+          "note": "Triangle ADE is similar to triangle ABC, so every side is scaled by the same factor AD/AB."
+        },
+        "predict": [
+          {
+            "text": "D moves to the midpoint of AB. Then DE will be…",
+            "set": {
+              "t": 0.3
+            },
+            "then": {
+              "t": 0.5
+            },
+            "options": ["half of BC", "equal to BC", "a third of BC"],
+            "answer": 0,
+            "explain": "AD/AB = 1/2, so every side of ADE is half the matching side of ABC: DE = 7.5 cm."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make AD/DB = 1/4.",
+            "outputs": [
+              {
+                "id": "r",
+                "equals": 0.25,
+                "tol": 0.001
+              }
+            ],
+            "say": "AD is one fifth of AB, so AE is one fifth of AC: 2 cm, and EC = 8 cm. 2/8 = 1/4."
+          },
+          {
+            "text": "Make EC = 3 cm.",
+            "outputs": [
+              {
+                "id": "EC",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "say": "AE = 7 and EC = 3, so AD/DB = 7/3 too."
+          },
+          {
+            "text": "Make AB = 12 cm and DE = 12 cm.",
+            "inputs": [
+              {
+                "id": "AB",
+                "equals": 12
+              }
+            ],
+            "outputs": [
+              {
+                "id": "DE",
+                "equals": 12,
+                "tol": 0.001
+              }
+            ],
+            "say": "DE/BC = 12/15 = 0.8, so AD = 0.8 × 12 = 9.6 cm. Changing AB never changed the ratios."
+          }
+        ],
+        "doneText": "The ratios always match!"
+      }
+    },
+    {
+      "label": "Similar?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each piece of information into the test it proves, or into not enough.",
+        "intro": "Two triangles are similar if one of these tests is met.",
+        "bins": [
+          {
+            "id": "aa",
+            "label": "📐 AA"
+          },
+          {
+            "id": "sss",
+            "label": "📏 SSS"
+          },
+          {
+            "id": "sas",
+            "label": "🔗 SAS"
+          },
+          {
+            "id": "no",
+            "label": "❓ Not enough"
+          }
+        ],
+        "items": [
+          {
+            "text": "Two angles of one equal two angles of the other",
+            "bin": "aa",
+            "say": "Two equal angles force the third to be equal too: AA similarity."
+          },
+          {
+            "text": "∠A = ∠P = 50°, ∠B = ∠Q = 70°",
+            "bin": "aa",
+            "say": "Two pairs of equal angles: AA."
+          },
+          {
+            "text": "Sides 3, 4, 5 and 6, 8, 10",
+            "bin": "sss",
+            "say": "Every side is doubled: the three ratios are equal, SSS."
+          },
+          {
+            "text": "Sides 2, 3, 4 and 4, 6, 8",
+            "bin": "sss",
+            "say": "All three ratios are 1/2: SSS."
+          },
+          {
+            "text": "AB/PQ = AC/PR and ∠A = ∠P",
+            "bin": "sas",
+            "say": "Two sides in the same ratio and the angle between them equal: SAS."
+          },
+          {
+            "text": "Sides 5 and 12 with 90° between them, and 10 and 24 with 90° between them",
+            "bin": "sas",
+            "say": "5/10 = 12/24 and the included angles are equal: SAS."
+          },
+          {
+            "text": "AB/PQ = BC/QR only",
+            "bin": "no",
+            "say": "One pair of ratios is not enough. We also need the included angle or the third ratio."
+          },
+          {
+            "text": "∠A = ∠P only",
+            "bin": "no",
+            "say": "One equal angle is not enough to prove similarity."
+          }
+        ],
+        "doneText": "You know the similarity tests!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "In triangle ABC, DE ∥ BC with AD = 2 cm, DB = 3 cm and AE = 4 cm. Find EC.",
+            "options": ["6 cm", "5 cm", "8 cm", "2.7 cm"],
+            "answer": 0,
+            "explain": "AD/DB = AE/EC, so 2/3 = 4/EC and EC = 6 cm."
+          },
+          {
+            "q": "Which pair of figures is always similar?",
+            "options": ["Two squares", "Two rectangles", "Two triangles", "Two rhombuses"],
+            "answer": 0,
+            "explain": "All squares have equal angles and proportional sides. Rectangles can have different shapes."
+          },
+          {
+            "q": "A 1.5 m girl casts a 2 m shadow when a pole casts a 12 m shadow. How tall is the pole?",
+            "options": ["9 m", "16 m", "8 m", "18 m"],
+            "answer": 0,
+            "explain": "The sun's rays make similar triangles: h/12 = 1.5/2, so h = 9 m."
+          },
+          {
+            "q": "Triangle ABC ~ triangle PQR with AB = 4, PQ = 6 and BC = 8. Find QR.",
+            "options": ["12", "10", "5.3", "16"],
+            "answer": 0,
+            "explain": "The scale factor is 6/4 = 1.5, so QR = 8 × 1.5 = 12."
+          },
+          {
+            "type": "truefalse",
+            "q": "Two similar triangles must be the same size.",
+            "answer": false,
+            "explain": "Similar means the same shape. Congruent means the same shape and size."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A line through the midpoint of one side of a triangle, parallel to another side, bisects the third side.",
+            "reason": "A line parallel to one side divides the other two sides in the same ratio.",
+            "answer": 0,
+            "explain": "Both are true, and the reason (BPT) explains it: the ratio 1 : 1 is kept."
+          },
+          {
+            "q": "In the AA test we need…",
+            "options": [
+              "Two pairs of equal angles",
+              "Two pairs of equal sides",
+              "One equal angle",
+              "All three sides equal"
+            ],
+            "answer": 0,
+            "explain": "Two pairs of equal angles are enough, because the angles of a triangle add up to 180°."
+          }
+        ]
+      }
+    }
+  ]
+}

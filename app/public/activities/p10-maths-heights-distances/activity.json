@@ -1,0 +1,243 @@
+{
+  "id": "p10-maths-heights-distances",
+  "level": "class-10",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Heights and distances",
+  "icon": "🗼",
+  "topic": "Line of sight, angles of elevation and depression, finding heights and distances",
+  "concept": "maths.trigonometry.heights-distances",
+  "doneText": "Chapter complete! You can measure what you cannot reach.",
+  "steps": [
+    {
+      "label": "Look up, look down",
+      "activity": {
+        "template": "explore",
+        "instruction": "Tap each glowing circle to learn the words used in heights and distances.",
+        "intro": "A keeper at the top of a lighthouse looks down at a boat. The boat looks up at the keeper.",
+        "scene": "<svg viewBox=\"0 0 700 360\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"lhgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"lhmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"lhsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"lhds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect x=\"0\" y=\"300\" width=\"700\" height=\"60\" fill=\"#CFE6F1\"/><path d=\"M0 300 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0\" fill=\"none\" stroke=\"#5B9DB8\" stroke-width=\"3\"/><g filter=\"url(#lhds)\"><path d=\"M92 300 L100 90 L120 90 L128 300 Z\" fill=\"#FFFFFF\" stroke=\"#631654\" stroke-width=\"3\"/><rect x=\"98\" y=\"150\" width=\"24\" height=\"18\" fill=\"#CC3054\"/><rect x=\"96\" y=\"220\" width=\"28\" height=\"18\" fill=\"#CC3054\"/><rect x=\"96\" y=\"70\" width=\"28\" height=\"20\" rx=\"4\" fill=\"#F3C928\" stroke=\"#631654\" stroke-width=\"3\"/></g><path d=\"M530 288 h70 l-12 14 h-46 Z\" fill=\"#631654\"/><path d=\"M562 288 v-34 l22 30 Z\" fill=\"#FFFFFF\" stroke=\"#631654\" stroke-width=\"2\"/><line x1=\"110\" y1=\"80\" x2=\"620\" y2=\"80\" stroke=\"#9A8A96\" stroke-width=\"3\" stroke-dasharray=\"10 7\"/><line x1=\"110\" y1=\"80\" x2=\"560\" y2=\"290\" stroke=\"#E96E24\" stroke-width=\"4\"/><line x1=\"300\" y1=\"290\" x2=\"560\" y2=\"290\" stroke=\"#9A8A96\" stroke-width=\"3\" stroke-dasharray=\"10 7\"/><path d=\"M190 80 A80 80 0 0 1 182.5 113.8\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"4\"/><path d=\"M480 290 A80 80 0 0 1 487.5 256.2\" fill=\"none\" stroke=\"#2FA86A\" stroke-width=\"4\"/><g font-size=\"18\" font-weight=\"800\"><text x=\"200\" y=\"104\" fill=\"#CC3054\">depression</text><text x=\"420\" y=\"276\" fill=\"#2FA86A\">elevation</text><text x=\"70\" y=\"200\" fill=\"#3D0E37\" text-anchor=\"end\">h</text></g></svg>",
+        "look": "diagram",
+        "hotspots": [
+          {
+            "x": 52,
+            "y": 70,
+            "label": "Line of sight",
+            "text": "The line from the eye of the observer to the object they are looking at."
+          },
+          {
+            "x": 80,
+            "y": 12,
+            "label": "The horizontal",
+            "text": "Angles of elevation and depression are always measured from the horizontal line through the observer's eye."
+          },
+          {
+            "x": 33,
+            "y": 13,
+            "label": "Angle of depression",
+            "text": "When the keeper looks down at the boat, the angle between the horizontal and the line of sight is the angle of depression."
+          },
+          {
+            "x": 67,
+            "y": 93,
+            "label": "Angle of elevation",
+            "text": "When someone in the boat looks up at the keeper, the angle between the horizontal and the line of sight is the angle of elevation."
+          },
+          {
+            "x": 92,
+            "y": 55,
+            "label": "Equal angles",
+            "text": "The two horizontals are parallel, so the angle of depression from the top equals the angle of elevation from the boat (alternate angles)."
+          },
+          {
+            "x": 5,
+            "y": 40,
+            "label": "The height",
+            "text": "If we know the distance to the boat and the angle, then h = distance × tan(angle)."
+          }
+        ],
+        "doneText": "Elevation looks up, depression looks down!"
+      }
+    },
+    {
+      "label": "Measure a tower",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change how far you stand from the tower and the angle of elevation. The tower's height follows.",
+        "intro": "tan θ = height ÷ distance, so height = distance × tan θ.",
+        "sliders": [
+          {
+            "id": "d",
+            "label": "Distance from the tower (m)",
+            "min": 10,
+            "max": 60,
+            "step": 5,
+            "value": 20,
+            "unit": " m"
+          },
+          {
+            "id": "t",
+            "label": "Angle of elevation θ",
+            "min": 15,
+            "max": 75,
+            "step": 5,
+            "value": 30,
+            "unit": "°"
+          }
+        ],
+        "formulas": {
+          "T": "tan(t)",
+          "h": "d * tan(t)",
+          "q": "tan(t)",
+          "k": "min(20, 250 / max(d * tan(t), 1), 480 / d)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"hdgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"hdmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"hdsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"hdds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect x=\"0\" y=\"290\" width=\"760\" height=\"50\" fill=\"#E6F2DC\"/><line x1=\"0\" y1=\"290\" x2=\"760\" y2=\"290\" stroke=\"#7DB36A\" stroke-width=\"3\"/><ellipse cx=\"{80+d*k}\" cy=\"292\" rx=\"30\" ry=\"6\" fill=\"url(#hdsh)\"/><g filter=\"url(#hdds)\"><rect x=\"{66+d*k}\" y=\"{290-h*k}\" width=\"28\" height=\"{h*k}\" rx=\"3\" fill=\"url(#hdmt)\" stroke=\"#7C7788\" stroke-width=\"2\"/></g><line x1=\"80\" y1=\"290\" x2=\"{80+d*k}\" y2=\"{290-h*k}\" stroke=\"#E96E24\" stroke-width=\"4\" stroke-dasharray=\"10 7\"/><path d=\"M130 290 A50 50 0 0 0 {80+50*cos(t)} {290-50*sin(t)}\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"4\"/><text x=\"138\" y=\"280\" font-size=\"20\" font-weight=\"800\" fill=\"#E96E24\">{t}°</text><circle cx=\"80\" cy=\"282\" r=\"9\" fill=\"#631654\"/><text x=\"{80+d*k/2}\" y=\"320\" font-size=\"20\" font-weight=\"800\" fill=\"#2E86AB\" text-anchor=\"middle\">{d} m</text><text x=\"{100+d*k}\" y=\"{296-h*k/2}\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\">h = {h:1} m</text></svg>",
+        "solution": {
+          "title": "Height from an angle",
+          "lines": ["tan {t}° = h ÷ {d}", "h = {d} × {T:3}", "h = {h:2} m"],
+          "note": "tan 30° = 1/√3 ≈ 0.577, tan 45° = 1, tan 60° = √3 ≈ 1.732."
+        },
+        "predict": [
+          {
+            "text": "At 30° from 20 m, the tower is about 11.5 m tall. Keep the angle and stand at 40 m. The tower that fits is…",
+            "set": {
+              "d": 20,
+              "t": 30
+            },
+            "then": {
+              "d": 40
+            },
+            "options": ["about 23 m tall", "about 11.5 m tall", "about 46 m tall"],
+            "answer": 0,
+            "explain": "h = d × tan θ. With the same angle, doubling the distance doubles the height."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the height equal to the distance.",
+            "outputs": [
+              {
+                "id": "q",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "At 45°, tan θ = 1, so the height equals the distance."
+          },
+          {
+            "text": "From 20 m the angle of elevation is 60°. How tall is the tower?",
+            "inputs": [
+              {
+                "id": "d",
+                "equals": 20
+              },
+              {
+                "id": "t",
+                "equals": 60
+              }
+            ],
+            "say": "h = 20 × √3 = 20√3 ≈ 34.6 m."
+          },
+          {
+            "text": "Find a spot where the tower is about 17.3 m tall.",
+            "outputs": [
+              {
+                "id": "h",
+                "equals": 17.32,
+                "tol": 0.05
+              }
+            ],
+            "say": "From 30 m at 30°: 30 ÷ √3 = 10√3 ≈ 17.3 m. From 10 m at 60° gives the same height."
+          }
+        ],
+        "doneText": "Heights from angles!"
+      }
+    },
+    {
+      "label": "Solve it",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "A kite string 60 m long makes 60° with the ground. Put the steps in order to find the kite's height.",
+        "intro": "Assume the string is straight.",
+        "items": [
+          {
+            "text": "Draw a right triangle: string = hypotenuse 60 m",
+            "say": "The height is the side opposite the 60° angle."
+          },
+          {
+            "text": "sin 60° = h ÷ 60",
+            "say": "Opposite and hypotenuse: use sine."
+          },
+          {
+            "text": "h = 60 × √3/2",
+            "say": "sin 60° = √3/2."
+          },
+          {
+            "text": "h = 30√3 ≈ 52 m",
+            "say": "30 × 1.732 ≈ 52 m."
+          }
+        ],
+        "hintWrong": "Draw the triangle, choose the ratio, then substitute and work it out.",
+        "doneText": "The kite is about 52 m up!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "From 30 m away the angle of elevation of a tower's top is 45°. Its height is…",
+            "options": ["30 m", "15 m", "30√3 m", "60 m"],
+            "answer": 0,
+            "explain": "tan 45° = 1, so h = 30 × 1 = 30 m."
+          },
+          {
+            "q": "A 10 m ladder makes 60° with the ground. How high up the wall does it reach?",
+            "options": ["5√3 m", "5 m", "10√3 m", "20 m"],
+            "answer": 0,
+            "explain": "sin 60° = h/10, so h = 10 × √3/2 = 5√3 ≈ 8.7 m."
+          },
+          {
+            "q": "As you walk towards a tower, the angle of elevation of its top…",
+            "options": ["increases", "decreases", "stays the same", "becomes 0"],
+            "answer": 0,
+            "explain": "The distance shrinks while the height stays the same, so tan θ, and θ, grow."
+          },
+          {
+            "q": "From the top of a 75 m cliff, the angle of depression of a boat is 30°. How far is the boat from the foot of the cliff?",
+            "options": ["75√3 m", "75 m", "25√3 m", "150 m"],
+            "answer": 0,
+            "explain": "The angle of elevation from the boat is also 30°: tan 30° = 75/d, so d = 75√3 ≈ 130 m."
+          },
+          {
+            "type": "truefalse",
+            "q": "The angle of depression from A to B equals the angle of elevation from B to A.",
+            "answer": true,
+            "explain": "They are alternate angles between two parallel horizontal lines."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A pole's shadow equals its height when the sun's elevation is 45°.",
+            "reason": "tan 45° = 1.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: height ÷ shadow = 1."
+          },
+          {
+            "q": "A pole 6 m high casts a shadow 2√3 m long. The sun's elevation is…",
+            "options": ["60°", "30°", "45°", "90°"],
+            "answer": 0,
+            "explain": "tan θ = 6/(2√3) = √3, so θ = 60°."
+          }
+        ]
+      }
+    }
+  ]
+}

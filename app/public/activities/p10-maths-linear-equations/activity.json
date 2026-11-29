@@ -1,0 +1,270 @@
+{
+  "id": "p10-maths-linear-equations",
+  "level": "class-10",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Pair of linear equations",
+  "icon": "✖️",
+  "topic": "Graphs of two lines, consistent and inconsistent pairs, substitution and elimination",
+  "concept": "maths.algebra.linear-equations-pair",
+  "doneText": "Chapter complete! You can solve a pair of equations and read it on a graph.",
+  "steps": [
+    {
+      "label": "Two lines",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the slope and the intercept of the orange line. Where the lines meet is the solution.",
+        "intro": "Each linear equation in x and y is a straight line. A solution of the pair lies on both lines.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Slope of the orange line",
+            "min": -3,
+            "max": 3,
+            "step": 0.5,
+            "value": -2,
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Where it crosses the y-axis",
+            "min": -5,
+            "max": 7,
+            "step": 1,
+            "value": 6,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "I": "min(1, abs(m - 1) * 1000)",
+          "P": "(1 - min(1, abs(m - 1) * 1000)) * min(1, abs(c - 1) * 1000)",
+          "C": "(1 - min(1, abs(m - 1) * 1000)) * (1 - min(1, abs(c - 1) * 1000))",
+          "X": "(c - 1) * (1 - m) / ((1 - m) ^ 2 + 0.000000001)",
+          "Y": "(c - 1) * (1 - m) / ((1 - m) ^ 2 + 0.000000001) + 1"
+        },
+        "picture": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"legl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"lemt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"lesh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"leds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><clipPath id=\"leclip\"><rect x=\"60\" y=\"15\" width=\"480\" height=\"300\"/></clipPath><rect x=\"60\" y=\"15\" width=\"480\" height=\"300\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"60\" y1=\"15\" x2=\"60\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"140\" y1=\"15\" x2=\"140\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"15\" x2=\"180\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"15\" x2=\"220\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"260\" y1=\"15\" x2=\"260\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"300\" y1=\"15\" x2=\"300\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"340\" y1=\"15\" x2=\"340\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"380\" y1=\"15\" x2=\"380\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"420\" y1=\"15\" x2=\"420\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"460\" y1=\"15\" x2=\"460\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"500\" y1=\"15\" x2=\"500\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"540\" y1=\"15\" x2=\"540\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"315\" x2=\"540\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"295\" x2=\"540\" y2=\"295\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"275\" x2=\"540\" y2=\"275\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"255\" x2=\"540\" y2=\"255\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"235\" x2=\"540\" y2=\"235\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"215\" x2=\"540\" y2=\"215\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"195\" x2=\"540\" y2=\"195\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"175\" x2=\"540\" y2=\"175\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"155\" x2=\"540\" y2=\"155\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"135\" x2=\"540\" y2=\"135\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"115\" x2=\"540\" y2=\"115\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"95\" x2=\"540\" y2=\"95\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"75\" x2=\"540\" y2=\"75\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"55\" x2=\"540\" y2=\"55\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"35\" x2=\"540\" y2=\"35\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"15\" x2=\"540\" y2=\"15\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"300\" y1=\"15\" x2=\"300\" y2=\"315\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"60\" y1=\"195\" x2=\"540\" y2=\"195\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"140\" y=\"217\">-4</text><text x=\"220\" y=\"217\">-2</text><text x=\"380\" y=\"217\">2</text><text x=\"460\" y=\"217\">4</text><text x=\"284\" y=\"281\">-4</text><text x=\"284\" y=\"241\">-2</text><text x=\"284\" y=\"161\">2</text><text x=\"284\" y=\"121\">4</text><text x=\"284\" y=\"81\">6</text><text x=\"284\" y=\"41\">8</text></g><g clip-path=\"url(#leclip)\" stroke-linecap=\"round\"><line x1=\"60\" y1=\"295\" x2=\"540\" y2=\"55\" stroke=\"#2E86AB\" stroke-width=\"5\"/><line x1=\"60\" y1=\"{315 - ((c - 6*m) - (-6))*20.0000}\" x2=\"540\" y2=\"{315 - ((c + 6*m) - (-6))*20.0000}\" stroke=\"#E96E24\" stroke-width=\"5\" stroke-dasharray=\"{(1-I)*14} {(1-I)*10}\"/></g><circle cx=\"{60 + ((X) - (-6))*40.0000}\" cy=\"{315 - ((Y) - (-6))*20.0000}\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"3\" opacity=\"{I}\"/><text x=\"560\" y=\"46\" font-size=\"22\" font-weight=\"800\" fill=\"#2E86AB\">Blue: y = x + 1</text><text x=\"560\" y=\"86\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Orange: slope {m}, c = {c}</text><g font-size=\"24\" font-weight=\"800\"><text x=\"560\" y=\"150\" fill=\"#2FA86A\" opacity=\"{I}\">Intersecting</text><text x=\"560\" y=\"150\" fill=\"#CC3054\" opacity=\"{P}\">Parallel</text><text x=\"560\" y=\"150\" fill=\"#631654\" opacity=\"{C}\">Coincident</text></g><g font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\"><text x=\"560\" y=\"186\" opacity=\"{I}\">one solution</text><text x=\"560\" y=\"186\" opacity=\"{P}\">no solution</text><text x=\"560\" y=\"186\" opacity=\"{C}\">infinitely many</text><text x=\"560\" y=\"230\" opacity=\"{I}\">x = {X:2}</text><text x=\"560\" y=\"262\" opacity=\"{I}\">y = {Y:2}</text></g></svg>",
+        "solution": {
+          "title": "Compare the lines",
+          "lines": [
+            "Slopes: 1 and {m}",
+            "Intercepts: 1 and {c}",
+            "Different slopes → they meet once. Same slope → parallel or the same line."
+          ],
+          "note": "For a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0: if a₁/a₂ ≠ b₁/b₂ the lines intersect."
+        },
+        "predict": [
+          {
+            "text": "The orange line gets the same slope as the blue line, but a different intercept. How many solutions?",
+            "set": {
+              "m": -2,
+              "c": 6
+            },
+            "then": {
+              "m": 1,
+              "c": 4
+            },
+            "options": ["None: the lines are parallel", "Exactly one", "Infinitely many"],
+            "answer": 0,
+            "explain": "Lines with the same slope never meet unless they are the same line. The pair is inconsistent."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the lines meet at (2, 3).",
+            "outputs": [
+              {
+                "id": "X",
+                "equals": 2,
+                "tol": 0.001
+              },
+              {
+                "id": "Y",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "say": "(2, 3) lies on both lines, so x = 2, y = 3 solves the pair."
+          },
+          {
+            "text": "Make the lines parallel: no solution.",
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 1
+              }
+            ],
+            "say": "Parallel lines never meet. The pair is inconsistent."
+          },
+          {
+            "text": "Put the orange line exactly on the blue one.",
+            "outputs": [
+              {
+                "id": "C",
+                "equals": 1
+              }
+            ],
+            "say": "Coincident lines: every point is a solution. The pair is dependent."
+          }
+        ],
+        "doneText": "Meet once, never, or everywhere!"
+      }
+    },
+    {
+      "label": "Substitution",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps in order to solve x + y = 7 and x − y = 1.",
+        "intro": "Substitution: make one variable the subject, then put it into the other equation.",
+        "items": [
+          {
+            "text": "From x − y = 1, write x = 1 + y",
+            "say": "Make x the subject of the second equation."
+          },
+          {
+            "text": "Substitute: (1 + y) + y = 7",
+            "say": "Put 1 + y in place of x in the first equation."
+          },
+          {
+            "text": "Simplify: 2y = 6, so y = 3",
+            "say": "Now there is only one unknown."
+          },
+          {
+            "text": "Back-substitute: x = 1 + 3 = 4",
+            "say": "Use y = 3 to find x."
+          },
+          {
+            "text": "Check: 4 + 3 = 7 and 4 − 3 = 1",
+            "say": "Both equations work, so x = 4, y = 3."
+          }
+        ],
+        "hintWrong": "First make x the subject, then substitute, solve for y, find x and check.",
+        "doneText": "Solved by substitution!"
+      }
+    },
+    {
+      "label": "How many solutions?",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each pair of equations onto what its lines do.",
+        "intro": "Compare the ratios a₁/a₂, b₁/b₂ and c₁/c₂.",
+        "pairs": [
+          [
+            {
+              "text": "x + y = 5 and x − y = 1"
+            },
+            {
+              "text": "Intersecting: one solution"
+            },
+            "1/1 ≠ 1/(−1), so the lines cross once, at (3, 2)."
+          ],
+          [
+            {
+              "text": "x + 2y = 4 and 2x + 4y = 12"
+            },
+            {
+              "text": "Parallel: no solution"
+            },
+            "1/2 = 2/4 but 4/12 is different, so the lines never meet."
+          ],
+          [
+            {
+              "text": "x + y = 5 and 2x + 2y = 10"
+            },
+            {
+              "text": "Coincident: infinitely many"
+            },
+            "Every ratio is 1/2. The second equation is just the first one doubled."
+          ],
+          [
+            {
+              "text": "a₁/a₂ ≠ b₁/b₂"
+            },
+            {
+              "text": "Consistent, unique solution"
+            },
+            "Different slopes always cross once."
+          ],
+          [
+            {
+              "text": "a₁/a₂ = b₁/b₂ ≠ c₁/c₂"
+            },
+            {
+              "text": "Inconsistent"
+            },
+            "Same slope, different lines: no common point."
+          ]
+        ],
+        "doneText": "You can tell from the ratios!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Solve 2x + y = 8 and x − y = 1.",
+            "options": ["x = 3, y = 2", "x = 2, y = 4", "x = 4, y = 0", "x = 1, y = 6"],
+            "answer": 0,
+            "explain": "Add the equations: 3x = 9, so x = 3, and then y = 8 − 6 = 2."
+          },
+          {
+            "q": "The lines 3x − y = 2 and 6x − 2y = 9 are…",
+            "options": ["Parallel", "Intersecting", "Coincident", "Perpendicular"],
+            "answer": 0,
+            "explain": "3/6 = −1/−2 = 1/2, but 2/9 is different: parallel, so no solution."
+          },
+          {
+            "q": "5 pencils and 7 pens cost ₹50, and 7 pencils and 5 pens cost ₹46. Which pair of equations fits (x = pencil, y = pen)?",
+            "options": [
+              "5x + 7y = 50, 7x + 5y = 46",
+              "5x + 7x = 50, 7y + 5y = 46",
+              "x + y = 96",
+              "7x + 5y = 50, 5x + 7y = 46"
+            ],
+            "answer": 0,
+            "explain": "Each equation adds up the cost of one purchase."
+          },
+          {
+            "q": "In elimination, we first…",
+            "options": [
+              "Make the coefficients of one variable equal, then add or subtract",
+              "Draw both graphs",
+              "Divide both equations by x",
+              "Square both equations"
+            ],
+            "answer": 0,
+            "explain": "Equal coefficients let one variable cancel when we add or subtract the equations."
+          },
+          {
+            "type": "truefalse",
+            "q": "A pair of linear equations can have exactly two solutions.",
+            "answer": false,
+            "explain": "Two straight lines meet at no point, one point, or every point. Never exactly two."
+          },
+          {
+            "type": "assertion",
+            "assertion": "x + y = 4 and 2x + 2y = 8 have infinitely many solutions.",
+            "reason": "The two equations describe the same line.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: every point of the line solves both."
+          },
+          {
+            "q": "For what value of k are 2x + 3y = 5 and 4x + ky = 10 coincident?",
+            "options": ["6", "3", "5", "1.5"],
+            "answer": 0,
+            "explain": "All ratios must be equal: 2/4 = 3/k = 5/10 = 1/2, so k = 6."
+          }
+        ]
+      }
+    }
+  ]
+}
