@@ -1,0 +1,340 @@
+{
+  "id": "c10-science-metals-journey",
+  "level": "class-10",
+  "subject": "science",
+  "title": "From ore to metal",
+  "icon": "⛏️",
+  "topic": "Guided journey: mining, concentration, roasting, reduction and refining",
+  "concept": "science.chemistry.metallurgy",
+  "status": "draft",
+  "template": "guided-journey",
+  "instruction": "Press Play and follow a lump of zinc ore until it becomes pure metal.",
+  "intro": "Ore comes out of the ground mixed with rock. How do we get pure metal from it?",
+  "baseMap": {
+    "svg": "metals.svg",
+    "aspect": 1.6,
+    "bg": "#FBF7FA",
+    "note": "Diagram · not to scale"
+  },
+  "layers": [
+    {
+      "id": "labels",
+      "name": "Labels",
+      "on": true
+    }
+  ],
+  "journeys": [
+    {
+      "id": "extraction",
+      "title": {
+        "en": "Ore to pure metal",
+        "hi": "अयस्क से शुद्ध धातु",
+        "te": "ఖనిజం నుంచి శుద్ధ లోహం"
+      },
+      "short": "Extraction",
+      "color": "#E96E24",
+      "goal": "Follow the ore through every step to pure metal.",
+      "intro": "Zinc is in the middle of the activity series. Press Play.",
+      "overview": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "steps": [
+        {
+          "short": "Ore",
+          "title": {
+            "en": "Ore from the mine",
+            "hi": "खदान से अयस्क",
+            "te": "గని నుంచి ఖనిజం"
+          },
+          "camera": {
+            "x": 17,
+            "y": 60.8,
+            "zoom": 2.2
+          },
+          "path": {
+            "points": [
+              [11, 70.4],
+              [20.5, 70.4]
+            ],
+            "color": "#9A6A3A",
+            "width": 8,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 6.6,
+              "y": 74.56,
+              "label": "Ore",
+              "kind": "point",
+              "major": true,
+              "side": "left",
+              "text": "An ore is a mineral from which a metal can be obtained profitably."
+            }
+          ],
+          "narration": {
+            "en": "Metals are found in the earth's crust as minerals. A mineral from which a metal can be obtained profitably is called an ore. Ores come out mixed with soil, sand and rock, called gangue.",
+            "hi": "धातुएँ पृथ्वी की पर्पटी में खनिजों के रूप में मिलती हैं। जिस खनिज से धातु लाभ के साथ निकाली जा सके, उसे अयस्क कहते हैं। अयस्क मिट्टी, रेत और चट्टान के साथ मिले होते हैं, जिन्हें गैंग कहते हैं।",
+            "te": "లోహాలు భూపటలంలో ఖనిజాలుగా లభిస్తాయి. లాభదాయకంగా లోహాన్ని తీయగలిగే ఖనిజాన్ని ధాతువు అంటారు. ధాతువులు మట్టి, ఇసుక, రాళ్లతో కలిసి వస్తాయి, వీటిని గాంగ్ అంటారు."
+          },
+          "facts": ["Mineral: a naturally occurring compound of a metal", "Gangue: the unwanted earth and rock"]
+        },
+        {
+          "short": "Concentrate",
+          "title": {
+            "en": "Removing the gangue",
+            "hi": "गैंग हटाना",
+            "te": "గాంగ్‌ను తొలగించడం"
+          },
+          "camera": {
+            "x": 30,
+            "y": 60.8,
+            "zoom": 2.2
+          },
+          "path": {
+            "points": [
+              [20.5, 70.4],
+              [40, 70.4]
+            ],
+            "color": "#3F8FC4",
+            "width": 8,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 30,
+              "y": 57.92,
+              "label": "Concentration",
+              "kind": "lab",
+              "major": true,
+              "side": "top",
+              "text": "Separating the ore from the gangue, using differences in their properties."
+            }
+          ],
+          "narration": {
+            "en": "First the gangue is removed. This is called concentration, or enrichment, of the ore. The methods use differences between the ore and the gangue. Sulphide ores, for example, can be separated by froth flotation.",
+            "hi": "पहले गैंग को हटाया जाता है। इसे अयस्क का सांद्रण कहते हैं। इसकी विधियाँ अयस्क और गैंग के गुणों के अंतर पर आधारित होती हैं। उदाहरण के लिए, सल्फाइड अयस्क फेन प्लवन से अलग किए जा सकते हैं।",
+            "te": "మొదట గాంగ్‌ను తొలగిస్తారు. దీన్ని ధాతువు సాంద్రీకరణ అంటారు. ఈ పద్ధతులు ధాతువు, గాంగ్ లక్షణాల మధ్య తేడాలపై ఆధారపడతాయి. ఉదాహరణకు, సల్ఫైడ్ ధాతువులను ఫ్రాత్ ఫ్లోటేషన్ ద్వారా వేరు చేయవచ్చు."
+          },
+          "facts": ["Concentration = enrichment of the ore", "Froth flotation: used for sulphide ores"]
+        },
+        {
+          "short": "Heat",
+          "title": {
+            "en": "Roasting and calcination",
+            "hi": "भर्जन और निस्तापन",
+            "te": "భర్జనం, భస్మీకరణం"
+          },
+          "camera": {
+            "x": 50,
+            "y": 57.6,
+            "zoom": 2.2
+          },
+          "path": {
+            "points": [
+              [40, 70.4],
+              [59.5, 70.4]
+            ],
+            "color": "#E96E24",
+            "width": 8,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 45.4,
+              "y": 56.64,
+              "label": "Roasting",
+              "kind": "point",
+              "major": true,
+              "side": "left",
+              "text": "Heating a sulphide ore strongly in excess air: 2ZnS + 3O₂ → 2ZnO + 2SO₂."
+            },
+            {
+              "x": 54.6,
+              "y": 56.64,
+              "label": "Calcination",
+              "kind": "point",
+              "major": true,
+              "side": "right",
+              "text": "Heating a carbonate ore strongly in limited air: ZnCO₃ → ZnO + CO₂."
+            }
+          ],
+          "narration": {
+            "en": "Metals in the middle of the activity series, like zinc, are easier to get from oxides. So a sulphide ore is heated strongly in plenty of air: this is roasting. A carbonate ore is heated strongly in limited air: this is calcination. Both give zinc oxide.",
+            "hi": "सक्रियता श्रेणी के बीच की धातुएँ, जैसे ज़िंक, ऑक्साइड से आसानी से मिलती हैं। इसलिए सल्फाइड अयस्क को अधिक हवा में तेज़ गरम किया जाता है: यह भर्जन है। कार्बोनेट अयस्क को सीमित हवा में तेज़ गरम किया जाता है: यह निस्तापन है। दोनों से ज़िंक ऑक्साइड बनता है।",
+            "te": "చర్యాశీలత శ్రేణి మధ్యలో ఉండే జింక్ వంటి లోహాలను ఆక్సైడ్ల నుంచి తేలికగా పొందవచ్చు. కాబట్టి సల్ఫైడ్ ధాతువును ఎక్కువ గాలిలో బాగా వేడిచేస్తారు: ఇది భర్జనం. కార్బొనేట్ ధాతువును పరిమిత గాలిలో బాగా వేడిచేస్తారు: ఇది భస్మీకరణం. రెండింటి నుంచీ జింక్ ఆక్సైడ్ వస్తుంది."
+          },
+          "facts": ["Roasting: 2ZnS + 3O₂ → 2ZnO + 2SO₂", "Calcination: ZnCO₃ → ZnO + CO₂"],
+          "sfx": "fire"
+        },
+        {
+          "short": "Reduce",
+          "title": {
+            "en": "Reduction with carbon",
+            "hi": "कार्बन से अपचयन",
+            "te": "కార్బన్‌తో క్షయకరణం"
+          },
+          "camera": {
+            "x": 69,
+            "y": 54.4,
+            "zoom": 2
+          },
+          "path": {
+            "points": [
+              [59.5, 70.4],
+              [78.5, 70.4]
+            ],
+            "color": "#631654",
+            "width": 8,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 69,
+              "y": 40,
+              "label": "Carbon (coke)",
+              "kind": "point",
+              "major": true,
+              "side": "top",
+              "text": "Carbon takes the oxygen away from the metal oxide: ZnO + C → Zn + CO."
+            }
+          ],
+          "narration": {
+            "en": "The metal oxide is then reduced, usually by heating it with carbon in the form of coke. Carbon takes away the oxygen and leaves the metal behind.",
+            "hi": "फिर धातु ऑक्साइड का अपचयन किया जाता है, अक्सर उसे कोक के रूप में कार्बन के साथ गरम करके। कार्बन ऑक्सीजन ले लेता है और धातु पीछे रह जाती है।",
+            "te": "తర్వాత లోహ ఆక్సైడ్‌ను క్షయకరణం చేస్తారు, సాధారణంగా కోక్ రూపంలోని కార్బన్‌తో కలిపి వేడిచేసి. కార్బన్ ఆక్సిజన్‌ను తీసుకుపోతుంది, లోహం మిగులుతుంది."
+          },
+          "facts": [
+            "ZnO + C → Zn + CO",
+            "Very reactive metals (Na, Mg, Al) come from electrolysis of their molten compounds"
+          ]
+        },
+        {
+          "short": "Refine",
+          "title": {
+            "en": "Electrolytic refining",
+            "hi": "विद्युत अपघटनी शोधन",
+            "te": "విద్యుద్విశ్లేషణ శుద్ధి"
+          },
+          "camera": {
+            "x": 88,
+            "y": 59.2,
+            "zoom": 2.2
+          },
+          "path": {
+            "points": [
+              [78.5, 70.4],
+              [84.3, 70.4],
+              [84.3, 60.8]
+            ],
+            "color": "#B87333",
+            "width": 8,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 84.3,
+              "y": 72,
+              "label": "Anode: impure copper",
+              "kind": "point",
+              "side": "left",
+              "text": "A thick block of impure metal is the anode. Impurities settle below it as anode mud."
+            },
+            {
+              "x": 91.5,
+              "y": 72,
+              "label": "Cathode: pure copper",
+              "kind": "star",
+              "major": true,
+              "side": "right",
+              "text": "A thin strip of pure metal is the cathode. Pure metal builds up on it."
+            }
+          ],
+          "narration": {
+            "en": "Metal from the furnace still has impurities, so it is refined by electrolysis. For copper, impure copper is the anode, a thin strip of pure copper is the cathode, and acidified copper sulphate solution is the electrolyte. Pure copper builds up on the cathode.",
+            "hi": "भट्टी से निकली धातु में अब भी अशुद्धियाँ होती हैं, इसलिए उसका शोधन विद्युत अपघटन से किया जाता है। ताँबे के लिए अशुद्ध ताँबा एनोड होता है, शुद्ध ताँबे की पतली पट्टी कैथोड होती है, और अम्लीय कॉपर सल्फेट का घोल विद्युत अपघट्य होता है। शुद्ध ताँबा कैथोड पर जमा होता है।",
+            "te": "కొలిమి నుంచి వచ్చిన లోహంలో ఇంకా మలినాలు ఉంటాయి, కాబట్టి దాన్ని విద్యుద్విశ్లేషణ ద్వారా శుద్ధి చేస్తారు. రాగికి, అశుద్ధ రాగి ఆనోడ్‌గా, శుద్ధ రాగి పలుచని పట్టీ కాథోడ్‌గా, ఆమ్లీకృత కాపర్ సల్ఫేట్ ద్రావణం విద్యుద్విశ్లేష్యంగా ఉంటాయి. శుద్ధ రాగి కాథోడ్ మీద పేరుకుంటుంది."
+          },
+          "facts": [
+            "Anode: impure metal; cathode: pure metal",
+            "Soluble impurities stay in solution; insoluble ones fall as anode mud"
+          ],
+          "sfx": "electric"
+        },
+        {
+          "short": "Reactivity",
+          "title": {
+            "en": "Reactivity decides the method",
+            "hi": "सक्रियता से विधि तय होती है",
+            "te": "చర్యాశీలతే పద్ధతిని నిర్ణయిస్తుంది"
+          },
+          "camera": {
+            "x": 50,
+            "y": 18,
+            "zoom": 1.8
+          },
+          "path": {
+            "points": [
+              [12, 14.72],
+              [91.4, 14.72]
+            ],
+            "color": "#2FA86A",
+            "width": 6,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 27.4,
+              "y": 9.6,
+              "label": "Electrolysis",
+              "kind": "point",
+              "side": "bottom",
+              "text": "K, Na, Ca, Mg, Al: electrolysis of molten compounds."
+            },
+            {
+              "x": 54.8,
+              "y": 9.6,
+              "label": "Carbon",
+              "kind": "point",
+              "major": true,
+              "side": "bottom",
+              "text": "Zn, Fe, Pb, Cu: roast or calcine, then reduce with carbon."
+            },
+            {
+              "x": 82.2,
+              "y": 9.6,
+              "label": "Heat alone",
+              "kind": "point",
+              "side": "bottom",
+              "text": "Hg: cinnabar (HgS) gives mercury on heating in air. Gold and silver are often found free."
+            }
+          ],
+          "narration": {
+            "en": "The activity series decides the method. The most reactive metals are obtained by electrolysis. Middle ones are reduced with carbon. Low ones need only heat: mercury comes from cinnabar, mercury sulphide, just by heating it in air. Gold and silver are often found free.",
+            "hi": "सक्रियता श्रेणी विधि तय करती है। सबसे सक्रिय धातुएँ विद्युत अपघटन से मिलती हैं। बीच वाली धातुओं का कार्बन से अपचयन होता है। कम सक्रिय धातुओं को केवल गरम करना पड़ता है: पारा सिनेबार, यानी मर्करी सल्फाइड, को हवा में गरम करके ही मिल जाता है। सोना और चाँदी अक्सर मुक्त अवस्था में मिलते हैं।",
+            "te": "చర్యాశీలత శ్రేణే పద్ధతిని నిర్ణయిస్తుంది. అత్యంత చర్యాశీల లోహాలను విద్యుద్విశ్లేషణతో పొందుతారు. మధ్యలోని వాటిని కార్బన్‌తో క్షయకరణం చేస్తారు. తక్కువ చర్యాశీలత ఉన్నవాటికి వేడి చాలు: పాదరసాన్ని సిన్నబార్, అంటే మెర్క్యూరీ సల్ఫైడ్, ను గాలిలో వేడిచేస్తేనే పొందవచ్చు. బంగారం, వెండి తరచుగా స్వేచ్ఛా స్థితిలో దొరుకుతాయి."
+          },
+          "facts": ["High: electrolysis · Middle: carbon · Low: heat alone"]
+        }
+      ],
+      "check": {
+        "q": "Heating a carbonate ore strongly in limited air is called…",
+        "options": ["Roasting", "Calcination", "Reduction", "Refining"],
+        "answer": 1,
+        "explain": "Calcination: strong heating in limited air, e.g. ZnCO₃ → ZnO + CO₂. Roasting uses excess air, for sulphide ores."
+      }
+    }
+  ],
+  "doneText": "From ore to pure metal: done!",
+  "sources": [
+    {
+      "title": "Britannica: Zinc processing (roasting, reduction)",
+      "url": "https://www.britannica.com/technology/zinc-processing"
+    },
+    {
+      "title": "Britannica: Copper processing (electrolytic refining)",
+      "url": "https://www.britannica.com/technology/copper-processing"
+    }
+  ]
+}

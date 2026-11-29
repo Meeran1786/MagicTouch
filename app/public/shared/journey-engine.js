@@ -233,6 +233,7 @@ function create(host, opt) {
         const d = smoothD(r.points.map(pt), true, r.smooth === false ? 0 : 0.35);
         const g = svg("g", { class: "jr-region" }, gRegions);
         b.region = svg("path", { d: d, fill: r.color || "#F3A328", class: "jr-region-fill" }, g);
+        b.region.style.fill = r.color || "#F3A328"; // inline, so the ".jr-ink path { fill: none }" rule cannot hide it
         b.edge = svg("path", { d: d, stroke: r.color || "#F3A328", class: "jr-region-edge" }, g);
         b.regionG = g;
         b.edgeLen = b.edge.getTotalLength ? b.edge.getTotalLength() : 0;

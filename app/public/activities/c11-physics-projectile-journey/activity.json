@@ -1,0 +1,416 @@
+{
+  "id": "c11-physics-projectile-journey",
+  "level": "inter-1",
+  "subject": "science",
+  "title": "Projectile motion",
+  "icon": "🏏",
+  "topic": "Guided journey: a thrown ball, second by second",
+  "concept": "science.physics.projectile-motion",
+  "status": "draft",
+  "template": "guided-journey",
+  "instruction": "Press Play and follow the ball from the throw to the landing.",
+  "intro": "A ball thrown at 20 m/s. How high, how far, how long? Press Play.",
+  "baseMap": {
+    "svg": "projectile.svg",
+    "aspect": 1.6,
+    "bg": "#EEF6FB",
+    "note": "No air resistance · g = 9.8 m/s²"
+  },
+  "layers": [
+    {
+      "id": "labels",
+      "name": "Labels",
+      "on": true
+    }
+  ],
+  "journeys": [
+    {
+      "id": "projectile",
+      "title": {
+        "en": "A ball's flight",
+        "hi": "गेंद की उड़ान",
+        "te": "బంతి ప్రయాణం"
+      },
+      "short": "Projectile",
+      "color": "#CC2430",
+      "goal": "Find the height, time and range of the throw.",
+      "intro": "Thrown at 20 m/s, 45° above the ground. Press Play.",
+      "overview": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "steps": [
+        {
+          "short": "Throw",
+          "title": {
+            "en": "The throw",
+            "hi": "फेंकना",
+            "te": "విసరడం"
+          },
+          "camera": {
+            "x": 22,
+            "y": 75.2,
+            "zoom": 2.2
+          },
+          "path": {
+            "points": [
+              [11, 89.6],
+              [18.98, 76.83]
+            ],
+            "color": "#631654",
+            "width": 7,
+            "smooth": false,
+            "flow": false
+          },
+          "pins": [
+            {
+              "x": 11,
+              "y": 87.68,
+              "label": "Start",
+              "kind": "point",
+              "major": true,
+              "side": "right",
+              "text": "Thrown at 20 m/s, at 45° to the ground."
+            }
+          ],
+          "narration": {
+            "en": "A ball is thrown at 20 metres per second, at 45 degrees to the ground. Its velocity has two parts: about 14.1 metres per second across, and 14.1 metres per second upward.",
+            "hi": "एक गेंद 20 मीटर प्रति सेकंड की चाल से, ज़मीन से 45 डिग्री पर फेंकी जाती है। इसके वेग के दो भाग हैं: लगभग 14.1 मीटर प्रति सेकंड आगे की ओर, और 14.1 मीटर प्रति सेकंड ऊपर की ओर।",
+            "te": "ఒక బంతిని సెకనుకు 20 మీటర్ల వేగంతో, నేలతో 45 డిగ్రీల కోణంలో విసురుతాం. దాని వేగానికి రెండు భాగాలు: ముందుకు సెకనుకు సుమారు 14.1 మీటర్లు, పైకి సెకనుకు 14.1 మీటర్లు."
+          },
+          "facts": ["uₓ = u cos θ ≈ 14.1 m/s", "uᵧ = u sin θ ≈ 14.1 m/s"],
+          "stat": {
+            "k": "Time t",
+            "v": 0,
+            "unit": "s"
+          }
+        },
+        {
+          "short": "Rising",
+          "title": {
+            "en": "Rising, slowing down",
+            "hi": "ऊपर जाती, धीमी होती",
+            "te": "పైకి వెళ్తూ, నెమ్మదిస్తూ"
+          },
+          "camera": {
+            "x": 26,
+            "y": 67.2,
+            "zoom": 1.6
+          },
+          "path": {
+            "points": [
+              [11, 89.6],
+              [13.69, 85.45],
+              [16.37, 81.6],
+              [19.06, 78.04],
+              [21.75, 74.79],
+              [24.44, 71.83],
+              [27.12, 69.17],
+              [29.81, 66.8],
+              [32.5, 64.74],
+              [35.18, 62.97],
+              [37.87, 61.5]
+            ],
+            "color": "#CC2430",
+            "width": 6
+          },
+          "pins": [
+            {
+              "x": 37.87,
+              "y": 61.5,
+              "label": "1 s",
+              "kind": "point",
+              "side": "top",
+              "text": "After 1 second the ball is about 9.2 m high."
+            }
+          ],
+          "narration": {
+            "en": "Gravity pulls the ball down, taking away 9.8 metres per second of upward speed every second. The upward speed shrinks, but the speed across stays the same, because nothing pushes sideways.",
+            "hi": "गुरुत्व गेंद को नीचे खींचता है, और हर सेकंड ऊपर की चाल से 9.8 मीटर प्रति सेकंड घटा देता है। ऊपर की चाल घटती है, पर आगे की चाल वही रहती है, क्योंकि बगल से कोई धक्का नहीं है।",
+            "te": "గురుత్వాకర్షణ బంతిని కిందికి లాగుతుంది, ప్రతి సెకనుకు పైకి వేగంలో సెకనుకు 9.8 మీటర్లు తగ్గిస్తుంది. పైకి వేగం తగ్గుతుంది, కానీ ముందుకు వేగం మారదు, ఎందుకంటే పక్కనుంచి ఏ బలమూ లేదు."
+          },
+          "facts": ["Vertical: vᵧ = uᵧ − g t", "Horizontal: vₓ stays 14.1 m/s"],
+          "stat": {
+            "k": "Time t",
+            "v": 1,
+            "unit": "s"
+          }
+        },
+        {
+          "short": "Top",
+          "title": {
+            "en": "The highest point",
+            "hi": "सबसे ऊँचा बिंदु",
+            "te": "అత్యున్నత బిందువు"
+          },
+          "camera": {
+            "x": 49.78,
+            "y": 68.18,
+            "zoom": 1.6
+          },
+          "path": {
+            "points": [
+              [37.87, 61.5],
+              [39.85, 60.61],
+              [41.84, 59.88],
+              [43.82, 59.31],
+              [45.81, 58.9],
+              [47.79, 58.66],
+              [49.78, 58.58]
+            ],
+            "color": "#CC2430",
+            "width": 6
+          },
+          "pins": [
+            {
+              "x": 49.78,
+              "y": 58.58,
+              "label": "Top: 10.2 m",
+              "kind": "star",
+              "major": true,
+              "side": "top",
+              "text": "At the top the ball moves only sideways, at 14.1 m/s."
+            }
+          ],
+          "narration": {
+            "en": "At the top, after about 1.44 seconds, the upward speed is zero. The ball is about 10.2 metres high, still moving across at 14.1 metres per second.",
+            "hi": "सबसे ऊपर, लगभग 1.44 सेकंड बाद, ऊपर की चाल शून्य हो जाती है। गेंद लगभग 10.2 मीटर ऊँचाई पर है, और अब भी 14.1 मीटर प्रति सेकंड से आगे बढ़ रही है।",
+            "te": "పైకొనలో, సుమారు 1.44 సెకన్ల తర్వాత, పైకి వేగం సున్నా అవుతుంది. బంతి సుమారు 10.2 మీటర్ల ఎత్తులో ఉంటుంది, ఇంకా సెకనుకు 14.1 మీటర్ల వేగంతో ముందుకు వెళ్తూనే ఉంటుంది."
+          },
+          "facts": ["H = u² sin²θ / 2g ≈ 10.2 m", "Time to the top = u sin θ / g ≈ 1.44 s"],
+          "stat": {
+            "k": "Height H",
+            "v": 10.2,
+            "unit": "m"
+          }
+        },
+        {
+          "short": "Falling",
+          "title": {
+            "en": "Falling, speeding up",
+            "hi": "गिरती, तेज़ होती",
+            "te": "కిందికి పడుతూ, వేగం పెంచుకుంటూ"
+          },
+          "camera": {
+            "x": 64,
+            "y": 73.6,
+            "zoom": 1.4
+          },
+          "path": {
+            "points": [
+              [49.78, 58.58],
+              [53.65, 58.89],
+              [57.53, 59.82],
+              [61.41, 61.37],
+              [65.29, 63.54],
+              [69.16, 66.33],
+              [73.04, 69.75],
+              [76.92, 73.78],
+              [80.8, 78.43],
+              [84.67, 83.71],
+              [88.55, 89.6]
+            ],
+            "color": "#CC2430",
+            "width": 6
+          },
+          "pins": [
+            {
+              "x": 88.55,
+              "y": 88,
+              "label": "Lands",
+              "kind": "point",
+              "major": true,
+              "side": "top",
+              "text": "The ball lands after about 2.89 seconds."
+            }
+          ],
+          "narration": {
+            "en": "Now the ball falls, speeding up on the way down. Its path is a parabola, the same shape on both sides of the top. It lands after about 2.9 seconds.",
+            "hi": "अब गेंद गिरती है, और नीचे आते हुए तेज़ होती जाती है। इसका पथ एक परवलय है, जो सबसे ऊँचे बिंदु के दोनों ओर एक जैसा है। यह लगभग 2.9 सेकंड बाद ज़मीन पर गिरती है।",
+            "te": "ఇప్పుడు బంతి కిందికి పడుతుంది, కిందికి వస్తూ వేగం పెంచుకుంటుంది. దాని మార్గం ఒక పరావలయం, పైకొనకు రెండు వైపులా ఒకేలా ఉంటుంది. సుమారు 2.9 సెకన్ల తర్వాత నేలను తాకుతుంది."
+          },
+          "facts": ["Time of flight T = 2u sin θ / g ≈ 2.89 s", "Path: a parabola"],
+          "stat": {
+            "k": "Time of flight T",
+            "v": 2.89,
+            "unit": "s"
+          }
+        },
+        {
+          "short": "Range",
+          "title": {
+            "en": "How far: the range",
+            "hi": "कितनी दूर: परास",
+            "te": "ఎంత దూరం: వ్యాప్తి"
+          },
+          "camera": {
+            "x": 50,
+            "y": 62,
+            "zoom": 1.2
+          },
+          "path": {
+            "points": [
+              [11, 88.99],
+              [88.55, 88.99]
+            ],
+            "color": "#2FA86A",
+            "width": 6,
+            "style": "route",
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 49.78,
+              "y": 88.32,
+              "label": "Range 40.8 m",
+              "kind": "star",
+              "major": true,
+              "side": "top",
+              "text": "R = u² sin 2θ / g = 400 ÷ 9.8 ≈ 40.8 m."
+            }
+          ],
+          "narration": {
+            "en": "It lands about 40.8 metres away. That distance is the range: R equals u squared times sine 2 theta, divided by g.",
+            "hi": "यह लगभग 40.8 मीटर दूर गिरती है। यह दूरी परास है: R बराबर u का वर्ग गुणा sin 2θ, भाग g।",
+            "te": "ఇది సుమారు 40.8 మీటర్ల దూరంలో పడుతుంది. ఈ దూరమే వ్యాప్తి: R = u వర్గం × sin 2θ ÷ g."
+          },
+          "facts": ["R = u² sin 2θ / g", "400 × 1 ÷ 9.8 ≈ 40.8 m"],
+          "stat": {
+            "k": "Range R",
+            "v": 40.8,
+            "unit": "m"
+          }
+        },
+        {
+          "short": "60°",
+          "title": {
+            "en": "Thrown at 60°",
+            "hi": "60° पर फेंकी गई",
+            "te": "60° వద్ద విసిరితే"
+          },
+          "camera": {
+            "x": 45,
+            "y": 55,
+            "zoom": 1.05
+          },
+          "path": {
+            "points": [
+              [11, 89.6],
+              [14.73, 79.83],
+              [18.46, 71.22],
+              [22.19, 63.75],
+              [25.92, 57.43],
+              [29.66, 52.26],
+              [33.39, 48.24],
+              [37.12, 45.37],
+              [40.85, 43.64],
+              [44.58, 43.07],
+              [48.31, 43.64],
+              [52.04, 45.37],
+              [55.77, 48.24],
+              [59.51, 52.26],
+              [63.24, 57.43],
+              [66.97, 63.75],
+              [70.7, 71.22],
+              [74.43, 79.83],
+              [78.16, 89.6]
+            ],
+            "color": "#3F66C9",
+            "width": 5
+          },
+          "pins": [
+            {
+              "x": 44.58,
+              "y": 43.06,
+              "label": "Top: 15.3 m",
+              "kind": "point",
+              "side": "top",
+              "text": "At 60° the ball rises to about 15.3 m but lands at about 35.3 m."
+            }
+          ],
+          "narration": {
+            "en": "Throw it at 60 degrees instead, at the same speed. It goes higher, about 15.3 metres, but lands closer, at about 35.3 metres.",
+            "hi": "अब उसी चाल से 60 डिग्री पर फेंकिए। यह ज़्यादा ऊँची जाती है, लगभग 15.3 मीटर, पर पास गिरती है, लगभग 35.3 मीटर पर।",
+            "te": "ఇప్పుడు అదే వేగంతో 60 డిగ్రీల వద్ద విసరండి. ఇది ఇంకా ఎత్తుకు, సుమారు 15.3 మీటర్లు వెళ్తుంది, కానీ దగ్గరగా, సుమారు 35.3 మీటర్ల వద్ద పడుతుంది."
+          },
+          "facts": ["At 60°: H ≈ 15.3 m, R ≈ 35.3 m"],
+          "stat": {
+            "k": "Range R",
+            "v": 35.3,
+            "unit": "m"
+          }
+        },
+        {
+          "short": "30°",
+          "title": {
+            "en": "Thrown at 30°",
+            "hi": "30° पर फेंकी गई",
+            "te": "30° వద్ద విసిరితే"
+          },
+          "camera": {
+            "x": 45,
+            "y": 62,
+            "zoom": 1.15
+          },
+          "path": {
+            "points": [
+              [11, 89.6],
+              [15.8, 85.49],
+              [20.59, 82],
+              [25.39, 79.15],
+              [30.19, 76.94],
+              [34.99, 75.36],
+              [39.78, 74.41],
+              [44.58, 74.09],
+              [49.38, 74.41],
+              [54.18, 75.36],
+              [58.97, 76.94],
+              [63.77, 79.15],
+              [68.57, 82],
+              [73.36, 85.49],
+              [78.16, 89.6]
+            ],
+            "color": "#E96E24",
+            "width": 5
+          },
+          "pins": [
+            {
+              "x": 77.76,
+              "y": 84.8,
+              "label": "Same range",
+              "kind": "star",
+              "major": true,
+              "side": "top",
+              "text": "30° and 60° add up to 90°, so they give the same range."
+            }
+          ],
+          "narration": {
+            "en": "At 30 degrees it stays low, about 5.1 metres, but lands at the same 35.3 metres. Angles that add up to 90 degrees give the same range, and 45 degrees gives the longest range of all.",
+            "hi": "30 डिग्री पर यह नीची रहती है, लगभग 5.1 मीटर, पर उसी 35.3 मीटर पर गिरती है। जिन कोणों का योग 90 डिग्री हो, उनका परास बराबर होता है, और 45 डिग्री पर परास सबसे ज़्यादा होता है।",
+            "te": "30 డిగ్రీల వద్ద ఇది తక్కువ ఎత్తులో, సుమారు 5.1 మీటర్లు ఉంటుంది, కానీ అదే 35.3 మీటర్ల వద్ద పడుతుంది. మొత్తం 90 డిగ్రీలయ్యే కోణాలకు వ్యాప్తి సమానం, 45 డిగ్రీల వద్ద వ్యాప్తి అన్నిటికంటే ఎక్కువ."
+          },
+          "facts": ["sin 2θ is the same for 30° and 60°", "Maximum range at 45° (no air resistance)"],
+          "stat": {
+            "k": "Range R",
+            "v": 35.3,
+            "unit": "m"
+          }
+        }
+      ],
+      "check": {
+        "q": "With no air resistance, which angle gives the longest range?",
+        "options": ["30°", "45°", "60°", "90°"],
+        "answer": 1,
+        "explain": "R = u² sin 2θ / g is largest when sin 2θ = 1, that is θ = 45°."
+      }
+    }
+  ],
+  "doneText": "You followed the ball from the throw to the landing!",
+  "sources": [
+    {
+      "title": "OpenStax University Physics Vol. 1, 4.3 Projectile Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion"
+    }
+  ]
+}

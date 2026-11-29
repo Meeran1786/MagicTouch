@@ -136,3 +136,14 @@ test("journey base maps draw no borders and cite their sources", () => {
     }
   }
 });
+
+test("every journey names its concept and maps to at least one board chapter", () => {
+  const map = JSON.parse(fs.readFileSync(path.join(PUB, "engine/data/board-map.json"), "utf8"));
+  for (const a of journeys) {
+    assert.ok(a.concept, a.id + " names a concept");
+    assert.ok(
+      map.rows.some((r) => r.concepts.includes(a.concept)),
+      a.id + " has a board-map row",
+    );
+  }
+});

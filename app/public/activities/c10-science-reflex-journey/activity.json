@@ -1,0 +1,318 @@
+{
+  "id": "c10-science-reflex-journey",
+  "level": "class-10",
+  "subject": "science",
+  "title": "The reflex arc",
+  "icon": "⚡",
+  "topic": "Guided journey: why your hand jumps back from a flame",
+  "concept": "science.biology.reflex-action",
+  "status": "draft",
+  "template": "guided-journey",
+  "instruction": "Press Play and follow the nerve message from the fingertip to the muscle and back.",
+  "intro": "Your hand touches a flame and jumps back before you even think. How?",
+  "baseMap": {
+    "svg": "reflex.svg",
+    "aspect": 1.6,
+    "bg": "#FBF7FA",
+    "note": "Diagram · not to scale"
+  },
+  "layers": [
+    {
+      "id": "labels",
+      "name": "Labels",
+      "on": true
+    }
+  ],
+  "journeys": [
+    {
+      "id": "reflex",
+      "title": {
+        "en": "Hand off the flame!",
+        "hi": "आग से हाथ हटाओ!",
+        "te": "మంట నుంచి చేయి తీయి!"
+      },
+      "short": "Reflex",
+      "color": "#F3A328",
+      "goal": "Trace the reflex arc from receptor to effector.",
+      "intro": "Press Play to follow the nerve impulse.",
+      "overview": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "steps": [
+        {
+          "short": "Stimulus",
+          "title": {
+            "en": "Stimulus: heat",
+            "hi": "उद्दीपन: गर्मी",
+            "te": "ఉద్దీపనం: వేడి"
+          },
+          "camera": {
+            "x": 15,
+            "y": 68.8,
+            "zoom": 2.6
+          },
+          "path": {
+            "points": [
+              [11.8, 72.32],
+              [11.8, 64.64]
+            ],
+            "color": "#E96E24",
+            "width": 7,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 11.8,
+              "y": 64.64,
+              "label": "Receptor",
+              "kind": "point",
+              "major": true,
+              "side": "top",
+              "text": "Receptors in the skin sense heat."
+            }
+          ],
+          "narration": {
+            "en": "A fingertip touches a hot flame. Receptors in the skin sense the heat. The heat is the stimulus.",
+            "hi": "एक उँगली का सिरा गरम लौ को छूता है। त्वचा के ग्राही गर्मी को महसूस करते हैं। यह गर्मी उद्दीपन है।",
+            "te": "వేలి కొన వేడి మంటను తాకుతుంది. చర్మంలోని గ్రాహకాలు వేడిని గ్రహిస్తాయి. ఈ వేడే ఉద్దీపనం."
+          },
+          "facts": ["Receptor: detects a change (stimulus)", "Skin has receptors for heat, touch and pain"],
+          "sfx": "fire"
+        },
+        {
+          "short": "Sensory",
+          "title": {
+            "en": "Sensory neuron",
+            "hi": "संवेदी तंत्रिका कोशिका",
+            "te": "జ్ఞాన నాడీకణం"
+          },
+          "camera": {
+            "x": 50,
+            "y": 50,
+            "zoom": 1.05
+          },
+          "path": {
+            "points": [
+              [11.8, 64.64],
+              [20, 61.44],
+              [33, 58.88],
+              [47, 56.32],
+              [60, 50.88],
+              [69, 41.92],
+              [75.2, 44.8],
+              [77.6, 48.64]
+            ],
+            "color": "#F3A328",
+            "width": 6
+          },
+          "pins": [
+            {
+              "x": 47,
+              "y": 56.32,
+              "label": "Sensory neuron",
+              "kind": "point",
+              "major": true,
+              "side": "top",
+              "text": "It carries the impulse from the receptor to the spinal cord."
+            }
+          ],
+          "narration": {
+            "en": "The receptor starts an electrical message, a nerve impulse. A sensory neuron carries it along the arm to the spinal cord.",
+            "hi": "ग्राही एक विद्युत संदेश, यानी तंत्रिका आवेग, शुरू करता है। संवेदी तंत्रिका कोशिका इसे बाँह से होकर मेरुरज्जु तक ले जाती है।",
+            "te": "గ్రాహకం ఒక విద్యుత్ సందేశాన్ని, అంటే నాడీ ప్రచోదనాన్ని, మొదలుపెడుతుంది. జ్ఞాన నాడీకణం దాన్ని చేయి గుండా వెన్నుపాముకు తీసుకెళ్తుంది."
+          },
+          "facts": [
+            "Nerve impulse: an electrical signal",
+            "Sensory neurons carry impulses towards the spinal cord or brain"
+          ]
+        },
+        {
+          "short": "Relay",
+          "title": {
+            "en": "Relay neuron in the spinal cord",
+            "hi": "मेरुरज्जु में रिले तंत्रिका कोशिका",
+            "te": "వెన్నుపాములో అనుసంధాన నాడీకణం"
+          },
+          "camera": {
+            "x": 80,
+            "y": 52.8,
+            "zoom": 2.4
+          },
+          "path": {
+            "points": [
+              [77.6, 48.64],
+              [79.6, 52.16],
+              [81.2, 56],
+              [82.6, 58.56]
+            ],
+            "color": "#631654",
+            "width": 6
+          },
+          "pins": [
+            {
+              "x": 81.2,
+              "y": 56,
+              "label": "Relay neuron",
+              "kind": "point",
+              "major": true,
+              "side": "right",
+              "text": "It passes the message from the sensory to the motor neuron."
+            }
+          ],
+          "narration": {
+            "en": "In the grey matter of the spinal cord, a relay neuron passes the message straight on. The brain is not asked first, which saves precious time.",
+            "hi": "मेरुरज्जु के धूसर द्रव्य में एक रिले तंत्रिका कोशिका संदेश को सीधे आगे भेज देती है। पहले मस्तिष्क से नहीं पूछा जाता, जिससे कीमती समय बचता है।",
+            "te": "వెన్నుపాము బూడిద పదార్థంలో ఒక అనుసంధాన నాడీకణం సందేశాన్ని నేరుగా ముందుకు పంపుతుంది. ముందుగా మెదడును అడగదు, దాంతో విలువైన సమయం ఆదా అవుతుంది."
+          },
+          "facts": ["Reflexes are handled in the spinal cord", "No time is lost waiting for the brain"]
+        },
+        {
+          "short": "Motor",
+          "title": {
+            "en": "Motor neuron",
+            "hi": "प्रेरक तंत्रिका कोशिका",
+            "te": "చాలక నాడీకణం"
+          },
+          "camera": {
+            "x": 62,
+            "y": 62,
+            "zoom": 1.4
+          },
+          "path": {
+            "points": [
+              [82.6, 58.56],
+              [80, 64],
+              [74.2, 68.8],
+              [64, 69.12],
+              [56, 66.88],
+              [52, 64.64]
+            ],
+            "color": "#CC3054",
+            "width": 6
+          },
+          "pins": [
+            {
+              "x": 64,
+              "y": 69.12,
+              "label": "Motor neuron",
+              "kind": "point",
+              "major": true,
+              "side": "bottom",
+              "text": "It carries the command from the spinal cord to the muscle."
+            }
+          ],
+          "narration": {
+            "en": "A motor neuron carries the command back out of the spinal cord to the muscles of the arm.",
+            "hi": "एक प्रेरक तंत्रिका कोशिका आदेश को मेरुरज्जु से बाहर बाँह की पेशियों तक ले जाती है।",
+            "te": "ఒక చాలక నాడీకణం ఆదేశాన్ని వెన్నుపాము నుంచి బయటికి చేయి కండరాలకు తీసుకెళ్తుంది."
+          },
+          "facts": ["Motor neurons carry impulses to muscles and glands"]
+        },
+        {
+          "short": "Effector",
+          "title": {
+            "en": "The muscle pulls the hand away",
+            "hi": "पेशी हाथ खींच लेती है",
+            "te": "కండరం చేతిని వెనక్కి లాగుతుంది"
+          },
+          "camera": {
+            "x": 47,
+            "y": 60.8,
+            "zoom": 2
+          },
+          "region": {
+            "points": [
+              [44, 58.88],
+              [49, 55.36],
+              [56, 55.04],
+              [57.8, 57.92],
+              [56, 62.72],
+              [50, 64.96],
+              [45.2, 63.36]
+            ],
+            "color": "#CC3054"
+          },
+          "pins": [
+            {
+              "x": 50.5,
+              "y": 59.52,
+              "label": "Effector: muscle",
+              "kind": "organ",
+              "major": true,
+              "side": "top",
+              "text": "The muscle contracts and the hand jerks away."
+            }
+          ],
+          "narration": {
+            "en": "The muscle, the effector, contracts, and the hand jerks away from the flame in a fraction of a second. This whole path, from receptor to effector, is the reflex arc.",
+            "hi": "पेशी, यानी प्रभावक, सिकुड़ती है, और हाथ एक पल से भी कम में लौ से हट जाता है। ग्राही से प्रभावक तक का यह पूरा रास्ता प्रतिवर्ती चाप कहलाता है।",
+            "te": "కండరం, అంటే ప్రభావకం, సంకోచిస్తుంది, చేయి క్షణంలోపే మంట నుంచి వెనక్కి వస్తుంది. గ్రాహకం నుంచి ప్రభావకం వరకు ఈ మొత్తం మార్గాన్ని ప్రతివర్తన చాపం అంటారు."
+          },
+          "facts": [
+            "Reflex arc: receptor → sensory neuron → relay neuron → motor neuron → effector",
+            "Reflex action: fast, automatic, protective"
+          ]
+        },
+        {
+          "short": "Brain",
+          "title": {
+            "en": "The brain finds out",
+            "hi": "मस्तिष्क को पता चलता है",
+            "te": "మెదడుకు తెలుస్తుంది"
+          },
+          "camera": {
+            "x": 82,
+            "y": 32,
+            "zoom": 1.6
+          },
+          "path": {
+            "points": [
+              [80, 48],
+              [80, 32],
+              [80.4, 19.2],
+              [82, 12.8]
+            ],
+            "color": "#7A3FB0",
+            "width": 5
+          },
+          "pins": [
+            {
+              "x": 85,
+              "y": 11.2,
+              "label": "Brain",
+              "kind": "organ",
+              "major": true,
+              "side": "left",
+              "text": "The message also reaches the brain, so you feel the pain."
+            }
+          ],
+          "narration": {
+            "en": "At the same time, the message also travels up the spinal cord to the brain. That is why you feel the pain and know what happened, just after the hand has already moved.",
+            "hi": "उसी समय संदेश मेरुरज्जु से ऊपर मस्तिष्क तक भी जाता है। इसीलिए हाथ हट जाने के ठीक बाद हमें दर्द महसूस होता है और पता चलता है कि क्या हुआ।",
+            "te": "అదే సమయంలో సందేశం వెన్నుపాము గుండా పైకి మెదడుకు కూడా వెళ్తుంది. అందుకే చేయి కదిలిన కొద్దిసేపటికే నొప్పి తెలుస్తుంది, ఏమి జరిగిందో అర్థమవుతుంది."
+          },
+          "facts": [
+            "The brain is informed, but does not start the reflex",
+            "Feeling pain comes just after the movement"
+          ],
+          "sfx": "magic"
+        }
+      ],
+      "check": {
+        "q": "In a reflex arc, which neuron carries the impulse from the spinal cord to the muscle?",
+        "options": ["Sensory neuron", "Relay neuron", "Motor neuron", "Receptor"],
+        "answer": 2,
+        "explain": "The motor neuron carries the command out from the spinal cord to the effector muscle."
+      }
+    }
+  ],
+  "doneText": "You traced the reflex arc!",
+  "sources": [
+    {
+      "title": "Britannica: Reflex (physiology)",
+      "url": "https://www.britannica.com/science/reflex-physiology"
+    }
+  ]
+}

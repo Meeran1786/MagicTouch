@@ -1,0 +1,717 @@
+{
+  "id": "c09-social-monsoon-journey",
+  "level": "class-9",
+  "subject": "social",
+  "title": "The monsoon: arrival and retreat",
+  "icon": "🌧️",
+  "topic": "Guided journey: how the rains reach every corner of India, and leave",
+  "concept": "social.geography.climate-monsoon",
+  "status": "draft",
+  "template": "guided-journey",
+  "ambience": "rain",
+  "instruction": "Pick a journey. Press Play to watch the monsoon arrive, then retreat.",
+  "intro": "Every year the rains sweep across India in about five weeks. Follow them.",
+  "baseMap": {
+    "svg": "india.svg",
+    "geo": {
+      "west": 66.5,
+      "east": 93.5,
+      "south": 5.5,
+      "north": 32.5
+    },
+    "bg": "#EAF4FA",
+    "note": "Schematic map · not to scale · no boundaries shown"
+  },
+  "layers": [
+    {
+      "id": "labels",
+      "name": "Labels",
+      "on": true
+    }
+  ],
+  "journeys": [
+    {
+      "id": "onset",
+      "title": {
+        "en": "The monsoon arrives",
+        "hi": "मानसून का आगमन",
+        "te": "రుతుపవనాల రాక"
+      },
+      "short": "Arrival",
+      "color": "#2F6E9E",
+      "goal": "Follow the monsoon from Kerala to the whole country.",
+      "intro": "Normal dates from the India Meteorological Department. Press Play.",
+      "overview": {
+        "lat": 19,
+        "lon": 80,
+        "zoom": 1
+      },
+      "steps": [
+        {
+          "short": "Winds",
+          "title": {
+            "en": "Winds from the ocean",
+            "hi": "समुद्र से हवाएँ",
+            "te": "సముద్రం నుంచి గాలులు"
+          },
+          "camera": {
+            "lat": 11,
+            "lon": 76,
+            "zoom": 1.6
+          },
+          "path": {
+            "points": [
+              [5.8, 68.5],
+              [7, 72],
+              [8.3, 75.5],
+              [8.52, 76.94]
+            ],
+            "color": "#2F6E9E",
+            "width": 8
+          },
+          "pins": [
+            {
+              "lat": 6.8,
+              "lon": 71.2,
+              "label": "South-west winds",
+              "kind": "point",
+              "major": true,
+              "side": "top",
+              "text": "Moist winds blow from the Indian Ocean towards the land."
+            }
+          ],
+          "narration": {
+            "en": "In summer the land heats up much more than the sea, and a low-pressure area forms over north-west India. Moist winds from the Indian Ocean are drawn in from the south-west. They bring the monsoon.",
+            "hi": "गर्मियों में ज़मीन समुद्र से कहीं ज़्यादा गरम होती है, और उत्तर-पश्चिम भारत पर निम्न दाब का क्षेत्र बनता है। हिंद महासागर से नम हवाएँ दक्षिण-पश्चिम से अंदर खिंची चली आती हैं। यही मानसून लाती हैं।",
+            "te": "వేసవిలో నేల సముద్రం కంటే ఎంతో ఎక్కువగా వేడెక్కుతుంది, వాయవ్య భారతదేశం మీద అల్పపీడన ప్రాంతం ఏర్పడుతుంది. హిందూ మహాసముద్రం నుంచి తేమతో కూడిన గాలులు నైరుతి దిశ నుంచి లోపలికి లాగబడతాయి. ఇవే రుతుపవనాలను తీసుకొస్తాయి."
+          },
+          "facts": ["Land heats faster than the sea", "Low pressure over the north-west draws the winds in"]
+        },
+        {
+          "short": "Kerala",
+          "title": {
+            "en": "Onset over Kerala",
+            "hi": "केरल पर आगमन",
+            "te": "కేరళలో ప్రవేశం"
+          },
+          "camera": {
+            "lat": 10,
+            "lon": 77,
+            "zoom": 2.6
+          },
+          "path": {
+            "points": [
+              [8, 74.6],
+              [8.52, 76.94],
+              [9.95, 76.5]
+            ],
+            "color": "#2F6E9E",
+            "width": 7
+          },
+          "pins": [
+            {
+              "lat": 8.52,
+              "lon": 76.94,
+              "label": "Thiruvananthapuram · 1 June",
+              "kind": "city",
+              "major": true,
+              "side": "right",
+              "text": "Normal onset of the monsoon over Kerala: about 1 June."
+            }
+          ],
+          "narration": {
+            "en": "Around 1 June the monsoon reaches the coast of Kerala. This is called the onset, or the burst, of the monsoon: heavy rain arrives quite suddenly.",
+            "hi": "लगभग 1 जून को मानसून केरल के तट पर पहुँचता है। इसे मानसून का आगमन, या मानसून का फटना, कहते हैं: भारी वर्षा अचानक शुरू हो जाती है।",
+            "te": "సుమారు జూన్ 1న రుతుపవనాలు కేరళ తీరాన్ని చేరుకుంటాయి. దీన్ని రుతుపవనాల ప్రవేశం, లేదా రుతుపవన విస్ఫోటనం అంటారు: భారీ వర్షం ఒక్కసారిగా మొదలవుతుంది."
+          },
+          "facts": ["Normal onset over Kerala: 1 June", "'Burst of the monsoon': a sudden start of heavy rain"],
+          "stat": {
+            "k": "Normal date",
+            "v": 1,
+            "unit": "June"
+          },
+          "sfx": "thunder"
+        },
+        {
+          "short": "Arabian Sea",
+          "title": {
+            "en": "The Arabian Sea branch",
+            "hi": "अरब सागर शाखा",
+            "te": "అరేబియా సముద్ర శాఖ"
+          },
+          "camera": {
+            "lat": 16,
+            "lon": 75,
+            "zoom": 1.8
+          },
+          "path": {
+            "points": [
+              [10.5, 74.6],
+              [13.5, 73.6],
+              [16.5, 72.3],
+              [19.07, 72.88]
+            ],
+            "color": "#2F6E9E",
+            "width": 7
+          },
+          "pins": [
+            {
+              "lat": 19.07,
+              "lon": 72.88,
+              "label": "Mumbai · 11 June",
+              "kind": "city",
+              "major": true,
+              "side": "left",
+              "text": "Normal onset over Mumbai: about 11 June."
+            },
+            {
+              "lat": 15,
+              "lon": 74.3,
+              "label": "Western Ghats",
+              "kind": "point",
+              "side": "right",
+              "text": "The winds rise over the Ghats, so the windward slopes get very heavy rain."
+            },
+            {
+              "lat": 17.38,
+              "lon": 78.48,
+              "label": "Hyderabad · 8 June",
+              "kind": "city",
+              "side": "right",
+              "text": "Normal onset over Hyderabad: about 8 June."
+            }
+          ],
+          "narration": {
+            "en": "The Arabian Sea branch moves up the west coast and reaches Mumbai around 11 June. The Western Ghats force the moist winds to rise, so the windward slopes get very heavy rain, while the land beyond lies in a rain shadow. Inland, Hyderabad gets the monsoon around 8 June.",
+            "hi": "अरब सागर शाखा पश्चिमी तट के साथ ऊपर बढ़ती है और लगभग 11 जून को मुंबई पहुँचती है। पश्चिमी घाट नम हवाओं को ऊपर उठने पर मजबूर करते हैं, इसलिए पवनमुखी ढलानों पर बहुत भारी वर्षा होती है, जबकि उनके पार का भाग वृष्टि छाया में रहता है। अंदर की ओर, हैदराबाद में मानसून लगभग 8 जून को आता है।",
+            "te": "అరేబియా సముద్ర శాఖ పశ్చిమ తీరం వెంట పైకి కదిలి సుమారు జూన్ 11న ముంబై చేరుకుంటుంది. పశ్చిమ కనుమలు తేమ గాలులను పైకి లేచేలా చేస్తాయి, అందుకే పవనాభిముఖ వాలులపై చాలా భారీ వర్షం కురుస్తుంది, అవతలి ప్రాంతం వర్షచ్ఛాయలో ఉంటుంది. లోపల, హైదరాబాద్‌కు రుతుపవనాలు సుమారు జూన్ 8న వస్తాయి."
+          },
+          "facts": ["Windward side of the Ghats: heavy rain", "Leeward side: rain shadow"],
+          "stat": {
+            "k": "Normal date",
+            "v": 11,
+            "unit": "June"
+          }
+        },
+        {
+          "short": "Bay of Bengal",
+          "title": {
+            "en": "The Bay of Bengal branch",
+            "hi": "बंगाल की खाड़ी शाखा",
+            "te": "బంగాళాఖాతం శాఖ"
+          },
+          "camera": {
+            "lat": 20,
+            "lon": 88,
+            "zoom": 1.6
+          },
+          "path": {
+            "points": [
+              [9.5, 86],
+              [14, 88.5],
+              [18.5, 89.8],
+              [22.6, 90.6],
+              [25, 91.3]
+            ],
+            "color": "#2FA8A0",
+            "width": 7
+          },
+          "pins": [
+            {
+              "lat": 22.57,
+              "lon": 88.36,
+              "label": "Kolkata · 11 June",
+              "kind": "city",
+              "major": true,
+              "side": "left",
+              "text": "Normal onset over Kolkata: about 11 June."
+            },
+            {
+              "lat": 25.3,
+              "lon": 91.58,
+              "label": "Mawsynram",
+              "kind": "point",
+              "side": "right",
+              "text": "In the Khasi hills: one of the wettest places on Earth."
+            }
+          ],
+          "narration": {
+            "en": "The Bay of Bengal branch sweeps north towards the north-east of India. The Khasi hills catch so much of its rain that Mawsynram is among the wettest places on Earth. Kolkata gets the monsoon around 11 June.",
+            "hi": "बंगाल की खाड़ी शाखा उत्तर की ओर, भारत के उत्तर-पूर्व की तरफ़ बढ़ती है। खासी पहाड़ियाँ इतनी वर्षा रोकती हैं कि मॉसिनराम पृथ्वी के सबसे नम स्थानों में से एक है। कोलकाता में मानसून लगभग 11 जून को आता है।",
+            "te": "బంగాళాఖాతం శాఖ ఉత్తరం వైపు, భారతదేశపు ఈశాన్య ప్రాంతం వైపు కదులుతుంది. ఖాసీ కొండలు ఎంత వర్షాన్ని ఆపుతాయంటే, మాసిన్‌రామ్ భూమిపై అత్యంత తేమగల ప్రదేశాల్లో ఒకటి. కోల్‌కతాకు రుతుపవనాలు సుమారు జూన్ 11న వస్తాయి."
+          },
+          "facts": ["Mawsynram: among the rainiest places on Earth", "Kolkata: about 11 June"],
+          "stat": {
+            "k": "Normal date",
+            "v": 11,
+            "unit": "June"
+          }
+        },
+        {
+          "short": "Ganga plains",
+          "title": {
+            "en": "Up the Ganga plains",
+            "hi": "गंगा के मैदान में",
+            "te": "గంగా మైదానాల వెంట"
+          },
+          "camera": {
+            "lat": 26.5,
+            "lon": 82,
+            "zoom": 1.6
+          },
+          "path": {
+            "points": [
+              [25.4, 89.5],
+              [25.6, 86.5],
+              [25.6, 83.5],
+              [26.85, 80.95],
+              [28.61, 77.21]
+            ],
+            "color": "#2FA8A0",
+            "width": 7
+          },
+          "pins": [
+            {
+              "lat": 26.85,
+              "lon": 80.95,
+              "label": "Lucknow · 23 June",
+              "kind": "city",
+              "side": "bottom",
+              "text": "Normal onset over Lucknow: about 23 June."
+            },
+            {
+              "lat": 28.61,
+              "lon": 77.21,
+              "label": "Delhi · 27 June",
+              "kind": "city",
+              "major": true,
+              "side": "left",
+              "text": "Normal onset over Delhi: about 27 June. The two branches merge over this region."
+            }
+          ],
+          "narration": {
+            "en": "Turned by the Himalaya, this branch moves west along the Ganga plains. It reaches Lucknow around 23 June and Delhi around 27 June. Over the north-west of the plains the two branches merge.",
+            "hi": "हिमालय से मुड़कर यह शाखा गंगा के मैदान के साथ पश्चिम की ओर बढ़ती है। यह लगभग 23 जून को लखनऊ और 27 जून को दिल्ली पहुँचती है। मैदान के उत्तर-पश्चिम में दोनों शाखाएँ मिल जाती हैं।",
+            "te": "హిమాలయాల వల్ల దిశ మారి, ఈ శాఖ గంగా మైదానాల వెంట పశ్చిమం వైపు కదులుతుంది. ఇది సుమారు జూన్ 23న లక్నో, జూన్ 27న ఢిల్లీ చేరుకుంటుంది. మైదానాల వాయవ్య భాగంలో రెండు శాఖలు కలిసిపోతాయి."
+          },
+          "facts": ["Lucknow: about 23 June", "Delhi: about 27 June"],
+          "stat": {
+            "k": "Normal date",
+            "v": 27,
+            "unit": "June"
+          }
+        },
+        {
+          "short": "Whole country",
+          "title": {
+            "en": "The whole country",
+            "hi": "पूरा देश",
+            "te": "దేశమంతటా"
+          },
+          "camera": {
+            "lat": 26.5,
+            "lon": 74,
+            "zoom": 2
+          },
+          "path": {
+            "points": [
+              [28.61, 77.21],
+              [26.91, 75.79],
+              [27.2, 72.5],
+              [27, 70.6]
+            ],
+            "color": "#2F6E9E",
+            "width": 7
+          },
+          "pins": [
+            {
+              "lat": 26.91,
+              "lon": 75.79,
+              "label": "Jaipur · 1 July",
+              "kind": "city",
+              "side": "right",
+              "text": "Normal onset over Jaipur: about 1 July."
+            },
+            {
+              "lat": 27,
+              "lon": 70.6,
+              "label": "West Rajasthan · 8 July",
+              "kind": "star",
+              "major": true,
+              "side": "left",
+              "text": "By about 8 July the monsoon covers the whole country."
+            }
+          ],
+          "narration": {
+            "en": "Jaipur gets rain around 1 July, and by about 8 July the monsoon covers the whole country, even far western Rajasthan. In the northern plains, rainfall becomes less from east to west.",
+            "hi": "जयपुर में लगभग 1 जुलाई को वर्षा होती है, और लगभग 8 जुलाई तक मानसून पूरे देश में, सुदूर पश्चिमी राजस्थान तक, छा जाता है। उत्तरी मैदानों में वर्षा पूर्व से पश्चिम की ओर घटती जाती है।",
+            "te": "జైపూర్‌లో సుమారు జులై 1న వర్షం పడుతుంది, సుమారు జులై 8 నాటికి రుతుపవనాలు దేశమంతటా, దూర పశ్చిమ రాజస్థాన్ వరకు విస్తరిస్తాయి. ఉత్తర మైదానాల్లో వర్షపాతం తూర్పు నుంచి పడమరకు తగ్గుతూ వస్తుంది."
+          },
+          "facts": ["Whole country covered: about 8 July", "Rainfall decreases from east to west in the north"],
+          "stat": {
+            "k": "Normal date",
+            "v": 8,
+            "unit": "July"
+          },
+          "sfx": "rain"
+        }
+      ],
+      "check": {
+        "q": "Around which date does the monsoon normally reach Kerala?",
+        "options": ["1 May", "1 June", "1 July", "1 August"],
+        "answer": 1,
+        "explain": "The normal date of onset over Kerala is about 1 June."
+      }
+    },
+    {
+      "id": "retreat",
+      "title": {
+        "en": "The monsoon retreats",
+        "hi": "मानसून की वापसी",
+        "te": "రుతుపవనాల తిరోగమనం"
+      },
+      "short": "Retreat",
+      "color": "#E96E24",
+      "goal": "Follow the monsoon as it withdraws, and see who gets rain next.",
+      "intro": "From September the monsoon withdraws from the north-west. Press Play.",
+      "overview": {
+        "lat": 19,
+        "lon": 80,
+        "zoom": 1
+      },
+      "steps": [
+        {
+          "short": "Rajasthan",
+          "title": {
+            "en": "It begins in the west",
+            "hi": "पश्चिम से शुरुआत",
+            "te": "పశ్చిమం నుంచి మొదలు"
+          },
+          "camera": {
+            "lat": 27,
+            "lon": 73,
+            "zoom": 2.2
+          },
+          "path": {
+            "points": [
+              [26.92, 70.91],
+              [28.02, 73.31]
+            ],
+            "color": "#E96E24",
+            "width": 7
+          },
+          "pins": [
+            {
+              "lat": 26.92,
+              "lon": 70.91,
+              "label": "Jaisalmer · 17 Sept",
+              "kind": "city",
+              "major": true,
+              "side": "bottom",
+              "text": "Normal withdrawal from west Rajasthan: about 17 September."
+            }
+          ],
+          "narration": {
+            "en": "In September the land cools and the low pressure over the north-west weakens. The monsoon starts to withdraw from west Rajasthan, around 17 September.",
+            "hi": "सितंबर में ज़मीन ठंडी होने लगती है और उत्तर-पश्चिम पर निम्न दाब कमज़ोर पड़ जाता है। लगभग 17 सितंबर को मानसून पश्चिमी राजस्थान से लौटना शुरू करता है।",
+            "te": "సెప్టెంబర్‌లో నేల చల్లబడుతుంది, వాయవ్య ప్రాంతంపై అల్పపీడనం బలహీనపడుతుంది. సుమారు సెప్టెంబర్ 17న రుతుపవనాలు పశ్చిమ రాజస్థాన్ నుంచి వెనుదిరగడం మొదలుపెడతాయి."
+          },
+          "facts": ["Withdrawal starts in west Rajasthan", "Jaisalmer and Bikaner: about 17 September"],
+          "stat": {
+            "k": "Normal date",
+            "v": 17,
+            "unit": "Sept"
+          }
+        },
+        {
+          "short": "Delhi",
+          "title": {
+            "en": "Jaipur and Delhi",
+            "hi": "जयपुर और दिल्ली",
+            "te": "జైపూర్, ఢిల్లీ"
+          },
+          "camera": {
+            "lat": 27.5,
+            "lon": 76,
+            "zoom": 2.2
+          },
+          "path": {
+            "points": [
+              [28.02, 73.31],
+              [26.91, 75.79],
+              [28.61, 77.21]
+            ],
+            "color": "#E96E24",
+            "width": 7
+          },
+          "pins": [
+            {
+              "lat": 26.91,
+              "lon": 75.79,
+              "label": "Jaipur · 22 Sept",
+              "kind": "city",
+              "side": "bottom",
+              "text": "Normal withdrawal from Jaipur: about 22 September."
+            },
+            {
+              "lat": 28.61,
+              "lon": 77.21,
+              "label": "Delhi · 25 Sept",
+              "kind": "city",
+              "major": true,
+              "side": "right",
+              "text": "Normal withdrawal from Delhi: about 25 September."
+            }
+          ],
+          "narration": {
+            "en": "It leaves Jaipur around 22 September and Delhi around 25 September. The skies clear and the days become hot and humid for a while.",
+            "hi": "यह लगभग 22 सितंबर को जयपुर और 25 सितंबर को दिल्ली से चला जाता है। आसमान साफ़ हो जाता है और कुछ समय तक दिन गरम और उमस भरे रहते हैं।",
+            "te": "ఇవి సుమారు సెప్టెంబర్ 22న జైపూర్ నుంచి, సెప్టెంబర్ 25న ఢిల్లీ నుంచి వెళ్లిపోతాయి. ఆకాశం నిర్మలమవుతుంది, కొంతకాలం పగలు వేడిగా, ఉక్కగా ఉంటుంది."
+          },
+          "facts": ["Jaipur: about 22 September", "Delhi: about 25 September", "October heat: hot days, humid air"],
+          "stat": {
+            "k": "Normal date",
+            "v": 25,
+            "unit": "Sept"
+          }
+        },
+        {
+          "short": "Centre",
+          "title": {
+            "en": "Across central India",
+            "hi": "मध्य भारत से",
+            "te": "మధ్య భారతదేశం మీదుగా"
+          },
+          "camera": {
+            "lat": 24.5,
+            "lon": 77,
+            "zoom": 1.7
+          },
+          "path": {
+            "points": [
+              [23.03, 72.58],
+              [23.26, 77.41],
+              [26.85, 80.95]
+            ],
+            "color": "#E96E24",
+            "width": 7
+          },
+          "pins": [
+            {
+              "lat": 23.03,
+              "lon": 72.58,
+              "label": "Ahmedabad · 30 Sept",
+              "kind": "city",
+              "side": "left",
+              "text": "Normal withdrawal: about 30 September."
+            },
+            {
+              "lat": 23.26,
+              "lon": 77.41,
+              "label": "Bhopal · 30 Sept",
+              "kind": "city",
+              "side": "bottom",
+              "text": "Normal withdrawal: about 30 September."
+            },
+            {
+              "lat": 26.85,
+              "lon": 80.95,
+              "label": "Lucknow · 3 Oct",
+              "kind": "city",
+              "major": true,
+              "side": "right",
+              "text": "Normal withdrawal: about 3 October."
+            }
+          ],
+          "narration": {
+            "en": "By the end of September it has left Ahmedabad and Bhopal, and by about 3 October it leaves Lucknow.",
+            "hi": "सितंबर के अंत तक यह अहमदाबाद और भोपाल से चला जाता है, और लगभग 3 अक्टूबर तक लखनऊ से।",
+            "te": "సెప్టెంబర్ చివరికి ఇవి అహ్మదాబాద్, భోపాల్ నుంచి వెళ్లిపోతాయి, సుమారు అక్టోబర్ 3 నాటికి లక్నో నుంచి."
+          },
+          "facts": ["Ahmedabad and Bhopal: about 30 September", "Lucknow: about 3 October"],
+          "stat": {
+            "k": "Normal date",
+            "v": 3,
+            "unit": "Oct"
+          }
+        },
+        {
+          "short": "Mumbai",
+          "title": {
+            "en": "Nagpur and Mumbai",
+            "hi": "नागपुर और मुंबई",
+            "te": "నాగ్‌పూర్, ముంబై"
+          },
+          "camera": {
+            "lat": 20.5,
+            "lon": 76,
+            "zoom": 1.9
+          },
+          "path": {
+            "points": [
+              [23.26, 77.41],
+              [21.15, 79.09]
+            ],
+            "color": "#E96E24",
+            "width": 7
+          },
+          "pins": [
+            {
+              "lat": 21.15,
+              "lon": 79.09,
+              "label": "Nagpur · 6 Oct",
+              "kind": "city",
+              "major": true,
+              "side": "right",
+              "text": "Normal withdrawal: about 6 October."
+            },
+            {
+              "lat": 19.07,
+              "lon": 72.88,
+              "label": "Mumbai · 8 Oct",
+              "kind": "city",
+              "side": "left",
+              "text": "Normal withdrawal: about 8 October."
+            }
+          ],
+          "narration": {
+            "en": "The retreat moves south: Nagpur around 6 October and Mumbai around 8 October.",
+            "hi": "वापसी दक्षिण की ओर बढ़ती है: नागपुर से लगभग 6 अक्टूबर और मुंबई से लगभग 8 अक्टूबर।",
+            "te": "తిరోగమనం దక్షిణం వైపు కదులుతుంది: నాగ్‌పూర్ నుంచి సుమారు అక్టోబర్ 6న, ముంబై నుంచి సుమారు అక్టోబర్ 8న."
+          },
+          "facts": ["Nagpur: about 6 October", "Mumbai: about 8 October"],
+          "stat": {
+            "k": "Normal date",
+            "v": 8,
+            "unit": "Oct"
+          }
+        },
+        {
+          "short": "Kolkata",
+          "title": {
+            "en": "Kolkata and Hyderabad",
+            "hi": "कोलकाता और हैदराबाद",
+            "te": "కోల్‌కతా, హైదరాబాద్"
+          },
+          "camera": {
+            "lat": 20,
+            "lon": 82,
+            "zoom": 1.5
+          },
+          "path": {
+            "points": [
+              [21.15, 79.09],
+              [17.38, 78.48]
+            ],
+            "color": "#E96E24",
+            "width": 7
+          },
+          "pins": [
+            {
+              "lat": 22.57,
+              "lon": 88.36,
+              "label": "Kolkata · 12 Oct",
+              "kind": "city",
+              "side": "right",
+              "text": "Normal withdrawal: about 12 October."
+            },
+            {
+              "lat": 17.38,
+              "lon": 78.48,
+              "label": "Hyderabad · 14 Oct",
+              "kind": "city",
+              "major": true,
+              "side": "right",
+              "text": "Normal withdrawal: about 14 October."
+            }
+          ],
+          "narration": {
+            "en": "It leaves Kolkata around 12 October and Hyderabad around 14 October.",
+            "hi": "यह लगभग 12 अक्टूबर को कोलकाता और 14 अक्टूबर को हैदराबाद से चला जाता है।",
+            "te": "ఇవి సుమారు అక్టోబర్ 12న కోల్‌కతా నుంచి, అక్టోబర్ 14న హైదరాబాద్ నుంచి వెళ్లిపోతాయి."
+          },
+          "facts": ["Kolkata: about 12 October", "Hyderabad: about 14 October"],
+          "stat": {
+            "k": "Normal date",
+            "v": 14,
+            "unit": "Oct"
+          }
+        },
+        {
+          "short": "Tamil Nadu",
+          "title": {
+            "en": "Rain for the Tamil Nadu coast",
+            "hi": "तमिलनाडु तट पर वर्षा",
+            "te": "తమిళనాడు తీరానికి వర్షం"
+          },
+          "camera": {
+            "lat": 13,
+            "lon": 81,
+            "zoom": 2
+          },
+          "path": {
+            "points": [
+              [17.5, 87.5],
+              [15, 84.5],
+              [13.3, 81.2],
+              [13.08, 80.27]
+            ],
+            "color": "#2FA8A0",
+            "width": 7
+          },
+          "pins": [
+            {
+              "lat": 13.08,
+              "lon": 80.27,
+              "label": "Chennai",
+              "kind": "city",
+              "major": true,
+              "side": "left",
+              "text": "The Tamil Nadu (Coromandel) coast gets much of its rain in October and November."
+            }
+          ],
+          "narration": {
+            "en": "By about 15 October the south-west monsoon has left south India. Now winds blow from the north-east. As they cross the Bay of Bengal they pick up moisture, so the Tamil Nadu coast gets much of its rain in October and November.",
+            "hi": "लगभग 15 अक्टूबर तक दक्षिण-पश्चिम मानसून दक्षिण भारत से चला जाता है। अब हवाएँ उत्तर-पूर्व से चलती हैं। बंगाल की खाड़ी पार करते हुए वे नमी उठा लेती हैं, इसलिए तमिलनाडु के तट पर अधिकांश वर्षा अक्टूबर और नवंबर में होती है।",
+            "te": "సుమారు అక్టోబర్ 15 నాటికి నైరుతి రుతుపవనాలు దక్షిణ భారతదేశం నుంచి వెళ్లిపోతాయి. ఇప్పుడు గాలులు ఈశాన్యం నుంచి వీస్తాయి. బంగాళాఖాతం దాటుతూ అవి తేమను గ్రహిస్తాయి, అందుకే తమిళనాడు తీరానికి ఎక్కువ వర్షం అక్టోబర్, నవంబర్ నెలల్లో కురుస్తుంది."
+          },
+          "facts": [
+            "South India: withdrawal by about 15 October",
+            "North-east winds bring rain to the Coromandel coast"
+          ],
+          "stat": {
+            "k": "Normal date",
+            "v": 15,
+            "unit": "Oct"
+          },
+          "sfx": "rain"
+        }
+      ],
+      "check": {
+        "q": "Which coast gets much of its rain in October and November?",
+        "options": ["Konkan coast", "Malabar coast", "Tamil Nadu (Coromandel) coast", "Gujarat coast"],
+        "answer": 2,
+        "explain": "North-east winds pick up moisture over the Bay of Bengal and bring rain to the Tamil Nadu coast in October and November."
+      }
+    }
+  ],
+  "doneText": "You followed the monsoon there and back!",
+  "sources": [
+    {
+      "title": "Press Information Bureau (Ministry of Earth Sciences, 15 April 2020): IMD's revised normal onset and withdrawal dates",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1614696"
+    },
+    {
+      "title": "India Meteorological Department: new normal onset and withdrawal dates (press release PDF)",
+      "url": "https://mausam.imd.gov.in/backend/assets/press_release_pdf/IMD_Press_release_new_onset_and_withdrawal_dates%28Final%29.pdf"
+    },
+    {
+      "title": "Britannica: Monsoon",
+      "url": "https://www.britannica.com/science/monsoon"
+    },
+    {
+      "title": "Britannica: Mawsynram",
+      "url": "https://www.britannica.com/place/Mawsynram"
+    }
+  ]
+}
