@@ -38,7 +38,8 @@ const TELU = /[\u0C00-\u0C7F]/;
  * punctuation and symbols are fine; a line with no letters at all (a number) is fine in any language.
  */
 export function inScript(text, lang) {
-  const t = normalize(text);
+  // {placeholders} are filled with numbers at run time, so they do not count.
+  const t = normalize(text).replace(/\{[^}]*\}/g, " ");
   const l = langCode(lang);
   if (!/\p{L}/u.test(t.replace(/[\u0964\u0965]/g, ""))) return true;
   if (l === "hi-IN") return DEVA.test(t) && !TELU.test(t) && !/[A-Za-z]/.test(t);
