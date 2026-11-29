@@ -271,7 +271,7 @@
       "activity": {
         "template": "simulate",
         "model": "formula",
-        "instruction": "Change the voltage, the coil's resistance and the time. Watch the coil glow and the heat add up.",
+        "instruction": "Change the voltage and the coil's resistance. Watch the coil glow and the heat it gives in 10 seconds.",
         "intro": "A heater coil turns electrical energy into heat. Let's see what makes it hotter.",
         "sfx": "fire",
         "sliders": [
@@ -292,30 +292,21 @@
             "step": 1,
             "value": 6,
             "unit": "Ω"
-          },
-          {
-            "id": "t",
-            "label": "Time (t)",
-            "min": 5,
-            "max": 60,
-            "step": 5,
-            "value": 10,
-            "unit": "s"
           }
         ],
         "formulas": {
           "I": "V / R",
           "P": "V * V / R",
-          "H": "V * V / R * t"
+          "H": "V * V / R * 10"
         },
-        "picture": "<svg viewBox=\"0 0 400 320\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"htgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"htmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"htsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"htds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"htglow\"><stop offset=\"0\" stop-color=\"#F3A328\" stop-opacity=\".95\"/><stop offset=\".55\" stop-color=\"#E96E24\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#CC3054\" stop-opacity=\"0\"/></radialGradient><ellipse cx=\"200\" cy=\"262\" rx=\"150\" ry=\"14\" fill=\"url(#htsh)\"/><rect x=\"70\" y=\"222\" width=\"260\" height=\"34\" rx=\"10\" fill=\"#631654\" filter=\"url(#htds)\"/><rect x=\"84\" y=\"230\" width=\"232\" height=\"8\" rx=\"4\" fill=\"#8A3C7C\"/><rect x=\"88\" y=\"120\" width=\"14\" height=\"104\" rx=\"5\" fill=\"url(#htmt)\"/><rect x=\"298\" y=\"120\" width=\"14\" height=\"104\" rx=\"5\" fill=\"url(#htmt)\"/><ellipse cx=\"200\" cy=\"140\" rx=\"{40+120*min(P/100,1)}\" ry=\"{20+50*min(P/100,1)}\" fill=\"url(#htglow)\" opacity=\"{0.15+0.85*min(P/100,1)}\"/><path d=\"M102 140 C112 110 122 110 132 140 S152 170 162 140 S182 110 192 140 S212 170 222 140 S242 110 252 140 S272 170 282 140 S292 120 298 140\" fill=\"none\" stroke=\"#5A4A55\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M102 140 C112 110 122 110 132 140 S152 170 162 140 S182 110 192 140 S212 170 222 140 S242 110 252 140 S272 170 282 140 S292 120 298 140\" fill=\"none\" stroke=\"#FF7A2E\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"{min(P/100,1)}\"/><path d=\"M102 140 C112 110 122 110 132 140 S152 170 162 140 S182 110 192 140 S212 170 222 140 S242 110 252 140 S272 170 282 140 S292 120 298 140\" fill=\"none\" stroke=\"#FFE7A8\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"{min(P/140,1)}\"/><g fill=\"none\" stroke=\"#E96E24\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{min(P/60,1)}\"><path d=\"M150 92 q-10 -14 0 -28 t0 -28\"/><path d=\"M200 86 q-10 -14 0 -28 t0 -28\"/><path d=\"M250 92 q-10 -14 0 -28 t0 -28\"/></g><text x=\"200\" y=\"298\" font-size=\"26\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#631654\">P = {P:1} W · I = {I:2} A</text><text x=\"200\" y=\"28\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#3D0E37\">Heat in {t} s: H = {H:0} J</text></svg>",
+        "picture": "<svg viewBox=\"0 0 400 320\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"htgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"htmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"htsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"htds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"htglow\"><stop offset=\"0\" stop-color=\"#F3A328\" stop-opacity=\".95\"/><stop offset=\".55\" stop-color=\"#E96E24\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#CC3054\" stop-opacity=\"0\"/></radialGradient><ellipse cx=\"200\" cy=\"262\" rx=\"150\" ry=\"14\" fill=\"url(#htsh)\"/><rect x=\"70\" y=\"222\" width=\"260\" height=\"34\" rx=\"10\" fill=\"#631654\" filter=\"url(#htds)\"/><rect x=\"84\" y=\"230\" width=\"232\" height=\"8\" rx=\"4\" fill=\"#8A3C7C\"/><rect x=\"88\" y=\"120\" width=\"14\" height=\"104\" rx=\"5\" fill=\"url(#htmt)\"/><rect x=\"298\" y=\"120\" width=\"14\" height=\"104\" rx=\"5\" fill=\"url(#htmt)\"/><ellipse cx=\"200\" cy=\"140\" rx=\"{40+120*min(P/100,1)}\" ry=\"{20+50*min(P/100,1)}\" fill=\"url(#htglow)\" opacity=\"{0.15+0.85*min(P/100,1)}\"/><path d=\"M102 140 C112 110 122 110 132 140 S152 170 162 140 S182 110 192 140 S212 170 222 140 S242 110 252 140 S272 170 282 140 S292 120 298 140\" fill=\"none\" stroke=\"#5A4A55\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M102 140 C112 110 122 110 132 140 S152 170 162 140 S182 110 192 140 S212 170 222 140 S242 110 252 140 S272 170 282 140 S292 120 298 140\" fill=\"none\" stroke=\"#FF7A2E\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"{min(P/100,1)}\"/><path d=\"M102 140 C112 110 122 110 132 140 S152 170 162 140 S182 110 192 140 S212 170 222 140 S242 110 252 140 S272 170 282 140 S292 120 298 140\" fill=\"none\" stroke=\"#FFE7A8\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"{min(P/140,1)}\"/><g fill=\"none\" stroke=\"#E96E24\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{min(P/60,1)}\"><path d=\"M150 92 q-10 -14 0 -28 t0 -28\"/><path d=\"M200 86 q-10 -14 0 -28 t0 -28\"/><path d=\"M250 92 q-10 -14 0 -28 t0 -28\"/></g><text x=\"200\" y=\"298\" font-size=\"26\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#631654\">P = {P:1} W · I = {I:2} A</text><text x=\"200\" y=\"28\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#3D0E37\">Heat in 10 s: H = {H:0} J</text></svg>",
         "solution": {
           "title": "Worked solution",
           "lines": [
-            "Given: V = {V} V, R = {R} Ω, t = {t} s",
+            "Given: V = {V} V, R = {R} Ω, t = 10 s",
             "I = V ÷ R = {V} ÷ {R} = {I:2} A",
             "P = V × I = V² ÷ R = {V*V} ÷ {R} = {P:2} W",
-            "H = P × t = {P:2} × {t} = {H:1} J"
+            "H = P × t = {P:2} × 10 = {H:1} J"
           ],
           "note": "Joule's law of heating: H = I²Rt. Here I²R = {I:2}² × {R} = {I*I*R:2} W, the same as P."
         },
@@ -324,8 +315,7 @@
             "text": "The coil is {R} Ω and the voltage is {V} V, so P = {P} W. If the voltage is doubled to 12 V, the power will…",
             "set": {
               "V": 6,
-              "R": 6,
-              "t": 10
+              "R": 6
             },
             "then": {
               "V": 12
@@ -338,8 +328,7 @@
             "text": "At 12 V the power is {P} W. If the coil's resistance is doubled to 12 Ω, the power will…",
             "set": {
               "V": 12,
-              "R": 6,
-              "t": 10
+              "R": 6
             },
             "then": {
               "R": 12
@@ -362,7 +351,7 @@
             "say": "36 watts. For example 12 volts across 4 ohms, or 6 volts across 1 ohm."
           },
           {
-            "text": "With a 6 Ω coil, produce exactly 480 J of heat.",
+            "text": "With a 6 Ω coil, produce exactly 240 J of heat in 10 seconds.",
             "inputs": [
               {
                 "id": "R",
@@ -372,11 +361,11 @@
             "outputs": [
               {
                 "id": "H",
-                "equals": 480,
+                "equals": 240,
                 "tol": 0.001
               }
             ],
-            "say": "480 joules. 12 volts across 6 ohms is 24 watts, and 24 watts for 20 seconds is 480 joules."
+            "say": "240 joules. 12 volts across 6 ohms is 24 watts, and 24 watts for 10 seconds is 240 joules."
           }
         ],
         "doneText": "More voltage, more heat: P = V² ÷ R and H = P × t!"
