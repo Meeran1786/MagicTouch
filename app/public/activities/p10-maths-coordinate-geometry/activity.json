@@ -1,0 +1,264 @@
+{
+  "id": "p10-maths-coordinate-geometry",
+  "level": "class-10",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Coordinate geometry",
+  "icon": "📍",
+  "topic": "The distance formula, the section formula, the midpoint of a segment",
+  "concept": "maths.coordinate-geometry.distance-section",
+  "doneText": "Chapter complete! You can measure and divide segments on a grid.",
+  "steps": [
+    {
+      "label": "Distance",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move point B. The dashed lines make a right triangle, so Pythagoras gives AB.",
+        "intro": "A stays at (−3, −2). The green dot is the midpoint of AB.",
+        "sliders": [
+          {
+            "id": "x",
+            "label": "x of B",
+            "min": -6,
+            "max": 6,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "y",
+            "label": "y of B",
+            "min": -6,
+            "max": 6,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "D": "sqrt((x + 3) ^ 2 + (y + 2) ^ 2)",
+          "Mx": "(x - 3) / 2",
+          "My": "(y - 2) / 2"
+        },
+        "picture": "<svg viewBox=\"0 0 620 330\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"cggl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"cgmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"cgsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"cgds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><clipPath id=\"cgclip\"><rect x=\"40\" y=\"15\" width=\"300\" height=\"300\"/></clipPath><rect x=\"40\" y=\"15\" width=\"300\" height=\"300\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"40\" y1=\"15\" x2=\"40\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"15\" x2=\"65\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"15\" x2=\"90\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"115\" y1=\"15\" x2=\"115\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"140\" y1=\"15\" x2=\"140\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"165\" y1=\"15\" x2=\"165\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"190\" y1=\"15\" x2=\"190\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"215\" y1=\"15\" x2=\"215\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"240\" y1=\"15\" x2=\"240\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"265\" y1=\"15\" x2=\"265\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"290\" y1=\"15\" x2=\"290\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"315\" y1=\"15\" x2=\"315\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"340\" y1=\"15\" x2=\"340\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"315\" x2=\"340\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"290\" x2=\"340\" y2=\"290\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"265\" x2=\"340\" y2=\"265\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"240\" x2=\"340\" y2=\"240\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"215\" x2=\"340\" y2=\"215\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"190\" x2=\"340\" y2=\"190\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"165\" x2=\"340\" y2=\"165\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"140\" x2=\"340\" y2=\"140\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"115\" x2=\"340\" y2=\"115\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"90\" x2=\"340\" y2=\"90\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"65\" x2=\"340\" y2=\"65\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"40\" x2=\"340\" y2=\"40\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"15\" x2=\"340\" y2=\"15\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"190\" y1=\"15\" x2=\"190\" y2=\"315\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"165\" x2=\"340\" y2=\"165\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"90\" y=\"187\">-4</text><text x=\"140\" y=\"187\">-2</text><text x=\"240\" y=\"187\">2</text><text x=\"290\" y=\"187\">4</text><text x=\"174\" y=\"271\">-4</text><text x=\"174\" y=\"221\">-2</text><text x=\"174\" y=\"121\">2</text><text x=\"174\" y=\"71\">4</text></g><path d=\"M115 215 L{40 + ((x) - (-6))*25.0000} 215 L{40 + ((x) - (-6))*25.0000} {315 - ((y) - (-6))*25.0000}\" fill=\"none\" stroke=\"#C9B6C4\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><line x1=\"115\" y1=\"215\" x2=\"{40 + ((x) - (-6))*25.0000}\" y2=\"{315 - ((y) - (-6))*25.0000}\" stroke=\"#631654\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"115\" cy=\"215\" r=\"10\" fill=\"#2E86AB\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"{40 + ((x) - (-6))*25.0000}\" cy=\"{315 - ((y) - (-6))*25.0000}\" r=\"10\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"{40 + (((x-3)/2) - (-6))*25.0000}\" cy=\"{315 - (((y-2)/2) - (-6))*25.0000}\" r=\"8\" fill=\"#2FA86A\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"370\" y=\"50\" font-size=\"24\" font-weight=\"800\" fill=\"#2E86AB\">A(−3, −2)</text><text x=\"370\" y=\"90\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">B({x}, {y})</text><text x=\"370\" y=\"130\" font-size=\"30\" font-weight=\"800\" fill=\"#631654\">AB = {D:2}</text><text x=\"370\" y=\"170\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">Midpoint M({Mx:1}, {My:1})</text><text x=\"370\" y=\"230\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\">across {x+3}, up {y+2}</text></svg>",
+        "solution": {
+          "title": "Distance and midpoint",
+          "lines": [
+            "AB = √((x₂ − x₁)² + (y₂ − y₁)²)",
+            "AB = √({x+3}² + {y+2}²) = √{(x+3)^2+(y+2)^2} = {D:2}",
+            "M = ((−3 + {x})/2, (−2 + {y})/2) = ({Mx:1}, {My:1})"
+          ],
+          "note": "The distance of a point (x, y) from the origin is √(x² + y²)."
+        },
+        "predict": [
+          {
+            "text": "B moves from (3, 4) to (0, 2). The distance AB will be…",
+            "set": {
+              "x": 3,
+              "y": 4
+            },
+            "then": {
+              "x": 0,
+              "y": 2
+            },
+            "options": ["exactly 5", "about 4", "exactly 7"],
+            "answer": 0,
+            "explain": "Across 3, up 4: √(9 + 16) = √25 = 5, a 3-4-5 right triangle."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Put B where AB = 10.",
+            "outputs": [
+              {
+                "id": "D",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "say": "6 across and 8 up (or 8 and 6): √(36 + 64) = 10."
+          },
+          {
+            "text": "Put B so that the midpoint of AB is the origin.",
+            "outputs": [
+              {
+                "id": "Mx",
+                "equals": 0
+              },
+              {
+                "id": "My",
+                "equals": 0
+              }
+            ],
+            "say": "B = (3, 2): the origin is halfway between (−3, −2) and (3, 2)."
+          },
+          {
+            "text": "Put B on the y-axis, 5 units from A.",
+            "inputs": [
+              {
+                "id": "x",
+                "equals": 0
+              }
+            ],
+            "outputs": [
+              {
+                "id": "D",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "say": "B = (0, 2): across 3, up 4, distance 5. A point on the y-axis has x = 0."
+          }
+        ],
+        "doneText": "Pythagoras on a grid!"
+      }
+    },
+    {
+      "label": "Section formula",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps in order to find the point P that divides A(1, 2) and B(7, 8) in the ratio 1 : 2.",
+        "intro": "P is one third of the way from A to B.",
+        "items": [
+          {
+            "text": "m₁ = 1, m₂ = 2",
+            "say": "AP : PB = 1 : 2."
+          },
+          {
+            "text": "x = (m₁x₂ + m₂x₁) ÷ (m₁ + m₂)",
+            "say": "The section formula, the same for y."
+          },
+          {
+            "text": "x = (1 × 7 + 2 × 1) ÷ 3 = 3",
+            "say": "7 + 2 = 9, and 9 ÷ 3 = 3."
+          },
+          {
+            "text": "y = (1 × 8 + 2 × 2) ÷ 3 = 4",
+            "say": "8 + 4 = 12, and 12 ÷ 3 = 4."
+          },
+          {
+            "text": "P = (3, 4)",
+            "say": "Check: from A to P is 2 across, from P to B is 4 across: 1 : 2."
+          }
+        ],
+        "hintWrong": "Name the ratio first, write the formula, then work out x, then y.",
+        "doneText": "Divided in the right ratio!"
+      }
+    },
+    {
+      "label": "Formulas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its formula.",
+        "intro": "The points are (x₁, y₁) and (x₂, y₂).",
+        "pairs": [
+          [
+            {
+              "text": "Distance between two points"
+            },
+            {
+              "text": "√((x₂ − x₁)² + (y₂ − y₁)²)"
+            },
+            "It comes from Pythagoras' theorem."
+          ],
+          [
+            {
+              "text": "Distance from the origin"
+            },
+            {
+              "text": "√(x² + y²)"
+            },
+            "The other point is (0, 0)."
+          ],
+          [
+            {
+              "text": "Midpoint"
+            },
+            {
+              "text": "((x₁ + x₂)/2, (y₁ + y₂)/2)"
+            },
+            "The average of the x-values and of the y-values."
+          ],
+          [
+            {
+              "text": "Point dividing in ratio m₁ : m₂"
+            },
+            {
+              "text": "((m₁x₂ + m₂x₁)/(m₁ + m₂), (m₁y₂ + m₂y₁)/(m₁ + m₂))"
+            },
+            "The section formula. With m₁ = m₂ it gives the midpoint."
+          ],
+          [
+            {
+              "text": "Any point on the x-axis"
+            },
+            {
+              "text": "(x, 0)"
+            },
+            "On the x-axis the y-coordinate is 0."
+          ]
+        ],
+        "doneText": "Formulas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The distance between (2, 3) and (5, 7) is…",
+            "options": ["5", "7", "25", "√7"],
+            "answer": 0,
+            "explain": "√(3² + 4²) = √25 = 5."
+          },
+          {
+            "q": "The midpoint of (−4, 6) and (2, −2) is…",
+            "options": ["(−1, 2)", "(−2, 4)", "(1, −2)", "(3, 4)"],
+            "answer": 0,
+            "explain": "((−4 + 2)/2, (6 − 2)/2) = (−1, 2)."
+          },
+          {
+            "q": "The distance of (−6, 8) from the origin is…",
+            "options": ["10", "14", "2", "100"],
+            "answer": 0,
+            "explain": "√(36 + 64) = √100 = 10."
+          },
+          {
+            "q": "In what ratio does the x-axis divide the segment joining (1, −3) and (4, 6)?",
+            "options": ["1 : 2", "2 : 1", "1 : 3", "3 : 1"],
+            "answer": 0,
+            "explain": "On the x-axis y = 0: (6m₁ − 3m₂)/(m₁ + m₂) = 0, so 6m₁ = 3m₂ and m₁ : m₂ = 1 : 2."
+          },
+          {
+            "type": "truefalse",
+            "q": "The points (0, 0), (3, 0) and (0, 4) form a right triangle with hypotenuse 5.",
+            "answer": true,
+            "explain": "The legs lie on the axes, and √(3² + 4²) = 5."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The midpoint of (a, b) and (−a, −b) is the origin.",
+            "reason": "The midpoint is the average of the coordinates.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: (a − a)/2 = 0 and (b − b)/2 = 0."
+          },
+          {
+            "q": "Which point lies on the y-axis?",
+            "options": ["(0, −5)", "(−5, 0)", "(5, 5)", "(1, 0)"],
+            "answer": 0,
+            "explain": "On the y-axis the x-coordinate is 0."
+          }
+        ]
+      }
+    }
+  ]
+}

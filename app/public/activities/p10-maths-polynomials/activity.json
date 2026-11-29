@@ -1,0 +1,288 @@
+{
+  "id": "p10-maths-polynomials",
+  "level": "class-10",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Polynomials",
+  "icon": "📈",
+  "topic": "Degree, graphs of polynomials, zeros, the sum and product of the zeros of a quadratic",
+  "concept": "maths.algebra.polynomials",
+  "doneText": "Chapter complete! You can see the zeros of a polynomial on its graph.",
+  "steps": [
+    {
+      "label": "Zeros on a graph",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change b and c. Watch where the curve meets the x-axis: those x-values are the zeros.",
+        "intro": "The graph of y = x² + bx + c is a parabola. Its zeros are where y = 0.",
+        "sliders": [
+          {
+            "id": "b",
+            "label": "b, the x coefficient",
+            "min": -6,
+            "max": 6,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "c, the constant",
+            "min": -8,
+            "max": 8,
+            "step": 1,
+            "value": -4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "D": "b ^ 2 - 4 * c",
+          "n": "min(1, max(0, D * 1000)) + min(1, max(0, D * 1000 + 1))",
+          "s": "0 - b",
+          "p": "c"
+        },
+        "picture": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"plgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"plmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"plsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"plds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><clipPath id=\"plclip\"><rect x=\"60\" y=\"15\" width=\"480\" height=\"300\"/></clipPath><rect x=\"60\" y=\"15\" width=\"480\" height=\"300\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"60\" y1=\"15\" x2=\"60\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"140\" y1=\"15\" x2=\"140\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"15\" x2=\"180\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"15\" x2=\"220\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"260\" y1=\"15\" x2=\"260\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"300\" y1=\"15\" x2=\"300\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"340\" y1=\"15\" x2=\"340\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"380\" y1=\"15\" x2=\"380\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"420\" y1=\"15\" x2=\"420\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"460\" y1=\"15\" x2=\"460\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"500\" y1=\"15\" x2=\"500\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"540\" y1=\"15\" x2=\"540\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"315\" x2=\"540\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"300\" x2=\"540\" y2=\"300\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"285\" x2=\"540\" y2=\"285\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"270\" x2=\"540\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"255\" x2=\"540\" y2=\"255\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"240\" x2=\"540\" y2=\"240\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"225\" x2=\"540\" y2=\"225\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"210\" x2=\"540\" y2=\"210\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"195\" x2=\"540\" y2=\"195\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"180\" x2=\"540\" y2=\"180\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"165\" x2=\"540\" y2=\"165\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"150\" x2=\"540\" y2=\"150\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"135\" x2=\"540\" y2=\"135\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"120\" x2=\"540\" y2=\"120\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"105\" x2=\"540\" y2=\"105\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"90\" x2=\"540\" y2=\"90\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"75\" x2=\"540\" y2=\"75\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"60\" x2=\"540\" y2=\"60\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"45\" x2=\"540\" y2=\"45\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"30\" x2=\"540\" y2=\"30\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"15\" x2=\"540\" y2=\"15\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"300\" y1=\"15\" x2=\"300\" y2=\"315\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"60\" y1=\"165\" x2=\"540\" y2=\"165\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"140\" y=\"187\">-4</text><text x=\"220\" y=\"187\">-2</text><text x=\"380\" y=\"187\">2</text><text x=\"460\" y=\"187\">4</text><text x=\"284\" y=\"291\">-8</text><text x=\"284\" y=\"261\">-6</text><text x=\"284\" y=\"231\">-4</text><text x=\"284\" y=\"201\">-2</text><text x=\"284\" y=\"141\">2</text><text x=\"284\" y=\"111\">4</text><text x=\"284\" y=\"81\">6</text><text x=\"284\" y=\"51\">8</text></g><path d=\"M60 {165 - (36 + b*(-6) + c)*15}L70 {165 - (33.0625 + b*(-5.75) + c)*15}L80 {165 - (30.25 + b*(-5.5) + c)*15}L90 {165 - (27.5625 + b*(-5.25) + c)*15}L100 {165 - (25 + b*(-5) + c)*15}L110 {165 - (22.5625 + b*(-4.75) + c)*15}L120 {165 - (20.25 + b*(-4.5) + c)*15}L130 {165 - (18.0625 + b*(-4.25) + c)*15}L140 {165 - (16 + b*(-4) + c)*15}L150 {165 - (14.0625 + b*(-3.75) + c)*15}L160 {165 - (12.25 + b*(-3.5) + c)*15}L170 {165 - (10.5625 + b*(-3.25) + c)*15}L180 {165 - (9 + b*(-3) + c)*15}L190 {165 - (7.5625 + b*(-2.75) + c)*15}L200 {165 - (6.25 + b*(-2.5) + c)*15}L210 {165 - (5.0625 + b*(-2.25) + c)*15}L220 {165 - (4 + b*(-2) + c)*15}L230 {165 - (3.0625 + b*(-1.75) + c)*15}L240 {165 - (2.25 + b*(-1.5) + c)*15}L250 {165 - (1.5625 + b*(-1.25) + c)*15}L260 {165 - (1 + b*(-1) + c)*15}L270 {165 - (0.5625 + b*(-0.75) + c)*15}L280 {165 - (0.25 + b*(-0.5) + c)*15}L290 {165 - (0.0625 + b*(-0.25) + c)*15}L300 {165 - (0 + b*(0) + c)*15}L310 {165 - (0.0625 + b*(0.25) + c)*15}L320 {165 - (0.25 + b*(0.5) + c)*15}L330 {165 - (0.5625 + b*(0.75) + c)*15}L340 {165 - (1 + b*(1) + c)*15}L350 {165 - (1.5625 + b*(1.25) + c)*15}L360 {165 - (2.25 + b*(1.5) + c)*15}L370 {165 - (3.0625 + b*(1.75) + c)*15}L380 {165 - (4 + b*(2) + c)*15}L390 {165 - (5.0625 + b*(2.25) + c)*15}L400 {165 - (6.25 + b*(2.5) + c)*15}L410 {165 - (7.5625 + b*(2.75) + c)*15}L420 {165 - (9 + b*(3) + c)*15}L430 {165 - (10.5625 + b*(3.25) + c)*15}L440 {165 - (12.25 + b*(3.5) + c)*15}L450 {165 - (14.0625 + b*(3.75) + c)*15}L460 {165 - (16 + b*(4) + c)*15}L470 {165 - (18.0625 + b*(4.25) + c)*15}L480 {165 - (20.25 + b*(4.5) + c)*15}L490 {165 - (22.5625 + b*(4.75) + c)*15}L500 {165 - (25 + b*(5) + c)*15}L510 {165 - (27.5625 + b*(5.25) + c)*15}L520 {165 - (30.25 + b*(5.5) + c)*15}L530 {165 - (33.0625 + b*(5.75) + c)*15}L540 {165 - (36 + b*(6) + c)*15}\" fill=\"none\" stroke=\"#631654\" stroke-width=\"5\" stroke-linecap=\"round\" clip-path=\"url(#plclip)\"/><g opacity=\"{min(1, max(0, D + 1))}\"><circle cx=\"{60 + (((0-b-sqrt(max(D,0)))/2) - (-6))*40.0000}\" cy=\"165\" r=\"10\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"{60 + (((0-b+sqrt(max(D,0)))/2) - (-6))*40.0000}\" cy=\"165\" r=\"10\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/></g><text x=\"560\" y=\"50\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">b = {b}, c = {c}</text><text x=\"560\" y=\"90\" font-size=\"30\" font-weight=\"800\" fill=\"#E96E24\">Zeros: {n}</text><text x=\"560\" y=\"140\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\" opacity=\"{min(1,max(0,D+1))}\">x = {(0-b-sqrt(max(D,0)))/2:2}, {(0-b+sqrt(max(D,0)))/2:2}</text><text x=\"560\" y=\"140\" font-size=\"20\" font-weight=\"700\" fill=\"#CC3054\" opacity=\"{1-min(1,max(0,D+1))}\">no real zeros</text><text x=\"560\" y=\"190\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">sum = {0-b}</text><text x=\"560\" y=\"230\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">product = {c}</text></svg>",
+        "solution": {
+          "title": "Zeros and coefficients",
+          "lines": [
+            "y = x² + bx + c with a = 1, b = {b}, c = {c}",
+            "b² − 4ac = {D}, so {n} zero(s)",
+            "Sum of zeros = −b/a = {0-b}, product = c/a = {c}"
+          ],
+          "note": "For ax² + bx + c, the zeros α and β always have α + β = −b/a and αβ = c/a."
+        },
+        "predict": [
+          {
+            "text": "y = x² − 4 has zeros −2 and 2. If c changes from −4 to +4, the curve…",
+            "set": {
+              "b": 0,
+              "c": -4
+            },
+            "then": {
+              "c": 4
+            },
+            "options": ["lifts off the x-axis: no zeros", "still has two zeros", "has three zeros"],
+            "answer": 0,
+            "explain": "x² + 4 is always at least 4, so it never reaches y = 0. A quadratic has at most two zeros, maybe fewer."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the curve just touch the x-axis: one zero.",
+            "outputs": [
+              {
+                "id": "n",
+                "equals": 1
+              }
+            ],
+            "say": "One zero! The curve touches the x-axis at its lowest point, and b² = 4c."
+          },
+          {
+            "text": "Lift the curve so that it has no zeros.",
+            "outputs": [
+              {
+                "id": "n",
+                "equals": 0
+              }
+            ],
+            "say": "No zeros: the curve stays above the x-axis."
+          },
+          {
+            "text": "Make the zeros 2 and 3.",
+            "outputs": [
+              {
+                "id": "s",
+                "equals": 5
+              },
+              {
+                "id": "p",
+                "equals": 6
+              }
+            ],
+            "say": "Sum 5 and product 6 give x² − 5x + 6 = (x − 2)(x − 3)."
+          }
+        ],
+        "doneText": "Zeros are where the curve crosses y = 0!"
+      }
+    },
+    {
+      "label": "Degree",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each polynomial into its degree.",
+        "intro": "The degree is the highest power of x.",
+        "bins": [
+          {
+            "id": "1",
+            "label": "📏 Linear (1)"
+          },
+          {
+            "id": "2",
+            "label": "🌈 Quadratic (2)"
+          },
+          {
+            "id": "3",
+            "label": "〰️ Cubic (3)"
+          }
+        ],
+        "items": [
+          {
+            "text": "3x + 2",
+            "bin": "1",
+            "say": "The highest power is x¹: linear. Its graph is a straight line."
+          },
+          {
+            "text": "5 − x",
+            "bin": "1",
+            "say": "−x has power 1: linear."
+          },
+          {
+            "text": "x² − 4",
+            "bin": "2",
+            "say": "Highest power x²: quadratic, a parabola."
+          },
+          {
+            "text": "x² + x + 1",
+            "bin": "2",
+            "say": "Highest power x²: quadratic."
+          },
+          {
+            "text": "4x − 3x²",
+            "bin": "2",
+            "say": "The x² term makes it quadratic, even though it comes last."
+          },
+          {
+            "text": "2x³ + x",
+            "bin": "3",
+            "say": "Highest power x³: cubic."
+          },
+          {
+            "text": "x³",
+            "bin": "3",
+            "say": "x³ alone is a cubic polynomial."
+          },
+          {
+            "text": "7 + x − x³",
+            "bin": "3",
+            "say": "−x³ makes it cubic."
+          }
+        ],
+        "doneText": "Degree sorted!"
+      }
+    },
+    {
+      "label": "Key facts",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its fact.",
+        "intro": "A polynomial of degree n has at most n zeros.",
+        "pairs": [
+          [
+            {
+              "text": "Linear, ax + b"
+            },
+            {
+              "text": "A straight line, at most 1 zero"
+            },
+            "The zero of ax + b is −b/a."
+          ],
+          [
+            {
+              "text": "Quadratic, ax² + bx + c"
+            },
+            {
+              "text": "A parabola, at most 2 zeros"
+            },
+            "It opens upwards if a > 0, downwards if a < 0."
+          ],
+          [
+            {
+              "text": "Cubic, degree 3"
+            },
+            {
+              "text": "At most 3 zeros"
+            },
+            "Its graph can cross the x-axis up to three times."
+          ],
+          [
+            {
+              "text": "Sum of zeros of ax² + bx + c"
+            },
+            {
+              "text": "−b/a"
+            },
+            "α + β = −(coefficient of x) ÷ (coefficient of x²)."
+          ],
+          [
+            {
+              "text": "Product of zeros of ax² + bx + c"
+            },
+            {
+              "text": "c/a"
+            },
+            "αβ = constant term ÷ coefficient of x²."
+          ]
+        ],
+        "doneText": "Facts matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What are the zeros of x² − 7x + 10?",
+            "options": ["2 and 5", "−2 and −5", "7 and 10", "1 and 10"],
+            "answer": 0,
+            "explain": "x² − 7x + 10 = (x − 2)(x − 5), which is 0 when x = 2 or x = 5."
+          },
+          {
+            "q": "Find a quadratic whose zeros have sum 4 and product 3.",
+            "options": ["x² − 4x + 3", "x² + 4x + 3", "x² − 3x + 4", "x² + 3x − 4"],
+            "answer": 0,
+            "explain": "x² − (sum)x + (product) = x² − 4x + 3. Its zeros are 1 and 3."
+          },
+          {
+            "q": "The graph of a polynomial cuts the x-axis at 3 points. Its number of zeros is…",
+            "options": ["3", "2", "1", "0"],
+            "answer": 0,
+            "explain": "Each point where the graph meets the x-axis is a zero."
+          },
+          {
+            "q": "For 2x² + 6x − 8, the product of the zeros is…",
+            "options": ["−4", "−3", "4", "3"],
+            "answer": 0,
+            "explain": "c/a = −8/2 = −4. (The zeros are 1 and −4.)"
+          },
+          {
+            "type": "truefalse",
+            "q": "A quadratic polynomial can have three zeros.",
+            "answer": false,
+            "explain": "A polynomial of degree 2 has at most 2 zeros."
+          },
+          {
+            "type": "assertion",
+            "assertion": "x² + 1 has no real zeros.",
+            "reason": "x² + 1 is at least 1 for every real x.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: the graph never reaches the x-axis."
+          },
+          {
+            "q": "The zero of the linear polynomial 2x − 6 is…",
+            "options": ["3", "−3", "6", "2"],
+            "answer": 0,
+            "explain": "2x − 6 = 0 gives x = 3."
+          }
+        ]
+      }
+    }
+  ]
+}

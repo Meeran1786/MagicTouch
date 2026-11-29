@@ -1,0 +1,297 @@
+{
+  "id": "p10-maths-surface-volume",
+  "level": "class-10",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Surface areas and volumes",
+  "icon": "💊",
+  "topic": "Surface area and volume of objects made by joining cubes, cuboids, cylinders, cones, spheres and hemispheres",
+  "concept": "maths.mensuration.surface-volume",
+  "doneText": "Chapter complete! You can measure solids made of simple shapes.",
+  "steps": [
+    {
+      "label": "A capsule",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "A capsule is a cylinder with a hemisphere at each end. Change the radius and the cylinder's length.",
+        "intro": "Add the volumes of the parts. For the surface, add only the outside surfaces you can touch.",
+        "sliders": [
+          {
+            "id": "r",
+            "label": "Radius r (cm)",
+            "min": 1,
+            "max": 7,
+            "step": 0.5,
+            "value": 3,
+            "unit": " cm"
+          },
+          {
+            "id": "h",
+            "label": "Length of the cylinder h (cm)",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 8,
+            "unit": " cm"
+          }
+        ],
+        "formulas": {
+          "k": "min(24, 230 / (h / 2 + r), 105 / r)",
+          "V": "pi * r ^ 2 * h + 4 / 3 * pi * r ^ 3",
+          "S": "2 * pi * r * h + 4 * pi * r ^ 2",
+          "Lt": "h + 2 * r",
+          "q": "h - 2 * r"
+        },
+        "picture": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"svgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"svmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"svsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"svds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"svball\" cx=\".4\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FFE9D6\"/><stop offset=\"1\" stop-color=\"#E96E24\"/></radialGradient><linearGradient id=\"svbody\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFE9D6\"/><stop offset=\".45\" stop-color=\"#F6A066\"/><stop offset=\"1\" stop-color=\"#C9561A\"/></linearGradient><ellipse cx=\"280\" cy=\"{180+r*k+16}\" rx=\"{(h/2+r)*k+10}\" ry=\"9\" fill=\"url(#svsh)\"/><g filter=\"url(#svds)\"><circle cx=\"{280-h*k/2}\" cy=\"170\" r=\"{r*k}\" fill=\"url(#svball)\"/><circle cx=\"{280+h*k/2}\" cy=\"170\" r=\"{r*k}\" fill=\"url(#svball)\"/><rect x=\"{280-h*k/2}\" y=\"{170-r*k}\" width=\"{h*k}\" height=\"{2*r*k}\" fill=\"url(#svbody)\"/></g><g stroke=\"#3D0E37\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"{min(1,h)}\"><line x1=\"{280-h*k/2}\" y1=\"{170-r*k}\" x2=\"{280-h*k/2}\" y2=\"{170+r*k}\"/><line x1=\"{280+h*k/2}\" y1=\"{170-r*k}\" x2=\"{280+h*k/2}\" y2=\"{170+r*k}\"/></g><text x=\"280\" y=\"{160-r*k}\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">cylinder h = {h} cm</text><text x=\"280\" y=\"{196+r*k+24}\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">total length {Lt} cm · r = {r} cm</text><text x=\"530\" y=\"50\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Volume</text><text x=\"530\" y=\"90\" font-size=\"28\" font-weight=\"800\" fill=\"#E96E24\">{V:1} cm³</text><text x=\"530\" y=\"130\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Surface</text><text x=\"530\" y=\"170\" font-size=\"28\" font-weight=\"800\" fill=\"#2E86AB\">{S:1} cm²</text></svg>",
+        "solution": {
+          "title": "Add the parts",
+          "lines": [
+            "Volume = πr²h + 2 × ⅔πr³ = {pi*r^2*h:1} + {4/3*pi*r^3:1} = {V:1} cm³",
+            "Surface = 2πrh + 2 × 2πr² = {2*pi*r*h:1} + {4*pi*r^2:1} = {S:1} cm²",
+            "Total length = h + 2r = {Lt} cm"
+          ],
+          "note": "The flat circles where the parts join are inside the capsule, so they are not part of its surface."
+        },
+        "predict": [
+          {
+            "text": "r = 2 cm, h = 10 cm. If the radius doubles to 4 cm, the volume of the two round ends together becomes…",
+            "set": {
+              "r": 2,
+              "h": 10
+            },
+            "then": {
+              "r": 4
+            },
+            "options": ["8 times as big", "2 times as big", "4 times as big"],
+            "answer": 0,
+            "explain": "Two hemispheres make a sphere, with volume 4/3 πr³. Doubling r multiplies r³ by 2 × 2 × 2 = 8."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Shrink the cylinder away. What is left?",
+            "inputs": [
+              {
+                "id": "h",
+                "equals": 0
+              }
+            ],
+            "say": "Two hemispheres make a sphere: V = 4/3 πr³ and S = 4πr²."
+          },
+          {
+            "text": "Make a capsule 14 cm long with radius 2 cm.",
+            "inputs": [
+              {
+                "id": "r",
+                "equals": 2
+              }
+            ],
+            "outputs": [
+              {
+                "id": "Lt",
+                "equals": 14
+              }
+            ],
+            "say": "14 = h + 2 × 2, so the cylinder is 10 cm long."
+          },
+          {
+            "text": "Make the cylinder's curved surface equal to the area of the two ends.",
+            "outputs": [
+              {
+                "id": "q",
+                "equals": 0
+              }
+            ],
+            "say": "2πrh = 4πr² when h = 2r."
+          }
+        ],
+        "doneText": "Add the parts, count only the outside!"
+      }
+    },
+    {
+      "label": "What is it made of?",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each object onto the solids that make it.",
+        "intro": "Many everyday objects are simple solids joined together.",
+        "pairs": [
+          [
+            {
+              "icon": "🍦",
+              "text": "Ice cream cone"
+            },
+            {
+              "text": "A cone with a hemisphere on top"
+            },
+            "The ice cream fills the cone and rounds off on top."
+          ],
+          [
+            {
+              "icon": "⛺",
+              "text": "Circus tent"
+            },
+            {
+              "text": "A cylinder with a cone on top"
+            },
+            "The canvas covers the curved cylinder and the cone, not the floor."
+          ],
+          [
+            {
+              "icon": "💊",
+              "text": "Medicine capsule"
+            },
+            {
+              "text": "A cylinder with a hemisphere at each end"
+            },
+            "The shape in the simulation."
+          ],
+          [
+            {
+              "icon": "🧪",
+              "text": "Test tube"
+            },
+            {
+              "text": "A cylinder with one hemisphere at the bottom"
+            },
+            "The top is open."
+          ],
+          [
+            {
+              "icon": "🐦",
+              "text": "Bird bath"
+            },
+            {
+              "text": "A cylinder with a hemisphere hollowed out"
+            },
+            "Subtract the hemisphere's volume from the cylinder's."
+          ]
+        ],
+        "doneText": "Shapes inside shapes!"
+      }
+    },
+    {
+      "label": "Volume or surface?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each formula into volume or surface area.",
+        "intro": "Volume has r³ or three lengths multiplied (cm³). Area has two lengths (cm²).",
+        "bins": [
+          {
+            "id": "v",
+            "label": "🧊 Volume"
+          },
+          {
+            "id": "s",
+            "label": "🎁 Surface area"
+          }
+        ],
+        "items": [
+          {
+            "text": "πr²h (cylinder)",
+            "bin": "v",
+            "say": "Base area × height: three lengths multiplied."
+          },
+          {
+            "text": "⅓πr²h (cone)",
+            "bin": "v",
+            "say": "A cone holds one third of the cylinder with the same base and height."
+          },
+          {
+            "text": "4/3 πr³ (sphere)",
+            "bin": "v",
+            "say": "r³: a volume."
+          },
+          {
+            "text": "l × b × h (cuboid)",
+            "bin": "v",
+            "say": "Length × breadth × height."
+          },
+          {
+            "text": "2πrh (cylinder)",
+            "bin": "s",
+            "say": "The curved surface: two lengths, r and h."
+          },
+          {
+            "text": "πrl (cone)",
+            "bin": "s",
+            "say": "The curved surface of a cone, with slant height l."
+          },
+          {
+            "text": "4πr² (sphere)",
+            "bin": "s",
+            "say": "r²: an area."
+          },
+          {
+            "text": "3πr² (hemisphere, total)",
+            "bin": "s",
+            "say": "Curved 2πr² plus the flat circle πr²."
+          }
+        ],
+        "doneText": "cm³ for volume, cm² for area!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Two cubes of side 4 cm are joined end to end. The surface area of the cuboid is…",
+            "options": ["160 cm²", "192 cm²", "128 cm²", "96 cm²"],
+            "answer": 0,
+            "explain": "The cuboid is 8 × 4 × 4: 2(32 + 32 + 16) = 160 cm². Two faces are hidden where the cubes join."
+          },
+          {
+            "q": "A toy is a cone of radius 3.5 cm on a hemisphere of the same radius. The hemisphere's volume is (π = 22/7)…",
+            "options": ["about 89.8 cm³", "about 179.7 cm³", "about 38.5 cm³", "about 77 cm³"],
+            "answer": 0,
+            "explain": "⅔ × 22/7 × 3.5³ = ⅔ × 22/7 × 42.875 ≈ 89.8 cm³."
+          },
+          {
+            "q": "The curved surface area of a hemisphere of radius r is…",
+            "options": ["2πr²", "πr²", "3πr²", "4πr²"],
+            "answer": 0,
+            "explain": "Half of a sphere's 4πr²."
+          },
+          {
+            "q": "A solid is a cylinder with a cone on top. To find its volume we…",
+            "options": [
+              "add the two volumes",
+              "multiply the two volumes",
+              "subtract the cone from the cylinder",
+              "add the two surface areas"
+            ],
+            "answer": 0,
+            "explain": "The parts are joined, so the volumes add."
+          },
+          {
+            "type": "truefalse",
+            "q": "When two solids are joined, the total surface area is the sum of their total surface areas.",
+            "answer": false,
+            "explain": "The faces where they join are hidden, so they must be left out."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The volume of a cone is one third of the volume of a cylinder with the same base and height.",
+            "reason": "V(cone) = ⅓πr²h and V(cylinder) = πr²h.",
+            "answer": 0,
+            "explain": "Both are true, and the formulas explain it."
+          },
+          {
+            "q": "A sphere of radius 3 cm has volume (in terms of π)…",
+            "options": ["36π cm³", "12π cm³", "27π cm³", "108π cm³"],
+            "answer": 0,
+            "explain": "4/3 × π × 27 = 36π cm³."
+          }
+        ]
+      }
+    }
+  ]
+}

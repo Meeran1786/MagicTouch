@@ -26,6 +26,30 @@ export const MTExpr = (function () {
     tan: function (d) {
       return Math.tan((d * Math.PI) / 180);
     },
+    // highest common factor and lowest common multiple of two whole numbers (inputs are rounded)
+    gcd: function (a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b) {
+        const t = a % b;
+        a = b;
+        b = t;
+      }
+      return a;
+    },
+    lcm: function (a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      if (!a || !b) return 0;
+      let x = a,
+        y = b;
+      while (y) {
+        const t = x % y;
+        x = y;
+        y = t;
+      }
+      return (a / x) * b;
+    },
   };
   const CONST = { pi: Math.PI, e: Math.E };
   const cache = {};
@@ -193,10 +217,14 @@ export const MTExpr = (function () {
     const r = Math.round(x * 1000) / 1000;
     return String(r).replace("-", "−");
   }
+  // inside an SVG/HTML tag (an attribute such as x="{…}") numbers keep the ASCII minus, so negative
+  // coordinates stay valid; in visible text the typographic minus sign is used
   function fill(text, vars) {
-    return String(text).replace(/\{([^{}]+?)(?::(\d))?\}/g, function (all, e, dp) {
+    const src = String(text);
+    return src.replace(/\{([^{}]+?)(?::(\d))?\}/g, function (all, e, dp, at) {
       try {
-        return fmt(expr(e, vars), dp === undefined ? undefined : +dp);
+        const out = fmt(expr(e, vars), dp === undefined ? undefined : +dp);
+        return src.lastIndexOf("<", at) > src.lastIndexOf(">", at) ? out.replace("−", "-") : out;
       } catch (err) {
         return "{" + e + "}";
       }

@@ -1,0 +1,284 @@
+{
+  "id": "p10-maths-trigonometry",
+  "level": "class-10",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Introduction to trigonometry",
+  "icon": "📐",
+  "topic": "Trigonometric ratios of an acute angle, values at 0°, 30°, 45°, 60°, 90°, identities",
+  "concept": "maths.trigonometry.ratios",
+  "doneText": "Chapter complete! You can find and use trigonometric ratios.",
+  "steps": [
+    {
+      "label": "Ratios",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the angle θ and the size of the triangle. Watch the three ratios.",
+        "intro": "In a right triangle, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent.",
+        "sliders": [
+          {
+            "id": "t",
+            "label": "Angle θ (degrees)",
+            "min": 10,
+            "max": 80,
+            "step": 5,
+            "value": 20,
+            "unit": "°"
+          },
+          {
+            "id": "r",
+            "label": "Hypotenuse",
+            "min": 4,
+            "max": 10,
+            "step": 1,
+            "value": 10,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "opp": "r * sin(t)",
+          "adj": "r * cos(t)",
+          "s": "sin(t)",
+          "c": "cos(t)",
+          "T": "tan(t)"
+        },
+        "picture": "<svg viewBox=\"0 0 720 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"tggl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"tgmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"tgsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"tgds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><ellipse cx=\"{70+r*cos(t)*29/2}\" cy=\"310\" rx=\"{r*cos(t)*29/2+20}\" ry=\"8\" fill=\"url(#tgsh)\"/><g filter=\"url(#tgds)\"><path d=\"M70 300 L{70+r*cos(t)*29} 300 L{70+r*cos(t)*29} {300-r*sin(t)*29} Z\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"4\" stroke-linejoin=\"round\"/></g><line x1=\"{70+r*cos(t)*29}\" y1=\"300\" x2=\"{70+r*cos(t)*29}\" y2=\"{300-r*sin(t)*29}\" stroke=\"#CC3054\" stroke-width=\"6\"/><line x1=\"70\" y1=\"300\" x2=\"{70+r*cos(t)*29}\" y2=\"300\" stroke=\"#2E86AB\" stroke-width=\"6\"/><line x1=\"70\" y1=\"300\" x2=\"{70+r*cos(t)*29}\" y2=\"{300-r*sin(t)*29}\" stroke=\"#631654\" stroke-width=\"6\"/><path d=\"M{70+r*cos(t)*29-16} 300 v-16 h16\" fill=\"none\" stroke=\"#3D0E37\" stroke-width=\"2.5\"/><path d=\"M120 300 A50 50 0 0 0 {70+50*cos(t)} {300-50*sin(t)}\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"4\"/><text x=\"128\" y=\"290\" font-size=\"20\" font-weight=\"800\" fill=\"#E96E24\">θ</text><text x=\"{78+r*cos(t)*29}\" y=\"{300-r*sin(t)*29/2}\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\">opp {opp:1}</text><text x=\"{70+r*cos(t)*29/2}\" y=\"326\" font-size=\"18\" font-weight=\"800\" fill=\"#2E86AB\" text-anchor=\"middle\">adj {adj:1}</text><text x=\"450\" y=\"50\" font-size=\"30\" font-weight=\"800\" fill=\"#E96E24\">θ = {t}°</text><text x=\"450\" y=\"90\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">sin θ = {s:3}</text><text x=\"450\" y=\"130\" font-size=\"26\" font-weight=\"800\" fill=\"#2E86AB\">cos θ = {c:3}</text><text x=\"450\" y=\"170\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">tan θ = {T:3}</text><text x=\"450\" y=\"230\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\">hypotenuse = {r}</text></svg>",
+        "solution": {
+          "title": "Work them out",
+          "lines": [
+            "sin θ = {opp:2} ÷ {r} = {s:3}",
+            "cos θ = {adj:2} ÷ {r} = {c:3}",
+            "tan θ = {opp:2} ÷ {adj:2} = {T:3}"
+          ],
+          "note": "sin²θ + cos²θ = {s*s+c*c:3}: it is always 1."
+        },
+        "predict": [
+          {
+            "text": "θ = 30° and the hypotenuse is 5, so sin θ = 0.5. If the hypotenuse doubles to 10, sin θ will…",
+            "set": {
+              "t": 30,
+              "r": 5
+            },
+            "then": {
+              "r": 10
+            },
+            "options": ["stay 0.5", "double to 1", "halve to 0.25"],
+            "answer": 0,
+            "explain": "The opposite side doubles too. The ratios depend only on the angle, not on the size of the triangle."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make tan θ = 1.",
+            "outputs": [
+              {
+                "id": "T",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "tan 45° = 1: the opposite and adjacent sides are equal."
+          },
+          {
+            "text": "Make cos θ = 0.5.",
+            "outputs": [
+              {
+                "id": "c",
+                "equals": 0.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "cos 60° = 1/2."
+          },
+          {
+            "text": "Make sin θ = 0.5.",
+            "outputs": [
+              {
+                "id": "s",
+                "equals": 0.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "sin 30° = 1/2: the opposite side is half the hypotenuse."
+          }
+        ],
+        "doneText": "The angle decides the ratios!"
+      }
+    },
+    {
+      "label": "Special angles",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each ratio onto its exact value.",
+        "intro": "These values come from half an equilateral triangle and half a square.",
+        "pairs": [
+          [
+            {
+              "text": "sin 30°"
+            },
+            {
+              "text": "1/2"
+            },
+            "In half an equilateral triangle of side 2, the side opposite 30° is 1."
+          ],
+          [
+            {
+              "text": "cos 30°"
+            },
+            {
+              "text": "√3/2"
+            },
+            "The adjacent side is √(4 − 1) = √3."
+          ],
+          [
+            {
+              "text": "tan 45°"
+            },
+            {
+              "text": "1"
+            },
+            "In half a square the two shorter sides are equal."
+          ],
+          [
+            {
+              "text": "tan 60°"
+            },
+            {
+              "text": "√3"
+            },
+            "tan 60° = √3/1."
+          ],
+          [
+            {
+              "text": "cos 90°"
+            },
+            {
+              "text": "0"
+            },
+            "As θ grows to 90°, the adjacent side shrinks to 0."
+          ]
+        ],
+        "doneText": "Special values learnt!"
+      }
+    },
+    {
+      "label": "Identities",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each statement into true for every angle, or not.",
+        "intro": "An identity is true for every angle where both sides are defined.",
+        "bins": [
+          {
+            "id": "yes",
+            "label": "✅ Always true"
+          },
+          {
+            "id": "no",
+            "label": "❌ Not true"
+          }
+        ],
+        "items": [
+          {
+            "text": "sin²θ + cos²θ = 1",
+            "bin": "yes",
+            "say": "From Pythagoras: opp² + adj² = hyp², then divide by hyp²."
+          },
+          {
+            "text": "1 + tan²θ = sec²θ",
+            "bin": "yes",
+            "say": "Divide sin²θ + cos²θ = 1 by cos²θ."
+          },
+          {
+            "text": "1 + cot²θ = cosec²θ",
+            "bin": "yes",
+            "say": "Divide sin²θ + cos²θ = 1 by sin²θ."
+          },
+          {
+            "text": "tan θ = sin θ / cos θ",
+            "bin": "yes",
+            "say": "(opp/hyp) ÷ (adj/hyp) = opp/adj."
+          },
+          {
+            "text": "sin θ + cos θ = 1",
+            "bin": "no",
+            "say": "At 45°, sin + cos = √2, which is about 1.41."
+          },
+          {
+            "text": "sec θ = 1 / sin θ",
+            "bin": "no",
+            "say": "sec θ = 1/cos θ. It is cosec θ that equals 1/sin θ."
+          },
+          {
+            "text": "sin 2θ = 2 sin θ",
+            "bin": "no",
+            "say": "sin 60° ≈ 0.87, but 2 sin 30° = 1."
+          },
+          {
+            "text": "tan²θ = sec²θ + 1",
+            "bin": "no",
+            "say": "It is the other way round: sec²θ = 1 + tan²θ."
+          }
+        ],
+        "doneText": "You know the identities!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "If sin A = 3/5, then cos A = …",
+            "options": ["4/5", "3/4", "5/3", "5/4"],
+            "answer": 0,
+            "explain": "The sides are 3, 4, 5: cos A = adjacent/hypotenuse = 4/5."
+          },
+          {
+            "q": "The value of sin 60° cos 30° + sin 30° cos 60° is…",
+            "options": ["1", "0", "√3/2", "1/2"],
+            "answer": 0,
+            "explain": "(√3/2)(√3/2) + (1/2)(1/2) = 3/4 + 1/4 = 1."
+          },
+          {
+            "q": "If tan A = 1, then A = …",
+            "options": ["45°", "30°", "60°", "90°"],
+            "answer": 0,
+            "explain": "tan 45° = 1."
+          },
+          {
+            "q": "(1 + tan²A) cos²A equals…",
+            "options": ["1", "tan²A", "sin²A", "0"],
+            "answer": 0,
+            "explain": "1 + tan²A = sec²A, and sec²A × cos²A = 1."
+          },
+          {
+            "type": "truefalse",
+            "q": "sin θ can be bigger than 1 for some acute angle θ.",
+            "answer": false,
+            "explain": "The opposite side is never longer than the hypotenuse, so sin θ ≤ 1."
+          },
+          {
+            "type": "assertion",
+            "assertion": "tan 45° = 1.",
+            "reason": "In a right isosceles triangle the two legs are equal.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: opposite ÷ adjacent = 1."
+          },
+          {
+            "q": "As θ increases from 0° to 90°, cos θ…",
+            "options": ["decreases from 1 to 0", "increases from 0 to 1", "stays the same", "increases without limit"],
+            "answer": 0,
+            "explain": "cos 0° = 1 and cos 90° = 0."
+          }
+        ]
+      }
+    }
+  ]
+}

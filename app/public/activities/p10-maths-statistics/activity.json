@@ -1,0 +1,247 @@
+{
+  "id": "p10-maths-statistics",
+  "level": "class-10",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Statistics",
+  "icon": "📊",
+  "topic": "Mean, median and mode of grouped data",
+  "concept": "maths.statistics.grouped-data",
+  "doneText": "Chapter complete! You can find the mean, median and mode of grouped data.",
+  "steps": [
+    {
+      "label": "Mean of grouped data",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change how many students scored 20–30 and 40–50. Watch the mean move.",
+        "intro": "For grouped data, each class is represented by its class mark (the middle value): 5, 15, 25, 35, 45.",
+        "sliders": [
+          {
+            "id": "f",
+            "label": "Students scoring 20–30",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 10,
+            "unit": ""
+          },
+          {
+            "id": "g",
+            "label": "Students scoring 40–50",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 5,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "N": "18 + f + g",
+          "SX": "4 * 5 + 6 * 15 + f * 25 + 8 * 35 + g * 45",
+          "M": "(390 + 25 * f + 45 * g) / (18 + f + g)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"stgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"stmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"stsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"stds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><line x1=\"70\" y1=\"280\" x2=\"540\" y2=\"280\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><rect x=\"84\" y=\"{280 - 4*11}\" width=\"82\" height=\"{4*11+0.5}\" rx=\"5\" fill=\"#C9A3BF\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"125\" y=\"{270 - 4*11}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{4}</text><rect x=\"174\" y=\"{280 - 6*11}\" width=\"82\" height=\"{6*11+0.5}\" rx=\"5\" fill=\"#C9A3BF\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"215\" y=\"{270 - 6*11}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{6}</text><rect x=\"264\" y=\"{280 - f*11}\" width=\"82\" height=\"{f*11+0.5}\" rx=\"5\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"305\" y=\"{270 - f*11}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{f}</text><rect x=\"354\" y=\"{280 - 8*11}\" width=\"82\" height=\"{8*11+0.5}\" rx=\"5\" fill=\"#C9A3BF\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"395\" y=\"{270 - 8*11}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{8}</text><rect x=\"444\" y=\"{280 - g*11}\" width=\"82\" height=\"{g*11+0.5}\" rx=\"5\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"485\" y=\"{270 - g*11}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{g}</text><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"80\" y=\"306\">0</text><text x=\"170\" y=\"306\">10</text><text x=\"260\" y=\"306\">20</text><text x=\"350\" y=\"306\">30</text><text x=\"440\" y=\"306\">40</text><text x=\"530\" y=\"306\">50</text></g><text x=\"305\" y=\"332\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">marks (class intervals)</text><line x1=\"{80+M*9}\" y1=\"20\" x2=\"{80+M*9}\" y2=\"284\" stroke=\"#E96E24\" stroke-width=\"5\" stroke-dasharray=\"10 7\"/><text x=\"{80+M*9}\" y=\"16\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">mean</text><text x=\"565\" y=\"50\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Mean</text><text x=\"565\" y=\"90\" font-size=\"32\" font-weight=\"800\" fill=\"#E96E24\">{M:2}</text><text x=\"565\" y=\"130\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">Σf = {N}</text><text x=\"565\" y=\"170\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">Σfx = {SX}</text></svg>",
+        "solution": {
+          "title": "Mean = Σfx ÷ Σf",
+          "lines": [
+            "Σfx = 4×5 + 6×15 + {f}×25 + 8×35 + {g}×45 = {SX}",
+            "Σf = 4 + 6 + {f} + 8 + {g} = {N}",
+            "Mean = {SX} ÷ {N} = {M:2}"
+          ],
+          "note": "The direct method. The assumed-mean and step-deviation methods give the same answer with smaller numbers."
+        },
+        "predict": [
+          {
+            "text": "More students now score 40–50. The mean will…",
+            "set": {
+              "f": 10,
+              "g": 0
+            },
+            "then": {
+              "g": 15
+            },
+            "options": ["go up", "go down", "stay the same"],
+            "answer": 0,
+            "explain": "The new students have the class mark 45, above the mean, so they pull the mean up."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the mean exactly 25.",
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 25,
+                "tol": 0.001
+              }
+            ],
+            "say": "With 3 students in 40–50, the data balances at 25, whatever is in 20–30. Values equal to the mean don't move it."
+          },
+          {
+            "text": "Keep the mean at 25 and make 40 students in all.",
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 25,
+                "tol": 0.001
+              },
+              {
+                "id": "N",
+                "equals": 40
+              }
+            ],
+            "say": "18 + f + 3 = 40, so f = 19."
+          }
+        ],
+        "doneText": "The mean balances the data!"
+      }
+    },
+    {
+      "label": "Median steps",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps in order to find the median of grouped data.",
+        "intro": "The median is the middle value when the data is arranged in order.",
+        "items": [
+          {
+            "text": "Find n = Σf",
+            "say": "Add up all the frequencies."
+          },
+          {
+            "text": "Work out n/2",
+            "say": "The median is the (n/2)th value."
+          },
+          {
+            "text": "Make a cumulative frequency column",
+            "say": "Keep a running total down the table."
+          },
+          {
+            "text": "Find the median class",
+            "say": "The first class whose cumulative frequency is more than n/2."
+          },
+          {
+            "text": "Median = l + ((n/2 − cf) ÷ f) × h",
+            "say": "l: lower limit of the median class, cf: cumulative frequency before it, f: its frequency, h: class width."
+          }
+        ],
+        "hintWrong": "Total first, then half of it, then the running totals, then the median class and the formula.",
+        "doneText": "Median found!"
+      }
+    },
+    {
+      "label": "Key ideas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its meaning.",
+        "intro": "Three averages describe the centre of data.",
+        "pairs": [
+          [
+            {
+              "text": "Class mark"
+            },
+            {
+              "text": "(lower limit + upper limit) ÷ 2"
+            },
+            "For 20–30, the class mark is 25."
+          ],
+          [
+            {
+              "text": "Mean"
+            },
+            {
+              "text": "Σfx ÷ Σf"
+            },
+            "Each class mark is weighted by how often it occurs."
+          ],
+          [
+            {
+              "text": "Modal class"
+            },
+            {
+              "text": "The class with the highest frequency"
+            },
+            "The mode lies in this class."
+          ],
+          [
+            {
+              "text": "Mode"
+            },
+            {
+              "text": "l + ((f₁ − f₀) ÷ (2f₁ − f₀ − f₂)) × h"
+            },
+            "f₁ is the modal class frequency, f₀ and f₂ those of the classes before and after."
+          ],
+          [
+            {
+              "text": "Empirical relation"
+            },
+            {
+              "text": "3 Median = Mode + 2 Mean"
+            },
+            "It connects the three averages for moderately skewed data."
+          ]
+        ],
+        "doneText": "Averages matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The class mark of 10–20 is…",
+            "options": ["15", "10", "20", "30"],
+            "answer": 0,
+            "explain": "(10 + 20) ÷ 2 = 15."
+          },
+          {
+            "q": "If Σfx = 600 and Σf = 40, the mean is…",
+            "options": ["15", "24", "640", "560"],
+            "answer": 0,
+            "explain": "600 ÷ 40 = 15."
+          },
+          {
+            "q": "Frequencies of 0–10, 10–20, 20–30, 30–40 are 5, 12, 8, 3. The modal class is…",
+            "options": ["10–20", "0–10", "20–30", "30–40"],
+            "answer": 0,
+            "explain": "12 is the highest frequency."
+          },
+          {
+            "q": "If mode = 24 and mean = 30, the median is about…",
+            "options": ["28", "26", "27", "29"],
+            "answer": 0,
+            "explain": "3 Median = 24 + 60 = 84, so the median is 28."
+          },
+          {
+            "type": "truefalse",
+            "q": "To find the median of grouped data we need cumulative frequencies.",
+            "answer": true,
+            "explain": "The cumulative frequency column shows which class holds the (n/2)th value."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Adding a value equal to the mean does not change the mean.",
+            "reason": "The total and the count grow in the same proportion.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Which average is best for the most common shoe size sold in a shop?",
+            "options": ["Mode", "Mean", "Median", "Range"],
+            "answer": 0,
+            "explain": "The shop needs the size sold most often: the mode."
+          }
+        ]
+      }
+    }
+  ]
+}

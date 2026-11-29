@@ -1,0 +1,279 @@
+{
+  "id": "p10-maths-arithmetic-progressions",
+  "level": "class-10",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Arithmetic progressions",
+  "icon": "🪜",
+  "topic": "Common difference, the nth term, the sum of the first n terms",
+  "concept": "maths.algebra.arithmetic-progressions",
+  "doneText": "Chapter complete! You can find any term and any sum of an AP.",
+  "steps": [
+    {
+      "label": "Build an AP",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose the first term a and the common difference d. Watch the first ten terms climb or fall.",
+        "intro": "In an AP, each term is the one before plus the same number d.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "First term, a",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "d",
+            "label": "Common difference, d",
+            "min": -2,
+            "max": 4,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "T": "a + 9 * d",
+          "S": "10 / 2 * (2 * a + 9 * d)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 335\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"apgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"apmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"apsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"apds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><line x1=\"40\" y1=\"210\" x2=\"550\" y2=\"210\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><rect x=\"50\" y=\"{210 - max((a + 0*d),0)*4}\" width=\"38\" height=\"{abs((a + 0*d))*4+1}\" rx=\"6\" fill=\"#631654\" opacity=\"0.55\"/><text x=\"69\" y=\"{210 - (a + 0*d)*4 - 8 + 32*(1 - min(1, max(0, (a + 0*d) + 1)))}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{(a + 0*d)}</text><text x=\"69\" y=\"324\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">a₁</text><rect x=\"100\" y=\"{210 - max((a + 1*d),0)*4}\" width=\"38\" height=\"{abs((a + 1*d))*4+1}\" rx=\"6\" fill=\"#631654\" opacity=\"0.5900000000000001\"/><text x=\"119\" y=\"{210 - (a + 1*d)*4 - 8 + 32*(1 - min(1, max(0, (a + 1*d) + 1)))}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{(a + 1*d)}</text><text x=\"119\" y=\"324\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">a₂</text><rect x=\"150\" y=\"{210 - max((a + 2*d),0)*4}\" width=\"38\" height=\"{abs((a + 2*d))*4+1}\" rx=\"6\" fill=\"#631654\" opacity=\"0.63\"/><text x=\"169\" y=\"{210 - (a + 2*d)*4 - 8 + 32*(1 - min(1, max(0, (a + 2*d) + 1)))}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{(a + 2*d)}</text><text x=\"169\" y=\"324\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">a₃</text><rect x=\"200\" y=\"{210 - max((a + 3*d),0)*4}\" width=\"38\" height=\"{abs((a + 3*d))*4+1}\" rx=\"6\" fill=\"#631654\" opacity=\"0.67\"/><text x=\"219\" y=\"{210 - (a + 3*d)*4 - 8 + 32*(1 - min(1, max(0, (a + 3*d) + 1)))}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{(a + 3*d)}</text><text x=\"219\" y=\"324\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">a₄</text><rect x=\"250\" y=\"{210 - max((a + 4*d),0)*4}\" width=\"38\" height=\"{abs((a + 4*d))*4+1}\" rx=\"6\" fill=\"#631654\" opacity=\"0.7100000000000001\"/><text x=\"269\" y=\"{210 - (a + 4*d)*4 - 8 + 32*(1 - min(1, max(0, (a + 4*d) + 1)))}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{(a + 4*d)}</text><text x=\"269\" y=\"324\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">a₅</text><rect x=\"300\" y=\"{210 - max((a + 5*d),0)*4}\" width=\"38\" height=\"{abs((a + 5*d))*4+1}\" rx=\"6\" fill=\"#631654\" opacity=\"0.75\"/><text x=\"319\" y=\"{210 - (a + 5*d)*4 - 8 + 32*(1 - min(1, max(0, (a + 5*d) + 1)))}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{(a + 5*d)}</text><text x=\"319\" y=\"324\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">a₆</text><rect x=\"350\" y=\"{210 - max((a + 6*d),0)*4}\" width=\"38\" height=\"{abs((a + 6*d))*4+1}\" rx=\"6\" fill=\"#631654\" opacity=\"0.79\"/><text x=\"369\" y=\"{210 - (a + 6*d)*4 - 8 + 32*(1 - min(1, max(0, (a + 6*d) + 1)))}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{(a + 6*d)}</text><text x=\"369\" y=\"324\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">a₇</text><rect x=\"400\" y=\"{210 - max((a + 7*d),0)*4}\" width=\"38\" height=\"{abs((a + 7*d))*4+1}\" rx=\"6\" fill=\"#631654\" opacity=\"0.8300000000000001\"/><text x=\"419\" y=\"{210 - (a + 7*d)*4 - 8 + 32*(1 - min(1, max(0, (a + 7*d) + 1)))}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{(a + 7*d)}</text><text x=\"419\" y=\"324\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">a₈</text><rect x=\"450\" y=\"{210 - max((a + 8*d),0)*4}\" width=\"38\" height=\"{abs((a + 8*d))*4+1}\" rx=\"6\" fill=\"#631654\" opacity=\"0.8700000000000001\"/><text x=\"469\" y=\"{210 - (a + 8*d)*4 - 8 + 32*(1 - min(1, max(0, (a + 8*d) + 1)))}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{(a + 8*d)}</text><text x=\"469\" y=\"324\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">a₉</text><rect x=\"500\" y=\"{210 - max((a + 9*d),0)*4}\" width=\"38\" height=\"{abs((a + 9*d))*4+1}\" rx=\"6\" fill=\"#E96E24\" opacity=\"1\"/><text x=\"519\" y=\"{210 - (a + 9*d)*4 - 8 + 32*(1 - min(1, max(0, (a + 9*d) + 1)))}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{(a + 9*d)}</text><text x=\"519\" y=\"324\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">a₁₀</text><text x=\"575\" y=\"60\" font-size=\"30\" font-weight=\"800\" fill=\"#E96E24\">a₁₀ = {T}</text><text x=\"575\" y=\"100\" font-size=\"30\" font-weight=\"800\" fill=\"#631654\">S₁₀ = {S}</text><text x=\"575\" y=\"140\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">d = {d}</text></svg>",
+        "solution": {
+          "title": "Term and sum",
+          "lines": [
+            "a₁₀ = a + 9d = {a} + 9 × {d} = {T}",
+            "S₁₀ = 10/2 × (2a + 9d) = 5 × {2*a+9*d} = {S}",
+            "Also S₁₀ = 10/2 × (a + a₁₀) = 5 × ({a} + {T}) = {S}"
+          ],
+          "note": "aₙ = a + (n − 1)d and Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l), where l is the last term."
+        },
+        "predict": [
+          {
+            "text": "What is 1 + 2 + 3 + … + 10?",
+            "set": {
+              "a": 3,
+              "d": 2
+            },
+            "then": {
+              "a": 1,
+              "d": 1
+            },
+            "options": ["55", "50", "100"],
+            "answer": 0,
+            "explain": "Pair the ends: 1 + 10 = 2 + 9 = … = 11, and there are 5 pairs. 5 × 11 = 55."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the 10th term 30.",
+            "outputs": [
+              {
+                "id": "T",
+                "equals": 30
+              }
+            ],
+            "say": "a + 9d = 30: for example 3, 6, 9, …, 30."
+          },
+          {
+            "text": "Make the sum of the first 10 terms 155.",
+            "outputs": [
+              {
+                "id": "S",
+                "equals": 155
+              }
+            ],
+            "say": "5(2a + 9d) = 155, so 2a + 9d = 31: a = 2, d = 3."
+          },
+          {
+            "text": "Make a falling AP whose 10th term is 0.",
+            "outputs": [
+              {
+                "id": "T",
+                "equals": 0
+              }
+            ],
+            "say": "9, 8, 7, …, 0: a = 9 and d = −1."
+          }
+        ],
+        "doneText": "Same step every time: that's an AP!"
+      }
+    },
+    {
+      "label": "AP or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each list into AP or not an AP.",
+        "intro": "Check whether the difference between neighbours is always the same.",
+        "bins": [
+          {
+            "id": "ap",
+            "label": "✅ AP"
+          },
+          {
+            "id": "no",
+            "label": "❌ Not an AP"
+          }
+        ],
+        "items": [
+          {
+            "text": "2, 4, 6, 8, …",
+            "bin": "ap",
+            "say": "The difference is always 2."
+          },
+          {
+            "text": "10, 7, 4, 1, …",
+            "bin": "ap",
+            "say": "The difference is always −3. An AP can go down."
+          },
+          {
+            "text": "3, 3, 3, 3, …",
+            "bin": "ap",
+            "say": "The difference is 0. Still an AP."
+          },
+          {
+            "text": "−5, −1, 3, 7, …",
+            "bin": "ap",
+            "say": "The difference is always 4."
+          },
+          {
+            "text": "√2, √8, √18, …",
+            "bin": "ap",
+            "say": "These are √2, 2√2, 3√2: the difference is always √2."
+          },
+          {
+            "text": "1, 4, 9, 16, …",
+            "bin": "no",
+            "say": "The differences are 3, 5, 7: not the same."
+          },
+          {
+            "text": "1, 2, 4, 8, …",
+            "bin": "no",
+            "say": "Each term doubles. The differences 1, 2, 4 keep changing."
+          },
+          {
+            "text": "1, 1/2, 1/3, 1/4, …",
+            "bin": "no",
+            "say": "The differences −1/2, −1/6, −1/12 are not equal."
+          }
+        ],
+        "doneText": "You can spot an AP!"
+      }
+    },
+    {
+      "label": "Formulas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each quantity onto its formula.",
+        "intro": "a is the first term, d the common difference, n the number of terms and l the last term.",
+        "pairs": [
+          [
+            {
+              "text": "The nth term, aₙ"
+            },
+            {
+              "text": "a + (n − 1)d"
+            },
+            "To reach the nth term we add d (n − 1) times."
+          ],
+          [
+            {
+              "text": "The sum of n terms, Sₙ"
+            },
+            {
+              "text": "n/2 [2a + (n − 1)d]"
+            },
+            "Pair the first and last terms: each pair adds up to the same total."
+          ],
+          [
+            {
+              "text": "Sum, knowing the last term l"
+            },
+            {
+              "text": "n/2 (a + l)"
+            },
+            "Number of terms × the average of the first and last terms."
+          ],
+          [
+            {
+              "text": "Common difference, d"
+            },
+            {
+              "text": "aₖ₊₁ − aₖ"
+            },
+            "Any term minus the term before it."
+          ],
+          [
+            {
+              "text": "1 + 2 + 3 + … + n"
+            },
+            {
+              "text": "n(n + 1)/2"
+            },
+            "The sum of the first n natural numbers."
+          ]
+        ],
+        "doneText": "Formulas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Find the 20th term of 5, 8, 11, …",
+            "options": ["62", "65", "60", "57"],
+            "answer": 0,
+            "explain": "a = 5, d = 3: a₂₀ = 5 + 19 × 3 = 62."
+          },
+          {
+            "q": "Which term of 3, 7, 11, … is 83?",
+            "options": ["21st", "20th", "22nd", "19th"],
+            "answer": 0,
+            "explain": "3 + (n − 1)4 = 83, so n − 1 = 20 and n = 21."
+          },
+          {
+            "q": "The sum of the first 20 terms of 2, 5, 8, … is…",
+            "options": ["610", "590", "620", "580"],
+            "answer": 0,
+            "explain": "S₂₀ = 10 × (2 × 2 + 19 × 3) = 10 × 61 = 610."
+          },
+          {
+            "q": "Ravi saves ₹50 in the first month and ₹10 more each month after that. How much does he save in month 12?",
+            "options": ["₹160", "₹170", "₹150", "₹120"],
+            "answer": 0,
+            "explain": "a = 50, d = 10: a₁₂ = 50 + 11 × 10 = 160."
+          },
+          {
+            "type": "truefalse",
+            "q": "In an AP, the common difference can be negative.",
+            "answer": true,
+            "explain": "Then each term is smaller than the one before, like 10, 7, 4, …"
+          },
+          {
+            "type": "assertion",
+            "assertion": "The sum of the first 100 natural numbers is 5050.",
+            "reason": "1 + 2 + … + n = n(n + 1)/2.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: 100 × 101 ÷ 2 = 5050."
+          },
+          {
+            "q": "If 2k, k + 10 and 3k + 2 are in AP, k = …",
+            "options": ["6", "4", "8", "10"],
+            "answer": 0,
+            "explain": "The middle term is the average: 2(k + 10) = 2k + 3k + 2, so 20 − 2 = 3k and k = 6."
+          }
+        ]
+      }
+    }
+  ]
+}

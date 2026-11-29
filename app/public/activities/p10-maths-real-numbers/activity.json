@@ -1,0 +1,336 @@
+{
+  "id": "p10-maths-real-numbers",
+  "level": "class-10",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Real numbers",
+  "icon": "🔢",
+  "topic": "Prime factorisation, the Fundamental Theorem of Arithmetic, HCF and LCM, irrational numbers",
+  "concept": "maths.number.real-numbers",
+  "doneText": "Chapter complete! You can break numbers into primes and use them.",
+  "steps": [
+    {
+      "label": "Factor tree",
+      "activity": {
+        "template": "explore",
+        "instruction": "Tap each glowing circle to see how a number breaks into primes.",
+        "intro": "Every whole number bigger than 1 is either a prime or a product of primes.",
+        "scene": "<svg viewBox=\"0 0 700 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"rngl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"rnmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"rnsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"rnds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><g stroke=\"#C9B6C4\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M200 45 L110 115 M200 45 L290 115 M290 115 L200 185 M290 115 L380 185 M380 185 L290 255 M380 185 L470 255 M470 255 L380 325 M470 255 L560 325\"/></g><g filter=\"url(#rnds)\"><circle cx=\"200\" cy=\"45\" r=\"27\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><text x=\"200\" y=\"53\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">420</text><g filter=\"url(#rnds)\"><circle cx=\"110\" cy=\"115\" r=\"27\" fill=\"#E6F6EE\" stroke=\"#2FA86A\" stroke-width=\"3.5\"/></g><text x=\"110\" y=\"123\" font-size=\"22\" font-weight=\"800\" fill=\"#1E7A4C\" text-anchor=\"middle\">2</text><g filter=\"url(#rnds)\"><circle cx=\"290\" cy=\"115\" r=\"27\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><text x=\"290\" y=\"123\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">210</text><g filter=\"url(#rnds)\"><circle cx=\"200\" cy=\"185\" r=\"27\" fill=\"#E6F6EE\" stroke=\"#2FA86A\" stroke-width=\"3.5\"/></g><text x=\"200\" y=\"193\" font-size=\"22\" font-weight=\"800\" fill=\"#1E7A4C\" text-anchor=\"middle\">2</text><g filter=\"url(#rnds)\"><circle cx=\"380\" cy=\"185\" r=\"27\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><text x=\"380\" y=\"193\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">105</text><g filter=\"url(#rnds)\"><circle cx=\"290\" cy=\"255\" r=\"27\" fill=\"#E6F6EE\" stroke=\"#2FA86A\" stroke-width=\"3.5\"/></g><text x=\"290\" y=\"263\" font-size=\"22\" font-weight=\"800\" fill=\"#1E7A4C\" text-anchor=\"middle\">3</text><g filter=\"url(#rnds)\"><circle cx=\"470\" cy=\"255\" r=\"27\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><text x=\"470\" y=\"263\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">35</text><g filter=\"url(#rnds)\"><circle cx=\"380\" cy=\"325\" r=\"27\" fill=\"#E6F6EE\" stroke=\"#2FA86A\" stroke-width=\"3.5\"/></g><text x=\"380\" y=\"333\" font-size=\"22\" font-weight=\"800\" fill=\"#1E7A4C\" text-anchor=\"middle\">5</text><g filter=\"url(#rnds)\"><circle cx=\"560\" cy=\"325\" r=\"27\" fill=\"#E6F6EE\" stroke=\"#2FA86A\" stroke-width=\"3.5\"/></g><text x=\"560\" y=\"333\" font-size=\"22\" font-weight=\"800\" fill=\"#1E7A4C\" text-anchor=\"middle\">7</text><g font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\"><text x=\"560\" y=\"70\">420 = 2 × 2 × 3 × 5 × 7</text><text x=\"560\" y=\"108\" fill=\"#2FA86A\">= 2² × 3 × 5 × 7</text></g></svg>",
+        "look": "diagram",
+        "hotspots": [
+          {
+            "x": 43,
+            "y": 12,
+            "label": "Start with a composite number",
+            "text": "420 is composite: it has factors other than 1 and itself. Split it into any two factors, such as 2 × 210."
+          },
+          {
+            "x": 5,
+            "y": 48,
+            "label": "Prime leaves",
+            "text": "A prime, like 2, cannot be split any further. The green circles are the leaves of the tree."
+          },
+          {
+            "x": 75,
+            "y": 52,
+            "label": "Keep splitting",
+            "text": "Keep splitting each composite number: 210 = 2 × 105, 105 = 3 × 35, 35 = 5 × 7. Stop when every leaf is prime."
+          },
+          {
+            "x": 92,
+            "y": 55,
+            "label": "Only one answer",
+            "text": "However you split it, you always get the same primes: 420 = 2² × 3 × 5 × 7. This is the Fundamental Theorem of Arithmetic: the factorisation is unique, apart from the order."
+          },
+          {
+            "x": 13,
+            "y": 81,
+            "label": "Why it helps",
+            "text": "Prime factors give the HCF (the smallest power of each common prime) and the LCM (the greatest power of every prime)."
+          }
+        ],
+        "doneText": "Every number has its own unique set of prime factors!"
+      }
+    },
+    {
+      "label": "HCF and LCM",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the two numbers. The biggest square tile that fits both sides exactly is the HCF.",
+        "intro": "An a by b rectangle can be tiled with squares whose side is the HCF of a and b.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "First number, a",
+            "min": 2,
+            "max": 36,
+            "step": 1,
+            "value": 12,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Second number, b",
+            "min": 2,
+            "max": 36,
+            "step": 1,
+            "value": 20,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "h": "gcd(a, b)",
+          "l": "lcm(a, b)",
+          "d": "a - gcd(a, b)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 330\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"hcgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"hcmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"hcsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"hcds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><pattern id=\"hcsq\" patternUnits=\"userSpaceOnUse\" x=\"40\" y=\"40\" width=\"{h*min(420/a,250/b)}\" height=\"{h*min(420/a,250/b)}\"><rect width=\"{h*min(420/a,250/b)}\" height=\"{h*min(420/a,250/b)}\" fill=\"#F7E3EA\" stroke=\"#CC3054\" stroke-width=\"2.5\"/></pattern><ellipse cx=\"{40+a*min(420/a,250/b)/2}\" cy=\"{48+b*min(420/a,250/b)}\" rx=\"{a*min(420/a,250/b)/2}\" ry=\"8\" fill=\"url(#hcsh)\"/><rect x=\"40\" y=\"40\" width=\"{a*min(420/a,250/b)}\" height=\"{b*min(420/a,250/b)}\" fill=\"url(#hcsq)\" stroke=\"#631654\" stroke-width=\"4\" filter=\"url(#hcds)\"/><text x=\"{40+a*min(420/a,250/b)/2}\" y=\"30\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{a}</text><text x=\"{52+a*min(420/a,250/b)}\" y=\"{46+b*min(420/a,250/b)/2}\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">{b}</text><text x=\"510\" y=\"70\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\">HCF = {h}</text><text x=\"510\" y=\"110\" font-size=\"30\" font-weight=\"800\" fill=\"#E96E24\">LCM = {l}</text><text x=\"510\" y=\"150\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">HCF × LCM = {h*l}</text><text x=\"510\" y=\"190\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">a × b = {a*b}</text></svg>",
+        "solution": {
+          "title": "Check the rule",
+          "lines": ["HCF({a}, {b}) = {h}", "LCM({a}, {b}) = {l}", "HCF × LCM = {h} × {l} = {h*l} = {a} × {b}"],
+          "note": "For any two positive whole numbers, HCF × LCM = the product of the numbers."
+        },
+        "predict": [
+          {
+            "text": "HCF(12, 18) = 6. Without counting, what is LCM(12, 18)?",
+            "set": {
+              "a": 12,
+              "b": 9
+            },
+            "then": {
+              "a": 12,
+              "b": 18
+            },
+            "options": ["36", "216", "6"],
+            "answer": 0,
+            "explain": "HCF × LCM = 12 × 18 = 216, so LCM = 216 ÷ 6 = 36."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the numbers co-prime: HCF = 1.",
+            "outputs": [
+              {
+                "id": "h",
+                "equals": 1
+              }
+            ],
+            "say": "Co-prime! Their only common factor is 1, so the tile is a 1 by 1 square."
+          },
+          {
+            "text": "Keep a = 12 and make the LCM 36.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 12
+              }
+            ],
+            "outputs": [
+              {
+                "id": "l",
+                "equals": 36
+              }
+            ],
+            "say": "12 and 36 (or 18, or 9) have LCM 36."
+          },
+          {
+            "text": "Make the HCF as big as the first number.",
+            "outputs": [
+              {
+                "id": "d",
+                "equals": 0
+              }
+            ],
+            "say": "When a divides b, the HCF is a itself."
+          }
+        ],
+        "doneText": "HCF × LCM = a × b, every time!"
+      }
+    },
+    {
+      "label": "Rational?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each number into rational or irrational.",
+        "intro": "A rational number can be written as p/q with whole numbers p and q, q ≠ 0.",
+        "bins": [
+          {
+            "id": "rat",
+            "label": "➗ Rational"
+          },
+          {
+            "id": "irr",
+            "label": "♾️ Irrational"
+          }
+        ],
+        "items": [
+          {
+            "text": "0.75",
+            "bin": "rat",
+            "say": "0.75 = 3/4. A decimal that ends is rational."
+          },
+          {
+            "text": "√9",
+            "bin": "rat",
+            "say": "√9 = 3, a whole number, so it is rational."
+          },
+          {
+            "text": "0.333… (recurring)",
+            "bin": "rat",
+            "say": "0.333… = 1/3. A recurring decimal is rational."
+          },
+          {
+            "text": "22/7",
+            "bin": "rat",
+            "say": "22/7 is a fraction, so it is rational. It is only close to π."
+          },
+          {
+            "text": "√2",
+            "bin": "irr",
+            "say": "√2 cannot be written as p/q. Its decimal never ends and never repeats."
+          },
+          {
+            "text": "π",
+            "bin": "irr",
+            "say": "π = 3.14159… goes on for ever without repeating."
+          },
+          {
+            "text": "3 + √5",
+            "bin": "irr",
+            "say": "A rational number plus an irrational number is irrational."
+          },
+          {
+            "text": "2√3",
+            "bin": "irr",
+            "say": "A non-zero rational number times an irrational number is irrational."
+          }
+        ],
+        "doneText": "You can tell rational from irrational!"
+      }
+    },
+    {
+      "label": "Prime factors",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each number onto its prime factorisation.",
+        "intro": "Divide by small primes again and again: 2, 3, 5, 7, 11, 13 …",
+        "pairs": [
+          [
+            {
+              "text": "180"
+            },
+            {
+              "text": "2² × 3² × 5"
+            },
+            "180 = 4 × 45 = 2² × 3² × 5."
+          ],
+          [
+            {
+              "text": "1001"
+            },
+            {
+              "text": "7 × 11 × 13"
+            },
+            "7 × 11 = 77, and 77 × 13 = 1001."
+          ],
+          [
+            {
+              "text": "2431"
+            },
+            {
+              "text": "11 × 13 × 17"
+            },
+            "11 × 13 = 143, and 143 × 17 = 2431."
+          ],
+          [
+            {
+              "text": "4620"
+            },
+            {
+              "text": "2² × 3 × 5 × 7 × 11"
+            },
+            "4620 = 4 × 1155, and 1155 = 3 × 5 × 7 × 11."
+          ],
+          [
+            {
+              "text": "252"
+            },
+            {
+              "text": "2² × 3² × 7"
+            },
+            "252 = 4 × 63 = 2² × 3² × 7."
+          ]
+        ],
+        "doneText": "Prime factors found!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which is the prime factorisation of 96?",
+            "options": ["2⁵ × 3", "2⁴ × 3²", "2³ × 12", "2⁶ × 3"],
+            "answer": 0,
+            "explain": "96 = 32 × 3 = 2⁵ × 3. The answer must use primes only, so 2³ × 12 is not finished."
+          },
+          {
+            "q": "HCF(6, 20) = 2. What is LCM(6, 20)?",
+            "options": ["60", "120", "40", "30"],
+            "answer": 0,
+            "explain": "HCF × LCM = 6 × 20 = 120, so LCM = 120 ÷ 2 = 60."
+          },
+          {
+            "q": "Which of these is irrational?",
+            "options": ["√5", "√16", "0.125", "7/3"],
+            "answer": 0,
+            "explain": "5 is not a perfect square, so √5 is irrational. √16 = 4."
+          },
+          {
+            "q": "Could 6ⁿ end with the digit 0 for some natural number n?",
+            "options": [
+              "No, because 6ⁿ has no prime factor 5",
+              "Yes, when n = 5",
+              "Yes, when n is even",
+              "Only when n = 10"
+            ],
+            "answer": 0,
+            "explain": "A number ending in 0 is divisible by 2 and 5. 6ⁿ = 2ⁿ × 3ⁿ has no factor 5."
+          },
+          {
+            "type": "truefalse",
+            "q": "The HCF of two different prime numbers is 1.",
+            "answer": true,
+            "explain": "Two different primes share no factor except 1, so they are co-prime."
+          },
+          {
+            "type": "assertion",
+            "assertion": "√3 is irrational.",
+            "reason": "If a prime p divides a², then p divides a.",
+            "answer": 0,
+            "explain": "Both are true, and the reason is the key step in the proof by contradiction that √3 is irrational."
+          },
+          {
+            "q": "For any two primes p and q, LCM(p, q) is…",
+            "options": ["p × q", "p + q", "1", "the larger of p and q"],
+            "answer": 0,
+            "explain": "Their HCF is 1, so LCM = p × q ÷ 1."
+          },
+          {
+            "q": "Two bells ring every 12 and every 18 minutes. They ring together now. After how many minutes will they ring together again?",
+            "options": ["36", "6", "30", "216"],
+            "answer": 0,
+            "explain": "We need the first time that is a multiple of both: LCM(12, 18) = 36 minutes."
+          }
+        ]
+      }
+    }
+  ]
+}
