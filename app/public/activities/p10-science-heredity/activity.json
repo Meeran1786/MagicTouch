@@ -1,0 +1,314 @@
+{
+  "id": "p10-science-heredity",
+  "level": "class-10",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Heredity",
+  "icon": "🧬",
+  "topic": "Mendel's experiments, dominant and recessive traits, sex determination",
+  "concept": "science.biology.heredity",
+  "sfx": "",
+  "doneText": "Chapter complete! You can predict how traits pass from parents to children.",
+  "steps": [
+    {
+      "label": "Mendel's steps",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put Mendel's pea experiment in order.",
+        "intro": "Gregor Mendel crossed pea plants and counted their offspring. Follow his experiment.",
+        "items": [
+          {
+            "icon": "🌱",
+            "text": "Cross a pure tall with a pure dwarf plant",
+            "say": "Mendel started with plants that always bred true: TT tall and tt dwarf."
+          },
+          {
+            "icon": "🌿",
+            "text": "All F1 plants are tall",
+            "say": "Every plant of the first generation was tall. No plant was medium height."
+          },
+          {
+            "icon": "🐝",
+            "text": "Let the F1 plants self-pollinate",
+            "say": "The tall F1 plants were allowed to pollinate themselves."
+          },
+          {
+            "icon": "📊",
+            "text": "F2: about 3 tall to 1 dwarf",
+            "say": "In the second generation, about three quarters were tall and one quarter dwarf."
+          },
+          {
+            "icon": "💡",
+            "text": "The dwarf trait was hidden, not lost",
+            "say": "So F1 plants carried a dwarf gene that did not show. Tall is dominant, dwarf is recessive."
+          }
+        ],
+        "hintWrong": "Start with the pure parents, then F1, then F2, then the conclusion.",
+        "doneText": "That's how Mendel found dominant and recessive traits!"
+      }
+    },
+    {
+      "label": "Cross plants",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose the genes of each parent. Watch the Punnett square and the offspring.",
+        "intro": "Each parent passes one copy of the height gene. T is tall and dominant, t is dwarf and recessive.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "Parent 1: copies of T (0 = tt, 1 = Tt, 2 = TT)",
+            "min": 0,
+            "max": 2,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Parent 2: copies of T (0 = tt, 1 = Tt, 2 = TT)",
+            "min": 0,
+            "max": 2,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "TT": "100 * (a / 2) * (b / 2)",
+          "tt": "100 * (1 - a / 2) * (1 - b / 2)",
+          "Tt": "100 - 100 * (a / 2) * (b / 2) - 100 * (1 - a / 2) * (1 - b / 2)",
+          "tall": "100 - 100 * (1 - a / 2) * (1 - b / 2)"
+        },
+        "picture": "<svg viewBox=\"0 0 700 300\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"pngl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"pnmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"pnsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"pnds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><text x=\"40\" y=\"44\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\">Parent 1</text><text x=\"210\" y=\"44\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Parent 2 →</text><text x=\"180\" y=\"84\" font-size=\"30\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(b,1)}\">T</text><text x=\"180\" y=\"84\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-min(b,1)}\">t</text><text x=\"280\" y=\"84\" font-size=\"30\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{max(b-1,0)}\">T</text><text x=\"280\" y=\"84\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-max(b-1,0)}\">t</text><text x=\"90\" y=\"150\" font-size=\"30\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(a,1)}\">T</text><text x=\"90\" y=\"150\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-min(a,1)}\">t</text><text x=\"90\" y=\"250\" font-size=\"30\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{max(a-1,0)}\">T</text><text x=\"90\" y=\"250\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-max(a-1,0)}\">t</text><rect x=\"130\" y=\"100\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#F7F1F5\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#pnds)\"/><rect x=\"174\" y=\"118\" width=\"8\" height=\"58\" rx=\"3\" fill=\"#2FA86A\" opacity=\"{1-(1-min(a,1))*(1-min(b,1))}\"/><circle cx=\"178\" cy=\"118\" r=\"10\" fill=\"#2FA86A\" opacity=\"{1-(1-min(a,1))*(1-min(b,1))}\"/><rect x=\"174\" y=\"152\" width=\"8\" height=\"24\" rx=\"3\" fill=\"#CC3054\" opacity=\"{1-(1-(1-min(a,1))*(1-min(b,1)))}\"/><circle cx=\"178\" cy=\"150\" r=\"9\" fill=\"#CC3054\" opacity=\"{1-(1-(1-min(a,1))*(1-min(b,1)))}\"/><text x=\"152\" y=\"188\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(a,1)}\">T</text><text x=\"152\" y=\"188\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-min(a,1)}\">t</text><text x=\"206\" y=\"188\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(b,1)}\">T</text><text x=\"206\" y=\"188\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-min(b,1)}\">t</text><rect x=\"230\" y=\"100\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#F7F1F5\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#pnds)\"/><rect x=\"274\" y=\"118\" width=\"8\" height=\"58\" rx=\"3\" fill=\"#2FA86A\" opacity=\"{1-(1-min(a,1))*(1-max(b-1,0))}\"/><circle cx=\"278\" cy=\"118\" r=\"10\" fill=\"#2FA86A\" opacity=\"{1-(1-min(a,1))*(1-max(b-1,0))}\"/><rect x=\"274\" y=\"152\" width=\"8\" height=\"24\" rx=\"3\" fill=\"#CC3054\" opacity=\"{1-(1-(1-min(a,1))*(1-max(b-1,0)))}\"/><circle cx=\"278\" cy=\"150\" r=\"9\" fill=\"#CC3054\" opacity=\"{1-(1-(1-min(a,1))*(1-max(b-1,0)))}\"/><text x=\"252\" y=\"188\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(a,1)}\">T</text><text x=\"252\" y=\"188\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-min(a,1)}\">t</text><text x=\"306\" y=\"188\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{max(b-1,0)}\">T</text><text x=\"306\" y=\"188\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-max(b-1,0)}\">t</text><rect x=\"130\" y=\"200\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#F7F1F5\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#pnds)\"/><rect x=\"174\" y=\"218\" width=\"8\" height=\"58\" rx=\"3\" fill=\"#2FA86A\" opacity=\"{1-(1-max(a-1,0))*(1-min(b,1))}\"/><circle cx=\"178\" cy=\"218\" r=\"10\" fill=\"#2FA86A\" opacity=\"{1-(1-max(a-1,0))*(1-min(b,1))}\"/><rect x=\"174\" y=\"252\" width=\"8\" height=\"24\" rx=\"3\" fill=\"#CC3054\" opacity=\"{1-(1-(1-max(a-1,0))*(1-min(b,1)))}\"/><circle cx=\"178\" cy=\"250\" r=\"9\" fill=\"#CC3054\" opacity=\"{1-(1-(1-max(a-1,0))*(1-min(b,1)))}\"/><text x=\"152\" y=\"288\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{max(a-1,0)}\">T</text><text x=\"152\" y=\"288\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-max(a-1,0)}\">t</text><text x=\"206\" y=\"288\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(b,1)}\">T</text><text x=\"206\" y=\"288\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-min(b,1)}\">t</text><rect x=\"230\" y=\"200\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#F7F1F5\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#pnds)\"/><rect x=\"274\" y=\"218\" width=\"8\" height=\"58\" rx=\"3\" fill=\"#2FA86A\" opacity=\"{1-(1-max(a-1,0))*(1-max(b-1,0))}\"/><circle cx=\"278\" cy=\"218\" r=\"10\" fill=\"#2FA86A\" opacity=\"{1-(1-max(a-1,0))*(1-max(b-1,0))}\"/><rect x=\"274\" y=\"252\" width=\"8\" height=\"24\" rx=\"3\" fill=\"#CC3054\" opacity=\"{1-(1-(1-max(a-1,0))*(1-max(b-1,0)))}\"/><circle cx=\"278\" cy=\"250\" r=\"9\" fill=\"#CC3054\" opacity=\"{1-(1-(1-max(a-1,0))*(1-max(b-1,0)))}\"/><text x=\"252\" y=\"288\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{max(a-1,0)}\">T</text><text x=\"252\" y=\"288\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-max(a-1,0)}\">t</text><text x=\"306\" y=\"288\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{max(b-1,0)}\">T</text><text x=\"306\" y=\"288\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1-max(b-1,0)}\">t</text><text x=\"380\" y=\"44\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">Offspring</text><text x=\"380\" y=\"108\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">tall {tall}%</text><rect x=\"510\" y=\"80\" width=\"{1.8*tall+2}\" height=\"40\" rx=\"8\" fill=\"#2FA86A\"/><text x=\"380\" y=\"168\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">dwarf {100-tall}%</text><rect x=\"510\" y=\"140\" width=\"{1.8*(100-tall)+2}\" height=\"40\" rx=\"8\" fill=\"#CC3054\"/><text x=\"380\" y=\"230\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\">TT {TT}% · Tt {Tt}% · tt {tt}%</text></svg>",
+        "solution": {
+          "title": "Working it out",
+          "lines": [
+            "Chance of T from parent 1 = {a/2}, from parent 2 = {b/2}",
+            "tt = (1 − {a/2}) × (1 − {b/2}) = {tt/100}",
+            "Tall (TT or Tt) = 1 − {tt/100} = {tall}%"
+          ],
+          "note": "One T is enough to make a plant tall, because T is dominant."
+        },
+        "predict": [
+          {
+            "text": "A pure tall plant (TT) is crossed with a pure dwarf plant (tt). The offspring will be…",
+            "set": {
+              "a": 2,
+              "b": 2
+            },
+            "then": {
+              "b": 0
+            },
+            "options": ["All tall", "All dwarf", "Half tall, half dwarf"],
+            "answer": 0,
+            "explain": "Every offspring gets T from one parent and t from the other: all Tt, all tall."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Cross two plants so that exactly 75% of the offspring are tall.",
+            "outputs": [
+              {
+                "id": "tall",
+                "equals": 75,
+                "tol": 0.001
+              }
+            ],
+            "say": "Tt × Tt gives 3 tall to 1 dwarf: Mendel's famous 3 : 1 ratio."
+          },
+          {
+            "text": "Cross two plants so that exactly half the offspring are dwarf.",
+            "outputs": [
+              {
+                "id": "tt",
+                "equals": 50,
+                "tol": 0.001
+              }
+            ],
+            "say": "Tt × tt gives half Tt, which are tall, and half tt, which are dwarf."
+          }
+        ],
+        "doneText": "You can predict a cross with a Punnett square!"
+      }
+    },
+    {
+      "label": "Dominant?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each pea trait into dominant or recessive.",
+        "intro": "Mendel studied seven pairs of contrasting traits in garden peas. In each pair, one is dominant.",
+        "bins": [
+          {
+            "id": "dom",
+            "label": "💪 Dominant"
+          },
+          {
+            "id": "rec",
+            "label": "🙈 Recessive"
+          }
+        ],
+        "items": [
+          {
+            "text": "Tall stem",
+            "bin": "dom",
+            "say": "Tall is dominant over dwarf."
+          },
+          {
+            "text": "Dwarf stem",
+            "bin": "rec",
+            "say": "Dwarf shows only when both genes are t."
+          },
+          {
+            "text": "Round seed",
+            "bin": "dom",
+            "say": "Round seeds are dominant over wrinkled seeds."
+          },
+          {
+            "text": "Wrinkled seed",
+            "bin": "rec",
+            "say": "Wrinkled is recessive."
+          },
+          {
+            "text": "Yellow seed",
+            "bin": "dom",
+            "say": "Yellow seed colour is dominant over green."
+          },
+          {
+            "text": "Green seed",
+            "bin": "rec",
+            "say": "Green seed colour is recessive."
+          },
+          {
+            "text": "Violet flower",
+            "bin": "dom",
+            "say": "Violet flowers are dominant over white."
+          },
+          {
+            "text": "White flower",
+            "bin": "rec",
+            "say": "White flowers are recessive."
+          }
+        ],
+        "doneText": "Dominant shows with one copy, recessive needs two!"
+      }
+    },
+    {
+      "label": "Boy or girl",
+      "activity": {
+        "template": "explore",
+        "instruction": "Tap each glowing circle to see how a baby's sex is decided.",
+        "intro": "In humans, the sex of a child depends on one pair of chromosomes: X and Y.",
+        "scene": "<svg viewBox=\"0 0 700 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"sxgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"sxmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"sxsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"sxds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect x=\"40\" y=\"20\" width=\"220\" height=\"90\" rx=\"16\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"440\" y=\"20\" width=\"220\" height=\"90\" rx=\"16\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><g font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\"><text x=\"150\" y=\"56\" fill=\"#CC3054\">Mother</text><text x=\"550\" y=\"56\" fill=\"#2E86AB\">Father</text></g><g font-size=\"30\" font-weight=\"800\" text-anchor=\"middle\"><text x=\"150\" y=\"96\" fill=\"#3D0E37\">XX</text><text x=\"550\" y=\"96\" fill=\"#3D0E37\">XY</text></g><g stroke=\"#C9B6C4\" stroke-width=\"4\" fill=\"none\"><path d=\"M150 110 V150\"/><path d=\"M550 110 L490 150 M550 110 L610 150\"/></g><circle cx=\"150\" cy=\"180\" r=\"30\" fill=\"#F6B8C8\" filter=\"url(#sxds)\"/><text x=\"150\" y=\"190\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">X</text><g filter=\"url(#sxds)\"><ellipse cx=\"490\" cy=\"180\" rx=\"22\" ry=\"16\" fill=\"#BFE0EE\"/><ellipse cx=\"610\" cy=\"180\" rx=\"22\" ry=\"16\" fill=\"#BFE0EE\"/></g><path d=\"M512 180 q14 -10 28 0 M632 180 q14 -10 28 0\" stroke=\"#5B9DB8\" stroke-width=\"3\" fill=\"none\"/><g font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\"><text x=\"490\" y=\"188\">X</text><text x=\"610\" y=\"188\">Y</text></g><g stroke=\"#C9B6C4\" stroke-width=\"4\" fill=\"none\" stroke-dasharray=\"8 6\"><path d=\"M150 210 L240 290 M150 210 L460 290 M490 196 L240 290 M610 196 L460 290\"/></g><rect x=\"150\" y=\"290\" width=\"180\" height=\"80\" rx=\"16\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"370\" y=\"290\" width=\"180\" height=\"80\" rx=\"16\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><g font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\"><text x=\"240\" y=\"324\" fill=\"#CC3054\">XX · girl</text><text x=\"460\" y=\"324\" fill=\"#2E86AB\">XY · boy</text></g><g font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"240\" y=\"354\">50% chance</text><text x=\"460\" y=\"354\">50% chance</text></g></svg>",
+        "look": "diagram",
+        "hotspots": [
+          {
+            "x": 42.9,
+            "y": 17,
+            "label": "Mother: XX",
+            "text": "Women have two X chromosomes, a matching pair."
+          },
+          {
+            "x": 58.6,
+            "y": 17,
+            "label": "Father: XY",
+            "text": "Men have one X and one shorter Y chromosome."
+          },
+          {
+            "x": 29.3,
+            "y": 47,
+            "label": "Every egg has X",
+            "text": "Every egg cell carries one X chromosome."
+          },
+          {
+            "x": 78.6,
+            "y": 47,
+            "label": "Sperm: X or Y",
+            "text": "Half of the sperm carry X, half carry Y."
+          },
+          {
+            "x": 17,
+            "y": 87,
+            "label": "X sperm + egg = girl",
+            "text": "If a sperm with X fertilises the egg, the child is XX: a girl."
+          },
+          {
+            "x": 83,
+            "y": 87,
+            "label": "Y sperm + egg = boy",
+            "text": "If a sperm with Y fertilises the egg, the child is XY: a boy. So the father's sperm decides the sex of the child."
+          }
+        ],
+        "doneText": "The chance is 50 : 50 every time!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "In Mendel's cross, what ratio of tall to dwarf plants appeared in F2?",
+            "options": ["3 : 1", "1 : 1", "1 : 2 : 1", "All tall"],
+            "answer": 0,
+            "explain": "Tt × Tt gives 1 TT : 2 Tt : 1 tt, so 3 tall to 1 dwarf."
+          },
+          {
+            "q": "A plant with genes Tt is…",
+            "options": ["Tall", "Dwarf", "Medium height", "Half tall, half dwarf"],
+            "answer": 0,
+            "explain": "T is dominant, so one copy is enough to make the plant tall."
+          },
+          {
+            "q": "Which parent's chromosome decides whether a child is a boy or a girl?",
+            "options": [
+              "The father's, X or Y in the sperm",
+              "The mother's, X in the egg",
+              "Both equally",
+              "Neither: it is chance only"
+            ],
+            "answer": 0,
+            "explain": "Every egg has X. A sperm can carry X or Y, so the sperm decides."
+          },
+          {
+            "q": "Genes are found on…",
+            "options": ["Chromosomes in the nucleus", "The cell wall", "Ribosomes", "The cell membrane"],
+            "answer": 0,
+            "explain": "Genes are sections of DNA, arranged on chromosomes in the nucleus."
+          },
+          {
+            "type": "truefalse",
+            "q": "Each parent passes two copies of every gene to a child.",
+            "answer": false,
+            "explain": "Each parent passes one copy. The child gets two in total, one from each parent."
+          },
+          {
+            "type": "assertion",
+            "assertion": "In a cross of Tt × Tt, about one quarter of the offspring are dwarf.",
+            "reason": "Only the tt offspring are dwarf, and tt has a one in four chance.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: (½) × (½) = ¼."
+          },
+          {
+            "q": "Round yellow (RRYY) peas are crossed with wrinkled green (rryy). What do the F1 seeds look like?",
+            "options": ["Round and yellow", "Wrinkled and green", "Round and green", "Wrinkled and yellow"],
+            "answer": 0,
+            "explain": "All F1 are RrYy. Round and yellow are both dominant, so all are round and yellow."
+          },
+          {
+            "q": "Traits that are passed from parents to children through genes are…",
+            "options": ["Inherited traits", "Acquired traits", "Learned skills", "Injuries"],
+            "answer": 0,
+            "explain": "Inherited traits pass through genes. Something learned or caused by injury is not passed on."
+          }
+        ]
+      }
+    }
+  ]
+}

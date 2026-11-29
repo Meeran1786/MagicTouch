@@ -1,0 +1,352 @@
+{
+  "id": "p10-science-magnetic-effects",
+  "level": "class-10",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Magnetic effects of electric current",
+  "icon": "🧲",
+  "topic": "Field lines, the field of a current, the right-hand thumb rule, force on a conductor, domestic circuits",
+  "concept": "science.physics.magnetic-effects",
+  "sfx": "electric",
+  "doneText": "Chapter complete! You can see the invisible magnetic field of a current.",
+  "steps": [
+    {
+      "label": "Field lines",
+      "activity": {
+        "template": "explore",
+        "instruction": "Tap each glowing circle to read the magnetic field lines.",
+        "intro": "Field lines show the shape and direction of a magnetic field. An electric current makes one too.",
+        "scene": "<svg viewBox=\"0 0 720 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"mggl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"mgmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"mgsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"mgds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect x=\"10\" y=\"10\" width=\"340\" height=\"320\" rx=\"16\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><text x=\"180\" y=\"40\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Bar magnet</text><rect x=\"370\" y=\"10\" width=\"340\" height=\"320\" rx=\"16\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><text x=\"540\" y=\"40\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Straight wire</text><g fill=\"none\" stroke=\"#9A8A96\" stroke-width=\"3\"><path d=\"M130 170 C130 130 230 130 230 170 M130 170 C130 210 230 210 230 170\"/><path d=\"M130 170 C130 100 230 100 230 170 M130 170 C130 240 230 240 230 170\"/><path d=\"M130 170 C130 70 230 70 230 170 M130 170 C130 270 230 270 230 170\"/></g><g transform=\"translate(0 0)\"><rect x=\"110\" y=\"154\" width=\"70\" height=\"32\" rx=\"4\" fill=\"#CC3054\"/><rect x=\"180\" y=\"154\" width=\"70\" height=\"32\" rx=\"4\" fill=\"#2E86AB\"/><text x=\"145\" y=\"178\" font-size=\"20\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">N</text><text x=\"215\" y=\"178\" font-size=\"20\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">S</text></g><path d=\"M174 76 l12 -6 l-12 -6\" stroke=\"#9A8A96\" stroke-width=\"3\" fill=\"none\"/><g fill=\"none\" stroke=\"#9A8A96\" stroke-width=\"3\"><ellipse cx=\"540\" cy=\"190\" rx=\"30\" ry=\"10.5\"/><ellipse cx=\"540\" cy=\"190\" rx=\"60\" ry=\"21\"/><ellipse cx=\"540\" cy=\"190\" rx=\"95\" ry=\"33.25\"/><ellipse cx=\"540\" cy=\"190\" rx=\"130\" ry=\"45.5\"/></g><rect x=\"532\" y=\"50\" width=\"16\" height=\"270\" rx=\"6\" fill=\"url(#mgmt)\"/><path d=\"M540 60 l-14 26 h28 Z\" fill=\"#E96E24\"/><text x=\"568\" y=\"84\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\">I</text><path d=\"M600 208 l10 6 l-12 4\" stroke=\"#9A8A96\" stroke-width=\"3\" fill=\"none\"/><g filter=\"url(#mgds)\"><circle cx=\"650\" cy=\"110\" r=\"26\" fill=\"#FFFFFF\" stroke=\"#631654\" stroke-width=\"3\"/></g><path d=\"M636 118 L664 102\" stroke=\"#CC3054\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M650 110 L636 118\" stroke=\"#2E86AB\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>",
+        "look": "diagram",
+        "hotspots": [
+          {
+            "x": 10,
+            "y": 30,
+            "label": "Field lines: N to S",
+            "text": "Outside a magnet, field lines go from the north pole to the south pole. Inside, they go from south to north, so they are closed loops."
+          },
+          {
+            "x": 40,
+            "y": 76,
+            "label": "Crowded lines, strong field",
+            "text": "Where the lines are close together, near the poles, the field is strongest. Two field lines never cross."
+          },
+          {
+            "x": 66,
+            "y": 30,
+            "label": "Current in a wire",
+            "text": "In 1820 Oersted found that a current in a wire deflects a compass needle. Electricity and magnetism are linked."
+          },
+          {
+            "x": 88,
+            "y": 72,
+            "label": "Circles round the wire",
+            "text": "The field lines around a straight wire are circles, centred on the wire. The right-hand thumb rule gives their direction: thumb along the current, curled fingers show the field."
+          },
+          {
+            "x": 90.3,
+            "y": 32.4,
+            "label": "Compass",
+            "text": "A compass needle lines up along the field lines. Reverse the current and the needle turns the other way."
+          }
+        ],
+        "doneText": "You can read field lines!"
+      }
+    },
+    {
+      "label": "Field of a wire",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the current and the distance from the wire. Watch the field strength.",
+        "intro": "The field around a straight wire is stronger with more current, and weaker farther away.",
+        "sliders": [
+          {
+            "id": "I",
+            "label": "Current (I)",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": "A"
+          },
+          {
+            "id": "r",
+            "label": "Distance (r)",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": "cm"
+          }
+        ],
+        "formulas": {
+          "B": "2 * I / r"
+        },
+        "picture": "<svg viewBox=\"0 0 680 280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"wrgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"wrmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"wrsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"wrds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><g fill=\"none\" stroke=\"#C9B6C4\" stroke-width=\"2\"><circle cx=\"170\" cy=\"140\" r=\"30\"/><circle cx=\"170\" cy=\"140\" r=\"60\"/><circle cx=\"170\" cy=\"140\" r=\"90\"/><circle cx=\"170\" cy=\"140\" r=\"120\"/></g><circle cx=\"170\" cy=\"140\" r=\"{12*r}\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\" stroke-dasharray=\"10 8\" opacity=\"{min(1,0.35+0.12*B)}\"/><circle cx=\"170\" cy=\"140\" r=\"16\" fill=\"url(#wrmt)\" stroke=\"#3D0E37\" stroke-width=\"3\" filter=\"url(#wrds)\"/><circle cx=\"170\" cy=\"140\" r=\"5\" fill=\"#3D0E37\"/><g filter=\"url(#wrds)\"><circle cx=\"{170+12*r}\" cy=\"140\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#631654\" stroke-width=\"3\"/></g><path d=\"M{170+12*r} 126 V154\" stroke=\"#CC3054\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"470\" y=\"80\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">B = {B:2} × 10⁻⁵ T</text><rect x=\"330\" y=\"110\" width=\"280\" height=\"26\" rx=\"8\" fill=\"#F7F1F5\"/><rect x=\"330\" y=\"110\" width=\"{14*min(B,20)}\" height=\"26\" rx=\"8\" fill=\"#E96E24\"/><text x=\"470\" y=\"190\" font-size=\"20\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">I = {I} A · r = {r} cm</text><text x=\"470\" y=\"226\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">current flows out of the screen</text></svg>",
+        "solution": {
+          "title": "Working it out",
+          "lines": ["B = μ₀I ÷ 2πr = 2 × 10⁻⁷ × I ÷ r (r in m)", "B = 2 × 10⁻⁷ × {I} ÷ {r/100}", "B = {B:2} × 10⁻⁵ T"],
+          "note": "B is proportional to I and inversely proportional to r. This formula is for interest; the chapter asks how B changes, not to calculate it."
+        },
+        "predict": [
+          {
+            "text": "B is {B:2} × 10⁻⁵ T. If the current is doubled, the field will…",
+            "set": {
+              "I": 2,
+              "r": 4
+            },
+            "then": {
+              "I": 4
+            },
+            "options": ["Double", "Halve", "Stay the same"],
+            "answer": 0,
+            "explain": "It went from 1 to {B:2} × 10⁻⁵ T. More current, stronger field."
+          },
+          {
+            "text": "Now the compass moves twice as far away, from 4 cm to 8 cm. The field will…",
+            "set": {
+              "I": 4,
+              "r": 4
+            },
+            "then": {
+              "r": 8
+            },
+            "options": ["Double", "Halve", "Stay the same"],
+            "answer": 1,
+            "explain": "It fell from 2 to {B:2} × 10⁻⁵ T. The field gets weaker with distance."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the field exactly 4 × 10⁻⁵ T.",
+            "outputs": [
+              {
+                "id": "B",
+                "equals": 4,
+                "tol": 0.001
+              }
+            ],
+            "say": "For example 4 amperes at 2 centimetres, or 10 amperes at 5 centimetres."
+          },
+          {
+            "text": "At 5 cm from the wire, make the field 2 × 10⁻⁵ T.",
+            "inputs": [
+              {
+                "id": "r",
+                "equals": 5
+              }
+            ],
+            "outputs": [
+              {
+                "id": "B",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "5 amperes at 5 centimetres."
+          }
+        ],
+        "doneText": "More current, stronger field. Farther away, weaker field!"
+      }
+    },
+    {
+      "label": "Rules & uses",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each rule or device onto what it does.",
+        "intro": "A few simple rules and devices explain how electricity and magnetism work together.",
+        "pairs": [
+          [
+            {
+              "icon": "👍",
+              "text": "Right-hand thumb rule"
+            },
+            {
+              "text": "Direction of the field round a current"
+            },
+            "Hold the wire with the thumb along the current; the fingers curl the way the field goes."
+          ],
+          [
+            {
+              "icon": "🤚",
+              "text": "Fleming's left-hand rule"
+            },
+            {
+              "text": "Direction of the force on a current in a field"
+            },
+            "First finger: field. Second finger: current. Thumb: the force, or motion."
+          ],
+          [
+            {
+              "icon": "🌀",
+              "text": "Solenoid"
+            },
+            {
+              "text": "Coil whose field is like a bar magnet's"
+            },
+            "Inside a long solenoid the field is uniform, with parallel lines."
+          ],
+          [
+            {
+              "icon": "🧲",
+              "text": "Electromagnet"
+            },
+            {
+              "text": "Soft iron core in a solenoid"
+            },
+            "It is magnetic only while the current flows."
+          ],
+          [
+            {
+              "icon": "🔌",
+              "text": "Fuse"
+            },
+            {
+              "text": "Melts and breaks the circuit when too much current flows"
+            },
+            "It protects wiring and appliances from overloading and short circuits."
+          ]
+        ],
+        "doneText": "Rules and devices matched!"
+      }
+    },
+    {
+      "label": "House wiring",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each card to the wire it describes.",
+        "intro": "Electricity reaches our homes through three wires. Each has its own job and colour.",
+        "bins": [
+          {
+            "id": "live",
+            "label": "🔴 Live"
+          },
+          {
+            "id": "neu",
+            "label": "⚫ Neutral"
+          },
+          {
+            "id": "earth",
+            "label": "🟢 Earth"
+          }
+        ],
+        "items": [
+          {
+            "text": "Red insulation",
+            "bin": "live",
+            "say": "The live wire usually has red insulation."
+          },
+          {
+            "text": "Black insulation",
+            "bin": "neu",
+            "say": "The neutral wire usually has black insulation."
+          },
+          {
+            "text": "Green insulation",
+            "bin": "earth",
+            "say": "The earth wire usually has green insulation."
+          },
+          {
+            "text": "At 220 V compared with neutral",
+            "bin": "live",
+            "say": "In India there is a potential difference of 220 V between live and neutral."
+          },
+          {
+            "text": "Carries the current back to the supply",
+            "bin": "neu",
+            "say": "The neutral wire completes the circuit back to the supply."
+          },
+          {
+            "text": "Joined to a metal plate deep in the ground",
+            "bin": "earth",
+            "say": "The earth wire connects to a metal plate buried near the house."
+          },
+          {
+            "text": "Keeps you safe if a metal body becomes live",
+            "bin": "earth",
+            "say": "Leaked current flows to the earth, not through you."
+          },
+          {
+            "text": "The fuse is connected in this wire",
+            "bin": "live",
+            "say": "The fuse goes in the live wire, so a blown fuse cuts the appliance off from the high voltage."
+          }
+        ],
+        "doneText": "Live, neutral, earth: sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is the shape of the field lines around a straight current-carrying wire?",
+            "options": [
+              "Circles centred on the wire",
+              "Straight lines along the wire",
+              "Lines from N to S",
+              "Spirals away from the wire"
+            ],
+            "answer": 0,
+            "explain": "The field lines are concentric circles in a plane at right angles to the wire."
+          },
+          {
+            "q": "The magnetic field inside a long solenoid is…",
+            "options": ["The same at all points", "Zero", "Strongest at the ends only", "In circles"],
+            "answer": 0,
+            "explain": "Inside a long solenoid the field lines are parallel, so the field is uniform."
+          },
+          {
+            "q": "Which rule gives the direction of the force on a current-carrying conductor in a magnetic field?",
+            "options": ["Fleming's left-hand rule", "Right-hand thumb rule", "Ohm's law", "Mendel's law"],
+            "answer": 0,
+            "explain": "Fleming's left-hand rule: field, current and force are at right angles to each other."
+          },
+          {
+            "q": "What happens when the live and neutral wires touch each other directly?",
+            "options": [
+              "A short circuit: the current rises sharply",
+              "Nothing",
+              "The voltage doubles",
+              "The earth wire switches on"
+            ],
+            "answer": 0,
+            "explain": "The resistance becomes very small, so a huge current flows. The fuse should melt."
+          },
+          {
+            "type": "truefalse",
+            "q": "Two magnetic field lines can cross each other.",
+            "answer": false,
+            "explain": "If they crossed, a compass at that point would have to point two ways at once."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Metal-bodied appliances like electric irons are earthed.",
+            "reason": "If the body becomes live, the current flows to earth and the user does not get a severe shock.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "If the current in a wire is increased, the magnetic field at a point near it…",
+            "options": ["Increases", "Decreases", "Stays the same", "Reverses"],
+            "answer": 0,
+            "explain": "The field is proportional to the current."
+          },
+          {
+            "q": "Overloading of a circuit can be caused by…",
+            "options": ["Too many appliances on one socket", "Using a fuse", "An earth wire", "Low voltage"],
+            "answer": 0,
+            "explain": "Many appliances on one socket draw too much current, which can heat the wires."
+          }
+        ]
+      }
+    }
+  ]
+}

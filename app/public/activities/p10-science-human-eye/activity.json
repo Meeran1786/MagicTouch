@@ -1,0 +1,376 @@
+{
+  "id": "p10-science-human-eye",
+  "level": "class-10",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "The human eye and the colourful world",
+  "icon": "👁️",
+  "topic": "Parts of the eye, defects and their correction, dispersion, atmospheric refraction and scattering",
+  "concept": "science.physics.human-eye",
+  "sfx": "magic",
+  "doneText": "Chapter complete! You know how we see, and why the sky is so colourful.",
+  "steps": [
+    {
+      "label": "The eye",
+      "activity": {
+        "template": "label",
+        "instruction": "Move each label to the right part of the eye.",
+        "intro": "The eye works like a camera: a lens forms an image on a screen at the back.",
+        "scene": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"eygl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"eymt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"eysh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"eyds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"eyball\" cx=\".45\" cy=\".4\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#F1DCE4\"/></radialGradient><ellipse cx=\"400\" cy=\"400\" rx=\"190\" ry=\"10\" fill=\"url(#eysh)\"/><circle cx=\"410\" cy=\"210\" r=\"160\" fill=\"url(#eyball)\" stroke=\"#C98FA6\" stroke-width=\"5\" filter=\"url(#eyds)\"/><path d=\"M410 50 A160 160 0 0 1 410 370\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"10\" opacity=\".75\"/><path d=\"M290 104 A150 150 0 0 0 290 316\" fill=\"none\" stroke=\"#9FD6B0\" stroke-width=\"12\"/><path d=\"M262 140 Q226 210 262 280\" fill=\"url(#eygl)\" stroke=\"#5B9DB8\" stroke-width=\"4\"/><path d=\"M296 140 V184 M296 236 V280\" stroke=\"#6B4A2E\" stroke-width=\"14\" stroke-linecap=\"round\"/><ellipse cx=\"318\" cy=\"210\" rx=\"22\" ry=\"52\" fill=\"url(#eygl)\" stroke=\"#5B9DB8\" stroke-width=\"3\"/><path d=\"M300 158 L296 140 M300 262 L296 280\" stroke=\"#D7849D\" stroke-width=\"6\"/><path d=\"M566 210 C600 210 640 220 700 240\" stroke=\"#F3A328\" stroke-width=\"18\" fill=\"none\" stroke-linecap=\"round\"/></svg>",
+        "targets": [
+          {
+            "x": 12,
+            "y": 20,
+            "px": 32,
+            "py": 40,
+            "label": "Cornea",
+            "say": "Light enters through the cornea, a clear bulge at the front. Most of the bending of light happens here."
+          },
+          {
+            "x": 12,
+            "y": 50,
+            "px": 39,
+            "py": 38,
+            "label": "Iris",
+            "say": "The coloured iris controls the size of the pupil."
+          },
+          {
+            "x": 12,
+            "y": 80,
+            "px": 39,
+            "py": 50,
+            "label": "Pupil",
+            "say": "The pupil is the hole in the iris. It gets smaller in bright light and bigger in dim light."
+          },
+          {
+            "x": 50,
+            "y": 6,
+            "px": 42,
+            "py": 30,
+            "label": "Eye lens",
+            "say": "The lens fine-tunes the focus. Ciliary muscles change its shape, so we can see near and far."
+          },
+          {
+            "x": 88,
+            "y": 20,
+            "px": 74,
+            "py": 22,
+            "label": "Retina",
+            "say": "The retina is the light-sensitive screen. Its cells send electrical signals to the brain."
+          },
+          {
+            "x": 88,
+            "y": 80,
+            "px": 86,
+            "py": 56,
+            "label": "Optic nerve",
+            "say": "The optic nerve carries the signals from the retina to the brain."
+          }
+        ],
+        "doneText": "Eye labelled!"
+      }
+    },
+    {
+      "label": "Eye defects",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each card to the eye defect it describes.",
+        "intro": "When the eye cannot focus properly, spectacles with the right lens can help.",
+        "bins": [
+          {
+            "id": "my",
+            "label": "🔭 Short sight (myopia)"
+          },
+          {
+            "id": "hy",
+            "label": "📖 Long sight (hypermetropia)"
+          },
+          {
+            "id": "pr",
+            "label": "👴 Presbyopia"
+          }
+        ],
+        "items": [
+          {
+            "text": "Cannot see far objects clearly",
+            "bin": "my",
+            "say": "A myopic person sees near objects clearly, but far ones are blurred."
+          },
+          {
+            "text": "Image forms in front of the retina",
+            "bin": "my",
+            "say": "The eye bends light too much, or the eyeball is too long."
+          },
+          {
+            "text": "Corrected with a concave lens",
+            "bin": "my",
+            "say": "A diverging lens moves the image back onto the retina."
+          },
+          {
+            "text": "Cannot read a book held close",
+            "bin": "hy",
+            "say": "The near point is farther than the normal 25 cm."
+          },
+          {
+            "text": "Corrected with a convex lens",
+            "bin": "hy",
+            "say": "A converging lens adds the extra bending the eye needs."
+          },
+          {
+            "text": "Ciliary muscles weaken with age",
+            "bin": "pr",
+            "say": "In old age the lens becomes less flexible, so near focus becomes hard."
+          },
+          {
+            "text": "Often needs bifocal lenses",
+            "bin": "pr",
+            "say": "Bifocals have a concave part on top for far vision and a convex part below for reading."
+          }
+        ],
+        "doneText": "Every defect has its lens!"
+      }
+    },
+    {
+      "label": "Fix short sight",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move the far point. Watch the power of the concave lens the person needs.",
+        "intro": "A short-sighted person sees clearly only up to their far point. The lens must make far objects appear to be there.",
+        "sliders": [
+          {
+            "id": "F",
+            "label": "Far point",
+            "min": 50,
+            "max": 400,
+            "step": 10,
+            "value": 300,
+            "unit": "cm"
+          }
+        ],
+        "formulas": {
+          "P": "0 - 100 / F"
+        },
+        "picture": "<svg viewBox=\"0 0 680 260\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"mygl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"mymt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"mysh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"myds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><circle cx=\"560\" cy=\"130\" r=\"80\" fill=\"#FFFFFF\" stroke=\"#C98FA6\" stroke-width=\"5\" filter=\"url(#myds)\"/><path d=\"M560 50 A80 80 0 0 1 560 210\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"7\" opacity=\".7\"/><ellipse cx=\"500\" cy=\"130\" rx=\"12\" ry=\"32\" fill=\"url(#mygl)\" stroke=\"#5B9DB8\" stroke-width=\"3\"/><path d=\"M412 70 H428 Q418 130 428 190 H412 Q422 130 412 70 Z\" fill=\"url(#mygl)\" stroke=\"#5B9DB8\" stroke-width=\"3\"/><path d=\"M20 110 H420 L500 {116-1.2*min(-P,5)} L638 130 M20 150 H420 L500 {144+1.2*min(-P,5)} L638 130\" stroke=\"#E96E24\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"210\" y=\"60\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">P = {P:2} D</text><text x=\"210\" y=\"96\" font-size=\"20\" font-weight=\"700\" fill=\"#2E86AB\" text-anchor=\"middle\">f = −{F} cm (concave lens)</text><text x=\"210\" y=\"200\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Far point: {F} cm away</text></svg>",
+        "solution": {
+          "title": "Working it out",
+          "lines": [
+            "The lens must have f = −(far point) = −{F} cm = −{F/100} m",
+            "P = 1 ÷ f = 1 ÷ (−{F/100})",
+            "P = {P:2} D"
+          ],
+          "note": "A negative power means a concave (diverging) lens."
+        },
+        "predict": [
+          {
+            "text": "The far point is {F} cm, so P = {P:2} D. If the person's sight gets worse and the far point comes closer, to 100 cm, the power needed will be…",
+            "set": {
+              "F": 200
+            },
+            "then": {
+              "F": 100
+            },
+            "options": ["Stronger, more negative", "Weaker, closer to zero", "The same"],
+            "answer": 0,
+            "explain": "It went from −0.5 D to {P:2} D. A closer far point needs a stronger concave lens."
+          }
+        ],
+        "goals": [
+          {
+            "text": "A student's far point is 80 cm. Set it and read the lens power.",
+            "inputs": [
+              {
+                "id": "F",
+                "equals": 80
+              }
+            ],
+            "say": "f = −0.8 m, so P = −1.25 D."
+          },
+          {
+            "text": "Find the far point that needs a −2 D lens.",
+            "outputs": [
+              {
+                "id": "P",
+                "equals": -2,
+                "tol": 0.001
+              }
+            ],
+            "say": "−2 D means f = −0.5 m, so the far point is 50 cm."
+          }
+        ],
+        "doneText": "The closer the far point, the stronger the lens!"
+      }
+    },
+    {
+      "label": "Prism",
+      "activity": {
+        "template": "explore",
+        "instruction": "Tap each glowing circle to see a prism split white light.",
+        "intro": "White light is a mixture of colours. A glass prism separates them.",
+        "scene": "<svg viewBox=\"0 0 700 360\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"prgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"prmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"prsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"prds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><ellipse cx=\"300\" cy=\"330\" rx=\"140\" ry=\"10\" fill=\"url(#prsh)\"/><path d=\"M20 200 L250 178\" stroke=\"#FFFFFF\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M20 200 L250 178\" stroke=\"#E8E0EA\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M300 60 L410 300 H190 Z\" fill=\"url(#prgl)\" stroke=\"#5B9DB8\" stroke-width=\"4\" filter=\"url(#prds)\"/><path d=\"M250 178 L345 196 L680 330\" stroke=\"#8B3FD0\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".9\"/><path d=\"M250 178 L347 200 L680 304\" stroke=\"#4B3FD0\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".9\"/><path d=\"M250 178 L349 204 L680 278\" stroke=\"#2E86AB\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".9\"/><path d=\"M250 178 L351 208 L680 252\" stroke=\"#2FA86A\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".9\"/><path d=\"M250 178 L353 212 L680 226\" stroke=\"#F3C928\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".9\"/><path d=\"M250 178 L355 216 L680 200\" stroke=\"#E96E24\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".9\"/><path d=\"M250 178 L357 220 L680 174\" stroke=\"#D7263D\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".9\"/><g font-size=\"16\" font-weight=\"800\" text-anchor=\"start\"><text x=\"686\" y=\"336\" fill=\"#3D0E37\">V</text><text x=\"686\" y=\"310\" fill=\"#3D0E37\">I</text><text x=\"686\" y=\"284\" fill=\"#3D0E37\">B</text><text x=\"686\" y=\"258\" fill=\"#3D0E37\">G</text><text x=\"686\" y=\"232\" fill=\"#3D0E37\">Y</text><text x=\"686\" y=\"206\" fill=\"#3D0E37\">O</text><text x=\"686\" y=\"180\" fill=\"#3D0E37\">R</text></g></svg>",
+        "look": "diagram",
+        "hotspots": [
+          {
+            "x": 12,
+            "y": 54,
+            "label": "White light",
+            "text": "Sunlight looks white, but it is made of seven colours: violet, indigo, blue, green, yellow, orange and red."
+          },
+          {
+            "x": 43,
+            "y": 62,
+            "label": "Glass prism",
+            "text": "Each colour travels at a slightly different speed in glass, so each bends by a different angle. Splitting light into colours is dispersion."
+          },
+          {
+            "x": 90,
+            "y": 32,
+            "label": "Red bends least",
+            "text": "Red light is deviated the least."
+          },
+          {
+            "x": 90,
+            "y": 88,
+            "label": "Violet bends most",
+            "text": "Violet light is deviated the most."
+          },
+          {
+            "x": 75,
+            "y": 62,
+            "label": "Spectrum",
+            "text": "The band of colours is a spectrum, VIBGYOR. A second, upside-down prism would join the colours back into white light, as Newton showed."
+          }
+        ],
+        "doneText": "White light is a mix of colours!"
+      }
+    },
+    {
+      "label": "Sky science",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each everyday sight onto its reason.",
+        "intro": "The atmosphere bends and scatters sunlight. That explains many things we see every day.",
+        "pairs": [
+          [
+            {
+              "icon": "🌈",
+              "text": "A rainbow after rain"
+            },
+            {
+              "text": "Dispersion, refraction and reflection in raindrops"
+            },
+            "Each drop acts like a tiny prism. A rainbow is seen with the Sun behind you."
+          ],
+          [
+            {
+              "icon": "✨",
+              "text": "Stars twinkle"
+            },
+            {
+              "text": "Atmospheric refraction keeps shifting their light"
+            },
+            "Moving layers of air bend starlight by changing amounts, so a star's brightness flickers."
+          ],
+          [
+            {
+              "icon": "🌅",
+              "text": "We see the Sun before it rises"
+            },
+            {
+              "text": "The air bends sunlight over the horizon"
+            },
+            "Sunrise seems about 2 minutes early, and sunset about 2 minutes late."
+          ],
+          [
+            {
+              "icon": "🔵",
+              "text": "The sky is blue"
+            },
+            {
+              "text": "Tiny air particles scatter blue light most"
+            },
+            "Fine particles scatter short wavelengths, like blue, much more than red."
+          ],
+          [
+            {
+              "icon": "🌇",
+              "text": "The Sun looks red at sunset"
+            },
+            {
+              "text": "Its light crosses so much air that the blue is scattered away"
+            },
+            "Mostly red light, with longer wavelengths, reaches our eyes."
+          ]
+        ],
+        "doneText": "Now you can explain the colours of the sky!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which part of the eye changes the focal length of the eye lens?",
+            "options": ["Ciliary muscles", "Iris", "Retina", "Cornea"],
+            "answer": 0,
+            "explain": "The ciliary muscles relax or contract to make the lens thinner or thicker. This is accommodation."
+          },
+          {
+            "q": "What is the least distance of distinct vision for a young adult with normal sight?",
+            "options": ["About 25 cm", "About 2.5 cm", "About 25 m", "Infinity"],
+            "answer": 0,
+            "explain": "The near point of a normal eye is about 25 cm."
+          },
+          {
+            "q": "A person needs a lens of power −0.5 D. What is its focal length?",
+            "options": ["−2 m", "−0.5 m", "+2 m", "−20 cm"],
+            "answer": 0,
+            "explain": "f = 1 ÷ P = 1 ÷ (−0.5) = −2 m. A concave lens, for short sight."
+          },
+          {
+            "q": "Why does the sky look dark to astronauts high above the atmosphere?",
+            "options": [
+              "There is almost no air to scatter sunlight",
+              "The Sun is not shining there",
+              "Their helmets block the light",
+              "Space is full of dust"
+            ],
+            "answer": 0,
+            "explain": "Without air particles, sunlight is not scattered, so the sky looks dark."
+          },
+          {
+            "type": "truefalse",
+            "q": "Planets twinkle as much as stars do.",
+            "answer": false,
+            "explain": "Planets are much closer and look like small discs. The flickering from many points averages out, so they do not twinkle."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Danger signals are red.",
+            "reason": "Red light is scattered least by fog and smoke, so it can be seen from far away.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Which colour of white light is deviated the most by a prism?",
+            "options": ["Violet", "Red", "Yellow", "Green"],
+            "answer": 0,
+            "explain": "Violet has the shortest wavelength and bends the most."
+          },
+          {
+            "q": "The screen of the eye, on which the image forms, is the…",
+            "options": ["Retina", "Cornea", "Iris", "Pupil"],
+            "answer": 0,
+            "explain": "The image forms on the retina, which sends signals to the brain through the optic nerve."
+          }
+        ]
+      }
+    }
+  ]
+}
