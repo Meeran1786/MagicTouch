@@ -1461,3 +1461,160 @@ function ambient(host, opt) {
   };
 }
 Object.assign(ME, { squash: squash, flood: flood, ripple: ripple, tiles: tiles, fitLine: fitLine, ambient: ambient });
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// TRANSPORT KIT (appended 2026-11-29 for the Guided Journey template, CLAUDE.md §11; any timeline,
+// story or step-by-step simulation can use it). Same palette, springs and ≥ 52 px IR-pen targets.
+//
+//   ME.transport(host, {steps: [{short}], speed: "normal", onPlay(), onPause(), onReplay(), onSeek(i), onSpeed(k)})
+//        the bottom transport bar: Play / Pause, Replay, a step scrubber (one big dot per step, the
+//        current step's short label under it, a fill that grows with the journey) and the
+//        Slow | Normal | Fast toggle (the scrubber runs the full width on top; the buttons, the current
+//        step's name and the speed toggle sit below it). t.set(i, progress 0…1), t.playing(on), t.speed(id), t.el
+//   ME.chips(host, [{id, name, on}], onChange(id, on))   a row of on/off pills (map layers): c.el
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',
+  pause:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg>',
+  replay:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M4 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const SPEED_K = { slow: 0.6, normal: 1, fast: 1.7 };
+function transport(host, opt) {
+  opt = opt || {};
+  const bar = document.createElement("div");
+  bar.className = "st-transport";
+  const play = document.createElement("button");
+  play.type = "button";
+  play.className = "st-tp-btn st-tp-play";
+  const replay = document.createElement("button");
+  replay.type = "button";
+  replay.className = "st-tp-btn";
+  replay.innerHTML = ICON.replay;
+  replay.setAttribute("aria-label", "Replay from the start");
+  const scrub = document.createElement("div");
+  scrub.className = "st-scrub";
+  const rail = document.createElement("div");
+  rail.className = "st-scrub-rail";
+  const fill = document.createElement("div");
+  fill.className = "st-scrub-fill";
+  rail.appendChild(fill);
+  scrub.appendChild(rail);
+  const steps = (opt.steps || []).map(function (s, k) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "st-scrub-step";
+    b.style.left = (opt.steps.length > 1 ? (k / (opt.steps.length - 1)) * 100 : 50) + "%";
+    b.innerHTML = '<span class="d"></span><span class="l"></span>';
+    b.querySelector(".d").textContent = k + 1;
+    b.querySelector(".l").textContent = s.short || "";
+    b.setAttribute("aria-label", "Step " + (k + 1) + (s.short ? ": " + s.short : ""));
+    b.addEventListener("click", function () {
+      sound.tap();
+      if (opt.onSeek) opt.onSeek(k);
+    });
+    scrub.appendChild(b);
+    return b;
+  });
+  // the scrubber on top (the full width of the bar), the buttons and the speed below it
+  bar.appendChild(scrub);
+  const row = document.createElement("div");
+  row.className = "st-tp-row";
+  row.appendChild(play);
+  row.appendChild(replay);
+  const now = document.createElement("div");
+  now.className = "st-tp-now";
+  row.appendChild(now);
+  const speedBox = document.createElement("div");
+  speedBox.className = "st-tp-speed";
+  row.appendChild(speedBox);
+  bar.appendChild(row);
+  const sp = toggle(
+    speedBox,
+    [
+      { id: "slow", label: "Slow" },
+      { id: "normal", label: "Normal" },
+      { id: "fast", label: "Fast" },
+    ],
+    opt.speed || "normal",
+    function (id) {
+      if (opt.onSpeed) opt.onSpeed(SPEED_K[id], id);
+    },
+  );
+  host.appendChild(bar);
+  // labels under every dot when there is room, else only under the current one (never overlapping)
+  function room() {
+    const w = rail.getBoundingClientRect().width;
+    scrub.classList.toggle("tight", steps.length > 1 && w / (steps.length - 1) < 118);
+  }
+  const ro = window.ResizeObserver ? new ResizeObserver(room) : null;
+  if (ro) ro.observe(scrub);
+  room();
+  let on = false;
+  function showPlay(v) {
+    on = !!v;
+    play.innerHTML = on ? ICON.pause : ICON.play;
+    play.setAttribute("aria-label", on ? "Pause" : "Play");
+    play.classList.toggle("on", on);
+  }
+  play.addEventListener("click", function () {
+    sound.tap();
+    pop(play);
+    if (on) {
+      if (opt.onPause) opt.onPause();
+    } else if (opt.onPlay) opt.onPlay();
+  });
+  replay.addEventListener("click", function () {
+    sound.tap();
+    if (opt.onReplay) opt.onReplay();
+  });
+  showPlay(false);
+  let cur = -1;
+  return {
+    el: bar,
+    playing: showPlay,
+    speed: function (id) {
+      sp.set(id);
+    },
+    // i = the current step, p = how far it is drawn (0…1); the fill runs dot to dot
+    set: function (i, p) {
+      const n = steps.length;
+      const k = n > 1 ? Math.min(1, (Math.max(0, i) + clamp(p || 0, 0, 1)) / (n - 1)) : i >= 0 ? 1 : 0;
+      fill.style.transform = "scaleX(" + (i < 0 ? 0 : k).toFixed(4) + ")";
+      if (i === cur) return;
+      cur = i;
+      now.textContent =
+        i >= 0 && opt.steps[i]
+          ? "Step " + (i + 1) + " of " + n + (opt.steps[i].short ? ": " + opt.steps[i].short : "")
+          : "";
+      steps.forEach(function (b, j) {
+        b.classList.toggle("now", j === i);
+        b.classList.toggle("done", j < i);
+      });
+      if (steps[i]) pop(steps[i].firstChild);
+    },
+  };
+}
+function chips(host, list, onChange) {
+  const row = document.createElement("div");
+  row.className = "st-chips";
+  list.forEach(function (c) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "st-chip";
+    b.textContent = c.name;
+    b.setAttribute("aria-pressed", String(c.on !== false));
+    b.addEventListener("click", function () {
+      const v = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(v));
+      sound.toggle();
+      pop(b);
+      if (onChange) onChange(c.id, v);
+    });
+    row.appendChild(b);
+  });
+  host.appendChild(row);
+  return { el: row };
+}
+Object.assign(ME, { transport: transport, chips: chips });

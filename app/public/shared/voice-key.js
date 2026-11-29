@@ -88,6 +88,7 @@ export const SPEAK_KEYS = new Set([
   "exploreText",
   "one",
   "many",
+  "narration",
 ]);
 
 /**

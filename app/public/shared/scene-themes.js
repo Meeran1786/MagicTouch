@@ -165,8 +165,18 @@ export function placementOf(item, activity) {
 
 /** "full" (a living habitat) or "self-contained" (the activity draws its own world). */
 export const BACKDROP_MODES = ["full", "self-contained"];
-// templates that always draw a complete world of their own: simulations, 3D, lesson packs, games
-const OWN_WORLD = new Set(["simulate", "space3d", "pack", "ball", "reveal", "sound-poster", "animal-3d"]);
+// templates that always draw a complete world of their own: simulations, 3D, lesson packs, games,
+// guided journeys (their base map is the world)
+const OWN_WORLD = new Set([
+  "simulate",
+  "space3d",
+  "pack",
+  "ball",
+  "reveal",
+  "sound-poster",
+  "animal-3d",
+  "guided-journey",
+]);
 
 /** True when an SVG scene paints its own sky, sun or ground (a full-width background or ground band). */
 export function svgHasWorld(svg) {
