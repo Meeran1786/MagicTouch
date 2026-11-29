@@ -79,6 +79,7 @@
       import { Backdrops } from "/shared/scene-backdrops.js";
       import { levelLabel } from "/shared/levels.js";
       import { MagicAudio } from "/shared/audio-engine.js";
+      import { ScreenText } from "/shared/screen-text.js";
 
       const q = new URLSearchParams(location.search);
       const id = q.get("a") || "c09-social-rivers-journey";
@@ -89,6 +90,7 @@
       document.title = activity.title + " · Guided Journey · MagicTouch";
       document.getElementById("mt-crumb").textContent = "— " + levelLabel(activity.level) + " · " + activity.title;
       document.getElementById("mt-instr").textContent = activity.instruction || "";
+      ScreenText.watch(document.body);
       let stop = null,
         stopBack = () => {};
       function run() {

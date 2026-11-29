@@ -71,6 +71,7 @@ import {
   isMultilingual,
 } from "/shared/voice-key.js";
 import { synthTheme, renderTheme } from "/shared/theme-synth.js";
+import { UI_TEXT } from "/shared/ui-text.js";
 
 const MUTE_KEY = "mtSfxOn";
 const VOICE_ROOT = "/assets/voice/";
@@ -344,6 +345,7 @@ function setVoiceLang(l) {
 // translations: the open activity's own (translations.json) over the phrases' shared ones
 let multi = false;
 let actTr = {};
+let dispTr = {}; // screen-only labels (translations.json "display"): shown, never spoken
 let phraseTr = {};
 let phrasesP = null;
 function loadPhrases() {
@@ -354,11 +356,86 @@ function loadPhrases() {
       .then((p) => (phraseTr = (p && p.translations) || {}));
   return phrasesP;
 }
-function setTranslations(table) {
+function setTranslations(table, display = {}) {
   multi = !!table;
   actTr = (table && typeof table === "object" && table) || {};
-  if (multi) loadPhrases();
+  dispTr = display || {};
+  tplCache = null;
+  if (multi) loadPhrases().then(() => emitLang());
   emitLang();
+}
+/** Adds lines to the open activity's table: { "hi-IN": { en: hi }, "te-IN": { en: te } }. */
+function addTranslations(table) {
+  for (const l of ["hi-IN", "te-IN"])
+    for (const [k, v] of Object.entries((table && table[l]) || {})) {
+      actTr[l] = actTr[l] || {};
+      if (v) actTr[l][trKey(k)] = v;
+    }
+  tplCache = null;
+}
+// templates ("It went from 1 A to {V/R} A.") as patterns, to translate a line already filled in
+let tplCache = null;
+function templates(l) {
+  if (!tplCache) tplCache = {};
+  if (!tplCache[l])
+    tplCache[l] = Object.entries({
+      ...(UI_TEXT[l] || {}),
+      ...(phraseTr[l] || {}),
+      ...(dispTr[l] || {}),
+      ...(actTr[l] || {}),
+    })
+      .filter(([k]) => /\{[^}]+\}/.test(k))
+      .map(([k, v]) => {
+        const names = [];
+        const src = k
+          .split(/(\{[^}]+\})/)
+          .map((part) => {
+            if (/^\{[^}]+\}$/.test(part)) {
+              names.push(part);
+              // {n} and {m} are counts ("Step {n} of {m}"), so "Step 4: Bay of Bengal" is not one
+              return /^\{[nm]\}$/.test(part) ? "([−-]?[\\d.,]+)" : "(.+?)";
+            }
+            return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          })
+          .join("");
+        return { re: new RegExp("^" + src + "$"), names, to: v, fixed: k.replace(/\{[^}]+\}/g, "").length };
+      })
+      // the most specific first: "Step {n}: {t}" before "Step {n}"
+      .sort((a, b) => b.fixed - a.fixed);
+  return tplCache[l];
+}
+// a line with no English word (a formula such as "x² + 2x + 5 = 0") stays as written on screen
+const ENGLISH_WORD = /[A-Za-z]{3,}/g;
+const MATHS_WORDS = /^(sin|cos|tan|cot|sec|cosec|log|lim|max|min|mol)$/i;
+function formulaOnly(t) {
+  return !(t.match(ENGLISH_WORD) || []).some((w) => !MATHS_WORDS.test(w));
+}
+/**
+ * The words on screen in the chosen language: a line's translation (exact, or a run-time-filled
+ * template with its numbers put back), the shared UI words, or null to leave it as it is.
+ */
+function displayText(text, lang = speakingLang(), depth = 0) {
+  const l = langCode(lang);
+  if (l === "en-IN" || !multi) return null;
+  const k = trKey(text);
+  if (!k || inScript(k, l) || formulaOnly(k)) return null;
+  const hit =
+    (actTr[l] && actTr[l][k]) ||
+    (dispTr[l] && dispTr[l][k]) ||
+    (phraseTr[l] && phraseTr[l][k]) ||
+    (UI_TEXT[l] && UI_TEXT[l][k]);
+  if (hit) return normalize(hit);
+  for (const t of templates(l)) {
+    const m = k.match(t.re);
+    if (!m) continue;
+    let out = t.to;
+    // a filled-in part is translated in turn when it is a line we know ("Next: Lungs →")
+    t.names.forEach(
+      (n, i) => (out = out.split(n).join(depth < 2 ? displayText(m[i + 1], l, depth + 1) || m[i + 1] : m[i + 1])),
+    );
+    return normalize(out);
+  }
+  return null;
 }
 /**
  * Gets the voice ready for an activity: its translations (and those of the activities its pack
@@ -367,14 +444,19 @@ function setTranslations(table) {
 async function useActivity(activity, others = []) {
   if (!isMultilingual(activity)) return setTranslations(null);
   const table = { "hi-IN": {}, "te-IN": {} };
+  const display = { "hi-IN": {}, "te-IN": {} };
   for (const a of [...others, activity]) {
     if (!a || !/^[a-z0-9][a-z0-9-]*$/.test(a.id || "")) continue;
     const t = await fetch(`/activities/${a.id}/translations.json`, { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null);
-    if (t) for (const l of Object.keys(table)) Object.assign(table[l], t[l] || {});
+    if (!t) continue;
+    for (const l of Object.keys(table)) {
+      Object.assign(table[l], t[l] || {});
+      Object.assign(display[l], (t.display && t.display[l]) || {});
+    }
   }
-  setTranslations(table);
+  setTranslations(table, display);
 }
 /** The language lines are spoken in now: the chosen one on a multilingual page, else English. */
 function speakingLang() {
@@ -1004,6 +1086,9 @@ export const MagicAudio = {
   useActivity,
   /** A line in a language: itself when already in that script, its translation, or null. */
   translate,
+  addTranslations,
+  /** Words on screen in the chosen language (null: keep them as they are). Used by ScreenText. */
+  displayText,
   /** The language lines are said in right now. */
   speakingLang,
   /** Whether UAT mode is on (no robotic fallback; missing clips show on screen). */
