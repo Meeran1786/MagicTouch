@@ -1,0 +1,143 @@
+<!doctype html>
+<!--
+  MagicTouch Guided Journey: preview and authoring page (CLAUDE.md §11).
+
+  Open it on the local server:
+    /engine/templates/guided-journey.html?a=<activity id>            preview one guided-journey activity
+    /engine/templates/guided-journey.html?a=<activity id>&author=1   the same, with an authoring overlay:
+        point at the map to read its coordinates ([lat, lon] with a geo box, else [x, y] in %);
+        tap to add the point to the list on the right, ready to paste into a step's "points",
+        a pin or a "camera".
+  On the wall, activities run through the engine as usual (/engine/?a=<id>); this page loads the
+  same template (guided-journey.js), the same shared Gold Standard layer and the same backdrop, so
+  what you see here is what the class sees.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guided Journey · MagicTouch</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/shared/studio/tokens.css" />
+    <link rel="stylesheet" href="/shared/studio-base.css" />
+    <link rel="stylesheet" href="/shared/scene-backdrops.css" />
+    <link rel="stylesheet" href="../css/magictouch.css" />
+    <style>
+      .jr-author {
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        z-index: 60;
+        width: 340px;
+        max-height: 46vh;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 14px;
+        border-radius: var(--mt-radius);
+        background: var(--mt-plum-dark);
+        color: var(--mt-white);
+        font: 600 16px var(--mt-body);
+        box-shadow: var(--mt-shadow);
+      }
+      .jr-author b {
+        color: var(--mt-yellow);
+      }
+      .jr-author textarea {
+        flex: 1;
+        min-height: 120px;
+        font:
+          14px/1.4 Consolas,
+          monospace;
+        border-radius: 10px;
+        border: 0;
+        padding: 8px;
+      }
+      .jr-author button {
+        min-height: 44px;
+        border-radius: 10px;
+        border: 0;
+        font: 700 16px var(--mt-body);
+        background: var(--mt-yellow);
+        color: var(--mt-plum-dark);
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="mt-header">
+      <div class="brand"><b>MagicTouch</b> <span id="mt-crumb">— Guided Journey</span></div>
+      <div class="right"><span id="mt-score"></span></div>
+    </header>
+    <main id="mt-stage">
+      <div id="mt-instr"></div>
+      <div id="mt-area"></div>
+    </main>
+    <div id="mt-toast"></div>
+    <script type="module">
+      import mount from "./guided-journey.js";
+      import { Backdrops } from "/shared/scene-backdrops.js";
+      import { levelLabel } from "/shared/levels.js";
+
+      const q = new URLSearchParams(location.search);
+      const id = q.get("a") || "c09-social-rivers-journey";
+      const area = document.getElementById("mt-area");
+      if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) throw new Error("bad activity id");
+      const activity = await fetch("/activities/" + id + "/activity.json").then((r) => r.json());
+      document.title = activity.title + " · Guided Journey · MagicTouch";
+      document.getElementById("mt-crumb").textContent = "— " + levelLabel(activity.level) + " · " + activity.title;
+      document.getElementById("mt-instr").textContent = activity.instruction || "";
+      let stop = null,
+        stopBack = () => {};
+      function run() {
+        if (stop) stop();
+        stopBack();
+        area.innerHTML = "";
+        Backdrops.use(activity);
+        stop = mount(area, activity, { base: "/activities/" + id + "/", again: run, home: run });
+        stopBack = Backdrops.attach(area, activity);
+      }
+      run();
+
+      // authoring overlay: coordinates under the pointer, tap to collect points
+      if (q.get("author") === "1") {
+        const box = document.createElement("div");
+        box.className = "jr-author";
+        box.innerHTML =
+          '<div>Pointer: <b class="at">–</b></div><textarea spellcheck="false" aria-label="Points"></textarea><button type="button">Clear</button>';
+        document.body.appendChild(box);
+        const at = box.querySelector(".at"),
+          out = box.querySelector("textarea");
+        const pts = [];
+        const stageOf = () => document.querySelector(".jr-stage");
+        const pick = (e) => {
+          const st = stageOf();
+          const j = st && st.__journey;
+          if (!j) return null;
+          const r = st.getBoundingClientRect();
+          const p = j.pointAt(e.clientX - r.left, e.clientY - r.top);
+          return p.lat != null ? [p.lat, p.lon] : [p.x, p.y];
+        };
+        document.addEventListener("pointermove", (e) => {
+          const p = stageOf() && stageOf().contains(e.target) ? pick(e) : null;
+          at.textContent = p ? "[" + p.join(", ") + "]" : "–";
+        });
+        document.addEventListener(
+          "click",
+          (e) => {
+            if (!stageOf() || !stageOf().contains(e.target) || e.target.closest(".jr-pin")) return;
+            const p = pick(e);
+            if (!p) return;
+            pts.push(p);
+            out.value = JSON.stringify(pts);
+          },
+          true,
+        );
+        box.querySelector("button").addEventListener("click", () => {
+          pts.length = 0;
+          out.value = "";
+        });
+      }
+    </script>
+  </body>
+</html>

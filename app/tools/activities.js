@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { MTExpr as X } from "../public/engine/js/expr.js";
 import { LEVEL_KEYS } from "../public/shared/levels.js";
 import { THEMES, resolveScene, PLACEMENTS, BACKDROP_MODES } from "../public/shared/scene-themes.js";
+import { problems as journeyProblems } from "../public/shared/journey-schema.js";
 
 const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public");
 const ACT = path.join(PUBLIC, "activities");
@@ -61,6 +62,7 @@ const NEEDS = {
   "picture-quiz": ["items"],
   "picture-reveal": ["items"],
   "count-pick": ["fruits"],
+  "guided-journey": ["journeys"],
 };
 const STEP_COMMON = ["template", "instruction"];
 
@@ -146,6 +148,27 @@ function deep(f, a, where, allActs) {
     });
     if (/india|bharat/i.test(JSON.stringify(a)))
       warn(f, "map mentions India: it must use an official Survey of India outline before it goes to schools");
+  }
+  if (a.template === "guided-journey") {
+    journeyProblems(a).forEach((m) => e(m));
+    const dir = path.join(ACT, a.id || "");
+    [a.baseMap].concat((a.journeys || []).map((j) => j.baseMap)).forEach((b) => {
+      if (b && typeof b.svg === "string" && !/^\s*<svg/i.test(b.svg)) {
+        const rel = b.svg;
+        if (/^(https?:)?\/\//.test(rel)) e("baseMap names a file on the internet: " + rel);
+        else if (!fs.existsSync(rel.startsWith("/") ? path.join(PUBLIC, rel) : path.join(dir, rel)))
+          e("baseMap names a missing file: " + rel);
+      }
+      // India rule (README, map.js): a painted base map that shows India's borders must be an official
+      // Survey of India outline, named in "source"; the code-drawn schematic maps draw no boundaries
+      if (
+        b &&
+        b.src &&
+        /india|bharat|ganga|godavari|krishna|yamuna|kaveri|narmada/i.test(JSON.stringify(a)) &&
+        !/survey of india/i.test(b.source || "")
+      )
+        e('a painted base map of India needs "source": "Survey of India …" (official outline only)');
+    });
   }
   if (a.template === "pack")
     (a.steps || []).forEach((s, i) => {
