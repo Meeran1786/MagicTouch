@@ -19,7 +19,7 @@
 //               path?: { points, color, width, style: "river" | "route" | "line", flow, reverseFlow },
 //               region?: { points, color, label, labelAt: [lat, lon] | [x, y] },
 //               pins?: [{ lat, lon | x, y, label, text, kind, layer, side, major, at, sfx }],
-//               narration: {en, hi, te}, facts: [..], stat?: { k, v, unit }, sfx, media, duration }
+//               narration: {en, hi, te}, facts: [..], stat?: { k, v, unit, dp? }, sfx, media, duration }
 //   sources   [{ title, url }]   where the facts come from (shown nowhere on the wall; kept for review)
 //   goal, doneText               optional texts
 import { MT } from "../js/kit.js";
@@ -147,7 +147,9 @@ export default function guidedJourney(area, d, ctx) {
       statBox.hidden = false;
       statK.textContent = textIn(s.stat.k, "en");
       statU.textContent = s.stat.unit || "";
-      reads.set("v", +s.stat.v || 0);
+      // decimals: "dp" on the stat, else as many as the value is written with (10.2 m, −13.6 eV)
+      const dp = s.stat.dp != null ? +s.stat.dp : (String(s.stat.v).split(".")[1] || "").length;
+      reads.set("v", +s.stat.v || 0, undefined, Math.min(dp, 3));
     } else statBox.hidden = true;
     MT.score(k + 1 + " / " + n);
     if (!quiet) showMedia(s.media);

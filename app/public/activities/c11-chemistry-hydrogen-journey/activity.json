@@ -1,0 +1,352 @@
+{
+  "id": "c11-chemistry-hydrogen-journey",
+  "level": "inter-1",
+  "subject": "science",
+  "title": "The hydrogen spectrum",
+  "icon": "🌈",
+  "topic": "Guided journey: an electron jumps up, falls down and gives out light",
+  "concept": "science.chemistry.atomic-spectra",
+  "status": "draft",
+  "template": "guided-journey",
+  "instruction": "Press Play and follow the electron between the energy levels of a hydrogen atom.",
+  "intro": "Why does hydrogen glow with only a few colours? Follow the electron.",
+  "scene": "molecular-lab",
+  "baseMap": {
+    "svg": "hydrogen.svg",
+    "aspect": 1.6,
+    "bg": "#FBF7FA",
+    "note": "Energy levels to scale · atom not to scale"
+  },
+  "layers": [
+    {
+      "id": "labels",
+      "name": "Labels",
+      "on": true
+    }
+  ],
+  "journeys": [
+    {
+      "id": "hydrogen",
+      "title": {
+        "en": "Jumps of an electron",
+        "hi": "इलेक्ट्रॉन की छलाँगें",
+        "te": "ఎలక్ట్రాన్ దూకులు"
+      },
+      "short": "Hydrogen",
+      "color": "#3F66C9",
+      "goal": "Find which jumps make which lines of light.",
+      "intro": "E = −13.6 / n² electron volts. Press Play.",
+      "overview": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "steps": [
+        {
+          "short": "n = 1",
+          "title": {
+            "en": "The ground state",
+            "hi": "निम्नतम अवस्था",
+            "te": "భూ స్థితి"
+          },
+          "camera": {
+            "x": 37,
+            "y": 75.2,
+            "zoom": 1.8
+          },
+          "path": {
+            "points": [
+              [14, 81.6],
+              [60, 81.6]
+            ],
+            "color": "#631654",
+            "width": 6,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 20,
+              "y": 81.6,
+              "label": "Electron in n = 1",
+              "kind": "point",
+              "major": true,
+              "side": "top",
+              "text": "The lowest level: −13.6 eV."
+            }
+          ],
+          "narration": {
+            "en": "In Bohr's model, the electron of a hydrogen atom can have only certain energies, called energy levels. Normally it is in the lowest one, n equals 1, at minus 13.6 electron volts. This is the ground state.",
+            "hi": "बोर मॉडल में हाइड्रोजन परमाणु का इलेक्ट्रॉन केवल कुछ निश्चित ऊर्जाएँ ही रख सकता है, जिन्हें ऊर्जा स्तर कहते हैं। सामान्यतः यह सबसे निचले स्तर, n बराबर 1, पर ऋण 13.6 इलेक्ट्रॉन वोल्ट पर रहता है। यह निम्नतम अवस्था है।",
+            "te": "బోర్ నమూనాలో, హైడ్రోజన్ పరమాణువు ఎలక్ట్రాన్‌కు కొన్ని నిర్దిష్ట శక్తులే ఉండగలవు, వాటిని శక్తి స్థాయిలు అంటారు. సాధారణంగా అది అత్యల్ప స్థాయి n = 1 లో, మైనస్ 13.6 ఎలక్ట్రాన్ వోల్టుల వద్ద ఉంటుంది. ఇదే భూ స్థితి."
+          },
+          "facts": ["Eₙ = −13.6 / n² eV", "n = 1: the ground state"],
+          "stat": {
+            "k": "Electron energy",
+            "v": -13.6,
+            "unit": "eV"
+          }
+        },
+        {
+          "short": "Absorb",
+          "title": {
+            "en": "Jumping up to n = 3",
+            "hi": "n = 3 तक छलाँग",
+            "te": "n = 3 కి దూకడం"
+          },
+          "camera": {
+            "x": 50,
+            "y": 50,
+            "zoom": 1
+          },
+          "path": {
+            "points": [
+              [25, 81.6],
+              [25, 19.02]
+            ],
+            "color": "#F3A328",
+            "width": 6,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 25,
+              "y": 51.2,
+              "label": "Absorbs 12.09 eV",
+              "kind": "star",
+              "major": true,
+              "side": "right",
+              "text": "E₃ − E₁ = −1.51 − (−13.6) = 12.09 eV."
+            }
+          ],
+          "narration": {
+            "en": "When the atom absorbs exactly the right amount of energy, here 12.09 electron volts, the electron jumps up to level n equals 3. The atom is now excited.",
+            "hi": "जब परमाणु ठीक उतनी ऊर्जा सोखता है जितनी चाहिए, यहाँ 12.09 इलेक्ट्रॉन वोल्ट, तो इलेक्ट्रॉन स्तर n बराबर 3 पर छलाँग लगाता है। अब परमाणु उत्तेजित अवस्था में है।",
+            "te": "పరమాణువు సరిగ్గా అవసరమైనంత శక్తిని, ఇక్కడ 12.09 ఎలక్ట్రాన్ వోల్టులను, గ్రహించినప్పుడు ఎలక్ట్రాన్ n = 3 స్థాయికి దూకుతుంది. ఇప్పుడు పరమాణువు ఉత్తేజిత స్థితిలో ఉంది."
+          },
+          "facts": ["Only exact energy differences are absorbed", "E₃ = −13.6 / 9 ≈ −1.51 eV"],
+          "stat": {
+            "k": "Electron energy",
+            "v": -1.51,
+            "unit": "eV"
+          }
+        },
+        {
+          "short": "Red line",
+          "title": {
+            "en": "Falling to n = 2: red light",
+            "hi": "n = 2 पर गिरना: लाल प्रकाश",
+            "te": "n = 2 కి పడటం: ఎరుపు కాంతి"
+          },
+          "camera": {
+            "x": 50,
+            "y": 50,
+            "zoom": 1
+          },
+          "path": {
+            "points": [
+              [33, 19.02],
+              [33, 28.8]
+            ],
+            "color": "#E2302F",
+            "width": 6,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 72.25,
+              "y": 92,
+              "label": "656 nm",
+              "kind": "star",
+              "major": true,
+              "side": "top",
+              "text": "The red line of hydrogen: n = 3 to n = 2."
+            }
+          ],
+          "narration": {
+            "en": "The electron does not stay up. It falls from n equals 3 to n equals 2 and gives out the difference, 1.89 electron volts, as a photon of red light, 656 nanometres long.",
+            "hi": "इलेक्ट्रॉन ऊपर नहीं टिकता। यह n बराबर 3 से n बराबर 2 पर गिरता है और ऊर्जा का अंतर, 1.89 इलेक्ट्रॉन वोल्ट, लाल प्रकाश के एक फोटॉन के रूप में छोड़ता है, जिसकी तरंगदैर्घ्य 656 नैनोमीटर है।",
+            "te": "ఎలక్ట్రాన్ పైన ఉండిపోదు. అది n = 3 నుంచి n = 2 కి పడి, శక్తి తేడా 1.89 ఎలక్ట్రాన్ వోల్టులను 656 నానోమీటర్ల తరంగదైర్ఘ్యం ఉన్న ఎరుపు కాంతి ఫోటాన్‌గా విడుదల చేస్తుంది."
+          },
+          "facts": ["ΔE = 3.40 − 1.51 = 1.89 eV", "λ = 1240 / 1.89 ≈ 656 nm (red)"],
+          "stat": {
+            "k": "Photon wavelength",
+            "v": 656,
+            "unit": "nm"
+          }
+        },
+        {
+          "short": "Blue-green",
+          "title": {
+            "en": "n = 4 to n = 2: blue-green",
+            "hi": "n = 4 से n = 2: नीला-हरा",
+            "te": "n = 4 నుంచి n = 2: నీలి-ఆకుపచ్చ"
+          },
+          "camera": {
+            "x": 50,
+            "y": 50,
+            "zoom": 1
+          },
+          "path": {
+            "points": [
+              [47, 15.6],
+              [47, 28.8]
+            ],
+            "color": "#2FB5D6",
+            "width": 6,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 46.19,
+              "y": 92,
+              "label": "486 nm",
+              "kind": "star",
+              "major": true,
+              "side": "top",
+              "text": "Blue-green line: n = 4 to n = 2."
+            }
+          ],
+          "narration": {
+            "en": "In another atom, an electron falls from n equals 4 to n equals 2. It gives out 2.55 electron volts: blue-green light at 486 nanometres. Jumps that end on n equals 2 give visible light. They form the Balmer series.",
+            "hi": "किसी दूसरे परमाणु में इलेक्ट्रॉन n बराबर 4 से n बराबर 2 पर गिरता है। यह 2.55 इलेक्ट्रॉन वोल्ट छोड़ता है: 486 नैनोमीटर का नीला-हरा प्रकाश। जो छलाँगें n बराबर 2 पर खत्म होती हैं, वे दृश्य प्रकाश देती हैं। ये बामर श्रेणी बनाती हैं।",
+            "te": "మరో పరమాణువులో ఎలక్ట్రాన్ n = 4 నుంచి n = 2 కి పడుతుంది. అది 2.55 ఎలక్ట్రాన్ వోల్టులను విడుదల చేస్తుంది: 486 నానోమీటర్ల నీలి-ఆకుపచ్చ కాంతి. n = 2 వద్ద ముగిసే దూకులు దృశ్య కాంతిని ఇస్తాయి. ఇవి బామర్ శ్రేణిని ఏర్పరుస్తాయి."
+          },
+          "facts": ["ΔE = 3.40 − 0.85 = 2.55 eV → 486 nm", "Balmer series: ends on n = 2, visible"],
+          "stat": {
+            "k": "Photon wavelength",
+            "v": 486,
+            "unit": "nm"
+          }
+        },
+        {
+          "short": "Ultraviolet",
+          "title": {
+            "en": "n = 2 to n = 1: ultraviolet",
+            "hi": "n = 2 से n = 1: पराबैंगनी",
+            "te": "n = 2 నుంచి n = 1: అతినీలలోహితం"
+          },
+          "camera": {
+            "x": 50,
+            "y": 50,
+            "zoom": 1
+          },
+          "path": {
+            "points": [
+              [40, 28.8],
+              [40, 81.6]
+            ],
+            "color": "#7A3FB0",
+            "width": 6,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 40,
+              "y": 55.2,
+              "label": "121.6 nm (UV)",
+              "kind": "point",
+              "major": true,
+              "side": "right",
+              "text": "Lyman series: jumps that end on n = 1 give ultraviolet light."
+            }
+          ],
+          "narration": {
+            "en": "From n equals 2 the electron can fall to n equals 1, giving out 10.2 electron volts. That photon is ultraviolet, 121.6 nanometres, which our eyes cannot see. Jumps that end on n equals 1 make the Lyman series.",
+            "hi": "n बराबर 2 से इलेक्ट्रॉन n बराबर 1 पर गिर सकता है, और 10.2 इलेक्ट्रॉन वोल्ट छोड़ता है। वह फोटॉन पराबैंगनी है, 121.6 नैनोमीटर का, जिसे हमारी आँखें नहीं देख सकतीं। जो छलाँगें n बराबर 1 पर खत्म होती हैं, वे लाइमन श्रेणी बनाती हैं।",
+            "te": "n = 2 నుంచి ఎలక్ట్రాన్ n = 1 కి పడి 10.2 ఎలక్ట్రాన్ వోల్టులను విడుదల చేయగలదు. ఆ ఫోటాన్ అతినీలలోహితం, 121.6 నానోమీటర్లు, మన కళ్లకు కనిపించదు. n = 1 వద్ద ముగిసే దూకులు లైమన్ శ్రేణిని ఏర్పరుస్తాయి."
+          },
+          "facts": ["ΔE = 13.6 − 3.4 = 10.2 eV", "Lyman series: ultraviolet"],
+          "stat": {
+            "k": "Photon wavelength",
+            "v": 121.6,
+            "unit": "nm"
+          }
+        },
+        {
+          "short": "Series",
+          "title": {
+            "en": "A fingerprint of lines",
+            "hi": "रेखाओं की पहचान",
+            "te": "రేఖల వేలిముద్ర"
+          },
+          "camera": {
+            "x": 50,
+            "y": 50,
+            "zoom": 1
+          },
+          "path": {
+            "points": [
+              [54, 14.02],
+              [54, 28.8]
+            ],
+            "color": "#4E5BE0",
+            "width": 6,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 38.21,
+              "y": 92,
+              "label": "434 nm",
+              "kind": "point",
+              "side": "top",
+              "text": "n = 5 to n = 2: violet-blue."
+            },
+            {
+              "x": 34.53,
+              "y": 92,
+              "label": "410 nm",
+              "kind": "point",
+              "side": "left",
+              "text": "n = 6 to n = 2: violet."
+            },
+            {
+              "x": 58,
+              "y": 19.02,
+              "label": "Paschen: to n = 3 (IR)",
+              "kind": "point",
+              "side": "right",
+              "text": "Jumps that end on n = 3 give infrared light: the Paschen series."
+            }
+          ],
+          "narration": {
+            "en": "Falls from n equals 5 and n equals 6 to n equals 2 give violet lines at 434 and 410 nanometres. Jumps that end on n equals 3 give the Paschen series, in the infrared. Every element has its own set of lines, like a fingerprint.",
+            "hi": "n बराबर 5 और n बराबर 6 से n बराबर 2 पर गिरने से 434 और 410 नैनोमीटर की बैंगनी रेखाएँ बनती हैं। जो छलाँगें n बराबर 3 पर खत्म होती हैं, वे अवरक्त में पाशन श्रेणी देती हैं। हर तत्व की अपनी रेखाएँ होती हैं, उँगलियों के निशान की तरह।",
+            "te": "n = 5, n = 6 నుంచి n = 2 కి పడటం వల్ల 434, 410 నానోమీటర్ల ఊదా రేఖలు వస్తాయి. n = 3 వద్ద ముగిసే దూకులు పరారుణంలో పాషన్ శ్రేణిని ఇస్తాయి. ప్రతి మూలకానికీ వేలిముద్రలా తనదైన రేఖల సమూహం ఉంటుంది."
+          },
+          "facts": [
+            "Lyman → n = 1 (UV); Balmer → n = 2 (visible); Paschen → n = 3 (IR)",
+            "Line spectra identify elements"
+          ],
+          "stat": {
+            "k": "Photon wavelength",
+            "v": 434,
+            "unit": "nm"
+          },
+          "sfx": "magic"
+        }
+      ],
+      "check": {
+        "q": "Which jump gives hydrogen's red line at 656 nm?",
+        "options": ["n = 2 to n = 1", "n = 3 to n = 2", "n = 4 to n = 2", "n = 3 to n = 1"],
+        "answer": 1,
+        "explain": "n = 3 to n = 2 releases 1.89 eV, which is red light of 656 nm (Balmer series)."
+      }
+    }
+  ],
+  "doneText": "You decoded the hydrogen spectrum!",
+  "sources": [
+    {
+      "title": "OpenStax Chemistry 2e, 6.2 The Bohr Model",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model"
+    },
+    {
+      "title": "NIST Atomic Spectra Database: hydrogen lines",
+      "url": "https://physics.nist.gov/PhysRefData/ASD/lines_form.html"
+    },
+    {
+      "title": "Britannica: Balmer series",
+      "url": "https://www.britannica.com/science/Balmer-series"
+    }
+  ]
+}

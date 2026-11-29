@@ -1,0 +1,347 @@
+{
+  "id": "c10-science-digestion-journey",
+  "level": "class-10",
+  "subject": "science",
+  "title": "Journey of food: human digestion",
+  "icon": "🍎",
+  "topic": "Guided journey: mouth → stomach → intestines",
+  "concept": "science.biology.digestion",
+  "status": "draft",
+  "template": "guided-journey",
+  "instruction": "Press Play and follow a bite of food through the digestive system.",
+  "intro": "Follow one bite of food from the mouth all the way through.",
+  "baseMap": {
+    "svg": "digestion.svg",
+    "aspect": 1.2987,
+    "bg": "#FBF7FA",
+    "note": "Diagram · front view: the person's right is on your left"
+  },
+  "layers": [
+    {
+      "id": "labels",
+      "name": "Labels",
+      "on": true
+    }
+  ],
+  "journeys": [
+    {
+      "id": "digestion",
+      "title": {
+        "en": "A bite of food",
+        "hi": "भोजन का एक कौर",
+        "te": "ఒక ముద్ద ఆహారం"
+      },
+      "short": "Digestion",
+      "color": "#E96E24",
+      "goal": "Follow the food and see what happens at each stop.",
+      "intro": "Press Play and follow one bite.",
+      "overview": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "steps": [
+        {
+          "short": "Mouth",
+          "title": {
+            "en": "In the mouth",
+            "hi": "मुँह में",
+            "te": "నోటిలో"
+          },
+          "camera": {
+            "x": 50,
+            "y": 16.88,
+            "zoom": 3
+          },
+          "path": {
+            "points": [
+              [50, 14.55],
+              [50, 18.18],
+              [50, 22.34]
+            ],
+            "color": "#E96E24",
+            "width": 8
+          },
+          "pins": [
+            {
+              "x": 50,
+              "y": 14.55,
+              "label": "Mouth",
+              "kind": "organ",
+              "major": true,
+              "side": "right",
+              "text": "Teeth crush food; the tongue mixes it with saliva."
+            },
+            {
+              "x": 45.2,
+              "y": 15.84,
+              "label": "Salivary gland",
+              "kind": "point",
+              "side": "left",
+              "text": "Saliva contains salivary amylase, which breaks starch into sugar."
+            }
+          ],
+          "narration": {
+            "en": "Digestion begins in the mouth. Teeth crush the food, the tongue mixes it, and saliva wets it. Saliva has an enzyme, salivary amylase, that starts breaking starch into sugar.",
+            "hi": "पाचन मुँह से शुरू होता है। दाँत भोजन को पीसते हैं, जीभ उसे मिलाती है और लार उसे गीला करती है। लार में लार एमाइलेज़ नाम का एंज़ाइम होता है, जो स्टार्च को शर्करा में तोड़ना शुरू करता है।",
+            "te": "జీర్ణక్రియ నోటిలో మొదలవుతుంది. దంతాలు ఆహారాన్ని నమిలి చిన్న ముక్కలు చేస్తాయి, నాలుక కలుపుతుంది, లాలాజలం తడి చేస్తుంది. లాలాజలంలోని లాలాజల అమైలేజ్ అనే ఎంజైమ్ పిండిపదార్థాన్ని చక్కెరగా విడగొట్టడం మొదలుపెడుతుంది."
+          },
+          "facts": ["Salivary amylase: starch → sugar", "Chewing gives enzymes more surface to work on"]
+        },
+        {
+          "short": "Oesophagus",
+          "title": {
+            "en": "Down the food pipe",
+            "hi": "भोजन नली से नीचे",
+            "te": "ఆహారనాళం గుండా కిందికి"
+          },
+          "camera": {
+            "x": 50,
+            "y": 32.47,
+            "zoom": 2.2
+          },
+          "path": {
+            "points": [
+              [50, 22.34],
+              [50.1, 32.47],
+              [50.4, 38.96],
+              [50.8, 43.9]
+            ],
+            "color": "#E96E24",
+            "width": 8
+          },
+          "pins": [
+            {
+              "x": 50.1,
+              "y": 31.17,
+              "label": "Oesophagus",
+              "kind": "organ",
+              "major": true,
+              "side": "right",
+              "text": "The food pipe: waves of muscle push food down."
+            }
+          ],
+          "narration": {
+            "en": "When we swallow, the food goes down the oesophagus, the food pipe. Its muscles squeeze in waves, called peristalsis, and push the food along.",
+            "hi": "निगलने पर भोजन ग्रासनली, यानी भोजन नली, से नीचे जाता है। इसकी पेशियाँ लहरों की तरह सिकुड़ती हैं, जिसे क्रमाकुंचन कहते हैं, और भोजन को आगे धकेलती हैं।",
+            "te": "మింగినప్పుడు ఆహారం అన్నవాహిక, అంటే ఆహారనాళం, గుండా కిందికి వెళ్తుంది. దాని కండరాలు అలల్లా సంకోచిస్తాయి, దీన్ని పెరిస్టాల్సిస్ అంటారు, ఇవి ఆహారాన్ని ముందుకు నెడతాయి."
+          },
+          "facts": ["Peristalsis: rhythmic muscle waves", "It happens all along the gut"]
+        },
+        {
+          "short": "Stomach",
+          "title": {
+            "en": "In the stomach",
+            "hi": "आमाशय में",
+            "te": "జీర్ణాశయంలో"
+          },
+          "camera": {
+            "x": 55,
+            "y": 50,
+            "zoom": 2.4
+          },
+          "path": {
+            "points": [
+              [50.8, 43.9],
+              [54.5, 44.16],
+              [58, 46.75],
+              [59.2, 51.43],
+              [57.2, 55.06],
+              [53, 55.84],
+              [49.6, 55.06]
+            ],
+            "color": "#E96E24",
+            "width": 8
+          },
+          "pins": [
+            {
+              "x": 58.5,
+              "y": 49.35,
+              "label": "Stomach",
+              "kind": "organ",
+              "major": true,
+              "side": "right",
+              "text": "Gastric glands release hydrochloric acid, pepsin and mucus."
+            }
+          ],
+          "narration": {
+            "en": "In the stomach, the muscular walls churn the food. Gastric glands release hydrochloric acid, the enzyme pepsin that digests proteins, and mucus that protects the stomach lining from the acid.",
+            "hi": "आमाशय में पेशीय दीवारें भोजन को मथती हैं। जठर ग्रंथियाँ हाइड्रोक्लोरिक अम्ल, प्रोटीन पचाने वाला एंज़ाइम पेप्सिन, और श्लेष्मा छोड़ती हैं, जो आमाशय की परत को अम्ल से बचाता है।",
+            "te": "జీర్ణాశయంలో కండర గోడలు ఆహారాన్ని చిలుకుతాయి. జఠర గ్రంథులు హైడ్రోక్లోరిక్ ఆమ్లం, ప్రోటీన్లను జీర్ణం చేసే పెప్సిన్ ఎంజైమ్, ఆమ్లం నుంచి జీర్ణాశయ లోపలి పొరను కాపాడే శ్లేష్మం విడుదల చేస్తాయి."
+          },
+          "facts": ["HCl makes the stomach acidic, so pepsin can work", "Mucus protects the stomach wall"]
+        },
+        {
+          "short": "Small intestine",
+          "title": {
+            "en": "Small intestine: digestion completed",
+            "hi": "छोटी आँत: पाचन पूरा",
+            "te": "చిన్నపేగు: జీర్ణక్రియ పూర్తి"
+          },
+          "camera": {
+            "x": 50,
+            "y": 61.04,
+            "zoom": 1.9
+          },
+          "path": {
+            "points": [
+              [49.6, 55.06],
+              [47, 57.14],
+              [47.4, 61.3],
+              [54, 61.82],
+              [56.6, 64.16],
+              [54, 65.97],
+              [45.6, 65.97],
+              [44.6, 68.83],
+              [55.4, 69.61],
+              [56.6, 72.47],
+              [54, 74.29],
+              [44.6, 74.55],
+              [41.8, 76.62]
+            ],
+            "color": "#E96E24",
+            "width": 7
+          },
+          "pins": [
+            {
+              "x": 43,
+              "y": 43.64,
+              "label": "Liver",
+              "kind": "organ",
+              "side": "left",
+              "text": "The liver makes bile, which breaks fats into small droplets."
+            },
+            {
+              "x": 57.4,
+              "y": 58.44,
+              "label": "Pancreas",
+              "kind": "organ",
+              "side": "right",
+              "text": "Pancreatic juice brings trypsin for proteins and lipase for fats."
+            },
+            {
+              "x": 50,
+              "y": 70.13,
+              "label": "Villi absorb",
+              "kind": "point",
+              "major": true,
+              "side": "bottom",
+              "text": "Finger-like villi absorb the digested food into the blood."
+            }
+          ],
+          "narration": {
+            "en": "The small intestine is the longest part of the canal. Bile from the liver breaks fats into tiny droplets. Pancreatic juice brings trypsin for proteins and lipase for fats. Here digestion is completed, and finger-like villi absorb the digested food into the blood.",
+            "hi": "छोटी आँत आहार नाल का सबसे लंबा भाग है। यकृत से आया पित्त वसा को छोटी-छोटी बूँदों में तोड़ता है। अग्न्याशय रस प्रोटीन के लिए ट्रिप्सिन और वसा के लिए लाइपेज़ लाता है। यहाँ पाचन पूरा होता है, और उँगली जैसे दीर्घरोम पचे हुए भोजन को रक्त में सोख लेते हैं।",
+            "te": "చిన్నపేగు ఆహారనాళంలో అతి పొడవైన భాగం. కాలేయం నుంచి వచ్చే పైత్యరసం కొవ్వులను చిన్న బిందువులుగా విడగొడుతుంది. క్లోమరసం ప్రోటీన్లకు ట్రిప్సిన్, కొవ్వులకు లైపేజ్ తెస్తుంది. ఇక్కడ జీర్ణక్రియ పూర్తవుతుంది, వేళ్ల లాంటి ఆంత్రచూషకాలు జీర్ణమైన ఆహారాన్ని రక్తంలోకి పీల్చుకుంటాయి."
+          },
+          "facts": [
+            "Bile: emulsifies fats · trypsin: proteins · lipase: fats",
+            "Villi give a huge surface for absorption"
+          ]
+        },
+        {
+          "short": "Large intestine",
+          "title": {
+            "en": "Large intestine: water back",
+            "hi": "बड़ी आँत: पानी वापस",
+            "te": "పెద్దపేగు: నీరు తిరిగి"
+          },
+          "camera": {
+            "x": 50,
+            "y": 70.13,
+            "zoom": 1.8
+          },
+          "path": {
+            "points": [
+              [41.8, 76.62],
+              [40.6, 70.13],
+              [40.6, 61.04],
+              [44, 58.7],
+              [56, 58.7],
+              [59.6, 61.04],
+              [59.8, 70.13],
+              [58.8, 77.92],
+              [54.8, 81.3],
+              [51.6, 82.86]
+            ],
+            "color": "#9A6A3A",
+            "width": 8
+          },
+          "pins": [
+            {
+              "x": 59.8,
+              "y": 67.53,
+              "label": "Large intestine",
+              "kind": "organ",
+              "major": true,
+              "side": "right",
+              "text": "It absorbs much of the remaining water."
+            }
+          ],
+          "narration": {
+            "en": "Whatever cannot be digested moves into the large intestine. There, much of the water is absorbed back into the body.",
+            "hi": "जो पच नहीं पाता, वह बड़ी आँत में जाता है। वहाँ उसका अधिकांश पानी वापस शरीर में सोख लिया जाता है।",
+            "te": "జీర్ణం కాని పదార్థం పెద్దపేగులోకి వెళ్తుంది. అక్కడ దానిలోని చాలా నీరు తిరిగి శరీరంలోకి పీల్చుకోబడుతుంది."
+          },
+          "facts": ["Large intestine: absorbs water", "Undigested food (like fibre) passes on"]
+        },
+        {
+          "short": "Anus",
+          "title": {
+            "en": "Out of the body",
+            "hi": "शरीर से बाहर",
+            "te": "శరీరం బయటికి"
+          },
+          "camera": {
+            "x": 50.5,
+            "y": 84.42,
+            "zoom": 2.4
+          },
+          "path": {
+            "points": [
+              [51.6, 82.86],
+              [50.6, 85.71],
+              [50, 88.31]
+            ],
+            "color": "#9A6A3A",
+            "width": 8
+          },
+          "pins": [
+            {
+              "x": 50,
+              "y": 88.31,
+              "label": "Anus",
+              "kind": "point",
+              "major": true,
+              "side": "right",
+              "text": "The anal sphincter controls when waste leaves."
+            }
+          ],
+          "narration": {
+            "en": "The remaining waste leaves the body through the anus. A ring of muscle, the anal sphincter, controls when it leaves. Getting rid of undigested waste is called egestion.",
+            "hi": "बचा हुआ अपशिष्ट गुदा से शरीर से बाहर निकलता है। पेशियों का एक छल्ला, गुदा अवरोधिनी, तय करता है कि यह कब निकले। बिना पचे अपशिष्ट को बाहर निकालना बहिःक्षेपण कहलाता है।",
+            "te": "మిగిలిన వ్యర్థం పాయువు ద్వారా శరీరం నుంచి బయటికి వెళ్తుంది. పాయు సంవరిణి అనే కండర వలయం అది ఎప్పుడు బయటికి వెళ్లాలో నియంత్రిస్తుంది. జీర్ణం కాని వ్యర్థాన్ని బయటికి పంపడాన్ని మలవిసర్జన అంటారు."
+          },
+          "facts": ["Egestion: removing undigested waste", "The anal sphincter is a ring of muscle"]
+        }
+      ],
+      "check": {
+        "q": "Which enzyme in the stomach starts digesting proteins?",
+        "options": ["Salivary amylase", "Pepsin", "Lipase", "Bile"],
+        "answer": 1,
+        "explain": "Gastric glands release pepsin, which works in the acid made by hydrochloric acid."
+      }
+    }
+  ],
+  "doneText": "You followed food all the way through!",
+  "sources": [
+    {
+      "title": "Britannica: Human digestive system",
+      "url": "https://www.britannica.com/science/human-digestive-system"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, Ch. 23 The Digestive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction"
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "id": "c10-science-lens-journey",
+  "level": "class-10",
+  "subject": "science",
+  "title": "Image by a convex lens",
+  "icon": "🔍",
+  "topic": "Guided journey: three rays find the image",
+  "concept": "science.physics.lens-images",
+  "status": "draft",
+  "template": "guided-journey",
+  "instruction": "Press Play and follow three rays through the lens to find the image.",
+  "intro": "An object, a convex lens and three special rays. Where will the image form?",
+  "baseMap": {
+    "svg": "lens.svg",
+    "aspect": 1.6,
+    "bg": "#FBF7FA",
+    "note": "Ray diagram · focal length 10 cm"
+  },
+  "layers": [
+    {
+      "id": "labels",
+      "name": "Labels",
+      "on": true
+    }
+  ],
+  "journeys": [
+    {
+      "id": "convex",
+      "title": {
+        "en": "Rays through a convex lens",
+        "hi": "उत्तल लेंस से किरणें",
+        "te": "కుంభాకార కటకం గుండా కిరణాలు"
+      },
+      "short": "Convex lens",
+      "color": "#F3A328",
+      "goal": "Find where the image of the object forms.",
+      "intro": "The object is 30 cm from a lens of focal length 10 cm. Press Play.",
+      "overview": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "steps": [
+        {
+          "short": "Lens",
+          "title": {
+            "en": "The lens and its foci",
+            "hi": "लेंस और उसकी फोकस",
+            "te": "కటకం, దాని నాభులు"
+          },
+          "camera": {
+            "x": 50,
+            "y": 52.8,
+            "zoom": 1.1
+          },
+          "path": {
+            "points": [
+              [4, 52.8],
+              [96, 52.8]
+            ],
+            "color": "#631654",
+            "width": 3,
+            "smooth": false,
+            "flow": false
+          },
+          "pins": [
+            {
+              "x": 52,
+              "y": 52.8,
+              "label": "O",
+              "kind": "point",
+              "side": "top",
+              "text": "The optical centre: the middle of the lens."
+            },
+            {
+              "x": 38,
+              "y": 52.8,
+              "label": "F₁",
+              "kind": "point",
+              "major": true,
+              "side": "bottom",
+              "text": "Principal focus on the left, 10 cm from O."
+            },
+            {
+              "x": 66,
+              "y": 52.8,
+              "label": "F₂",
+              "kind": "point",
+              "major": true,
+              "side": "bottom",
+              "text": "Principal focus on the right, 10 cm from O."
+            },
+            {
+              "x": 24,
+              "y": 52.8,
+              "label": "2F₁",
+              "kind": "point",
+              "side": "bottom",
+              "text": "Twice the focal length: 20 cm from O."
+            },
+            {
+              "x": 80,
+              "y": 52.8,
+              "label": "2F₂",
+              "kind": "point",
+              "side": "bottom",
+              "text": "Twice the focal length: 20 cm from O."
+            }
+          ],
+          "narration": {
+            "en": "A convex lens is thicker in the middle. Rays parallel to its axis bend and meet at the principal focus. This lens has a focal length of 10 centimetres, so F1 and F2 are 10 centimetres from the optical centre O.",
+            "hi": "उत्तल लेंस बीच में मोटा होता है। अक्ष के समांतर किरणें मुड़कर मुख्य फोकस पर मिलती हैं। इस लेंस की फोकस दूरी 10 सेंटीमीटर है, इसलिए F1 और F2 प्रकाशिक केंद्र O से 10 सेंटीमीटर दूर हैं।",
+            "te": "కుంభాకార కటకం మధ్యలో మందంగా ఉంటుంది. అక్షానికి సమాంతరంగా వచ్చే కిరణాలు వంగి ముఖ్య నాభి వద్ద కలుస్తాయి. ఈ కటకం నాభ్యంతరం 10 సెంటీమీటర్లు, కాబట్టి F1, F2 దృక్ కేంద్రం O నుంచి 10 సెంటీమీటర్ల దూరంలో ఉంటాయి."
+          },
+          "facts": ["Convex lens: converging", "Focal length f = 10 cm"],
+          "stat": {
+            "k": "Focal length f",
+            "v": 10,
+            "unit": "cm"
+          }
+        },
+        {
+          "short": "Object",
+          "title": {
+            "en": "The object beyond 2F₁",
+            "hi": "2F₁ से परे वस्तु",
+            "te": "2F₁ కి ఆవల వస్తువు"
+          },
+          "camera": {
+            "x": 22,
+            "y": 48,
+            "zoom": 1.8
+          },
+          "path": {
+            "points": [
+              [10, 52.8],
+              [10, 39.36]
+            ],
+            "color": "#631654",
+            "width": 8,
+            "smooth": false,
+            "flow": false
+          },
+          "pins": [
+            {
+              "x": 10,
+              "y": 39.36,
+              "label": "Object",
+              "kind": "point",
+              "major": true,
+              "side": "top",
+              "text": "The object: 6 cm tall, 30 cm from the lens."
+            }
+          ],
+          "narration": {
+            "en": "We stand an object, 6 centimetres tall, 30 centimetres from the lens. That is beyond 2F1.",
+            "hi": "हम 6 सेंटीमीटर ऊँची एक वस्तु लेंस से 30 सेंटीमीटर दूर रखते हैं। यह 2F1 से परे है।",
+            "te": "6 సెంటీమీటర్ల ఎత్తు ఉన్న ఒక వస్తువును కటకం నుంచి 30 సెంటీమీటర్ల దూరంలో నిలబెడతాం. ఇది 2F1 కి ఆవల ఉంది."
+          },
+          "facts": ["Object distance u = −30 cm (sign convention)", "Object height h = 6 cm"],
+          "stat": {
+            "k": "Object distance",
+            "v": 30,
+            "unit": "cm"
+          }
+        },
+        {
+          "short": "Ray 1",
+          "title": {
+            "en": "Ray 1: parallel, then through F₂",
+            "hi": "किरण 1: समांतर, फिर F₂ से",
+            "te": "కిరణం 1: సమాంతరంగా, తర్వాత F₂ గుండా"
+          },
+          "camera": {
+            "x": 50,
+            "y": 50,
+            "zoom": 1.05
+          },
+          "path": {
+            "points": [
+              [10, 39.36],
+              [52, 39.36],
+              [86, 72]
+            ],
+            "color": "#F3A328",
+            "width": 5,
+            "smooth": false
+          },
+          "narration": {
+            "en": "Ray one leaves the top of the object parallel to the axis. After the lens it bends and passes through the focus F2.",
+            "hi": "पहली किरण वस्तु के शीर्ष से अक्ष के समांतर चलती है। लेंस के बाद वह मुड़कर फोकस F2 से होकर जाती है।",
+            "te": "మొదటి కిరణం వస్తువు పైకొన నుంచి అక్షానికి సమాంతరంగా వెళ్తుంది. కటకం తర్వాత అది వంగి నాభి F2 గుండా వెళ్తుంది."
+          },
+          "facts": ["A ray parallel to the axis passes through F₂ after refraction"]
+        },
+        {
+          "short": "Ray 2",
+          "title": {
+            "en": "Ray 2: straight through O",
+            "hi": "किरण 2: O से सीधी",
+            "te": "కిరణం 2: O గుండా నేరుగా"
+          },
+          "camera": {
+            "x": 50,
+            "y": 50,
+            "zoom": 1.05
+          },
+          "path": {
+            "points": [
+              [10, 39.36],
+              [86, 63.68]
+            ],
+            "color": "#E96E24",
+            "width": 5,
+            "smooth": false
+          },
+          "narration": {
+            "en": "Ray two passes through the optical centre O. It goes straight on without bending.",
+            "hi": "दूसरी किरण प्रकाशिक केंद्र O से होकर जाती है। यह बिना मुड़े सीधी निकल जाती है।",
+            "te": "రెండో కిరణం దృక్ కేంద్రం O గుండా వెళ్తుంది. అది వంగకుండా నేరుగా బయటికి వెళ్తుంది."
+          },
+          "facts": ["A ray through the optical centre is not deviated"]
+        },
+        {
+          "short": "Ray 3",
+          "title": {
+            "en": "Ray 3: through F₁, then parallel",
+            "hi": "किरण 3: F₁ से, फिर समांतर",
+            "te": "కిరణం 3: F₁ గుండా, తర్వాత సమాంతరంగా"
+          },
+          "camera": {
+            "x": 50,
+            "y": 50,
+            "zoom": 1.05
+          },
+          "path": {
+            "points": [
+              [10, 39.36],
+              [52, 59.52],
+              [86, 59.52]
+            ],
+            "color": "#CC3054",
+            "width": 5,
+            "smooth": false
+          },
+          "narration": {
+            "en": "Ray three passes through the focus F1 on its way to the lens. After the lens it comes out parallel to the axis.",
+            "hi": "तीसरी किरण लेंस तक जाते हुए फोकस F1 से होकर जाती है। लेंस के बाद यह अक्ष के समांतर निकलती है।",
+            "te": "మూడో కిరణం కటకం వైపు వెళ్తూ నాభి F1 గుండా వెళ్తుంది. కటకం తర్వాత అది అక్షానికి సమాంతరంగా బయటికి వస్తుంది."
+          },
+          "facts": ["A ray through F₁ comes out parallel to the axis"]
+        },
+        {
+          "short": "Image",
+          "title": {
+            "en": "Real, inverted, smaller",
+            "hi": "वास्तविक, उलटा, छोटा",
+            "te": "నిజ, తలకిందుల, చిన్న ప్రతిబింబం"
+          },
+          "camera": {
+            "x": 73,
+            "y": 56.32,
+            "zoom": 2.2
+          },
+          "path": {
+            "points": [
+              [73, 52.8],
+              [73, 59.52]
+            ],
+            "color": "#CC3054",
+            "width": 8,
+            "smooth": false,
+            "flow": false
+          },
+          "pins": [
+            {
+              "x": 73,
+              "y": 59.52,
+              "label": "Image",
+              "kind": "star",
+              "major": true,
+              "side": "bottom",
+              "text": "The image: 15 cm behind the lens, 3 cm tall, upside down."
+            }
+          ],
+          "narration": {
+            "en": "All three rays meet at one point, and there the image forms: 15 centimetres behind the lens, between F2 and 2F2. It is real, inverted, and smaller: 3 centimetres tall.",
+            "hi": "तीनों किरणें एक बिंदु पर मिलती हैं, और वहीं प्रतिबिंब बनता है: लेंस के पीछे 15 सेंटीमीटर पर, F2 और 2F2 के बीच। यह वास्तविक, उलटा और छोटा है: 3 सेंटीमीटर ऊँचा।",
+            "te": "మూడు కిరణాలు ఒకే బిందువు వద్ద కలుస్తాయి, అక్కడే ప్రతిబింబం ఏర్పడుతుంది: కటకం వెనుక 15 సెంటీమీటర్ల వద్ద, F2, 2F2 మధ్య. ఇది నిజ ప్రతిబింబం, తలకిందులుగా, చిన్నదిగా ఉంటుంది: 3 సెంటీమీటర్ల ఎత్తు."
+          },
+          "facts": ["Lens formula: 1/v − 1/u = 1/f → 1/15 + 1/30 = 1/10", "Magnification m = v/u = −0.5"],
+          "stat": {
+            "k": "Image distance v",
+            "v": 15,
+            "unit": "cm"
+          },
+          "sfx": "magic"
+        }
+      ],
+      "check": {
+        "q": "An object is beyond 2F₁ of a convex lens. Where does the image form?",
+        "options": ["Beyond 2F₂", "At F₂", "Between F₂ and 2F₂", "On the same side as the object"],
+        "answer": 2,
+        "explain": "For an object beyond 2F₁ the image is real, inverted, smaller, and between F₂ and 2F₂."
+      }
+    }
+  ],
+  "doneText": "Three rays found the image!",
+  "sources": [
+    {
+      "title": "OpenStax University Physics Vol. 3, 2.4 Thin Lenses (ray tracing, thin-lens equation)",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses"
+    },
+    {
+      "title": "Britannica: Lens (optics)",
+      "url": "https://www.britannica.com/technology/lens-optics"
+    }
+  ]
+}

@@ -760,7 +760,7 @@ Object.assign(ME, {
 //
 //   ME.split(area, {goal})        the reference's split screen: {wrap, left, holder, panel, toolbar, goal}
 //                                 (picture left, sound switch + yellow challenge card right)
-//   ME.reads(host, [{id, k, unit, accent}])   .st-reads whose numbers roll: r.set(id, value, of)
+//   ME.reads(host, [{id, k, unit, accent}])   .st-reads whose numbers roll: r.set(id, value, of, dp)
 //   ME.roll(el, to, {dp, of})     rolls the number shown in el to `to` ("3 / 5" when `of` is given)
 //   ME.pop(el)                    squash-and-stretch bounce on a tap or a correct drop
 //   ME.nudge(el)                  a short shake for a wrong drop (transform only)
@@ -841,8 +841,9 @@ function reads(host, list) {
   host.appendChild(box);
   return {
     el: box,
-    set: function (id, v, of) {
-      if (map[id]) roll(map[id], v, { of: of, dp: 0 });
+    // dp: decimal places to show (default 0), e.g. 10.2 m or −13.6 eV
+    set: function (id, v, of, dp) {
+      if (map[id]) roll(map[id], v, { of: of, dp: dp || 0 });
     },
   };
 }

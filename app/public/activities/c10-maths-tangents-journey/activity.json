@@ -1,0 +1,417 @@
+{
+  "id": "c10-maths-tangents-journey",
+  "level": "class-10",
+  "subject": "maths",
+  "title": "Tangents to a circle",
+  "icon": "⭕",
+  "topic": "Guided journey: why the two tangents from a point are equal",
+  "concept": "maths.geometry.circle-tangents",
+  "status": "draft",
+  "template": "guided-journey",
+  "instruction": "Press Play and build the proof step by step: two tangents from one point are equal.",
+  "intro": "A circle, a point outside it, and two lines that just touch it. Press Play.",
+  "baseMap": {
+    "svg": "tangents.svg",
+    "aspect": 1.6,
+    "bg": "#FDFBFC",
+    "note": "Construction · not to scale"
+  },
+  "layers": [
+    {
+      "id": "labels",
+      "name": "Labels",
+      "on": true
+    }
+  ],
+  "journeys": [
+    {
+      "id": "tangents",
+      "title": {
+        "en": "Two tangents from a point",
+        "hi": "एक बिंदु से दो स्पर्श रेखाएँ",
+        "te": "ఒక బిందువు నుంచి రెండు స్పర్శరేఖలు"
+      },
+      "short": "Tangents",
+      "color": "#631654",
+      "goal": "Show that the two tangents from P are equal.",
+      "intro": "Watch each line being drawn, then see why PA = PB.",
+      "overview": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "steps": [
+        {
+          "short": "Circle",
+          "title": {
+            "en": "A circle and its centre",
+            "hi": "एक वृत्त और उसका केंद्र",
+            "te": "ఒక వృత్తం, దాని కేంద్రం"
+          },
+          "camera": {
+            "x": 38,
+            "y": 52.8,
+            "zoom": 1.6
+          },
+          "path": {
+            "points": [
+              [38, 25.6],
+              [40.22, 25.83],
+              [42.4, 26.53],
+              [44.51, 27.67],
+              [46.5, 29.24],
+              [48.35, 31.22],
+              [50.02, 33.57],
+              [51.49, 36.24],
+              [52.72, 39.2],
+              [53.71, 42.39],
+              [54.42, 45.76],
+              [54.85, 49.25],
+              [55, 52.8],
+              [54.85, 56.35],
+              [54.42, 59.84],
+              [53.71, 63.21],
+              [52.72, 66.4],
+              [51.49, 69.36],
+              [50.02, 72.03],
+              [48.35, 74.38],
+              [46.5, 76.36],
+              [44.51, 77.93],
+              [42.4, 79.07],
+              [40.22, 79.77],
+              [38, 80],
+              [35.78, 79.77],
+              [33.6, 79.07],
+              [31.49, 77.93],
+              [29.5, 76.36],
+              [27.65, 74.38],
+              [25.98, 72.03],
+              [24.51, 69.36],
+              [23.28, 66.4],
+              [22.29, 63.21],
+              [21.58, 59.84],
+              [21.15, 56.35],
+              [21, 52.8],
+              [21.15, 49.25],
+              [21.58, 45.76],
+              [22.29, 42.39],
+              [23.28, 39.2],
+              [24.51, 36.24],
+              [25.98, 33.57],
+              [27.65, 31.22],
+              [29.5, 29.24],
+              [31.49, 27.67],
+              [33.6, 26.53],
+              [35.78, 25.83],
+              [38, 25.6]
+            ],
+            "color": "#631654",
+            "width": 6
+          },
+          "pins": [
+            {
+              "x": 38,
+              "y": 52.8,
+              "label": "Centre O",
+              "kind": "point",
+              "major": true,
+              "side": "left",
+              "text": "O is the centre of the circle."
+            }
+          ],
+          "narration": {
+            "en": "Here is a circle with centre O and radius 5 centimetres. Every point on the circle is exactly 5 centimetres from O.",
+            "hi": "यह एक वृत्त है जिसका केंद्र O है और त्रिज्या 5 सेंटीमीटर है। वृत्त का हर बिंदु O से ठीक 5 सेंटीमीटर दूर है।",
+            "te": "ఇది O కేంద్రంగా, 5 సెంటీమీటర్ల వ్యాసార్ధంతో ఉన్న వృత్తం. వృత్తం మీది ప్రతి బిందువు O నుంచి సరిగ్గా 5 సెంటీమీటర్ల దూరంలో ఉంటుంది."
+          },
+          "facts": ["A radius joins the centre to a point on the circle", "All radii of a circle are equal"],
+          "stat": {
+            "k": "Radius OA",
+            "v": 5,
+            "unit": "cm"
+          }
+        },
+        {
+          "short": "Point P",
+          "title": {
+            "en": "A point outside the circle",
+            "hi": "वृत्त के बाहर एक बिंदु",
+            "te": "వృత్తం బయట ఒక బిందువు"
+          },
+          "camera": {
+            "x": 60,
+            "y": 52.8,
+            "zoom": 1.2
+          },
+          "path": {
+            "points": [
+              [38, 52.8],
+              [82.2, 52.8]
+            ],
+            "color": "#631654",
+            "width": 4,
+            "style": "route",
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 82.2,
+              "y": 52.8,
+              "label": "Point P",
+              "kind": "point",
+              "major": true,
+              "side": "right",
+              "text": "P is outside the circle, 13 centimetres from O."
+            }
+          ],
+          "narration": {
+            "en": "P is a point outside the circle, 13 centimetres from the centre. From P, how many lines can just touch the circle?",
+            "hi": "P वृत्त के बाहर एक बिंदु है, जो केंद्र से 13 सेंटीमीटर दूर है। P से कितनी रेखाएँ वृत्त को केवल छू सकती हैं?",
+            "te": "P వృత్తం బయట, కేంద్రం నుంచి 13 సెంటీమీటర్ల దూరంలో ఉన్న బిందువు. P నుంచి వృత్తాన్ని కేవలం తాకే రేఖలు ఎన్ని గీయవచ్చు?"
+          },
+          "facts": ["A point can be inside, on or outside a circle", "From a point inside, no tangent can be drawn"],
+          "stat": {
+            "k": "Distance OP",
+            "v": 13,
+            "unit": "cm"
+          }
+        },
+        {
+          "short": "Tangent PA",
+          "title": {
+            "en": "A tangent touches once",
+            "hi": "स्पर्श रेखा एक बार छूती है",
+            "te": "స్పర్శరేఖ ఒక్కసారే తాకుతుంది"
+          },
+          "camera": {
+            "x": 60,
+            "y": 36.8,
+            "zoom": 1.5
+          },
+          "path": {
+            "points": [
+              [82.2, 52.8],
+              [44.54, 27.69],
+              [32.49, 19.66]
+            ],
+            "color": "#CC3054",
+            "width": 6,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 44.54,
+              "y": 27.69,
+              "label": "A",
+              "kind": "star",
+              "major": true,
+              "side": "top",
+              "text": "A is the point of contact: the only point the tangent shares with the circle."
+            }
+          ],
+          "narration": {
+            "en": "This line touches the circle at only one point, A. A line that touches a circle at exactly one point is a tangent, and A is the point of contact.",
+            "hi": "यह रेखा वृत्त को केवल एक बिंदु A पर छूती है। जो रेखा वृत्त को ठीक एक बिंदु पर छूए, वह स्पर्श रेखा है, और A स्पर्श बिंदु है।",
+            "te": "ఈ రేఖ వృత్తాన్ని A అనే ఒకే ఒక బిందువు వద్ద తాకుతుంది. వృత్తాన్ని సరిగ్గా ఒకే బిందువు వద్ద తాకే రేఖను స్పర్శరేఖ అంటారు, A స్పర్శ బిందువు."
+          },
+          "facts": ["Tangent: meets the circle at exactly one point", "Secant: cuts the circle at two points"]
+        },
+        {
+          "short": "90°",
+          "title": {
+            "en": "Radius meets tangent at 90°",
+            "hi": "त्रिज्या स्पर्श रेखा पर लंब",
+            "te": "వ్యాసార్ధం స్పర్శరేఖకు లంబం"
+          },
+          "camera": {
+            "x": 42,
+            "y": 36.8,
+            "zoom": 2.2
+          },
+          "path": {
+            "points": [
+              [38, 52.8],
+              [44.54, 27.69]
+            ],
+            "color": "#E96E24",
+            "width": 6,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 41.54,
+              "y": 31.21,
+              "label": "90°",
+              "kind": "point",
+              "side": "left",
+              "text": "Angle OAP is a right angle."
+            }
+          ],
+          "narration": {
+            "en": "Join the centre O to A. The radius OA meets the tangent at a right angle. This is a theorem: the tangent at any point of a circle is perpendicular to the radius through that point.",
+            "hi": "केंद्र O को A से मिलाइए। त्रिज्या OA स्पर्श रेखा से समकोण बनाती है। यह एक प्रमेय है: वृत्त के किसी बिंदु पर स्पर्श रेखा उस बिंदु से जाने वाली त्रिज्या पर लंब होती है।",
+            "te": "కేంద్రం O ను A తో కలపండి. వ్యాసార్ధం OA స్పర్శరేఖతో లంబకోణం చేస్తుంది. ఇది ఒక సిద్ధాంతం: వృత్తం మీది ఏ బిందువు వద్ద గీసిన స్పర్శరేఖ అయినా, ఆ బిందువు గుండా వెళ్లే వ్యాసార్ధానికి లంబంగా ఉంటుంది."
+          },
+          "facts": ["Tangent ⟂ radius at the point of contact", "So angle OAP = 90°"],
+          "stat": {
+            "k": "Angle OAP",
+            "v": 90,
+            "unit": "°"
+          }
+        },
+        {
+          "short": "Tangent PB",
+          "title": {
+            "en": "The second tangent",
+            "hi": "दूसरी स्पर्श रेखा",
+            "te": "రెండో స్పర్శరేఖ"
+          },
+          "camera": {
+            "x": 60,
+            "y": 68.8,
+            "zoom": 1.5
+          },
+          "path": {
+            "points": [
+              [82.2, 52.8],
+              [44.54, 77.91],
+              [32.49, 85.94]
+            ],
+            "color": "#CC3054",
+            "width": 6,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 44.54,
+              "y": 77.91,
+              "label": "B",
+              "kind": "star",
+              "major": true,
+              "side": "bottom",
+              "text": "B is the second point of contact."
+            }
+          ],
+          "narration": {
+            "en": "From the same point P we can draw one more tangent, touching the circle at B. From a point outside a circle there are exactly two tangents.",
+            "hi": "उसी बिंदु P से एक और स्पर्श रेखा खींची जा सकती है, जो वृत्त को B पर छूती है। वृत्त के बाहर के बिंदु से ठीक दो स्पर्श रेखाएँ खींची जा सकती हैं।",
+            "te": "అదే బిందువు P నుంచి మరో స్పర్శరేఖ గీయవచ్చు, అది వృత్తాన్ని B వద్ద తాకుతుంది. వృత్తం బయటి బిందువు నుంచి సరిగ్గా రెండు స్పర్శరేఖలు ఉంటాయి."
+          },
+          "facts": ["Point outside: two tangents", "Point on the circle: one tangent", "Point inside: none"],
+          "stat": {
+            "k": "Tangents from P",
+            "v": 2,
+            "unit": ""
+          }
+        },
+        {
+          "short": "Triangles",
+          "title": {
+            "en": "Two right triangles",
+            "hi": "दो समकोण त्रिभुज",
+            "te": "రెండు లంబకోణ త్రిభుజాలు"
+          },
+          "camera": {
+            "x": 60,
+            "y": 52.8,
+            "zoom": 1.1
+          },
+          "path": {
+            "points": [
+              [38, 52.8],
+              [44.54, 77.91]
+            ],
+            "color": "#E96E24",
+            "width": 6,
+            "smooth": false
+          },
+          "region": {
+            "points": [
+              [38, 52.8],
+              [44.54, 27.69],
+              [82.2, 52.8],
+              [44.54, 77.91]
+            ],
+            "color": "#2FA86A",
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 53,
+              "y": 52.8,
+              "label": "RHS",
+              "kind": "point",
+              "side": "bottom",
+              "text": "Right angle, hypotenuse OP, and side OA = OB: the triangles are congruent."
+            }
+          ],
+          "narration": {
+            "en": "Join OB too. Look at triangles OAP and OBP. OA equals OB, because both are radii. OP is common. Angles OAP and OBP are both right angles. So by the RHS rule the two triangles are congruent.",
+            "hi": "OB को भी मिलाइए। त्रिभुज OAP और OBP देखिए। OA और OB बराबर हैं, क्योंकि दोनों त्रिज्याएँ हैं। OP दोनों में उभयनिष्ठ है। कोण OAP और OBP दोनों समकोण हैं। इसलिए RHS नियम से दोनों त्रिभुज सर्वांगसम हैं।",
+            "te": "OB ని కూడా కలపండి. OAP, OBP త్రిభుజాలను చూడండి. OA, OB రెండూ వ్యాసార్ధాలు కాబట్టి సమానం. OP రెండింటికీ ఉమ్మడి భుజం. OAP, OBP కోణాలు రెండూ లంబకోణాలు. కాబట్టి RHS నియమం ప్రకారం రెండు త్రిభుజాలు సర్వసమానం."
+          },
+          "facts": ["OA = OB (radii)", "OP = OP (common hypotenuse)", "∠OAP = ∠OBP = 90°"]
+        },
+        {
+          "short": "PA = PB",
+          "title": {
+            "en": "The tangents are equal",
+            "hi": "स्पर्श रेखाएँ बराबर हैं",
+            "te": "స్పర్శరేఖలు సమానం"
+          },
+          "camera": {
+            "x": 62,
+            "y": 52.8,
+            "zoom": 1.2
+          },
+          "path": {
+            "points": [
+              [44.54, 27.69],
+              [82.2, 52.8],
+              [44.54, 77.91]
+            ],
+            "color": "#2FA86A",
+            "width": 7,
+            "smooth": false
+          },
+          "pins": [
+            {
+              "x": 63.37,
+              "y": 40.25,
+              "label": "PA = PB = 12 cm",
+              "kind": "star",
+              "major": true,
+              "side": "top",
+              "text": "Both tangents from P are 12 centimetres long."
+            }
+          ],
+          "narration": {
+            "en": "So the two tangents are equal: PA equals PB. By Pythagoras, PA squared is 13 squared minus 5 squared, which is 144, so each tangent is 12 centimetres long.",
+            "hi": "इसलिए दोनों स्पर्श रेखाएँ बराबर हैं: PA बराबर PB। पाइथागोरस से PA का वर्ग 13 के वर्ग में से 5 का वर्ग घटाकर 144 है, इसलिए हर स्पर्श रेखा 12 सेंटीमीटर लंबी है।",
+            "te": "కాబట్టి రెండు స్పర్శరేఖలు సమానం: PA = PB. పైథాగరస్ ప్రకారం PA వర్గం 13 వర్గం నుంచి 5 వర్గం తీసివేస్తే 144, కాబట్టి ప్రతి స్పర్శరేఖ పొడవు 12 సెంటీమీటర్లు."
+          },
+          "facts": ["Tangents from an external point are equal", "PA² = OP² − OA² = 169 − 25 = 144"],
+          "stat": {
+            "k": "Tangent PA",
+            "v": 12,
+            "unit": "cm"
+          },
+          "sfx": "magic"
+        }
+      ],
+      "check": {
+        "q": "A point is 13 cm from the centre of a circle of radius 5 cm. How long is each tangent from it?",
+        "options": ["8 cm", "12 cm", "13 cm", "18 cm"],
+        "answer": 1,
+        "explain": "The radius meets the tangent at 90°, so PA² = 13² − 5² = 144 and PA = 12 cm."
+      }
+    }
+  ],
+  "doneText": "Proof complete: the two tangents are equal!",
+  "sources": [
+    {
+      "title": "Euclid's Elements, Book III, Proposition 18 (tangent perpendicular to the radius), D. E. Joyce, Clark University",
+      "url": "https://mathcs.clarku.edu/~djoyce/java/elements/bookIII/propIII18.html"
+    }
+  ]
+}
