@@ -1,0 +1,309 @@
+{
+  "id": "p10-science-metals",
+  "level": "class-10",
+  "subject": "science",
+  "title": "Metals and non-metals",
+  "icon": "⚙️",
+  "topic": "Properties, the reactivity series, displacement, ionic bonds, extraction and corrosion",
+  "concept": "science.chemistry.metals-nonmetals",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "coins",
+  "instruction": "Work through the chapter one step at a time.",
+  "doneText": "Chapter complete! You know how metals behave and how we get them.",
+  "steps": [
+    {
+      "label": "Metal or not",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each card into the right group.",
+        "intro": "Metals and non-metals look and behave differently. Sort each property and example.",
+        "bins": [
+          {
+            "id": "m",
+            "label": "🔩 Metals"
+          },
+          {
+            "id": "n",
+            "label": "🪨 Non-metals"
+          }
+        ],
+        "items": [
+          {
+            "text": "Shiny (lustrous) surface",
+            "bin": "m",
+            "say": "Metals have a shine called metallic lustre."
+          },
+          {
+            "text": "Can be beaten into thin sheets",
+            "bin": "m",
+            "say": "Metals are malleable. Gold and silver are the most malleable."
+          },
+          {
+            "text": "Good conductors of heat",
+            "bin": "m",
+            "say": "Metals conduct heat well. Silver and copper are the best."
+          },
+          {
+            "text": "Form basic oxides",
+            "bin": "m",
+            "say": "Metal oxides are basic. Some, like aluminium oxide, are amphoteric."
+          },
+          {
+            "text": "Brittle solids that break when hit",
+            "bin": "n",
+            "say": "Solid non-metals, like sulphur, are brittle."
+          },
+          {
+            "text": "Form acidic oxides",
+            "bin": "n",
+            "say": "Non-metal oxides, like sulphur dioxide and carbon dioxide, are acidic."
+          },
+          {
+            "text": "Mercury, a liquid at room temperature",
+            "bin": "m",
+            "say": "Mercury is the only metal that is liquid at room temperature."
+          },
+          {
+            "text": "Bromine, a liquid at room temperature",
+            "bin": "n",
+            "say": "Bromine is the only non-metal that is liquid at room temperature."
+          }
+        ],
+        "doneText": "Sorted! Mercury and bromine are the two liquid exceptions."
+      }
+    },
+    {
+      "label": "Reactivity",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Order the metals from the most reactive to the least reactive.",
+        "intro": "Some metals react fiercely, others hardly at all. This order is the reactivity series.",
+        "items": [
+          {
+            "icon": "K",
+            "text": "Potassium",
+            "say": "Potassium is the most reactive here. It catches fire on water, so it is kept under kerosene."
+          },
+          {
+            "icon": "Na",
+            "text": "Sodium",
+            "say": "Sodium also reacts violently with cold water, and is kept under kerosene too."
+          },
+          {
+            "icon": "Mg",
+            "text": "Magnesium",
+            "say": "Magnesium reacts with hot water and burns with a dazzling white flame."
+          },
+          {
+            "icon": "Al",
+            "text": "Aluminium",
+            "say": "Aluminium is reactive, but a thin oxide layer protects it."
+          },
+          {
+            "icon": "Zn",
+            "text": "Zinc",
+            "say": "Zinc reacts with steam and with dilute acids."
+          },
+          {
+            "icon": "Fe",
+            "text": "Iron",
+            "say": "Iron reacts with steam and slowly rusts in moist air."
+          },
+          {
+            "icon": "Cu",
+            "text": "Copper",
+            "say": "Copper does not react with dilute hydrochloric acid."
+          },
+          {
+            "icon": "Au",
+            "text": "Gold",
+            "say": "Gold is the least reactive. It is found free in nature and never tarnishes."
+          }
+        ],
+        "hintWrong": "Think: which metals have to be stored under kerosene, and which stay shiny for centuries?",
+        "doneText": "That's the reactivity series!"
+      }
+    },
+    {
+      "label": "Displacement",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each reaction onto what you would see.",
+        "intro": "A more reactive metal pushes a less reactive metal out of its compound.",
+        "pairs": [
+          [
+            {
+              "icon": "🔵",
+              "text": "Zinc in copper sulphate solution"
+            },
+            {
+              "text": "Blue colour fades, copper coats the zinc"
+            },
+            "Zn + CuSO₄ → ZnSO₄ + Cu. Zinc is more reactive than copper."
+          ],
+          [
+            {
+              "icon": "🔩",
+              "text": "Iron nail in copper sulphate solution"
+            },
+            {
+              "text": "Brown coating on the nail, solution turns pale green"
+            },
+            "Fe + CuSO₄ → FeSO₄ + Cu. Iron(II) sulphate is pale green."
+          ],
+          [
+            {
+              "icon": "🥈",
+              "text": "Copper wire in silver nitrate solution"
+            },
+            {
+              "text": "Shiny silver crystals grow, solution turns blue"
+            },
+            "Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag. Copper is more reactive than silver."
+          ],
+          [
+            {
+              "icon": "🟫",
+              "text": "Copper in iron sulphate solution"
+            },
+            {
+              "text": "Nothing happens"
+            },
+            "Copper is less reactive than iron, so it cannot displace it."
+          ],
+          [
+            {
+              "icon": "🔥",
+              "text": "Iron(III) oxide with aluminium powder"
+            },
+            {
+              "text": "So much heat that molten iron forms"
+            },
+            "Fe₂O₃ + 2Al → 2Fe + Al₂O₃. This thermit reaction is used to join railway tracks."
+          ]
+        ],
+        "doneText": "More reactive metals win every time!"
+      }
+    },
+    {
+      "label": "Ionic bond",
+      "activity": {
+        "template": "explore",
+        "instruction": "Tap each glowing circle to see how sodium and chlorine form sodium chloride.",
+        "intro": "Metals give electrons, non-metals take them. Let's watch it happen in common salt.",
+        "scene": "<svg viewBox=\"0 0 600 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ndgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"ndmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"ndsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"ndds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><circle cx=\"130\" cy=\"140\" r=\"26\" fill=\"#8A6FB0\" filter=\"url(#ndds)\"/><text x=\"130\" y=\"148\" font-size=\"22\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Na</text><circle cx=\"130\" cy=\"140\" r=\"44\" fill=\"none\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><circle cx=\"130.0\" cy=\"96.0\" r=\"6\" fill=\"#631654\"/><circle cx=\"130.0\" cy=\"184.0\" r=\"6\" fill=\"#631654\"/><circle cx=\"130\" cy=\"140\" r=\"66\" fill=\"none\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><circle cx=\"149.5\" cy=\"76.9\" r=\"6\" fill=\"#631654\"/><circle cx=\"188.4\" cy=\"109.2\" r=\"6\" fill=\"#631654\"/><circle cx=\"193.1\" cy=\"159.5\" r=\"6\" fill=\"#631654\"/><circle cx=\"160.8\" cy=\"198.4\" r=\"6\" fill=\"#631654\"/><circle cx=\"110.5\" cy=\"203.1\" r=\"6\" fill=\"#631654\"/><circle cx=\"71.6\" cy=\"170.8\" r=\"6\" fill=\"#631654\"/><circle cx=\"66.9\" cy=\"120.5\" r=\"6\" fill=\"#631654\"/><circle cx=\"99.2\" cy=\"81.6\" r=\"6\" fill=\"#631654\"/><circle cx=\"130\" cy=\"140\" r=\"88\" fill=\"none\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><circle cx=\"179.7\" cy=\"67.4\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"470\" cy=\"140\" r=\"26\" fill=\"#2FA86A\" filter=\"url(#ndds)\"/><text x=\"470\" y=\"148\" font-size=\"22\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">Cl</text><circle cx=\"470\" cy=\"140\" r=\"44\" fill=\"none\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><circle cx=\"470.0\" cy=\"96.0\" r=\"6\" fill=\"#631654\"/><circle cx=\"470.0\" cy=\"184.0\" r=\"6\" fill=\"#631654\"/><circle cx=\"470\" cy=\"140\" r=\"66\" fill=\"none\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><circle cx=\"489.5\" cy=\"76.9\" r=\"6\" fill=\"#631654\"/><circle cx=\"528.4\" cy=\"109.2\" r=\"6\" fill=\"#631654\"/><circle cx=\"533.1\" cy=\"159.5\" r=\"6\" fill=\"#631654\"/><circle cx=\"500.8\" cy=\"198.4\" r=\"6\" fill=\"#631654\"/><circle cx=\"450.5\" cy=\"203.1\" r=\"6\" fill=\"#631654\"/><circle cx=\"411.6\" cy=\"170.8\" r=\"6\" fill=\"#631654\"/><circle cx=\"406.9\" cy=\"120.5\" r=\"6\" fill=\"#631654\"/><circle cx=\"439.2\" cy=\"81.6\" r=\"6\" fill=\"#631654\"/><circle cx=\"470\" cy=\"140\" r=\"88\" fill=\"none\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><circle cx=\"519.7\" cy=\"67.4\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"557.8\" cy=\"133.6\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"529.8\" cy=\"204.6\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"456.7\" cy=\"227.0\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"393.7\" cy=\"183.9\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"388.1\" cy=\"107.7\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"444.2\" cy=\"55.9\" r=\"6\" fill=\"#E96E24\"/><path d=\"M200 70 C270 20 350 20 400 60\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"5\" stroke-dasharray=\"10 8\"/><path d=\"M404 64 l-18 -2 l8 -14 z\" fill=\"#CC3054\"/><text x=\"300\" y=\"100\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">1 electron moves</text><g font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"130\" y=\"262\">2, 8, 1</text><text x=\"470\" y=\"262\">2, 8, 7</text></g><rect x=\"180\" y=\"290\" width=\"240\" height=\"116\" rx=\"14\" fill=\"#F7F1F5\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#ndds)\"/><g><circle cx=\"210\" cy=\"316\" r=\"11\" fill=\"#8A6FB0\"/><circle cx=\"210\" cy=\"350\" r=\"15\" fill=\"#2FA86A\"/><circle cx=\"210\" cy=\"384\" r=\"11\" fill=\"#8A6FB0\"/><circle cx=\"246\" cy=\"316\" r=\"15\" fill=\"#2FA86A\"/><circle cx=\"246\" cy=\"350\" r=\"11\" fill=\"#8A6FB0\"/><circle cx=\"246\" cy=\"384\" r=\"15\" fill=\"#2FA86A\"/><circle cx=\"282\" cy=\"316\" r=\"11\" fill=\"#8A6FB0\"/><circle cx=\"282\" cy=\"350\" r=\"15\" fill=\"#2FA86A\"/><circle cx=\"282\" cy=\"384\" r=\"11\" fill=\"#8A6FB0\"/><circle cx=\"318\" cy=\"316\" r=\"15\" fill=\"#2FA86A\"/><circle cx=\"318\" cy=\"350\" r=\"11\" fill=\"#8A6FB0\"/><circle cx=\"318\" cy=\"384\" r=\"15\" fill=\"#2FA86A\"/><circle cx=\"354\" cy=\"316\" r=\"11\" fill=\"#8A6FB0\"/><circle cx=\"354\" cy=\"350\" r=\"15\" fill=\"#2FA86A\"/><circle cx=\"354\" cy=\"384\" r=\"11\" fill=\"#8A6FB0\"/><circle cx=\"390\" cy=\"316\" r=\"15\" fill=\"#2FA86A\"/><circle cx=\"390\" cy=\"350\" r=\"11\" fill=\"#8A6FB0\"/><circle cx=\"390\" cy=\"384\" r=\"15\" fill=\"#2FA86A\"/></g><text x=\"80\" y=\"330\" font-size=\"24\" font-weight=\"800\" fill=\"#8A6FB0\" text-anchor=\"middle\">Na⁺</text><text x=\"80\" y=\"356\" font-size=\"15\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2, 8</text><text x=\"520\" y=\"330\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">Cl⁻</text><text x=\"520\" y=\"356\" font-size=\"15\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2, 8, 8</text></svg>",
+        "look": "diagram",
+        "hotspots": [
+          {
+            "x": 22,
+            "y": 20,
+            "label": "Sodium atom",
+            "text": "Sodium has 11 electrons, arranged 2, 8, 1. Losing its one outer electron gives it a full outer shell."
+          },
+          {
+            "x": 78,
+            "y": 20,
+            "label": "Chlorine atom",
+            "text": "Chlorine has 17 electrons, arranged 2, 8, 7. Gaining one electron gives it a full outer shell of eight."
+          },
+          {
+            "x": 50,
+            "y": 9,
+            "label": "Electron transfer",
+            "text": "Sodium's outer electron moves to chlorine. Na → Na⁺ + e⁻, and Cl + e⁻ → Cl⁻."
+          },
+          {
+            "x": 13,
+            "y": 93,
+            "label": "Sodium ion, Na⁺",
+            "text": "Having lost an electron, sodium is now a positive ion, Na⁺, with 2, 8 electrons."
+          },
+          {
+            "x": 87,
+            "y": 93,
+            "label": "Chloride ion, Cl⁻",
+            "text": "Having gained an electron, chlorine is now a negative ion, Cl⁻, with 2, 8, 8 electrons."
+          },
+          {
+            "x": 50,
+            "y": 70,
+            "label": "Ionic crystal",
+            "text": "Opposite ions attract strongly and pack into a crystal. So ionic compounds are hard solids with high melting points. They conduct electricity when melted or dissolved in water, because the ions can then move."
+          }
+        ],
+        "doneText": "You saw an ionic bond form!"
+      }
+    },
+    {
+      "label": "Ore to metal",
+      "ref": "c10-science-metals-journey"
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which metal is kept under kerosene?",
+            "options": ["Sodium", "Copper", "Iron", "Gold"],
+            "answer": 0,
+            "explain": "Sodium reacts so fast with oxygen and water that it catches fire, so it is stored under kerosene."
+          },
+          {
+            "q": "What gas is given off when zinc reacts with dilute hydrochloric acid?",
+            "options": ["Hydrogen", "Oxygen", "Chlorine", "Carbon dioxide"],
+            "answer": 0,
+            "explain": "Zn + 2HCl → ZnCl₂ + H₂. Metals above hydrogen in the series release hydrogen from dilute acids."
+          },
+          {
+            "q": "Aluminium oxide reacts with both acids and bases. Such an oxide is called…",
+            "options": ["Amphoteric", "Basic", "Acidic", "Neutral"],
+            "answer": 0,
+            "explain": "Amphoteric oxides, like Al₂O₃ and ZnO, show both acidic and basic behaviour."
+          },
+          {
+            "q": "Iron objects are coated with a thin layer of zinc to stop rusting. This is called…",
+            "options": ["Galvanisation", "Electrolysis", "Calcination", "Roasting"],
+            "answer": 0,
+            "explain": "Galvanisation protects iron with zinc. Even if the coat is scratched, the more reactive zinc corrodes first."
+          },
+          {
+            "type": "truefalse",
+            "q": "Ionic compounds conduct electricity in the solid state.",
+            "answer": false,
+            "explain": "In a solid, the ions are fixed in place. They conduct only when melted or dissolved, when the ions can move."
+          },
+          {
+            "q": "Aqua regia, which can dissolve gold, is a mixture of…",
+            "options": [
+              "Concentrated HCl and HNO₃ in the ratio 3 : 1",
+              "Concentrated H₂SO₄ and HCl in the ratio 1 : 1",
+              "Dilute HNO₃ and water",
+              "Concentrated HNO₃ and H₂SO₄ in the ratio 3 : 1"
+            ],
+            "answer": 0,
+            "explain": "Aqua regia ('royal water') is freshly mixed concentrated hydrochloric acid and nitric acid, 3 parts to 1."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Copper does not give hydrogen gas with dilute hydrochloric acid.",
+            "reason": "Copper is below hydrogen in the reactivity series.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: copper is less reactive than hydrogen, so it cannot displace it from the acid."
+          },
+          {
+            "q": "Silver articles turn black in air because of a coating of…",
+            "options": ["Silver sulphide", "Silver oxide", "Silver chloride", "Silver carbonate"],
+            "answer": 0,
+            "explain": "Silver reacts with sulphur compounds in the air and forms a black layer of silver sulphide."
+          }
+        ]
+      }
+    }
+  ]
+}
