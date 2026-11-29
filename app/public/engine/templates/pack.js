@@ -24,7 +24,9 @@ export default function pack(area, d, ctx) {
       for (k in a) m[k] = a[k];
       a = m;
     }
-    return { label: s.label || a.title || "Step", act: a };
+    // a referenced step keeps its own folder, so its relative files (a journey's base map, media)
+    // still load from /activities/<ref>/
+    return { label: s.label || a.title || "Step", act: a, base: s.ref ? "/activities/" + s.ref + "/" : null };
   });
   const wrap = document.createElement("div");
   wrap.className = "pk-wrap";
@@ -108,7 +110,7 @@ export default function pack(area, d, ctx) {
       tpl(
         body,
         s.act,
-        Object.assign({}, ctx, {
+        Object.assign({}, ctx, s.base ? { base: s.base } : {}, {
           again: function () {
             run(i);
           },
