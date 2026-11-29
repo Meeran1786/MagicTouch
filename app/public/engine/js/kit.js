@@ -15,6 +15,11 @@ export const MT = (function () {
     if (t == null || t === "") return Promise.resolve(false);
     return MagicAudio.speak(t && typeof t === "object" && !Array.isArray(t) ? t : { text: t, lang: lang });
   }
+  // speakTemplate("It went from 1 A to {V/R} A.", (e) => shown value of e): a line filled in at run
+  // time, said in parts that each have a clip (translated first when Hindi or Telugu is chosen)
+  function speakTemplate(tpl, fill, opt) {
+    return MagicAudio.speakTemplate(tpl, fill, opt);
+  }
   function speakSequence(items, opt) {
     return MagicAudio.speakSequence(items, opt);
   }
@@ -268,6 +273,7 @@ export const MT = (function () {
     sceneBox: sceneBox,
     speak: speak,
     speakSequence: speakSequence,
+    speakTemplate: speakTemplate,
     theme: theme,
     sound: sound,
     stopSpeech: stopSpeech,

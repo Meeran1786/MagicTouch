@@ -27,7 +27,8 @@
 // Controls (IR-pen sized: never make them smaller)
 //   ME.slider(host, spec, onChange)    −/track/+ slider; knob moves by transform with a spring; pitch tick
 //   ME.toggle(host, options, current, onChange)   segmented switch, e.g. Real | Diagram
-//   ME.soundButton(host)         the speaker button (global mute)
+//   ME.soundButton(host)         the speaker button (global mute); on Classes 1 to Inter it also puts
+//                                the voice language switch (ME.langSwitch: English | हिंदी | తెలుగు) before it
 import { MagicAudio } from "/shared/audio-engine.js";
 
 export const PALETTE = {
@@ -567,7 +568,29 @@ function toggle(host, options, current, onChange) {
   show(current);
   return { el: el, set: show };
 }
+// The voice language switch, English | हिंदी | తెలుగు (CLAUDE.md §8): one choice for the whole wall
+// (MagicAudio.voiceLang). It sits beside the speaker on every Classes 1 to Inter activity; Nursery
+// to UKG pages are English-only and get none.
+const VOICE_LANGS = [
+  { id: "en-IN", label: "English" },
+  { id: "hi-IN", label: "हिंदी" },
+  { id: "te-IN", label: "తెలుగు" },
+];
+function langSwitch(host) {
+  if (!host || !MagicAudio.multilingual() || host.querySelector(".st-langs")) return null;
+  const t = toggle(host, VOICE_LANGS, MagicAudio.voiceLang(), function (id) {
+    MagicAudio.setVoiceLang(id);
+  });
+  t.el.classList.add("st-langs");
+  t.el.setAttribute("aria-label", "Voice language");
+  const off = MagicAudio.onVoiceLang(function (l) {
+    if (!t.el.isConnected) return off();
+    t.set(l);
+  });
+  return t;
+}
 function soundButton(host) {
+  langSwitch(host);
   const b = document.createElement("button");
   b.className = "st-sound";
   b.type = "button";
@@ -615,6 +638,7 @@ export const ME = {
   slider: slider,
   toggle: toggle,
   soundButton: soundButton,
+  langSwitch: langSwitch,
 };
 
 // ── Early years and games (group D: arcade games, piano, conductor, puppets, sorter, trace, 3D) ──

@@ -124,6 +124,8 @@ async function run(id) {
     (activity.steps || []).filter((s) => s.ref).map((s) => loadActivity(s.ref).catch(() => null)),
   );
   const byId = Object.fromEntries(others.filter(Boolean).map((a) => [a.id, a]));
+  // the voice language (CLAUDE.md §8): Classes 1 to Inter speak English, Hindi or Telugu
+  await MagicAudio.useActivity(activity, others.filter(Boolean));
   menu.classList.add("hidden");
   stage.classList.remove("hidden");
   back.classList.remove("hidden");

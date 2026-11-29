@@ -55,9 +55,8 @@ const USAGE = path.join(APP, "data", "tts-usage.json");
 const ENDPOINT = process.env.TTS_ENDPOINT || "https://texttospeech.googleapis.com/v1/text:synthesize";
 
 const { isSilent } = await import(pathToFileURL(path.join(APP, "scripts", "mp3-voice-check.js")).href);
-const { linesOf, normalize, clipId, textHash, langCode, langOf, LANGS } = await import(
-  pathToFileURL(path.join(PUB, "shared", "voice-key.js")).href
-);
+const { linesOf, normalize, clipId, textHash, langCode, langOf, LANGS, VOICES, inScript, fixedParts, isMultilingual } =
+  await import(pathToFileURL(path.join(PUB, "shared", "voice-key.js")).href);
 
 // ── options and settings ────────────────────────────────────────────────
 const argv = process.argv.slice(2);
@@ -94,9 +93,22 @@ readEnv(path.join(APP, "..", ".env"));
 const KEY = process.env.GOOGLE_TTS_API_KEY || "";
 const MONTHLY = parseInt(process.env.TTS_MONTHLY_LIMIT || "950000", 10);
 const RATE = process.env.TTS_SPEAKING_RATE ? parseFloat(process.env.TTS_SPEAKING_RATE) : null;
+// ONE locked voice per language (VOICES in shared/voice-key.js, CLAUDE.md §8 Single-Voice
+// Consistency Rule). A different TTS_VOICE / TTS_VOICE_xx_IN in .env is refused, so the whole app
+// can never end up with two narrators. (npm run voices:audition still tries other voices by ear.)
 function voiceFor(lang) {
-  const own = process.env["TTS_VOICE_" + lang.replace("-", "_").toUpperCase()];
-  return own || `${lang}-Chirp3-HD-${process.env.TTS_VOICE || "Kore"}`;
+  return VOICES[lang];
+}
+for (const l of LANGS) {
+  const env = "TTS_VOICE_" + l.replace("-", "_").toUpperCase();
+  const asked = process.env[env] || (process.env.TTS_VOICE ? `${l}-Chirp3-HD-${process.env.TTS_VOICE}` : "");
+  if (asked && asked !== VOICES[l]) {
+    console.error(
+      `${process.env[env] ? env : "TTS_VOICE"} in .env asks for "${asked}", but ${l} is locked to ${VOICES[l]} ` +
+        "(shared/voice-key.js, CLAUDE.md §8). Remove that line from app/.env, or change the locked voice with Meeran's written approval.",
+    );
+    process.exit(2);
+  }
 }
 
 // ── voices: print them, and never send a language to another language's voice ──
@@ -148,11 +160,8 @@ function want(text, lang, from, id) {
   const l = lang ? langCode(lang) : langOf(t, "en-IN");
   if (ONLY && l !== ONLY) return;
   const cid = id || clipId(t, l);
-  // a Hindi line must be Devanagari and a Telugu line Telugu script (no English letters)
-  if (
-    (l === "hi-IN" && (!/[\u0900-\u097F]/.test(t) || /[A-Za-z]/.test(t))) ||
-    (l === "te-IN" && (!/[\u0C00-\u0C7F]/.test(t) || /[A-Za-z]/.test(t)))
-  ) {
+  // a Hindi line must be Devanagari and a Telugu line Telugu script (no English letters; a number is fine)
+  if (l !== "en-IN" && !inScript(t, l)) {
     wrongScript.push(`${l} "${t}" (${from})`);
     return;
   }
@@ -164,12 +173,28 @@ for (const name of fs.readdirSync(actDir).sort()) {
   const f = path.join(actDir, name, "activity.json");
   if (!fs.existsSync(f)) continue;
   activities++;
-  for (const l of linesOf(readJson(f, {}))) want(l.text, l.lang, name);
+  const act = readJson(f, {});
+  for (const l of linesOf(act)) want(l.text, l.lang, name);
+  // the activity's Hindi and Telugu voice lines (translations.json: English line → translation)
+  const tr = readJson(path.join(actDir, name, "translations.json"), null);
+  if (tr && isMultilingual(act))
+    for (const l of ["hi-IN", "te-IN"])
+      for (const v of Object.values(tr[l] || {})) {
+        const t = normalize(v);
+        if (/[{}]/.test(t)) fixedParts(t).forEach((p) => want(p, l, name + " (translations)"));
+        else want(t, l, name + " (translations)");
+      }
 }
 const phrases = readJson(PHRASES, {});
 for (const [lang, list] of Object.entries(phrases)) {
   if (Array.isArray(list)) list.forEach((t) => want(t, LANGS.includes(lang) ? lang : null, "phrases"));
 }
+// the phrases' Hindi and Telugu (the templates' fixed words: "Yes!", "Correct.", "You scored" …)
+for (const l of ["hi-IN", "te-IN"])
+  for (const v of Object.values((phrases.translations && phrases.translations[l]) || {})) want(v, l, "phrases");
+// numbers said in parts (MagicAudio.speakTemplate: read-outs filled in at run time): 0 to 100 in
+// every language (a bigger number is said digit by digit); "point" and "minus" come from the phrases
+for (const l of LANGS) for (let n = 0; n <= 100; n++) want(String(n), l, "numbers");
 if (opt("--lines")) {
   const extra = readJson(path.resolve(opt("--lines")), []);
   (Array.isArray(extra) ? extra : []).forEach((x) => x && want(x.text, x.lang, "lines"));
@@ -199,27 +224,27 @@ for (const w of wanted.values()) {
   const file = path.join(VOICE_DIR, w.lang, w.id + ".mp3");
   const known = manifest.clips[w.lang][w.id];
   const same = !known || !known.h || known.h === textHash(w.text);
-  // the voice for this language was changed in .env: the clip is made again in the new voice
-  const oldVoice = known && known.v && known.v !== "recorded" && known.v !== voiceFor(w.lang);
-  // a clip that came back silent (Google sometimes does this for one letter or a short word) is
-  // made again; a hand-recorded clip (v: "recorded") is never replaced
-  const silent = fs.existsSync(file) && (!known || known.v !== "recorded") && isSilent(fs.readFileSync(file));
+  // a clip that is not in the language's locked voice (an old voice, a recording, a file of unknown
+  // voice) is made again in the locked voice: one narrator per language, everywhere
+  const oldVoice = !known || known.v !== voiceFor(w.lang);
+  // a clip that came back silent (Google sometimes does this for one letter or a short word) is made again
+  const silent = fs.existsSync(file) && isSilent(fs.readFileSync(file));
   if (silent) silentOnDisk.push(w);
   if (!FORCE && !FORCE_LANGS.has(w.lang) && fs.existsSync(file) && same && !silent && !oldVoice) {
     skipped++;
     skippedChars += w.text.length;
-    if (!known) manifest.clips[w.lang][w.id] = { t: w.text, h: textHash(w.text), v: "recorded" };
     continue;
   }
   todo.push(w);
 }
-// any clip file on disk (hand-recorded ones too) is listed, so the wall knows it can play it
+// any other clip file on disk is listed with an unknown voice: the wall never plays it (only the
+// locked voice plays) and the next run makes it again when a line needs it
 for (const l of LANGS) {
   const dir = path.join(VOICE_DIR, l);
   if (!fs.existsSync(dir)) continue;
   for (const f of fs.readdirSync(dir)) {
     const id = f.replace(/\.mp3$/, "");
-    if (f.endsWith(".mp3") && !manifest.clips[l][id]) manifest.clips[l][id] = { t: "", h: "", v: "recorded" };
+    if (f.endsWith(".mp3") && !manifest.clips[l][id]) manifest.clips[l][id] = { t: "", h: "", v: "unknown" };
   }
   for (const id of Object.keys(manifest.clips[l]))
     if (!fs.existsSync(path.join(dir, id + ".mp3"))) delete manifest.clips[l][id];

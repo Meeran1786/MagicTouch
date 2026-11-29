@@ -78,12 +78,14 @@
       import mount from "./guided-journey.js";
       import { Backdrops } from "/shared/scene-backdrops.js";
       import { levelLabel } from "/shared/levels.js";
+      import { MagicAudio } from "/shared/audio-engine.js";
 
       const q = new URLSearchParams(location.search);
       const id = q.get("a") || "c09-social-rivers-journey";
       const area = document.getElementById("mt-area");
       if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) throw new Error("bad activity id");
       const activity = await fetch("/activities/" + id + "/activity.json").then((r) => r.json());
+      await MagicAudio.useActivity(activity);
       document.title = activity.title + " · Guided Journey · MagicTouch";
       document.getElementById("mt-crumb").textContent = "— " + levelLabel(activity.level) + " · " + activity.title;
       document.getElementById("mt-instr").textContent = activity.instruction || "";
