@@ -38,9 +38,8 @@ const arg = (n) => {
 };
 const CHECK = argv.includes("--check") || argv.includes("--strict");
 const STRICT = argv.includes("--strict");
-// Urdu (added 2026-11-30) is being written chapter by chapter: a missing Urdu line is counted and
-// listed (--todo … --lang ur-IN), not an error, until every activity has it. Then add it here.
-const REQUIRED = ["hi-IN", "te-IN"];
+// Every spoken line needs Hindi, Telugu and Urdu (Urdu required since 2026-11-30, once every activity had it).
+const REQUIRED = ["hi-IN", "te-IN", "ur-IN"];
 const read = (f, d) => {
   try {
     return JSON.parse(fs.readFileSync(f, "utf8"));
@@ -129,8 +128,7 @@ console.log(`Voice audit: ${rows.length} activities, locked voices ${LANGS.map((
 for (const L of LANGS) console.log(`  ${L}: ${tot[L][0]} lines, ${tot[L][1]} without a clip in the locked voice`);
 const trMiss = rows.reduce((n, r) => n + REQUIRED.reduce((k, l) => k + r.missingTr[l].length, 0), 0);
 const urMiss = rows.reduce((n, r) => n + r.missingTr["ur-IN"].length, 0);
-console.log(`  Hindi/Telugu translations missing: ${trMiss}. Problems: ${errors.length}.`);
-console.log(`  Urdu translations still to write: ${urMiss} lines (not yet required).`);
+console.log(`  Hindi/Telugu/Urdu translations missing: ${trMiss} (Urdu ${urMiss}). Problems: ${errors.length}.`);
 errors.slice(0, 40).forEach((e) => console.log("  ✗ " + e));
 if (errors.length > 40) console.log(`  … and ${errors.length - 40} more`);
 
