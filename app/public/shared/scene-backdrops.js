@@ -1908,10 +1908,31 @@ function mount(host, activity, opt) {
       b.setAttribute("aria-label", e.label);
       b.addEventListener("click", (ev) => {
         ev.stopPropagation();
+        // a card, word or button of the activity drawn over the sun (or cloud, flower) wins the tap:
+        // the Easter egg only answers where the habitat itself shows
+        const over = contentAt(ev.clientX, ev.clientY);
+        if (over) return over.click();
         tapEgg(e);
       });
       eggLayer.appendChild(b);
     });
+  }
+  function contentAt(x, y) {
+    if (!(x || y)) return null; // a keyboard press has no point
+    eggLayer.style.visibility = "hidden";
+    const hit = document.elementFromPoint(x, y);
+    eggLayer.style.visibility = "";
+    if (!hit || root.contains(hit) || !host.contains(hit) || hit === host) return null;
+    const press = hit.closest("button, a, [role='button'], .st-pick");
+    if (press && host.contains(press)) return press;
+    // an empty layout box (a full-stage flex column) is see-through: the habitat shows, the egg answers
+    for (let n = hit; n && n !== host; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      const solid = !/rgba\([^)]*,\s*0\)|transparent/.test(cs.backgroundColor) || cs.backgroundImage !== "none";
+      const own = [...n.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim());
+      if (solid || own || /^(IMG|SVG|VIDEO|CANVAS)$/i.test(n.tagName)) return n;
+    }
+    return null;
   }
   function tapEgg(e) {
     if (!alive) return;

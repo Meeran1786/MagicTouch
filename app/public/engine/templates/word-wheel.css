@@ -9,6 +9,18 @@
   gap: 22px;
   padding-bottom: 20px;
 }
+/* the word keeps to the clean centre of the stage (§9: props such as the sun live in the outer
+   fifth), on a soft plate so it reads over sky or cloud; a fixed width also keeps the fitted row
+   still when the panel's language changes */
+.ww-name {
+  width: min(56%, 620px);
+  display: flex;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 6px 18px -10px rgba(61, 14, 55, 0.3);
+}
 .ww-name .st-letter {
   min-width: 56px;
   height: 72px;
