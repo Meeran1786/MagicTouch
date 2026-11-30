@@ -70,11 +70,13 @@ import {
   trKey,
   isMultilingual,
   teachesEnglish,
+  pictureWord,
 } from "/shared/voice-key.js";
 import { synthTheme, renderTheme } from "/shared/theme-synth.js";
 import { UI_TEXT } from "/shared/ui-text.js";
 
 const MUTE_KEY = "mtSfxOn";
+const SECOND_GAP_MS = 450; // "Elephant … हाथी": a short breath between the two languages
 const VOICE_ROOT = "/assets/voice/";
 const SFX_ROOT = "/assets/sfx/";
 const MISS_KEY = "mtVoiceMisses";
@@ -423,7 +425,21 @@ function displayText(text, lang = speakingLang(), depth = 0) {
   const l = langCode(lang);
   if (l === "en-IN" || !multi) return null;
   const k = trKey(text);
-  if (!k || inScript(k, l) || formulaOnly(k) || (taught && taught.has(k))) return null;
+  if (!k || inScript(k, l) || formulaOnly(k)) return null;
+  // "✨ Elephant!" → "✨ Elephant · हाथी!": a taught picture word inside a little frame of marks
+  const framed = taught && depth === 0 && /^([^A-Za-z]*)([A-Za-z][A-Za-z' -]*[A-Za-z])([^A-Za-z]*)$/.exec(k);
+  if (framed && (framed[1] || framed[3]) && taught.has(framed[2])) {
+    const second = secondWord(framed[2], l);
+    return second ? `${framed[1]}${framed[2]} · ${second}${framed[3]}` : null;
+  }
+  if (taught && taught.has(k)) {
+    // a taught picture word is shown in both languages, the second under the first: "Elephant
+    // (new line) हाथी" (the screen-text layer lets that label take two lines)
+    const second = secondWord(k, l);
+    // inside a translated line ("{x} तोड़िए और गिनिए!") the word is given in that language only
+    if (depth > 0) return second;
+    return second ? `${k}\n${second}` : null;
+  }
   const hit =
     (actTr[l] && actTr[l][k]) ||
     (dispTr[l] && dispTr[l][k]) ||
@@ -494,6 +510,15 @@ function route(it, optLang) {
   if (taught && lang !== "en-IN" && (!said || taught.has(trKey(it.text))))
     return { lang: "en-IN", text: trKey(it.text) };
   return { lang, text: said };
+}
+// Nursery to UKG with Hindi, Telugu or Urdu chosen: the picture word being taught in that language
+// ("Elephant" → "हाथी"), said after the English word and shown beside it. null otherwise.
+function secondWord(text, lang = speakingLang()) {
+  const l = langCode(lang),
+    k = trKey(text);
+  if (!taught || l === "en-IN" || !taught.has(k) || !pictureWord(k)) return null;
+  const hit = (actTr[l] && actTr[l][k]) || (phraseTr[l] && phraseTr[l][k]);
+  return hit ? normalize(hit) : null;
 }
 /** Splits a number into parts that have clips: "12.5" → ["12", "point", "5"], "-3" → ["minus", "3"]. */
 function numberParts(v) {
@@ -761,7 +786,15 @@ function asItem(x) {
  * Resolves true when every item was said, false when it was stopped or muted.
  */
 function speakSequence(items, opt = {}) {
-  const list = (Array.isArray(items) ? items : [items]).map(asItem).filter((it) => it.text || it.src);
+  const asked = (Array.isArray(items) ? items : [items]).map(asItem).filter((it) => it.text || it.src);
+  // a taught picture word is said in English, then in the chosen second language ("Elephant… हाथी");
+  // part = the caller's item index, so onPart(i) still fires once per item it gave
+  const list = [];
+  asked.forEach((it, i) => {
+    const second = !it.src && !it.lang && !opt.lang ? secondWord(it.text) : null;
+    list.push({ ...it, part: i, ...(second ? { lang: "en-IN" } : {}) });
+    if (second) list.push({ text: second, lang: speakingLang(), part: i, also: true, pause: SECOND_GAP_MS });
+  });
   if (!opt.queue) stop();
   const run = async (my) => {
     if (!on || !list.length || my !== token) return false;
@@ -790,8 +823,8 @@ function speakSequence(items, opt = {}) {
         const { it, lang, clip, noTr } = jobs[i];
         const buf = await clip;
         if (my !== token || !on) return false;
-        const start = opt.onPart ? () => opt.onPart(i) : null,
-          wait = i ? gap : 0;
+        const start = opt.onPart && !it.also ? () => opt.onPart(it.part) : null,
+          wait = i ? (it.pause ? it.pause / 1000 : gap) : 0;
         let ok;
         if (buf) ok = await playOne(buf, my, start, wait);
         else if (noTr) {

@@ -70,7 +70,8 @@ test("Hindi and Telugu lines must be pure script", async () => {
   // every level has the switch; Nursery to UKG keep the English words they teach
   assert.ok(isMultilingual({ level: "lkg" }) && isMultilingual({ level: "class-10" }));
   assert.ok(teachesEnglish({ level: "lkg" }) && !teachesEnglish({ level: "class-10" }));
-  assert.deepEqual(linesToTranslate({ level: "nursery", items: [{ word: "Apple", say: "A for Apple" }] }), []);
+  // their picture words are said and shown in the second language too; letters and "A for Apple" are not
+  assert.deepEqual(linesToTranslate({ level: "nursery", items: [{ word: "Apple", say: "A for Apple" }] }), ["Apple"]);
   const need = linesToTranslate({
     intro: "Press Play.",
     steps: [{ narration: { en: "In 1917.", hi: "1917 में।", te: "1917లో." } }],

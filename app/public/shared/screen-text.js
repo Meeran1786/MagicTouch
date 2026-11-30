@@ -39,6 +39,15 @@ function doText(n) {
     const t = MagicAudio.displayText(en.trim(), lang);
     if (t) out = lead + t + tail;
   }
+  // a two-line label (an early-years picture word in English and its second language) breaks there
+  const host = n.parentElement;
+  if (host && out.includes("\n")) {
+    if (host.__mtWs === undefined) host.__mtWs = host.style.whiteSpace;
+    host.style.whiteSpace = "pre-line";
+  } else if (host && host.__mtWs !== undefined) {
+    host.style.whiteSpace = host.__mtWs;
+    delete host.__mtWs;
+  }
   n.__mtShown = out;
   if (out !== raw) n.nodeValue = out;
 }

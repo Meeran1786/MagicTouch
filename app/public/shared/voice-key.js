@@ -39,6 +39,19 @@ export function teachesEnglish(activity) {
   return !!activity && ENGLISH_ONLY_LEVELS.includes(String(activity.level || "").toLowerCase());
 }
 
+/**
+ * A picture word being taught in Nursery to UKG ("Elephant", "Ice cream", "Red"): with Hindi,
+ * Telugu or Urdu chosen it is said in English and then in that language ("Elephant… हाथी") and
+ * shown in both (Meeran, 2026-11-30: schools that teach a second language from Nursery). Letters
+ * ("A"), "A for Apple" and spelling stay English only, because they teach the English alphabet.
+ */
+export function pictureWord(text) {
+  const t = normalize(text).replace(/[!.?]+$/, "");
+  if (!/^[A-Za-z][A-Za-z' -]*[A-Za-z]$/.test(t)) return false;
+  const words = t.split(/\s+/);
+  return words.length <= 3 && !words.some((w) => /^for$/i.test(w));
+}
+
 const DEVA = /[\u0900-\u0963\u0966-\u097F]/; // Devanagari letters (the danda । ॥ is shared punctuation)
 const TELU = /[\u0C00-\u0C7F]/;
 /**
@@ -279,7 +292,14 @@ export function linesOf(activity, opt = {}) {
 export function linesToTranslate(activity) {
   // Nursery to UKG: every line of the activity is the English being taught; their instructions and
   // praise come from the templates (phrases.json, ui-text.js), which are translated there
-  if (teachesEnglish(activity)) return [];
+  if (teachesEnglish(activity))
+    return [
+      ...new Set(
+        linesOf(activity)
+          .filter((l) => l.lang === "en-IN" && pictureWord(l.text))
+          .map((l) => normalize(l.text)),
+      ),
+    ];
   const own = new Set();
   (function walk(o) {
     if (Array.isArray(o)) return o.forEach(walk);
