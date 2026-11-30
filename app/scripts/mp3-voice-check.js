@@ -83,5 +83,10 @@ export function mp3Gain(buf) {
 /** True when an MP3 clip holds no speech (or is not an MP3 at all). */
 export function isSilent(buf, minGain = 164) {
   const v = mp3Gain(buf);
+  // A very short clip that is quiet almost all through is silent too, even with one loud granule
+  // (a click): Google's "O" (0.31 s, max -42 dB) and Hindi "बी" (0.26 s, -38 dB) were missed by the
+  // max-gain rule and fell back to the computer's own (male) voice. Every spoken clip shorter than
+  // 0.5 s has a 90th-percentile gain of 170 or more (checked on all 12,137 clips, 2026-11-30).
+  if (v.seconds < 0.5 && v.p90Gain < 164) return true;
   return v.frames < 3 || v.maxGain < minGain;
 }

@@ -575,6 +575,7 @@ const VOICE_LANGS = [
   { id: "en-IN", label: "English" },
   { id: "hi-IN", label: "हिंदी" },
   { id: "te-IN", label: "తెలుగు" },
+  { id: "ur-IN", label: "اردو" },
 ];
 function langSwitch(host) {
   if (!host || !MagicAudio.multilingual() || host.querySelector(".st-langs")) return null;

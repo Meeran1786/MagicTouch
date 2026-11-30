@@ -119,7 +119,7 @@ test("licence: demo by default, school licence when given", async () => {
   const { store } = setup();
   const api2 = createApi({
     store,
-    licence: () => ({ school: "Sunrise School", levels: ["nursery", "class-4"] }),
+    licence: () => ({ school: "Sunrise School", levels: ["nursery", "class-4"], language: "hi-IN" }),
     log: { error() {} },
   });
   const t2 = (
@@ -133,6 +133,7 @@ test("licence: demo by default, school licence when given", async () => {
   const l = await api2.handle({ method: "GET", path: "/api/licence", headers: { authorization: "Bearer " + t2 } });
   assert.deepEqual(l.body.levels, ["nursery", "class-4"]);
   assert.equal(l.body.demo, false);
+  assert.equal(l.body.language, "hi-IN", "the school's second language");
 });
 
 test("server serves files, blocks path traversal, sends security headers", async () => {

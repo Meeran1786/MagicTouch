@@ -72,6 +72,8 @@ export default function wordWheel(area, d, ctx) {
       b.innerHTML = '<span class="ww-lang-name"></span><span class="ww-text"></span><span class="ww-play">🔊</span>';
       b.querySelector(".ww-lang-name").textContent = s.lang;
       b.querySelector(".ww-text").textContent = s.text;
+      // each card already shows its own language: the screen-text layer leaves the word alone
+      b.querySelector(".ww-text").dataset.noTranslate = "";
       b.lang = (s.code || "").split("-")[0] || "en";
       b.style.animationDelay = `${k * 80}ms`;
       b.addEventListener("click", (e) => say(s, b, k, e));

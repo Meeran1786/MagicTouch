@@ -249,7 +249,7 @@ function createCursor() {
   z-index:2147483599;animation:mt-pulse .4s ease-out forwards}
 @keyframes mt-pulse{to{transform:scale(2.6);opacity:0}}
 .mt-notice{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483601;display:flex;gap:14px;align-items:center;
-  background:#3D0E37;color:#fff;font:600 17px var(--mt-body,Carlito,Calibri,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif);padding:12px 18px;border-radius:14px;
+  background:#3D0E37;color:#fff;font:600 17px var(--mt-body,Carlito,Calibri,"Noto Sans Telugu","Noto Sans Devanagari","Noto Nastaliq Urdu",sans-serif);padding:12px 18px;border-radius:14px;
   box-shadow:0 8px 28px rgba(36,36,48,.35)}
 .mt-notice button{font:inherit;background:#F3A328;color:#3D0E37;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}`;
   document.head.appendChild(style);

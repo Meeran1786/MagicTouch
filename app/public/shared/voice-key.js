@@ -7,7 +7,9 @@
 //   file: /assets/voice/en-IN/yes-the-apple-1x0k9q2m3a.mp3
 
 /** The voice languages MagicTouch ships. */
-export const LANGS = ["en-IN", "hi-IN", "te-IN"];
+export const LANGS = ["en-IN", "hi-IN", "te-IN", "ur-IN"];
+/** The languages an English line is translated into (activity translations.json, phrases, ui-text). */
+export const SECOND_LANGS = ["hi-IN", "te-IN", "ur-IN"];
 
 /**
  * The ONE locked Google Cloud TTS voice of each language (CLAUDE.md §8, Single-Voice Consistency
@@ -20,6 +22,8 @@ export const VOICES = Object.freeze({
   "en-IN": "en-IN-Chirp3-HD-Kore",
   "hi-IN": "hi-IN-Chirp3-HD-Achernar",
   "te-IN": "te-IN-Chirp3-HD-Callirrhoe",
+  // Urdu (Meeran, 2026-11-30): the same warm voice character as our Hindi narrator
+  "ur-IN": "ur-IN-Chirp3-HD-Achernar",
 });
 
 /** Levels that teach English words and letters: their voice stays English (no language switch). */
@@ -39,8 +43,22 @@ export function teachesEnglish(activity) {
   return !!activity && ENGLISH_ONLY_LEVELS.includes(String(activity.level || "").toLowerCase());
 }
 
+/**
+ * A picture word being taught in Nursery to UKG ("Elephant", "Ice cream", "Red"): with Hindi,
+ * Telugu or Urdu chosen it is said in English and then in that language ("Elephant… हाथी") and
+ * shown in both (Meeran, 2026-11-30: schools that teach a second language from Nursery). Letters
+ * ("A"), "A for Apple" and spelling stay English only, because they teach the English alphabet.
+ */
+export function pictureWord(text) {
+  const t = normalize(text).replace(/[!.?]+$/, "");
+  if (!/^[A-Za-z][A-Za-z' -]*[A-Za-z]$/.test(t)) return false;
+  const words = t.split(/\s+/);
+  return words.length <= 3 && !words.some((w) => /^for$/i.test(w));
+}
+
 const DEVA = /[\u0900-\u0963\u0966-\u097F]/; // Devanagari letters (the danda । ॥ is shared punctuation)
 const TELU = /[\u0C00-\u0C7F]/;
+const ARAB = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/; // Urdu (Arabic script)
 /**
  * Whether a line is written purely in the script of its language: Hindi in Devanagari, Telugu in
  * Telugu script, with no Latin letters (formulas are written out: "वी बराबर आई आर"). Digits,
@@ -51,9 +69,10 @@ export function inScript(text, lang) {
   const t = normalize(text).replace(/\{[^}]*\}/g, " ");
   const l = langCode(lang);
   if (!/\p{L}/u.test(t.replace(/[\u0964\u0965]/g, ""))) return true;
-  if (l === "hi-IN") return DEVA.test(t) && !TELU.test(t) && !/[A-Za-z]/.test(t);
-  if (l === "te-IN") return TELU.test(t) && !DEVA.test(t) && !/[A-Za-z]/.test(t);
-  return !DEVA.test(t) && !TELU.test(t);
+  if (l === "hi-IN") return DEVA.test(t) && !TELU.test(t) && !ARAB.test(t) && !/[A-Za-z]/.test(t);
+  if (l === "te-IN") return TELU.test(t) && !DEVA.test(t) && !ARAB.test(t) && !/[A-Za-z]/.test(t);
+  if (l === "ur-IN") return ARAB.test(t) && !DEVA.test(t) && !TELU.test(t) && !/[A-Za-z]/.test(t);
+  return !DEVA.test(t) && !TELU.test(t) && !ARAB.test(t);
 }
 
 /** The key of a line in a translation table (activity translations.json, phrases.json). */
@@ -77,12 +96,14 @@ export function langCode(lang) {
   const l = String(lang || "").toLowerCase();
   if (/^(hi|hindi)/.test(l)) return "hi-IN";
   if (/^(te|telugu)/.test(l)) return "te-IN";
+  if (/^(ur|urdu)/.test(l)) return "ur-IN";
   return "en-IN";
 }
 
 /** The language a line is written in, from its script; falls back to the given language. */
 export function langOf(text, fallback) {
   if (/[ఀ-౿]/.test(text)) return "te-IN";
+  if (/[\u0600-\u06FF]/.test(text)) return "ur-IN";
   if (/[ऀ-ॿ]/.test(text)) return "hi-IN";
   return langCode(fallback);
 }
@@ -252,7 +273,7 @@ export function linesOf(activity, opt = {}) {
   function walk(o, lang) {
     if (Array.isArray(o)) return o.forEach((v) => walk(v, lang));
     if (!o || typeof o !== "object") return;
-    const here = /^[a-z]{2}(-[A-Z]{2})?$|^(english|hindi|telugu)$/i.test(o.code || o.lang || "")
+    const here = /^[a-z]{2}(-[A-Z]{2})?$|^(english|hindi|telugu|urdu)$/i.test(o.code || o.lang || "")
       ? langCode(o.code || o.lang)
       : lang;
     for (const [k, v] of Object.entries(o)) {
@@ -279,7 +300,14 @@ export function linesOf(activity, opt = {}) {
 export function linesToTranslate(activity) {
   // Nursery to UKG: every line of the activity is the English being taught; their instructions and
   // praise come from the templates (phrases.json, ui-text.js), which are translated there
-  if (teachesEnglish(activity)) return [];
+  if (teachesEnglish(activity))
+    return [
+      ...new Set(
+        linesOf(activity)
+          .filter((l) => l.lang === "en-IN" && pictureWord(l.text))
+          .map((l) => normalize(l.text)),
+      ),
+    ];
   const own = new Set();
   (function walk(o) {
     if (Array.isArray(o)) return o.forEach(walk);

@@ -737,8 +737,16 @@ function startRemote() {
 }
 
 // ══════════════════════════ BOOT ════════════════════════════════════
+const LANG_DAY_KEY = "mtLangDay";
 async function startApp() {
   [LICENCE, CAT, TEAMS] = await Promise.all([api("GET", "/api/licence"), loadCatalog(), teams.load(api)]);
+  // the school's second language (licence "language"): the wall opens in it once each day; a
+  // teacher can still switch at any time, and that choice holds for the rest of the day
+  const today = new Date().toLocaleDateString("en-CA");
+  if (mode === "wall" && LICENCE.language && localStorage.getItem(LANG_DAY_KEY) !== today) {
+    MagicAudio.setVoiceLang(LICENCE.language);
+    localStorage.setItem(LANG_DAY_KEY, today);
+  }
   if (mode === "wall") startWall();
   else startRemote();
 }

@@ -50,6 +50,7 @@ test("one locked voice per language (Single-Voice Consistency Rule)", async () =
     "en-IN": "en-IN-Chirp3-HD-Kore",
     "hi-IN": "hi-IN-Chirp3-HD-Achernar",
     "te-IN": "te-IN-Chirp3-HD-Callirrhoe",
+    "ur-IN": "ur-IN-Chirp3-HD-Achernar", // Meeran's choice, 2026-11-30
   });
   const m = JSON.parse(fs.readFileSync(path.join(PUB, "assets/voice/manifest.json"), "utf8"));
   for (const [lang, clips] of Object.entries(m.clips))
@@ -66,11 +67,14 @@ test("Hindi and Telugu lines must be pure script", async () => {
   assert.ok(inScript("ఎన్ సమానం 3", "te-IN"));
   assert.ok(!inScript("n = 3 కి", "te-IN"));
   assert.ok(!inScript("चंपारण", "te-IN"));
+  assert.ok(inScript("شاباش! یہ شیر ہے۔", "ur-IN"));
+  assert.ok(!inScript("یہ P ہے", "ur-IN") && !inScript("हाथी", "ur-IN") && !inScript("ہاتھی", "hi-IN"));
   assert.ok(inScript("12.5", "hi-IN"));
   // every level has the switch; Nursery to UKG keep the English words they teach
   assert.ok(isMultilingual({ level: "lkg" }) && isMultilingual({ level: "class-10" }));
   assert.ok(teachesEnglish({ level: "lkg" }) && !teachesEnglish({ level: "class-10" }));
-  assert.deepEqual(linesToTranslate({ level: "nursery", items: [{ word: "Apple", say: "A for Apple" }] }), []);
+  // their picture words are said and shown in the second language too; letters and "A for Apple" are not
+  assert.deepEqual(linesToTranslate({ level: "nursery", items: [{ word: "Apple", say: "A for Apple" }] }), ["Apple"]);
   const need = linesToTranslate({
     intro: "Press Play.",
     steps: [{ narration: { en: "In 1917.", hi: "1917 में।", te: "1917లో." } }],

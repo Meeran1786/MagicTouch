@@ -31,7 +31,7 @@ import { MagicAudio } from "/shared/audio-engine.js";
 
 import { SPEEDS, KINDS, aspectOf, toPct, smoothD, cameraTransform, textIn, problems } from "/shared/journey-schema.js";
 export { SPEEDS, KINDS, aspectOf, toPct, smoothD, cameraTransform, textIn, problems };
-const LANG_KEYS = ["en", "hi", "te"];
+const LANG_KEYS = ["en", "hi", "te", "ur"];
 function f(v) {
   return String(Math.round(v * 10) / 10);
 }
@@ -626,7 +626,7 @@ function create(host, opt) {
     if (opt.onStep) opt.onStep(s, k, steps.length);
   }
   function langTag(l) {
-    return l === "hi" ? "hi-IN" : l === "te" ? "te-IN" : "en-IN";
+    return l === "hi" ? "hi-IN" : l === "te" ? "te-IN" : l === "ur" ? "ur-IN" : "en-IN";
   }
   function tick(dt) {
     if (dead) return;

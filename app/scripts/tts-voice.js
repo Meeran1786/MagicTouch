@@ -8,6 +8,8 @@ export const DEFAULT_PROMPTS = {
   "en-IN": "Say this clearly and warmly in Indian English, like a friendly nursery teacher talking to young children.",
   "hi-IN":
     "Say this in natural, everyday Hindi with a native Indian accent, clearly and warmly, like a friendly nursery teacher talking to young children.",
+  "ur-IN":
+    "Say this in natural, everyday Urdu with a native Indian Urdu accent, clearly and warmly, like a friendly nursery teacher talking to young children.",
   "te-IN":
     "Say this in natural, everyday Telugu with a native Telugu accent, clearly and warmly, like a friendly nursery teacher talking to young children.",
 };

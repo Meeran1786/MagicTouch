@@ -15,6 +15,14 @@ const origAttr = new WeakMap(); // element → { attr: English }
 let observer = null;
 let busy = false;
 let lang = "en-IN";
+const ARABIC = /[\u0600-\u06FF]/;
+// one small rule for Urdu labels (see doText); added once, by this shared layer only
+if (typeof document !== "undefined" && !document.getElementById("mt-rtl-style")) {
+  const st = document.createElement("style");
+  st.id = "mt-rtl-style";
+  st.textContent = "[data-mt-rtl]{direction:rtl;unicode-bidi:plaintext;line-height:1.9}";
+  (document.head || document.documentElement).appendChild(st);
+}
 
 function skipped(el) {
   for (let e = el; e; e = e.parentElement) {
@@ -38,6 +46,25 @@ function doText(n) {
       tail = en.match(/\s*$/)[0];
     const t = MagicAudio.displayText(en.trim(), lang);
     if (t) out = lead + t + tail;
+  }
+  const host = n.parentElement;
+  // Urdu reads right to left: a label whose words are now Urdu runs right to left, in Nastaliq with
+  // room for its tall letters (the page layout itself stays as it is)
+  if (host) {
+    const rtl =
+      ARABIC.test(out) &&
+      !/[A-Za-z]/.test(out) &&
+      [...host.childNodes].every((c) => c.nodeType === 3 || c.tagName === "BR");
+    if (rtl) host.setAttribute("data-mt-rtl", "");
+    else if (host.hasAttribute("data-mt-rtl")) host.removeAttribute("data-mt-rtl");
+  }
+  // a two-line label (an early-years picture word in English and its second language) breaks there
+  if (host && out.includes("\n")) {
+    if (host.__mtWs === undefined) host.__mtWs = host.style.whiteSpace;
+    host.style.whiteSpace = "pre-line";
+  } else if (host && host.__mtWs !== undefined) {
+    host.style.whiteSpace = host.__mtWs;
+    delete host.__mtWs;
   }
   n.__mtShown = out;
   if (out !== raw) n.nodeValue = out;

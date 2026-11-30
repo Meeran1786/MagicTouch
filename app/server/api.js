@@ -66,6 +66,7 @@ function createLimiter(max, windowMs, now) {
 // What the school has bought. Without a licence file the wall runs as a demo with every class.
 export const DEMO_LICENCE = { school: "Demo school", levels: "all", demo: true };
 const COMMANDS = new Set(["calibrate"]);
+const LANGUAGES = ["en-IN", "hi-IN", "te-IN", "ur-IN"];
 
 // Team play: default teams every school gets, which the school can rename and give its own mascot.
 // Mascot = one of our gallery pictures (emoji key) or a small picture the school uploads.
@@ -257,7 +258,15 @@ export function createApi({
     "GET /api/licence": async ({ user }) => {
       if (!user) return err(401, "Not logged in.");
       const l = typeof licence === "function" ? await licence() : licence;
-      return ok({ school: l.school || "", levels: l.levels || [], demo: !!l.demo, validUntil: l.validUntil || null });
+      // the school's second language (Hindi, Telugu or Urdu): the wall opens in it each morning
+      const language = LANGUAGES.includes(l.language) ? l.language : null;
+      return ok({
+        school: l.school || "",
+        levels: l.levels || [],
+        demo: !!l.demo,
+        validUntil: l.validUntil || null,
+        language,
+      });
     },
 
     "GET /api/state": async ({ user, headers }) => {

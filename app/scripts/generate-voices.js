@@ -63,6 +63,7 @@ const {
   langCode,
   langOf,
   LANGS,
+  SECOND_LANGS,
   VOICES,
   inScript,
   fixedParts,
@@ -115,7 +116,9 @@ function voiceFor(lang) {
 }
 for (const l of LANGS) {
   const env = "TTS_VOICE_" + l.replace("-", "_").toUpperCase();
-  const asked = process.env[env] || (process.env.TTS_VOICE ? `${l}-Chirp3-HD-${process.env.TTS_VOICE}` : "");
+  // TTS_VOICE (one name for every language) dates from the English-only days: it is checked for English
+  const asked =
+    process.env[env] || (process.env.TTS_VOICE && l === "en-IN" ? `${l}-Chirp3-HD-${process.env.TTS_VOICE}` : "");
   if (asked && asked !== VOICES[l]) {
     console.error(
       `${process.env[env] ? env : "TTS_VOICE"} in .env asks for "${asked}", but ${l} is locked to ${VOICES[l]} ` +
@@ -189,10 +192,10 @@ for (const name of fs.readdirSync(actDir).sort()) {
   activities++;
   const act = readJson(f, {});
   for (const l of linesOf(act)) want(l.text, l.lang, name);
-  // the activity's Hindi and Telugu voice lines (translations.json: English line → translation)
+  // the activity's Hindi, Telugu and Urdu voice lines (translations.json: English line → translation)
   const tr = readJson(path.join(actDir, name, "translations.json"), null);
   if (tr && isMultilingual(act))
-    for (const l of ["hi-IN", "te-IN"])
+    for (const l of SECOND_LANGS)
       for (const v of Object.values(tr[l] || {})) {
         const t = normalize(v);
         if (/[{}]/.test(t)) fixedParts(t).forEach((p) => want(p, l, name + " (translations)"));
@@ -204,7 +207,7 @@ for (const [lang, list] of Object.entries(phrases)) {
   if (Array.isArray(list)) list.forEach((t) => want(t, LANGS.includes(lang) ? lang : null, "phrases"));
 }
 // the phrases' Hindi and Telugu (the templates' fixed words: "Yes!", "Correct.", "You scored" …)
-for (const l of ["hi-IN", "te-IN"])
+for (const l of SECOND_LANGS)
   for (const v of Object.values((phrases.translations && phrases.translations[l]) || {})) want(v, l, "phrases");
 // numbers said in parts (MagicAudio.speakTemplate: read-outs filled in at run time): 0 to 100 in
 // every language (a bigger number is said digit by digit); "point" and "minus" come from the phrases

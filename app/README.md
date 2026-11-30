@@ -64,9 +64,14 @@ The wall shows only the classes the school bought. Put the licence in `data/lice
 {
   "school": "Sunrise Public School, Hyderabad",
   "levels": ["nursery", "prekg", "lkg", "class-4", "class-10"],
-  "validUntil": "2027-06-30"
+  "validUntil": "2027-06-30",
+  "language": "te-IN"
 }
 ```
+
+`language` (optional) is the school's second language: `hi-IN`, `te-IN` or `ur-IN` (or `en-IN`).
+The wall opens in it once each day; a teacher can still switch language at any time. In Nursery to
+UKG the picture words are then said and shown in English and in that language ("Elephant… ఏనుగు").
 
 Level keys: `nursery`, `prekg`, `lkg`, `class-1` … `class-10`, `inter-1`, `inter-2`.
 With no file the wall runs as a **demo licence** showing every class. (Signed licence files are
