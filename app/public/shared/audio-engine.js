@@ -822,7 +822,9 @@ async function preload(lines, lang) {
   for (const l of list) {
     const text = normalize(typeof l === "object" ? l.text : l);
     if (!text) continue;
-    const r = route({ text, lang: typeof l === "object" && l.lang ? l.lang : lang }, null);
+    // an English line is warmed up in the language the wall speaks now (Hindi or Telugu when chosen)
+    const own = typeof l === "object" && l.lang && l.lang !== "en-IN" ? l.lang : lang;
+    const r = route({ text, lang: own }, null);
     if (!r.text) continue;
     const id = keyOf(r.text, r.lang);
     if (table[r.lang] && table[r.lang][id]) voiceClip(clipUrl(r.lang, id)).catch(() => {});
