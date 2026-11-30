@@ -1,0 +1,293 @@
+{
+  "id": "p11-science-rotation",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Systems of particles and rotational motion",
+  "icon": "🎡",
+  "topic": "Centre of mass, torque, equilibrium, moment of inertia, angular momentum and its conservation",
+  "concept": "science.physics.rotational-motion",
+  "doneText": "Chapter complete! You can balance turning effects and explain spinning.",
+  "steps": [
+    {
+      "label": "Turning a door",
+      "activity": {
+        "template": "explore",
+        "instruction": "Tap each glowing circle to see why some pushes turn a door easily and others do not.",
+        "intro": "The turning effect of a force is its torque: τ = r F sin θ, where r is the distance from the axis.",
+        "scene": "<svg viewBox=\"0 0 600 440\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"drgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"drmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"drsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"drds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"drah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker><linearGradient id=\"drwd\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#C98A4B\"/><stop offset=\"1\" stop-color=\"#E2A35E\"/></linearGradient></defs><rect width=\"600\" height=\"440\" fill=\"#FFFDF7\"/><rect x=\"0\" y=\"390\" width=\"600\" height=\"50\" fill=\"#EFE4EA\"/><line x1=\"0\" y1=\"390\" x2=\"600\" y2=\"390\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><rect x=\"60\" y=\"40\" width=\"320\" height=\"350\" rx=\"6\" fill=\"url(#drwd)\" stroke=\"#7A4A18\" stroke-width=\"4\" filter=\"url(#drds)\"/><rect x=\"90\" y=\"70\" width=\"260\" height=\"120\" rx=\"6\" fill=\"none\" stroke=\"#9A6430\" stroke-width=\"3\"/><rect x=\"90\" y=\"220\" width=\"260\" height=\"140\" rx=\"6\" fill=\"none\" stroke=\"#9A6430\" stroke-width=\"3\"/><rect x=\"50\" y=\"80\" width=\"18\" height=\"40\" rx=\"4\" fill=\"url(#drmt)\" stroke=\"#5E5A68\" stroke-width=\"2\"/><rect x=\"50\" y=\"310\" width=\"18\" height=\"40\" rx=\"4\" fill=\"url(#drmt)\" stroke=\"#5E5A68\" stroke-width=\"2\"/><line x1=\"59\" y1=\"20\" x2=\"59\" y2=\"410\" stroke=\"#631654\" stroke-width=\"3\" stroke-dasharray=\"10 7\"/><circle cx=\"345\" cy=\"210\" r=\"12\" fill=\"url(#drmt)\" stroke=\"#5E5A68\" stroke-width=\"2.5\"/><line x1=\"345\" y1=\"250\" x2=\"470\" y2=\"250\" stroke=\"#2FA86A\" stroke-width=\"7\" marker-start=\"url(#drah)\"/><line x1=\"110\" y1=\"250\" x2=\"200\" y2=\"250\" stroke=\"#CC3054\" stroke-width=\"7\" marker-start=\"url(#drah)\"/><line x1=\"380\" y1=\"150\" x2=\"500\" y2=\"150\" stroke=\"#9A8A96\" stroke-width=\"7\" marker-start=\"url(#drah)\"/><g font-size=\"17\" font-weight=\"800\"><text x=\"408\" y=\"306\" fill=\"#2FA86A\" text-anchor=\"middle\">big torque</text><text x=\"155\" y=\"306\" fill=\"#CC3054\" text-anchor=\"middle\">small torque</text><text x=\"440\" y=\"108\" fill=\"#6E6170\" text-anchor=\"middle\">zero torque</text></g><path d=\"M140 30 A 90 30 0 0 1 300 30\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\" marker-end=\"url(#drah)\"/></svg>",
+        "look": "diagram",
+        "hotspots": [
+          {
+            "x": 10,
+            "y": 50,
+            "label": "The axis",
+            "text": "The hinges hold the axis of rotation. Every torque is measured about this line."
+          },
+          {
+            "x": 72,
+            "y": 57,
+            "label": "Push far from the hinge",
+            "text": "A push at the handle, far from the axis, gives a big torque. The door swings open easily."
+          },
+          {
+            "x": 26,
+            "y": 57,
+            "label": "Push near the hinge",
+            "text": "The same push near the hinge has a small r, so the torque is small and the door hardly turns."
+          },
+          {
+            "x": 75,
+            "y": 34,
+            "label": "Push along the door",
+            "text": "A push pointing straight at the hinge has θ = 0, so sin θ = 0 and the torque is zero."
+          },
+          {
+            "x": 37,
+            "y": 7,
+            "label": "Angular acceleration",
+            "text": "Torque makes a body turn faster: τ = I α, just as F = m a for straight-line motion."
+          }
+        ],
+        "doneText": "Torque depends on the force, the distance and the angle!"
+      }
+    },
+    {
+      "label": "Balance the seesaw",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the mass and position of the orange block until the seesaw balances.",
+        "intro": "A body is in rotational equilibrium when the clockwise torques equal the anticlockwise torques. Torque = weight × distance from the pivot.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Orange block's mass, m",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": "kg"
+          },
+          {
+            "id": "d",
+            "label": "Its distance from the pivot, d",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.25,
+            "value": 1,
+            "unit": "m"
+          }
+        ],
+        "formulas": {
+          "tl": "4 * 10 * 1.5",
+          "tr": "m * 10 * d",
+          "net": "m * 10 * d - 4 * 10 * 1.5",
+          "tilt": "max(-9, min(9, (m * 10 * d - 60) / 6))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"rogl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"romt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"rosh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"rods\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><linearGradient id=\"ropl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E7B77A\"/><stop offset=\"1\" stop-color=\"#B9852F\"/></linearGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><linearGradient id=\"rofl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9DDE5\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><rect x=\"0\" y=\"340\" width=\"760\" height=\"60\" fill=\"url(#rofl)\"/><line x1=\"0\" y1=\"340\" x2=\"760\" y2=\"340\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><ellipse cx=\"380\" cy=\"344\" rx=\"90\" ry=\"9\" fill=\"url(#rosh)\"/><path d=\"M380 250 L325 340 L435 340 z\" fill=\"url(#romt)\" stroke=\"#5E5A68\" stroke-width=\"3\" filter=\"url(#rods)\"/><g transform=\"translate(380 250) rotate({tilt})\"><rect x=\"-340\" y=\"-14\" width=\"680\" height=\"16\" rx=\"6\" fill=\"url(#ropl)\" stroke=\"#7A5418\" stroke-width=\"2.5\"/><g font-size=\"15\" font-weight=\"700\" fill=\"#7A5418\" text-anchor=\"middle\"><line x1=\"-300\" y1=\"-14\" x2=\"-300\" y2=\"2\" stroke=\"#7A5418\" stroke-width=\"2\"/><text x=\"-300\" y=\"24\">3 m</text><line x1=\"-200\" y1=\"-14\" x2=\"-200\" y2=\"2\" stroke=\"#7A5418\" stroke-width=\"2\"/><text x=\"-200\" y=\"24\">2 m</text><line x1=\"-100\" y1=\"-14\" x2=\"-100\" y2=\"2\" stroke=\"#7A5418\" stroke-width=\"2\"/><text x=\"-100\" y=\"24\">1 m</text><line x1=\"100\" y1=\"-14\" x2=\"100\" y2=\"2\" stroke=\"#7A5418\" stroke-width=\"2\"/><text x=\"100\" y=\"24\">1 m</text><line x1=\"200\" y1=\"-14\" x2=\"200\" y2=\"2\" stroke=\"#7A5418\" stroke-width=\"2\"/><text x=\"200\" y=\"24\">2 m</text><line x1=\"300\" y1=\"-14\" x2=\"300\" y2=\"2\" stroke=\"#7A5418\" stroke-width=\"2\"/><text x=\"300\" y=\"24\">3 m</text></g><rect x=\"{-150 - (22 + 4*3)}\" y=\"{-14 - (30 + 4*5)}\" width=\"{44 + 4*6}\" height=\"{30 + 4*5}\" rx=\"6\" fill=\"#631654\" stroke=\"#3D0E37\" stroke-width=\"2.5\"/><text x=\"{-150}\" y=\"{-20 - (4)*2}\" font-size=\"20\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">4 kg</text><rect x=\"{m*100*0 + d*100 - (22 + m*3)}\" y=\"{-14 - (30 + m*5)}\" width=\"{44 + m*6}\" height=\"{30 + m*5}\" rx=\"6\" fill=\"#E96E24\" stroke=\"#3D0E37\" stroke-width=\"2.5\"/><text x=\"{m*100*0 + d*100}\" y=\"{-20 - (m)*2}\" font-size=\"20\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">{m} kg</text></g><circle cx=\"380\" cy=\"250\" r=\"7\" fill=\"#3D0E37\"/><text x=\"30\" y=\"50\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Left torque = {tl} N m</text><text x=\"30\" y=\"86\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Right torque = {tr} N m</text><text x=\"730\" y=\"56\" font-size=\"28\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"end\" opacity=\"{1 - min(1, abs(net)/5)}\">Balanced!</text><text x=\"730\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"end\" opacity=\"{min(1, abs(net)/5)}\">Net torque {abs(net)} N m</text></svg>",
+        "solution": {
+          "title": "Principle of moments",
+          "lines": [
+            "Left: 4 × 10 × 1.5 = {tl} N m (anticlockwise)",
+            "Right: {m} × 10 × {d} = {tr} N m (clockwise)",
+            "Net torque = {net} N m"
+          ],
+          "note": "Balanced when m × d = 4 × 1.5 = 6. A lighter block must sit farther out."
+        },
+        "predict": [
+          {
+            "text": "The seesaw balances with 4 kilograms on each side, both at 1.5 metres. Move the orange block out to 3 metres, and the seesaw…",
+            "set": {
+              "m": 4,
+              "d": 1.5
+            },
+            "then": {
+              "d": 3
+            },
+            "options": ["tips down on the orange side", "stays balanced", "tips down on the plum side"],
+            "answer": 0,
+            "explain": "Doubling the distance doubles the clockwise torque, from 60 to 120 newton metres."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Balance it with a 4 kg orange block.",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 4
+              }
+            ],
+            "outputs": [
+              {
+                "id": "net",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Equal masses balance at equal distances."
+          },
+          {
+            "text": "Balance it with a 2 kg block.",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 2
+              }
+            ],
+            "outputs": [
+              {
+                "id": "net",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Half the mass at twice the distance: 3 metres."
+          },
+          {
+            "text": "Balance it with an 8 kg block.",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 8
+              }
+            ],
+            "outputs": [
+              {
+                "id": "net",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Twice the mass at half the distance: 0.75 metres."
+          }
+        ],
+        "doneText": "Clockwise equals anticlockwise!"
+      }
+    },
+    {
+      "label": "Straight and turning",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each straight-line quantity onto its turning partner.",
+        "intro": "Every idea of straight-line motion has a partner in rotation.",
+        "pairs": [
+          [
+            {
+              "text": "Mass"
+            },
+            {
+              "text": "Moment of inertia"
+            },
+            "Mass resists a change in straight-line motion. Moment of inertia resists a change in rotation."
+          ],
+          [
+            {
+              "text": "Force"
+            },
+            {
+              "text": "Torque"
+            },
+            "A force changes straight-line motion. A torque changes rotation."
+          ],
+          [
+            {
+              "text": "Velocity"
+            },
+            {
+              "text": "Angular velocity"
+            },
+            "Velocity tells how fast a body moves. Angular velocity tells how fast it turns."
+          ],
+          [
+            {
+              "text": "Linear momentum"
+            },
+            {
+              "text": "Angular momentum"
+            },
+            "Linear momentum is m v. Angular momentum is I ω."
+          ],
+          [
+            {
+              "text": "F = m a"
+            },
+            {
+              "text": "τ = I α"
+            },
+            "Force equals mass times acceleration. Torque equals moment of inertia times angular acceleration."
+          ]
+        ],
+        "doneText": "Every partner found!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A spinning skater pulls in her arms. She spins faster because…",
+            "options": [
+              "her angular momentum is conserved while her moment of inertia falls",
+              "her torque grows",
+              "she gains energy from the ice",
+              "her mass falls"
+            ],
+            "answer": 0,
+            "explain": "With no outside torque, I ω stays the same. A smaller I means a bigger ω."
+          },
+          {
+            "q": "A force of 20 N acts at right angles to a 0.5 m spanner. The torque is…",
+            "options": ["10 N m", "40 N m", "20 N m", "0.025 N m"],
+            "answer": 0,
+            "explain": "τ = r F = 0.5 × 20 = 10 newton metres."
+          },
+          {
+            "q": "Two masses, 2 kg at x = 0 and 3 kg at x = 5 m. The centre of mass is at…",
+            "options": ["x = 3 m", "x = 2.5 m", "x = 2 m", "x = 5 m"],
+            "answer": 0,
+            "explain": "x = (2 × 0 + 3 × 5) ÷ (2 + 3) = 15 ÷ 5 = 3 metres."
+          },
+          {
+            "q": "A ring and a disc have the same mass and radius. Which has the larger moment of inertia about its axis?",
+            "options": ["The ring", "The disc", "Both the same", "It depends on the speed"],
+            "answer": 0,
+            "explain": "All of the ring's mass is at the rim, far from the axis: I = MR², against ½MR² for the disc."
+          },
+          {
+            "type": "truefalse",
+            "q": "The centre of mass of a body must lie inside the body.",
+            "answer": false,
+            "explain": "The centre of mass of a ring lies at its centre, where there is no material at all."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Door handles are fixed far from the hinges.",
+            "reason": "The torque of a force grows with its distance from the axis.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. A small force far from the axis gives a large torque."
+          },
+          {
+            "q": "For a body in complete equilibrium…",
+            "options": [
+              "the net force and the net torque are both zero",
+              "only the net force is zero",
+              "only the net torque is zero",
+              "it must be at rest"
+            ],
+            "answer": 0,
+            "explain": "Translational equilibrium needs zero net force, and rotational equilibrium needs zero net torque."
+          }
+        ]
+      }
+    }
+  ]
+}
