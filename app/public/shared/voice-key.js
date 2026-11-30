@@ -9,6 +9,60 @@
 /** The voice languages MagicTouch ships. */
 export const LANGS = ["en-IN", "hi-IN", "te-IN"];
 
+/**
+ * The ONE locked Google Cloud TTS voice of each language (CLAUDE.md §8, Single-Voice Consistency
+ * Rule). Every clip of every activity is made in this voice; a clip made in any other voice is
+ * never played (the engine treats it as missing) and the generator makes it again. All three are
+ * warm female Chirp 3: HD voices, so English, Hindi and Telugu sound like one narrator.
+ * Changing one needs Meeran's written approval.
+ */
+export const VOICES = Object.freeze({
+  "en-IN": "en-IN-Chirp3-HD-Kore",
+  "hi-IN": "hi-IN-Chirp3-HD-Achernar",
+  "te-IN": "te-IN-Chirp3-HD-Callirrhoe",
+});
+
+/** Levels that teach English words and letters: their voice stays English (no language switch). */
+export const ENGLISH_ONLY_LEVELS = ["nursery", "prekg", "lkg", "ukg"];
+
+/** Whether an activity speaks in the teacher's chosen language (English, Hindi or Telugu). */
+export function isMultilingual(activity) {
+  return !!activity && !ENGLISH_ONLY_LEVELS.includes(String(activity.level || "").toLowerCase());
+}
+
+const DEVA = /[\u0900-\u0963\u0966-\u097F]/; // Devanagari letters (the danda । ॥ is shared punctuation)
+const TELU = /[\u0C00-\u0C7F]/;
+/**
+ * Whether a line is written purely in the script of its language: Hindi in Devanagari, Telugu in
+ * Telugu script, with no Latin letters (formulas are written out: "वी बराबर आई आर"). Digits,
+ * punctuation and symbols are fine; a line with no letters at all (a number) is fine in any language.
+ */
+export function inScript(text, lang) {
+  // {placeholders} are filled with numbers at run time, so they do not count.
+  const t = normalize(text).replace(/\{[^}]*\}/g, " ");
+  const l = langCode(lang);
+  if (!/\p{L}/u.test(t.replace(/[\u0964\u0965]/g, ""))) return true;
+  if (l === "hi-IN") return DEVA.test(t) && !TELU.test(t) && !/[A-Za-z]/.test(t);
+  if (l === "te-IN") return TELU.test(t) && !DEVA.test(t) && !/[A-Za-z]/.test(t);
+  return !DEVA.test(t) && !TELU.test(t);
+}
+
+/** The key of a line in a translation table (activity translations.json, phrases.json). */
+export function trKey(text) {
+  return normalize(text);
+}
+
+/**
+ * A line with {placeholders} (filled in at run time, e.g. "It went from 1 A to {V/R} A.") split into
+ * its fixed parts, so each part can have a clip: ["It went from 1 A to", "A."].
+ */
+export function fixedParts(text) {
+  return normalize(text)
+    .split(/\{[^}]*\}/)
+    .map((x) => x.trim())
+    .filter((x) => /[\p{L}]/u.test(x));
+}
+
 /** Maps "English", "hi", "te-IN", "Telugu" … to one of LANGS (default en-IN). */
 export function langCode(lang) {
   const l = String(lang || "").toLowerCase();
@@ -97,12 +151,14 @@ export const SPEAK_KEYS = new Set([
  * text (Telugu, Devanagari) wins over that. Lines with {placeholders} are filled in at run
  * time, so they are left out.
  */
-export function linesOf(activity) {
+export function linesOf(activity, opt = {}) {
   const out = new Map();
   function add(raw, lang) {
     if (typeof raw !== "string" && typeof raw !== "number") return;
     const text = normalize(raw);
-    if (!text || text.length > 600 || /[{}]/.test(text) || !/[\p{L}\p{N}]/u.test(text)) return;
+    if (!text || text.length > 600 || !/[\p{L}\p{N}]/u.test(text)) return;
+    // a line filled in at run time is spoken in parts: its fixed parts get clips, the numbers too
+    if (/[{}]/.test(text) && !opt.templates) return fixedParts(text).forEach((p) => add(p, lang));
     const l = langOf(text, lang);
     out.set(l + "|" + clipId(text, l), { text, lang: l });
   }
@@ -118,11 +174,32 @@ export function linesOf(activity) {
         else if (v && typeof v === "object") Object.values(v).forEach((x) => add(x, here));
         else add(v, here);
       }
+      // match pairs: [left, right, "A bird lives in a nest."] — the third part is said when matched
+      if (k === "pairs" && Array.isArray(v))
+        v.forEach((p) => Array.isArray(p) && typeof p[2] === "string" && add(p[2], here));
       if (v && typeof v === "object") walk(v, here);
     }
   }
   walk(activity, "en-IN");
   return [...out.values()];
+}
+
+/**
+ * The English lines of an activity that need a Hindi and a Telugu translation (translations.json):
+ * every spoken line with letters in it, except those already given in place as { en, hi, te }
+ * (journey narration and titles) and lines with {placeholders} as whole templates.
+ */
+export function linesToTranslate(activity) {
+  const own = new Set();
+  (function walk(o) {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!o || typeof o !== "object") return;
+    if (typeof o.en === "string" && typeof o.hi === "string" && typeof o.te === "string") own.add(normalize(o.en));
+    Object.values(o).forEach(walk);
+  })(activity);
+  return linesOf(activity, { templates: true })
+    .filter((l) => l.lang === "en-IN" && /\p{L}/u.test(l.text) && !own.has(l.text))
+    .map((l) => l.text);
 }
 
 /** A clip id that is safe as a file name (for hand-picked ids in activity JSON). */

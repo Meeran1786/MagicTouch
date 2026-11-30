@@ -105,8 +105,14 @@
 /* ---------- toolbar: Real | Diagram and the sound switch ---------- */
 .st-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+}
+/* the voice language switch (English | हिंदी | తెలుగు), Classes 1 to Inter */
+.st-langs button {
+  padding: 8px 14px;
+  min-height: 52px;
 }
 .st-toggle {
   display: flex;

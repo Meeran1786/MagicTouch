@@ -13,11 +13,27 @@
 //     src     optional recorded file to play instead (an activity's own audio)
 //     onPart  optional (i) => …, called as part i starts (letter-tile bounces in time with the voice)
 //     queue   true: wait for the line now speaking instead of cutting it off
-//   1. plays /assets/voice/<lang>/<clipId>.mp3 when the voice manifest lists it (decoded once,
-//      trimmed of leading/trailing silence, kept in a small cache; a new line cancels the old one)
-//   2. otherwise (no clip, or a clip that turned out silent) that part alone is said by
-//      window.speechSynthesis with the best offline voice for the language. Missing lines are
-//      remembered (MagicAudio.misses()) so the voice generator can make them next time.
+//   1. plays /assets/voice/<lang>/<clipId>.mp3 when the voice manifest lists it IN THAT LANGUAGE'S
+//      LOCKED VOICE (VOICES in voice-key.js; a clip in any other voice is never played), decoded
+//      once, trimmed of leading/trailing silence, kept in a small cache; a new line cancels the old
+//   2. otherwise (no clip, or a clip that turned out silent) it warns in the console
+//      ("[MagicAudio] missing voice clip"), and that part alone is said by window.speechSynthesis
+//      with the best offline voice for the language. In UAT mode (?uat=1, which sticks, or
+//      window.MAGICTOUCH_UAT = true; ?uat=0 ends it) there is NO robotic fallback: the part is
+//      skipped and a red "Missing clip" note shows on screen, so a missing clip is never hidden.
+//      Missing lines are remembered (MagicAudio.misses()) for the voice generator (--lines).
+//
+// Voice language (Classes 1 to Inter; Nursery to UKG stay English)
+//   MagicAudio.voiceLang() / setVoiceLang("hi-IN") / onVoiceLang(fn)   the teacher's choice,
+//     English | हिंदी | తెలుగు (localStorage "mtVoiceLang"), shared by every page and frame.
+//   MagicAudio.setTranslations(table | null)   the open activity's translations.json
+//     ({ "hi-IN": { "<English line>": "<Hindi line>" }, "te-IN": { … } }); null = an English-only
+//     page. With Hindi or Telugu chosen, a line written in English is looked up there (then in the
+//     phrases' translations) and said in that language with that language's voice. A line with no
+//     translation warns and is skipped: Hindi or Telugu never falls back to English audio.
+//     A line given with an explicit lang is said in that language (translated when it is English).
+//   MagicAudio.speakTemplate(tpl, fill)   a line with {placeholders} filled at run time: said in
+//     parts (the fixed parts and each number have clips), translated first when Hindi/Telugu.
 //   MagicAudio.speakSequence(items, { lang, gap, onPart, queue })   spelling: one item at a time,
 //     each waits for the one before it to END (its "ended" event), then a 120 ms gap. Nothing is
 //     skipped and no item cuts off another. MT.speak(["Yes!", word]) uses the same queue.
@@ -42,13 +58,27 @@
 //   Kept in localStorage "mtSfxOn" ("0" = muted) and shared by every page and frame on the wall.
 //
 //   MagicAudio.context()                 the one Web Audio context of the wall (instruments use it)
-import { normalize, clipId as keyOf, langCode, langOf, safeId, linesOf } from "/shared/voice-key.js";
+import {
+  normalize,
+  clipId as keyOf,
+  langCode,
+  langOf,
+  safeId,
+  linesOf,
+  VOICES,
+  inScript,
+  trKey,
+  isMultilingual,
+} from "/shared/voice-key.js";
 import { synthTheme, renderTheme } from "/shared/theme-synth.js";
+import { UI_TEXT } from "/shared/ui-text.js";
 
 const MUTE_KEY = "mtSfxOn";
 const VOICE_ROOT = "/assets/voice/";
 const SFX_ROOT = "/assets/sfx/";
 const MISS_KEY = "mtVoiceMisses";
+const LANG_KEY = "mtVoiceLang";
+const UAT_KEY = "mtUat";
 export const CUES = ["tap", "toggle", "tick", "success", "wrong", "pop"];
 const LEVEL = { tap: 0.5, toggle: 0.55, tick: 0.32, success: 0.6, wrong: 0.6, pop: 0.55 };
 const VOICE_CACHE = 80; // decoded clips kept (≈ 100 KB each at 24 kHz)
@@ -151,8 +181,23 @@ function manifest() {
     manifestP = fetch(VOICE_ROOT + "manifest.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : {}))
       .catch(() => ({}))
-      .then((m) => (m && m.clips) || {});
+      .then((m) => lockedClips((m && m.clips) || {}));
   return manifestP;
+}
+// only clips made in each language's locked voice are playable: an old clip in another voice counts
+// as missing (and is warned about), so two narrators can never be heard in one lesson
+function lockedClips(all) {
+  const out = {};
+  let other = 0;
+  for (const [lang, clips] of Object.entries(all)) {
+    out[lang] = {};
+    for (const [id, c] of Object.entries(clips || {})) {
+      if (!c || !c.v || c.v === VOICES[lang]) out[lang][id] = c;
+      else other++;
+    }
+  }
+  if (other) console.warn(`[MagicAudio] ${other} voice clips are not in the locked voice and will not play.`);
+  return out;
 }
 const buffers = new Map();
 function buffer(url, keep = VOICE_CACHE, after = null) {
@@ -207,7 +252,14 @@ function tidy(buf) {
 const voiceClip = (url) => buffer(url, VOICE_CACHE, tidy);
 
 // lines with no clip yet, for the next run of scripts/generate-voices.js (--lines)
-function noteMiss(text, lang) {
+const warned = new Set();
+function noteMiss(text, lang, why) {
+  const k0 = lang + "|" + text;
+  if (!warned.has(k0)) {
+    warned.add(k0);
+    console.warn(`[MagicAudio] ${why || "missing voice clip"} (${lang}): "${text}"`);
+  }
+  if (uat()) uatNote(why || "Missing clip", lang, text);
   try {
     const all = JSON.parse(localStorage.getItem(MISS_KEY) || "{}");
     const k = lang + "|" + text;
@@ -217,6 +269,255 @@ function noteMiss(text, lang) {
   } catch {
     /* storage blocked or full */
   }
+}
+
+// ── UAT mode: no robotic fallback, every missing clip shows ─────────────
+let uatOn = null;
+function uat() {
+  if (uatOn !== null) return uatOn;
+  try {
+    const q = new URLSearchParams(location.search).get("uat");
+    if (q === "1") localStorage.setItem(UAT_KEY, "1");
+    if (q === "0") localStorage.removeItem(UAT_KEY);
+    uatOn = window.MAGICTOUCH_UAT === true || localStorage.getItem(UAT_KEY) === "1";
+  } catch {
+    uatOn = window.MAGICTOUCH_UAT === true;
+  }
+  return uatOn;
+}
+let uatBox = null;
+function uatNote(why, lang, text) {
+  if (!document.body) return;
+  if (!uatBox) {
+    uatBox = document.createElement("div");
+    uatBox.setAttribute("role", "status");
+    uatBox.style.cssText =
+      "position:fixed;left:12px;bottom:12px;z-index:99999;max-width:46vw;display:flex;flex-direction:column;" +
+      "gap:6px;pointer-events:none;font:600 16px/1.3 var(--mt-body,Calibri,Carlito,sans-serif)";
+    document.body.appendChild(uatBox);
+  }
+  const n = document.createElement("div");
+  n.style.cssText = "background:#CC3054;color:#fff;padding:8px 12px;border-radius:10px;box-shadow:0 4px 14px #0003";
+  n.textContent = `UAT · ${why} · ${lang} · ${text.slice(0, 120)}`;
+  uatBox.appendChild(n);
+  while (uatBox.children.length > 4) uatBox.firstChild.remove();
+  setTimeout(() => n.remove(), 6000);
+}
+
+// ── voice language: English | हिंदी | తెలుగు (one choice for the whole wall) ──
+function readLang() {
+  try {
+    return langCode(localStorage.getItem(LANG_KEY) || "en-IN");
+  } catch {
+    return "en-IN";
+  }
+}
+let chosenLang = readLang();
+const langFns = new Set();
+function emitLang() {
+  langFns.forEach((fn) => {
+    try {
+      fn(chosenLang);
+    } catch {
+      /* a listener's own problem */
+    }
+  });
+}
+window.addEventListener("storage", (e) => {
+  if (e.key !== LANG_KEY) return;
+  const l = readLang();
+  if (l === chosenLang) return;
+  chosenLang = l;
+  emitLang();
+});
+function setVoiceLang(l) {
+  const v = langCode(l);
+  if (v === chosenLang) return;
+  chosenLang = v;
+  try {
+    localStorage.setItem(LANG_KEY, v);
+  } catch {
+    /* storage blocked */
+  }
+  stop();
+  emitLang();
+}
+// translations: the open activity's own (translations.json) over the phrases' shared ones
+let multi = false;
+let actTr = {};
+let dispTr = {}; // screen-only labels (translations.json "display"): shown, never spoken
+let phraseTr = {};
+let phrasesP = null;
+function loadPhrases() {
+  if (!phrasesP)
+    phrasesP = fetch(VOICE_ROOT + "phrases.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({}))
+      .then((p) => (phraseTr = (p && p.translations) || {}));
+  return phrasesP;
+}
+function setTranslations(table, display = {}) {
+  multi = !!table;
+  actTr = (table && typeof table === "object" && table) || {};
+  dispTr = display || {};
+  tplCache = null;
+  if (multi) loadPhrases().then(() => emitLang());
+  emitLang();
+}
+/** Adds lines to the open activity's table: { "hi-IN": { en: hi }, "te-IN": { en: te } }. */
+function addTranslations(table) {
+  for (const l of ["hi-IN", "te-IN"])
+    for (const [k, v] of Object.entries((table && table[l]) || {})) {
+      actTr[l] = actTr[l] || {};
+      if (v) actTr[l][trKey(k)] = v;
+    }
+  tplCache = null;
+}
+// templates ("It went from 1 A to {V/R} A.") as patterns, to translate a line already filled in
+let tplCache = null;
+function templates(l) {
+  if (!tplCache) tplCache = {};
+  if (!tplCache[l])
+    tplCache[l] = Object.entries({
+      ...(UI_TEXT[l] || {}),
+      ...(phraseTr[l] || {}),
+      ...(dispTr[l] || {}),
+      ...(actTr[l] || {}),
+    })
+      .filter(([k]) => /\{[^}]+\}/.test(k))
+      .map(([k, v]) => {
+        const names = [];
+        const src = k
+          .split(/(\{[^}]+\})/)
+          .map((part) => {
+            if (/^\{[^}]+\}$/.test(part)) {
+              names.push(part);
+              // {n} and {m} are counts ("Step {n} of {m}"), so "Step 4: Bay of Bengal" is not one
+              return /^\{[nm]\}$/.test(part) ? "([−-]?[\\d.,]+)" : "(.+?)";
+            }
+            return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          })
+          .join("");
+        return { re: new RegExp("^" + src + "$"), names, to: v, fixed: k.replace(/\{[^}]+\}/g, "").length };
+      })
+      // the most specific first: "Step {n}: {t}" before "Step {n}"
+      .sort((a, b) => b.fixed - a.fixed);
+  return tplCache[l];
+}
+// a line with no English word (a formula such as "x² + 2x + 5 = 0") stays as written on screen
+const ENGLISH_WORD = /[A-Za-z]{3,}/g;
+const MATHS_WORDS = /^(sin|cos|tan|cot|sec|cosec|log|lim|max|min|mol)$/i;
+function formulaOnly(t) {
+  return !(t.match(ENGLISH_WORD) || []).some((w) => !MATHS_WORDS.test(w));
+}
+/**
+ * The words on screen in the chosen language: a line's translation (exact, or a run-time-filled
+ * template with its numbers put back), the shared UI words, or null to leave it as it is.
+ */
+function displayText(text, lang = speakingLang(), depth = 0) {
+  const l = langCode(lang);
+  if (l === "en-IN" || !multi) return null;
+  const k = trKey(text);
+  if (!k || inScript(k, l) || formulaOnly(k)) return null;
+  const hit =
+    (actTr[l] && actTr[l][k]) ||
+    (dispTr[l] && dispTr[l][k]) ||
+    (phraseTr[l] && phraseTr[l][k]) ||
+    (UI_TEXT[l] && UI_TEXT[l][k]);
+  if (hit) return normalize(hit);
+  for (const t of templates(l)) {
+    const m = k.match(t.re);
+    if (!m) continue;
+    let out = t.to;
+    // a filled-in part is translated in turn when it is a line we know ("Next: Lungs →")
+    t.names.forEach(
+      (n, i) => (out = out.split(n).join(depth < 2 ? displayText(m[i + 1], l, depth + 1) || m[i + 1] : m[i + 1])),
+    );
+    return normalize(out);
+  }
+  return null;
+}
+/**
+ * Gets the voice ready for an activity: its translations (and those of the activities its pack
+ * steps use) from /activities/<id>/translations.json. Nursery to UKG stay English-only.
+ */
+async function useActivity(activity, others = []) {
+  if (!isMultilingual(activity)) return setTranslations(null);
+  const table = { "hi-IN": {}, "te-IN": {} };
+  const display = { "hi-IN": {}, "te-IN": {} };
+  for (const a of [...others, activity]) {
+    if (!a || !/^[a-z0-9][a-z0-9-]*$/.test(a.id || "")) continue;
+    const t = await fetch(`/activities/${a.id}/translations.json`, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+    if (!t) continue;
+    for (const l of Object.keys(table)) {
+      Object.assign(table[l], t[l] || {});
+      Object.assign(display[l], (t.display && t.display[l]) || {});
+    }
+  }
+  setTranslations(table, display);
+}
+/** The language lines are spoken in now: the chosen one on a multilingual page, else English. */
+function speakingLang() {
+  return multi ? chosenLang : "en-IN";
+}
+function translate(text, lang) {
+  const l = langCode(lang),
+    k = trKey(text);
+  if (l === "en-IN") return k;
+  if (inScript(k, l)) return k;
+  const hit = (actTr[l] && actTr[l][k]) || (phraseTr[l] && phraseTr[l][k]);
+  return hit ? normalize(hit) : null;
+}
+// which language an item is said in, and its text in that language (null: no translation)
+function route(it, optLang) {
+  const own = langOf(it.text || "", "en-IN");
+  const asked = it.lang || optLang ? langCode(it.lang || optLang) : null;
+  // a line already written in Hindi or Telugu is said in its own language, unless asked otherwise
+  const lang = asked || (own !== "en-IN" ? own : speakingLang());
+  if (it.src || !it.text) return { lang, text: it.text };
+  return { lang, text: translate(it.text, lang) };
+}
+/** Splits a number into parts that have clips: "12.5" → ["12", "point", "5"], "-3" → ["minus", "3"]. */
+function numberParts(v) {
+  const s = String(v).trim();
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return [s];
+  const out = [];
+  let t = s;
+  if (t[0] === "-") {
+    out.push("minus");
+    t = t.slice(1);
+  }
+  const [a, b] = t.split(".");
+  if (Number(a) <= 100) out.push(String(Number(a)));
+  else out.push(...a.split(""));
+  if (b) out.push("point", ...b.split(""));
+  return out;
+}
+/**
+ * Says a line whose {placeholders} are filled at run time: fill("V/R") → the shown value. Hindi and
+ * Telugu use the translated template (same placeholders). The fixed parts and the numbers are said
+ * one after another, each from its own clip.
+ */
+async function speakTemplate(tpl, fill, opt = {}) {
+  const lang = opt.lang ? langCode(opt.lang) : speakingLang();
+  if (lang !== "en-IN") await loadPhrases();
+  const t = lang === "en-IN" ? normalize(tpl) : translate(tpl, lang);
+  if (!t) {
+    noteMiss(normalize(tpl), lang, "No translation");
+    return false;
+  }
+  const items = [];
+  t.split(/(\{[^}]*\})/).forEach((seg) => {
+    if (/^\{[^}]*\}$/.test(seg)) {
+      const v = normalize(fill(seg.slice(1, -1)));
+      v.split(/\s+/)
+        .filter(Boolean)
+        .forEach((w) => numberParts(w).forEach((p) => items.push({ text: p, lang })));
+    } else if (/[\p{L}\p{N}]/u.test(seg)) items.push({ text: seg.trim(), lang });
+  });
+  return speakSequence(items, { lang, gap: PART_GAP_MS, queue: opt.queue, onPart: opt.onPart });
 }
 
 // ── music bus: gentle, ducked while the voice speaks, silent when muted ──
@@ -444,14 +745,19 @@ function speakSequence(items, opt = {}) {
   if (!opt.queue) stop();
   const run = async (my) => {
     if (!on || !list.length || my !== token) return false;
-    const lang0 = opt.lang ? langCode(opt.lang) : langOf(list.map((it) => it.text).join(" "), "en-IN");
     const table = await manifest();
+    if (multi) await loadPhrases();
     if (my !== token) return false;
     // start fetching every clip now, so there is no wait between items
-    const jobs = list.map((it) => {
-      const lang = it.lang ? langCode(it.lang) : lang0,
-        t = table[lang] || {},
-        id = (safeId(it.clipId) && t[safeId(it.clipId)] && safeId(it.clipId)) || keyOf(it.text, lang);
+    const jobs = list.map((it0) => {
+      const r = route(it0, opt.lang),
+        lang = r.lang,
+        it = { ...it0, text: r.text },
+        t = table[lang] || {};
+      if (r.text === null) return { it: { ...it0, text: "" }, lang, clip: Promise.resolve(null), noTr: it0.text };
+      // a hand-picked clip id names the English line; a translated line uses its own id
+      const own = r.text === normalize(it0.text);
+      const id = (own && safeId(it.clipId) && t[safeId(it.clipId)] && safeId(it.clipId)) || keyOf(it.text, lang);
       let clip = Promise.resolve(null);
       if (it.src) clip = buffer(it.src).catch(() => null);
       else if (it.text && t[id]) clip = voiceClip(clipUrl(lang, id)).catch(() => null);
@@ -461,16 +767,21 @@ function speakSequence(items, opt = {}) {
     talk(1);
     try {
       for (let i = 0; i < jobs.length; i++) {
-        const { it, lang, clip } = jobs[i];
+        const { it, lang, clip, noTr } = jobs[i];
         const buf = await clip;
         if (my !== token || !on) return false;
         const start = opt.onPart ? () => opt.onPart(i) : null,
           wait = i ? gap : 0;
         let ok;
         if (buf) ok = await playOne(buf, my, start, wait);
-        else {
+        else if (noTr) {
+          // Hindi or Telugu chosen and this English line has no translation: never English audio
+          noteMiss(normalize(noTr), lang, "No translation");
+          ok = true;
+        } else {
           if (!it.src) noteMiss(it.text, lang);
-          ok = it.text ? await sayOne(it.text, lang, my, opt, start, wait) : true;
+          // UAT: no robotic fallback voice, so the gap is heard and the red note says why
+          ok = it.text && !uat() ? await sayOne(it.text, lang, my, opt, start, wait) : true;
         }
         if (!ok || my !== token) return false;
       }
@@ -511,9 +822,12 @@ async function preload(lines, lang) {
   for (const l of list) {
     const text = normalize(typeof l === "object" ? l.text : l);
     if (!text) continue;
-    const lg = typeof l === "object" && l.lang ? langCode(l.lang) : lang ? langCode(lang) : langOf(text, "en-IN");
-    const id = keyOf(text, lg);
-    if (table[lg] && table[lg][id]) buffer(clipUrl(lg, id)).catch(() => {});
+    // an English line is warmed up in the language the wall speaks now (Hindi or Telugu when chosen)
+    const own = typeof l === "object" && l.lang && l.lang !== "en-IN" ? l.lang : lang;
+    const r = route({ text, lang: own }, null);
+    if (!r.text) continue;
+    const id = keyOf(r.text, r.lang);
+    if (table[r.lang] && table[r.lang][id]) voiceClip(clipUrl(r.lang, id)).catch(() => {});
   }
 }
 
@@ -757,7 +1071,30 @@ export const MagicAudio = {
   CUES,
   speak,
   speakSequence,
+  speakTemplate,
   stop,
+  /** The locked Google voice of each language: { "en-IN": "en-IN-Chirp3-HD-Kore", … }. */
+  VOICES,
+  /** The teacher's chosen voice language ("en-IN" | "hi-IN" | "te-IN"). */
+  voiceLang: () => chosenLang,
+  setVoiceLang,
+  onVoiceLang(fn) {
+    langFns.add(fn);
+    return () => langFns.delete(fn);
+  },
+  /** Whether this page speaks in the chosen language (set by the engine from the activity). */
+  multilingual: () => multi,
+  setTranslations,
+  useActivity,
+  /** A line in a language: itself when already in that script, its translation, or null. */
+  translate,
+  addTranslations,
+  /** Words on screen in the chosen language (null: keep them as they are). Used by ScreenText. */
+  displayText,
+  /** The language lines are said in right now. */
+  speakingLang,
+  /** Whether UAT mode is on (no robotic fallback; missing clips show on screen). */
+  uat,
   preload,
   preloadActivity: (activity) => preload(linesOf(activity || {})),
   playSfx,

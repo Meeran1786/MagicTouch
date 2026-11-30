@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { clipId, normalize, linesOf, langOf, langCode } from "../public/shared/voice-key.js";
@@ -39,7 +40,40 @@ test("lines are found in activity JSON, in the right language", () => {
     photo: "images/bear.jpg",
   });
   const got = lines.map((l) => l.lang + ":" + l.text).sort();
-  assert.deepEqual(got, ["en-IN:Bear", "en-IN:Hello!", "hi-IN:भालू", "te-IN:ఎలుగుబంటి"]);
+  // a line filled in at run time gives its fixed parts ("V =", "volts"), each a clip
+  assert.deepEqual(got, ["en-IN:Bear", "en-IN:Hello!", "en-IN:V =", "en-IN:volts", "hi-IN:भालू", "te-IN:ఎలుగుబంటి"]);
+});
+
+test("one locked voice per language (Single-Voice Consistency Rule)", async () => {
+  const { VOICES } = await import(pathToFileURL(path.join(PUB, "shared/voice-key.js")).href);
+  assert.deepEqual(VOICES, {
+    "en-IN": "en-IN-Chirp3-HD-Kore",
+    "hi-IN": "hi-IN-Chirp3-HD-Achernar",
+    "te-IN": "te-IN-Chirp3-HD-Callirrhoe",
+  });
+  const m = JSON.parse(fs.readFileSync(path.join(PUB, "assets/voice/manifest.json"), "utf8"));
+  for (const [lang, clips] of Object.entries(m.clips))
+    for (const [id, c] of Object.entries(clips))
+      assert.equal(c.v, VOICES[lang], `${lang}/${id} is in the locked voice`);
+});
+
+test("Hindi and Telugu lines must be pure script", async () => {
+  const { inScript, linesToTranslate, isMultilingual } = await import(
+    pathToFileURL(path.join(PUB, "shared/voice-key.js")).href
+  );
+  assert.ok(inScript("बिंदु पी 13 सेंटीमीटर दूर है।", "hi-IN"));
+  assert.ok(!inScript("बिंदु P दूर है।", "hi-IN"));
+  assert.ok(inScript("ఎన్ సమానం 3", "te-IN"));
+  assert.ok(!inScript("n = 3 కి", "te-IN"));
+  assert.ok(!inScript("चंपारण", "te-IN"));
+  assert.ok(inScript("12.5", "hi-IN"));
+  assert.ok(!isMultilingual({ level: "lkg" }) && isMultilingual({ level: "class-10" }));
+  const need = linesToTranslate({
+    intro: "Press Play.",
+    steps: [{ narration: { en: "In 1917.", hi: "1917 में।", te: "1917లో." } }],
+    explain: "I = {V/R} A",
+  });
+  assert.deepEqual(need.sort(), ["I = {V/R} A", "Press Play."]);
 });
 
 test("the six sound cues are on disk as listed, with the CC0 licence", () => {

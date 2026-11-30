@@ -12,6 +12,7 @@
 // A template's meta: { fullscreen, styles: [css names], points: pens/hands it follows, music }
 import { MT, audioCtx } from "./kit.js";
 import { MagicAudio } from "/shared/audio-engine.js";
+import { ScreenText } from "/shared/screen-text.js";
 import { LEVELS, levelLabel } from "/shared/levels.js";
 import { startInput } from "/shared/input/pointer.js";
 import { startMusic, stopMusic } from "/shared/studio/music.js";
@@ -124,6 +125,10 @@ async function run(id) {
     (activity.steps || []).filter((s) => s.ref).map((s) => loadActivity(s.ref).catch(() => null)),
   );
   const byId = Object.fromEntries(others.filter(Boolean).map((a) => [a.id, a]));
+  // the voice language (CLAUDE.md §8): Classes 1 to Inter speak English, Hindi or Telugu
+  await MagicAudio.useActivity(activity, others.filter(Boolean));
+  // ... and the words on screen follow the same switch
+  ScreenText.watch(document.body);
   menu.classList.add("hidden");
   stage.classList.remove("hidden");
   back.classList.remove("hidden");

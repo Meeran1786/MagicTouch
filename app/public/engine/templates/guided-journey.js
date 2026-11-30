@@ -24,17 +24,12 @@
 //   goal, doneText               optional texts
 import { MT } from "../js/kit.js";
 import { ME } from "/shared/motion-engine.js";
+import { MagicAudio } from "/shared/audio-engine.js";
 import { Journey, textIn } from "/shared/journey-engine.js";
 import { mountMedia } from "../js/media.js";
 
 // Runs inside the engine page's header and instruction line (not full screen).
 export const meta = { fullscreen: false };
-
-const LANGS = [
-  { id: "en", label: "English" },
-  { id: "hi", label: "हिंदी" },
-  { id: "te", label: "తెలుగు" },
-];
 
 export default function guidedJourney(area, d, ctx) {
   const journeys = d.journeys || [];
@@ -48,22 +43,27 @@ export default function guidedJourney(area, d, ctx) {
   let transport = null;
 
   // ── the panel ──
-  let lang = "en";
-  const langs = (d.languages || ["en", "hi", "te"]).filter((l) => LANGS.some((x) => x.id === l));
-  if (langs.length > 1) {
-    const box = el("div", "", null);
-    ui.toolbar.insertBefore(box, ui.toolbar.firstChild);
-    ME.toggle(
-      box,
-      LANGS.filter((x) => langs.includes(x.id)),
-      "en",
-      function (id) {
-        lang = id;
-        player.lang(id);
-        if (player.index >= 0) showStep(cur.steps[player.index], player.index, cur.steps.length, true);
-      },
-    );
-  }
+  // the voice language is the wall's one choice (MagicAudio.voiceLang, the English | हिंदी | తెలుగు
+  // switch ME.split puts beside the speaker): the card, the narration and every spoken line follow it
+  // the journey's own { en, hi, te } words feed the screen-text layer, so every card, pin and
+  // button follows the switch too (lines that are only English come from translations.json)
+  const own = { "hi-IN": {}, "te-IN": {} };
+  (function learn(o) {
+    if (!o || typeof o !== "object") return;
+    if (typeof o.en === "string") {
+      if (typeof o.hi === "string") own["hi-IN"][o.en] = o.hi;
+      if (typeof o.te === "string") own["te-IN"][o.en] = o.te;
+    }
+    Object.values(o).forEach(learn);
+  })(d);
+  MagicAudio.addTranslations(own);
+  const shortOf = (l) => (l === "hi-IN" ? "hi" : l === "te-IN" ? "te" : "en");
+  let lang = shortOf(MagicAudio.speakingLang());
+  const offLang = MagicAudio.onVoiceLang(function () {
+    lang = shortOf(MagicAudio.speakingLang());
+    player.lang(lang);
+    if (player.index >= 0) showStep(cur.steps[player.index], player.index, cur.steps.length, true);
+  });
   const reads = ME.reads(ui.panel, [
     { id: "s", k: "Milestone" },
     { id: "v", k: " ", accent: true },
@@ -106,17 +106,15 @@ export default function guidedJourney(area, d, ctx) {
       const label = textIn(p.label, lang),
         text = textIn(p.text, lang);
       info.set({ tag: "On the map", title: textIn(p.label, "en"), body: text });
-      MT.speak({ text: [label, text].filter(Boolean).join(". "), lang: tagOf(lang) });
+      MT.speak([label, text].filter(Boolean));
       if (p.sfx) MT.theme(p.sfx);
     },
   });
 
-  function tagOf(l) {
-    return l === "hi" ? "hi-IN" : l === "te" ? "te-IN" : "en-IN";
-  }
   function subtitle(t) {
     if (!t || typeof t !== "object") return "";
-    if (lang !== "en") return t[lang] || "";
+    // in Hindi or Telugu the title itself is shown in that language, so the line under it is English
+    if (lang !== "en") return t.en || "";
     return ["hi", "te"]
       .map((k) => t[k])
       .filter(Boolean)
@@ -136,7 +134,9 @@ export default function guidedJourney(area, d, ctx) {
       title: textIn(s.title, "en"),
       html: true,
       body:
-        (sub ? '<div class="jr-sub" lang="' + (lang === "en" ? "hi" : lang) + '">' + esc(sub) + "</div>" : "") +
+        (sub
+          ? '<div class="jr-sub" data-no-translate lang="' + (lang === "en" ? "hi" : "en") + '">' + esc(sub) + "</div>"
+          : "") +
         '<p class="jr-say">' +
         esc(textIn(s.narration, lang)) +
         "</p>" +
@@ -189,7 +189,8 @@ export default function guidedJourney(area, d, ctx) {
     const b = el("button", "st-btn", extra);
     b.type = "button";
     b.style.width = "100%";
-    b.textContent = "Next: " + textIn(journeys[nx].title, "en") + " →";
+    b.textContent = "";
+    b.append("Next", ": ", textIn(journeys[nx].title, "en"), " →");
     b.addEventListener("click", () => pick(nx, true));
   }
   function showCheck(c) {
@@ -197,7 +198,7 @@ export default function guidedJourney(area, d, ctx) {
     const q = el("div", "st-goal", null);
     q.textContent = textIn(c.q, "en");
     extra.insertBefore(q, box);
-    MT.speak(textIn(c.q, "en"));
+    MT.speak(textIn(c.q, lang));
     let over = false;
     c.options.forEach(function (o, k) {
       const b = el("button", "st-opt", box);
@@ -276,7 +277,7 @@ export default function guidedJourney(area, d, ctx) {
       title: textIn(cur.title, "en"),
       html: true,
       body:
-        (subtitle(cur.title) ? '<div class="jr-sub">' + esc(subtitle(cur.title)) + "</div>" : "") +
+        (subtitle(cur.title) ? '<div class="jr-sub" data-no-translate>' + esc(subtitle(cur.title)) + "</div>" : "") +
         '<p class="jr-say">' +
         esc(textIn(cur.intro, lang) || "Press Play, or tap a step below.") +
         "</p>",
@@ -287,13 +288,15 @@ export default function guidedJourney(area, d, ctx) {
     await player.load(cur, cur.baseMap || d.baseMap);
     player.speed(speedK);
     if (autoplay) player.play();
-    else if (spoken && cur.intro) MT.speak({ text: textIn(cur.intro, lang), lang: tagOf(lang) });
+    else if (spoken && cur.intro) MT.speak(textIn(cur.intro, lang));
     spoken = true;
   }
   let spoken = false; // the engine says the activity's intro as it opens; later picks say the journey's
+  player.lang(lang);
   pick(0, false);
 
   return function () {
+    offLang();
     player.stop();
     if (media) media.stop();
   };

@@ -542,7 +542,7 @@ export default function simulate(area, d, ctx) {
             else MT.bad("Not quite. Look at what happened.");
             msg.className = "sim-explain";
             msg.innerHTML = X.fill(p.explain || "", all());
-            if (p.explain) MT.speak(msg.textContent);
+            if (p.explain) MT.speakTemplate(p.explain, (e) => X.fill("{" + e + "}", all()));
             const nx = document.createElement("button");
             nx.className = "mt-btn sim-next";
             nx.textContent =
