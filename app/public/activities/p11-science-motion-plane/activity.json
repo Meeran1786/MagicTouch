@@ -1,0 +1,229 @@
+{
+  "id": "p11-science-motion-plane",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Motion in a plane",
+  "icon": "🎯",
+  "topic": "Scalars and vectors, adding vectors, projectile motion, uniform circular motion",
+  "concept": "science.physics.motion-in-a-plane",
+  "doneText": "Chapter complete! You can split motion into its two directions.",
+  "steps": [
+    {
+      "label": "Projectile journey",
+      "ref": "c11-physics-projectile-journey"
+    },
+    {
+      "label": "Launch a projectile",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set the launch speed and angle. Watch the path, the highest point and the range.",
+        "intro": "A projectile moves at a steady speed sideways while gravity pulls it down. Its path is a parabola. Here g = 9.8 metres per second squared.",
+        "sliders": [
+          {
+            "id": "u",
+            "label": "Launch speed, u",
+            "min": 10,
+            "max": 30,
+            "step": 5,
+            "value": 20,
+            "unit": "m/s"
+          },
+          {
+            "id": "th",
+            "label": "Launch angle, θ",
+            "min": 15,
+            "max": 75,
+            "step": 5,
+            "value": 35,
+            "unit": "°"
+          }
+        ],
+        "formulas": {
+          "R": "u ^ 2 * sin(2 * th) / 9.8",
+          "H": "(u * sin(th)) ^ 2 / (2 * 9.8)",
+          "T": "2 * u * sin(th) / 9.8"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"pjgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"pjmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"pjsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"pjds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"pjah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><linearGradient id=\"pjfl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9DDE5\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><rect x=\"0\" y=\"370\" width=\"760\" height=\"60\" fill=\"url(#pjfl)\"/><line x1=\"0\" y1=\"370\" x2=\"760\" y2=\"370\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><g font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><line x1=\"214\" y1=\"370\" x2=\"214\" y2=\"380\" stroke=\"#9A8A96\" stroke-width=\"2\"/><text x=\"214\" y=\"400\">20 m</text><line x1=\"358\" y1=\"370\" x2=\"358\" y2=\"380\" stroke=\"#9A8A96\" stroke-width=\"2\"/><text x=\"358\" y=\"400\">40 m</text><line x1=\"502\" y1=\"370\" x2=\"502\" y2=\"380\" stroke=\"#9A8A96\" stroke-width=\"2\"/><text x=\"502\" y=\"400\">60 m</text><line x1=\"646\" y1=\"370\" x2=\"646\" y2=\"380\" stroke=\"#9A8A96\" stroke-width=\"2\"/><text x=\"646\" y=\"400\">80 m</text></g><line x1=\"70\" y1=\"{370 - H*7.2}\" x2=\"{70 + R*3.6}\" y2=\"{370 - H*7.2}\" stroke=\"#F3A328\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"/><line x1=\"{70 + R*3.6}\" y1=\"{370 - H*7.2}\" x2=\"{70 + R*3.6}\" y2=\"370\" stroke=\"#F3A328\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"/><text x=\"{70 + R*3.6 + 10}\" y=\"{370 - H*7.2 - 10}\" font-size=\"18\" font-weight=\"800\" fill=\"#9A6A10\">H = {H:1} m</text><path d=\"M{70 + R*0.0000} {370 - H*0.0000}L{70 + R*0.2400} {370 - H*0.9280}L{70 + R*0.4800} {370 - H*1.7920}L{70 + R*0.7200} {370 - H*2.5920}L{70 + R*0.9600} {370 - H*3.3280}L{70 + R*1.2000} {370 - H*4.0000}L{70 + R*1.4400} {370 - H*4.6080}L{70 + R*1.6800} {370 - H*5.1520}L{70 + R*1.9200} {370 - H*5.6320}L{70 + R*2.1600} {370 - H*6.0480}L{70 + R*2.4000} {370 - H*6.4000}L{70 + R*2.6400} {370 - H*6.6880}L{70 + R*2.8800} {370 - H*6.9120}L{70 + R*3.1200} {370 - H*7.0720}L{70 + R*3.3600} {370 - H*7.1680}L{70 + R*3.6000} {370 - H*7.2000}L{70 + R*3.8400} {370 - H*7.1680}L{70 + R*4.0800} {370 - H*7.0720}L{70 + R*4.3200} {370 - H*6.9120}L{70 + R*4.5600} {370 - H*6.6880}L{70 + R*4.8000} {370 - H*6.4000}L{70 + R*5.0400} {370 - H*6.0480}L{70 + R*5.2800} {370 - H*5.6320}L{70 + R*5.5200} {370 - H*5.1520}L{70 + R*5.7600} {370 - H*4.6080}L{70 + R*6.0000} {370 - H*4.0000}L{70 + R*6.2400} {370 - H*3.3280}L{70 + R*6.4800} {370 - H*2.5920}L{70 + R*6.7200} {370 - H*1.7920}L{70 + R*6.9600} {370 - H*0.9280}L{70 + R*7.2000} {370 - H*0.0000}\" fill=\"none\" stroke=\"#631654\" stroke-width=\"5\" stroke-linecap=\"round\"/><g transform=\"rotate({0 - th} 70 370)\"><rect x=\"64\" y=\"357\" width=\"48\" height=\"26\" rx=\"8\" fill=\"url(#pjmt)\" stroke=\"#5E5A68\" stroke-width=\"2.5\"/></g><circle cx=\"70\" cy=\"370\" r=\"18\" fill=\"#5E5A68\"/><line x1=\"70\" y1=\"370\" x2=\"{70 + 4.2*u*cos(th)}\" y2=\"{370 - 4.2*u*sin(th)}\" stroke=\"#E96E24\" stroke-width=\"5\" marker-end=\"url(#pjah)\"/><circle cx=\"{70 + R*7.2}\" cy=\"361\" r=\"9\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><path d=\"M{70 + R*7.2} 370 v-44 l26 9 l-26 9\" fill=\"#2FA86A\" stroke=\"#1E7A4C\" stroke-width=\"2\"/><text x=\"520\" y=\"44\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\">R = {R:1} m</text><text x=\"520\" y=\"84\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">T = {T:2} s</text><text x=\"520\" y=\"124\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">u = {u} m/s at {th}°</text></svg>",
+        "solution": {
+          "title": "Projectile formulas",
+          "lines": [
+            "Range R = u² sin 2θ ÷ g = {R:1} m",
+            "Height H = u² sin²θ ÷ 2g = {H:1} m",
+            "Time of flight T = 2u sin θ ÷ g = {T:2} s"
+          ],
+          "note": "The range is greatest at 45°. Angles that add up to 90°, such as 30° and 60°, give the same range."
+        },
+        "predict": [
+          {
+            "text": "At 20 metres per second, a ball fired at 30 degrees lands about 35 metres away. Fired at 60 degrees, it lands…",
+            "set": {
+              "u": 20,
+              "th": 30
+            },
+            "then": {
+              "th": 60
+            },
+            "options": ["about 35 m away, the same", "about 70 m away", "about 17 m away"],
+            "answer": 0,
+            "explain": "sin 60° = sin 120°, so 30° and 60° give the same range. The 60° ball goes higher and stays up longer."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Fire at the angle that gives the longest range.",
+            "inputs": [
+              {
+                "id": "th",
+                "equals": 45
+              }
+            ],
+            "say": "45 degrees! sin 2θ is largest, equal to 1, when θ is 45 degrees."
+          },
+          {
+            "text": "Land the ball 30 m away (within 1.5 m).",
+            "outputs": [
+              {
+                "id": "R",
+                "equals": 30,
+                "tol": 1.5
+              }
+            ],
+            "say": "On target! There are two angles that hit it, one high and one low."
+          },
+          {
+            "text": "Keep the ball in the air for 3 s (within 0.1 s).",
+            "outputs": [
+              {
+                "id": "T",
+                "equals": 3,
+                "tol": 0.1
+              }
+            ],
+            "say": "Three seconds! The time depends only on the upward part of the velocity."
+          }
+        ],
+        "doneText": "You can aim a projectile!"
+      }
+    },
+    {
+      "label": "Scalar or vector?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each quantity into scalar or vector.",
+        "intro": "A scalar has only a size. A vector has a size and a direction.",
+        "bins": [
+          {
+            "id": "sc",
+            "label": "🔢 Scalar"
+          },
+          {
+            "id": "vec",
+            "label": "➡️ Vector"
+          }
+        ],
+        "items": [
+          {
+            "text": "Speed",
+            "bin": "sc",
+            "say": "Speed is only how fast: a scalar."
+          },
+          {
+            "text": "Distance",
+            "bin": "sc",
+            "say": "Distance has no direction: a scalar."
+          },
+          {
+            "text": "Mass",
+            "bin": "sc",
+            "say": "Mass has no direction: a scalar."
+          },
+          {
+            "text": "Work",
+            "bin": "sc",
+            "say": "Work is force dotted with displacement, a scalar."
+          },
+          {
+            "text": "Velocity",
+            "bin": "vec",
+            "say": "Velocity is speed in a direction: a vector."
+          },
+          {
+            "text": "Displacement",
+            "bin": "vec",
+            "say": "Displacement points from start to finish: a vector."
+          },
+          {
+            "text": "Force",
+            "bin": "vec",
+            "say": "A force pushes or pulls in a direction: a vector."
+          },
+          {
+            "text": "Acceleration",
+            "bin": "vec",
+            "say": "Acceleration has a direction too: a vector."
+          }
+        ],
+        "doneText": "Scalars and vectors sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Two forces of 3 N and 4 N act at right angles. Their resultant is…",
+            "options": ["5 N", "7 N", "1 N", "12 N"],
+            "answer": 0,
+            "explain": "By Pythagoras, √(3² + 4²) = √25 = 5 newtons."
+          },
+          {
+            "q": "At the highest point of a projectile's path, its velocity is…",
+            "options": ["horizontal, u cos θ", "zero", "vertical", "u"],
+            "answer": 0,
+            "explain": "The upward part of the velocity is zero at the top, but the sideways part, u cos θ, never changes."
+          },
+          {
+            "q": "For the largest range on level ground, a ball should be thrown at…",
+            "options": ["45°", "30°", "60°", "90°"],
+            "answer": 0,
+            "explain": "The range depends on sin 2θ, which is largest at 2θ = 90°."
+          },
+          {
+            "q": "In uniform circular motion, the acceleration points…",
+            "options": ["towards the centre", "along the motion", "away from the centre", "nowhere: it is zero"],
+            "answer": 0,
+            "explain": "The speed is steady, but the direction keeps turning, so the acceleration points to the centre: v² ÷ r."
+          },
+          {
+            "type": "truefalse",
+            "q": "The horizontal velocity of a projectile stays the same if air resistance is ignored.",
+            "answer": true,
+            "explain": "Gravity acts only downwards, so nothing changes the sideways motion."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A ball dropped and a ball thrown sideways from the same height land at the same time.",
+            "reason": "Their vertical motions are the same: both start with zero vertical velocity.",
+            "answer": 0,
+            "explain": "Both are true. The vertical and horizontal motions are independent."
+          },
+          {
+            "q": "A stone on a string moves in a circle of radius 2 m at 4 m/s. Its centripetal acceleration is…",
+            "options": ["8 m/s²", "2 m/s²", "16 m/s²", "32 m/s²"],
+            "answer": 0,
+            "explain": "a = v² ÷ r = 16 ÷ 2 = 8 metres per second squared."
+          }
+        ]
+      }
+    }
+  ]
+}

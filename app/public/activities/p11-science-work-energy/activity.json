@@ -1,0 +1,284 @@
+{
+  "id": "p11-science-work-energy",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Work, energy and power",
+  "icon": "⚡",
+  "topic": "Work done by a force, kinetic and potential energy, the work–energy theorem, conservation of energy, power, collisions",
+  "concept": "science.physics.work-energy-power",
+  "doneText": "Chapter complete! You can follow energy as it changes form.",
+  "steps": [
+    {
+      "label": "Drop a ball",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the height and the mass. All the potential energy at the top becomes kinetic energy at the bottom.",
+        "intro": "With no air resistance, mechanical energy is conserved: mgh at the top equals ½mv² at the bottom. Here g = 10 metres per second squared.",
+        "sliders": [
+          {
+            "id": "h",
+            "label": "Height, h",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "value": 4,
+            "unit": "m"
+          },
+          {
+            "id": "m",
+            "label": "Mass, m",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": "kg"
+          }
+        ],
+        "formulas": {
+          "pe": "m * 10 * h",
+          "v": "sqrt(2 * 10 * h)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"wegl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"wemt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"wesh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"weds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"weah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><linearGradient id=\"wefl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9DDE5\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><rect x=\"0\" y=\"370\" width=\"760\" height=\"60\" fill=\"url(#wefl)\"/><line x1=\"0\" y1=\"370\" x2=\"760\" y2=\"370\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><rect x=\"60\" y=\"{370 - h*15}\" width=\"70\" height=\"{h*15}\" fill=\"#EDE1EA\" stroke=\"#C9B6C4\" stroke-width=\"2.5\"/><rect x=\"56\" y=\"{370 - h*15 - 8}\" width=\"150\" height=\"10\" rx=\"3\" fill=\"#9A8A96\"/><line x1=\"40\" y1=\"{370 - h*15}\" x2=\"40\" y2=\"370\" stroke=\"#631654\" stroke-width=\"3\" marker-start=\"url(#weah)\" marker-end=\"url(#weah)\"/><text x=\"34\" y=\"{370 - h*7.5}\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\" transform=\"rotate(-90 34 {370 - h*7.5})\">h = {h} m</text><circle cx=\"180\" cy=\"{370 - h*15 - 8 - (10 + m*1.2) + (h*15 + 8)*0.0000}\" r=\"{10 + m*1.2}\" fill=\"#CC3054\" opacity=\"1\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"{370 - h*15 - 8 - (10 + m*1.2) + (h*15 + 8)*0.0625}\" r=\"{10 + m*1.2}\" fill=\"#CC3054\" opacity=\"0.24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"{370 - h*15 - 8 - (10 + m*1.2) + (h*15 + 8)*0.2500}\" r=\"{10 + m*1.2}\" fill=\"#CC3054\" opacity=\"0.3\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"{370 - h*15 - 8 - (10 + m*1.2) + (h*15 + 8)*0.5625}\" r=\"{10 + m*1.2}\" fill=\"#CC3054\" opacity=\"0.36\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"{370 - h*15 - 8 - (10 + m*1.2) + (h*15 + 8)*1.0000}\" r=\"{10 + m*1.2}\" fill=\"#CC3054\" opacity=\"0.42\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"215\" y=\"{370 - h*15 - 14}\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\">{m} kg</text><text x=\"180\" y=\"404\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">equal time steps</text><g transform=\"translate(320 0)\"><rect x=\"0\" y=\"{370 - pe*0.13}\" width=\"80\" height=\"{pe*0.13}\" rx=\"6\" fill=\"#F3A328\" filter=\"url(#weds)\"/><rect x=\"120\" y=\"{370 - pe*0.13}\" width=\"80\" height=\"{pe*0.13}\" rx=\"6\" fill=\"#2FA86A\" filter=\"url(#weds)\"/><text x=\"40\" y=\"400\" font-size=\"18\" font-weight=\"800\" fill=\"#9A6A10\" text-anchor=\"middle\">PE at top</text><text x=\"160\" y=\"400\" font-size=\"18\" font-weight=\"800\" fill=\"#1E7A4C\" text-anchor=\"middle\">KE at bottom</text><text x=\"100\" y=\"{370 - pe*0.13 - 14}\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{pe} J</text></g><text x=\"560\" y=\"60\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">v at the bottom</text><text x=\"560\" y=\"102\" font-size=\"34\" font-weight=\"800\" fill=\"#2FA86A\">{v:1} m/s</text><text x=\"560\" y=\"144\" font-size=\"22\" font-weight=\"800\" fill=\"#9A6A10\">mgh = {pe} J</text><text x=\"560\" y=\"186\" font-size=\"22\" font-weight=\"800\" fill=\"#1E7A4C\">½mv² = {pe} J</text></svg>",
+        "solution": {
+          "title": "Conservation of energy",
+          "lines": [
+            "PE at the top = mgh = {m} × 10 × {h} = {pe} J",
+            "KE at the bottom = ½mv² = {pe} J",
+            "v = √(2gh) = √(2 × 10 × {h}) = {v:2} m/s"
+          ],
+          "note": "The mass cancels out of mgh = ½mv², so every body dropped from the same height lands at the same speed."
+        },
+        "predict": [
+          {
+            "text": "A 2 kilogram ball dropped from 20 metres lands at 20 metres per second. A 10 kilogram ball dropped from 20 metres lands at…",
+            "set": {
+              "h": 20,
+              "m": 2
+            },
+            "then": {
+              "m": 10
+            },
+            "options": ["20 m/s, the same", "100 m/s", "4 m/s"],
+            "answer": 0,
+            "explain": "v = √(2gh) does not depend on the mass. The heavier ball has more energy, but also more mass to move."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the ball land at 10 m/s.",
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 10,
+                "tol": 0.01
+              }
+            ],
+            "say": "From 5 metres, v = √100 = 10 metres per second."
+          },
+          {
+            "text": "Store 300 J of potential energy at the top.",
+            "outputs": [
+              {
+                "id": "pe",
+                "equals": 300
+              }
+            ],
+            "say": "300 joules: mass times 10 times height is 300."
+          },
+          {
+            "text": "Make the ball land at 20 m/s.",
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 20,
+                "tol": 0.01
+              }
+            ],
+            "say": "Twice the speed needs four times the height: 20 metres."
+          }
+        ],
+        "doneText": "Energy is never lost, only changed!"
+      }
+    },
+    {
+      "label": "Sign of the work",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each example into positive, negative or zero work, done by the force named.",
+        "intro": "Work = F d cos θ. It is positive when the force helps the motion, negative when it opposes it, and zero when it is at right angles.",
+        "bins": [
+          {
+            "id": "pos",
+            "label": "➕ Positive"
+          },
+          {
+            "id": "neg",
+            "label": "➖ Negative"
+          },
+          {
+            "id": "zero",
+            "label": "0️⃣ Zero"
+          }
+        ],
+        "items": [
+          {
+            "text": "Your hand lifting a bag upwards",
+            "bin": "pos",
+            "say": "The force and the motion are both upwards: positive work."
+          },
+          {
+            "text": "Gravity on a falling ball",
+            "bin": "pos",
+            "say": "Gravity pulls down, and the ball moves down: positive work."
+          },
+          {
+            "text": "Friction on a sliding box",
+            "bin": "neg",
+            "say": "Friction acts against the motion: negative work."
+          },
+          {
+            "text": "Gravity on a ball thrown upwards, as it rises",
+            "bin": "neg",
+            "say": "Gravity pulls down while the ball goes up: negative work."
+          },
+          {
+            "text": "Brakes on a moving car",
+            "bin": "neg",
+            "say": "The braking force opposes the motion: negative work."
+          },
+          {
+            "text": "Pushing a wall that does not move",
+            "bin": "zero",
+            "say": "No displacement means no work, however tired you get."
+          },
+          {
+            "text": "Gravity on a satellite in a circular orbit",
+            "bin": "zero",
+            "say": "The pull is at right angles to the motion: zero work."
+          },
+          {
+            "text": "Your upward hold on a bag carried along a flat road",
+            "bin": "zero",
+            "say": "The force is up, the motion is sideways: zero work."
+          }
+        ],
+        "doneText": "You can tell the sign of work!"
+      }
+    },
+    {
+      "label": "Energy ideas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its meaning.",
+        "intro": "Energy is the ability to do work. Power is how fast the work is done.",
+        "pairs": [
+          [
+            {
+              "text": "Kinetic energy"
+            },
+            {
+              "text": "½mv², energy of motion"
+            },
+            "Kinetic energy is half the mass times the speed squared."
+          ],
+          [
+            {
+              "text": "Potential energy"
+            },
+            {
+              "text": "mgh, energy of position"
+            },
+            "Gravitational potential energy near the ground is mass times g times height."
+          ],
+          [
+            {
+              "text": "Work–energy theorem"
+            },
+            {
+              "text": "Net work done = change in kinetic energy"
+            },
+            "The net work done on a body equals the change in its kinetic energy."
+          ],
+          [
+            {
+              "text": "Power"
+            },
+            {
+              "text": "Work done ÷ time taken"
+            },
+            "Power is the rate of doing work, measured in watts."
+          ],
+          [
+            {
+              "text": "Elastic collision"
+            },
+            {
+              "text": "Both momentum and kinetic energy are conserved"
+            },
+            "In an elastic collision, kinetic energy is conserved as well as momentum."
+          ]
+        ],
+        "doneText": "Energy ideas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A force of 10 N moves a box 5 m along its direction. The work done is…",
+            "options": ["50 J", "2 J", "15 J", "0 J"],
+            "answer": 0,
+            "explain": "W = F × d = 10 × 5 = 50 joules."
+          },
+          {
+            "q": "If the speed of a car doubles, its kinetic energy becomes…",
+            "options": ["four times", "twice", "half", "the same"],
+            "answer": 0,
+            "explain": "KE depends on v², so doubling v makes it 2² = 4 times."
+          },
+          {
+            "q": "A 60 kg student climbs 5 m of stairs in 10 s. The power used is (g = 10 m/s²)…",
+            "options": ["300 W", "3000 W", "30 W", "600 W"],
+            "answer": 0,
+            "explain": "Work = mgh = 60 × 10 × 5 = 3000 joules. Power = 3000 ÷ 10 = 300 watts."
+          },
+          {
+            "q": "1 kilowatt hour is equal to…",
+            "options": ["3.6 × 10⁶ J", "1000 J", "3600 J", "3.6 × 10³ W"],
+            "answer": 0,
+            "explain": "1000 watts for 3600 seconds is 3,600,000 joules."
+          },
+          {
+            "type": "truefalse",
+            "q": "In an inelastic collision, momentum is still conserved.",
+            "answer": true,
+            "explain": "Momentum is conserved in every collision. Only the kinetic energy is partly lost, as heat and sound."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The work done by gravity around a closed path is zero.",
+            "reason": "Gravity is a conservative force.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. For a conservative force, the work depends only on the start and end points."
+          },
+          {
+            "q": "A spring of constant 200 N/m is stretched by 0.1 m. The energy stored in it is…",
+            "options": ["1 J", "20 J", "10 J", "2 J"],
+            "answer": 0,
+            "explain": "Energy = ½kx² = ½ × 200 × 0.01 = 1 joule."
+          }
+        ]
+      }
+    }
+  ]
+}

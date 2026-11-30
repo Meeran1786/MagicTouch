@@ -1,0 +1,280 @@
+{
+  "id": "p11-science-gravitation",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Gravitation",
+  "icon": "🪐",
+  "topic": "Kepler's laws, the universal law of gravitation, g and how it changes, potential energy, escape speed, satellites",
+  "concept": "science.physics.gravitation",
+  "doneText": "Chapter complete! You can weigh a planet's pull and launch a rocket away from it.",
+  "steps": [
+    {
+      "label": "Kepler's laws",
+      "activity": {
+        "template": "explore",
+        "instruction": "Tap each glowing circle to see how planets move round the Sun.",
+        "intro": "Kepler found three laws from careful observations. Newton's law of gravitation explains all three.",
+        "scene": "<svg viewBox=\"0 0 600 440\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"obgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"obmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"obsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"obds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"obah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker><radialGradient id=\"obsn\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#FFF4C2\"/><stop offset=\".6\" stop-color=\"#F3A328\"/><stop offset=\"1\" stop-color=\"#E96E24\"/></radialGradient></defs><rect width=\"600\" height=\"440\" fill=\"#FFFDF7\"/><ellipse cx=\"300\" cy=\"210\" rx=\"250\" ry=\"160\" fill=\"none\" stroke=\"#631654\" stroke-width=\"3\"/><path d=\"M494 210 L520 110 A 250 160 0 0 1 543 250 z\" fill=\"#F3A328\" fill-opacity=\".35\" stroke=\"#9A6A10\" stroke-width=\"2\"/><path d=\"M494 210 L170 347 A 250 160 0 0 1 110 316 z\" fill=\"#F3A328\" fill-opacity=\".35\" stroke=\"#9A6A10\" stroke-width=\"2\"/><circle cx=\"494\" cy=\"210\" r=\"30\" fill=\"url(#obsn)\"/><circle cx=\"106\" cy=\"210\" r=\"5\" fill=\"#9A8A96\"/><text x=\"106\" y=\"196\" font-size=\"15\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">empty focus</text><circle cx=\"550\" cy=\"210\" r=\"12\" fill=\"#3F8FCB\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"210\" r=\"12\" fill=\"#3F8FCB\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><line x1=\"550\" y1=\"200\" x2=\"550\" y2=\"130\" stroke=\"#2FA86A\" stroke-width=\"6\" marker-end=\"url(#obah)\"/><line x1=\"50\" y1=\"220\" x2=\"50\" y2=\"255\" stroke=\"#2FA86A\" stroke-width=\"6\" marker-end=\"url(#obah)\"/><g font-size=\"17\" font-weight=\"800\"><text x=\"550\" y=\"262\" fill=\"#631654\" text-anchor=\"middle\">perihelion</text><text x=\"20\" y=\"290\" fill=\"#631654\">aphelion</text></g><text x=\"300\" y=\"420\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">T² ∝ a³</text></svg>",
+        "look": "diagram",
+        "hotspots": [
+          {
+            "x": 82,
+            "y": 48,
+            "label": "Law of orbits",
+            "text": "Every planet moves in an ellipse, with the Sun at one focus. The other focus is empty."
+          },
+          {
+            "x": 23,
+            "y": 75,
+            "label": "Law of areas",
+            "text": "The line from the Sun to a planet sweeps out equal areas in equal times. The two shaded areas take the same time."
+          },
+          {
+            "x": 92,
+            "y": 34,
+            "label": "Fastest near the Sun",
+            "text": "So a planet moves fastest at perihelion, nearest the Sun, and slowest at aphelion, farthest away."
+          },
+          {
+            "x": 50,
+            "y": 92,
+            "label": "Law of periods",
+            "text": "The square of the time for one orbit is proportional to the cube of the orbit's size: T² ∝ a³. Outer planets take far longer."
+          },
+          {
+            "x": 8,
+            "y": 54,
+            "label": "Aphelion",
+            "text": "At aphelion the planet is farthest from the Sun. Its angular momentum is the same, so it moves more slowly."
+          }
+        ],
+        "doneText": "Kepler's three laws, explained by gravity!"
+      }
+    },
+    {
+      "label": "Build a planet",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the planet's mass and radius, in Earth units. Watch g, your weight and the escape speed.",
+        "intro": "On the surface, g = GM ÷ R². The escape speed is √(2GM ÷ R). On Earth these are 9.8 metres per second squared and 11.2 kilometres per second.",
+        "sliders": [
+          {
+            "id": "M",
+            "label": "Mass of the planet, M",
+            "min": 0.5,
+            "max": 5,
+            "step": 0.5,
+            "value": 1,
+            "unit": "Earths"
+          },
+          {
+            "id": "R",
+            "label": "Radius of the planet, R",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.5,
+            "value": 1,
+            "unit": "Earths"
+          }
+        ],
+        "formulas": {
+          "g": "9.8 * M / R ^ 2",
+          "ve": "11.2 * sqrt(M / R)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gvgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"gvmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"gvsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"gvds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"gvah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker><radialGradient id=\"gvpl\" cx=\".35\" cy=\".35\" r=\".75\"><stop offset=\"0\" stop-color=\"#9FD3F2\"/><stop offset=\".55\" stop-color=\"#3F8FCB\"/><stop offset=\"1\" stop-color=\"#1F4E86\"/></radialGradient><radialGradient id=\"gvsk\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#F7F1F5\"/><stop offset=\"1\" stop-color=\"#FFFFFF\"/></radialGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><circle cx=\"230\" cy=\"240\" r=\"200\" fill=\"url(#gvsk)\"/><circle cx=\"230\" cy=\"240\" r=\"{R*58}\" fill=\"url(#gvpl)\" stroke=\"#1F4E86\" stroke-width=\"2\" filter=\"url(#gvds)\"/><circle cx=\"230\" cy=\"240\" r=\"58\" fill=\"none\" stroke=\"#631654\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><text x=\"20\" y=\"30\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">dashed circle: Earth's size</text><g transform=\"translate(230 {240 - R*58})\"><circle cx=\"0\" cy=\"-34\" r=\"7\" fill=\"#3D0E37\"/><path d=\"M0 -27 v16 M-8 -22 h16 M0 -11 l-6 11 M0 -11 l6 11\" stroke=\"#3D0E37\" stroke-width=\"3.5\" stroke-linecap=\"round\" fill=\"none\"/><line x1=\"24\" y1=\"-36\" x2=\"24\" y2=\"{-36 + min(100, 12*sqrt(g))}\" stroke=\"#CC3054\" stroke-width=\"6\" marker-end=\"url(#gvah)\"/><text x=\"36\" y=\"-6\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\">weight</text></g><line x1=\"{230 - R*41}\" y1=\"{240 - R*41}\" x2=\"{230 - R*41 - min(140, ve*4)*0.7071}\" y2=\"{240 - R*41 - min(140, ve*4)*0.7071}\" stroke=\"#E96E24\" stroke-width=\"6\" marker-end=\"url(#gvah)\"/><text x=\"480\" y=\"60\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">M = {M} Earths</text><text x=\"480\" y=\"104\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">R = {R} Earths</text><text x=\"480\" y=\"148\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\">g = {g:2} m/s²</text><text x=\"480\" y=\"192\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">Escape speed</text><text x=\"480\" y=\"236\" font-size=\"30\" font-weight=\"800\" fill=\"#E96E24\">{ve:1} km/s</text><text x=\"480\" y=\"280\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">60 kg weighs {60*g:0} N</text></svg>",
+        "solution": {
+          "title": "Surface gravity and escape speed",
+          "lines": [
+            "g = 9.8 × M ÷ R² = 9.8 × {M} ÷ {R*R} = {g:2} m/s²",
+            "Escape speed = 11.2 × √(M ÷ R) = {ve:1} km/s",
+            "Weight of 60 kg = 60 × {g:2} = {60*g:0} N"
+          ],
+          "note": "Your mass is the same on every planet. Your weight, m g, changes with the planet."
+        },
+        "predict": [
+          {
+            "text": "Suppose the Earth swelled to twice its radius, with the same mass. The value of g on its surface would become…",
+            "set": {
+              "M": 1,
+              "R": 1
+            },
+            "then": {
+              "R": 2
+            },
+            "options": ["a quarter: about 2.45 m/s²", "half: 4.9 m/s²", "double: 19.6 m/s²"],
+            "answer": 0,
+            "explain": "g depends on 1 ÷ R². Twice the radius gives 1 ÷ 4 of the pull."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the mass 4 Earths, but keep g = 9.8 m/s².",
+            "inputs": [
+              {
+                "id": "M",
+                "equals": 4
+              }
+            ],
+            "outputs": [
+              {
+                "id": "g",
+                "equals": 9.8,
+                "tol": 0.01
+              }
+            ],
+            "say": "Four times the mass at twice the radius: the pull is the same as on Earth."
+          },
+          {
+            "text": "Make the radius 3 Earths and the escape speed 11.2 km/s.",
+            "inputs": [
+              {
+                "id": "R",
+                "equals": 3
+              }
+            ],
+            "outputs": [
+              {
+                "id": "ve",
+                "equals": 11.2,
+                "tol": 0.01
+              }
+            ],
+            "say": "The escape speed depends on M ÷ R, so 3 Earths of mass at 3 Earths of radius matches Earth."
+          },
+          {
+            "text": "Make a 60 kg student weigh a quarter of what they do on Earth.",
+            "outputs": [
+              {
+                "id": "g",
+                "equals": 2.45,
+                "tol": 0.01
+              }
+            ],
+            "say": "147 newtons, a quarter of 588. Jumping would be easy there!"
+          }
+        ],
+        "doneText": "You built a planet's gravity!"
+      }
+    },
+    {
+      "label": "Satellites and orbits",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its fact.",
+        "intro": "A satellite is always falling towards the Earth, but it moves sideways fast enough to keep missing it.",
+        "pairs": [
+          [
+            {
+              "text": "Geostationary satellite"
+            },
+            {
+              "text": "Orbits above the equator once in 24 hours"
+            },
+            "A geostationary satellite goes round once a day, so it stays above one place."
+          ],
+          [
+            {
+              "text": "Polar satellite"
+            },
+            {
+              "text": "Passes over the poles, scanning the whole Earth"
+            },
+            "A polar satellite sees a new strip of the Earth on every orbit."
+          ],
+          [
+            {
+              "text": "Escape speed from Earth"
+            },
+            {
+              "text": "About 11.2 km/s"
+            },
+            "From the Earth's surface, the escape speed is about 11.2 kilometres per second."
+          ],
+          [
+            {
+              "text": "Orbital speed near the surface"
+            },
+            {
+              "text": "About 7.9 km/s"
+            },
+            "Just above the ground, a satellite would need about 7.9 kilometres per second."
+          ],
+          [
+            {
+              "text": "Weightlessness in orbit"
+            },
+            {
+              "text": "Astronauts and their craft fall together"
+            },
+            "Astronauts feel weightless because they fall freely with their spacecraft."
+          ]
+        ],
+        "doneText": "Satellite facts matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "If the distance between two masses is doubled, the gravitational force between them becomes…",
+            "options": ["one quarter", "half", "double", "four times"],
+            "answer": 0,
+            "explain": "F ∝ 1 ÷ r², so twice the distance gives 1 ÷ 4 of the force."
+          },
+          {
+            "q": "The value of g at the centre of the Earth is…",
+            "options": ["zero", "9.8 m/s²", "twice 9.8 m/s²", "infinite"],
+            "answer": 0,
+            "explain": "Going down, g falls as g(1 − d ÷ R). At the centre, d = R, so g = 0."
+          },
+          {
+            "q": "The escape speed from a planet does not depend on…",
+            "options": [
+              "the mass of the body being launched",
+              "the planet's mass",
+              "the planet's radius",
+              "the value of G"
+            ],
+            "answer": 0,
+            "explain": "Escape speed is √(2GM ÷ R). The launched body's mass cancels out."
+          },
+          {
+            "q": "A planet is 4 times as far from the Sun as the Earth. Its year is…",
+            "options": ["8 Earth years", "4 Earth years", "16 Earth years", "2 Earth years"],
+            "answer": 0,
+            "explain": "T² ∝ a³, so T² = 4³ = 64 and T = 8 years."
+          },
+          {
+            "type": "truefalse",
+            "q": "Your mass on the Moon is one-sixth of your mass on the Earth.",
+            "answer": false,
+            "explain": "Mass does not change. It is your weight that is about one-sixth on the Moon."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A satellite in orbit needs no fuel to keep moving.",
+            "reason": "Gravity does no work on a satellite in a circular orbit.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. The pull is always at right angles to the motion, so the speed stays the same."
+          },
+          {
+            "q": "The value of G, the universal gravitational constant, is about…",
+            "options": ["6.67 × 10⁻¹¹ N m²/kg²", "9.8 m/s²", "6.67 × 10¹¹ N m²/kg²", "3 × 10⁸ m/s"],
+            "answer": 0,
+            "explain": "G is tiny, which is why gravity between everyday objects is too weak to notice."
+          }
+        ]
+      }
+    }
+  ]
+}

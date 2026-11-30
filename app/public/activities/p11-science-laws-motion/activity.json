@@ -1,0 +1,307 @@
+{
+  "id": "p11-science-laws-motion",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Laws of motion",
+  "icon": "🧱",
+  "topic": "Inertia, Newton's three laws, momentum and impulse, conservation of momentum, friction",
+  "concept": "science.physics.laws-of-motion",
+  "doneText": "Chapter complete! You can explain motion with forces.",
+  "steps": [
+    {
+      "label": "Push a block",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the push and the mass of the block. Friction holds it back until the push wins.",
+        "intro": "Newton's second law: the net force equals mass times acceleration. Friction opposes the push, up to a limit.",
+        "sliders": [
+          {
+            "id": "F",
+            "label": "Push, F",
+            "min": 0,
+            "max": 60,
+            "step": 5,
+            "value": 10,
+            "unit": "N"
+          },
+          {
+            "id": "m",
+            "label": "Mass of the block, m",
+            "min": 2,
+            "max": 20,
+            "step": 2,
+            "value": 4,
+            "unit": "kg"
+          }
+        ],
+        "formulas": {
+          "fr": "min(F, 2 * m)",
+          "net": "max(0, F - 2 * m)",
+          "a": "max(0, F - 2 * m) / m"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"lmgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"lmmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"lmsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"lmds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"lmah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker><linearGradient id=\"lmbx\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E2A35E\"/><stop offset=\"1\" stop-color=\"#B9772F\"/></linearGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><linearGradient id=\"lmfl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9DDE5\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><rect x=\"0\" y=\"300\" width=\"760\" height=\"60\" fill=\"url(#lmfl)\"/><line x1=\"0\" y1=\"300\" x2=\"760\" y2=\"300\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><g stroke=\"#D6C6D1\" stroke-width=\"2\"><line x1=\"0\" y1=\"304\" x2=\"-18\" y2=\"322\"/><line x1=\"42\" y1=\"304\" x2=\"24\" y2=\"322\"/><line x1=\"84\" y1=\"304\" x2=\"66\" y2=\"322\"/><line x1=\"126\" y1=\"304\" x2=\"108\" y2=\"322\"/><line x1=\"168\" y1=\"304\" x2=\"150\" y2=\"322\"/><line x1=\"210\" y1=\"304\" x2=\"192\" y2=\"322\"/><line x1=\"252\" y1=\"304\" x2=\"234\" y2=\"322\"/><line x1=\"294\" y1=\"304\" x2=\"276\" y2=\"322\"/><line x1=\"336\" y1=\"304\" x2=\"318\" y2=\"322\"/><line x1=\"378\" y1=\"304\" x2=\"360\" y2=\"322\"/><line x1=\"420\" y1=\"304\" x2=\"402\" y2=\"322\"/><line x1=\"462\" y1=\"304\" x2=\"444\" y2=\"322\"/><line x1=\"504\" y1=\"304\" x2=\"486\" y2=\"322\"/><line x1=\"546\" y1=\"304\" x2=\"528\" y2=\"322\"/><line x1=\"588\" y1=\"304\" x2=\"570\" y2=\"322\"/><line x1=\"630\" y1=\"304\" x2=\"612\" y2=\"322\"/><line x1=\"672\" y1=\"304\" x2=\"654\" y2=\"322\"/><line x1=\"714\" y1=\"304\" x2=\"696\" y2=\"322\"/><line x1=\"756\" y1=\"304\" x2=\"738\" y2=\"322\"/></g><ellipse cx=\"380\" cy=\"304\" rx=\"{40 + m*4}\" ry=\"7\" fill=\"url(#lmsh)\"/><rect x=\"{380 - 40 - m*4}\" y=\"{300 - 50 - m*5}\" width=\"{80 + m*8}\" height=\"{50 + m*5}\" rx=\"8\" fill=\"url(#lmbx)\" stroke=\"#7A4A18\" stroke-width=\"3\" filter=\"url(#lmds)\"/><text x=\"380\" y=\"{300 - 18 - m*2.5}\" font-size=\"24\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">{m} kg</text><line x1=\"{380 - 46 - m*4 - F*3}\" y1=\"{300 - 25 - m*2.5}\" x2=\"{380 - 46 - m*4}\" y2=\"{300 - 25 - m*2.5}\" stroke=\"#E96E24\" stroke-width=\"7\" marker-end=\"url(#lmah)\" opacity=\"{min(1, F)}\"/><text x=\"{380 - 52 - m*4}\" y=\"{300 - 42 - m*2.5}\" font-size=\"20\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"end\" opacity=\"{min(1, F)}\">F = {F} N</text><line x1=\"{380 + m*0}\" y1=\"334\" x2=\"{380 - fr*3}\" y2=\"334\" stroke=\"#CC3054\" stroke-width=\"6\" marker-end=\"url(#lmah)\" opacity=\"{min(1, fr)}\"/><text x=\"{392}\" y=\"340\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\">friction {fr} N</text><line x1=\"380\" y1=\"{300 - 70 - m*5}\" x2=\"{380 + a*45}\" y2=\"{300 - 70 - m*5}\" stroke=\"#2FA86A\" stroke-width=\"6\" marker-end=\"url(#lmah)\" opacity=\"{min(1, a*3)}\"/><text x=\"366\" y=\"{300 - 63 - m*5}\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"end\" opacity=\"{min(1, a*3)}\">a</text><text x=\"30\" y=\"44\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">Net force = {net} N</text><text x=\"30\" y=\"88\" font-size=\"30\" font-weight=\"800\" fill=\"#2FA86A\">a = {a:2} m/s²</text><text x=\"760\" y=\"400\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">μ = 0.2, g = 10 m/s²: friction can reach 0.2 × m × 10 = {2*m} N</text></svg>",
+        "solution": {
+          "title": "F = ma with friction",
+          "lines": [
+            "Limiting friction = μmg = 0.2 × {m} × 10 = {2*m} N",
+            "Net force = {F} − {fr} = {net} N",
+            "a = net force ÷ m = {net} ÷ {m} = {a:2} m/s²"
+          ],
+          "note": "Until the push beats limiting friction, static friction matches the push and the block stays still."
+        },
+        "predict": [
+          {
+            "text": "A 10 kilogram block pushed with 30 newtons speeds up at 1 metre per second squared. Double the push to 60 newtons, and the acceleration becomes…",
+            "set": {
+              "F": 30,
+              "m": 10
+            },
+            "then": {
+              "F": 60
+            },
+            "options": ["4 m/s², more than double", "2 m/s², double", "1 m/s², the same"],
+            "answer": 0,
+            "explain": "Friction stays 20 newtons, so the net force goes from 10 to 40 newtons: four times as much."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a 10 kg block accelerate at 1 m/s².",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 10
+              }
+            ],
+            "outputs": [
+              {
+                "id": "a",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "30 newtons: 20 to beat friction and 10 to accelerate it."
+          },
+          {
+            "text": "Now make a 20 kg block accelerate at 1 m/s².",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 20
+              }
+            ],
+            "outputs": [
+              {
+                "id": "a",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "Twice the mass needs twice the net force, and friction doubles too."
+          },
+          {
+            "text": "Push a 10 kg block with 15 N. Does it move?",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 10
+              },
+              {
+                "id": "F",
+                "equals": 15
+              }
+            ],
+            "outputs": [
+              {
+                "id": "a",
+                "equals": 0
+              }
+            ],
+            "say": "It stays still! Static friction matches the 15 newton push."
+          }
+        ],
+        "doneText": "Net force makes acceleration!"
+      }
+    },
+    {
+      "label": "Which law?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each example onto the law of motion it shows best.",
+        "intro": "First law: inertia. Second law: force changes momentum. Third law: forces come in equal and opposite pairs.",
+        "bins": [
+          {
+            "id": "one",
+            "label": "1️⃣ First law"
+          },
+          {
+            "id": "two",
+            "label": "2️⃣ Second law"
+          },
+          {
+            "id": "three",
+            "label": "3️⃣ Third law"
+          }
+        ],
+        "items": [
+          {
+            "text": "Passengers lurch forward when a bus brakes",
+            "bin": "one",
+            "say": "Their bodies keep moving forward: inertia of motion."
+          },
+          {
+            "text": "Dust falls out of a carpet when it is beaten",
+            "bin": "one",
+            "say": "The carpet moves, but the dust stays at rest: inertia."
+          },
+          {
+            "text": "A cricketer pulls the hands back while catching",
+            "bin": "two",
+            "say": "A longer time to stop the ball means a smaller force for the same change in momentum."
+          },
+          {
+            "text": "A loaded cart needs a bigger push to speed up",
+            "bin": "two",
+            "say": "More mass needs more force for the same acceleration."
+          },
+          {
+            "text": "A rocket pushes gas down and rises",
+            "bin": "three",
+            "say": "The gas pushes back on the rocket, upwards."
+          },
+          {
+            "text": "A gun recoils when it fires",
+            "bin": "three",
+            "say": "The bullet is pushed forward, so the gun is pushed back."
+          },
+          {
+            "text": "A swimmer pushes the water back",
+            "bin": "three",
+            "say": "The water pushes the swimmer forward."
+          }
+        ],
+        "doneText": "You know Newton's three laws!"
+      }
+    },
+    {
+      "label": "Key ideas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its meaning.",
+        "intro": "Momentum is mass times velocity. Forces change it.",
+        "pairs": [
+          [
+            {
+              "text": "Inertia"
+            },
+            {
+              "text": "A body resists any change in its motion"
+            },
+            "Inertia is the resistance to a change in motion. Mass measures it."
+          ],
+          [
+            {
+              "text": "Momentum"
+            },
+            {
+              "text": "Mass × velocity"
+            },
+            "Momentum is mass times velocity."
+          ],
+          [
+            {
+              "text": "Impulse"
+            },
+            {
+              "text": "Force × time = change in momentum"
+            },
+            "Impulse is force times time, and it equals the change in momentum."
+          ],
+          [
+            {
+              "text": "Conservation of momentum"
+            },
+            {
+              "text": "Total momentum stays the same if no outside force acts"
+            },
+            "With no outside force, the total momentum never changes."
+          ],
+          [
+            {
+              "text": "Static friction"
+            },
+            {
+              "text": "Grows to match a push, up to a limit"
+            },
+            "Static friction adjusts itself, up to the limiting friction."
+          ]
+        ],
+        "doneText": "Ideas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A net force of 20 N acts on a 4 kg mass. Its acceleration is…",
+            "options": ["5 m/s²", "80 m/s²", "0.2 m/s²", "24 m/s²"],
+            "answer": 0,
+            "explain": "a = F ÷ m = 20 ÷ 4 = 5 metres per second squared."
+          },
+          {
+            "q": "A 2 kg ball moving at 3 m/s has a momentum of…",
+            "options": ["6 kg m/s", "1.5 kg m/s", "9 kg m/s", "5 kg m/s"],
+            "answer": 0,
+            "explain": "p = mv = 2 × 3 = 6 kilogram metres per second."
+          },
+          {
+            "q": "A 50 g bullet leaves a 5 kg gun at 100 m/s. The gun recoils at…",
+            "options": ["1 m/s", "10 m/s", "0.1 m/s", "100 m/s"],
+            "answer": 0,
+            "explain": "Total momentum stays zero: 0.05 × 100 = 5 × v, so v = 1 metre per second."
+          },
+          {
+            "q": "Action and reaction forces never cancel because…",
+            "options": [
+              "they act on different bodies",
+              "they are unequal",
+              "they act at different times",
+              "one of them is friction"
+            ],
+            "answer": 0,
+            "explain": "The two forces of a third-law pair act on two different bodies, so they cannot cancel each other."
+          },
+          {
+            "type": "truefalse",
+            "q": "A body moving at a constant velocity has no net force on it.",
+            "answer": true,
+            "explain": "By the first law, no net force means no change in velocity."
+          },
+          {
+            "type": "assertion",
+            "assertion": "It is easier to pull a lawn roller than to push it.",
+            "reason": "Pulling at an angle lifts a little, so the normal force and friction become smaller.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. Pushing at an angle presses the roller down."
+          },
+          {
+            "q": "The coefficient of static friction between a block and the floor is 0.5. The least horizontal force to move a 10 kg block (g = 10 m/s²) is…",
+            "options": ["50 N", "5 N", "100 N", "20 N"],
+            "answer": 0,
+            "explain": "Limiting friction = μmg = 0.5 × 10 × 10 = 50 newtons."
+          }
+        ]
+      }
+    }
+  ]
+}
