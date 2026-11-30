@@ -17,8 +17,19 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUB = path.join(APP, "public");
-const { linesOf, linesToTranslate, normalize, clipId, inScript, fixedParts, isMultilingual, VOICES, LANGS, trKey } =
-  await import(pathToFileURL(path.join(PUB, "shared", "voice-key.js")).href);
+const {
+  linesOf,
+  linesToTranslate,
+  normalize,
+  clipId,
+  inScript,
+  fixedParts,
+  isMultilingual,
+  VOICES,
+  LANGS,
+  SECOND_LANGS,
+  trKey,
+} = await import(pathToFileURL(path.join(PUB, "shared", "voice-key.js")).href);
 
 const argv = process.argv.slice(2);
 const arg = (n) => {
@@ -27,6 +38,9 @@ const arg = (n) => {
 };
 const CHECK = argv.includes("--check") || argv.includes("--strict");
 const STRICT = argv.includes("--strict");
+// Urdu (added 2026-11-30) is being written chapter by chapter: a missing Urdu line is counted and
+// listed (--todo … --lang ur-IN), not an error, until every activity has it. Then add it here.
+const REQUIRED = ["hi-IN", "te-IN"];
 const read = (f, d) => {
   try {
     return JSON.parse(fs.readFileSync(f, "utf8"));
@@ -69,8 +83,8 @@ for (const id of fs.readdirSync(actDir).sort()) {
   const tr = read(path.join(actDir, id, "translations.json"), {});
   const need = multi ? linesToTranslate(a) : [];
   row.toTranslate = need.length;
-  row.missingTr = { "hi-IN": [], "te-IN": [] };
-  for (const l of ["hi-IN", "te-IN"])
+  row.missingTr = Object.fromEntries(SECOND_LANGS.map((l) => [l, []]));
+  for (const l of SECOND_LANGS)
     for (const t of need) {
       const v = (tr[l] || {})[trKey(t)];
       if (!v) row.missingTr[l].push(t);
@@ -79,13 +93,13 @@ for (const id of fs.readdirSync(actDir).sort()) {
         errors.push(`${id}: translations.json ${l} not in pure script: "${normalize(v).slice(0, 80)}"`);
       }
     }
-  for (const l of ["hi-IN", "te-IN"])
+  for (const l of REQUIRED)
     if (row.missingTr[l].length) errors.push(`${id}: ${row.missingTr[l].length} lines without ${l} translation`);
   // 4. clips in the locked voice
   const lines = [];
   for (const l of linesOf(a)) lines.push(l);
   if (multi)
-    for (const l of ["hi-IN", "te-IN"])
+    for (const l of SECOND_LANGS)
       for (const v of Object.values(tr[l] || {})) spoken(normalize(v)).forEach((t) => lines.push({ text: t, lang: l }));
   row.clips = {};
   for (const L of LANGS) row.clips[L] = { lines: 0, missing: 0 };
@@ -96,7 +110,7 @@ for (const id of fs.readdirSync(actDir).sort()) {
   rows.push(row);
 }
 // the phrases' translations
-for (const l of ["hi-IN", "te-IN"]) {
+for (const l of SECOND_LANGS) {
   const t = (phrases.translations || {})[l] || {};
   for (const p of phrases["en-IN"] || [])
     if (/\p{L}{2}/u.test(p) && !t[trKey(p)]) errors.push(`phrases.json: no ${l} translation for "${p}"`);
@@ -104,7 +118,7 @@ for (const l of ["hi-IN", "te-IN"]) {
 }
 
 let missClips = 0;
-const tot = { "en-IN": [0, 0], "hi-IN": [0, 0], "te-IN": [0, 0] };
+const tot = Object.fromEntries(LANGS.map((l) => [l, [0, 0]]));
 for (const r of rows)
   for (const L of LANGS) {
     tot[L][0] += r.clips[L].lines;
@@ -113,8 +127,10 @@ for (const r of rows)
   }
 console.log(`Voice audit: ${rows.length} activities, locked voices ${LANGS.map((l) => VOICES[l]).join(", ")}.`);
 for (const L of LANGS) console.log(`  ${L}: ${tot[L][0]} lines, ${tot[L][1]} without a clip in the locked voice`);
-const trMiss = rows.reduce((n, r) => n + r.missingTr["hi-IN"].length + r.missingTr["te-IN"].length, 0);
+const trMiss = rows.reduce((n, r) => n + REQUIRED.reduce((k, l) => k + r.missingTr[l].length, 0), 0);
+const urMiss = rows.reduce((n, r) => n + r.missingTr["ur-IN"].length, 0);
 console.log(`  Hindi/Telugu translations missing: ${trMiss}. Problems: ${errors.length}.`);
+console.log(`  Urdu translations still to write: ${urMiss} lines (not yet required).`);
 errors.slice(0, 40).forEach((e) => console.log("  ✗ " + e));
 if (errors.length > 40) console.log(`  … and ${errors.length - 40} more`);
 
@@ -132,7 +148,8 @@ if (arg("--report")) {
 if (arg("--todo")) {
   fs.mkdirSync(arg("--todo"), { recursive: true });
   for (const r of rows) {
-    const miss = [...new Set([...r.missingTr["hi-IN"], ...r.missingTr["te-IN"]])];
+    const langs = arg("--lang") ? [arg("--lang")] : REQUIRED;
+    const miss = [...new Set(langs.flatMap((l) => r.missingTr[l] || []))];
     if (miss.length) fs.writeFileSync(path.join(arg("--todo"), r.id + ".json"), JSON.stringify(miss, null, 1));
   }
 }

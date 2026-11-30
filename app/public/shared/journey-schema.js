@@ -18,7 +18,7 @@ export const KINDS = [
   "point",
   "star",
 ];
-const LANG_KEYS = ["en", "hi", "te"];
+const LANG_KEYS = ["en", "hi", "te", "ur"]; // ur (Urdu) optional
 
 /** Width ÷ height of a base map: `aspect`, else from its geo box (equirectangular, cos of mid latitude). */
 export function aspectOf(baseMap) {
@@ -136,7 +136,7 @@ export function problems(a) {
       });
       if (s.narration && typeof s.narration === "object")
         Object.keys(s.narration).forEach((k) => {
-          if (!LANG_KEYS.includes(k)) out.push(ws + ': narration language "' + k + '" is not en, hi or te');
+          if (!LANG_KEYS.includes(k)) out.push(ws + ': narration language "' + k + '" is not en, hi, te or ur');
         });
     });
     if (j.check) {

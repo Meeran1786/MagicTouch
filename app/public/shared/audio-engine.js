@@ -71,6 +71,7 @@ import {
   isMultilingual,
   teachesEnglish,
   pictureWord,
+  SECOND_LANGS,
 } from "/shared/voice-key.js";
 import { synthTheme, renderTheme } from "/shared/theme-synth.js";
 import { UI_TEXT } from "/shared/ui-text.js";
@@ -373,7 +374,7 @@ function setTranslations(table, display = {}) {
 }
 /** Adds lines to the open activity's table: { "hi-IN": { en: hi }, "te-IN": { en: te } }. */
 function addTranslations(table) {
-  for (const l of ["hi-IN", "te-IN"])
+  for (const l of SECOND_LANGS)
     for (const [k, v] of Object.entries((table && table[l]) || {})) {
       actTr[l] = actTr[l] || {};
       if (v) actTr[l][trKey(k)] = v;
@@ -471,8 +472,8 @@ async function useActivity(activity, others = []) {
           .map((x) => trKey(x.text)),
       )
     : null;
-  const table = { "hi-IN": {}, "te-IN": {} };
-  const display = { "hi-IN": {}, "te-IN": {} };
+  const table = Object.fromEntries(SECOND_LANGS.map((l) => [l, {}]));
+  const display = Object.fromEntries(SECOND_LANGS.map((l) => [l, {}]));
   for (const a of [...others, activity]) {
     if (!a || !/^[a-z0-9][a-z0-9-]*$/.test(a.id || "")) continue;
     const t = await fetch(`/activities/${a.id}/translations.json`, { cache: "no-cache" })
@@ -702,7 +703,7 @@ const PREFERRED = {
   "en-IN": /heera|neerja|veena|isha|kajal|sangeeta/i,
   "hi-IN": /kalpana|swara|lekha|kiyara/i,
   "te-IN": /shruti|chitra|geeta/i,
-  "ur-IN": /gul|uzma/i,
+  "ur-IN": /gul|uzma|zara/i,
 };
 const MALE = /ravi|prabhat|rishi|hemant|madhur|mohan|asad|salman|\bmale\b/i;
 let voices = [];
@@ -1128,7 +1129,7 @@ export const MagicAudio = {
   stop,
   /** The locked Google voice of each language: { "en-IN": "en-IN-Chirp3-HD-Kore", … }. */
   VOICES,
-  /** The teacher's chosen voice language ("en-IN" | "hi-IN" | "te-IN"). */
+  /** The teacher's chosen voice language ("en-IN" | "hi-IN" | "te-IN" | "ur-IN"). */
   voiceLang: () => chosenLang,
   setVoiceLang,
   onVoiceLang(fn) {

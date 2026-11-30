@@ -47,17 +47,18 @@ export default function guidedJourney(area, d, ctx) {
   // switch ME.split puts beside the speaker): the card, the narration and every spoken line follow it
   // the journey's own { en, hi, te } words feed the screen-text layer, so every card, pin and
   // button follows the switch too (lines that are only English come from translations.json)
-  const own = { "hi-IN": {}, "te-IN": {} };
+  const own = { "hi-IN": {}, "te-IN": {}, "ur-IN": {} };
   (function learn(o) {
     if (!o || typeof o !== "object") return;
     if (typeof o.en === "string") {
       if (typeof o.hi === "string") own["hi-IN"][o.en] = o.hi;
       if (typeof o.te === "string") own["te-IN"][o.en] = o.te;
+      if (typeof o.ur === "string") own["ur-IN"][o.en] = o.ur;
     }
     Object.values(o).forEach(learn);
   })(d);
   MagicAudio.addTranslations(own);
-  const shortOf = (l) => (l === "hi-IN" ? "hi" : l === "te-IN" ? "te" : "en");
+  const shortOf = (l) => (l === "hi-IN" ? "hi" : l === "te-IN" ? "te" : l === "ur-IN" ? "ur" : "en");
   let lang = shortOf(MagicAudio.speakingLang());
   const offLang = MagicAudio.onVoiceLang(function () {
     lang = shortOf(MagicAudio.speakingLang());
@@ -115,7 +116,7 @@ export default function guidedJourney(area, d, ctx) {
     if (!t || typeof t !== "object") return "";
     // in Hindi or Telugu the title itself is shown in that language, so the line under it is English
     if (lang !== "en") return t.en || "";
-    return ["hi", "te"]
+    return ["hi", "te", "ur"]
       .map((k) => t[k])
       .filter(Boolean)
       .join("  ·  ");

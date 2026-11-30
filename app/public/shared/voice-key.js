@@ -7,7 +7,9 @@
 //   file: /assets/voice/en-IN/yes-the-apple-1x0k9q2m3a.mp3
 
 /** The voice languages MagicTouch ships. */
-export const LANGS = ["en-IN", "hi-IN", "te-IN"];
+export const LANGS = ["en-IN", "hi-IN", "te-IN", "ur-IN"];
+/** The languages an English line is translated into (activity translations.json, phrases, ui-text). */
+export const SECOND_LANGS = ["hi-IN", "te-IN", "ur-IN"];
 
 /**
  * The ONE locked Google Cloud TTS voice of each language (CLAUDE.md §8, Single-Voice Consistency
@@ -20,6 +22,8 @@ export const VOICES = Object.freeze({
   "en-IN": "en-IN-Chirp3-HD-Kore",
   "hi-IN": "hi-IN-Chirp3-HD-Achernar",
   "te-IN": "te-IN-Chirp3-HD-Callirrhoe",
+  // Urdu (Meeran, 2026-11-30): the same warm voice character as our Hindi narrator
+  "ur-IN": "ur-IN-Chirp3-HD-Achernar",
 });
 
 /** Levels that teach English words and letters: their voice stays English (no language switch). */
@@ -54,6 +58,7 @@ export function pictureWord(text) {
 
 const DEVA = /[\u0900-\u0963\u0966-\u097F]/; // Devanagari letters (the danda । ॥ is shared punctuation)
 const TELU = /[\u0C00-\u0C7F]/;
+const ARAB = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/; // Urdu (Arabic script)
 /**
  * Whether a line is written purely in the script of its language: Hindi in Devanagari, Telugu in
  * Telugu script, with no Latin letters (formulas are written out: "वी बराबर आई आर"). Digits,
@@ -64,9 +69,10 @@ export function inScript(text, lang) {
   const t = normalize(text).replace(/\{[^}]*\}/g, " ");
   const l = langCode(lang);
   if (!/\p{L}/u.test(t.replace(/[\u0964\u0965]/g, ""))) return true;
-  if (l === "hi-IN") return DEVA.test(t) && !TELU.test(t) && !/[A-Za-z]/.test(t);
-  if (l === "te-IN") return TELU.test(t) && !DEVA.test(t) && !/[A-Za-z]/.test(t);
-  return !DEVA.test(t) && !TELU.test(t);
+  if (l === "hi-IN") return DEVA.test(t) && !TELU.test(t) && !ARAB.test(t) && !/[A-Za-z]/.test(t);
+  if (l === "te-IN") return TELU.test(t) && !DEVA.test(t) && !ARAB.test(t) && !/[A-Za-z]/.test(t);
+  if (l === "ur-IN") return ARAB.test(t) && !DEVA.test(t) && !TELU.test(t) && !/[A-Za-z]/.test(t);
+  return !DEVA.test(t) && !TELU.test(t) && !ARAB.test(t);
 }
 
 /** The key of a line in a translation table (activity translations.json, phrases.json). */
@@ -90,12 +96,14 @@ export function langCode(lang) {
   const l = String(lang || "").toLowerCase();
   if (/^(hi|hindi)/.test(l)) return "hi-IN";
   if (/^(te|telugu)/.test(l)) return "te-IN";
+  if (/^(ur|urdu)/.test(l)) return "ur-IN";
   return "en-IN";
 }
 
 /** The language a line is written in, from its script; falls back to the given language. */
 export function langOf(text, fallback) {
   if (/[ఀ-౿]/.test(text)) return "te-IN";
+  if (/[\u0600-\u06FF]/.test(text)) return "ur-IN";
   if (/[ऀ-ॿ]/.test(text)) return "hi-IN";
   return langCode(fallback);
 }
