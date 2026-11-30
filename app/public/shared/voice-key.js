@@ -109,6 +109,84 @@ export function textHash(text) {
 }
 
 /**
+ * English letter names in IPA (Indian English: "zed"). A lone letter sent to text-to-speech is
+ * often read as a word ("A" as the article "uh", or "am"/"aim"), so the voice generator asks Google
+ * for the letter's name with a custom pronunciation. Used for the A … Z clips of spell().
+ */
+export const LETTER_IPA = Object.freeze({
+  A: "eɪ",
+  B: "biː",
+  C: "siː",
+  D: "diː",
+  E: "iː",
+  F: "ɛf",
+  G: "dʒiː",
+  H: "eɪtʃ",
+  I: "aɪ",
+  J: "dʒeɪ",
+  K: "keɪ",
+  L: "ɛl",
+  M: "ɛm",
+  N: "ɛn",
+  O: "oʊ",
+  P: "piː",
+  Q: "kjuː",
+  R: "ɑːr",
+  S: "ɛs",
+  T: "tiː",
+  U: "juː",
+  V: "viː",
+  W: "ˈdʌbəl juː",
+  X: "ɛks",
+  Y: "waɪ",
+  Z: "zɛd",
+});
+
+/** The letter names spelled out, sent instead when Google refuses a letter's custom pronunciation. */
+export const LETTER_SAY = Object.freeze({
+  A: "Ay",
+  B: "Bee",
+  C: "See",
+  D: "Dee",
+  E: "Ee",
+  F: "Eff",
+  G: "Gee",
+  H: "Aitch",
+  I: "Eye",
+  J: "Jay",
+  K: "Kay",
+  L: "Ell",
+  M: "Em",
+  N: "En",
+  O: "Oh",
+  P: "Pee",
+  Q: "Cue",
+  R: "Ar",
+  S: "Ess",
+  T: "Tee",
+  U: "You",
+  V: "Vee",
+  W: "Double you",
+  X: "Ex",
+  Y: "Why",
+  Z: "Zed",
+});
+
+/** The IPA a line must be said with (a lone English letter), or null for an ordinary line. */
+export function pronunciationOf(text, lang) {
+  const t = normalize(text).replace(/[.!?]+$/, "");
+  return langCode(lang) === "en-IN" && /^[A-Za-z]$/.test(t) ? LETTER_IPA[t.toUpperCase()] : null;
+}
+
+/** A short hash of a clip's audio bytes (the voice generator stores it; the wall adds it to the URL). */
+export function audioHash(bytes) {
+  let s = "";
+  const step = Math.max(1, Math.floor(bytes.length / 4096));
+  for (let i = 0; i < bytes.length; i += step) s += String.fromCharCode(bytes[i]);
+  return cyrb53(s + ":" + bytes.length).toString(36);
+}
+
+/**
  * The clip id of a line: a readable English slug (when there is one) plus a hash of the
  * line. Case does not matter ("Apple" and "apple" share a clip); punctuation does.
  */

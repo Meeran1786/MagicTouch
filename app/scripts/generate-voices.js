@@ -55,8 +55,22 @@ const USAGE = path.join(APP, "data", "tts-usage.json");
 const ENDPOINT = process.env.TTS_ENDPOINT || "https://texttospeech.googleapis.com/v1/text:synthesize";
 
 const { isSilent } = await import(pathToFileURL(path.join(APP, "scripts", "mp3-voice-check.js")).href);
-const { linesOf, normalize, clipId, textHash, langCode, langOf, LANGS, VOICES, inScript, fixedParts, isMultilingual } =
-  await import(pathToFileURL(path.join(PUB, "shared", "voice-key.js")).href);
+const {
+  linesOf,
+  normalize,
+  clipId,
+  textHash,
+  langCode,
+  langOf,
+  LANGS,
+  VOICES,
+  inScript,
+  fixedParts,
+  isMultilingual,
+  pronunciationOf,
+  audioHash,
+  LETTER_SAY,
+} = await import(pathToFileURL(path.join(PUB, "shared", "voice-key.js")).href);
 
 // ── options and settings ────────────────────────────────────────────────
 const argv = process.argv.slice(2);
@@ -227,10 +241,13 @@ for (const w of wanted.values()) {
   // a clip that is not in the language's locked voice (an old voice, a recording, a file of unknown
   // voice) is made again in the locked voice: one narrator per language, everywhere
   const oldVoice = !known || known.v !== voiceFor(w.lang);
+  // a lone letter must be said by its name (custom pronunciation): an older clip without it is made again
+  const ipa = pronunciationOf(w.text, w.lang);
+  const oldSay = !!ipa && (!known || known.p !== ipa);
   // a clip that came back silent (Google sometimes does this for one letter or a short word) is made again
   const silent = fs.existsSync(file) && isSilent(fs.readFileSync(file));
   if (silent) silentOnDisk.push(w);
-  if (!FORCE && !FORCE_LANGS.has(w.lang) && fs.existsSync(file) && same && !silent && !oldVoice) {
+  if (!FORCE && !FORCE_LANGS.has(w.lang) && fs.existsSync(file) && same && !silent && !oldVoice && !oldSay) {
     skipped++;
     skippedChars += w.text.length;
     continue;
@@ -327,8 +344,13 @@ if (!PAID && usedThisMonth + batchChars > MONTHLY) {
 
 // ── Google Cloud Text-to-Speech ─────────────────────────────────────────
 const { requestBody } = await import(pathToFileURL(path.join(APP, "scripts", "tts-voice.js")).href);
+// Google sometimes refuses a letter's custom pronunciation ("invalid phrase: D"): that letter is then
+// asked for by its spelled-out name ("Dee") instead
+const noIpa = new Set();
 async function synthesize(w, text = w.text) {
-  const body = requestBody(voiceFor(w.lang), w.lang, text, RATE);
+  const ipa = noIpa.has(w.id) ? null : pronunciationOf(w.text, w.lang);
+  if (noIpa.has(w.id)) text = text.replace(/[A-Za-z]/, (ch) => LETTER_SAY[ch.toUpperCase()] || ch);
+  const body = requestBody(voiceFor(w.lang), w.lang, text, RATE, ipa);
   for (let attempt = 0; ; attempt++) {
     let r;
     try {
@@ -352,6 +374,10 @@ async function synthesize(w, text = w.text) {
       return Buffer.from(j.audioContent, "base64");
     }
     const msg = (await r.text()).slice(0, 300);
+    if (r.status === 400 && ipa && /custom pronunciation/i.test(msg)) {
+      noIpa.add(w.id);
+      return synthesize(w, text);
+    }
     if ((r.status === 429 || r.status >= 500) && attempt < 4) {
       await new Promise((res) => setTimeout(res, 1000 * 2 ** attempt));
       continue;
@@ -389,7 +415,14 @@ async function worker() {
       }
       fs.mkdirSync(path.join(VOICE_DIR, w.lang), { recursive: true });
       fs.writeFileSync(path.join(VOICE_DIR, w.lang, w.id + ".mp3"), mp3);
-      manifest.clips[w.lang][w.id] = { t: w.text, h: textHash(w.text), v: voiceFor(w.lang) };
+      const ipa = pronunciationOf(w.text, w.lang);
+      manifest.clips[w.lang][w.id] = {
+        t: w.text,
+        h: textHash(w.text),
+        v: voiceFor(w.lang),
+        a: audioHash(mp3),
+        ...(ipa ? { p: ipa } : {}),
+      };
       manifest.voices[w.lang] = voiceFor(w.lang);
       made++;
       if (made % 25 === 0) {

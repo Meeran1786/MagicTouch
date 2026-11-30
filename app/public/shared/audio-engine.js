@@ -220,8 +220,11 @@ function buffer(url, keep = VOICE_CACHE, after = null) {
   while (buffers.size > keep) buffers.delete(buffers.keys().next().value);
   return p;
 }
-function clipUrl(lang, id) {
-  return VOICE_ROOT + lang + "/" + id + ".mp3";
+// a clip's URL carries its audio hash (or text hash and voice), so a clip made again under the same
+// name (a new voice, a letter said by its name) is fetched fresh, never played from the browser cache
+function clipUrl(lang, id, c) {
+  const ver = c ? c.a || [c.h, c.v].filter(Boolean).join("-") : "";
+  return VOICE_ROOT + lang + "/" + id + ".mp3" + (ver ? "?v=" + encodeURIComponent(ver) : "");
 }
 
 // A voice clip, ready to play: null when the clip is silent (text-to-speech services sometimes
@@ -760,7 +763,7 @@ function speakSequence(items, opt = {}) {
       const id = (own && safeId(it.clipId) && t[safeId(it.clipId)] && safeId(it.clipId)) || keyOf(it.text, lang);
       let clip = Promise.resolve(null);
       if (it.src) clip = buffer(it.src).catch(() => null);
-      else if (it.text && t[id]) clip = voiceClip(clipUrl(lang, id)).catch(() => null);
+      else if (it.text && t[id]) clip = voiceClip(clipUrl(lang, id, t[id])).catch(() => null);
       return { it, lang, clip };
     });
     const gap = (opt.gap == null ? ITEM_GAP_MS : opt.gap) / 1000;
@@ -827,7 +830,7 @@ async function preload(lines, lang) {
     const r = route({ text, lang: own }, null);
     if (!r.text) continue;
     const id = keyOf(r.text, r.lang);
-    if (table[r.lang] && table[r.lang][id]) voiceClip(clipUrl(r.lang, id)).catch(() => {});
+    if (table[r.lang] && table[r.lang][id]) voiceClip(clipUrl(r.lang, id, table[r.lang][id])).catch(() => {});
   }
 }
 
