@@ -58,7 +58,7 @@ test("one locked voice per language (Single-Voice Consistency Rule)", async () =
 });
 
 test("Hindi and Telugu lines must be pure script", async () => {
-  const { inScript, linesToTranslate, isMultilingual } = await import(
+  const { inScript, linesToTranslate, isMultilingual, teachesEnglish } = await import(
     pathToFileURL(path.join(PUB, "shared/voice-key.js")).href
   );
   assert.ok(inScript("बिंदु पी 13 सेंटीमीटर दूर है।", "hi-IN"));
@@ -67,7 +67,10 @@ test("Hindi and Telugu lines must be pure script", async () => {
   assert.ok(!inScript("n = 3 కి", "te-IN"));
   assert.ok(!inScript("चंपारण", "te-IN"));
   assert.ok(inScript("12.5", "hi-IN"));
-  assert.ok(!isMultilingual({ level: "lkg" }) && isMultilingual({ level: "class-10" }));
+  // every level has the switch; Nursery to UKG keep the English words they teach
+  assert.ok(isMultilingual({ level: "lkg" }) && isMultilingual({ level: "class-10" }));
+  assert.ok(teachesEnglish({ level: "lkg" }) && !teachesEnglish({ level: "class-10" }));
+  assert.deepEqual(linesToTranslate({ level: "nursery", items: [{ word: "Apple", say: "A for Apple" }] }), []);
   const need = linesToTranslate({
     intro: "Press Play.",
     steps: [{ narration: { en: "In 1917.", hi: "1917 में।", te: "1917లో." } }],

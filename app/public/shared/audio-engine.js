@@ -69,6 +69,7 @@ import {
   inScript,
   trKey,
   isMultilingual,
+  teachesEnglish,
 } from "/shared/voice-key.js";
 import { synthTheme, renderTheme } from "/shared/theme-synth.js";
 import { UI_TEXT } from "/shared/ui-text.js";
@@ -220,8 +221,11 @@ function buffer(url, keep = VOICE_CACHE, after = null) {
   while (buffers.size > keep) buffers.delete(buffers.keys().next().value);
   return p;
 }
-function clipUrl(lang, id) {
-  return VOICE_ROOT + lang + "/" + id + ".mp3";
+// a clip's URL carries its audio hash (or text hash and voice), so a clip made again under the same
+// name (a new voice, a letter said by its name) is fetched fresh, never played from the browser cache
+function clipUrl(lang, id, c) {
+  const ver = c ? c.a || [c.h, c.v].filter(Boolean).join("-") : "";
+  return VOICE_ROOT + lang + "/" + id + ".mp3" + (ver ? "?v=" + encodeURIComponent(ver) : "");
 }
 
 // A voice clip, ready to play: null when the clip is silent (text-to-speech services sometimes
@@ -345,6 +349,7 @@ function setVoiceLang(l) {
 // translations: the open activity's own (translations.json) over the phrases' shared ones
 let multi = false;
 let actTr = {};
+let taught = null; // Nursery to UKG: the English words being taught (said and shown in English)
 let dispTr = {}; // screen-only labels (translations.json "display"): shown, never spoken
 let phraseTr = {};
 let phrasesP = null;
@@ -418,7 +423,7 @@ function displayText(text, lang = speakingLang(), depth = 0) {
   const l = langCode(lang);
   if (l === "en-IN" || !multi) return null;
   const k = trKey(text);
-  if (!k || inScript(k, l) || formulaOnly(k)) return null;
+  if (!k || inScript(k, l) || formulaOnly(k) || (taught && taught.has(k))) return null;
   const hit =
     (actTr[l] && actTr[l][k]) ||
     (dispTr[l] && dispTr[l][k]) ||
@@ -443,6 +448,13 @@ function displayText(text, lang = speakingLang(), depth = 0) {
  */
 async function useActivity(activity, others = []) {
   if (!isMultilingual(activity)) return setTranslations(null);
+  taught = teachesEnglish(activity)
+    ? new Set(
+        linesOf(activity)
+          .filter((x) => x.lang === "en-IN")
+          .map((x) => trKey(x.text)),
+      )
+    : null;
   const table = { "hi-IN": {}, "te-IN": {} };
   const display = { "hi-IN": {}, "te-IN": {} };
   for (const a of [...others, activity]) {
@@ -477,7 +489,11 @@ function route(it, optLang) {
   // a line already written in Hindi or Telugu is said in its own language, unless asked otherwise
   const lang = asked || (own !== "en-IN" ? own : speakingLang());
   if (it.src || !it.text) return { lang, text: it.text };
-  return { lang, text: translate(it.text, lang) };
+  const said = translate(it.text, lang);
+  // Nursery to UKG: a word being taught ("Apple", "A") stays English in Hindi or Telugu mode
+  if (taught && lang !== "en-IN" && (!said || taught.has(trKey(it.text))))
+    return { lang: "en-IN", text: trKey(it.text) };
+  return { lang, text: said };
 }
 /** Splits a number into parts that have clips: "12.5" → ["12", "point", "5"], "-3" → ["minus", "3"]. */
 function numberParts(v) {
@@ -760,7 +776,7 @@ function speakSequence(items, opt = {}) {
       const id = (own && safeId(it.clipId) && t[safeId(it.clipId)] && safeId(it.clipId)) || keyOf(it.text, lang);
       let clip = Promise.resolve(null);
       if (it.src) clip = buffer(it.src).catch(() => null);
-      else if (it.text && t[id]) clip = voiceClip(clipUrl(lang, id)).catch(() => null);
+      else if (it.text && t[id]) clip = voiceClip(clipUrl(lang, id, t[id])).catch(() => null);
       return { it, lang, clip };
     });
     const gap = (opt.gap == null ? ITEM_GAP_MS : opt.gap) / 1000;
@@ -827,7 +843,7 @@ async function preload(lines, lang) {
     const r = route({ text, lang: own }, null);
     if (!r.text) continue;
     const id = keyOf(r.text, r.lang);
-    if (table[r.lang] && table[r.lang][id]) voiceClip(clipUrl(r.lang, id)).catch(() => {});
+    if (table[r.lang] && table[r.lang][id]) voiceClip(clipUrl(r.lang, id, table[r.lang][id])).catch(() => {});
   }
 }
 

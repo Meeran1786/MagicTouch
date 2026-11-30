@@ -19,9 +19,15 @@ export function parseVoice(voice) {
 }
 
 /** The JSON body for texttospeech.googleapis.com/v1/text:synthesize. */
-export function requestBody(voice, lang, text, rate) {
+export function requestBody(voice, lang, text, rate, ipa = null) {
   const v = parseVoice(voice);
   const input = { text };
+  // a lone letter is said by its name ("A" as "ay", not "uh"): a custom IPA pronunciation
+  const phrase = ipa && text.replace(/^"|[.!?"]+$/g, "");
+  if (ipa && phrase)
+    input.customPronunciations = {
+      pronunciations: [{ phrase, phoneticEncoding: "PHONETIC_ENCODING_IPA", pronunciation: ipa }],
+    };
   const sel = { languageCode: lang, name: v.name };
   if (v.model) {
     sel.modelName = v.model;

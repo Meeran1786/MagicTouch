@@ -26,8 +26,17 @@ export const VOICES = Object.freeze({
 export const ENGLISH_ONLY_LEVELS = ["nursery", "prekg", "lkg", "ukg"];
 
 /** Whether an activity speaks in the teacher's chosen language (English, Hindi or Telugu). */
+/**
+ * Every activity follows the English | हिंदी | తెలుగు switch (Meeran, 2026-11-30: Nursery to UKG
+ * too). Nursery to UKG teach English: there only the instructions, buttons and praise change
+ * language, and the English letters and words being taught stay English (see teachesEnglish).
+ */
 export function isMultilingual(activity) {
-  return !!activity && !ENGLISH_ONLY_LEVELS.includes(String(activity.level || "").toLowerCase());
+  return !!activity;
+}
+/** Nursery to UKG: the activity's own words (Apple, A for Apple, Lion) are English being taught. */
+export function teachesEnglish(activity) {
+  return !!activity && ENGLISH_ONLY_LEVELS.includes(String(activity.level || "").toLowerCase());
 }
 
 const DEVA = /[\u0900-\u0963\u0966-\u097F]/; // Devanagari letters (the danda । ॥ is shared punctuation)
@@ -106,6 +115,84 @@ function cyrb53(str, seed = 0) {
 /** A short hash of the spoken text, so a changed line is noticed. */
 export function textHash(text) {
   return cyrb53(normalize(text)).toString(36);
+}
+
+/**
+ * English letter names in IPA (Indian English: "zed"). A lone letter sent to text-to-speech is
+ * often read as a word ("A" as the article "uh", or "am"/"aim"), so the voice generator asks Google
+ * for the letter's name with a custom pronunciation. Used for the A … Z clips of spell().
+ */
+export const LETTER_IPA = Object.freeze({
+  A: "eɪ",
+  B: "biː",
+  C: "siː",
+  D: "diː",
+  E: "iː",
+  F: "ɛf",
+  G: "dʒiː",
+  H: "eɪtʃ",
+  I: "aɪ",
+  J: "dʒeɪ",
+  K: "keɪ",
+  L: "ɛl",
+  M: "ɛm",
+  N: "ɛn",
+  O: "oʊ",
+  P: "piː",
+  Q: "kjuː",
+  R: "ɑːr",
+  S: "ɛs",
+  T: "tiː",
+  U: "juː",
+  V: "viː",
+  W: "ˈdʌbəl juː",
+  X: "ɛks",
+  Y: "waɪ",
+  Z: "zɛd",
+});
+
+/** The letter names spelled out, sent instead when Google refuses a letter's custom pronunciation. */
+export const LETTER_SAY = Object.freeze({
+  A: "Ay",
+  B: "Bee",
+  C: "See",
+  D: "Dee",
+  E: "Ee",
+  F: "Eff",
+  G: "Gee",
+  H: "Aitch",
+  I: "Eye",
+  J: "Jay",
+  K: "Kay",
+  L: "Ell",
+  M: "Em",
+  N: "En",
+  O: "Oh",
+  P: "Pee",
+  Q: "Cue",
+  R: "Ar",
+  S: "Ess",
+  T: "Tee",
+  U: "You",
+  V: "Vee",
+  W: "Double you",
+  X: "Ex",
+  Y: "Why",
+  Z: "Zed",
+});
+
+/** The IPA a line must be said with (a lone English letter), or null for an ordinary line. */
+export function pronunciationOf(text, lang) {
+  const t = normalize(text).replace(/[.!?]+$/, "");
+  return langCode(lang) === "en-IN" && /^[A-Za-z]$/.test(t) ? LETTER_IPA[t.toUpperCase()] : null;
+}
+
+/** A short hash of a clip's audio bytes (the voice generator stores it; the wall adds it to the URL). */
+export function audioHash(bytes) {
+  let s = "";
+  const step = Math.max(1, Math.floor(bytes.length / 4096));
+  for (let i = 0; i < bytes.length; i += step) s += String.fromCharCode(bytes[i]);
+  return cyrb53(s + ":" + bytes.length).toString(36);
 }
 
 /**
@@ -190,6 +277,9 @@ export function linesOf(activity, opt = {}) {
  * (journey narration and titles) and lines with {placeholders} as whole templates.
  */
 export function linesToTranslate(activity) {
+  // Nursery to UKG: every line of the activity is the English being taught; their instructions and
+  // praise come from the templates (phrases.json, ui-text.js), which are translated there
+  if (teachesEnglish(activity)) return [];
   const own = new Set();
   (function walk(o) {
     if (Array.isArray(o)) return o.forEach(walk);
