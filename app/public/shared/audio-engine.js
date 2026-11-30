@@ -672,11 +672,14 @@ async function playOne(buf, my, onStart, gap) {
 
 // the best installed voice for a language: offline voices first (a classroom has no internet),
 // then natural/neural ones, then the online Google voices when the internet is there
+// our narrators are warm female voices, so the stand-in voice is female too where the computer has one
 const PREFERRED = {
-  "en-IN": /heera|ravi|neerja|prabhat|veena|rishi|isha|kajal/i,
-  "hi-IN": /kalpana|hemant|swara|madhur|lekha|kiyara/i,
-  "te-IN": /shruti|mohan|chitra|geeta/i,
+  "en-IN": /heera|neerja|veena|isha|kajal|sangeeta/i,
+  "hi-IN": /kalpana|swara|lekha|kiyara/i,
+  "te-IN": /shruti|chitra|geeta/i,
+  "ur-IN": /gul|uzma/i,
 };
+const MALE = /ravi|prabhat|rishi|hemant|madhur|mohan|asad|salman|\bmale\b/i;
 let voices = [];
 function loadVoices() {
   voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
@@ -699,6 +702,7 @@ function bestVoice(lang) {
     if (v.localService) s += 20;
     if (/natural|neural|enhanced|premium/i.test(v.name)) s += 15;
     if (PREFERRED[lang] && PREFERRED[lang].test(v.name)) s += 10;
+    if (MALE.test(v.name)) s -= 25;
     if (!v.localService && navigator.onLine === false) s -= 60;
     else if (/google/i.test(v.name)) s += 5;
     if (s > top) {
