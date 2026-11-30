@@ -273,7 +273,7 @@ export function linesOf(activity, opt = {}) {
   function walk(o, lang) {
     if (Array.isArray(o)) return o.forEach((v) => walk(v, lang));
     if (!o || typeof o !== "object") return;
-    const here = /^[a-z]{2}(-[A-Z]{2})?$|^(english|hindi|telugu)$/i.test(o.code || o.lang || "")
+    const here = /^[a-z]{2}(-[A-Z]{2})?$|^(english|hindi|telugu|urdu)$/i.test(o.code || o.lang || "")
       ? langCode(o.code || o.lang)
       : lang;
     for (const [k, v] of Object.entries(o)) {
