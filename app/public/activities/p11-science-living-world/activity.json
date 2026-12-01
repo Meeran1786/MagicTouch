@@ -1,0 +1,283 @@
+{
+  "id": "p11-science-living-world",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "The living world",
+  "icon": "🌍",
+  "topic": "What is living, diversity in the living world, taxonomic categories (species to kingdom), binomial nomenclature and taxonomic aids",
+  "concept": "science.biology.living-world",
+  "doneText": "Chapter complete! You can place an organism on the taxonomic ladder.",
+  "steps": [
+    {
+      "label": "Taxonomic ladder",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Pick an organism and a rank. Watch the group it belongs to at that rank.",
+        "intro": "Every organism sits on a ladder of ranks: species, genus, family, order, class, phylum and kingdom. The higher the rank, the more kinds of organisms share the group.",
+        "sliders": [
+          {
+            "id": "o",
+            "label": "Organism",
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "r",
+            "label": "Rank",
+            "min": 1,
+            "max": 7,
+            "step": 1,
+            "value": 7,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "org": "o",
+          "rank": "r"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"lwgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"lwmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"lwsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"lwds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"28\" y=\"30\" width=\"500\" height=\"312\" rx=\"14\" fill=\"#FBF7FA\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"34\" y=\"{344 - r*42}\" width=\"488\" height=\"40\" rx=\"10\" fill=\"#F3A328\" fill-opacity=\".35\" stroke=\"#F3A328\" stroke-width=\"2\"/><text x=\"44\" y=\"330\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Species</text><text data-no-translate=\"\" x=\"262\" y=\"330\" font-size=\"21\" font-weight=\"800\" font-style=\"italic\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 1))}\">Homo sapiens</text><text data-no-translate=\"\" x=\"262\" y=\"330\" font-size=\"21\" font-weight=\"800\" font-style=\"italic\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 2))}\">Musca domestica</text><text data-no-translate=\"\" x=\"262\" y=\"330\" font-size=\"21\" font-weight=\"800\" font-style=\"italic\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 3))}\">Mangifera indica</text><text data-no-translate=\"\" x=\"262\" y=\"330\" font-size=\"21\" font-weight=\"800\" font-style=\"italic\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 4))}\">Triticum aestivum</text><text x=\"44\" y=\"288\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Genus</text><text data-no-translate=\"\" x=\"262\" y=\"288\" font-size=\"21\" font-weight=\"800\" font-style=\"italic\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 1))}\">Homo</text><text data-no-translate=\"\" x=\"262\" y=\"288\" font-size=\"21\" font-weight=\"800\" font-style=\"italic\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 2))}\">Musca</text><text data-no-translate=\"\" x=\"262\" y=\"288\" font-size=\"21\" font-weight=\"800\" font-style=\"italic\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 3))}\">Mangifera</text><text data-no-translate=\"\" x=\"262\" y=\"288\" font-size=\"21\" font-weight=\"800\" font-style=\"italic\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 4))}\">Triticum</text><text x=\"44\" y=\"246\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Family</text><text data-no-translate=\"\" x=\"262\" y=\"246\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 1))}\">Hominidae</text><text data-no-translate=\"\" x=\"262\" y=\"246\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 2))}\">Muscidae</text><text data-no-translate=\"\" x=\"262\" y=\"246\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 3))}\">Anacardiaceae</text><text data-no-translate=\"\" x=\"262\" y=\"246\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 4))}\">Poaceae</text><text x=\"44\" y=\"204\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Order</text><text data-no-translate=\"\" x=\"262\" y=\"204\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 1))}\">Primata</text><text data-no-translate=\"\" x=\"262\" y=\"204\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 2))}\">Diptera</text><text data-no-translate=\"\" x=\"262\" y=\"204\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 3))}\">Sapindales</text><text data-no-translate=\"\" x=\"262\" y=\"204\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 4))}\">Poales</text><text x=\"44\" y=\"162\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Class</text><text data-no-translate=\"\" x=\"262\" y=\"162\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 1))}\">Mammalia</text><text data-no-translate=\"\" x=\"262\" y=\"162\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 2))}\">Insecta</text><text data-no-translate=\"\" x=\"262\" y=\"162\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 3))}\">Dicotyledonae</text><text data-no-translate=\"\" x=\"262\" y=\"162\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 4))}\">Monocotyledonae</text><text x=\"44\" y=\"120\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Phylum / Division</text><text data-no-translate=\"\" x=\"262\" y=\"120\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 1))}\">Chordata</text><text data-no-translate=\"\" x=\"262\" y=\"120\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 2))}\">Arthropoda</text><text data-no-translate=\"\" x=\"262\" y=\"120\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 3))}\">Angiospermae</text><text data-no-translate=\"\" x=\"262\" y=\"120\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 4))}\">Angiospermae</text><text x=\"44\" y=\"78\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Kingdom</text><text data-no-translate=\"\" x=\"262\" y=\"78\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 1))}\">Animalia</text><text data-no-translate=\"\" x=\"262\" y=\"78\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 2))}\">Animalia</text><text data-no-translate=\"\" x=\"262\" y=\"78\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 3))}\">Plantae</text><text data-no-translate=\"\" x=\"262\" y=\"78\" font-size=\"21\" font-weight=\"800\" font-style=\"normal\" fill=\"#3D0E37\" opacity=\"{max(0, 1 - abs(o - 4))}\">Plantae</text><rect x=\"560\" y=\"70\" width=\"170\" height=\"250\" rx=\"12\" fill=\"#FBF1F6\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"573\" y=\"83\" width=\"144\" height=\"224\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"586\" y=\"96\" width=\"118\" height=\"198\" rx=\"12\" fill=\"#FBF1F6\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"599\" y=\"109\" width=\"92\" height=\"172\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"612\" y=\"122\" width=\"66\" height=\"146\" rx=\"12\" fill=\"#FBF1F6\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"625\" y=\"135\" width=\"40\" height=\"120\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"638\" y=\"148\" width=\"14\" height=\"94\" rx=\"12\" fill=\"#FBF1F6\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"638\" y=\"148\" width=\"14\" height=\"94\" rx=\"12\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\" opacity=\"{max(0, 1 - abs(r - 1))}\"/><rect x=\"625\" y=\"135\" width=\"40\" height=\"120\" rx=\"12\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\" opacity=\"{max(0, 1 - abs(r - 2))}\"/><rect x=\"612\" y=\"122\" width=\"66\" height=\"146\" rx=\"12\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\" opacity=\"{max(0, 1 - abs(r - 3))}\"/><rect x=\"599\" y=\"109\" width=\"92\" height=\"172\" rx=\"12\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\" opacity=\"{max(0, 1 - abs(r - 4))}\"/><rect x=\"586\" y=\"96\" width=\"118\" height=\"198\" rx=\"12\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\" opacity=\"{max(0, 1 - abs(r - 5))}\"/><rect x=\"573\" y=\"83\" width=\"144\" height=\"224\" rx=\"12\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\" opacity=\"{max(0, 1 - abs(r - 6))}\"/><rect x=\"560\" y=\"70\" width=\"170\" height=\"250\" rx=\"12\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\" opacity=\"{max(0, 1 - abs(r - 7))}\"/><circle cx=\"645\" cy=\"195\" r=\"7\" fill=\"#CC3054\"/><text x=\"645\" y=\"352\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">orange box: the group</text><text x=\"28\" y=\"384\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">Organism: 1 Man · 2 Housefly · 3 Mango · 4 Wheat</text><text x=\"28\" y=\"410\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">Rank: 1 Species … 7 Kingdom</text></svg>",
+        "solution": {
+          "title": "The taxonomic hierarchy",
+          "lines": [
+            "Species, genus, family, order, class, phylum, kingdom",
+            "Each rank holds more kinds than the one below it"
+          ],
+          "note": "The scientific name is the genus and the species written together."
+        },
+        "predict": [
+          {
+            "text": "Man and the housefly share the kingdom of animals. Step down one rank to the phylum. Will they still share a group?",
+            "set": {
+              "o": 1,
+              "r": 7
+            },
+            "then": {
+              "r": 6
+            },
+            "options": [
+              "No: man is a chordate and the housefly an arthropod",
+              "Yes: both stay in one phylum",
+              "Only at the species rank"
+            ],
+            "answer": 0,
+            "explain": "Man belongs to the chordates, the housefly to the arthropods."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Show the order of the housefly.",
+            "outputs": [
+              {
+                "id": "org",
+                "equals": 2
+              },
+              {
+                "id": "rank",
+                "equals": 4
+              }
+            ],
+            "say": "The housefly belongs to the order of two-winged flies."
+          },
+          {
+            "text": "Show the class of wheat.",
+            "outputs": [
+              {
+                "id": "org",
+                "equals": 4
+              },
+              {
+                "id": "rank",
+                "equals": 5
+              }
+            ],
+            "say": "Wheat is a monocot: its seed has one cotyledon."
+          },
+          {
+            "text": "Show the scientific name of mango.",
+            "outputs": [
+              {
+                "id": "org",
+                "equals": 3
+              },
+              {
+                "id": "rank",
+                "equals": 1
+              }
+            ],
+            "say": "The genus and the species name together make the scientific name."
+          }
+        ],
+        "doneText": "You can climb the taxonomic ladder!"
+      }
+    },
+    {
+      "label": "What is living?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each property into its group.",
+        "intro": "Some properties are found only in living things. Others are also seen in non-living things, or are missing in some living things.",
+        "bins": [
+          {
+            "id": "d",
+            "label": "Defining property of life"
+          },
+          {
+            "id": "n",
+            "label": "Not a defining property"
+          }
+        ],
+        "items": [
+          {
+            "text": "Metabolism: chemical reactions in the body",
+            "bin": "d",
+            "say": "No non-living thing shows metabolism."
+          },
+          {
+            "text": "Cellular organisation",
+            "bin": "d",
+            "say": "Every living thing is made of cells."
+          },
+          {
+            "text": "Sensing and responding to the surroundings",
+            "bin": "d",
+            "say": "This is consciousness, seen in all living things."
+          },
+          {
+            "text": "Growth in size",
+            "bin": "n",
+            "say": "Crystals and sand mounds also grow, from outside."
+          },
+          {
+            "text": "Reproduction",
+            "bin": "n",
+            "say": "Mules and worker bees do not reproduce, yet they are alive."
+          },
+          {
+            "text": "Increase in number",
+            "bin": "n",
+            "say": "Many living things never reproduce."
+          }
+        ],
+        "doneText": "Properties sorted!"
+      }
+    },
+    {
+      "label": "Taxonomic aids",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each aid onto what it is.",
+        "intro": "Taxonomists use these aids to identify, name and study organisms.",
+        "pairs": [
+          [
+            {
+              "text": "Herbarium"
+            },
+            {
+              "text": "Dried, pressed plants on sheets"
+            },
+            "A store of plant specimens with their details."
+          ],
+          [
+            {
+              "text": "Botanical garden"
+            },
+            {
+              "text": "Living plants grown for study"
+            },
+            "Each plant is labelled with its name and family."
+          ],
+          [
+            {
+              "text": "Museum"
+            },
+            {
+              "text": "Preserved plant and animal specimens"
+            },
+            "Kept in jars or as dry, stuffed or skeleton specimens."
+          ],
+          [
+            {
+              "text": "Taxonomic key"
+            },
+            {
+              "text": "Pairs of opposite features to identify"
+            },
+            "Each step is a choice between two features."
+          ],
+          [
+            {
+              "text": "Binomial nomenclature"
+            },
+            {
+              "text": "A genus name and a species name"
+            },
+            "Given by Carolus Linnaeus."
+          ]
+        ],
+        "doneText": "Aids matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The system of binomial nomenclature was given by…",
+            "options": ["Carolus Linnaeus", "Charles Darwin", "Gregor Mendel", "R. H. Whittaker"],
+            "answer": 0,
+            "explain": "Linnaeus gave every organism a two-part name."
+          },
+          {
+            "q": "In the scientific name of mango, the second word is the…",
+            "options": ["specific epithet", "genus", "family", "order"],
+            "answer": 0,
+            "explain": "The first word is the genus; the second names the species."
+          },
+          {
+            "q": "The basic unit of classification is the…",
+            "options": ["species", "genus", "family", "kingdom"],
+            "answer": 0,
+            "explain": "Every other rank is built up from species."
+          },
+          {
+            "q": "Related families are grouped into an…",
+            "options": ["order", "genus", "species", "phylum"],
+            "answer": 0,
+            "explain": "Genus, family, then order."
+          },
+          {
+            "type": "truefalse",
+            "q": "Reproduction is a defining property of living organisms.",
+            "answer": false,
+            "explain": "Mules and worker bees are alive but do not reproduce."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Biological names are underlined when handwritten.",
+            "reason": "This marks their Latin origin.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Wheat and mango belong to the same…",
+            "options": ["division", "class", "order", "family"],
+            "answer": 0,
+            "explain": "Both are flowering plants; wheat is a monocot and mango a dicot."
+          }
+        ]
+      }
+    }
+  ]
+}

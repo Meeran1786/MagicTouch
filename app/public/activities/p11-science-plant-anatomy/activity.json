@@ -1,0 +1,283 @@
+{
+  "id": "p11-science-plant-anatomy",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Anatomy of flowering plants",
+  "icon": "🌲",
+  "topic": "Meristematic and permanent tissues, the epidermal, ground and vascular tissue systems, anatomy of dicot and monocot roots, stems and leaves, and secondary growth",
+  "concept": "science.biology.plant-anatomy",
+  "doneText": "Chapter complete! You can read the inside of a plant.",
+  "steps": [
+    {
+      "label": "Annual rings",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set the age of the tree and the wood it adds each year. Watch the rings and the width of the trunk.",
+        "intro": "In dicot trees the vascular cambium adds new wood every year: light spring wood with wide vessels, then dark autumn wood with narrow ones. Each pair is one annual ring.",
+        "sliders": [
+          {
+            "id": "y",
+            "label": "Age of the tree",
+            "min": 1,
+            "max": 12,
+            "step": 1,
+            "value": 3,
+            "unit": "years"
+          },
+          {
+            "id": "w",
+            "label": "Wood added each year",
+            "min": 2,
+            "max": 6,
+            "step": 1,
+            "value": 3,
+            "unit": "mm"
+          }
+        ],
+        "formulas": {
+          "age": "y",
+          "d": "4 + 2*y*w"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"angl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"anmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"ansh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"ands\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><circle cx=\"205\" cy=\"210\" r=\"190\" fill=\"#FBF7FA\" stroke=\"#EADBE5\" stroke-width=\"2\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + y*w)*2.2 + 10}\" fill=\"#7A4A26\" filter=\"url(#ands)\"/><g opacity=\"{min(1, max(0, y - 12 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 12*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 12*w - 0.3*w)*2.2}\" fill=\"#EBC688\"/></g><g opacity=\"{min(1, max(0, y - 11 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 11*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 11*w - 0.3*w)*2.2}\" fill=\"#F0CF95\"/></g><g opacity=\"{min(1, max(0, y - 10 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 10*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 10*w - 0.3*w)*2.2}\" fill=\"#EBC688\"/></g><g opacity=\"{min(1, max(0, y - 9 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 9*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 9*w - 0.3*w)*2.2}\" fill=\"#F0CF95\"/></g><g opacity=\"{min(1, max(0, y - 8 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 8*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 8*w - 0.3*w)*2.2}\" fill=\"#EBC688\"/></g><g opacity=\"{min(1, max(0, y - 7 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 7*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 7*w - 0.3*w)*2.2}\" fill=\"#F0CF95\"/></g><g opacity=\"{min(1, max(0, y - 6 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 6*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 6*w - 0.3*w)*2.2}\" fill=\"#EBC688\"/></g><g opacity=\"{min(1, max(0, y - 5 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 5*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 5*w - 0.3*w)*2.2}\" fill=\"#F0CF95\"/></g><g opacity=\"{min(1, max(0, y - 4 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 4*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 4*w - 0.3*w)*2.2}\" fill=\"#EBC688\"/></g><g opacity=\"{min(1, max(0, y - 3 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 3*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 3*w - 0.3*w)*2.2}\" fill=\"#F0CF95\"/></g><g opacity=\"{min(1, max(0, y - 2 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 2*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 2*w - 0.3*w)*2.2}\" fill=\"#EBC688\"/></g><g opacity=\"{min(1, max(0, y - 1 + 1))}\"><circle cx=\"205\" cy=\"210\" r=\"{(2 + 1*w)*2.2}\" fill=\"#B07A45\"/><circle cx=\"205\" cy=\"210\" r=\"{(2 + 1*w - 0.3*w)*2.2}\" fill=\"#F0CF95\"/></g><circle cx=\"205\" cy=\"210\" r=\"4.4\" fill=\"#8A5A2E\"/><line x1=\"205\" y1=\"210\" x2=\"{205 + (2 + y*w)*2.2}\" y2=\"210\" stroke=\"#631654\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/><text x=\"440\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">A cut tree trunk</text><text x=\"440\" y=\"108\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Age = {age} years</text><text x=\"440\" y=\"154\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">Rings counted = {age}</text><text x=\"440\" y=\"200\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Wood each year = {w} mm</text><text x=\"440\" y=\"246\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Diameter = {d} mm</text><text x=\"440\" y=\"324\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">light band: spring wood</text><text x=\"440\" y=\"350\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">dark band: autumn wood</text><text x=\"440\" y=\"376\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">brown edge: bark</text></svg>",
+        "solution": {
+          "title": "Reading the rings",
+          "lines": ["One ring each year: {age} rings, {age} years", "Diameter = 4 + 2 × {y} × {w} = {d} mm"],
+          "note": "Counting the rings estimates the age of a tree: dendrochronology."
+        },
+        "predict": [
+          {
+            "text": "A 4-year-old stem adds 3 mm of wood a year. If it added 6 mm a year instead, the number of rings would…",
+            "set": {
+              "y": 4,
+              "w": 3
+            },
+            "then": {
+              "w": 6
+            },
+            "options": ["stay 4", "double to 8", "halve to 2"],
+            "answer": 0,
+            "explain": "Wider rings, but still one ring each year."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Grow a stem that is 10 years old.",
+            "outputs": [
+              {
+                "id": "age",
+                "equals": 10
+              }
+            ],
+            "say": "Ten years: ten annual rings."
+          },
+          {
+            "text": "Make the trunk 60 mm across.",
+            "outputs": [
+              {
+                "id": "d",
+                "equals": 60
+              }
+            ],
+            "say": "7 years of 4 mm: 4 + 56 = 60 mm."
+          },
+          {
+            "text": "Make a 6-year-old trunk that is 52 mm across.",
+            "outputs": [
+              {
+                "id": "age",
+                "equals": 6
+              },
+              {
+                "id": "d",
+                "equals": 52
+              }
+            ],
+            "say": "4 mm a year for 6 years."
+          }
+        ],
+        "doneText": "You can read annual rings!"
+      }
+    },
+    {
+      "label": "Dicot or monocot stem?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each feature into its stem.",
+        "intro": "Cut across a dicot stem and a monocot stem and the vascular bundles look very different.",
+        "bins": [
+          {
+            "id": "d",
+            "label": "Dicot stem"
+          },
+          {
+            "id": "m",
+            "label": "Monocot stem"
+          }
+        ],
+        "items": [
+          {
+            "text": "Vascular bundles in a ring",
+            "bin": "d",
+            "say": "Arranged in a ring round the pith."
+          },
+          {
+            "text": "Vascular bundles scattered",
+            "bin": "m",
+            "say": "Spread through the ground tissue."
+          },
+          {
+            "text": "Cambium between xylem and phloem",
+            "bin": "d",
+            "say": "Open bundles."
+          },
+          {
+            "text": "No cambium in the bundles",
+            "bin": "m",
+            "say": "Closed bundles."
+          },
+          {
+            "text": "Distinct cortex and pith",
+            "bin": "d",
+            "say": "The ground tissue is divided."
+          },
+          {
+            "text": "Sclerenchyma sheath round each bundle",
+            "bin": "m",
+            "say": "A bundle sheath."
+          },
+          {
+            "text": "Water-containing cavities in the bundles",
+            "bin": "m",
+            "say": "Seen in monocot stems."
+          },
+          {
+            "text": "Secondary growth is common",
+            "bin": "d",
+            "say": "The cambium makes new wood each year."
+          }
+        ],
+        "doneText": "Stems sorted!"
+      }
+    },
+    {
+      "label": "Tissues",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each tissue onto its job.",
+        "intro": "Plant tissues are built for their work.",
+        "pairs": [
+          [
+            {
+              "text": "Xylem"
+            },
+            {
+              "text": "Carries water and minerals up"
+            },
+            "From the roots to the leaves."
+          ],
+          [
+            {
+              "text": "Phloem"
+            },
+            {
+              "text": "Carries food"
+            },
+            "From the leaves to other parts."
+          ],
+          [
+            {
+              "text": "Sclerenchyma"
+            },
+            {
+              "text": "Dead cells with thick lignin walls"
+            },
+            "Fibres and sclereids give strength."
+          ],
+          [
+            {
+              "text": "Collenchyma"
+            },
+            {
+              "text": "Living cells thickened at the corners"
+            },
+            "Support for young stems and leaf stalks."
+          ],
+          [
+            {
+              "text": "Guard cells"
+            },
+            {
+              "text": "Open and close the stomata"
+            },
+            "Bean-shaped in dicots, dumb-bell shaped in grasses."
+          ]
+        ],
+        "doneText": "Tissues matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The cork cambium is also called…",
+            "options": ["phellogen", "phellem", "phelloderm", "periderm"],
+            "answer": 0,
+            "explain": "Phellogen makes cork outside and phelloderm inside."
+          },
+          {
+            "q": "Heartwood is…",
+            "options": [
+              "the dark central wood that no longer carries water",
+              "the outer wood that carries water",
+              "the bark",
+              "the pith"
+            ],
+            "answer": 0,
+            "explain": "Its tracheary elements are filled with tannins and resins."
+          },
+          {
+            "q": "In a dicot leaf, the mesophyll is made of…",
+            "options": ["palisade and spongy tissue", "spongy tissue only", "xylem only", "cork"],
+            "answer": 0,
+            "explain": "A dorsiventral leaf has two kinds of mesophyll."
+          },
+          {
+            "q": "Bulliform cells, which help leaves roll up in dry weather, are found in…",
+            "options": ["grasses", "mango", "pea", "mustard"],
+            "answer": 0,
+            "explain": "They are large, empty epidermal cells in grass leaves."
+          },
+          {
+            "type": "truefalse",
+            "q": "Meristems are regions of actively dividing cells.",
+            "answer": true,
+            "explain": "They are found at the tips of roots and shoots."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Annual rings help to estimate the age of a tree.",
+            "reason": "Each year the cambium forms one band of spring wood and one of autumn wood.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Vascular bundles with cambium between xylem and phloem are called…",
+            "options": ["open", "closed", "radial", "concentric"],
+            "answer": 0,
+            "explain": "They can form new xylem and phloem."
+          }
+        ]
+      }
+    }
+  ]
+}
