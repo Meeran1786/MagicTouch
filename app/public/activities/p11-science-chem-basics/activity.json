@@ -1,0 +1,304 @@
+{
+  "id": "p11-science-chem-basics",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Some basic concepts of chemistry",
+  "icon": "⚖️",
+  "topic": "Matter and its classification, laws of chemical combination, atomic and molecular masses, the mole, empirical formula, stoichiometry, limiting reagent, concentration",
+  "concept": "science.chemistry.basic-concepts",
+  "doneText": "Chapter complete! You can count atoms by weighing them.",
+  "steps": [
+    {
+      "label": "Make water",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the masses of hydrogen and oxygen. Watch how much water forms and what is left over.",
+        "intro": "Two moles of hydrogen react with one mole of oxygen. Hydrogen's molar mass is 2 grams per mole, oxygen's is 32 and water's is 18.",
+        "sliders": [
+          {
+            "id": "mH",
+            "label": "Hydrogen, m(H₂)",
+            "min": 2,
+            "max": 20,
+            "step": 2,
+            "value": 4,
+            "unit": "g"
+          },
+          {
+            "id": "mO",
+            "label": "Oxygen, m(O₂)",
+            "min": 16,
+            "max": 160,
+            "step": 16,
+            "value": 32,
+            "unit": "g"
+          }
+        ],
+        "formulas": {
+          "nH": "mH / 2",
+          "nO": "mO / 32",
+          "w": "min(nH, 2 * nO)",
+          "mw": "18 * w",
+          "hl": "2 * (nH - w)",
+          "ol": "32 * (nO - w / 2)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"wagl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"wamt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"wash\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"wads\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"225\" cy=\"384\" rx=\"190\" ry=\"12\" fill=\"url(#wash)\"/><line x1=\"60\" y1=\"380\" x2=\"390\" y2=\"380\" stroke=\"#9A8A96\" stroke-width=\"3\"/><rect x=\"90\" y=\"{380 - 1.9*mH}\" width=\"110\" height=\"{1.9*mH}\" fill=\"#5B8DEF\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"90\" y=\"{380 - 1.9*(mH + mO)}\" width=\"110\" height=\"{1.9*mO}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"250\" y=\"{380 - 1.9*mw}\" width=\"110\" height=\"{1.9*mw}\" fill=\"#3FA7C9\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"250\" y=\"{380 - 1.9*(mw + hl)}\" width=\"110\" height=\"{1.9*hl}\" fill=\"#5B8DEF\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\".55\"/><rect x=\"250\" y=\"{380 - 1.9*(mw + hl + ol)}\" width=\"110\" height=\"{1.9*ol}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\".55\"/><line x1=\"80\" y1=\"{380 - 1.9*(mH + mO)}\" x2=\"370\" y2=\"{380 - 1.9*(mH + mO)}\" stroke=\"#631654\" stroke-width=\"2.5\" stroke-dasharray=\"7 6\"/><text x=\"145\" y=\"408\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">before</text><text x=\"305\" y=\"408\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">after</text><text x=\"440\" y=\"46\" font-size=\"28\" font-weight=\"800\" fill=\"#3D0E37\">2H₂ + O₂ → 2H₂O</text><text x=\"440\" y=\"96\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">H₂: {mH} g = {nH} mol</text><text x=\"440\" y=\"136\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">O₂: {mO} g = {nO} mol</text><text x=\"440\" y=\"176\" font-size=\"26\" font-weight=\"800\" fill=\"#1F86A8\">Water: {mw} g</text><text x=\"440\" y=\"216\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Left over: H₂ {hl} g · O₂ {ol} g</text><rect x=\"440\" y=\"276\" width=\"18\" height=\"18\" fill=\"#5B8DEF\"/><text x=\"466\" y=\"292\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">hydrogen</text><rect x=\"560\" y=\"276\" width=\"18\" height=\"18\" fill=\"#E96E24\"/><text x=\"586\" y=\"292\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">oxygen</text><rect x=\"440\" y=\"306\" width=\"18\" height=\"18\" fill=\"#3FA7C9\"/><text x=\"466\" y=\"322\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">water · pale: left over</text><text x=\"440\" y=\"366\" font-size=\"20\" font-weight=\"800\" fill=\"#2FA86A\">mass before = mass after = {mH + mO} g</text></svg>",
+        "solution": {
+          "title": "Limiting reagent",
+          "lines": [
+            "n(H₂) = {mH} ÷ 2 = {nH} mol, n(O₂) = {mO} ÷ 32 = {nO} mol",
+            "Water formed = {w} mol × 18 g/mol = {mw} g",
+            "Left over: H₂ {hl} g, O₂ {ol} g"
+          ],
+          "note": "The reactant that runs out first is the limiting reagent. It decides how much product forms, and the total mass never changes."
+        },
+        "predict": [
+          {
+            "text": "4 grams of hydrogen and 32 grams of oxygen make 36 grams of water. Double the hydrogen to 8 grams. The water formed will…",
+            "set": {
+              "mH": 4,
+              "mO": 32
+            },
+            "then": {
+              "mH": 8
+            },
+            "options": ["double", "stay the same", "halve"],
+            "answer": 1,
+            "explain": "Oxygen runs out first: it is the limiting reagent. The extra 4 grams of hydrogen are left over."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make 72 g of water with nothing left over.",
+            "outputs": [
+              {
+                "id": "mw",
+                "equals": 72
+              },
+              {
+                "id": "hl",
+                "equals": 0
+              },
+              {
+                "id": "ol",
+                "equals": 0
+              }
+            ],
+            "say": "8 grams of hydrogen and 64 grams of oxygen: 4 moles and 2 moles, in the ratio 2 to 1."
+          },
+          {
+            "text": "Use 64 g of oxygen and leave 32 g of it unused.",
+            "inputs": [
+              {
+                "id": "mO",
+                "equals": 64
+              }
+            ],
+            "outputs": [
+              {
+                "id": "ol",
+                "equals": 32
+              }
+            ],
+            "say": "4 grams of hydrogen. Hydrogen is now the limiting reagent, and only 1 mole of oxygen reacts."
+          },
+          {
+            "text": "Make 90 g of water with no oxygen left over.",
+            "outputs": [
+              {
+                "id": "mw",
+                "equals": 90
+              },
+              {
+                "id": "ol",
+                "equals": 0
+              }
+            ],
+            "say": "5 moles of water need 5 moles of hydrogen and 2.5 moles, or 80 grams, of oxygen."
+          }
+        ],
+        "doneText": "You can find the limiting reagent!"
+      }
+    },
+    {
+      "label": "Element, compound or mixture?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each substance into the right group.",
+        "intro": "An element has only one kind of atom. A compound has two or more elements joined in a fixed ratio. A mixture has substances that are not chemically joined.",
+        "bins": [
+          {
+            "id": "el",
+            "label": "Element"
+          },
+          {
+            "id": "co",
+            "label": "Compound"
+          },
+          {
+            "id": "mi",
+            "label": "Mixture"
+          }
+        ],
+        "items": [
+          {
+            "text": "Oxygen gas",
+            "bin": "el",
+            "say": "Oxygen gas is made of oxygen atoms only, joined in pairs."
+          },
+          {
+            "text": "Copper wire",
+            "bin": "el",
+            "say": "Copper is a pure element: only copper atoms."
+          },
+          {
+            "text": "Water",
+            "bin": "co",
+            "say": "Water has hydrogen and oxygen joined in a fixed ratio, H₂O."
+          },
+          {
+            "text": "Common salt",
+            "bin": "co",
+            "say": "Sodium chloride has sodium and chlorine joined in the ratio 1 to 1."
+          },
+          {
+            "text": "Carbon dioxide",
+            "bin": "co",
+            "say": "Carbon dioxide always has one carbon atom for every two oxygen atoms."
+          },
+          {
+            "text": "Air",
+            "bin": "mi",
+            "say": "Air is a mixture of nitrogen, oxygen, argon, carbon dioxide and water vapour."
+          },
+          {
+            "text": "Sea water",
+            "bin": "mi",
+            "say": "Sea water is salt and many other substances dissolved in water."
+          },
+          {
+            "text": "Brass",
+            "bin": "mi",
+            "say": "Brass is an alloy, a mixture of copper and zinc in varying amounts."
+          }
+        ],
+        "doneText": "Elements, compounds and mixtures sorted!"
+      }
+    },
+    {
+      "label": "Mole words",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "Chemists count atoms by weighing them, using the mole.",
+        "pairs": [
+          [
+            {
+              "text": "Mole"
+            },
+            {
+              "text": "6.022 × 10²³ particles"
+            },
+            "One mole of anything holds the Avogadro number of particles."
+          ],
+          [
+            {
+              "text": "Molar mass"
+            },
+            {
+              "text": "Mass of one mole, in g/mol"
+            },
+            "The molar mass of water is 18 grams per mole."
+          ],
+          [
+            {
+              "text": "Molarity"
+            },
+            {
+              "text": "Moles of solute per litre of solution"
+            },
+            "A 1 molar solution has 1 mole of solute in every litre."
+          ],
+          [
+            {
+              "text": "Empirical formula"
+            },
+            {
+              "text": "Simplest whole-number ratio of atoms"
+            },
+            "Glucose is C₆H₁₂O₆, but its empirical formula is CH₂O."
+          ],
+          [
+            {
+              "text": "Limiting reagent"
+            },
+            {
+              "text": "The reactant that is used up first"
+            },
+            "The limiting reagent decides how much product can form."
+          ]
+        ],
+        "doneText": "Mole words matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "How many moles are there in 36 g of water?",
+            "options": ["2", "1", "0.5", "18"],
+            "answer": 0,
+            "explain": "The molar mass of water is 18 grams per mole, so 36 ÷ 18 = 2 moles."
+          },
+          {
+            "q": "The molar mass of carbon dioxide, CO₂, is…",
+            "options": ["44 g/mol", "28 g/mol", "32 g/mol", "12 g/mol"],
+            "answer": 0,
+            "explain": "12 for carbon and 2 × 16 for oxygen: 44 grams per mole."
+          },
+          {
+            "q": "How many significant figures are there in 0.00250?",
+            "options": ["3", "2", "5", "6"],
+            "answer": 0,
+            "explain": "Leading zeros do not count; the final zero after the decimal point does: 2, 5 and 0."
+          },
+          {
+            "q": "4 g of NaOH (40 g/mol) is dissolved to make 250 mL of solution. Its molarity is…",
+            "options": ["0.4 M", "0.1 M", "1 M", "4 M"],
+            "answer": 0,
+            "explain": "0.1 mole in 0.25 litre: 0.1 ÷ 0.25 = 0.4 moles per litre."
+          },
+          {
+            "type": "truefalse",
+            "q": "In a chemical reaction, the total mass of the products equals the total mass of the reactants.",
+            "answer": true,
+            "explain": "This is the law of conservation of mass: atoms are rearranged, not created or destroyed."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The empirical formula of glucose is CH₂O.",
+            "reason": "Glucose, C₆H₁₂O₆, has carbon, hydrogen and oxygen atoms in the ratio 1 to 2 to 1.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. Dividing 6, 12 and 6 by 6 gives 1, 2 and 1."
+          },
+          {
+            "q": "Equal volumes of all gases at the same temperature and pressure contain…",
+            "options": ["equal numbers of molecules", "equal masses", "equal numbers of atoms", "equal densities"],
+            "answer": 0,
+            "explain": "This is Avogadro's law."
+          }
+        ]
+      }
+    }
+  ]
+}

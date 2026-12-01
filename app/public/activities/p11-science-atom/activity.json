@@ -1,0 +1,286 @@
+{
+  "id": "p11-science-atom",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Structure of atom",
+  "icon": "⚛️",
+  "topic": "Discovery of subatomic particles, atomic models, Bohr's model of hydrogen, line spectra, dual nature, quantum numbers, shapes of orbitals, filling of orbitals",
+  "concept": "science.chemistry.structure-of-atom",
+  "doneText": "Chapter complete! You can read an atom by the light it gives out.",
+  "steps": [
+    {
+      "label": "Hydrogen spectrum journey",
+      "ref": "c11-chemistry-hydrogen-journey"
+    },
+    {
+      "label": "Lines of hydrogen",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose the level the electron falls to and how far it falls. Watch the energy and the colour of the light.",
+        "intro": "In Bohr's model the energy of level n is −13.6 ÷ n² electronvolts. When an electron falls, it gives out a photon with the difference in energy, and λ = 1240 ÷ ΔE nanometres.",
+        "sliders": [
+          {
+            "id": "nl",
+            "label": "Lower level, n₁",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "k",
+            "label": "Levels fallen, n₂ − n₁",
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "nu": "nl + k",
+          "dE": "13.6 * (1 / nl^2 - 1 / nu^2)",
+          "lam": "1239.84 / dE"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"hygl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"hymt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"hysh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"hyds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"hyah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker><linearGradient id=\"hyvis\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#7B2FBE\"/><stop offset=\".2\" stop-color=\"#2F5BEA\"/><stop offset=\".4\" stop-color=\"#22B5C9\"/><stop offset=\".55\" stop-color=\"#3CB44B\"/><stop offset=\".7\" stop-color=\"#F3D028\"/><stop offset=\".85\" stop-color=\"#F08A24\"/><stop offset=\"1\" stop-color=\"#D7263D\"/></linearGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><line x1=\"90\" y1=\"80\" x2=\"330\" y2=\"80\" stroke=\"#C9B6C4\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><text x=\"80\" y=\"86\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">n = ∞</text><line x1=\"90\" y1=\"380\" x2=\"330\" y2=\"380\" stroke=\"#631654\" stroke-width=\"3\" opacity=\"1\"/><line x1=\"90\" y1=\"155\" x2=\"330\" y2=\"155\" stroke=\"#631654\" stroke-width=\"3\" opacity=\"1\"/><line x1=\"90\" y1=\"113.3\" x2=\"330\" y2=\"113.3\" stroke=\"#631654\" stroke-width=\"3\" opacity=\"1\"/><line x1=\"90\" y1=\"98.8\" x2=\"330\" y2=\"98.8\" stroke=\"#631654\" stroke-width=\"2\" opacity=\"1\"/><line x1=\"90\" y1=\"92\" x2=\"330\" y2=\"92\" stroke=\"#631654\" stroke-width=\"2\" opacity=\"0.55\"/><line x1=\"90\" y1=\"88.3\" x2=\"330\" y2=\"88.3\" stroke=\"#631654\" stroke-width=\"2\" opacity=\"0.55\"/><line x1=\"90\" y1=\"86.1\" x2=\"330\" y2=\"86.1\" stroke=\"#631654\" stroke-width=\"2\" opacity=\"0.55\"/><text x=\"80\" y=\"386\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">n = 1</text><text x=\"80\" y=\"161\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">n = 2</text><text x=\"80\" y=\"119.3\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">n = 3</text><text x=\"340\" y=\"386\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">−13.6 eV</text><text x=\"340\" y=\"161\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">−3.4 eV</text><text x=\"340\" y=\"131.3\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">−1.51 eV</text><line x1=\"210\" y1=\"{80 + 300/nu^2}\" x2=\"210\" y2=\"{80 + 300/nl^2 - 6}\" stroke=\"#CC3054\" stroke-width=\"6\" marker-end=\"url(#hyah)\"/><circle cx=\"210\" cy=\"{80 + 300/nu^2}\" r=\"9\" fill=\"#F3A328\" stroke=\"#3D0E37\" stroke-width=\"2.5\"/><text x=\"210\" y=\"408\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">upper levels crowd together near n = ∞</text><text x=\"440\" y=\"60\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">Jump n = {nu} → {nl}</text><text x=\"440\" y=\"102\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">ΔE = {dE:2} eV</text><text x=\"440\" y=\"144\" font-size=\"28\" font-weight=\"800\" fill=\"#CC3054\">λ = {lam:0} nm</text><g font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\"><text x=\"440\" y=\"200\" opacity=\"{max(0, 1 - abs(nl - 1))}\">Lyman series</text><text x=\"440\" y=\"200\" opacity=\"{max(0, 1 - abs(nl - 2))}\">Balmer series</text><text x=\"440\" y=\"200\" opacity=\"{max(0, 1 - abs(nl - 3))}\">Paschen series</text></g><rect x=\"420\" y=\"250\" width=\"62\" height=\"40\" fill=\"#E4D7F2\"/><rect x=\"482\" y=\"250\" width=\"46.5\" height=\"40\" fill=\"url(#hyvis)\"/><rect x=\"528.5\" y=\"250\" width=\"201.5\" height=\"40\" fill=\"#F6D9D3\"/><rect x=\"420\" y=\"250\" width=\"310\" height=\"40\" fill=\"none\" stroke=\"#EADBE5\" stroke-width=\"2\"/><g font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\"><text x=\"424\" y=\"314\">UV</text><text x=\"505\" y=\"314\" text-anchor=\"middle\">visible</text><text x=\"726\" y=\"314\" text-anchor=\"end\">infrared</text><text x=\"420\" y=\"350\">0</text><text x=\"575\" y=\"350\" text-anchor=\"middle\">1000</text><text x=\"730\" y=\"350\" text-anchor=\"end\">2000 nm</text></g><path d=\"M{420 + 0.155*min(lam, 2000)} 246 l-10 -16 h20 z\" fill=\"#CC3054\"/><line x1=\"{420 + 0.155*min(lam, 2000)}\" y1=\"246\" x2=\"{420 + 0.155*min(lam, 2000)}\" y2=\"294\" stroke=\"#3D0E37\" stroke-width=\"3\"/></svg>",
+        "solution": {
+          "title": "Bohr's model of hydrogen",
+          "lines": ["ΔE = 13.6 × (1 ÷ {nl}² − 1 ÷ {nu}²) = {dE:3} eV", "λ = 1240 ÷ ΔE = {lam:0} nm"],
+          "note": "Falls to n = 1 give ultraviolet light (Lyman), to n = 2 visible light (Balmer) and to n = 3 infrared (Paschen)."
+        },
+        "predict": [
+          {
+            "text": "An electron falling from n = 3 to n = 2 gives red light of 656 nanometres. Now let it fall from n = 4 to n = 2. The wavelength will…",
+            "set": {
+              "nl": 2,
+              "k": 1
+            },
+            "then": {
+              "k": 2
+            },
+            "options": ["get shorter: blue-green light", "get longer: infrared", "stay the same"],
+            "answer": 0,
+            "explain": "A bigger energy gap gives a photon with more energy, so a shorter wavelength: 486 nanometres."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the red line of hydrogen, 656 nm.",
+            "outputs": [
+              {
+                "id": "lam",
+                "equals": 656.4,
+                "tol": 1
+              }
+            ],
+            "say": "From n = 3 to n = 2: the first Balmer line, which gives hydrogen its red glow."
+          },
+          {
+            "text": "Make an ultraviolet photon of 12.09 eV.",
+            "outputs": [
+              {
+                "id": "dE",
+                "equals": 12.09,
+                "tol": 0.01
+              }
+            ],
+            "say": "From n = 3 to n = 1: a Lyman line, far into the ultraviolet."
+          },
+          {
+            "text": "Make the longest wavelength you can.",
+            "outputs": [
+              {
+                "id": "lam",
+                "equals": 1875,
+                "tol": 1
+              }
+            ],
+            "say": "From n = 4 to n = 3: 1875 nanometres, in the infrared. The smallest gap gives the longest wave."
+          }
+        ],
+        "doneText": "You can read hydrogen's spectrum!"
+      }
+    },
+    {
+      "label": "Which model?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each idea onto the model of the atom it belongs to.",
+        "intro": "Each model of the atom explained more than the one before it.",
+        "bins": [
+          {
+            "id": "th",
+            "label": "Thomson's model"
+          },
+          {
+            "id": "ru",
+            "label": "Rutherford's model"
+          },
+          {
+            "id": "bo",
+            "label": "Bohr's model"
+          }
+        ],
+        "items": [
+          {
+            "text": "Electrons sit in a sphere of positive charge, like seeds in a watermelon",
+            "bin": "th",
+            "say": "Thomson pictured the positive charge spread through the whole atom."
+          },
+          {
+            "text": "No nucleus: positive charge spread evenly",
+            "bin": "th",
+            "say": "Thomson's atom had no nucleus."
+          },
+          {
+            "text": "Most alpha particles pass straight through gold foil",
+            "bin": "ru",
+            "say": "So most of the atom is empty space."
+          },
+          {
+            "text": "A tiny, dense, positive nucleus at the centre",
+            "bin": "ru",
+            "say": "A few alpha particles bounced back from it."
+          },
+          {
+            "text": "Cannot explain why the atom is stable",
+            "bin": "ru",
+            "say": "A circling electron should lose energy and fall into the nucleus."
+          },
+          {
+            "text": "Electrons move in fixed orbits with fixed energies",
+            "bin": "bo",
+            "say": "Bohr's orbits, or stationary states, do not lose energy."
+          },
+          {
+            "text": "Explains the line spectrum of hydrogen",
+            "bin": "bo",
+            "say": "Each line is a jump between two fixed energy levels."
+          },
+          {
+            "text": "Angular momentum is a whole number times h ÷ 2π",
+            "bin": "bo",
+            "say": "Bohr's rule picks out the allowed orbits."
+          }
+        ],
+        "doneText": "Every idea is with its model!"
+      }
+    },
+    {
+      "label": "Quantum numbers",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "Four quantum numbers describe each electron in an atom.",
+        "pairs": [
+          [
+            {
+              "text": "Principal quantum number, n"
+            },
+            {
+              "text": "The shell: size and energy"
+            },
+            "n = 1, 2, 3 and so on: the larger n, the bigger and higher in energy the orbital."
+          ],
+          [
+            {
+              "text": "Azimuthal quantum number, l"
+            },
+            {
+              "text": "The subshell and the shape of the orbital"
+            },
+            "l = 0, 1, 2 and 3 are the s, p, d and f subshells."
+          ],
+          [
+            {
+              "text": "Magnetic quantum number, m"
+            },
+            {
+              "text": "The orientation of the orbital in space"
+            },
+            "A p subshell has three orbitals, pointing along x, y and z."
+          ],
+          [
+            {
+              "text": "Pauli exclusion principle"
+            },
+            {
+              "text": "No two electrons have all four quantum numbers the same"
+            },
+            "So one orbital holds at most two electrons, with opposite spins."
+          ],
+          [
+            {
+              "text": "Hund's rule"
+            },
+            {
+              "text": "Fill each orbital of a subshell singly first"
+            },
+            "Electrons pair up only when every orbital of the subshell has one."
+          ]
+        ],
+        "doneText": "Quantum numbers matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The greatest number of electrons in the shell n = 3 is…",
+            "options": ["18", "8", "9", "32"],
+            "answer": 0,
+            "explain": "A shell holds at most 2n² electrons: 2 × 9 = 18."
+          },
+          {
+            "q": "An orbital with l = 1 is a…",
+            "options": ["p orbital", "s orbital", "d orbital", "f orbital"],
+            "answer": 0,
+            "explain": "l = 0 is s, 1 is p, 2 is d and 3 is f."
+          },
+          {
+            "q": "How many orbitals are there in a d subshell?",
+            "options": ["5", "3", "7", "1"],
+            "answer": 0,
+            "explain": "For l = 2, m can be −2, −1, 0, 1 or 2: five orbitals."
+          },
+          {
+            "q": "The de Broglie wavelength of a moving particle is…",
+            "options": ["h ÷ mv", "mv ÷ h", "h × mv", "h ÷ m"],
+            "answer": 0,
+            "explain": "λ = h ÷ mv: the larger the momentum, the shorter the wavelength."
+          },
+          {
+            "type": "truefalse",
+            "q": "The Balmer series of hydrogen lies in the visible region.",
+            "answer": true,
+            "explain": "Falls to n = 2 give visible lines such as 656 nanometres (red) and 486 nanometres (blue-green)."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The 4s orbital is filled before the 3d orbitals.",
+            "reason": "4s has a lower value of n + l than 3d.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. For 4s, n + l is 4; for 3d it is 5."
+          },
+          {
+            "q": "The electronic configuration of chromium (Z = 24) is…",
+            "options": ["[Ar] 3d⁵ 4s¹", "[Ar] 3d⁴ 4s²", "[Ar] 3d⁶", "[Ar] 4s² 4p⁴"],
+            "answer": 0,
+            "explain": "A half-filled d subshell is extra stable, so one 4s electron moves into 3d."
+          }
+        ]
+      }
+    }
+  ]
+}
