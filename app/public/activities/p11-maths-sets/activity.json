@@ -1,0 +1,304 @@
+{
+  "id": "p11-maths-sets",
+  "level": "inter-1",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Sets",
+  "icon": "🔵",
+  "topic": "Sets and their representations, empty, finite and infinite sets, subsets, intervals, universal set, Venn diagrams, union, intersection, difference and complement",
+  "concept": "maths.sets.sets",
+  "doneText": "Chapter complete! You can count with a Venn diagram.",
+  "steps": [
+    {
+      "label": "Venn diagram",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change how many students play each game and how many play both. Watch the Venn diagram count.",
+        "intro": "A class has 30 students. A is the set who play cricket and B the set who play kabaddi. Students who play both are in A ∩ B.",
+        "sliders": [
+          {
+            "id": "nA",
+            "label": "Cricket, n(A)",
+            "min": 0,
+            "max": 15,
+            "step": 1,
+            "value": 15,
+            "unit": ""
+          },
+          {
+            "id": "nB",
+            "label": "Kabaddi, n(B)",
+            "min": 0,
+            "max": 15,
+            "step": 1,
+            "value": 10,
+            "unit": ""
+          },
+          {
+            "id": "i",
+            "label": "Both, n(A ∩ B)",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "i2": "min(i, nA, nB)",
+          "u": "nA + nB - i2",
+          "o": "30 - u",
+          "bOnly": "nB - i2"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"stgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"stmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"stsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"stds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"30\" y=\"40\" width=\"400\" height=\"330\" rx=\"18\" fill=\"#FBF7FA\" stroke=\"#EADBE5\" stroke-width=\"3\"/><text x=\"46\" y=\"68\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\">U: 30 students</text><circle cx=\"165\" cy=\"215\" r=\"115\" fill=\"#CC3054\" fill-opacity=\".16\" stroke=\"#CC3054\" stroke-width=\"4\"/><circle cx=\"295\" cy=\"215\" r=\"115\" fill=\"#3D6FD6\" fill-opacity=\".16\" stroke=\"#3D6FD6\" stroke-width=\"4\"/><text x=\"80\" y=\"93\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\">A: cricket</text><text x=\"300\" y=\"93\" font-size=\"20\" font-weight=\"800\" fill=\"#3D6FD6\">B: kabaddi</text><text x=\"112\" y=\"230\" font-size=\"40\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{nA - i2}</text><text x=\"230\" y=\"230\" font-size=\"40\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{i2}</text><text x=\"348\" y=\"230\" font-size=\"40\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">{nB - i2}</text><text x=\"400\" y=\"352\" font-size=\"30\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"end\">{o}</text><text x=\"460\" y=\"80\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">n(A) = {nA}</text><text x=\"460\" y=\"128\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">n(B) = {nB}</text><text x=\"460\" y=\"176\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">n(A ∩ B) = {i2}</text><text x=\"460\" y=\"224\" font-size=\"28\" font-weight=\"800\" fill=\"#E96E24\">n(A ∪ B) = {u}</text><text x=\"460\" y=\"272\" font-size=\"24\" font-weight=\"800\" fill=\"#6E6170\">n((A ∪ B)′) = {o}</text><text x=\"460\" y=\"340\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</text></svg>",
+        "solution": {
+          "title": "Counting with sets",
+          "lines": ["n(A ∪ B) = {nA} + {nB} − {i2} = {u}", "Neither game: 30 − {u} = {o}"],
+          "note": "Students in both sets would be counted twice, so n(A ∩ B) is taken away once."
+        },
+        "predict": [
+          {
+            "text": "15 students play cricket, 10 play kabaddi and nobody plays both, so 25 play a game. Now 5 students play both. The number who play a game will…",
+            "set": {
+              "nA": 15,
+              "nB": 10,
+              "i": 0
+            },
+            "then": {
+              "i": 5
+            },
+            "options": ["fall by 5", "stay 25", "rise by 5"],
+            "answer": 0,
+            "explain": "Those 5 students are in both circles, so n(A ∪ B) = 15 + 10 − 5 = 20."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make n(A ∪ B) = 25 with 5 students in both.",
+            "inputs": [
+              {
+                "id": "i",
+                "equals": 5
+              }
+            ],
+            "outputs": [
+              {
+                "id": "u",
+                "equals": 25
+              }
+            ],
+            "say": "15 + 15 − 5 = 25. Only 5 students play neither."
+          },
+          {
+            "text": "Make A and B disjoint with 12 students in neither.",
+            "inputs": [
+              {
+                "id": "i",
+                "equals": 0
+              }
+            ],
+            "outputs": [
+              {
+                "id": "o",
+                "equals": 12
+              }
+            ],
+            "say": "Disjoint sets have no common element, so n(A) + n(B) = 18."
+          },
+          {
+            "text": "Make B a subset of A, with n(B) = 8.",
+            "inputs": [
+              {
+                "id": "nB",
+                "equals": 8
+              }
+            ],
+            "outputs": [
+              {
+                "id": "bOnly",
+                "equals": 0
+              }
+            ],
+            "say": "Every kabaddi player also plays cricket, so B ⊂ A."
+          }
+        ],
+        "doneText": "You can count with a Venn diagram!"
+      }
+    },
+    {
+      "label": "Finite or infinite?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each set into the right group.",
+        "intro": "A finite set has a number of elements you can count to the end. An infinite set never ends.",
+        "bins": [
+          {
+            "id": "fi",
+            "label": "Finite set"
+          },
+          {
+            "id": "in",
+            "label": "Infinite set"
+          }
+        ],
+        "items": [
+          {
+            "text": "The months of the year",
+            "bin": "fi",
+            "say": "There are exactly 12."
+          },
+          {
+            "text": "The states of India",
+            "bin": "fi",
+            "say": "A list you can count to the end."
+          },
+          {
+            "text": "{x : x is a prime factor of 60}",
+            "bin": "fi",
+            "say": "2, 3 and 5."
+          },
+          {
+            "text": "{x ∈ ℕ : x < 0}",
+            "bin": "fi",
+            "say": "No natural number is negative: this is the empty set, which is finite."
+          },
+          {
+            "text": "The natural numbers, ℕ",
+            "bin": "in",
+            "say": "1, 2, 3 and so on, without end."
+          },
+          {
+            "text": "The points on a line",
+            "bin": "in",
+            "say": "A line has infinitely many points."
+          },
+          {
+            "text": "The prime numbers",
+            "bin": "in",
+            "say": "Euclid proved there is no largest prime."
+          },
+          {
+            "text": "{x ∈ ℝ : 0 < x < 1}",
+            "bin": "in",
+            "say": "Between 0 and 1 there are infinitely many real numbers."
+          }
+        ],
+        "doneText": "Finite and infinite sorted!"
+      }
+    },
+    {
+      "label": "Set notation",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each symbol onto its meaning.",
+        "intro": "Set notation is a short way to say which elements we mean.",
+        "pairs": [
+          [
+            {
+              "text": "A ∪ B"
+            },
+            {
+              "text": "In A or B or both"
+            },
+            "The union joins the two sets."
+          ],
+          [
+            {
+              "text": "A ∩ B"
+            },
+            {
+              "text": "In both A and B"
+            },
+            "The intersection is the common part."
+          ],
+          [
+            {
+              "text": "A′"
+            },
+            {
+              "text": "In U but not in A"
+            },
+            "The complement is everything outside A."
+          ],
+          [
+            {
+              "text": "A − B"
+            },
+            {
+              "text": "In A but not in B"
+            },
+            "The difference removes the elements of B."
+          ],
+          [
+            {
+              "text": "∅"
+            },
+            {
+              "text": "A set with no elements"
+            },
+            "The empty set, also written { }."
+          ]
+        ],
+        "doneText": "Set notation matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "How many subsets does a set with 3 elements have?",
+            "options": ["8", "6", "3", "9"],
+            "answer": 0,
+            "explain": "Each element is in or out: 2 × 2 × 2 = 8, including ∅ and the set itself."
+          },
+          {
+            "q": "If A = {1, 2, 3, 4} and B = {3, 4, 5}, A ∩ B is…",
+            "options": ["{3, 4}", "{1, 2, 3, 4, 5}", "{1, 2}", "{5}"],
+            "answer": 0,
+            "explain": "Only 3 and 4 are in both sets."
+          },
+          {
+            "q": "The interval (2, 5] contains…",
+            "options": ["5 but not 2", "2 but not 5", "both 2 and 5", "neither 2 nor 5"],
+            "answer": 0,
+            "explain": "A round bracket leaves the end out; a square bracket keeps it in."
+          },
+          {
+            "q": "If n(A) = 20, n(B) = 15 and n(A ∩ B) = 5, n(A ∪ B) is…",
+            "options": ["30", "35", "40", "25"],
+            "answer": 0,
+            "explain": "20 + 15 − 5 = 30."
+          },
+          {
+            "type": "truefalse",
+            "q": "The empty set is a subset of every set.",
+            "answer": true,
+            "explain": "∅ has no element that could be missing from another set."
+          },
+          {
+            "type": "assertion",
+            "assertion": "(A ∪ B)′ = A′ ∩ B′.",
+            "reason": "An element is outside A ∪ B exactly when it is outside A and outside B.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. This is one of De Morgan's laws."
+          },
+          {
+            "q": "Which of these is the empty set?",
+            "options": ["{x ∈ ℕ : x² = −1}", "{0}", "{x : x is an even prime}", "{∅}"],
+            "answer": 0,
+            "explain": "No natural number has a negative square. {0} and {∅} each have one element, and 2 is an even prime."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "id": "p11-science-animal-kingdom",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Animal kingdom",
+  "icon": "🐘",
+  "topic": "Basis of classification (levels of organisation, symmetry, germ layers, coelom, segmentation, notochord) and the animal phyla from Porifera to Chordata",
+  "concept": "science.biology.animal-kingdom",
+  "doneText": "Chapter complete! You can classify animals by their body plan.",
+  "steps": [
+    {
+      "label": "Body plans",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose the germ layers and the body cavity. Watch the cross-section and the animals that have it.",
+        "intro": "An embryo forms two or three germ layers. With three layers, the space between the body wall and the gut may be absent, a false cavity, or a true coelom lined by mesoderm.",
+        "sliders": [
+          {
+            "id": "L",
+            "label": "Germ layers",
+            "min": 2,
+            "max": 3,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Body cavity",
+            "min": 0,
+            "max": 2,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "plan": "L*10 + c"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"akgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"akmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"aksh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"akds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"200\" cy=\"384\" rx=\"150\" ry=\"14\" fill=\"url(#aksh)\"/><circle cx=\"200\" cy=\"210\" r=\"160\" fill=\"#B65A9E\" filter=\"url(#akds)\"/><g opacity=\"{max(0, 1 - abs(L - 2))}\"><circle cx=\"200\" cy=\"210\" r=\"142\" fill=\"#EEE6EC\" /><circle cx=\"200\" cy=\"210\" r=\"74\" fill=\"#5DAE6A\" /><circle cx=\"200\" cy=\"210\" r=\"56\" fill=\"#FFFFFF\" /></g><g opacity=\"{max(0, 1 - abs(L - 3))*max(0, 1 - abs(c - 0))}\"><circle cx=\"200\" cy=\"210\" r=\"142\" fill=\"#F2A35E\" /><circle cx=\"200\" cy=\"210\" r=\"74\" fill=\"#5DAE6A\" /><circle cx=\"200\" cy=\"210\" r=\"56\" fill=\"#FFFFFF\" /></g><g opacity=\"{max(0, 1 - abs(L - 3))*max(0, 1 - abs(c - 1))}\"><circle cx=\"200\" cy=\"210\" r=\"142\" fill=\"#F2A35E\" /><circle cx=\"200\" cy=\"210\" r=\"128\" fill=\"#CFE6F7\" /><circle cx=\"200\" cy=\"210\" r=\"74\" fill=\"#5DAE6A\" /><circle cx=\"200\" cy=\"210\" r=\"56\" fill=\"#FFFFFF\" /></g><g opacity=\"{max(0, 1 - abs(L - 3))*max(0, 1 - abs(c - 2))}\"><circle cx=\"200\" cy=\"210\" r=\"142\" fill=\"#F2A35E\" /><circle cx=\"200\" cy=\"210\" r=\"128\" fill=\"#CFE6F7\" /><circle cx=\"200\" cy=\"210\" r=\"88\" fill=\"#F2A35E\" /><circle cx=\"200\" cy=\"210\" r=\"74\" fill=\"#5DAE6A\" /><circle cx=\"200\" cy=\"210\" r=\"56\" fill=\"#FFFFFF\" /></g><text x=\"200\" y=\"217\" font-size=\"18\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">gut</text><text x=\"410\" y=\"52\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">Germ layers = {L}</text><g opacity=\"{max(0, 1 - abs(L - 2))}\"><text x=\"410\" y=\"88\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Diploblastic</text></g><g opacity=\"{max(0, 1 - abs(L - 3))}\"><text x=\"410\" y=\"88\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Triploblastic</text></g><g opacity=\"{max(0, 1 - abs(L - 3))*max(0, 1 - abs(c - 0))}\"><text x=\"410\" y=\"126\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Acoelomate: no cavity</text><text x=\"410\" y=\"162\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\">Flatworms (tapeworm)</text></g><g opacity=\"{max(0, 1 - abs(L - 3))*max(0, 1 - abs(c - 1))}\"><text x=\"410\" y=\"126\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Pseudocoelomate</text><text x=\"410\" y=\"162\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\">Roundworms (Ascaris)</text></g><g opacity=\"{max(0, 1 - abs(L - 3))*max(0, 1 - abs(c - 2))}\"><text x=\"410\" y=\"126\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Coelomate: true coelom</text><text x=\"410\" y=\"162\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\">Annelids to chordates</text></g><g opacity=\"{max(0, 1 - abs(L - 2))*max(0, 1 - abs(c - 0))}\"><text x=\"410\" y=\"126\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Jelly-like mesoglea</text><text x=\"410\" y=\"162\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\">Cnidarians (Hydra)</text></g><g opacity=\"{max(0, 1 - abs(L - 2))*min(1, max(0, c))}\"><text x=\"410\" y=\"126\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\">No two-layered animal</text><text x=\"410\" y=\"156\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\">has a body cavity</text></g><rect x=\"410\" y=\"214\" width=\"26\" height=\"26\" rx=\"6\" fill=\"#B65A9E\" stroke=\"#9A8A96\" stroke-width=\"1.5\"/><text x=\"448\" y=\"234\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">Ectoderm</text><rect x=\"410\" y=\"254\" width=\"26\" height=\"26\" rx=\"6\" fill=\"#F2A35E\" stroke=\"#9A8A96\" stroke-width=\"1.5\"/><text x=\"448\" y=\"274\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">Mesoderm</text><rect x=\"410\" y=\"294\" width=\"26\" height=\"26\" rx=\"6\" fill=\"#5DAE6A\" stroke=\"#9A8A96\" stroke-width=\"1.5\"/><text x=\"448\" y=\"314\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">Endoderm</text><rect x=\"410\" y=\"334\" width=\"26\" height=\"26\" rx=\"6\" fill=\"#CFE6F7\" stroke=\"#9A8A96\" stroke-width=\"1.5\"/><text x=\"448\" y=\"354\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">Body cavity</text><text x=\"410\" y=\"392\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">cavity: 0 none · 1 false · 2 true</text></svg>",
+        "solution": {
+          "title": "Germ layers and coelom",
+          "lines": [
+            "Two layers: diploblastic, such as Hydra",
+            "Three layers: no cavity, a false cavity or a true coelom"
+          ],
+          "note": "A true coelom is lined by mesoderm on both sides."
+        },
+        "predict": [
+          {
+            "text": "An earthworm has three germ layers and a true coelom. Change the cavity to a false one. The animal is now like…",
+            "set": {
+              "L": 3,
+              "c": 2
+            },
+            "then": {
+              "c": 1
+            },
+            "options": ["a roundworm", "a jellyfish", "a frog"],
+            "answer": 0,
+            "explain": "Roundworms have a pseudocoelom: mesoderm only under the body wall."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the body plan of a flatworm.",
+            "outputs": [
+              {
+                "id": "plan",
+                "equals": 30
+              }
+            ],
+            "say": "Three layers, no body cavity: acoelomate."
+          },
+          {
+            "text": "Make the body plan of a roundworm.",
+            "outputs": [
+              {
+                "id": "plan",
+                "equals": 31
+              }
+            ],
+            "say": "Three layers and a false cavity: pseudocoelomate."
+          },
+          {
+            "text": "Make the body plan of Hydra.",
+            "outputs": [
+              {
+                "id": "plan",
+                "equals": 20
+              }
+            ],
+            "say": "Two layers with jelly-like mesoglea between them."
+          }
+        ],
+        "doneText": "You can read a body plan!"
+      }
+    },
+    {
+      "label": "Symmetry",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each animal into the group of its body symmetry.",
+        "intro": "A radially symmetrical body can be cut into equal halves through any plane through its centre. A bilateral body has only one such plane: left and right.",
+        "bins": [
+          {
+            "id": "a",
+            "label": "Asymmetrical"
+          },
+          {
+            "id": "r",
+            "label": "Radial"
+          },
+          {
+            "id": "b",
+            "label": "Bilateral"
+          }
+        ],
+        "items": [
+          {
+            "text": "Sponge",
+            "bin": "a",
+            "say": "Most sponges have no symmetry."
+          },
+          {
+            "text": "Hydra",
+            "bin": "r",
+            "say": "A cnidarian: radial."
+          },
+          {
+            "text": "Jellyfish",
+            "bin": "r",
+            "say": "A cnidarian: radial."
+          },
+          {
+            "text": "Comb jelly",
+            "bin": "r",
+            "say": "A ctenophore: radial."
+          },
+          {
+            "text": "Adult starfish",
+            "bin": "r",
+            "say": "Adult echinoderms are radial; their larvae are bilateral."
+          },
+          {
+            "text": "Earthworm",
+            "bin": "b",
+            "say": "Bilateral, with repeated segments."
+          },
+          {
+            "text": "Cockroach",
+            "bin": "b",
+            "say": "Bilateral."
+          },
+          {
+            "text": "Frog",
+            "bin": "b",
+            "say": "Bilateral."
+          }
+        ],
+        "doneText": "Symmetry sorted!"
+      }
+    },
+    {
+      "label": "Phyla",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each phylum onto its special feature.",
+        "intro": "Each phylum has a feature that marks it out.",
+        "pairs": [
+          [
+            {
+              "text": "Porifera (sponges)"
+            },
+            {
+              "text": "Canal system with collar cells"
+            },
+            "Water flows in through pores."
+          ],
+          [
+            {
+              "text": "Cnidaria"
+            },
+            {
+              "text": "Stinging cells"
+            },
+            "Cnidoblasts on the tentacles catch prey."
+          ],
+          [
+            {
+              "text": "Ctenophora"
+            },
+            {
+              "text": "Eight rows of comb plates"
+            },
+            "The combs beat to swim."
+          ],
+          [
+            {
+              "text": "Arthropoda"
+            },
+            {
+              "text": "Jointed legs; the largest phylum"
+            },
+            "Insects, spiders, crabs."
+          ],
+          [
+            {
+              "text": "Echinodermata"
+            },
+            {
+              "text": "Water vascular system, tube feet"
+            },
+            "Starfish, sea urchins."
+          ]
+        ],
+        "doneText": "Phyla matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The largest phylum of the animal kingdom is…",
+            "options": ["Arthropoda", "Mollusca", "Chordata", "Annelida"],
+            "answer": 0,
+            "explain": "About two-thirds of named animal species are arthropods."
+          },
+          {
+            "q": "An earthworm's body is divided into repeated segments. This is called…",
+            "options": ["metamerism", "metamorphosis", "radial symmetry", "budding"],
+            "answer": 0,
+            "explain": "True segmentation: metameric segmentation."
+          },
+          {
+            "q": "Flame cells help in excretion in…",
+            "options": ["flatworms", "roundworms", "earthworms", "insects"],
+            "answer": 0,
+            "explain": "Platyhelminthes have flame cells."
+          },
+          {
+            "q": "A feature found only in mammals is…",
+            "options": ["mammary glands", "a four-chambered heart", "lungs", "a backbone"],
+            "answer": 0,
+            "explain": "Birds also have a four-chambered heart."
+          },
+          {
+            "type": "truefalse",
+            "q": "All vertebrates are chordates, but not all chordates are vertebrates.",
+            "answer": true,
+            "explain": "Urochordates and cephalochordates have no backbone."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Birds are warm-blooded.",
+            "reason": "They keep a constant body temperature.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Sharks, whose skeleton is made of cartilage, belong to…",
+            "options": ["cartilaginous fishes", "bony fishes", "amphibians", "jawless fishes"],
+            "answer": 0,
+            "explain": "Class Chondrichthyes."
+          }
+        ]
+      }
+    }
+  ]
+}

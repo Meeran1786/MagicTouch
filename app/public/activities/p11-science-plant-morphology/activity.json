@@ -1,0 +1,318 @@
+{
+  "id": "p11-science-plant-morphology",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Morphology of flowering plants",
+  "icon": "🌸",
+  "topic": "Root, stem and leaf and their modifications; inflorescence, the flower and its parts, fruit and seed; floral formula and floral diagram; families Fabaceae, Solanaceae and Liliaceae",
+  "concept": "science.biology.plant-morphology",
+  "doneText": "Chapter complete! You can describe a flowering plant.",
+  "steps": [
+    {
+      "label": "Build a flower",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set the number of sepals, petals, stamens and carpels. Watch the flower and its floral formula.",
+        "intro": "A flower has four whorls: sepals (K), petals (C), stamens (A) and carpels (G). A floral formula sums it up. Parts in threes are typical of monocots; parts in fours or fives of dicots.",
+        "sliders": [
+          {
+            "id": "K",
+            "label": "Sepals, K",
+            "min": 3,
+            "max": 5,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "id": "C",
+            "label": "Petals, C",
+            "min": 3,
+            "max": 5,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "id": "A",
+            "label": "Stamens, A",
+            "min": 3,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "id": "G",
+            "label": "Carpels, G",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "k": "K",
+          "c": "C",
+          "a": "A",
+          "gg": "G",
+          "parts": "K + C + A + G"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"mfgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"mfmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"mfsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"mfds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><circle cx=\"210\" cy=\"205\" r=\"190\" fill=\"#FBF7FA\" stroke=\"#EADBE5\" stroke-width=\"2\"/><g filter=\"url(#mfds)\"><g opacity=\"{min(1, max(0, K - 0))}\" transform=\"rotate({0*360/K + 180/K} 210 205)\"><ellipse cx=\"210\" cy=\"85\" rx=\"30\" ry=\"60\" fill=\"#6FBF73\" stroke=\"#2F7D3E\" stroke-width=\"3\"/></g><g opacity=\"{min(1, max(0, K - 1))}\" transform=\"rotate({1*360/K + 180/K} 210 205)\"><ellipse cx=\"210\" cy=\"85\" rx=\"30\" ry=\"60\" fill=\"#6FBF73\" stroke=\"#2F7D3E\" stroke-width=\"3\"/></g><g opacity=\"{min(1, max(0, K - 2))}\" transform=\"rotate({2*360/K + 180/K} 210 205)\"><ellipse cx=\"210\" cy=\"85\" rx=\"30\" ry=\"60\" fill=\"#6FBF73\" stroke=\"#2F7D3E\" stroke-width=\"3\"/></g><g opacity=\"{min(1, max(0, K - 3))}\" transform=\"rotate({3*360/K + 180/K} 210 205)\"><ellipse cx=\"210\" cy=\"85\" rx=\"30\" ry=\"60\" fill=\"#6FBF73\" stroke=\"#2F7D3E\" stroke-width=\"3\"/></g><g opacity=\"{min(1, max(0, K - 4))}\" transform=\"rotate({4*360/K + 180/K} 210 205)\"><ellipse cx=\"210\" cy=\"85\" rx=\"30\" ry=\"60\" fill=\"#6FBF73\" stroke=\"#2F7D3E\" stroke-width=\"3\"/></g><g opacity=\"{min(1, max(0, C - 0))}\" transform=\"rotate({0*360/C} 210 205)\"><ellipse cx=\"210\" cy=\"123\" rx=\"42\" ry=\"74\" fill=\"#F7A8C4\" stroke=\"#CC3054\" stroke-width=\"3\"/></g><g opacity=\"{min(1, max(0, C - 1))}\" transform=\"rotate({1*360/C} 210 205)\"><ellipse cx=\"210\" cy=\"123\" rx=\"42\" ry=\"74\" fill=\"#F7A8C4\" stroke=\"#CC3054\" stroke-width=\"3\"/></g><g opacity=\"{min(1, max(0, C - 2))}\" transform=\"rotate({2*360/C} 210 205)\"><ellipse cx=\"210\" cy=\"123\" rx=\"42\" ry=\"74\" fill=\"#F7A8C4\" stroke=\"#CC3054\" stroke-width=\"3\"/></g><g opacity=\"{min(1, max(0, C - 3))}\" transform=\"rotate({3*360/C} 210 205)\"><ellipse cx=\"210\" cy=\"123\" rx=\"42\" ry=\"74\" fill=\"#F7A8C4\" stroke=\"#CC3054\" stroke-width=\"3\"/></g><g opacity=\"{min(1, max(0, C - 4))}\" transform=\"rotate({4*360/C} 210 205)\"><ellipse cx=\"210\" cy=\"123\" rx=\"42\" ry=\"74\" fill=\"#F7A8C4\" stroke=\"#CC3054\" stroke-width=\"3\"/></g><g opacity=\"{min(1, max(0, A - 0))}\" transform=\"rotate({0*360/A} 210 205)\"><line x1=\"210\" y1=\"205\" x2=\"210\" y2=\"161\" stroke=\"#C9A227\" stroke-width=\"3\"/><ellipse cx=\"210\" cy=\"157\" rx=\"7\" ry=\"10\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, A - 1))}\" transform=\"rotate({1*360/A} 210 205)\"><line x1=\"210\" y1=\"205\" x2=\"210\" y2=\"161\" stroke=\"#C9A227\" stroke-width=\"3\"/><ellipse cx=\"210\" cy=\"157\" rx=\"7\" ry=\"10\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, A - 2))}\" transform=\"rotate({2*360/A} 210 205)\"><line x1=\"210\" y1=\"205\" x2=\"210\" y2=\"161\" stroke=\"#C9A227\" stroke-width=\"3\"/><ellipse cx=\"210\" cy=\"157\" rx=\"7\" ry=\"10\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, A - 3))}\" transform=\"rotate({3*360/A} 210 205)\"><line x1=\"210\" y1=\"205\" x2=\"210\" y2=\"161\" stroke=\"#C9A227\" stroke-width=\"3\"/><ellipse cx=\"210\" cy=\"157\" rx=\"7\" ry=\"10\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, A - 4))}\" transform=\"rotate({4*360/A} 210 205)\"><line x1=\"210\" y1=\"205\" x2=\"210\" y2=\"161\" stroke=\"#C9A227\" stroke-width=\"3\"/><ellipse cx=\"210\" cy=\"157\" rx=\"7\" ry=\"10\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, A - 5))}\" transform=\"rotate({5*360/A} 210 205)\"><line x1=\"210\" y1=\"205\" x2=\"210\" y2=\"161\" stroke=\"#C9A227\" stroke-width=\"3\"/><ellipse cx=\"210\" cy=\"157\" rx=\"7\" ry=\"10\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, A - 6))}\" transform=\"rotate({6*360/A} 210 205)\"><line x1=\"210\" y1=\"205\" x2=\"210\" y2=\"161\" stroke=\"#C9A227\" stroke-width=\"3\"/><ellipse cx=\"210\" cy=\"157\" rx=\"7\" ry=\"10\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, A - 7))}\" transform=\"rotate({7*360/A} 210 205)\"><line x1=\"210\" y1=\"205\" x2=\"210\" y2=\"161\" stroke=\"#C9A227\" stroke-width=\"3\"/><ellipse cx=\"210\" cy=\"157\" rx=\"7\" ry=\"10\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, A - 8))}\" transform=\"rotate({8*360/A} 210 205)\"><line x1=\"210\" y1=\"205\" x2=\"210\" y2=\"161\" stroke=\"#C9A227\" stroke-width=\"3\"/><ellipse cx=\"210\" cy=\"157\" rx=\"7\" ry=\"10\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, A - 9))}\" transform=\"rotate({9*360/A} 210 205)\"><line x1=\"210\" y1=\"205\" x2=\"210\" y2=\"161\" stroke=\"#C9A227\" stroke-width=\"3\"/><ellipse cx=\"210\" cy=\"157\" rx=\"7\" ry=\"10\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/></g></g><circle cx=\"210\" cy=\"205\" r=\"34\" fill=\"#FDF2C4\" stroke=\"#E0C25A\" stroke-width=\"2\"/><g opacity=\"{min(1, max(0, G - 0))}\" transform=\"rotate({0*360/G} 210 205)\"><circle cx=\"210\" cy=\"{205 - 10*min(1, G - 1)}\" r=\"11\" fill=\"#9BD27A\" stroke=\"#2F7D3E\" stroke-width=\"2.5\"/></g><g opacity=\"{min(1, max(0, G - 1))}\" transform=\"rotate({1*360/G} 210 205)\"><circle cx=\"210\" cy=\"{205 - 10*min(1, G - 1)}\" r=\"11\" fill=\"#9BD27A\" stroke=\"#2F7D3E\" stroke-width=\"2.5\"/></g><g opacity=\"{min(1, max(0, G - 2))}\" transform=\"rotate({2*360/G} 210 205)\"><circle cx=\"210\" cy=\"{205 - 10*min(1, G - 1)}\" r=\"11\" fill=\"#9BD27A\" stroke=\"#2F7D3E\" stroke-width=\"2.5\"/></g><g opacity=\"{min(1, max(0, G - 3))}\" transform=\"rotate({3*360/G} 210 205)\"><circle cx=\"210\" cy=\"{205 - 10*min(1, G - 1)}\" r=\"11\" fill=\"#9BD27A\" stroke=\"#2F7D3E\" stroke-width=\"2.5\"/></g><g opacity=\"{min(1, max(0, G - 4))}\" transform=\"rotate({4*360/G} 210 205)\"><circle cx=\"210\" cy=\"{205 - 10*min(1, G - 1)}\" r=\"11\" fill=\"#9BD27A\" stroke=\"#2F7D3E\" stroke-width=\"2.5\"/></g><text x=\"440\" y=\"56\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\">Floral formula</text><text x=\"440\" y=\"96\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\">K{K} C{C} A{A} G{G}</text><text x=\"440\" y=\"150\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">Sepals (K) = {K}</text><text x=\"440\" y=\"190\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">Petals (C) = {C}</text><text x=\"440\" y=\"230\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Stamens (A) = {A}</text><text x=\"440\" y=\"270\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Carpels (G) = {G}</text><g opacity=\"{max(0, 1 - abs(C - 3))}\"><text x=\"440\" y=\"330\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Trimerous: typical of monocots</text></g><g opacity=\"{max(0, 1 - abs(C - 4))}\"><text x=\"440\" y=\"330\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Tetramerous: many dicots</text></g><g opacity=\"{max(0, 1 - abs(C - 5))}\"><text x=\"440\" y=\"330\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Pentamerous: many dicots</text></g><text x=\"440\" y=\"372\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">green: sepals · pink: petals</text><text x=\"440\" y=\"398\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">yellow: stamens · centre: carpels</text></svg>",
+        "solution": {
+          "title": "Floral formula",
+          "lines": ["K{K} C{C} A{A} G{G}", "{parts} floral parts in all"],
+          "note": "The number of petals tells you the merism: 3, 4 or 5."
+        },
+        "predict": [
+          {
+            "text": "This flower has 4 petals. Make it 5 petals. The flower becomes…",
+            "set": {
+              "C": 4
+            },
+            "then": {
+              "C": 5
+            },
+            "options": ["pentamerous, like many dicots", "trimerous, like monocots", "tetramerous"],
+            "answer": 0,
+            "explain": "Parts in fives: pentamerous."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a trimerous flower: 3 sepals, 3 petals and 6 stamens.",
+            "outputs": [
+              {
+                "id": "k",
+                "equals": 3
+              },
+              {
+                "id": "c",
+                "equals": 3
+              },
+              {
+                "id": "a",
+                "equals": 6
+              }
+            ],
+            "say": "Parts in threes: a monocot flower."
+          },
+          {
+            "text": "Make a pentamerous flower with 5 sepals, 5 petals and 5 stamens.",
+            "outputs": [
+              {
+                "id": "k",
+                "equals": 5
+              },
+              {
+                "id": "c",
+                "equals": 5
+              },
+              {
+                "id": "a",
+                "equals": 5
+              }
+            ],
+            "say": "Parts in fives, like a brinjal flower."
+          },
+          {
+            "text": "Make a mustard flower: 4 petals, 6 stamens and 2 carpels.",
+            "outputs": [
+              {
+                "id": "c",
+                "equals": 4
+              },
+              {
+                "id": "a",
+                "equals": 6
+              },
+              {
+                "id": "gg",
+                "equals": 2
+              }
+            ],
+            "say": "Mustard has 4 petals, 6 stamens and 2 fused carpels."
+          }
+        ],
+        "doneText": "You can build and read a flower!"
+      }
+    },
+    {
+      "label": "Monocot or dicot?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each feature into its group.",
+        "intro": "Monocots and dicots differ in their seeds, roots, leaves and flowers.",
+        "bins": [
+          {
+            "id": "m",
+            "label": "Monocot"
+          },
+          {
+            "id": "d",
+            "label": "Dicot"
+          }
+        ],
+        "items": [
+          {
+            "text": "One cotyledon in the seed",
+            "bin": "m",
+            "say": "Mono means one."
+          },
+          {
+            "text": "Two cotyledons in the seed",
+            "bin": "d",
+            "say": "Di means two."
+          },
+          {
+            "text": "Parallel veins in the leaf",
+            "bin": "m",
+            "say": "As in grasses and banana."
+          },
+          {
+            "text": "Net-like veins in the leaf",
+            "bin": "d",
+            "say": "Reticulate venation."
+          },
+          {
+            "text": "Fibrous roots",
+            "bin": "m",
+            "say": "As in wheat."
+          },
+          {
+            "text": "Tap root",
+            "bin": "d",
+            "say": "As in mustard."
+          },
+          {
+            "text": "Flower parts in threes",
+            "bin": "m",
+            "say": "Trimerous flowers."
+          },
+          {
+            "text": "Flower parts in fours or fives",
+            "bin": "d",
+            "say": "Tetramerous or pentamerous flowers."
+          }
+        ],
+        "doneText": "Features sorted!"
+      }
+    },
+    {
+      "label": "Modifications",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each modification onto its plant.",
+        "intro": "Roots, stems and leaves change their shape to do special jobs.",
+        "pairs": [
+          [
+            {
+              "text": "Stem tendrils for climbing"
+            },
+            {
+              "text": "Cucumber, grapevine"
+            },
+            "Slender coils that wind round a support."
+          ],
+          [
+            {
+              "text": "Stem thorns"
+            },
+            {
+              "text": "Citrus, bougainvillea"
+            },
+            "Woody, pointed thorns protect the plant."
+          ],
+          [
+            {
+              "text": "Leaves turned into spines"
+            },
+            {
+              "text": "Cactus"
+            },
+            "Less leaf surface, so less water is lost."
+          ],
+          [
+            {
+              "text": "Breathing roots"
+            },
+            {
+              "text": "Mangroves (Rhizophora)"
+            },
+            "They grow upward to take in air."
+          ],
+          [
+            {
+              "text": "Prop roots"
+            },
+            {
+              "text": "Banyan tree"
+            },
+            "They hang down from branches and support them."
+          ]
+        ],
+        "doneText": "Modifications matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The arrangement of petals in a pea flower is…",
+            "options": ["vexillary", "valvate", "twisted", "imbricate"],
+            "answer": 0,
+            "explain": "One large standard petal covers two wings, which cover the keel."
+          },
+          {
+            "q": "A potato is a modified…",
+            "options": ["stem", "root", "leaf", "fruit"],
+            "answer": 0,
+            "explain": "Its eyes are nodes with buds."
+          },
+          {
+            "q": "The arrangement of ovules inside the ovary is called…",
+            "options": ["placentation", "aestivation", "phyllotaxy", "venation"],
+            "answer": 0,
+            "explain": "Phyllotaxy is the arrangement of leaves."
+          },
+          {
+            "q": "A flower that can be cut into two equal halves through any vertical plane is…",
+            "options": ["actinomorphic", "zygomorphic", "asymmetric", "unisexual"],
+            "answer": 0,
+            "explain": "Radially symmetrical, like mustard and chilli."
+          },
+          {
+            "type": "truefalse",
+            "q": "A sweet potato is a modified root.",
+            "answer": true,
+            "explain": "It is a swollen root that stores food."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Mustard has a superior ovary.",
+            "reason": "In its flower, the other parts are attached below the ovary.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "In guava, two leaves grow at each node facing each other. This phyllotaxy is…",
+            "options": ["opposite", "alternate", "whorled", "spiral"],
+            "answer": 0,
+            "explain": "Calotropis and guava have opposite leaves."
+          }
+        ]
+      }
+    }
+  ]
+}

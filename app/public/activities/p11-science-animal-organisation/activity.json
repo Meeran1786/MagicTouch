@@ -1,0 +1,274 @@
+{
+  "id": "p11-science-animal-organisation",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Structural organisation in animals",
+  "icon": "🐸",
+  "topic": "Animal tissues (epithelial, connective, muscular and neural) and the morphology, anatomy and life of the frog",
+  "concept": "science.biology.animal-organisation",
+  "doneText": "Chapter complete! You know how an animal body is organised.",
+  "steps": [
+    {
+      "label": "A cold-blooded frog",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the temperature of the pond. Watch the frog's body temperature and what it does.",
+        "intro": "Frogs are cold-blooded: their body temperature changes with the surroundings. In very cold weather they sleep in burrows through the winter, and in very hot, dry weather through the summer.",
+        "sliders": [
+          {
+            "id": "T",
+            "label": "Pond temperature",
+            "min": 0,
+            "max": 45,
+            "step": 1,
+            "value": 25,
+            "unit": "°C"
+          }
+        ],
+        "formulas": {
+          "fT": "T",
+          "hib": "min(1, max(0, 11 - T))",
+          "aes": "min(1, max(0, T - 39))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"fogl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"fomt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"fosh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"fods\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"46\" y=\"70\" width=\"28\" height=\"270\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#9A8A96\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"352\" r=\"22\" fill=\"#3D6FD6\" stroke=\"#9A8A96\" stroke-width=\"3\"/><rect x=\"52\" y=\"{330 - (T)*5}\" width=\"16\" height=\"{(T)*5 + 14}\" rx=\"8\" fill=\"#3D6FD6\"/><text x=\"60\" y=\"398\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Pond</text><rect x=\"136\" y=\"70\" width=\"28\" height=\"270\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#9A8A96\" stroke-width=\"3\"/><circle cx=\"150\" cy=\"352\" r=\"22\" fill=\"#2FA86A\" stroke=\"#9A8A96\" stroke-width=\"3\"/><rect x=\"142\" y=\"{330 - (T)*5}\" width=\"16\" height=\"{(T)*5 + 14}\" rx=\"8\" fill=\"#2FA86A\"/><text x=\"150\" y=\"398\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Frog</text><rect x=\"226\" y=\"70\" width=\"28\" height=\"270\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#9A8A96\" stroke-width=\"3\"/><circle cx=\"240\" cy=\"352\" r=\"22\" fill=\"#CC3054\" stroke=\"#9A8A96\" stroke-width=\"3\"/><rect x=\"232\" y=\"{330 - (37)*5}\" width=\"16\" height=\"{(37)*5 + 14}\" rx=\"8\" fill=\"#CC3054\"/><text x=\"240\" y=\"398\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">You</text><text x=\"110\" y=\"52\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">0 to 50 °C</text><rect x=\"300\" y=\"250\" width=\"440\" height=\"110\" rx=\"14\" fill=\"#E9DDCB\"/><path d=\"M300 250 L740 250\" stroke=\"#B89C78\" stroke-width=\"4\"/><g opacity=\"{1 - hib - aes}\" transform=\"translate(640 214)\"><ellipse cx=\"0\" cy=\"0\" rx=\"60\" ry=\"34\" fill=\"#5DAE6A\" stroke=\"#2F7D3E\" stroke-width=\"3\"/><circle cx=\"-30\" cy=\"-30\" r=\"14\" fill=\"#5DAE6A\" stroke=\"#2F7D3E\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"-30\" r=\"14\" fill=\"#5DAE6A\" stroke=\"#2F7D3E\" stroke-width=\"3\"/><circle cx=\"-30\" cy=\"-32\" r=\"6\" fill=\"#3D0E37\"/><circle cx=\"30\" cy=\"-32\" r=\"6\" fill=\"#3D0E37\"/><path d=\"M-52 20 q-30 14 -40 30 M52 20 q30 14 40 30\" stroke=\"#2F7D3E\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/></g><g opacity=\"{hib + aes}\"><ellipse cx=\"640\" cy=\"318\" rx=\"80\" ry=\"32\" fill=\"#C9AE8A\"/><g transform=\"translate(640 322) scale(0.6)\"><ellipse cx=\"0\" cy=\"0\" rx=\"60\" ry=\"34\" fill=\"#5DAE6A\" stroke=\"#2F7D3E\" stroke-width=\"3\"/><circle cx=\"-30\" cy=\"-30\" r=\"14\" fill=\"#5DAE6A\" stroke=\"#2F7D3E\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"-30\" r=\"14\" fill=\"#5DAE6A\" stroke=\"#2F7D3E\" stroke-width=\"3\"/><circle cx=\"-30\" cy=\"-32\" r=\"6\" fill=\"#3D0E37\"/><circle cx=\"30\" cy=\"-32\" r=\"6\" fill=\"#3D0E37\"/><path d=\"M-52 20 q-30 14 -40 30 M52 20 q30 14 40 30\" stroke=\"#2F7D3E\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/></g><text x=\"676\" y=\"282\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">z z z</text></g><g opacity=\"{hib}\"><text x=\"320\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">Too cold: winter sleep</text><text x=\"320\" y=\"88\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">(hibernation) in a burrow</text></g><g opacity=\"{aes}\"><text x=\"320\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">Too hot: summer sleep</text><text x=\"320\" y=\"88\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">(aestivation) in a burrow</text></g><g opacity=\"{1 - hib - aes}\"><text x=\"320\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\">The frog is active</text></g><text x=\"320\" y=\"136\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Pond = {T} °C</text><text x=\"320\" y=\"174\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\">Frog body = {fT} °C</text><text x=\"320\" y=\"212\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">Your body = 37 °C</text><text x=\"320\" y=\"392\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">sleep limits are rough, for this model</text></svg>",
+        "solution": {
+          "title": "Cold-blooded",
+          "lines": ["Frog body = pond = {T} °C", "Your body stays at 37 °C"],
+          "note": "Animals whose temperature follows the surroundings are poikilotherms."
+        },
+        "predict": [
+          {
+            "text": "The pond is at 25 °C. Cool it to 5 °C. The frog's body temperature will…",
+            "set": {
+              "T": 25
+            },
+            "then": {
+              "T": 5
+            },
+            "options": ["fall to about 5 °C", "stay at 25 °C", "rise to 37 °C"],
+            "answer": 0,
+            "explain": "A frog cannot keep its body warm: it follows the pond."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the frog as warm as you: 37 °C.",
+            "outputs": [
+              {
+                "id": "fT",
+                "equals": 37
+              }
+            ],
+            "say": "Only when the surroundings are at 37 °C."
+          },
+          {
+            "text": "Send the frog into winter sleep.",
+            "outputs": [
+              {
+                "id": "hib",
+                "equals": 1
+              }
+            ],
+            "say": "Hibernation: it rests in a burrow until the cold passes."
+          },
+          {
+            "text": "Send the frog into summer sleep.",
+            "outputs": [
+              {
+                "id": "aes",
+                "equals": 1
+              }
+            ],
+            "say": "Aestivation: it hides from heat and dryness."
+          }
+        ],
+        "doneText": "You understand a cold-blooded animal!"
+      }
+    },
+    {
+      "label": "Tissues",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each example into its tissue type.",
+        "intro": "Epithelium covers and lines. Connective tissue links and supports. Muscle contracts.",
+        "bins": [
+          {
+            "id": "e",
+            "label": "Epithelial"
+          },
+          {
+            "id": "c",
+            "label": "Connective"
+          },
+          {
+            "id": "m",
+            "label": "Muscular"
+          }
+        ],
+        "items": [
+          {
+            "text": "Lining of blood vessels",
+            "bin": "e",
+            "say": "Flat, squamous epithelium."
+          },
+          {
+            "text": "Ciliated lining of the air tubes",
+            "bin": "e",
+            "say": "Cilia move mucus along."
+          },
+          {
+            "text": "Glands",
+            "bin": "e",
+            "say": "Glandular epithelium makes secretions."
+          },
+          {
+            "text": "Blood",
+            "bin": "c",
+            "say": "A fluid connective tissue."
+          },
+          {
+            "text": "Bone",
+            "bin": "c",
+            "say": "Hard matrix with calcium salts."
+          },
+          {
+            "text": "Cartilage",
+            "bin": "c",
+            "say": "Found in the nose tip and outer ear."
+          },
+          {
+            "text": "Wall of the heart",
+            "bin": "m",
+            "say": "Cardiac muscle."
+          },
+          {
+            "text": "Biceps of the arm",
+            "bin": "m",
+            "say": "Skeletal muscle."
+          }
+        ],
+        "doneText": "Tissues sorted!"
+      }
+    },
+    {
+      "label": "The frog",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each part of the frog onto its fact.",
+        "intro": "The frog lives both in water and on land.",
+        "pairs": [
+          [
+            {
+              "text": "Heart"
+            },
+            {
+              "text": "Three chambers: two atria, one ventricle"
+            },
+            "Mixed blood leaves the ventricle."
+          ],
+          [
+            {
+              "text": "Skin"
+            },
+            {
+              "text": "Breathes in water"
+            },
+            "Cutaneous respiration through moist skin."
+          ],
+          [
+            {
+              "text": "Cloaca"
+            },
+            {
+              "text": "Shared opening for waste and sex cells"
+            },
+            "Faeces, urine and gametes leave through it."
+          ],
+          [
+            {
+              "text": "Nictitating membrane"
+            },
+            {
+              "text": "Protects the eyes in water"
+            },
+            "A thin, see-through eyelid."
+          ],
+          [
+            {
+              "text": "Tympanum"
+            },
+            {
+              "text": "Receives sound"
+            },
+            "The eardrum on each side of the head."
+          ]
+        ],
+        "doneText": "Frog matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Frogs excrete their nitrogen waste mainly as…",
+            "options": ["urea", "ammonia", "uric acid", "creatine"],
+            "answer": 0,
+            "explain": "Frogs are ureotelic."
+          },
+          {
+            "q": "The tissue that joins a muscle to a bone is a…",
+            "options": ["tendon", "ligament", "cartilage", "adipose tissue"],
+            "answer": 0,
+            "explain": "A ligament joins bone to bone."
+          },
+          {
+            "q": "Cardiac muscle is found in the…",
+            "options": ["wall of the heart", "biceps", "stomach wall", "tongue"],
+            "answer": 0,
+            "explain": "It contracts all through life without tiring."
+          },
+          {
+            "q": "A frog does not drink water because…",
+            "options": [
+              "it absorbs water through its skin",
+              "it needs no water",
+              "it gets water only from food",
+              "its mouth is closed"
+            ],
+            "answer": 0,
+            "explain": "Its moist skin takes in water."
+          },
+          {
+            "type": "truefalse",
+            "q": "Male frogs have vocal sacs that make their croak louder.",
+            "answer": true,
+            "explain": "Vocal sacs and a copulatory pad mark the male."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Frogs are poikilotherms.",
+            "reason": "Their body temperature changes with the surroundings.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Neurons are the cells of…",
+            "options": ["neural tissue", "connective tissue", "epithelium", "muscle"],
+            "answer": 0,
+            "explain": "They carry nerve impulses."
+          }
+        ]
+      }
+    }
+  ]
+}

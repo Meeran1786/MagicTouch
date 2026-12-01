@@ -1,0 +1,297 @@
+{
+  "id": "p11-science-bio-classification",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Biological classification",
+  "icon": "🦠",
+  "topic": "The five-kingdom classification: Monera, Protista, Fungi, Plantae and Animalia; viruses, viroids, prions and lichens",
+  "concept": "science.biology.biological-classification",
+  "doneText": "Chapter complete! You know the five kingdoms.",
+  "steps": [
+    {
+      "label": "Bacteria multiply",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set the starting cells, the generation time and the time. Watch the bacteria multiply.",
+        "intro": "Bacteria belong to the kingdom Monera. Most reproduce by binary fission: one cell splits into two, again and again, so their number doubles every generation.",
+        "sliders": [
+          {
+            "id": "N0",
+            "label": "Starting cells",
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "g",
+            "label": "Generation time",
+            "min": 20,
+            "max": 60,
+            "step": 10,
+            "value": 30,
+            "unit": "min"
+          },
+          {
+            "id": "t",
+            "label": "Time",
+            "min": 0,
+            "max": 180,
+            "step": 10,
+            "value": 0,
+            "unit": "min"
+          }
+        ],
+        "formulas": {
+          "gens": "floor(t / g)",
+          "N": "N0 * 2^floor(t / g)",
+          "tm": "t"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"bcgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"bcmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"bcsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"bcds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"34\" y=\"36\" width=\"392\" height=\"318\" rx=\"22\" fill=\"#F3F8F4\" stroke=\"#C9DCCF\" stroke-width=\"3\"/><text x=\"230\" y=\"60\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">a drop of culture (first 64 cells drawn)</text><g opacity=\"{min(1, max(0, N - 0))}\"><rect x=\"54\" y=\"85\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 1))}\"><rect x=\"100\" y=\"85\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 2))}\"><rect x=\"146\" y=\"85\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 3))}\"><rect x=\"192\" y=\"85\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 4))}\"><rect x=\"238\" y=\"85\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 5))}\"><rect x=\"284\" y=\"85\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 6))}\"><rect x=\"330\" y=\"85\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 7))}\"><rect x=\"376\" y=\"85\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 8))}\"><rect x=\"54\" y=\"119\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 9))}\"><rect x=\"100\" y=\"119\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 10))}\"><rect x=\"146\" y=\"119\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 11))}\"><rect x=\"192\" y=\"119\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 12))}\"><rect x=\"238\" y=\"119\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 13))}\"><rect x=\"284\" y=\"119\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 14))}\"><rect x=\"330\" y=\"119\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 15))}\"><rect x=\"376\" y=\"119\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 16))}\"><rect x=\"54\" y=\"153\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 17))}\"><rect x=\"100\" y=\"153\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 18))}\"><rect x=\"146\" y=\"153\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 19))}\"><rect x=\"192\" y=\"153\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 20))}\"><rect x=\"238\" y=\"153\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 21))}\"><rect x=\"284\" y=\"153\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 22))}\"><rect x=\"330\" y=\"153\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 23))}\"><rect x=\"376\" y=\"153\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 24))}\"><rect x=\"54\" y=\"187\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 25))}\"><rect x=\"100\" y=\"187\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 26))}\"><rect x=\"146\" y=\"187\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 27))}\"><rect x=\"192\" y=\"187\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 28))}\"><rect x=\"238\" y=\"187\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 29))}\"><rect x=\"284\" y=\"187\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 30))}\"><rect x=\"330\" y=\"187\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 31))}\"><rect x=\"376\" y=\"187\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 32))}\"><rect x=\"54\" y=\"221\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 33))}\"><rect x=\"100\" y=\"221\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 34))}\"><rect x=\"146\" y=\"221\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 35))}\"><rect x=\"192\" y=\"221\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 36))}\"><rect x=\"238\" y=\"221\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 37))}\"><rect x=\"284\" y=\"221\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 38))}\"><rect x=\"330\" y=\"221\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 39))}\"><rect x=\"376\" y=\"221\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 40))}\"><rect x=\"54\" y=\"255\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 41))}\"><rect x=\"100\" y=\"255\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 42))}\"><rect x=\"146\" y=\"255\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 43))}\"><rect x=\"192\" y=\"255\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 44))}\"><rect x=\"238\" y=\"255\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 45))}\"><rect x=\"284\" y=\"255\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 46))}\"><rect x=\"330\" y=\"255\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 47))}\"><rect x=\"376\" y=\"255\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 48))}\"><rect x=\"54\" y=\"289\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 49))}\"><rect x=\"100\" y=\"289\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 50))}\"><rect x=\"146\" y=\"289\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 51))}\"><rect x=\"192\" y=\"289\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 52))}\"><rect x=\"238\" y=\"289\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 53))}\"><rect x=\"284\" y=\"289\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 54))}\"><rect x=\"330\" y=\"289\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 55))}\"><rect x=\"376\" y=\"289\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 56))}\"><rect x=\"54\" y=\"323\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 57))}\"><rect x=\"100\" y=\"323\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 58))}\"><rect x=\"146\" y=\"323\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 59))}\"><rect x=\"192\" y=\"323\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 60))}\"><rect x=\"238\" y=\"323\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 61))}\"><rect x=\"284\" y=\"323\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 62))}\"><rect x=\"330\" y=\"323\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#45B97C\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 63))}\"><rect x=\"376\" y=\"323\" width=\"30\" height=\"18\" rx=\"9\" fill=\"#2FA86A\" stroke=\"#1F7A4C\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, N - 64))}\"><rect x=\"96\" y=\"356\" width=\"268\" height=\"34\" rx=\"17\" fill=\"#CC3054\"/><text x=\"230\" y=\"380\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">more than 64 cells now</text></g><text x=\"470\" y=\"64\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\">Binary fission</text><g transform=\"translate(470 84)\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"26\" rx=\"13\" fill=\"#2FA86A\"/><text x=\"78\" y=\"20\" font-size=\"22\" font-weight=\"800\" fill=\"#6E6170\">→</text><rect x=\"104\" y=\"0\" width=\"34\" height=\"26\" rx=\"13\" fill=\"#2FA86A\"/><rect x=\"144\" y=\"0\" width=\"34\" height=\"26\" rx=\"13\" fill=\"#2FA86A\"/></g><text x=\"470\" y=\"156\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Time = {t} min</text><text x=\"470\" y=\"204\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">Divisions = {gens}</text><text x=\"470\" y=\"252\" font-size=\"28\" font-weight=\"800\" fill=\"#CC3054\">Bacteria = {N}</text><text x=\"470\" y=\"320\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">one cell splits into two</text><text x=\"470\" y=\"346\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">every generation time</text></svg>",
+        "solution": {
+          "title": "Doubling",
+          "lines": ["Divisions = {t} ÷ {g}, whole number = {gens}", "Bacteria = {N0} × 2 to the power {gens} = {N}"],
+          "note": "Each division doubles the number, so the count grows very fast."
+        },
+        "predict": [
+          {
+            "text": "After 60 minutes there are 4 bacteria. Wait until 120 minutes. There will be…",
+            "set": {
+              "N0": 1,
+              "g": 30,
+              "t": 60
+            },
+            "then": {
+              "t": 120
+            },
+            "options": ["4 times as many", "twice as many", "the same number"],
+            "answer": 0,
+            "explain": "Two more divisions: 4 × 2 × 2 = 16."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Grow exactly 64 bacteria.",
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 64
+              }
+            ],
+            "say": "Six divisions of one cell make 64."
+          },
+          {
+            "text": "Make 16 bacteria in 60 minutes.",
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 16
+              },
+              {
+                "id": "tm",
+                "equals": 60
+              }
+            ],
+            "say": "For example, 2 cells dividing every 20 minutes: 4, 8, 16."
+          },
+          {
+            "text": "Make 48 bacteria after 4 divisions.",
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 48
+              },
+              {
+                "id": "gens",
+                "equals": 4
+              }
+            ],
+            "say": "3 cells × 16 = 48."
+          }
+        ],
+        "doneText": "You can model binary fission!"
+      }
+    },
+    {
+      "label": "Which kingdom?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each organism into its kingdom.",
+        "intro": "Monera have no nucleus. Protista are single-celled with a nucleus. Fungi absorb their food and have cell walls of chitin.",
+        "bins": [
+          {
+            "id": "m",
+            "label": "Monera"
+          },
+          {
+            "id": "p",
+            "label": "Protista"
+          },
+          {
+            "id": "f",
+            "label": "Fungi"
+          }
+        ],
+        "items": [
+          {
+            "text": "Bacteria",
+            "bin": "m",
+            "say": "No nuclear membrane: prokaryotes."
+          },
+          {
+            "text": "Blue-green algae",
+            "bin": "m",
+            "say": "Cyanobacteria are prokaryotes."
+          },
+          {
+            "text": "Mycoplasma",
+            "bin": "m",
+            "say": "The smallest living cells, with no cell wall."
+          },
+          {
+            "text": "Amoeba",
+            "bin": "p",
+            "say": "A single-celled protozoan."
+          },
+          {
+            "text": "Paramoecium",
+            "bin": "p",
+            "say": "A ciliated protozoan."
+          },
+          {
+            "text": "Diatoms",
+            "bin": "p",
+            "say": "Chrysophytes with silica walls."
+          },
+          {
+            "text": "Mushroom",
+            "bin": "f",
+            "say": "A club fungus."
+          },
+          {
+            "text": "Yeast",
+            "bin": "f",
+            "say": "A single-celled fungus."
+          }
+        ],
+        "doneText": "Kingdoms sorted!"
+      }
+    },
+    {
+      "label": "Outside the kingdoms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each name onto what it is.",
+        "intro": "Some agents and partnerships do not fit neatly into the five kingdoms.",
+        "pairs": [
+          [
+            {
+              "text": "Virus"
+            },
+            {
+              "text": "Protein coat round DNA or RNA"
+            },
+            "Inert outside a living cell."
+          ],
+          [
+            {
+              "text": "Viroid"
+            },
+            {
+              "text": "Free RNA with no protein coat"
+            },
+            "It causes potato spindle tuber disease."
+          ],
+          [
+            {
+              "text": "Prion"
+            },
+            {
+              "text": "An abnormally folded protein"
+            },
+            "It causes mad cow disease in cattle."
+          ],
+          [
+            {
+              "text": "Lichen"
+            },
+            {
+              "text": "An alga and a fungus living together"
+            },
+            "Lichens do not grow in polluted air."
+          ],
+          [
+            {
+              "text": "Mycoplasma"
+            },
+            {
+              "text": "The smallest cells, no cell wall"
+            },
+            "They can live without oxygen."
+          ]
+        ],
+        "doneText": "Matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The five-kingdom classification was proposed by…",
+            "options": ["R. H. Whittaker", "Carolus Linnaeus", "Charles Darwin", "Aristotle"],
+            "answer": 0,
+            "explain": "Whittaker proposed it in 1969."
+          },
+          {
+            "q": "The cell walls of fungi are made of…",
+            "options": ["chitin and polysaccharides", "cellulose only", "silica", "peptidoglycan only"],
+            "answer": 0,
+            "explain": "Fungal walls contain chitin."
+          },
+          {
+            "q": "Tobacco mosaic virus contains…",
+            "options": ["RNA", "DNA", "both DNA and RNA", "no nucleic acid"],
+            "answer": 0,
+            "explain": "Plant viruses usually have RNA."
+          },
+          {
+            "q": "Red tides in the sea are caused by…",
+            "options": ["dinoflagellates", "diatoms", "euglenoids", "slime moulds"],
+            "answer": 0,
+            "explain": "Red dinoflagellates multiply so fast that the sea looks red."
+          },
+          {
+            "type": "truefalse",
+            "q": "Viruses are placed in the kingdom Monera.",
+            "answer": false,
+            "explain": "Viruses are not included in any of the five kingdoms."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Diatomaceous earth is used for polishing and filtering.",
+            "reason": "Diatom cell walls contain silica and do not decay easily.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Special cells called heterocysts that fix nitrogen are found in…",
+            "options": ["Nostoc", "Yeast", "Amoeba", "Mushroom"],
+            "answer": 0,
+            "explain": "Nostoc and Anabaena are cyanobacteria."
+          }
+        ]
+      }
+    }
+  ]
+}

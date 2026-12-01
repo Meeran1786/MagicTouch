@@ -1,0 +1,285 @@
+{
+  "id": "p11-maths-permutations",
+  "level": "inter-1",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Permutations and combinations",
+  "icon": "🎲",
+  "topic": "Fundamental principle of counting, factorial notation, permutations of distinct and repeated objects, combinations and their uses",
+  "concept": "maths.counting.permutations-combinations",
+  "doneText": "Chapter complete! You can count arrangements and selections.",
+  "steps": [
+    {
+      "label": "Arrange or choose",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the number of students and how many are picked. Compare arrangements with selections.",
+        "intro": "Arranging r of n students in a row, order matters: ⁿPᵣ ways. Choosing a group of r, order does not matter: ⁿCᵣ ways.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Students, n",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 5,
+            "unit": ""
+          },
+          {
+            "id": "r",
+            "label": "Picked, r",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "P": "(1 + min(1, max(0, r - 0)) * (n - 0 - 1)) * (1 + min(1, max(0, r - 1)) * (n - 1 - 1)) * (1 + min(1, max(0, r - 2)) * (n - 2 - 1)) * (1 + min(1, max(0, r - 3)) * (n - 3 - 1)) * (1 + min(1, max(0, r - 4)) * (n - 4 - 1)) * (1 + min(1, max(0, r - 5)) * (n - 5 - 1)) * (1 + min(1, max(0, r - 6)) * (n - 6 - 1)) * (1 + min(1, max(0, r - 7)) * (n - 7 - 1)) * (1 + min(1, max(0, r - 8)) * (n - 8 - 1)) * (1 + min(1, max(0, r - 9)) * (n - 9 - 1))",
+          "rf": "(1 + min(1, max(0, r - 0)) * (0)) * (1 + min(1, max(0, r - 1)) * (1)) * (1 + min(1, max(0, r - 2)) * (2)) * (1 + min(1, max(0, r - 3)) * (3)) * (1 + min(1, max(0, r - 4)) * (4)) * (1 + min(1, max(0, r - 5)) * (5)) * (1 + min(1, max(0, r - 6)) * (6)) * (1 + min(1, max(0, r - 7)) * (7)) * (1 + min(1, max(0, r - 8)) * (8)) * (1 + min(1, max(0, r - 9)) * (9))",
+          "C": "P / rf"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"pmgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"pmmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"pmsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"pmds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><text x=\"40\" y=\"56\" font-size=\"22\" font-weight=\"800\" fill=\"#6E6170\">n students · r chosen (orange)</text><g opacity=\"{min(1, max(0, n - 0))}\"><rect x=\"45\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#EFE6EC\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"45\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#E96E24\" opacity=\"{min(1, max(0, r - 0))}\"/><text x=\"60\" y=\"108\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">1</text></g><g opacity=\"{min(1, max(0, n - 1))}\"><rect x=\"82\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#EFE6EC\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"82\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#E96E24\" opacity=\"{min(1, max(0, r - 1))}\"/><text x=\"97\" y=\"108\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">2</text></g><g opacity=\"{min(1, max(0, n - 2))}\"><rect x=\"119\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#EFE6EC\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"119\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#E96E24\" opacity=\"{min(1, max(0, r - 2))}\"/><text x=\"134\" y=\"108\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">3</text></g><g opacity=\"{min(1, max(0, n - 3))}\"><rect x=\"156\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#EFE6EC\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"156\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#E96E24\" opacity=\"{min(1, max(0, r - 3))}\"/><text x=\"171\" y=\"108\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">4</text></g><g opacity=\"{min(1, max(0, n - 4))}\"><rect x=\"193\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#EFE6EC\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"193\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#E96E24\" opacity=\"{min(1, max(0, r - 4))}\"/><text x=\"208\" y=\"108\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">5</text></g><g opacity=\"{min(1, max(0, n - 5))}\"><rect x=\"230\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#EFE6EC\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"230\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#E96E24\" opacity=\"{min(1, max(0, r - 5))}\"/><text x=\"245\" y=\"108\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">6</text></g><g opacity=\"{min(1, max(0, n - 6))}\"><rect x=\"267\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#EFE6EC\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"267\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#E96E24\" opacity=\"{min(1, max(0, r - 6))}\"/><text x=\"282\" y=\"108\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">7</text></g><g opacity=\"{min(1, max(0, n - 7))}\"><rect x=\"304\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#EFE6EC\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"304\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#E96E24\" opacity=\"{min(1, max(0, r - 7))}\"/><text x=\"319\" y=\"108\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">8</text></g><g opacity=\"{min(1, max(0, n - 8))}\"><rect x=\"341\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#EFE6EC\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"341\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#E96E24\" opacity=\"{min(1, max(0, r - 8))}\"/><text x=\"356\" y=\"108\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">9</text></g><g opacity=\"{min(1, max(0, n - 9))}\"><rect x=\"378\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#EFE6EC\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"378\" y=\"80\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#E96E24\" opacity=\"{min(1, max(0, r - 9))}\"/><text x=\"393\" y=\"108\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">10</text></g><rect x=\"40\" y=\"160\" width=\"390\" height=\"210\" rx=\"16\" fill=\"#FBF7FA\" stroke=\"#EADBE5\" stroke-width=\"3\"/><text x=\"62\" y=\"210\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">Arrange in order:</text><text x=\"62\" y=\"252\" font-size=\"34\" font-weight=\"800\" fill=\"#CC3054\">ⁿPᵣ = {P}</text><text x=\"62\" y=\"300\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">Choose a group:</text><text x=\"62\" y=\"342\" font-size=\"34\" font-weight=\"800\" fill=\"#3D6FD6\">ⁿCᵣ = {C}</text><text x=\"470\" y=\"70\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\">n = {n}, r = {r}</text><text x=\"470\" y=\"116\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">r! = {rf}</text><text x=\"470\" y=\"200\" font-size=\"20\" font-weight=\"700\" fill=\"#6E6170\">ⁿPᵣ = n! ÷ (n − r)!</text><text x=\"470\" y=\"236\" font-size=\"20\" font-weight=\"700\" fill=\"#6E6170\">ⁿCᵣ = ⁿPᵣ ÷ r!</text><text x=\"470\" y=\"290\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">each group of r can be</text><text x=\"470\" y=\"316\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">ordered in r! ways</text></svg>",
+        "solution": {
+          "title": "Permutations and combinations",
+          "lines": ["ⁿPᵣ = {P}", "ⁿCᵣ = {P} ÷ {rf} = {C}"],
+          "note": "Picking r is the same as leaving out n − r, so ⁿCᵣ = ⁿCₙ₋ᵣ. When r is more than n there is no way at all."
+        },
+        "predict": [
+          {
+            "text": "From 5 students, a group of 2 can be chosen in 10 ways. Now choose a group of 3. The number of ways will…",
+            "set": {
+              "n": 5,
+              "r": 2
+            },
+            "then": {
+              "r": 3
+            },
+            "options": ["stay 10", "rise to 60", "fall to 5"],
+            "answer": 0,
+            "explain": "Choosing 3 to go is the same as choosing 2 to stay behind: ⁵C₃ = ⁵C₂ = 10."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Find a way to make exactly 120 arrangements.",
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 120
+              }
+            ],
+            "say": "For example ⁶P₃ = 6 × 5 × 4 = 120, or ⁵P₅ = 5! = 120."
+          },
+          {
+            "text": "Make ⁿC₂ = 15.",
+            "inputs": [
+              {
+                "id": "r",
+                "equals": 2
+              }
+            ],
+            "outputs": [
+              {
+                "id": "C",
+                "equals": 15
+              }
+            ],
+            "say": "n = 6: 6 × 5 ÷ 2 = 15 handshakes among 6 people."
+          },
+          {
+            "text": "Make ⁿPᵣ = ⁿCᵣ = 7.",
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 7
+              },
+              {
+                "id": "C",
+                "equals": 7
+              }
+            ],
+            "say": "n = 7 and r = 1: one student can be ordered in only one way."
+          }
+        ],
+        "doneText": "You can count arrangements and selections!"
+      }
+    },
+    {
+      "label": "Does order matter?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each problem into the right group.",
+        "intro": "If swapping two chosen items gives something new, order matters: it is a permutation.",
+        "bins": [
+          {
+            "id": "pe",
+            "label": "Permutation (order matters)"
+          },
+          {
+            "id": "co",
+            "label": "Combination (order does not)"
+          }
+        ],
+        "items": [
+          {
+            "text": "Seating 5 guests in a row",
+            "bin": "pe",
+            "say": "Swapping two guests gives a new seating."
+          },
+          {
+            "text": "A 4-digit PIN from 0 to 9, no repeats",
+            "bin": "pe",
+            "say": "1234 and 4321 are different PINs."
+          },
+          {
+            "text": "Gold, silver and bronze among 8 runners",
+            "bin": "pe",
+            "say": "Who wins gold matters."
+          },
+          {
+            "text": "Arranging the letters of INDIA",
+            "bin": "pe",
+            "say": "Different orders spell different words."
+          },
+          {
+            "text": "A cricket team of 11 from 15 players",
+            "bin": "co",
+            "say": "The team is the same whatever order you pick them in."
+          },
+          {
+            "text": "3 questions to answer out of 5",
+            "bin": "co",
+            "say": "Only which questions matters."
+          },
+          {
+            "text": "Handshakes among 10 people",
+            "bin": "co",
+            "say": "A shakes B is the same as B shakes A."
+          },
+          {
+            "text": "A committee of 4 from 12 teachers",
+            "bin": "co",
+            "say": "A committee has no order."
+          }
+        ],
+        "doneText": "Order sorted!"
+      }
+    },
+    {
+      "label": "Values",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each expression onto its value.",
+        "intro": "n! = n × (n − 1) × … × 2 × 1, and 0! = 1.",
+        "pairs": [
+          [
+            {
+              "text": "5!"
+            },
+            {
+              "text": "120"
+            },
+            "5 × 4 × 3 × 2 × 1."
+          ],
+          [
+            {
+              "text": "0!"
+            },
+            {
+              "text": "1"
+            },
+            "There is exactly one way to arrange nothing."
+          ],
+          [
+            {
+              "text": "⁶P₂"
+            },
+            {
+              "text": "30"
+            },
+            "6 × 5."
+          ],
+          [
+            {
+              "text": "⁶C₂"
+            },
+            {
+              "text": "15"
+            },
+            "30 ÷ 2!."
+          ],
+          [
+            {
+              "text": "⁷C₃"
+            },
+            {
+              "text": "35"
+            },
+            "7 × 6 × 5 ÷ 6."
+          ]
+        ],
+        "doneText": "Values matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "In how many ways can the letters of the word BOOK be arranged?",
+            "options": ["12", "24", "6", "4"],
+            "answer": 0,
+            "explain": "4! ÷ 2! = 12, because the two Os are alike."
+          },
+          {
+            "q": "A shirt comes in 4 colours and 3 sizes. How many choices are there?",
+            "options": ["12", "7", "4", "3"],
+            "answer": 0,
+            "explain": "By the fundamental principle of counting: 4 × 3."
+          },
+          {
+            "q": "If ⁿC₂ = ⁿC₈, then n is…",
+            "options": ["10", "6", "16", "8"],
+            "answer": 0,
+            "explain": "ⁿCᵣ = ⁿCₙ₋ᵣ, so 2 + 8 = n."
+          },
+          {
+            "q": "How many diagonals does a hexagon have?",
+            "options": ["9", "15", "6", "12"],
+            "answer": 0,
+            "explain": "⁶C₂ − 6 = 15 − 6: the lines joining corners, minus the sides."
+          },
+          {
+            "type": "truefalse",
+            "q": "ⁿPᵣ = r! × ⁿCᵣ.",
+            "answer": true,
+            "explain": "Choose the group, then arrange it in r! ways."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The number of ways to choose 0 objects from n is 1.",
+            "reason": "ⁿC₀ = n! ÷ (0! × n!) and 0! = 1.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: choosing nothing can be done in exactly one way."
+          },
+          {
+            "q": "In how many ways can 3 boys and 2 girls sit in a row if the girls sit together?",
+            "options": ["48", "24", "120", "12"],
+            "answer": 0,
+            "explain": "Treat the girls as one unit: 4! × 2! = 48."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "p11-science-plant-kingdom",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Plant kingdom",
+  "icon": "🌿",
+  "topic": "Algae, bryophytes, pteridophytes, gymnosperms and angiosperms; haploid and diploid generations and the patterns of plant life cycles",
+  "concept": "science.biology.plant-kingdom",
+  "doneText": "Chapter complete! You can tell the plant groups apart.",
+  "steps": [
+    {
+      "label": "Two generations",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Pick a plant group and a haploid number n. Watch which generation is the main plant.",
+        "intro": "Plants alternate between a haploid gametophyte with n chromosomes and a diploid sporophyte with 2n. In mosses the gametophyte is the main plant; in ferns and seed plants the sporophyte is.",
+        "sliders": [
+          {
+            "id": "grp",
+            "label": "Plant group",
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "id": "n",
+            "label": "Haploid number, n",
+            "min": 2,
+            "max": 12,
+            "step": 1,
+            "value": 7,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "gam": "n",
+          "spo": "2*n",
+          "endo": "3*n*max(0, 1 - abs(grp - 4)) + n*max(0, 1 - abs(grp - 3))",
+          "dom": "min(1, grp - 1)",
+          "pg": "grp"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"pkgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"pkmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"pksh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"pkds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><linearGradient id=\"pkfl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9DDE5\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><rect x=\"0\" y=\"330\" width=\"470\" height=\"60\" fill=\"url(#pkfl)\"/><line x1=\"0\" y1=\"330\" x2=\"470\" y2=\"330\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><g opacity=\"{max(0, 1 - abs(grp - 1))}\"><ellipse cx=\"150\" cy=\"330\" rx=\"110\" ry=\"14\" fill=\"url(#pksh)\"/><path d=\"M60 330 Q80 250 150 236 Q220 250 240 330 Z\" fill=\"#5DAE6A\" stroke=\"#2F7D3E\" stroke-width=\"3\"/><path d=\"M90 300 l10 -30 M130 290 l8 -40 M175 290 l-6 -38 M210 302 l-10 -28\" stroke=\"#2F7D3E\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"238\" x2=\"150\" y2=\"150\" stroke=\"#8A6A3A\" stroke-width=\"4\"/><ellipse cx=\"150\" cy=\"140\" rx=\"9\" ry=\"16\" fill=\"#B5894A\"/><text x=\"250\" y=\"270\" font-size=\"20\" font-weight=\"800\" fill=\"#2FA86A\">big: gametophyte (n)</text><text x=\"178\" y=\"150\" font-size=\"20\" font-weight=\"800\" fill=\"#E96E24\">small: sporophyte (2n)</text></g><g opacity=\"{min(1, max(0, grp - 1))}\"><ellipse cx=\"160\" cy=\"330\" rx=\"120\" ry=\"14\" fill=\"url(#pksh)\"/><g opacity=\"{max(0, 1 - abs(grp - 2))}\"><path d=\"M160 330 C120 260 70 200 40 140 M160 330 C150 240 150 160 160 80 M160 330 C200 260 250 200 280 140\" fill=\"none\" stroke=\"#2F7D3E\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M60 170 l26 -6 M80 205 l26 -6 M150 120 l22 0 M150 170 l22 0 M240 170 l26 6 M220 205 l26 6\" stroke=\"#5DAE6A\" stroke-width=\"12\" stroke-linecap=\"round\"/><ellipse cx=\"300\" cy=\"326\" rx=\"12\" ry=\"6\" fill=\"#5DAE6A\" stroke=\"#2F7D3E\" stroke-width=\"2\"/><text x=\"250\" y=\"304\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\">tiny prothallus (n)</text></g><g opacity=\"{max(0, 1 - abs(grp - 3))}\"><rect x=\"150\" y=\"190\" width=\"20\" height=\"140\" fill=\"#8A5A2E\"/><path d=\"M160 60 L80 200 L240 200 Z\" fill=\"#2F7D3E\"/><path d=\"M160 30 L100 140 L220 140 Z\" fill=\"#3E9150\"/><ellipse cx=\"226\" cy=\"230\" rx=\"10\" ry=\"16\" fill=\"#B5894A\"/></g><g opacity=\"{max(0, 1 - abs(grp - 4))}\"><rect x=\"150\" y=\"200\" width=\"22\" height=\"130\" fill=\"#8A5A2E\"/><circle cx=\"160\" cy=\"150\" r=\"92\" fill=\"#3E9150\"/><circle cx=\"120\" cy=\"130\" r=\"44\" fill=\"#5DAE6A\"/><circle cx=\"196\" cy=\"168\" r=\"10\" fill=\"#F3A328\"/><circle cx=\"140\" cy=\"186\" r=\"10\" fill=\"#F3A328\"/></g><text x=\"20\" y=\"390\" font-size=\"20\" font-weight=\"800\" fill=\"#E96E24\">big: sporophyte (2n), the plant you see</text></g><text x=\"500\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">Plant group {grp}</text><text x=\"500\" y=\"90\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" opacity=\"{max(0, 1 - abs(grp - 1))}\">Bryophyte (moss)</text><text x=\"500\" y=\"90\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" opacity=\"{max(0, 1 - abs(grp - 2))}\">Pteridophyte (fern)</text><text x=\"500\" y=\"90\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" opacity=\"{max(0, 1 - abs(grp - 3))}\">Gymnosperm (pine)</text><text x=\"500\" y=\"90\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" opacity=\"{max(0, 1 - abs(grp - 4))}\">Angiosperm (mango)</text><text x=\"500\" y=\"144\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">Gametophyte: n = {gam}</text><text x=\"500\" y=\"188\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Sporophyte: 2n = {spo}</text><g opacity=\"{max(0, 1 - abs(grp - 4))}\"><text x=\"500\" y=\"236\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">Endosperm: 3n = {endo}</text></g><g opacity=\"{max(0, 1 - abs(grp - 3))}\"><text x=\"500\" y=\"236\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">Endosperm: n = {endo}</text></g><g opacity=\"{min(1, max(0, 3 - grp))}\"><text x=\"500\" y=\"236\" font-size=\"22\" font-weight=\"800\" fill=\"#6E6170\">No seeds, no endosperm</text></g><text x=\"500\" y=\"300\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">n: chromosomes in a</text><text x=\"500\" y=\"326\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">haploid cell</text><text x=\"500\" y=\"384\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">1 moss · 2 fern · 3 pine · 4 mango</text></svg>",
+        "solution": {
+          "title": "Haploid and diploid",
+          "lines": ["Gametophyte n = {gam}, sporophyte 2n = {spo}", "Flowering plant endosperm 3n; pine endosperm n"],
+          "note": "Double fertilisation makes the triploid endosperm of flowering plants."
+        },
+        "predict": [
+          {
+            "text": "A flowering plant with n = 7 has an endosperm of 21 chromosomes. Switch to a pine. Its endosperm will have…",
+            "set": {
+              "grp": 4,
+              "n": 7
+            },
+            "then": {
+              "grp": 3
+            },
+            "options": ["7 chromosomes", "21 chromosomes", "14 chromosomes"],
+            "answer": 0,
+            "explain": "In gymnosperms the endosperm is the haploid female gametophyte."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Show a plant whose main body is the gametophyte.",
+            "outputs": [
+              {
+                "id": "dom",
+                "equals": 0
+              }
+            ],
+            "say": "In mosses the leafy plant is the haploid gametophyte."
+          },
+          {
+            "text": "Make the endosperm of a flowering plant 24 chromosomes.",
+            "outputs": [
+              {
+                "id": "pg",
+                "equals": 4
+              },
+              {
+                "id": "endo",
+                "equals": 24
+              }
+            ],
+            "say": "3n = 24, so n = 8."
+          },
+          {
+            "text": "Make the sporophyte of a fern 2n = 20.",
+            "outputs": [
+              {
+                "id": "pg",
+                "equals": 2
+              },
+              {
+                "id": "spo",
+                "equals": 20
+              }
+            ],
+            "say": "A fern plant is the sporophyte: n = 10."
+          }
+        ],
+        "doneText": "You can follow both generations!"
+      }
+    },
+    {
+      "label": "Which group?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each plant into its group.",
+        "intro": "Bryophytes have no vascular tissue. Pteridophytes have vascular tissue but no seeds. Gymnosperms have naked seeds.",
+        "bins": [
+          {
+            "id": "b",
+            "label": "Bryophytes"
+          },
+          {
+            "id": "p",
+            "label": "Pteridophytes"
+          },
+          {
+            "id": "g",
+            "label": "Gymnosperms"
+          }
+        ],
+        "items": [
+          {
+            "text": "Funaria (a moss)",
+            "bin": "b",
+            "say": "A moss: the leafy gametophyte."
+          },
+          {
+            "text": "Marchantia (a liverwort)",
+            "bin": "b",
+            "say": "A flat, leafy liverwort."
+          },
+          {
+            "text": "Sphagnum (peat moss)",
+            "bin": "b",
+            "say": "Peat moss holds water and is used as fuel."
+          },
+          {
+            "text": "Selaginella",
+            "bin": "p",
+            "say": "It makes two kinds of spores."
+          },
+          {
+            "text": "Equisetum (horsetail)",
+            "bin": "p",
+            "say": "A pteridophyte with jointed stems."
+          },
+          {
+            "text": "Dryopteris (a fern)",
+            "bin": "p",
+            "say": "A fern."
+          },
+          {
+            "text": "Pinus (pine)",
+            "bin": "g",
+            "say": "Its seeds sit naked on the cone scales."
+          },
+          {
+            "text": "Cycas",
+            "bin": "g",
+            "say": "Its coralloid roots hold cyanobacteria."
+          }
+        ],
+        "doneText": "Plants sorted!"
+      }
+    },
+    {
+      "label": "Algae",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each name onto its feature.",
+        "intro": "Algae are grouped by their pigments and the food they store.",
+        "pairs": [
+          [
+            {
+              "text": "Green algae"
+            },
+            {
+              "text": "Chlorophyll a and b, store starch"
+            },
+            "Like land plants."
+          ],
+          [
+            {
+              "text": "Brown algae"
+            },
+            {
+              "text": "Fucoxanthin, store laminarin"
+            },
+            "Kelps can be very large."
+          ],
+          [
+            {
+              "text": "Red algae"
+            },
+            {
+              "text": "Phycoerythrin, store floridean starch"
+            },
+            "Red pigment absorbs light deep in the sea."
+          ],
+          [
+            {
+              "text": "Agar"
+            },
+            {
+              "text": "From the red algae Gelidium, Gracilaria"
+            },
+            "Used to grow microbes and in jellies."
+          ],
+          [
+            {
+              "text": "Chlorella"
+            },
+            {
+              "text": "Protein-rich food for space travellers"
+            },
+            "A single-celled green alga."
+          ]
+        ],
+        "doneText": "Algae matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The main plant body of a moss is the…",
+            "options": ["gametophyte", "sporophyte", "prothallus", "endosperm"],
+            "answer": 0,
+            "explain": "The sporophyte grows on the gametophyte."
+          },
+          {
+            "q": "Two kinds of spores, large and small, are made by…",
+            "options": ["Selaginella", "Funaria", "Marchantia", "Pinus"],
+            "answer": 0,
+            "explain": "Selaginella and Salvinia are heterosporous."
+          },
+          {
+            "q": "The coralloid roots of Cycas hold…",
+            "options": [
+              "nitrogen-fixing cyanobacteria",
+              "mycorrhizal fungi",
+              "root nodules of bacteria",
+              "stored starch only"
+            ],
+            "answer": 0,
+            "explain": "Pine roots have fungi; Cycas roots have cyanobacteria."
+          },
+          {
+            "q": "The amphibians of the plant kingdom are the…",
+            "options": ["bryophytes", "pteridophytes", "gymnosperms", "algae"],
+            "answer": 0,
+            "explain": "They live on land but need water for fertilisation."
+          },
+          {
+            "type": "truefalse",
+            "q": "In gymnosperms the ovules are not enclosed in an ovary.",
+            "answer": true,
+            "explain": "Gymnosperm means naked seed."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Flowering plants show double fertilisation.",
+            "reason": "One male gamete fuses with the egg and the other with the two polar nuclei.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "The endosperm of a flowering plant is…",
+            "options": ["triploid", "haploid", "diploid", "tetraploid"],
+            "answer": 0,
+            "explain": "A male gamete fuses with two polar nuclei: 3n."
+          }
+        ]
+      }
+    }
+  ]
+}
