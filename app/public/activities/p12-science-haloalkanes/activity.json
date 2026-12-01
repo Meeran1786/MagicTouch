@@ -1,0 +1,295 @@
+{
+  "id": "p12-science-haloalkanes",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Haloalkanes and haloarenes",
+  "icon": "⚗️",
+  "topic": "Classification and naming, the nature of the C–X bond, methods of preparation, physical properties, nucleophilic substitution by SN1 and SN2 mechanisms, optical isomerism and stereochemistry, elimination reactions, reactions with metals, reactions of haloarenes, uses and environmental effects of polyhalogen compounds",
+  "concept": "science.chemistry.haloalkanes",
+  "doneText": "Chapter complete! You understand haloalkanes and haloarenes.",
+  "steps": [
+    {
+      "label": "Optical activity",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the share of the (+) form and the concentration. Watch how far the plane of polarised light turns.",
+        "intro": "A chiral molecule and its mirror image turn polarised light by equal amounts in opposite directions. An SN2 reaction inverts a chiral centre; an SN1 reaction gives an equal mixture of both forms.",
+        "sliders": [
+          {
+            "id": "p",
+            "label": "Share of the (+) form",
+            "min": 0,
+            "max": 100,
+            "step": 10,
+            "value": 70,
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Concentration",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.5,
+            "value": 1,
+            "unit": "g per mL"
+          }
+        ],
+        "formulas": {
+          "a": "40*c*(p/50 - 1)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"hagl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"hamt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"hash\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"hads\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><linearGradient id=\"hasl\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FCE9D9\"/><stop offset=\"1\" stop-color=\"#F6C9A6\"/></linearGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"380\" cy=\"246\" rx=\"330\" ry=\"12\" fill=\"url(#hash)\"/><circle cx=\"70\" cy=\"190\" r=\"30\" fill=\"#FFF3C4\" stroke=\"#F3A328\" stroke-width=\"4\"/><line x1=\"100\" y1=\"190\" x2=\"680\" y2=\"190\" stroke=\"#F3A328\" stroke-width=\"4\" stroke-dasharray=\"10 8\"/><rect x=\"140\" y=\"140\" width=\"16\" height=\"100\" rx=\"4\" fill=\"#631654\"/><line x1=\"148\" y1=\"120\" x2=\"148\" y2=\"260\" stroke=\"#631654\" stroke-width=\"3\"/><rect x=\"200\" y=\"160\" width=\"260\" height=\"60\" rx=\"30\" fill=\"url(#hasl)\" fill-opacity=\"{0.3 + c*0.35}\" stroke=\"#8E8A99\" stroke-width=\"3\"/><text x=\"330\" y=\"196\" font-size=\"17\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{c:1} g per mL, 1 dm</text><circle cx=\"600\" cy=\"190\" r=\"70\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"4\"/><line x1=\"600\" y1=\"120\" x2=\"600\" y2=\"260\" stroke=\"#C9B6C4\" stroke-width=\"3\" stroke-dasharray=\"6 6\"/><line x1=\"600\" y1=\"124\" x2=\"600\" y2=\"256\" stroke=\"#CC3054\" stroke-width=\"6\" stroke-linecap=\"round\" transform=\"rotate({a} 600 190)\"/><text x=\"600\" y=\"100\" font-size=\"18\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">analyser</text><rect x=\"60\" y=\"292\" width=\"360\" height=\"34\" rx=\"17\" fill=\"#3D6FD6\"/><rect x=\"60\" y=\"292\" width=\"{p*3.6}\" height=\"34\" rx=\"17\" fill=\"#CC3054\"/><text x=\"70\" y=\"352\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\">(+) form {p}%</text><text x=\"410\" y=\"352\" font-size=\"18\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"end\">(−) form {100 - p}%</text><text x=\"470\" y=\"310\" font-size=\"28\" font-weight=\"800\" fill=\"#CC3054\">Rotation = {a:0}°</text><text x=\"470\" y=\"346\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">pure (+) form: +40° per g per mL</text><text x=\"230\" y=\"392\" font-size=\"19\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - abs(p - 50)))}\">racemic mixture: no rotation</text></svg>",
+        "solution": {
+          "title": "Observed rotation",
+          "lines": [
+            "Excess of (+) form = {p}% − {100 - p}% = {2*p - 100}%",
+            "Rotation = +40 × {c:1} × {2*p - 100} ÷ 100 = {a:0}°"
+          ],
+          "note": "Equal amounts of the two forms cancel: a racemic mixture."
+        },
+        "predict": [
+          {
+            "text": "An SN2 reaction turns a pure (+) sample completely into its mirror image. The rotation will…",
+            "set": {
+              "p": 100,
+              "c": 1
+            },
+            "then": {
+              "p": 0,
+              "c": 1
+            },
+            "options": ["change sign", "fall to zero", "stay the same"],
+            "answer": 0,
+            "explain": "From +40° to −40°: inversion of configuration."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Turn the light as far to the left as you can.",
+            "outputs": [
+              {
+                "id": "a",
+                "equals": -80,
+                "tol": 0.001
+              }
+            ],
+            "say": "Pure (−) form at the highest concentration."
+          },
+          {
+            "text": "Make a racemic mixture, as an SN1 reaction does.",
+            "outputs": [
+              {
+                "id": "a",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Half (+) and half (−): no rotation."
+          },
+          {
+            "text": "Make a rotation of +24°.",
+            "outputs": [
+              {
+                "id": "a",
+                "equals": 24,
+                "tol": 0.001
+              }
+            ],
+            "say": "For example 80 percent (+) form at 1 gram per millilitre."
+          }
+        ],
+        "doneText": "You can read a polarimeter!"
+      }
+    },
+    {
+      "label": "SN1 or SN2?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each fact to the mechanism it describes.",
+        "intro": "Haloalkanes react with nucleophiles in two main ways.",
+        "bins": [
+          {
+            "id": "1",
+            "label": "SN1"
+          },
+          {
+            "id": "2",
+            "label": "SN2"
+          }
+        ],
+        "items": [
+          {
+            "text": "Goes through a carbocation",
+            "bin": "1",
+            "say": "The halide leaves first."
+          },
+          {
+            "text": "Rate depends only on the haloalkane",
+            "bin": "1",
+            "say": "First order."
+          },
+          {
+            "text": "Fastest for tertiary haloalkanes",
+            "bin": "1",
+            "say": "Tertiary carbocations are most stable."
+          },
+          {
+            "text": "Gives a racemic mixture",
+            "bin": "1",
+            "say": "The flat carbocation is attacked from either side."
+          },
+          {
+            "text": "One step, with no intermediate",
+            "bin": "2",
+            "say": "Bonds break and form together."
+          },
+          {
+            "text": "Rate depends on both reactants",
+            "bin": "2",
+            "say": "Second order."
+          },
+          {
+            "text": "Fastest for primary haloalkanes",
+            "bin": "2",
+            "say": "Less crowding at the back of the carbon."
+          },
+          {
+            "text": "Inverts the configuration",
+            "bin": "2",
+            "say": "Like an umbrella turning inside out."
+          }
+        ],
+        "doneText": "Mechanisms sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe haloalkanes and their reactions.",
+        "pairs": [
+          [
+            {
+              "text": "Chiral"
+            },
+            {
+              "text": "Not the same as its mirror image"
+            },
+            "Like your left and right hands."
+          ],
+          [
+            {
+              "text": "Enantiomers"
+            },
+            {
+              "text": "A pair of mirror image molecules"
+            },
+            "They turn light in opposite directions."
+          ],
+          [
+            {
+              "text": "Nucleophile"
+            },
+            {
+              "text": "A species with an electron pair that attacks carbon"
+            },
+            "Like OH⁻ or CN⁻."
+          ],
+          [
+            {
+              "text": "Elimination"
+            },
+            {
+              "text": "Loss of HX to form an alkene"
+            },
+            "Favoured by a strong base and heat."
+          ],
+          [
+            {
+              "text": "Freons"
+            },
+            {
+              "text": "Chlorofluorocarbons that damage the ozone layer"
+            },
+            "Once used in fridges."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which haloalkane reacts fastest by SN2?",
+            "options": ["CH₃Br", "(CH₃)₃CBr", "(CH₃)₂CHBr", "all at the same rate"],
+            "answer": 0,
+            "explain": "Methyl halides are the least crowded."
+          },
+          {
+            "q": "Haloarenes are much less reactive than haloalkanes towards nucleophiles because…",
+            "options": [
+              "the C–X bond has partial double bond character",
+              "they have no halogen",
+              "they are gases",
+              "they dissolve in water"
+            ],
+            "answer": 0,
+            "explain": "Resonance with the ring strengthens the bond."
+          },
+          {
+            "q": "The boiling points of haloalkanes increase from…",
+            "options": [
+              "chloride to bromide to iodide",
+              "iodide to bromide to chloride",
+              "they are all the same",
+              "fluoride to chloride only"
+            ],
+            "answer": 0,
+            "explain": "Bigger, heavier molecules have stronger van der Waals forces."
+          },
+          {
+            "q": "Chloroform is stored in dark bottles because in light it forms…",
+            "options": ["poisonous phosgene", "pure chlorine", "water", "oxygen"],
+            "answer": 0,
+            "explain": "Air and light oxidise it to phosgene, COCl₂."
+          },
+          {
+            "type": "truefalse",
+            "q": "A molecule with one chiral carbon is optically active.",
+            "answer": true,
+            "explain": "It is not the same as its mirror image."
+          },
+          {
+            "type": "assertion",
+            "assertion": "An SN1 reaction at a chiral carbon gives a racemic mixture.",
+            "reason": "The flat carbocation can be attacked equally from both faces.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "DDT was banned in many countries because it…",
+            "options": [
+              "builds up in food chains",
+              "is not an insecticide",
+              "dissolves easily in water",
+              "breaks down too quickly"
+            ],
+            "answer": 0,
+            "explain": "It is stored in fatty tissue and is not easily broken down."
+          }
+        ]
+      }
+    }
+  ]
+}

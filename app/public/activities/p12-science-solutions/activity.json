@@ -1,0 +1,295 @@
+{
+  "id": "p12-science-solutions",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Solutions",
+  "icon": "🧊",
+  "topic": "Types of solutions, ways of expressing concentration, solubility of solids and gases, vapour pressure and Raoult's law, ideal and non-ideal solutions, colligative properties: lowering of vapour pressure, elevation of boiling point, depression of freezing point, osmotic pressure, abnormal molar masses and the van 't Hoff factor",
+  "concept": "science.chemistry.solutions",
+  "doneText": "Chapter complete! You understand solutions.",
+  "steps": [
+    {
+      "label": "Boiling and freezing",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the solute and its amount. Watch the boiling and freezing points.",
+        "intro": "Dissolved particles make water boil at a higher temperature and freeze at a lower one. The change depends on how many particles there are, not on what they are: a colligative property.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Molality",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.5,
+            "value": 1,
+            "unit": "mol per kg"
+          },
+          {
+            "id": "i",
+            "label": "Particles per formula unit",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "bp": "100 + 0.52*i*m",
+          "fp": "-1.86*i*m"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"sogl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"somt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"sosh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"sods\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"210\" cy=\"378\" rx=\"173.6\" ry=\"10\" fill=\"url(#sosh)\"/><rect x=\"74\" y=\"205\" width=\"272\" height=\"161\" fill=\"#E4F1F6\"/><path d=\"M70 150 L70 360 Q70 370 80 370 L340 370 Q350 370 350 360 L350 150\" fill=\"url(#sogl)\" fill-opacity=\".35\" stroke=\"#8E8A99\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"250\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 0))}\"/><circle cx=\"152\" cy=\"250\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 1))}\"/><circle cx=\"204\" cy=\"250\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 2))}\"/><circle cx=\"256\" cy=\"250\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 3))}\"/><circle cx=\"122\" cy=\"288\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 4))}\"/><circle cx=\"174\" cy=\"288\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 5))}\"/><circle cx=\"226\" cy=\"288\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 6))}\"/><circle cx=\"278\" cy=\"288\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 7))}\"/><circle cx=\"100\" cy=\"326\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 8))}\"/><circle cx=\"152\" cy=\"326\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 9))}\"/><circle cx=\"204\" cy=\"326\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 10))}\"/><circle cx=\"256\" cy=\"326\" r=\"11\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\"{min(1, max(0, i*m*2 - 11))}\"/><g font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\"><text x=\"210\" y=\"60\" opacity=\"{min(1, max(0, 1 - abs(i - 1)))}\">glucose: stays as 1 particle</text><text x=\"210\" y=\"60\" opacity=\"{min(1, max(0, 1 - abs(i - 2)))}\">NaCl: splits into 2 ions</text><text x=\"210\" y=\"60\" opacity=\"{min(1, max(0, 1 - abs(i - 3)))}\">CaCl₂: splits into 3 ions</text></g><text x=\"210\" y=\"92\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">in 1 kg of water, {m:1} mol of solute</text><rect x=\"507\" y=\"60\" width=\"26\" height=\"250\" rx=\"13\" fill=\"#FFFFFF\" stroke=\"#8E8A99\" stroke-width=\"3\"/><circle cx=\"520\" cy=\"326\" r=\"22\" fill=\"#CC3054\" stroke=\"#8E8A99\" stroke-width=\"3\"/><rect x=\"514\" y=\"{300 - (bp - 100)*70}\" width=\"12\" height=\"{318 - (300 - (bp - 100)*70)}\" fill=\"#CC3054\"/><text x=\"520\" y=\"40\" font-size=\"19\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">boils at</text><rect x=\"647\" y=\"60\" width=\"26\" height=\"250\" rx=\"13\" fill=\"#FFFFFF\" stroke=\"#8E8A99\" stroke-width=\"3\"/><circle cx=\"660\" cy=\"326\" r=\"22\" fill=\"#3D6FD6\" stroke=\"#8E8A99\" stroke-width=\"3\"/><rect x=\"654\" y=\"{80 - fp*19}\" width=\"12\" height=\"{318 - (80 - fp*19)}\" fill=\"#3D6FD6\"/><text x=\"660\" y=\"40\" font-size=\"19\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">freezes at</text><text x=\"420\" y=\"384\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">{bp:2} °C</text><text x=\"600\" y=\"384\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">{fp:2} °C</text></svg>",
+        "solution": {
+          "title": "Colligative properties",
+          "lines": [
+            "Boiling point rise = i × Kb × m = {i} × 0.52 × {m:1} = {bp - 100:2} °C",
+            "Freezing point fall = i × Kf × m = {i} × 1.86 × {m:1} = {-fp:2} °C"
+          ],
+          "note": "For water, Kb = 0.52 and Kf = 1.86 K kg per mol."
+        },
+        "predict": [
+          {
+            "text": "One mole of salt, NaCl, is dissolved in place of one mole of glucose. The freezing point will fall…",
+            "set": {
+              "m": 1,
+              "i": 1
+            },
+            "then": {
+              "m": 1,
+              "i": 2
+            },
+            "options": ["twice as far", "half as far", "by the same amount"],
+            "answer": 0,
+            "explain": "NaCl splits into two ions, so there are twice as many particles: −1.86 becomes −3.72 °C."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the water freeze at the lowest temperature you can.",
+            "outputs": [
+              {
+                "id": "fp",
+                "equals": -11.16,
+                "tol": 0.001
+              }
+            ],
+            "say": "2 moles of a salt that splits into 3 ions."
+          },
+          {
+            "text": "Make the water freeze at −3.72 °C.",
+            "outputs": [
+              {
+                "id": "fp",
+                "equals": -3.72,
+                "tol": 0.001
+              }
+            ],
+            "say": "2 moles of particles in each kilogram of water."
+          },
+          {
+            "text": "Make the water boil at 101.56 °C.",
+            "outputs": [
+              {
+                "id": "bp",
+                "equals": 101.56,
+                "tol": 0.001
+              }
+            ],
+            "say": "3 moles of particles in each kilogram of water."
+          }
+        ],
+        "doneText": "You can change boiling and freezing points!"
+      }
+    },
+    {
+      "label": "Which property?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each everyday example to the property it shows.",
+        "intro": "Colligative properties explain many things we see every day.",
+        "bins": [
+          {
+            "id": "f",
+            "label": "Lower freezing point"
+          },
+          {
+            "id": "b",
+            "label": "Higher boiling point"
+          },
+          {
+            "id": "o",
+            "label": "Osmosis"
+          }
+        ],
+        "items": [
+          {
+            "text": "Salt spread on icy roads",
+            "bin": "f",
+            "say": "Salty water stays liquid below 0 °C."
+          },
+          {
+            "text": "Antifreeze in a car radiator",
+            "bin": "f",
+            "say": "Ethylene glycol stops the water freezing."
+          },
+          {
+            "text": "Salt and ice to make kulfi set",
+            "bin": "f",
+            "say": "The salty ice mixture is colder than 0 °C."
+          },
+          {
+            "text": "Salted water boils slightly hotter",
+            "bin": "b",
+            "say": "Its vapour pressure is lower."
+          },
+          {
+            "text": "Raisins swell in water",
+            "bin": "o",
+            "say": "Water moves in through the skin."
+          },
+          {
+            "text": "Salt preserves pickles",
+            "bin": "o",
+            "say": "Water leaves the microbes."
+          },
+          {
+            "text": "Red blood cells burst in pure water",
+            "bin": "o",
+            "say": "Water rushes into the cells."
+          },
+          {
+            "text": "Saline drip at 0.9 percent",
+            "bin": "o",
+            "say": "Isotonic with blood."
+          }
+        ],
+        "doneText": "Examples sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe solutions and their properties.",
+        "pairs": [
+          [
+            {
+              "text": "Molality"
+            },
+            {
+              "text": "Moles of solute in each kilogram of solvent"
+            },
+            "It does not change with temperature."
+          ],
+          [
+            {
+              "text": "Raoult's law"
+            },
+            {
+              "text": "Vapour pressure is proportional to the mole fraction"
+            },
+            "Ideal solutions obey it exactly."
+          ],
+          [
+            {
+              "text": "Azeotrope"
+            },
+            {
+              "text": "A mixture that boils at a constant temperature"
+            },
+            "It cannot be separated by simple distillation."
+          ],
+          [
+            {
+              "text": "Osmotic pressure"
+            },
+            {
+              "text": "The pressure that just stops osmosis"
+            },
+            "It equals C R T for a dilute solution."
+          ],
+          [
+            {
+              "text": "van 't Hoff factor"
+            },
+            {
+              "text": "How many particles each formula unit gives"
+            },
+            "About 2 for sodium chloride."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A colligative property depends on…",
+            "options": [
+              "the number of solute particles",
+              "the type of solute",
+              "the colour of the solution",
+              "the shape of the container"
+            ],
+            "answer": 0,
+            "explain": "Not on what the particles are."
+          },
+          {
+            "q": "The solubility of a gas in a liquid increases when…",
+            "options": [
+              "the pressure rises",
+              "the temperature rises",
+              "the liquid is stirred less",
+              "the gas is lighter"
+            ],
+            "answer": 0,
+            "explain": "That is Henry's law."
+          },
+          {
+            "q": "Molar masses found from colligative properties are best measured using…",
+            "options": ["osmotic pressure", "boiling point", "freezing point", "colour"],
+            "answer": 0,
+            "explain": "Osmotic pressure is large even for dilute solutions, and works at room temperature."
+          },
+          {
+            "q": "Which of these solutions has the lowest freezing point?",
+            "options": ["0.1 m CaCl₂", "0.1 m NaCl", "0.1 m glucose", "pure water"],
+            "answer": 0,
+            "explain": "CaCl₂ gives 3 ions, the most particles."
+          },
+          {
+            "type": "truefalse",
+            "q": "A solution of 1 mole of glucose and one of 1 mole of urea in the same water freeze at the same temperature.",
+            "answer": true,
+            "explain": "Neither splits up, so both give the same number of particles."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Divers use air diluted with helium in their tanks.",
+            "reason": "Nitrogen dissolves more in blood at high pressure, causing the bends.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "When a cell is placed in a hypertonic solution, it…",
+            "options": ["shrinks", "swells", "bursts", "stays the same"],
+            "answer": 0,
+            "explain": "Water moves out of the cell."
+          }
+        ]
+      }
+    }
+  ]
+}
