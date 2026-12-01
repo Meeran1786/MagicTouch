@@ -1,0 +1,284 @@
+{
+  "id": "p12-science-current-electricity",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Current electricity",
+  "icon": "🔌",
+  "topic": "Electric current, drift velocity and mobility, Ohm's law and its limits, resistivity and temperature, electrical energy and power, cells, emf and internal resistance, cells in series and parallel, Kirchhoff's rules, the Wheatstone bridge",
+  "concept": "science.physics.current-electricity",
+  "doneText": "Chapter complete! You understand current electricity.",
+  "steps": [
+    {
+      "label": "A real cell",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the outside resistance and the cell's internal resistance. Watch the current and the voltage.",
+        "intro": "A real cell has an emf of 12 volts, but some of it is used up pushing current through the cell itself. So the terminal voltage is less than the emf whenever a current flows.",
+        "sliders": [
+          {
+            "id": "R",
+            "label": "Outside resistance",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "value": 11,
+            "unit": "Ω"
+          },
+          {
+            "id": "r",
+            "label": "Internal resistance",
+            "min": 0,
+            "max": 4,
+            "step": 0.5,
+            "value": 1,
+            "unit": "Ω"
+          }
+        ],
+        "formulas": {
+          "I": "12/(R + r)",
+          "V": "12*R/(R + r)",
+          "lost": "12*r/(R + r)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ccgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"ccmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"ccsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"ccds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><path d=\"M70 90 L330 90 L330 300 L70 300 Z\" fill=\"none\" stroke=\"#3D0E37\" stroke-width=\"5\" stroke-linejoin=\"round\"/><rect x=\"150\" y=\"70\" width=\"100\" height=\"40\" rx=\"8\" fill=\"#F7B6CB\" stroke=\"#CC3054\" stroke-width=\"4\" filter=\"url(#ccds)\"/><rect x=\"150\" y=\"70\" width=\"100\" height=\"40\" rx=\"8\" fill=\"#F3A328\" opacity=\"{min(0.8, I*I*R/80)}\"/><text x=\"200\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">R = {R} Ω</text><rect x=\"44\" y=\"160\" width=\"52\" height=\"80\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><line x1=\"56\" y1=\"182\" x2=\"84\" y2=\"182\" stroke=\"#3D0E37\" stroke-width=\"6\"/><line x1=\"62\" y1=\"196\" x2=\"78\" y2=\"196\" stroke=\"#3D0E37\" stroke-width=\"4\"/><rect x=\"58\" y=\"210\" width=\"24\" height=\"20\" rx=\"3\" fill=\"#E96E24\"/><text x=\"112\" y=\"186\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">12 V cell</text><text x=\"112\" y=\"230\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\">r = {r} Ω</text><circle cx=\"330\" cy=\"195\" r=\"26\" fill=\"#FFFFFF\" stroke=\"#3D6FD6\" stroke-width=\"4\"/><text x=\"330\" y=\"203\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">A</text><text x=\"200\" y=\"350\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">orange: the cell's internal resistance</text><text x=\"420\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">A real cell</text><text x=\"420\" y=\"104\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">Current = {I:2} A</text><text x=\"420\" y=\"148\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Terminal voltage = {V:2} V</text><text x=\"420\" y=\"192\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Lost inside the cell = {lost:2} V</text><text x=\"420\" y=\"236\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">EMF = 12 V</text><text x=\"420\" y=\"300\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">I = E ÷ (R + r)</text><text x=\"420\" y=\"328\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">V = E − I × r</text></svg>",
+        "solution": {
+          "title": "Terminal voltage",
+          "lines": ["I = 12 ÷ ({R} + {r}) = {I:2} A", "V = 12 − {I:2} × {r} = {V:2} V"],
+          "note": "A cell with no internal resistance would keep its terminal voltage at 12 V."
+        },
+        "predict": [
+          {
+            "text": "The outside resistance falls from 11 Ω to 3 Ω. The terminal voltage will…",
+            "set": {
+              "R": 11,
+              "r": 1
+            },
+            "then": {
+              "R": 3,
+              "r": 1
+            },
+            "options": ["fall", "rise", "stay at 12 V"],
+            "answer": 0,
+            "explain": "More current flows, so more voltage is lost inside: from 11 V to 9 V."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Draw a current of 2 A.",
+            "outputs": [
+              {
+                "id": "I",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "R plus r must be 6 ohms."
+          },
+          {
+            "text": "Lose exactly 2 V inside the cell.",
+            "outputs": [
+              {
+                "id": "lost",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "Current times internal resistance is 2 volts."
+          },
+          {
+            "text": "Make the terminal voltage half the emf.",
+            "outputs": [
+              {
+                "id": "V",
+                "equals": 6,
+                "tol": 0.001
+              }
+            ],
+            "say": "When R equals r, half is lost inside."
+          }
+        ],
+        "doneText": "You understand internal resistance!"
+      }
+    },
+    {
+      "label": "More or less resistance?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each change to its effect on resistance.",
+        "intro": "The resistance of a wire depends on its length, its thickness, its material and its temperature.",
+        "bins": [
+          {
+            "id": "u",
+            "label": "Raises resistance"
+          },
+          {
+            "id": "d",
+            "label": "Lowers resistance"
+          }
+        ],
+        "items": [
+          {
+            "text": "A longer wire",
+            "bin": "u",
+            "say": "Resistance grows with length."
+          },
+          {
+            "text": "A thinner wire",
+            "bin": "u",
+            "say": "Resistance grows as the area falls."
+          },
+          {
+            "text": "Heating a metal wire",
+            "bin": "u",
+            "say": "The ions vibrate more."
+          },
+          {
+            "text": "Nichrome instead of copper",
+            "bin": "u",
+            "say": "Nichrome has a higher resistivity."
+          },
+          {
+            "text": "A shorter wire",
+            "bin": "d",
+            "say": "Less length to cross."
+          },
+          {
+            "text": "A thicker wire",
+            "bin": "d",
+            "say": "More room for the current."
+          },
+          {
+            "text": "Cooling a metal wire",
+            "bin": "d",
+            "say": "The ions vibrate less."
+          },
+          {
+            "text": "Heating a semiconductor",
+            "bin": "d",
+            "say": "More charge carriers are set free."
+          }
+        ],
+        "doneText": "Changes sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These ideas help us work out any circuit.",
+        "pairs": [
+          [
+            {
+              "text": "Junction rule"
+            },
+            {
+              "text": "Current into a junction equals current out"
+            },
+            "Kirchhoff's first rule: charge is conserved."
+          ],
+          [
+            {
+              "text": "Loop rule"
+            },
+            {
+              "text": "Potential changes round any closed loop add to zero"
+            },
+            "Kirchhoff's second rule: energy is conserved."
+          ],
+          [
+            {
+              "text": "Drift velocity"
+            },
+            {
+              "text": "The slow average speed of electrons along a wire"
+            },
+            "Only about a millimetre a second."
+          ],
+          [
+            {
+              "text": "Resistivity"
+            },
+            {
+              "text": "Resistance that depends only on the material"
+            },
+            "Measured in ohm metres."
+          ],
+          [
+            {
+              "text": "EMF"
+            },
+            {
+              "text": "The voltage of a cell when no current is drawn"
+            },
+            "Electromotive force."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The SI unit of resistivity is the…",
+            "options": ["ohm metre", "ohm", "ohm per metre", "siemens"],
+            "answer": 0,
+            "explain": "Resistance times area divided by length."
+          },
+          {
+            "q": "The electrical power used in a resistor is…",
+            "options": ["I² R", "I ÷ R", "I R²", "R ÷ I"],
+            "answer": 0,
+            "explain": "Also V times I, or V squared divided by R."
+          },
+          {
+            "q": "A Wheatstone bridge is balanced when…",
+            "options": [
+              "no current flows through the galvanometer",
+              "all four resistances are zero",
+              "the cell is removed",
+              "the current is largest"
+            ],
+            "answer": 0,
+            "explain": "Then P over Q equals R over S."
+          },
+          {
+            "q": "The drift velocity of electrons in a wire is about…",
+            "options": ["a millimetre a second", "the speed of light", "the speed of sound", "a kilometre a second"],
+            "answer": 0,
+            "explain": "But the electric field travels almost at the speed of light, so a lamp lights at once."
+          },
+          {
+            "type": "truefalse",
+            "q": "The resistance of a metal wire rises as it gets hotter.",
+            "answer": true,
+            "explain": "Electrons collide more often with the vibrating ions."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The terminal voltage of a cell is less than its emf when it gives a current.",
+            "reason": "Some voltage is lost across its internal resistance.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Two 6 Ω resistors in parallel give…",
+            "options": ["3 Ω", "12 Ω", "6 Ω", "36 Ω"],
+            "answer": 0,
+            "explain": "In parallel, the reciprocals add."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "p12-science-electrostatic-potential",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Electrostatic potential and capacitance",
+  "icon": "🔋",
+  "topic": "Electrostatic potential and potential difference, potential due to a point charge, a dipole and a system of charges, equipotential surfaces, potential energy, conductors and dielectrics, capacitors and capacitance, the parallel plate capacitor, capacitors in series and parallel, energy stored in a capacitor",
+  "concept": "science.physics.electrostatic-potential",
+  "doneText": "Chapter complete! You understand potential and capacitors.",
+  "steps": [
+    {
+      "label": "Build a capacitor",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the plate area, the gap and the dielectric. Watch the capacitance.",
+        "intro": "A capacitor stores charge on two plates. Bigger plates and a smaller gap store more. A dielectric slab between the plates raises the capacitance K times.",
+        "sliders": [
+          {
+            "id": "A",
+            "label": "Plate area",
+            "min": 20,
+            "max": 100,
+            "step": 20,
+            "value": 60,
+            "unit": "cm²"
+          },
+          {
+            "id": "d",
+            "label": "Gap",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 3,
+            "unit": "mm"
+          },
+          {
+            "id": "K",
+            "label": "Dielectric constant",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "C": "0.885*K*A/d",
+          "Q": "8.85*K*A/d"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"cpgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"cpmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"cpsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"cpds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"190\" cy=\"352\" rx=\"120\" ry=\"10\" fill=\"url(#cpsh)\"/><rect x=\"{190 - d*12}\" y=\"{200 - A*1.1}\" width=\"{d*24}\" height=\"{A*2.2}\" fill=\"#F3A328\" opacity=\"{(K - 1)*0.15}\"/><rect x=\"{190 - d*12 - 10}\" y=\"{200 - A*1.1}\" width=\"10\" height=\"{A*2.2}\" rx=\"3\" fill=\"#CC3054\"/><rect x=\"{190 + d*12}\" y=\"{200 - A*1.1}\" width=\"10\" height=\"{A*2.2}\" rx=\"3\" fill=\"#3D6FD6\"/><text x=\"{190 - d*12 - 30}\" y=\"208\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">+</text><text x=\"{190 + d*12 + 30}\" y=\"208\" font-size=\"26\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">−</text><text x=\"190\" y=\"390\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">yellow: the dielectric, K = {K}</text><text x=\"420\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">A parallel plate capacitor</text><text x=\"420\" y=\"104\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Plate area = {A} cm²</text><text x=\"420\" y=\"148\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Gap = {d} mm</text><text x=\"420\" y=\"192\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Capacitance = {C:2} pF</text><text x=\"420\" y=\"236\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">Charge at 10 V = {Q:1} pC</text><text x=\"420\" y=\"300\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">C = K × ε₀ × A ÷ d</text><text x=\"420\" y=\"328\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">ε₀ = 8.85 × 10⁻¹² F per m</text></svg>",
+        "solution": {
+          "title": "Capacitance",
+          "lines": ["C = {K} × 8.85 × 10⁻¹² × {A} cm² ÷ {d} mm = {C:2} pF", "Q = C × V = {C:2} pF × 10 V = {Q:1} pC"],
+          "note": "Halve the gap and the capacitance doubles."
+        },
+        "predict": [
+          {
+            "text": "A dielectric with K = 5 fills the gap of an air capacitor. The capacitance will…",
+            "set": {
+              "A": 60,
+              "d": 3,
+              "K": 1
+            },
+            "then": {
+              "A": 60,
+              "d": 3,
+              "K": 5
+            },
+            "options": ["become 5 times as large", "fall to a fifth", "stay the same"],
+            "answer": 0,
+            "explain": "From 17.7 to 88.5 picofarads."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a capacitance of 35.4 pF.",
+            "outputs": [
+              {
+                "id": "C",
+                "equals": 35.4,
+                "tol": 0.001
+              }
+            ],
+            "say": "Twice 17.7 picofarads."
+          },
+          {
+            "text": "Make the smallest capacitance you can.",
+            "outputs": [
+              {
+                "id": "C",
+                "equals": 3.54,
+                "tol": 0.001
+              }
+            ],
+            "say": "Small plates, a wide gap and only air."
+          },
+          {
+            "text": "Make the largest capacitance you can.",
+            "outputs": [
+              {
+                "id": "C",
+                "equals": 442.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Big plates, a narrow gap and the best dielectric."
+          }
+        ],
+        "doneText": "You can build a capacitor!"
+      }
+    },
+    {
+      "label": "Series or parallel?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each fact to the way the capacitors are joined.",
+        "intro": "Capacitors can be joined one after another, in series, or side by side, in parallel.",
+        "bins": [
+          {
+            "id": "s",
+            "label": "In series"
+          },
+          {
+            "id": "p",
+            "label": "In parallel"
+          }
+        ],
+        "items": [
+          {
+            "text": "The same charge on each",
+            "bin": "s",
+            "say": "Charge passes along the chain."
+          },
+          {
+            "text": "Add the reciprocals for the total",
+            "bin": "s",
+            "say": "One over C equals one over C1 plus one over C2."
+          },
+          {
+            "text": "Total less than the smallest one",
+            "bin": "s",
+            "say": "Like a wider gap."
+          },
+          {
+            "text": "The voltage divides between them",
+            "bin": "s",
+            "say": "Each takes part of the voltage."
+          },
+          {
+            "text": "The same voltage across each",
+            "bin": "p",
+            "say": "Each is joined across the same two points."
+          },
+          {
+            "text": "Add the values for the total",
+            "bin": "p",
+            "say": "C equals C1 plus C2."
+          },
+          {
+            "text": "Total more than the largest one",
+            "bin": "p",
+            "say": "Like bigger plates."
+          },
+          {
+            "text": "The charge divides between them",
+            "bin": "p",
+            "say": "The bigger capacitor takes more."
+          }
+        ],
+        "doneText": "Capacitors sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe potential and capacitors.",
+        "pairs": [
+          [
+            {
+              "text": "Electric potential"
+            },
+            {
+              "text": "Work done per unit charge to bring a charge from infinity"
+            },
+            "It is a scalar."
+          ],
+          [
+            {
+              "text": "Volt"
+            },
+            {
+              "text": "One joule per coulomb"
+            },
+            "The unit of potential."
+          ],
+          [
+            {
+              "text": "Equipotential surface"
+            },
+            {
+              "text": "No work is done moving a charge along it"
+            },
+            "Field lines cross it at right angles."
+          ],
+          [
+            {
+              "text": "Farad"
+            },
+            {
+              "text": "One coulomb per volt"
+            },
+            "The unit of capacitance."
+          ],
+          [
+            {
+              "text": "Dielectric"
+            },
+            {
+              "text": "An insulator that raises capacitance"
+            },
+            "Like mica, glass or paper."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The energy stored in a capacitor is…",
+            "options": ["½ C V²", "C V", "C ÷ V", "2 C V²"],
+            "answer": 0,
+            "explain": "Half the capacitance times the voltage squared."
+          },
+          {
+            "q": "Electric field lines meet equipotential surfaces…",
+            "options": ["at right angles", "parallel to them", "at 45°", "never"],
+            "answer": 0,
+            "explain": "No work is done along an equipotential surface."
+          },
+          {
+            "q": "The potential due to a point charge varies with distance as…",
+            "options": ["1 ÷ r", "1 ÷ r²", "r", "r²"],
+            "answer": 0,
+            "explain": "The field varies as one over r squared."
+          },
+          {
+            "q": "Capacitors of 2 µF and 3 µF in parallel give…",
+            "options": ["5 µF", "1.2 µF", "6 µF", "1 µF"],
+            "answer": 0,
+            "explain": "In parallel, capacitances add."
+          },
+          {
+            "type": "truefalse",
+            "q": "The work done in moving a charge round a closed path in an electrostatic field is zero.",
+            "answer": true,
+            "explain": "The electrostatic force is conservative."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A dielectric slab increases the capacitance of a capacitor.",
+            "reason": "It reduces the field between the plates for the same charge.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Inside a charged hollow conducting sphere, the potential is…",
+            "options": [
+              "the same everywhere, equal to that on the surface",
+              "zero",
+              "largest at the centre",
+              "infinite"
+            ],
+            "answer": 0,
+            "explain": "The field inside is zero, so the potential does not change."
+          }
+        ]
+      }
+    }
+  ]
+}

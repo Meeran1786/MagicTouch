@@ -1,0 +1,288 @@
+{
+  "id": "p12-science-alternating-current",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Alternating current",
+  "icon": "📈",
+  "topic": "AC voltage applied to a resistor, an inductor and a capacitor; phasors; the series LCR circuit; resonance; power in AC circuits and the power factor; the transformer",
+  "concept": "science.physics.alternating-current",
+  "doneText": "Chapter complete! You understand alternating current.",
+  "steps": [
+    {
+      "label": "Resonance",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the angular frequency and the inductance. Find the resonance, where the current is largest.",
+        "intro": "In a series circuit of a resistor, an inductor and a capacitor, the inductor's reactance rises with frequency and the capacitor's falls. Where they are equal they cancel: that is resonance.",
+        "sliders": [
+          {
+            "id": "w",
+            "label": "Angular frequency ω",
+            "min": 100,
+            "max": 1000,
+            "step": 100,
+            "value": 300,
+            "unit": "rad per s"
+          },
+          {
+            "id": "L",
+            "label": "Inductance",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.1,
+            "value": 0.5,
+            "unit": "H"
+          }
+        ],
+        "formulas": {
+          "XL": "w*L",
+          "XC": "100000/w",
+          "Z": "sqrt(100 + (w*L - 100000/w)^2)",
+          "I": "10/sqrt(100 + (w*L - 100000/w)^2)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"acgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"acmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"acsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"acds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><clipPath id=\"acclip\"><rect x=\"60\" y=\"40\" width=\"330\" height=\"270\"/></clipPath><rect x=\"60\" y=\"40\" width=\"330\" height=\"270\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"310\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"142.5\" y1=\"40\" x2=\"142.5\" y2=\"310\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"225\" y1=\"40\" x2=\"225\" y2=\"310\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"307.5\" y1=\"40\" x2=\"307.5\" y2=\"310\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"390\" y1=\"40\" x2=\"390\" y2=\"310\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"310\" x2=\"390\" y2=\"310\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"242.5\" x2=\"390\" y2=\"242.5\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"175\" x2=\"390\" y2=\"175\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"107.5\" x2=\"390\" y2=\"107.5\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"40\" x2=\"390\" y2=\"40\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"310\" x2=\"390\" y2=\"310\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"310\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"142.5\" y=\"332\">250</text><text x=\"225\" y=\"332\">500</text><text x=\"307.5\" y=\"332\">750</text><text x=\"40\" y=\"248.5\">0.25</text><text x=\"40\" y=\"181\">0.5</text><text x=\"40\" y=\"113.5\">0.75</text><text x=\"40\" y=\"46\">1</text></g><text x=\"386\" y=\"360\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">ω</text><text x=\"60\" y=\"30\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">current (A)</text><path d=\"M76.5,{310 - ((10/sqrt(100 + (50*L - 100000/50)^2)) - (0))*270.0000} L79.8,{310 - ((10/sqrt(100 + (60*L - 100000/60)^2)) - (0))*270.0000} L83.1,{310 - ((10/sqrt(100 + (70*L - 100000/70)^2)) - (0))*270.0000} L86.4,{310 - ((10/sqrt(100 + (80*L - 100000/80)^2)) - (0))*270.0000} L89.7,{310 - ((10/sqrt(100 + (90*L - 100000/90)^2)) - (0))*270.0000} L93,{310 - ((10/sqrt(100 + (100*L - 100000/100)^2)) - (0))*270.0000} L96.3,{310 - ((10/sqrt(100 + (110*L - 100000/110)^2)) - (0))*270.0000} L99.6,{310 - ((10/sqrt(100 + (120*L - 100000/120)^2)) - (0))*270.0000} L102.9,{310 - ((10/sqrt(100 + (130*L - 100000/130)^2)) - (0))*270.0000} L106.2,{310 - ((10/sqrt(100 + (140*L - 100000/140)^2)) - (0))*270.0000} L109.5,{310 - ((10/sqrt(100 + (150*L - 100000/150)^2)) - (0))*270.0000} L112.8,{310 - ((10/sqrt(100 + (160*L - 100000/160)^2)) - (0))*270.0000} L116.1,{310 - ((10/sqrt(100 + (170*L - 100000/170)^2)) - (0))*270.0000} L119.4,{310 - ((10/sqrt(100 + (180*L - 100000/180)^2)) - (0))*270.0000} L122.7,{310 - ((10/sqrt(100 + (190*L - 100000/190)^2)) - (0))*270.0000} L126,{310 - ((10/sqrt(100 + (200*L - 100000/200)^2)) - (0))*270.0000} L129.3,{310 - ((10/sqrt(100 + (210*L - 100000/210)^2)) - (0))*270.0000} L132.6,{310 - ((10/sqrt(100 + (220*L - 100000/220)^2)) - (0))*270.0000} L135.9,{310 - ((10/sqrt(100 + (230*L - 100000/230)^2)) - (0))*270.0000} L139.2,{310 - ((10/sqrt(100 + (240*L - 100000/240)^2)) - (0))*270.0000} L142.5,{310 - ((10/sqrt(100 + (250*L - 100000/250)^2)) - (0))*270.0000} L145.8,{310 - ((10/sqrt(100 + (260*L - 100000/260)^2)) - (0))*270.0000} L149.1,{310 - ((10/sqrt(100 + (270*L - 100000/270)^2)) - (0))*270.0000} L152.4,{310 - ((10/sqrt(100 + (280*L - 100000/280)^2)) - (0))*270.0000} L155.7,{310 - ((10/sqrt(100 + (290*L - 100000/290)^2)) - (0))*270.0000} L159,{310 - ((10/sqrt(100 + (300*L - 100000/300)^2)) - (0))*270.0000} L162.3,{310 - ((10/sqrt(100 + (310*L - 100000/310)^2)) - (0))*270.0000} L165.6,{310 - ((10/sqrt(100 + (320*L - 100000/320)^2)) - (0))*270.0000} L168.9,{310 - ((10/sqrt(100 + (330*L - 100000/330)^2)) - (0))*270.0000} L172.2,{310 - ((10/sqrt(100 + (340*L - 100000/340)^2)) - (0))*270.0000} L175.5,{310 - ((10/sqrt(100 + (350*L - 100000/350)^2)) - (0))*270.0000} L178.8,{310 - ((10/sqrt(100 + (360*L - 100000/360)^2)) - (0))*270.0000} L182.1,{310 - ((10/sqrt(100 + (370*L - 100000/370)^2)) - (0))*270.0000} L185.4,{310 - ((10/sqrt(100 + (380*L - 100000/380)^2)) - (0))*270.0000} L188.7,{310 - ((10/sqrt(100 + (390*L - 100000/390)^2)) - (0))*270.0000} L192,{310 - ((10/sqrt(100 + (400*L - 100000/400)^2)) - (0))*270.0000} L195.3,{310 - ((10/sqrt(100 + (410*L - 100000/410)^2)) - (0))*270.0000} L198.6,{310 - ((10/sqrt(100 + (420*L - 100000/420)^2)) - (0))*270.0000} L201.9,{310 - ((10/sqrt(100 + (430*L - 100000/430)^2)) - (0))*270.0000} L205.2,{310 - ((10/sqrt(100 + (440*L - 100000/440)^2)) - (0))*270.0000} L208.5,{310 - ((10/sqrt(100 + (450*L - 100000/450)^2)) - (0))*270.0000} L211.8,{310 - ((10/sqrt(100 + (460*L - 100000/460)^2)) - (0))*270.0000} L215.1,{310 - ((10/sqrt(100 + (470*L - 100000/470)^2)) - (0))*270.0000} L218.4,{310 - ((10/sqrt(100 + (480*L - 100000/480)^2)) - (0))*270.0000} L221.7,{310 - ((10/sqrt(100 + (490*L - 100000/490)^2)) - (0))*270.0000} L225,{310 - ((10/sqrt(100 + (500*L - 100000/500)^2)) - (0))*270.0000} L228.3,{310 - ((10/sqrt(100 + (510*L - 100000/510)^2)) - (0))*270.0000} L231.6,{310 - ((10/sqrt(100 + (520*L - 100000/520)^2)) - (0))*270.0000} L234.9,{310 - ((10/sqrt(100 + (530*L - 100000/530)^2)) - (0))*270.0000} L238.2,{310 - ((10/sqrt(100 + (540*L - 100000/540)^2)) - (0))*270.0000} L241.5,{310 - ((10/sqrt(100 + (550*L - 100000/550)^2)) - (0))*270.0000} L244.8,{310 - ((10/sqrt(100 + (560*L - 100000/560)^2)) - (0))*270.0000} L248.1,{310 - ((10/sqrt(100 + (570*L - 100000/570)^2)) - (0))*270.0000} L251.4,{310 - ((10/sqrt(100 + (580*L - 100000/580)^2)) - (0))*270.0000} L254.7,{310 - ((10/sqrt(100 + (590*L - 100000/590)^2)) - (0))*270.0000} L258,{310 - ((10/sqrt(100 + (600*L - 100000/600)^2)) - (0))*270.0000} L261.3,{310 - ((10/sqrt(100 + (610*L - 100000/610)^2)) - (0))*270.0000} L264.6,{310 - ((10/sqrt(100 + (620*L - 100000/620)^2)) - (0))*270.0000} L267.9,{310 - ((10/sqrt(100 + (630*L - 100000/630)^2)) - (0))*270.0000} L271.2,{310 - ((10/sqrt(100 + (640*L - 100000/640)^2)) - (0))*270.0000} L274.5,{310 - ((10/sqrt(100 + (650*L - 100000/650)^2)) - (0))*270.0000} L277.8,{310 - ((10/sqrt(100 + (660*L - 100000/660)^2)) - (0))*270.0000} L281.1,{310 - ((10/sqrt(100 + (670*L - 100000/670)^2)) - (0))*270.0000} L284.4,{310 - ((10/sqrt(100 + (680*L - 100000/680)^2)) - (0))*270.0000} L287.7,{310 - ((10/sqrt(100 + (690*L - 100000/690)^2)) - (0))*270.0000} L291,{310 - ((10/sqrt(100 + (700*L - 100000/700)^2)) - (0))*270.0000} L294.3,{310 - ((10/sqrt(100 + (710*L - 100000/710)^2)) - (0))*270.0000} L297.6,{310 - ((10/sqrt(100 + (720*L - 100000/720)^2)) - (0))*270.0000} L300.9,{310 - ((10/sqrt(100 + (730*L - 100000/730)^2)) - (0))*270.0000} L304.2,{310 - ((10/sqrt(100 + (740*L - 100000/740)^2)) - (0))*270.0000} L307.5,{310 - ((10/sqrt(100 + (750*L - 100000/750)^2)) - (0))*270.0000} L310.8,{310 - ((10/sqrt(100 + (760*L - 100000/760)^2)) - (0))*270.0000} L314.1,{310 - ((10/sqrt(100 + (770*L - 100000/770)^2)) - (0))*270.0000} L317.4,{310 - ((10/sqrt(100 + (780*L - 100000/780)^2)) - (0))*270.0000} L320.7,{310 - ((10/sqrt(100 + (790*L - 100000/790)^2)) - (0))*270.0000} L324,{310 - ((10/sqrt(100 + (800*L - 100000/800)^2)) - (0))*270.0000} L327.3,{310 - ((10/sqrt(100 + (810*L - 100000/810)^2)) - (0))*270.0000} L330.6,{310 - ((10/sqrt(100 + (820*L - 100000/820)^2)) - (0))*270.0000} L333.9,{310 - ((10/sqrt(100 + (830*L - 100000/830)^2)) - (0))*270.0000} L337.2,{310 - ((10/sqrt(100 + (840*L - 100000/840)^2)) - (0))*270.0000} L340.5,{310 - ((10/sqrt(100 + (850*L - 100000/850)^2)) - (0))*270.0000} L343.8,{310 - ((10/sqrt(100 + (860*L - 100000/860)^2)) - (0))*270.0000} L347.1,{310 - ((10/sqrt(100 + (870*L - 100000/870)^2)) - (0))*270.0000} L350.4,{310 - ((10/sqrt(100 + (880*L - 100000/880)^2)) - (0))*270.0000} L353.7,{310 - ((10/sqrt(100 + (890*L - 100000/890)^2)) - (0))*270.0000} L357,{310 - ((10/sqrt(100 + (900*L - 100000/900)^2)) - (0))*270.0000} L360.3,{310 - ((10/sqrt(100 + (910*L - 100000/910)^2)) - (0))*270.0000} L363.6,{310 - ((10/sqrt(100 + (920*L - 100000/920)^2)) - (0))*270.0000} L366.9,{310 - ((10/sqrt(100 + (930*L - 100000/930)^2)) - (0))*270.0000} L370.2,{310 - ((10/sqrt(100 + (940*L - 100000/940)^2)) - (0))*270.0000} L373.5,{310 - ((10/sqrt(100 + (950*L - 100000/950)^2)) - (0))*270.0000} L376.8,{310 - ((10/sqrt(100 + (960*L - 100000/960)^2)) - (0))*270.0000} L380.1,{310 - ((10/sqrt(100 + (970*L - 100000/970)^2)) - (0))*270.0000} L383.4,{310 - ((10/sqrt(100 + (980*L - 100000/980)^2)) - (0))*270.0000} L386.7,{310 - ((10/sqrt(100 + (990*L - 100000/990)^2)) - (0))*270.0000} L390,{310 - ((10/sqrt(100 + (1000*L - 100000/1000)^2)) - (0))*270.0000}\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"5\" stroke-linejoin=\"round\" clip-path=\"url(#acclip)\"/><circle cx=\"{60 + ((w) - (0))*0.3300}\" cy=\"{310 - ((I) - (0))*270.0000}\" r=\"11\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"440\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">A series LCR circuit</text><text x=\"440\" y=\"100\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">ω = {w} rad per s, L = {L:1} H</text><text x=\"440\" y=\"140\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">XL = {XL:0} Ω</text><text x=\"440\" y=\"180\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">XC = {XC:0} Ω</text><text x=\"440\" y=\"220\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Impedance = {Z:1} Ω</text><text x=\"440\" y=\"260\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Current = {I:2} A</text><text x=\"440\" y=\"320\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">R = 10 Ω, C = 10 µF, V = 10 V</text><text x=\"440\" y=\"348\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">the peak: resonance, XL = XC</text></svg>",
+        "solution": {
+          "title": "Impedance",
+          "lines": [
+            "XL = {w} × {L:1} = {XL:0} Ω, XC = 1 ÷ ({w} × 10 µF) = {XC:0} Ω",
+            "Z = √(10² + (XL − XC)²) = {Z:1} Ω, I = 10 ÷ Z = {I:2} A"
+          ],
+          "note": "At resonance ω = 1 ÷ √(LC), and the current is V ÷ R."
+        },
+        "predict": [
+          {
+            "text": "The angular frequency rises from 300 to 900 rad per second. The inductor's reactance will…",
+            "set": {
+              "w": 300,
+              "L": 0.5
+            },
+            "then": {
+              "w": 900,
+              "L": 0.5
+            },
+            "options": ["become 3 times as large", "fall to a third", "stay the same"],
+            "answer": 0,
+            "explain": "XL = ω L, from 150 to 450 ohms; the capacitor's reactance falls to a third."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the capacitor's reactance 200 Ω.",
+            "outputs": [
+              {
+                "id": "XC",
+                "equals": 200,
+                "tol": 0.001
+              }
+            ],
+            "say": "ω must be 500 radians per second."
+          },
+          {
+            "text": "Find resonance: make the current 1 A.",
+            "outputs": [
+              {
+                "id": "I",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "XL equals XC, so only R is left."
+          },
+          {
+            "text": "Make the inductor's reactance 300 Ω.",
+            "outputs": [
+              {
+                "id": "XL",
+                "equals": 300,
+                "tol": 0.001
+              }
+            ],
+            "say": "ω times L is 300."
+          }
+        ],
+        "doneText": "You can tune a circuit!"
+      }
+    },
+    {
+      "label": "Inductor or capacitor?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each fact to the part it describes in an AC circuit.",
+        "intro": "Inductors and capacitors behave in opposite ways with alternating current.",
+        "bins": [
+          {
+            "id": "l",
+            "label": "Inductor"
+          },
+          {
+            "id": "c",
+            "label": "Capacitor"
+          }
+        ],
+        "items": [
+          {
+            "text": "Current lags the voltage by 90°",
+            "bin": "l",
+            "say": "A quarter of a cycle behind."
+          },
+          {
+            "text": "Reactance rises with frequency",
+            "bin": "l",
+            "say": "XL = ω L."
+          },
+          {
+            "text": "Lets direct current through",
+            "bin": "l",
+            "say": "A steady current meets only the wire's resistance."
+          },
+          {
+            "text": "Stores energy in a magnetic field",
+            "bin": "l",
+            "say": "Inside the coil."
+          },
+          {
+            "text": "Current leads the voltage by 90°",
+            "bin": "c",
+            "say": "A quarter of a cycle ahead."
+          },
+          {
+            "text": "Reactance falls with frequency",
+            "bin": "c",
+            "say": "XC = 1 ÷ ω C."
+          },
+          {
+            "text": "Blocks direct current",
+            "bin": "c",
+            "say": "Once charged, no steady current flows."
+          },
+          {
+            "text": "Stores energy in an electric field",
+            "bin": "c",
+            "say": "Between the plates."
+          }
+        ],
+        "doneText": "Parts sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe alternating current.",
+        "pairs": [
+          [
+            {
+              "text": "RMS value"
+            },
+            {
+              "text": "The peak value divided by root 2"
+            },
+            "Mains 220 volts is an r m s value."
+          ],
+          [
+            {
+              "text": "Resonance"
+            },
+            {
+              "text": "Inductive and capacitive reactances are equal"
+            },
+            "The current is largest."
+          ],
+          [
+            {
+              "text": "Power factor"
+            },
+            {
+              "text": "The cosine of the phase angle"
+            },
+            "1 for a pure resistor."
+          ],
+          [
+            {
+              "text": "Transformer"
+            },
+            {
+              "text": "Changes AC voltage by mutual induction"
+            },
+            "Step-up or step-down."
+          ],
+          [
+            {
+              "text": "Wattless current"
+            },
+            {
+              "text": "Current 90° out of phase, using no average power"
+            },
+            "As in a pure inductor or capacitor."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The frequency of mains electricity in India is…",
+            "options": ["50 Hz", "60 Hz", "220 Hz", "100 Hz"],
+            "answer": 0,
+            "explain": "The voltage is 220 volts r m s."
+          },
+          {
+            "q": "The peak value of a 220 V r m s supply is about…",
+            "options": ["311 V", "220 V", "156 V", "440 V"],
+            "answer": 0,
+            "explain": "220 times root 2."
+          },
+          {
+            "q": "A step-up transformer has…",
+            "options": [
+              "more turns on the secondary coil",
+              "fewer turns on the secondary coil",
+              "no iron core",
+              "one coil only"
+            ],
+            "answer": 0,
+            "explain": "The voltage ratio equals the turns ratio."
+          },
+          {
+            "q": "The average power used by a pure inductor in an AC circuit is…",
+            "options": ["zero", "largest", "V times I", "I squared R"],
+            "answer": 0,
+            "explain": "The current is 90° out of phase with the voltage."
+          },
+          {
+            "type": "truefalse",
+            "q": "A transformer works with direct current.",
+            "answer": false,
+            "explain": "It needs a changing current to induce an emf."
+          },
+          {
+            "type": "assertion",
+            "assertion": "At resonance, the current in a series LCR circuit is largest.",
+            "reason": "The reactances cancel, so the impedance is just R.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "The resonant angular frequency of an LCR circuit is…",
+            "options": ["1 ÷ √(LC)", "√(LC)", "L ÷ C", "1 ÷ LC"],
+            "answer": 0,
+            "explain": "It does not depend on R."
+          }
+        ]
+      }
+    }
+  ]
+}
