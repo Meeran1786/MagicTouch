@@ -1,0 +1,288 @@
+{
+  "id": "p11-maths-statistics",
+  "level": "inter-1",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Statistics",
+  "icon": "📊",
+  "topic": "Measures of dispersion, range, mean deviation, variance and standard deviation of ungrouped and grouped data, analysis of frequency distributions",
+  "concept": "maths.statistics.dispersion",
+  "doneText": "Chapter complete! You can measure how spread out data is.",
+  "steps": [
+    {
+      "label": "Mean and spread",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the mean and the spread of five students' marks. Watch the dots and the measures of dispersion.",
+        "intro": "The five marks are m − 2s, m − s, m, m + s and m + 2s. The mean is m. The spread s sets how far the marks lie from the mean.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Mean mark, m",
+            "min": 40,
+            "max": 80,
+            "step": 5,
+            "value": 60,
+            "unit": ""
+          },
+          {
+            "id": "s",
+            "label": "Spread, s",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "md": "1.2*s",
+          "v": "2*s^2",
+          "sd": "sqrt(2*s^2)",
+          "rng": "4*s"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"st9gl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"st9mt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"st9sh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"st9ds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"24\" y=\"40\" width=\"440\" height=\"340\" rx=\"14\" fill=\"#FBF7FA\" stroke=\"#EADBE5\" stroke-width=\"2\"/><text x=\"40\" y=\"76\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\">Marks of 5 students</text><rect x=\"{40 + (m - 2*s - 20)*4.5}\" y=\"122\" width=\"{18*s}\" height=\"180\" rx=\"8\" fill=\"#3D6FD6\" fill-opacity=\".1\"/><line x1=\"{40 + (m - 20)*4.5}\" y1=\"112\" x2=\"{40 + (m - 20)*4.5}\" y2=\"312\" stroke=\"#2FA86A\" stroke-width=\"4\" stroke-dasharray=\"8 6\"/><circle cx=\"{40 + (m + -2*s - 20)*4.5}\" cy=\"150\" r=\"13\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"{40 + (m + -2*s - 20)*4.5 + 20}\" y=\"156\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">{m + -2*s}</text><circle cx=\"{40 + (m + -1*s - 20)*4.5}\" cy=\"184\" r=\"13\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"{40 + (m + -1*s - 20)*4.5 + 20}\" y=\"190\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">{m + -1*s}</text><circle cx=\"{40 + (m + 0*s - 20)*4.5}\" cy=\"218\" r=\"13\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"{40 + (m + 0*s - 20)*4.5 + 20}\" y=\"224\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">{m + 0*s}</text><circle cx=\"{40 + (m + 1*s - 20)*4.5}\" cy=\"252\" r=\"13\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"{40 + (m + 1*s - 20)*4.5 + 20}\" y=\"258\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">{m + 1*s}</text><circle cx=\"{40 + (m + 2*s - 20)*4.5}\" cy=\"286\" r=\"13\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"{40 + (m + 2*s - 20)*4.5 + 20}\" y=\"292\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">{m + 2*s}</text><line x1=\"40\" y1=\"330\" x2=\"400\" y2=\"330\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"324\" x2=\"40\" y2=\"336\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><text x=\"40\" y=\"360\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">20</text><line x1=\"130\" y1=\"324\" x2=\"130\" y2=\"336\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><text x=\"130\" y=\"360\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">40</text><line x1=\"220\" y1=\"324\" x2=\"220\" y2=\"336\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><text x=\"220\" y=\"360\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">60</text><line x1=\"310\" y1=\"324\" x2=\"310\" y2=\"336\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><text x=\"310\" y=\"360\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">80</text><line x1=\"400\" y1=\"324\" x2=\"400\" y2=\"336\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><text x=\"400\" y=\"360\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">100</text><text x=\"490\" y=\"60\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\">Mean x̄ = {m}</text><text x=\"490\" y=\"108\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Range = {rng}</text><text x=\"490\" y=\"154\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Mean deviation = {md:2}</text><text x=\"490\" y=\"200\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Variance σ² = {v}</text><text x=\"490\" y=\"246\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">SD σ = {sd:3}</text><text x=\"490\" y=\"320\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">green dashes: the mean</text><text x=\"490\" y=\"346\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">blue band: from lowest to highest</text></svg>",
+        "solution": {
+          "title": "Dispersion",
+          "lines": ["σ² = (4 + 1 + 0 + 1 + 4) × {s}² ÷ 5 = {v}", "σ = √{v} = {sd:3}"],
+          "note": "Adding the same number to every mark moves the mean but leaves the spread, and so the standard deviation, unchanged."
+        },
+        "predict": [
+          {
+            "text": "The marks have mean 60 and standard deviation about 5.66. Add 10 marks to every student. The standard deviation will…",
+            "set": {
+              "m": 60,
+              "s": 4
+            },
+            "then": {
+              "m": 70
+            },
+            "options": ["stay the same", "rise by 10", "fall"],
+            "answer": 0,
+            "explain": "Every mark moves by 10, so the gaps from the mean are the same."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the variance 50.",
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 50
+              }
+            ],
+            "say": "s = 5: 2 × 25 = 50."
+          },
+          {
+            "text": "Make every student score 75.",
+            "outputs": [
+              {
+                "id": "sd",
+                "equals": 0
+              }
+            ],
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 75
+              }
+            ],
+            "say": "With no spread the standard deviation is 0."
+          },
+          {
+            "text": "Make the range 40 with a mean of 60.",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 60
+              }
+            ],
+            "outputs": [
+              {
+                "id": "rng",
+                "equals": 40
+              }
+            ],
+            "say": "s = 10: the marks run from 40 to 80."
+          }
+        ],
+        "doneText": "You can measure spread!"
+      }
+    },
+    {
+      "label": "Centre or spread?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each measure into the right group.",
+        "intro": "A measure of central tendency gives a typical value. A measure of dispersion tells how spread out the values are.",
+        "bins": [
+          {
+            "id": "c",
+            "label": "Central tendency"
+          },
+          {
+            "id": "d",
+            "label": "Dispersion"
+          }
+        ],
+        "items": [
+          {
+            "text": "Mean",
+            "bin": "c",
+            "say": "The sum divided by the number of values."
+          },
+          {
+            "text": "Median",
+            "bin": "c",
+            "say": "The middle value."
+          },
+          {
+            "text": "Mode",
+            "bin": "c",
+            "say": "The most frequent value."
+          },
+          {
+            "text": "Range",
+            "bin": "d",
+            "say": "Highest minus lowest."
+          },
+          {
+            "text": "Mean deviation",
+            "bin": "d",
+            "say": "The average distance from the centre."
+          },
+          {
+            "text": "Variance",
+            "bin": "d",
+            "say": "The mean of the squared deviations."
+          },
+          {
+            "text": "Standard deviation",
+            "bin": "d",
+            "say": "The square root of the variance."
+          },
+          {
+            "text": "Coefficient of variation",
+            "bin": "d",
+            "say": "The spread compared with the mean."
+          }
+        ],
+        "doneText": "Measures sorted!"
+      }
+    },
+    {
+      "label": "Formulas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each measure onto its formula.",
+        "intro": "x̄ is the mean, n the number of values and σ the standard deviation.",
+        "pairs": [
+          [
+            {
+              "text": "Mean of n values"
+            },
+            {
+              "text": "Σx ÷ n"
+            },
+            "Add the values and divide by how many there are."
+          ],
+          [
+            {
+              "text": "Mean deviation about the mean"
+            },
+            {
+              "text": "Σ|x − x̄| ÷ n"
+            },
+            "The average size of the gaps from the mean."
+          ],
+          [
+            {
+              "text": "Variance"
+            },
+            {
+              "text": "Σ(x − x̄)² ÷ n"
+            },
+            "The average squared gap."
+          ],
+          [
+            {
+              "text": "Standard deviation"
+            },
+            {
+              "text": "√variance"
+            },
+            "Back in the units of the data."
+          ],
+          [
+            {
+              "text": "Coefficient of variation"
+            },
+            {
+              "text": "(σ ÷ x̄) × 100"
+            },
+            "Spread as a percentage of the mean."
+          ]
+        ],
+        "doneText": "Formulas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The mean of 2, 4, 6, 8 and 10 is…",
+            "options": ["6", "5", "30", "8"],
+            "answer": 0,
+            "explain": "30 ÷ 5 = 6."
+          },
+          {
+            "q": "The variance of 2, 4, 6, 8 and 10 is…",
+            "options": ["8", "6", "40", "√8"],
+            "answer": 0,
+            "explain": "Squared gaps 16, 4, 0, 4, 16 add up to 40, and 40 ÷ 5 = 8."
+          },
+          {
+            "q": "If every value is multiplied by 3, the standard deviation is…",
+            "options": ["multiplied by 3", "unchanged", "multiplied by 9", "increased by 3"],
+            "answer": 0,
+            "explain": "Every gap from the mean is three times as big."
+          },
+          {
+            "q": "The standard deviation of 5, 5, 5, 5 is…",
+            "options": ["0", "5", "1", "25"],
+            "answer": 0,
+            "explain": "No value differs from the mean."
+          },
+          {
+            "type": "truefalse",
+            "q": "Adding the same number to every value does not change the standard deviation.",
+            "answer": true,
+            "explain": "The values and the mean move together, so the gaps stay the same."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Two classes both have a mean mark of 50, with standard deviations 5 and 10. The first class is more consistent.",
+            "reason": "A lower coefficient of variation means more consistency.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: 10 % against 20 %."
+          },
+          {
+            "q": "The median of 3, 9, 1, 7 and 5 is…",
+            "options": ["5", "7", "9", "25"],
+            "answer": 0,
+            "explain": "In order: 1, 3, 5, 7, 9. The middle one is 5."
+          }
+        ]
+      }
+    }
+  ]
+}

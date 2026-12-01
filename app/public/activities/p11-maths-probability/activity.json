@@ -1,0 +1,292 @@
+{
+  "id": "p11-maths-probability",
+  "level": "inter-1",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Probability",
+  "icon": "🎲",
+  "topic": "Random experiments, outcomes and sample spaces, events, mutually exclusive and exhaustive events, axiomatic probability, probability of an event, of 'not' and of 'or'",
+  "concept": "maths.probability.axiomatic",
+  "doneText": "Chapter complete! You can count outcomes to find a probability.",
+  "steps": [
+    {
+      "label": "Two dice",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose a sum of two dice and a number of throws. Watch the outcomes and the probability.",
+        "intro": "Two dice give 36 equally likely outcomes. The probability of an event is the number of outcomes in it divided by 36.",
+        "sliders": [
+          {
+            "id": "t",
+            "label": "Sum, t",
+            "min": 2,
+            "max": 12,
+            "step": 1,
+            "value": 7,
+            "unit": ""
+          },
+          {
+            "id": "N",
+            "label": "Throws, N",
+            "min": 36,
+            "max": 720,
+            "step": 36,
+            "value": 360,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "ways": "6 - abs(t - 7)",
+          "P": "(6 - abs(t - 7))/36",
+          "Pnot": "1 - (6 - abs(t - 7))/36",
+          "ex": "N*(6 - abs(t - 7))/36"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"prgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"prmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"prsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"prds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><text x=\"62\" y=\"30\" font-size=\"18\" font-weight=\"800\" fill=\"#3D6FD6\">second die →</text><text x=\"20\" y=\"400\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\">first die ↑</text><text x=\"86\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">1</text><text x=\"44\" y=\"96\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">1</text><text x=\"140\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">2</text><text x=\"44\" y=\"148\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">2</text><text x=\"194\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">3</text><text x=\"44\" y=\"200\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">3</text><text x=\"248\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">4</text><text x=\"44\" y=\"252\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">4</text><text x=\"302\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">5</text><text x=\"44\" y=\"304\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">5</text><text x=\"356\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">6</text><text x=\"44\" y=\"356\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">6</text><rect x=\"62\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"62\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 2))}\"/><text x=\"86\" y=\"96\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">2</text><rect x=\"116\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"116\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 3))}\"/><text x=\"140\" y=\"96\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">3</text><rect x=\"170\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"170\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 4))}\"/><text x=\"194\" y=\"96\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">4</text><rect x=\"224\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"224\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 5))}\"/><text x=\"248\" y=\"96\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">5</text><rect x=\"278\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"278\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 6))}\"/><text x=\"302\" y=\"96\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">6</text><rect x=\"332\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"332\" y=\"66\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 7))}\"/><text x=\"356\" y=\"96\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">7</text><rect x=\"62\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"62\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 3))}\"/><text x=\"86\" y=\"148\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">3</text><rect x=\"116\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"116\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 4))}\"/><text x=\"140\" y=\"148\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">4</text><rect x=\"170\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"170\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 5))}\"/><text x=\"194\" y=\"148\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">5</text><rect x=\"224\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"224\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 6))}\"/><text x=\"248\" y=\"148\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">6</text><rect x=\"278\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"278\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 7))}\"/><text x=\"302\" y=\"148\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">7</text><rect x=\"332\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"332\" y=\"118\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 8))}\"/><text x=\"356\" y=\"148\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">8</text><rect x=\"62\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"62\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 4))}\"/><text x=\"86\" y=\"200\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">4</text><rect x=\"116\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"116\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 5))}\"/><text x=\"140\" y=\"200\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">5</text><rect x=\"170\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"170\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 6))}\"/><text x=\"194\" y=\"200\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">6</text><rect x=\"224\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"224\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 7))}\"/><text x=\"248\" y=\"200\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">7</text><rect x=\"278\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"278\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 8))}\"/><text x=\"302\" y=\"200\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">8</text><rect x=\"332\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"332\" y=\"170\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 9))}\"/><text x=\"356\" y=\"200\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">9</text><rect x=\"62\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"62\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 5))}\"/><text x=\"86\" y=\"252\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">5</text><rect x=\"116\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"116\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 6))}\"/><text x=\"140\" y=\"252\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">6</text><rect x=\"170\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"170\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 7))}\"/><text x=\"194\" y=\"252\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">7</text><rect x=\"224\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"224\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 8))}\"/><text x=\"248\" y=\"252\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">8</text><rect x=\"278\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"278\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 9))}\"/><text x=\"302\" y=\"252\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">9</text><rect x=\"332\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"332\" y=\"222\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 10))}\"/><text x=\"356\" y=\"252\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">10</text><rect x=\"62\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"62\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 6))}\"/><text x=\"86\" y=\"304\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">6</text><rect x=\"116\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"116\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 7))}\"/><text x=\"140\" y=\"304\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">7</text><rect x=\"170\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"170\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 8))}\"/><text x=\"194\" y=\"304\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">8</text><rect x=\"224\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"224\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 9))}\"/><text x=\"248\" y=\"304\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">9</text><rect x=\"278\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"278\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 10))}\"/><text x=\"302\" y=\"304\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">10</text><rect x=\"332\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"332\" y=\"274\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 11))}\"/><text x=\"356\" y=\"304\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">11</text><rect x=\"62\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"62\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 7))}\"/><text x=\"86\" y=\"356\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">7</text><rect x=\"116\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"116\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 8))}\"/><text x=\"140\" y=\"356\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">8</text><rect x=\"170\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"170\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 9))}\"/><text x=\"194\" y=\"356\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">9</text><rect x=\"224\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"224\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 10))}\"/><text x=\"248\" y=\"356\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">10</text><rect x=\"278\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"278\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 11))}\"/><text x=\"302\" y=\"356\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">11</text><rect x=\"332\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"332\" y=\"326\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#CC3054\" opacity=\"{max(0, 1 - abs(t - 12))}\"/><text x=\"356\" y=\"356\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">12</text><text x=\"420\" y=\"60\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\">Sum of two dice = {t}</text><text x=\"420\" y=\"108\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">Ways: {ways} of 36</text><text x=\"420\" y=\"154\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">P(sum = {t}) = {ways}/36 = {P:3}</text><text x=\"420\" y=\"200\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">P(not {t}) = {Pnot:3}</text><text x=\"420\" y=\"246\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Expected in {N} throws = {ex:1}</text><text x=\"420\" y=\"320\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">pink cells: the outcomes in the event</text></svg>",
+        "solution": {
+          "title": "Probability by counting",
+          "lines": ["P = {ways} ÷ 36 = {P:3}", "Expected count = {N} × {P:3} = {ex:1}"],
+          "note": "7 is the most likely sum: 6 of the 36 outcomes. 2 and 12 are the least likely: 1 outcome each."
+        },
+        "predict": [
+          {
+            "text": "A sum of 7 can be made in 6 ways. Change the sum to 12. The number of ways will…",
+            "set": {
+              "t": 7,
+              "N": 360
+            },
+            "then": {
+              "t": 12
+            },
+            "options": ["fall to 1", "rise to 12", "stay 6"],
+            "answer": 0,
+            "explain": "Only 6 + 6 makes 12."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Find a sum with probability 1/12.",
+            "outputs": [
+              {
+                "id": "ways",
+                "equals": 3
+              }
+            ],
+            "say": "3 ways out of 36: a sum of 4 or of 10."
+          },
+          {
+            "text": "Expect a sum of 2 exactly 10 times.",
+            "inputs": [
+              {
+                "id": "t",
+                "equals": 2
+              }
+            ],
+            "outputs": [
+              {
+                "id": "ex",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "say": "360 throws × 1/36 = 10."
+          },
+          {
+            "text": "Pick a sum with probability 5/36 and expect it 100 times.",
+            "outputs": [
+              {
+                "id": "ways",
+                "equals": 5
+              },
+              {
+                "id": "ex",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "say": "A sum of 6 or 8, thrown 720 times: 720 × 5/36 = 100."
+          }
+        ],
+        "doneText": "You can count outcomes!"
+      }
+    },
+    {
+      "label": "How likely?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each event into the right group.",
+        "intro": "An impossible event has probability 0, a sure event has probability 1, and every other event lies in between.",
+        "bins": [
+          {
+            "id": "im",
+            "label": "Impossible"
+          },
+          {
+            "id": "bt",
+            "label": "In between"
+          },
+          {
+            "id": "su",
+            "label": "Sure"
+          }
+        ],
+        "items": [
+          {
+            "text": "Rolling a 7 on one die",
+            "bin": "im",
+            "say": "A die only shows 1 to 6."
+          },
+          {
+            "text": "A sum of 1 with two dice",
+            "bin": "im",
+            "say": "The smallest sum is 2."
+          },
+          {
+            "text": "Drawing a green card from a pack of 52",
+            "bin": "im",
+            "say": "The cards are red or black."
+          },
+          {
+            "text": "Rolling an even number",
+            "bin": "bt",
+            "say": "3 of 6 outcomes: probability 1/2."
+          },
+          {
+            "text": "Drawing a red king",
+            "bin": "bt",
+            "say": "2 of 52 cards: probability 1/26."
+          },
+          {
+            "text": "Rolling a 6",
+            "bin": "bt",
+            "say": "1 of 6 outcomes."
+          },
+          {
+            "text": "Rolling a number less than 7",
+            "bin": "su",
+            "say": "Every outcome is less than 7."
+          },
+          {
+            "text": "A coin shows a head or a tail",
+            "bin": "su",
+            "say": "These two cover every outcome."
+          }
+        ],
+        "doneText": "Events sorted!"
+      }
+    },
+    {
+      "label": "Rules",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its rule.",
+        "intro": "These rules follow from the axioms of probability.",
+        "pairs": [
+          [
+            {
+              "text": "P(not A)"
+            },
+            {
+              "text": "1 − P(A)"
+            },
+            "A and not A share out the whole probability 1."
+          ],
+          [
+            {
+              "text": "P(A or B), mutually exclusive"
+            },
+            {
+              "text": "P(A) + P(B)"
+            },
+            "No outcome is counted twice."
+          ],
+          [
+            {
+              "text": "P(A or B) in general"
+            },
+            {
+              "text": "P(A) + P(B) − P(A and B)"
+            },
+            "Take away the overlap counted twice."
+          ],
+          [
+            {
+              "text": "Sample space of tossing two coins"
+            },
+            {
+              "text": "HH, HT, TH, TT"
+            },
+            "Four equally likely outcomes."
+          ],
+          [
+            {
+              "text": "Probability of a sure event"
+            },
+            {
+              "text": "1"
+            },
+            "It always happens."
+          ]
+        ],
+        "doneText": "Rules matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The probability of a sum of 7 with two dice is…",
+            "options": ["1/6", "7/36", "1/12", "1/7"],
+            "answer": 0,
+            "explain": "6 of the 36 outcomes."
+          },
+          {
+            "q": "Two coins are tossed. The probability of at least one head is…",
+            "options": ["3/4", "1/2", "1/4", "1"],
+            "answer": 0,
+            "explain": "Every outcome except TT: 3 of 4."
+          },
+          {
+            "q": "If P(A) = 0.3, then P(not A) is…",
+            "options": ["0.7", "0.3", "1.3", "0"],
+            "answer": 0,
+            "explain": "1 − 0.3 = 0.7."
+          },
+          {
+            "q": "A card is drawn from a pack of 52. The probability that it is a king is…",
+            "options": ["1/13", "1/52", "1/4", "4/13"],
+            "answer": 0,
+            "explain": "4 kings of 52 cards."
+          },
+          {
+            "type": "truefalse",
+            "q": "The probability of an event can be 1.2.",
+            "answer": false,
+            "explain": "A probability always lies between 0 and 1."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Getting a head and getting a tail on one toss are mutually exclusive.",
+            "reason": "They cannot both happen on the same toss.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "If P(A) = 0.5, P(B) = 0.4 and P(A and B) = 0.2, then P(A or B) is…",
+            "options": ["0.7", "0.9", "0.2", "1.1"],
+            "answer": 0,
+            "explain": "0.5 + 0.4 − 0.2 = 0.7."
+          }
+        ]
+      }
+    }
+  ]
+}

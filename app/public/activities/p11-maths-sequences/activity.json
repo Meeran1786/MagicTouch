@@ -1,0 +1,299 @@
+{
+  "id": "p11-maths-sequences",
+  "level": "inter-1",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Sequences and series",
+  "icon": "📶",
+  "topic": "Sequences and series, arithmetic progression, geometric progression, nth term and sum of n terms of a GP, sum to infinity, arithmetic and geometric means",
+  "concept": "maths.algebra.sequences-series",
+  "doneText": "Chapter complete! You can grow and add a geometric progression.",
+  "steps": [
+    {
+      "label": "Geometric progression",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the first term a, the common ratio r and the number of terms n. Watch the bars and the sum.",
+        "intro": "In a geometric progression each term is r times the one before: a, ar, ar², … The nth term is a rⁿ⁻¹.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "First term, a",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "r",
+            "label": "Common ratio, r",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.5,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "n",
+            "label": "Number of terms, n",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "tn": "a*r^(n - 1)",
+          "S": "min(1, max(0, n - 0))*a*r^0 + min(1, max(0, n - 1))*a*r^1 + min(1, max(0, n - 2))*a*r^2 + min(1, max(0, n - 3))*a*r^3 + min(1, max(0, n - 4))*a*r^4 + min(1, max(0, n - 5))*a*r^5 + min(1, max(0, n - 6))*a*r^6 + min(1, max(0, n - 7))*a*r^7",
+          "maxT": "max(a, a*r^(n - 1))",
+          "Sinf": "a/max(0.01, 1 - r)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"sqgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"sqmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"sqsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"sqds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"40\" y=\"40\" width=\"410\" height=\"330\" rx=\"14\" fill=\"#FBF7FA\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"44\" y1=\"331\" x2=\"446\" y2=\"331\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g opacity=\"{min(1, max(0, n - 0))}\"><rect x=\"52\" y=\"{330 - 260*a*r^0/maxT}\" width=\"38\" height=\"{260*a*r^0/maxT}\" rx=\"6\" fill=\"#E96E24\" opacity=\".9\"/><text x=\"71\" y=\"{322 - 260*a*r^0/maxT}\" font-size=\"15\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a*r^0}</text><text x=\"71\" y=\"356\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">1</text></g><g opacity=\"{min(1, max(0, n - 1))}\"><rect x=\"102\" y=\"{330 - 260*a*r^1/maxT}\" width=\"38\" height=\"{260*a*r^1/maxT}\" rx=\"6\" fill=\"#CC3054\" opacity=\".9\"/><text x=\"121\" y=\"{322 - 260*a*r^1/maxT}\" font-size=\"15\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a*r^1}</text><text x=\"121\" y=\"356\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2</text></g><g opacity=\"{min(1, max(0, n - 2))}\"><rect x=\"152\" y=\"{330 - 260*a*r^2/maxT}\" width=\"38\" height=\"{260*a*r^2/maxT}\" rx=\"6\" fill=\"#E96E24\" opacity=\".9\"/><text x=\"171\" y=\"{322 - 260*a*r^2/maxT}\" font-size=\"15\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a*r^2}</text><text x=\"171\" y=\"356\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">3</text></g><g opacity=\"{min(1, max(0, n - 3))}\"><rect x=\"202\" y=\"{330 - 260*a*r^3/maxT}\" width=\"38\" height=\"{260*a*r^3/maxT}\" rx=\"6\" fill=\"#CC3054\" opacity=\".9\"/><text x=\"221\" y=\"{322 - 260*a*r^3/maxT}\" font-size=\"15\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a*r^3}</text><text x=\"221\" y=\"356\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">4</text></g><g opacity=\"{min(1, max(0, n - 4))}\"><rect x=\"252\" y=\"{330 - 260*a*r^4/maxT}\" width=\"38\" height=\"{260*a*r^4/maxT}\" rx=\"6\" fill=\"#E96E24\" opacity=\".9\"/><text x=\"271\" y=\"{322 - 260*a*r^4/maxT}\" font-size=\"15\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a*r^4}</text><text x=\"271\" y=\"356\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">5</text></g><g opacity=\"{min(1, max(0, n - 5))}\"><rect x=\"302\" y=\"{330 - 260*a*r^5/maxT}\" width=\"38\" height=\"{260*a*r^5/maxT}\" rx=\"6\" fill=\"#CC3054\" opacity=\".9\"/><text x=\"321\" y=\"{322 - 260*a*r^5/maxT}\" font-size=\"15\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a*r^5}</text><text x=\"321\" y=\"356\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">6</text></g><g opacity=\"{min(1, max(0, n - 6))}\"><rect x=\"352\" y=\"{330 - 260*a*r^6/maxT}\" width=\"38\" height=\"{260*a*r^6/maxT}\" rx=\"6\" fill=\"#E96E24\" opacity=\".9\"/><text x=\"371\" y=\"{322 - 260*a*r^6/maxT}\" font-size=\"15\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a*r^6}</text><text x=\"371\" y=\"356\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">7</text></g><g opacity=\"{min(1, max(0, n - 7))}\"><rect x=\"402\" y=\"{330 - 260*a*r^7/maxT}\" width=\"38\" height=\"{260*a*r^7/maxT}\" rx=\"6\" fill=\"#CC3054\" opacity=\".9\"/><text x=\"421\" y=\"{322 - 260*a*r^7/maxT}\" font-size=\"15\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a*r^7}</text><text x=\"421\" y=\"356\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">8</text></g><text x=\"245\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">term number</text><text x=\"480\" y=\"60\" font-size=\"28\" font-weight=\"800\" fill=\"#3D0E37\">a, ar, ar², ar³, …</text><text x=\"480\" y=\"110\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">a = {a}, r = {r}, n = {n}</text><text x=\"480\" y=\"156\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">nth term = {tn}</text><text x=\"480\" y=\"202\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Sum of n terms = {S}</text><g opacity=\"{min(1, max(0, 2*(1 - r)))}\"><text x=\"480\" y=\"270\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">Sum to infinity = {Sinf:2}</text></g><g opacity=\"{min(1, max(0, 2*(r - 1)))}\"><text x=\"480\" y=\"270\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">r &gt; 1: the terms grow</text></g><g opacity=\"{min(1, max(0, 1 - 2*abs(r - 1)))}\"><text x=\"480\" y=\"270\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">r = 1: every term is a</text></g><text x=\"480\" y=\"320\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">each bar is r times the one before</text></svg>",
+        "solution": {
+          "title": "Sum of a GP",
+          "lines": ["nth term = {a} × {r}^({n} − 1) = {tn}", "Sum of {n} terms = {S}"],
+          "note": "For r ≠ 1 the sum is a(rⁿ − 1) ÷ (r − 1). When r is less than 1 the terms shrink and the sum settles towards a ÷ (1 − r)."
+        },
+        "predict": [
+          {
+            "text": "1 + 2 + 4 + 8 = 15. Add one more term, n = 5. The sum will…",
+            "set": {
+              "a": 1,
+              "r": 2,
+              "n": 4
+            },
+            "then": {
+              "n": 5
+            },
+            "options": ["rise to 31", "rise to 30", "stay 15"],
+            "answer": 0,
+            "explain": "The new term is 16, so the sum becomes 15 + 16 = 31: always one less than the next power of 2."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the sum of the terms 255.",
+            "outputs": [
+              {
+                "id": "S",
+                "equals": 255,
+                "tol": 0.001
+              }
+            ],
+            "say": "1 + 2 + 4 + … + 128 = 255, which is 2⁸ − 1."
+          },
+          {
+            "text": "Make the nth term 81.",
+            "outputs": [
+              {
+                "id": "tn",
+                "equals": 81,
+                "tol": 0.001
+              }
+            ],
+            "say": "With r = 3: 1, 3, 9, 27, 81."
+          },
+          {
+            "text": "Make a shrinking GP with r = 0.5 and a sum of 7.5.",
+            "inputs": [
+              {
+                "id": "r",
+                "equals": 0.5
+              }
+            ],
+            "outputs": [
+              {
+                "id": "S",
+                "equals": 7.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "4 + 2 + 1 + 0.5 = 7.5. Its sum to infinity is 8."
+          }
+        ],
+        "doneText": "You can grow and add a GP!"
+      }
+    },
+    {
+      "label": "AP or GP?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each sequence into the right group.",
+        "intro": "An AP adds the same number each time. A GP multiplies by the same number each time.",
+        "bins": [
+          {
+            "id": "ap",
+            "label": "Arithmetic progression"
+          },
+          {
+            "id": "gp",
+            "label": "Geometric progression"
+          },
+          {
+            "id": "no",
+            "label": "Neither"
+          }
+        ],
+        "items": [
+          {
+            "text": "2, 5, 8, 11, …",
+            "bin": "ap",
+            "say": "Add 3 each time."
+          },
+          {
+            "text": "10, 7, 4, 1, …",
+            "bin": "ap",
+            "say": "Add −3 each time."
+          },
+          {
+            "text": "0.5, 1, 1.5, 2, …",
+            "bin": "ap",
+            "say": "Add 0.5 each time."
+          },
+          {
+            "text": "3, 6, 12, 24, …",
+            "bin": "gp",
+            "say": "Multiply by 2 each time."
+          },
+          {
+            "text": "81, 27, 9, 3, …",
+            "bin": "gp",
+            "say": "Multiply by one third each time."
+          },
+          {
+            "text": "1, −2, 4, −8, …",
+            "bin": "gp",
+            "say": "Multiply by −2 each time."
+          },
+          {
+            "text": "1, 4, 9, 16, …",
+            "bin": "no",
+            "say": "These are squares: the gaps grow by 2 and the ratios change."
+          },
+          {
+            "text": "1, 1, 2, 3, 5, …",
+            "bin": "no",
+            "say": "Each term is the sum of the two before it."
+          }
+        ],
+        "doneText": "Progressions sorted!"
+      }
+    },
+    {
+      "label": "Formulas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its formula.",
+        "intro": "a is the first term, d the common difference and r the common ratio.",
+        "pairs": [
+          [
+            {
+              "text": "nth term of an AP"
+            },
+            {
+              "text": "a + (n − 1)d"
+            },
+            "Start at a and add d, n − 1 times."
+          ],
+          [
+            {
+              "text": "nth term of a GP"
+            },
+            {
+              "text": "a rⁿ⁻¹"
+            },
+            "Start at a and multiply by r, n − 1 times."
+          ],
+          [
+            {
+              "text": "Sum of n terms of a GP, r ≠ 1"
+            },
+            {
+              "text": "a(rⁿ − 1) ÷ (r − 1)"
+            },
+            "Multiply the sum by r and subtract."
+          ],
+          [
+            {
+              "text": "Sum to infinity, r between −1 and 1"
+            },
+            {
+              "text": "a ÷ (1 − r)"
+            },
+            "The terms shrink towards zero, so the sum settles."
+          ],
+          [
+            {
+              "text": "Geometric mean of a and b"
+            },
+            {
+              "text": "√(ab)"
+            },
+            "a, G, b is a GP when G² = ab."
+          ]
+        ],
+        "doneText": "Formulas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The 6th term of 2, 6, 18, … is…",
+            "options": ["486", "162", "1458", "243"],
+            "answer": 0,
+            "explain": "2 × 3⁵ = 2 × 243 = 486."
+          },
+          {
+            "q": "The sum 1 + 1/2 + 1/4 + … to infinity is…",
+            "options": ["2", "1.5", "infinite", "4"],
+            "answer": 0,
+            "explain": "a ÷ (1 − r) = 1 ÷ (1/2) = 2."
+          },
+          {
+            "q": "The geometric mean of 4 and 16 is…",
+            "options": ["8", "10", "12", "64"],
+            "answer": 0,
+            "explain": "√(4 × 16) = √64 = 8. The arithmetic mean is 10."
+          },
+          {
+            "q": "In an AP, a = 3 and d = 4. The 10th term is…",
+            "options": ["39", "43", "40", "36"],
+            "answer": 0,
+            "explain": "3 + 9 × 4 = 39."
+          },
+          {
+            "type": "truefalse",
+            "q": "For two positive numbers, the arithmetic mean is never less than the geometric mean.",
+            "answer": true,
+            "explain": "(√a − √b)² ≥ 0 gives (a + b) ÷ 2 ≥ √(ab)."
+          },
+          {
+            "type": "assertion",
+            "assertion": "1 + 2 + 4 + … + 2⁹ = 1023.",
+            "reason": "The sum of n terms of a GP is a(rⁿ − 1) ÷ (r − 1).",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: (2¹⁰ − 1) ÷ 1 = 1023."
+          },
+          {
+            "q": "A ball falls from 10 m, and each bounce rises to half the height before. The total distance it travels, up and down, is…",
+            "options": ["30 m", "20 m", "15 m", "40 m"],
+            "answer": 0,
+            "explain": "10 m down, then twice (5 + 2.5 + …) = 2 × 10 m: 30 m in all."
+          }
+        ]
+      }
+    }
+  ]
+}
