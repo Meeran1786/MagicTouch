@@ -1,0 +1,287 @@
+{
+  "id": "p11-science-excretion",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Excretory products and their elimination",
+  "icon": "💧",
+  "topic": "Ammonia, urea and uric acid; the human excretory system; urine formation by filtration, reabsorption and secretion; the counter current mechanism; regulation of kidney function; micturition; the role of other organs; disorders and dialysis",
+  "concept": "science.biology.excretion",
+  "doneText": "Chapter complete! You know how the kidneys work.",
+  "steps": [
+    {
+      "label": "Filter and take back",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change how fast the kidneys filter and how much of the filtrate they take back. Watch how much urine is made.",
+        "intro": "The glomeruli filter about 125 mL of fluid a minute, about 180 litres a day. The tubules take nearly all of it back, so only a litre or two leaves as urine.",
+        "sliders": [
+          {
+            "id": "GFR",
+            "label": "Filtration rate",
+            "min": 60,
+            "max": 150,
+            "step": 5,
+            "value": 100,
+            "unit": "mL a minute"
+          },
+          {
+            "id": "r",
+            "label": "Reabsorbed",
+            "min": 95,
+            "max": 99.5,
+            "step": 0.5,
+            "value": 98,
+            "unit": "%"
+          }
+        ],
+        "formulas": {
+          "F": "GFR*1.44",
+          "U": "GFR*1.44*(100 - r)/100"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"exgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"exmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"exsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"exds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"exkg\" cx=\".4\" cy=\".35\"><stop offset=\"0\" stop-color=\"#E9A08E\"/><stop offset=\"1\" stop-color=\"#B8574A\"/></radialGradient><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"170\" cy=\"262\" rx=\"100\" ry=\"12\" fill=\"url(#exsh)\"/><g transform=\"translate(170 160)\"><path d=\"M10 -88 C78 -92 104 -30 92 20 C80 72 30 96 -10 86 C-44 78 -50 52 -30 30 C-16 14 -16 -14 -30 -30 C-52 -54 -40 -86 10 -88 Z\" fill=\"url(#exkg)\" stroke=\"#8A3B32\" stroke-width=\"4\" filter=\"url(#exds)\"/><path d=\"M-24 0 C-60 10 -70 50 -62 96\" stroke=\"#F3A328\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-28 -12 L-90 -30\" stroke=\"#CC3054\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M-28 10 L-90 0\" stroke=\"#3D6FD6\" stroke-width=\"8\" stroke-linecap=\"round\"/></g><text x=\"380\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">Two kidneys in a day</text><text x=\"380\" y=\"102\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Filtration = {GFR} mL a minute</text><text x=\"380\" y=\"144\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">Filtrate = {F:1} L a day</text><text x=\"380\" y=\"186\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">Reabsorbed = {r} percent</text><text x=\"380\" y=\"228\" font-size=\"24\" font-weight=\"800\" fill=\"#F3A328\">Urine = {U:2} L a day</text><rect x=\"40\" y=\"300\" width=\"{F*2.8}\" height=\"24\" rx=\"12\" fill=\"#3D6FD6\"/><rect x=\"40\" y=\"336\" width=\"{U*56}\" height=\"24\" rx=\"12\" fill=\"#F3A328\"/><text x=\"40\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">blue: filtrate · yellow: urine, drawn 20 times larger</text></svg>",
+        "solution": {
+          "title": "Filtrate and urine",
+          "lines": [
+            "Filtrate = {GFR} mL × 1440 minutes = {F:1} L a day",
+            "Urine = {F:1} × (100 − {r}) ÷ 100 = {U:2} L a day"
+          ],
+          "note": "A tiny change in reabsorption makes a big change in urine: this is how ADH controls water."
+        },
+        "predict": [
+          {
+            "text": "Reabsorption rises from 98 to 99 percent. The urine made will…",
+            "set": {
+              "GFR": 100,
+              "r": 98
+            },
+            "then": {
+              "GFR": 100,
+              "r": 99
+            },
+            "options": ["halve", "fall by 1 percent", "stay the same"],
+            "answer": 0,
+            "explain": "What is not taken back falls from 2 to 1 percent of the filtrate."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Filter 180 litres a day.",
+            "outputs": [
+              {
+                "id": "F",
+                "equals": 180,
+                "tol": 0.001
+              }
+            ],
+            "say": "125 mL a minute, the normal rate."
+          },
+          {
+            "text": "Make 1.8 litres of urine a day.",
+            "outputs": [
+              {
+                "id": "U",
+                "equals": 1.8,
+                "tol": 0.001
+              }
+            ],
+            "say": "99 percent of 180 litres taken back."
+          },
+          {
+            "text": "Make 7.2 litres of urine a day, as when too little ADH is made.",
+            "outputs": [
+              {
+                "id": "U",
+                "equals": 7.2,
+                "tol": 0.001
+              }
+            ],
+            "say": "Diabetes insipidus: water is lost."
+          }
+        ],
+        "doneText": "You can run a kidney!"
+      }
+    },
+    {
+      "label": "Which waste?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each animal to the nitrogen waste it mainly gets rid of.",
+        "intro": "Ammonia needs a lot of water to remove, urea less, and uric acid almost none.",
+        "bins": [
+          {
+            "id": "a",
+            "label": "Ammonia"
+          },
+          {
+            "id": "u",
+            "label": "Urea"
+          },
+          {
+            "id": "r",
+            "label": "Uric acid"
+          }
+        ],
+        "items": [
+          {
+            "text": "Bony fishes",
+            "bin": "a",
+            "sfx": "fish",
+            "say": "Ammonia diffuses out through the gills."
+          },
+          {
+            "text": "Aquatic amphibians",
+            "bin": "a",
+            "say": "They live in plenty of water."
+          },
+          {
+            "text": "Mammals",
+            "bin": "u",
+            "say": "The liver turns ammonia into urea."
+          },
+          {
+            "text": "Terrestrial amphibians",
+            "bin": "u",
+            "say": "Like adult frogs on land."
+          },
+          {
+            "text": "Marine fishes",
+            "bin": "u",
+            "say": "They save water in salty seas."
+          },
+          {
+            "text": "Birds",
+            "bin": "r",
+            "sfx": "birds",
+            "say": "Uric acid leaves as a white paste."
+          },
+          {
+            "text": "Reptiles",
+            "bin": "r",
+            "say": "They save water on dry land."
+          },
+          {
+            "text": "Land snails",
+            "bin": "r",
+            "say": "Like insects, they excrete uric acid."
+          }
+        ],
+        "doneText": "Wastes sorted!"
+      }
+    },
+    {
+      "label": "The nephron",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each part of the nephron onto its job.",
+        "intro": "Each kidney has about a million nephrons, its working units.",
+        "pairs": [
+          [
+            {
+              "text": "Glomerulus"
+            },
+            {
+              "text": "Filters the blood"
+            },
+            "A knot of capillaries inside Bowman's capsule."
+          ],
+          [
+            {
+              "text": "Proximal convoluted tubule"
+            },
+            {
+              "text": "Takes back most nutrients and water"
+            },
+            "Nearly all glucose and amino acids."
+          ],
+          [
+            {
+              "text": "Loop of Henle"
+            },
+            {
+              "text": "Makes the inner kidney salty"
+            },
+            "Its counter current lets the kidney make concentrated urine."
+          ],
+          [
+            {
+              "text": "Distal convoluted tubule"
+            },
+            {
+              "text": "Fine-tunes salts and pH"
+            },
+            "It takes back sodium and water as needed."
+          ],
+          [
+            {
+              "text": "Collecting duct"
+            },
+            {
+              "text": "Takes back more water when ADH is present"
+            },
+            "The last chance to save water."
+          ]
+        ],
+        "doneText": "Nephron matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The hormone that makes the kidneys take back more water is…",
+            "options": ["ADH", "insulin", "adrenaline", "thyroxine"],
+            "answer": 0,
+            "explain": "The antidiuretic hormone, also called vasopressin."
+          },
+          {
+            "q": "Most reabsorption in the nephron happens in the…",
+            "options": ["proximal convoluted tubule", "glomerulus", "collecting duct", "ureter"],
+            "answer": 0,
+            "explain": "It is lined with cells full of microvilli."
+          },
+          {
+            "q": "Renin is released by the…",
+            "options": ["juxtaglomerular apparatus", "adrenal medulla", "pituitary", "liver"],
+            "answer": 0,
+            "explain": "It starts a chain that raises blood pressure and filtration."
+          },
+          {
+            "q": "A healthy adult passes about how much urine a day?",
+            "options": ["1 to 1.5 litres", "180 litres", "10 litres", "100 mL"],
+            "answer": 0,
+            "explain": "About 25 to 30 grams of urea leave in it each day."
+          },
+          {
+            "type": "truefalse",
+            "q": "Urea is made in the liver.",
+            "answer": true,
+            "explain": "The kidneys only remove it from the blood."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Getting rid of uric acid saves water.",
+            "reason": "Uric acid hardly dissolves and leaves as a paste or pellets.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "When the kidneys fail, urea is removed from the blood by…",
+            "options": ["haemodialysis", "a blood transfusion", "an ECG", "a spirometer"],
+            "answer": 0,
+            "explain": "An artificial kidney, or a kidney transplant."
+          }
+        ]
+      }
+    }
+  ]
+}

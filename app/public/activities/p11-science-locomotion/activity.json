@@ -1,0 +1,276 @@
+{
+  "id": "p11-science-locomotion",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Locomotion and movement",
+  "icon": "🦴",
+  "topic": "Types of movement; muscle: skeletal, visceral and cardiac; the structure of contractile proteins and the sliding filament theory; the skeletal system; joints; disorders of the muscular and skeletal system",
+  "concept": "science.biology.locomotion",
+  "doneText": "Chapter complete! You know how muscles move us.",
+  "steps": [
+    {
+      "label": "Sliding filaments",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the length of the sarcomere. Watch which bands get shorter as the muscle contracts.",
+        "intro": "A muscle fibre is a chain of sarcomeres. When it contracts, myosin heads pull the thin actin filaments towards the centre. The filaments slide past each other; they do not get shorter themselves.",
+        "sliders": [
+          {
+            "id": "L",
+            "label": "Sarcomere length",
+            "min": 2,
+            "max": 3.6,
+            "step": 0.1,
+            "value": 2.8,
+            "unit": "µm"
+          }
+        ],
+        "formulas": {
+          "I": "L - 1.6",
+          "H": "max(0, L - 2)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"logl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"lomt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"losh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"lods\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"30\" y=\"66\" width=\"700\" height=\"148\" rx=\"18\" fill=\"#F7F1F5\"/><rect x=\"{380 - max(0, L*70 - 140)}\" y=\"76\" width=\"{max(0, L*140 - 280)}\" height=\"128\" fill=\"#F3A328\" opacity=\".28\"/><line x1=\"{380 - L*70}\" y1=\"96\" x2=\"{380 - L*70 + 140}\" y2=\"96\" stroke=\"#3D6FD6\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"{380 + L*70 - 140}\" y1=\"96\" x2=\"{380 + L*70}\" y2=\"96\" stroke=\"#3D6FD6\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"{380 - L*70}\" y1=\"140\" x2=\"{380 - L*70 + 140}\" y2=\"140\" stroke=\"#3D6FD6\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"{380 + L*70 - 140}\" y1=\"140\" x2=\"{380 + L*70}\" y2=\"140\" stroke=\"#3D6FD6\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"{380 - L*70}\" y1=\"184\" x2=\"{380 - L*70 + 140}\" y2=\"184\" stroke=\"#3D6FD6\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"{380 + L*70 - 140}\" y1=\"184\" x2=\"{380 + L*70}\" y2=\"184\" stroke=\"#3D6FD6\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"268\" y=\"111\" width=\"224\" height=\"14\" rx=\"7\" fill=\"#CC3054\"/><path d=\"M280 111 l-6 -9 M280 125 l-6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M302 111 l-6 -9 M302 125 l-6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M324 111 l-6 -9 M324 125 l-6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M346 111 l-6 -9 M346 125 l-6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M412 111 l6 -9 M412 125 l6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M434 111 l6 -9 M434 125 l6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M456 111 l6 -9 M456 125 l6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M478 111 l6 -9 M478 125 l6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"268\" y=\"155\" width=\"224\" height=\"14\" rx=\"7\" fill=\"#CC3054\"/><path d=\"M280 155 l-6 -9 M280 169 l-6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M302 155 l-6 -9 M302 169 l-6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M324 155 l-6 -9 M324 169 l-6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M346 155 l-6 -9 M346 169 l-6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M412 155 l6 -9 M412 169 l6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M434 155 l6 -9 M434 169 l6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M456 155 l6 -9 M456 169 l6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M478 155 l6 -9 M478 169 l6 9\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"{380 - L*70}\" y1=\"76\" x2=\"{380 - L*70}\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"{380 + L*70}\" y1=\"76\" x2=\"{380 + L*70}\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"{380 - L*70}\" y=\"52\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Z line</text><text x=\"{380 + L*70}\" y=\"52\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Z line</text><path d=\"M268 226 l0 10 L492 236 l0 -10\" stroke=\"#CC3054\" stroke-width=\"3\" fill=\"none\"/><text x=\"60\" y=\"284\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">Sarcomere = {L:1} µm</text><text x=\"60\" y=\"322\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">A band = 1.6 µm, always</text><text x=\"60\" y=\"360\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">I band = {I:1} µm</text><text x=\"60\" y=\"398\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">H zone = {H:1} µm</text><text x=\"440\" y=\"284\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">blue: thin actin filaments</text><text x=\"440\" y=\"312\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">pink: thick myosin with heads</text><text x=\"440\" y=\"340\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">yellow: the H zone</text><text x=\"440\" y=\"368\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">filament lengths: typical values</text></svg>",
+        "solution": {
+          "title": "The bands",
+          "lines": ["I band = {L:1} − 1.6 = {I:1} µm", "H zone = {L:1} − 2 × 1.0 = {H:1} µm"],
+          "note": "The I band and the H zone shorten; the A band, the length of the myosin, stays the same."
+        },
+        "predict": [
+          {
+            "text": "The muscle contracts and the sarcomere shortens from 3.2 to 2.4 µm. The A band will…",
+            "set": {
+              "L": 3.2
+            },
+            "then": {
+              "L": 2.4
+            },
+            "options": ["stay the same", "shorten", "get longer"],
+            "answer": 0,
+            "explain": "The A band is the length of the thick myosin filaments, and they do not change."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the I band 1.0 µm.",
+            "outputs": [
+              {
+                "id": "I",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "A sarcomere of 2.6 µm."
+          },
+          {
+            "text": "Make the H zone 1.0 µm, a stretched muscle.",
+            "outputs": [
+              {
+                "id": "H",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "The actin ends are 1 µm apart."
+          },
+          {
+            "text": "Contract until the H zone disappears.",
+            "outputs": [
+              {
+                "id": "H",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "The actin filaments meet in the middle."
+          }
+        ],
+        "doneText": "You can slide the filaments!"
+      }
+    },
+    {
+      "label": "Which muscle?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each feature into its type of muscle.",
+        "intro": "Our bodies have three kinds of muscle tissue.",
+        "bins": [
+          {
+            "id": "k",
+            "label": "Skeletal"
+          },
+          {
+            "id": "v",
+            "label": "Visceral"
+          },
+          {
+            "id": "c",
+            "label": "Cardiac"
+          }
+        ],
+        "items": [
+          {
+            "text": "Striped and voluntary",
+            "bin": "k",
+            "say": "We control it."
+          },
+          {
+            "text": "Joined to bones by tendons",
+            "bin": "k",
+            "say": "It moves the skeleton."
+          },
+          {
+            "text": "In the wall of the gut",
+            "bin": "v",
+            "say": "It moves food along."
+          },
+          {
+            "text": "Smooth and involuntary",
+            "bin": "v",
+            "say": "No stripes."
+          },
+          {
+            "text": "In the walls of blood vessels",
+            "bin": "v",
+            "say": "It narrows and widens them."
+          },
+          {
+            "text": "Found only in the heart",
+            "bin": "c",
+            "say": "It never tires."
+          },
+          {
+            "text": "Striped but involuntary",
+            "bin": "c",
+            "say": "We cannot control it."
+          },
+          {
+            "text": "Cells joined by intercalated discs",
+            "bin": "c",
+            "say": "They contract as one unit."
+          }
+        ],
+        "doneText": "Muscles sorted!"
+      }
+    },
+    {
+      "label": "Joints",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each synovial joint onto where it is found.",
+        "intro": "Synovial joints have a fluid-filled cavity and allow a lot of movement.",
+        "pairs": [
+          [
+            {
+              "text": "Ball and socket joint"
+            },
+            {
+              "text": "Between the upper arm and the shoulder"
+            },
+            "It turns in every direction."
+          ],
+          [
+            {
+              "text": "Hinge joint"
+            },
+            {
+              "text": "The knee"
+            },
+            "It bends one way, like a door."
+          ],
+          [
+            {
+              "text": "Pivot joint"
+            },
+            {
+              "text": "Between the first two neck vertebrae"
+            },
+            "The atlas turns on the axis."
+          ],
+          [
+            {
+              "text": "Gliding joint"
+            },
+            {
+              "text": "Between the small wrist bones"
+            },
+            "Between the carpals."
+          ],
+          [
+            {
+              "text": "Saddle joint"
+            },
+            {
+              "text": "At the base of the thumb"
+            },
+            "Between a carpal and a metacarpal."
+          ]
+        ],
+        "doneText": "Joints matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The unit of contraction in a muscle fibre is the…",
+            "options": ["sarcomere", "tendon", "neuron", "ligament"],
+            "answer": 0,
+            "explain": "The part between two Z lines."
+          },
+          {
+            "q": "To start contraction, calcium ions bind to…",
+            "options": ["troponin", "myosin heads", "ATP", "collagen"],
+            "answer": 0,
+            "explain": "This uncovers the sites on actin where myosin can bind."
+          },
+          {
+            "q": "Humans have how many pairs of ribs?",
+            "options": ["12", "10", "7", "24"],
+            "answer": 0,
+            "explain": "The first seven pairs are true ribs, joined to the sternum."
+          },
+          {
+            "q": "Red muscle fibres are rich in…",
+            "options": ["myoglobin", "glycogen only", "fat", "calcium"],
+            "answer": 0,
+            "explain": "It stores oxygen, so these fibres work aerobically for a long time."
+          },
+          {
+            "type": "truefalse",
+            "q": "The adult human skeleton has 206 bones.",
+            "answer": true,
+            "explain": "80 in the axial skeleton and 126 in the appendicular skeleton."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Myasthenia gravis weakens skeletal muscles.",
+            "reason": "It is an autoimmune disorder that affects the junction between nerves and muscles.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Gout is caused by…",
+            "options": [
+              "uric acid crystals in the joints",
+              "too little calcium",
+              "a broken bone",
+              "too much myoglobin"
+            ],
+            "answer": 0,
+            "explain": "The joints become swollen and painful."
+          }
+        ]
+      }
+    }
+  ]
+}
