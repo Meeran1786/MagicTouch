@@ -1,0 +1,285 @@
+{
+  "id": "p11-science-periodicity",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Classification of elements and periodicity in properties",
+  "icon": "📊",
+  "topic": "Mendeleev's table, the modern periodic law, s, p, d and f blocks, electronic configuration and position, trends in atomic radius, ionisation enthalpy, electron gain enthalpy and electronegativity",
+  "concept": "science.chemistry.periodicity",
+  "doneText": "Chapter complete! You can place an element from its electrons.",
+  "steps": [
+    {
+      "label": "Build an atom",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the atomic number. Watch the electrons fill the shells and find the element's place in the periodic table.",
+        "intro": "The number of shells gives the period. For the s and p blocks, the electrons in the outer shell give the group.",
+        "sliders": [
+          {
+            "id": "Z",
+            "label": "Atomic number, Z",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "K": "min(Z, 2)",
+          "L": "min(max(Z - 2, 0), 8)",
+          "M": "min(max(Z - 10, 0), 8)",
+          "N": "max(Z - 18, 0)",
+          "period": "1 + min(1, max(0, Z - 2)) + min(1, max(0, Z - 10)) + min(1, max(0, Z - 18))",
+          "v": "Z - 2*min(1, max(0, Z - 2)) - 8*min(1, max(0, Z - 10)) - 8*min(1, max(0, Z - 18))",
+          "group": "v + 10*min(1, max(0, v - 2)) + 16*max(0, 1 - abs(Z - 2))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"atgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"atmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"atsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"atds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"atnu\" cx=\".4\" cy=\".35\"><stop offset=\"0\" stop-color=\"#F7B267\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><circle cx=\"200\" cy=\"215\" r=\"45\" fill=\"none\" stroke=\"#631654\" stroke-width=\"2.5\" opacity=\"{0.2 + 0.8*min(1, max(0, K))}\"/><circle cx=\"200\" cy=\"215\" r=\"85\" fill=\"none\" stroke=\"#631654\" stroke-width=\"2.5\" opacity=\"{0.2 + 0.8*min(1, max(0, L))}\"/><circle cx=\"200\" cy=\"215\" r=\"125\" fill=\"none\" stroke=\"#631654\" stroke-width=\"2.5\" opacity=\"{0.2 + 0.8*min(1, max(0, M))}\"/><circle cx=\"200\" cy=\"215\" r=\"165\" fill=\"none\" stroke=\"#631654\" stroke-width=\"2.5\" opacity=\"{0.2 + 0.8*min(1, max(0, N))}\"/><circle cx=\"200\" cy=\"215\" r=\"28\" fill=\"url(#atnu)\" filter=\"url(#atds)\"/><text x=\"200\" y=\"223\" font-size=\"20\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">{Z}+</text><circle cx=\"200\" cy=\"170\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, K - 0))}\"/><circle cx=\"200\" cy=\"260\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, K - 1))}\"/><circle cx=\"200\" cy=\"130\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, L - 0))}\"/><circle cx=\"200\" cy=\"300\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, L - 1))}\"/><circle cx=\"285\" cy=\"215\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, L - 2))}\"/><circle cx=\"115\" cy=\"215\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, L - 3))}\"/><circle cx=\"260.1\" cy=\"154.9\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, L - 4))}\"/><circle cx=\"139.9\" cy=\"275.1\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, L - 5))}\"/><circle cx=\"260.1\" cy=\"275.1\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, L - 6))}\"/><circle cx=\"139.9\" cy=\"154.9\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, L - 7))}\"/><circle cx=\"200\" cy=\"90\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, M - 0))}\"/><circle cx=\"200\" cy=\"340\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, M - 1))}\"/><circle cx=\"325\" cy=\"215\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, M - 2))}\"/><circle cx=\"75\" cy=\"215\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, M - 3))}\"/><circle cx=\"288.4\" cy=\"126.6\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, M - 4))}\"/><circle cx=\"111.6\" cy=\"303.4\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, M - 5))}\"/><circle cx=\"288.4\" cy=\"303.4\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, M - 6))}\"/><circle cx=\"111.6\" cy=\"126.6\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, M - 7))}\"/><circle cx=\"200\" cy=\"50\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, N - 0))}\"/><circle cx=\"200\" cy=\"380\" r=\"9\" fill=\"#2F5BEA\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, N - 1))}\"/><g text-anchor=\"middle\"><g opacity=\"{max(0, 1 - abs(Z - 1))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">H</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Hydrogen</text></g><g opacity=\"{max(0, 1 - abs(Z - 2))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">He</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Helium</text></g><g opacity=\"{max(0, 1 - abs(Z - 3))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">Li</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Lithium</text></g><g opacity=\"{max(0, 1 - abs(Z - 4))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">Be</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Beryllium</text></g><g opacity=\"{max(0, 1 - abs(Z - 5))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">B</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Boron</text></g><g opacity=\"{max(0, 1 - abs(Z - 6))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">C</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Carbon</text></g><g opacity=\"{max(0, 1 - abs(Z - 7))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">N</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Nitrogen</text></g><g opacity=\"{max(0, 1 - abs(Z - 8))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">O</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Oxygen</text></g><g opacity=\"{max(0, 1 - abs(Z - 9))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">F</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Fluorine</text></g><g opacity=\"{max(0, 1 - abs(Z - 10))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">Ne</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Neon</text></g><g opacity=\"{max(0, 1 - abs(Z - 11))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">Na</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Sodium</text></g><g opacity=\"{max(0, 1 - abs(Z - 12))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">Mg</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Magnesium</text></g><g opacity=\"{max(0, 1 - abs(Z - 13))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">Al</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Aluminium</text></g><g opacity=\"{max(0, 1 - abs(Z - 14))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">Si</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Silicon</text></g><g opacity=\"{max(0, 1 - abs(Z - 15))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">P</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Phosphorus</text></g><g opacity=\"{max(0, 1 - abs(Z - 16))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">S</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Sulfur</text></g><g opacity=\"{max(0, 1 - abs(Z - 17))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">Cl</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Chlorine</text></g><g opacity=\"{max(0, 1 - abs(Z - 18))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">Ar</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Argon</text></g><g opacity=\"{max(0, 1 - abs(Z - 19))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">K</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Potassium</text></g><g opacity=\"{max(0, 1 - abs(Z - 20))}\"><text x=\"560\" y=\"120\" font-size=\"96\" font-weight=\"800\" fill=\"#3D0E37\">Ca</text><text x=\"560\" y=\"160\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">Calcium</text></g></g><text x=\"440\" y=\"220\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">Z = {Z}</text><text x=\"440\" y=\"262\" font-size=\"22\" font-weight=\"800\" fill=\"#2F5BEA\">K {K} · L {L} · M {M} · N {N}</text><text x=\"440\" y=\"304\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Period {period} · Group {group}</text><text x=\"440\" y=\"346\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\">Valence electrons: {v}</text></svg>",
+        "solution": {
+          "title": "Electrons and the periodic table",
+          "lines": [
+            "Electrons in shells: {K}, {L}, {M}, {N}",
+            "Shells used = period {period}",
+            "Outer electrons = {v}, so group {group}"
+          ],
+          "note": "Elements in one group have the same number of outer electrons, so they behave alike."
+        },
+        "predict": [
+          {
+            "text": "Sodium, Z = 11, has one outer electron and sits in group 1. Add 8 more protons and electrons to make potassium, Z = 19. Its group will…",
+            "set": {
+              "Z": 11
+            },
+            "then": {
+              "Z": 19
+            },
+            "options": ["stay group 1", "become group 9", "become group 2"],
+            "answer": 0,
+            "explain": "Potassium also has one electron in its outer shell, now the fourth shell. Same group, next period."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the element in period 3 with 2 outer electrons.",
+            "outputs": [
+              {
+                "id": "period",
+                "equals": 3
+              },
+              {
+                "id": "v",
+                "equals": 2
+              }
+            ],
+            "say": "Magnesium, Z = 12: 2, 8, 2. It sits in group 2."
+          },
+          {
+            "text": "Make the noble gas of period 3.",
+            "outputs": [
+              {
+                "id": "period",
+                "equals": 3
+              },
+              {
+                "id": "v",
+                "equals": 8
+              }
+            ],
+            "say": "Argon, Z = 18: 2, 8, 8. A full outer shell makes it very unreactive."
+          },
+          {
+            "text": "Make the element in group 17 of period 2.",
+            "outputs": [
+              {
+                "id": "group",
+                "equals": 17
+              },
+              {
+                "id": "period",
+                "equals": 2
+              }
+            ],
+            "say": "Fluorine, Z = 9: 2, 7. One electron short of a full shell, it is the most electronegative element."
+          }
+        ],
+        "doneText": "You can place an element in the table!"
+      }
+    },
+    {
+      "label": "Trends across a period",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each property onto how it changes from left to right across a period.",
+        "intro": "Across a period, the nuclear charge grows while electrons go into the same shell, so they are pulled in more tightly.",
+        "bins": [
+          {
+            "id": "up",
+            "label": "Increases from left to right"
+          },
+          {
+            "id": "down",
+            "label": "Decreases from left to right"
+          }
+        ],
+        "items": [
+          {
+            "text": "Atomic radius",
+            "bin": "down",
+            "say": "A larger nuclear charge pulls the same shell closer."
+          },
+          {
+            "text": "Metallic character",
+            "bin": "down",
+            "say": "Atoms on the left lose electrons easily, so they are the most metallic."
+          },
+          {
+            "text": "Reducing power",
+            "bin": "down",
+            "say": "Sodium gives away electrons far more easily than chlorine."
+          },
+          {
+            "text": "Ionisation enthalpy",
+            "bin": "up",
+            "say": "Electrons held more tightly need more energy to remove."
+          },
+          {
+            "text": "Electronegativity",
+            "bin": "up",
+            "say": "Smaller atoms with more nuclear charge attract shared electrons more strongly."
+          },
+          {
+            "text": "Non-metallic character",
+            "bin": "up",
+            "say": "Atoms on the right gain electrons easily."
+          },
+          {
+            "text": "Oxidising power",
+            "bin": "up",
+            "say": "Chlorine takes electrons from others far more readily than sodium."
+          },
+          {
+            "text": "Number of valence electrons",
+            "bin": "up",
+            "say": "In period 3 it goes from 1 in sodium to 8 in argon."
+          }
+        ],
+        "doneText": "You know the trends across a period!"
+      }
+    },
+    {
+      "label": "The periodic table",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "The periodic table grew from Mendeleev's table into the modern long form.",
+        "pairs": [
+          [
+            {
+              "text": "Mendeleev's table"
+            },
+            {
+              "text": "Elements by atomic mass, with gaps left for new ones"
+            },
+            "Mendeleev even predicted the properties of gallium and germanium before they were found."
+          ],
+          [
+            {
+              "text": "Modern periodic law"
+            },
+            {
+              "text": "Properties repeat with atomic number"
+            },
+            "Moseley showed that atomic number, not atomic mass, is the true order."
+          ],
+          [
+            {
+              "text": "s-block"
+            },
+            {
+              "text": "Groups 1 and 2"
+            },
+            "The last electron goes into an s orbital."
+          ],
+          [
+            {
+              "text": "p-block"
+            },
+            {
+              "text": "Groups 13 to 18"
+            },
+            "The last electron goes into a p orbital."
+          ],
+          [
+            {
+              "text": "d-block"
+            },
+            {
+              "text": "Transition elements, groups 3 to 12"
+            },
+            "The last electron goes into a d orbital of the shell below."
+          ]
+        ],
+        "doneText": "The periodic table matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which element has the highest electronegativity?",
+            "options": ["fluorine", "oxygen", "chlorine", "nitrogen"],
+            "answer": 0,
+            "explain": "Fluorine is small and has a large nuclear charge for its size: 4.0 on Pauling's scale."
+          },
+          {
+            "q": "Which atom is the largest?",
+            "options": ["Na", "Mg", "Al", "Si"],
+            "answer": 0,
+            "explain": "Atomic radius falls across period 3, so sodium, on the left, is the largest."
+          },
+          {
+            "q": "The element with Z = 17 is in…",
+            "options": ["period 3, group 17", "period 2, group 17", "period 3, group 7", "period 4, group 1"],
+            "answer": 0,
+            "explain": "2, 8, 7: three shells and seven outer electrons. It is chlorine."
+          },
+          {
+            "q": "How many elements are there in period 3?",
+            "options": ["8", "2", "18", "32"],
+            "answer": 0,
+            "explain": "Period 3 fills 3s and 3p: 2 + 6 = 8 elements, from sodium to argon."
+          },
+          {
+            "type": "truefalse",
+            "q": "Ionisation enthalpy decreases down a group.",
+            "answer": true,
+            "explain": "The outer electron is farther from the nucleus and better shielded, so it is easier to remove."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Noble gases have very high ionisation enthalpies.",
+            "reason": "Their outer shells are completely filled, which is very stable.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. Removing an electron breaks a stable full shell."
+          },
+          {
+            "q": "The element Mendeleev called eka-aluminium was later found and named…",
+            "options": ["gallium", "germanium", "scandium", "aluminium"],
+            "answer": 0,
+            "explain": "Gallium, found in 1875, matched his predicted properties closely."
+          }
+        ]
+      }
+    }
+  ]
+}

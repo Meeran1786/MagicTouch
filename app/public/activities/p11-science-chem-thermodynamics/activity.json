@@ -1,0 +1,294 @@
+{
+  "id": "p11-science-chem-thermodynamics",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Chemical thermodynamics",
+  "icon": "🔥",
+  "topic": "System and surroundings, internal energy, work and heat, the first law, enthalpy, Hess's law, enthalpies of reactions, entropy, Gibbs energy and spontaneity",
+  "concept": "science.chemistry.thermodynamics",
+  "doneText": "Chapter complete! You can tell whether a reaction will go by itself.",
+  "steps": [
+    {
+      "label": "Will it go by itself?",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change ΔH and the temperature. See whether the reaction goes by itself.",
+        "intro": "A reaction is spontaneous when ΔG = ΔH − TΔS is negative. Here the entropy change is fixed at +100 joules per kelvin per mole.",
+        "sliders": [
+          {
+            "id": "dH",
+            "label": "Enthalpy change, ΔH",
+            "min": -120,
+            "max": 120,
+            "step": 20,
+            "value": 40,
+            "unit": "kJ/mol"
+          },
+          {
+            "id": "T",
+            "label": "Temperature, T",
+            "min": 200,
+            "max": 1200,
+            "step": 100,
+            "value": 300,
+            "unit": "K"
+          }
+        ],
+        "formulas": {
+          "TS": "0.1 * T",
+          "dG": "dH - 0.1 * T"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gbgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"gbmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"gbsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"gbds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"40\" y=\"40\" width=\"380\" height=\"342\" rx=\"10\" fill=\"#FBF7FA\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"50\" y1=\"150\" x2=\"410\" y2=\"150\" stroke=\"#9A8A96\" stroke-width=\"3\"/><text x=\"56\" y=\"142\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">0</text><rect x=\"75\" y=\"{150 - 0.9*max(dH, 0)}\" width=\"90\" height=\"{0.9*abs(dH)}\" rx=\"4\" fill=\"#E96E24\" filter=\"url(#gbds)\"/><rect x=\"190\" y=\"150\" width=\"90\" height=\"{0.9*TS}\" rx=\"4\" fill=\"#8E4F86\" filter=\"url(#gbds)\"/><rect x=\"305\" y=\"{150 - 0.9*max(dG, 0)}\" width=\"90\" height=\"{0.9*abs(dG)}\" rx=\"4\" fill=\"#CC3054\" filter=\"url(#gbds)\" opacity=\"{min(1, max(0, dG))}\"/><rect x=\"305\" y=\"{150 - 0.9*max(dG, 0)}\" width=\"90\" height=\"{0.9*abs(dG)}\" rx=\"4\" fill=\"#2FA86A\" filter=\"url(#gbds)\" opacity=\"{min(1, max(0, -dG))}\"/><g font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\"><text x=\"120\" y=\"408\">ΔH</text><text x=\"235\" y=\"408\">−TΔS</text><text x=\"350\" y=\"408\">ΔG</text></g><text x=\"450\" y=\"396\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">bars: up positive · down negative</text><text x=\"450\" y=\"70\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\">ΔS = +100 J K⁻¹ mol⁻¹</text><text x=\"450\" y=\"116\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">ΔH = {dH} kJ/mol</text><text x=\"450\" y=\"162\" font-size=\"24\" font-weight=\"800\" fill=\"#8E4F86\">TΔS = {TS} kJ/mol</text><text x=\"450\" y=\"208\" font-size=\"28\" font-weight=\"800\" fill=\"#3D0E37\">ΔG = {dG} kJ/mol</text><g font-size=\"26\" font-weight=\"800\"><text x=\"450\" y=\"290\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, -dG))}\">spontaneous</text><text x=\"450\" y=\"290\" fill=\"#CC3054\" opacity=\"{min(1, max(0, dG))}\">not spontaneous</text><text x=\"450\" y=\"290\" fill=\"#F3A328\" opacity=\"{max(0, 1 - abs(dG - 0))}\">at equilibrium</text></g><text x=\"450\" y=\"330\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">ΔG below zero: the reaction</text><text x=\"450\" y=\"354\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">goes on by itself</text></svg>",
+        "solution": {
+          "title": "Gibbs energy",
+          "lines": ["TΔS = {T} × 0.100 = {TS} kJ/mol", "ΔG = ΔH − TΔS = {dH} − {TS} = {dG} kJ/mol"],
+          "note": "With a positive ΔS, heating always helps. An endothermic reaction becomes spontaneous above the temperature where ΔH = TΔS."
+        },
+        "predict": [
+          {
+            "text": "A reaction with ΔH = +40 kilojoules has ΔG = +10 kilojoules at 300 kelvin, so it does not go by itself. Heat it to 600 kelvin. ΔG will…",
+            "set": {
+              "dH": 40,
+              "T": 300
+            },
+            "then": {
+              "T": 600
+            },
+            "options": ["become negative: spontaneous", "grow more positive", "stay the same"],
+            "answer": 0,
+            "explain": "TΔS doubles to 60 kilojoules, more than ΔH, so ΔG = −20 kilojoules."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Set ΔH to +80 kJ/mol and find where ΔG = 0.",
+            "inputs": [
+              {
+                "id": "dH",
+                "equals": 80
+              }
+            ],
+            "outputs": [
+              {
+                "id": "dG",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "800 kelvin. Above it the reaction goes by itself, below it it does not."
+          },
+          {
+            "text": "At 500 K, make ΔG = +50 kJ/mol.",
+            "inputs": [
+              {
+                "id": "T",
+                "equals": 500
+              }
+            ],
+            "outputs": [
+              {
+                "id": "dG",
+                "equals": 50,
+                "tol": 0.001
+              }
+            ],
+            "say": "ΔH must be +100 kilojoules: 100 − 50 = +50, so the reaction does not go."
+          },
+          {
+            "text": "Make ΔG as negative as you can.",
+            "outputs": [
+              {
+                "id": "dG",
+                "equals": -240,
+                "tol": 0.001
+              }
+            ],
+            "say": "Most exothermic and hottest: −120 − 120 = −240 kilojoules per mole."
+          }
+        ],
+        "doneText": "You can predict spontaneity!"
+      }
+    },
+    {
+      "label": "Exothermic or endothermic?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each change into the right group.",
+        "intro": "An exothermic change gives out heat, so ΔH is negative. An endothermic change takes in heat, so ΔH is positive.",
+        "bins": [
+          {
+            "id": "exo",
+            "label": "Exothermic (ΔH < 0)"
+          },
+          {
+            "id": "endo",
+            "label": "Endothermic (ΔH > 0)"
+          }
+        ],
+        "items": [
+          {
+            "text": "Burning LPG in a stove",
+            "bin": "exo",
+            "say": "Combustion gives out a lot of heat."
+          },
+          {
+            "text": "Respiration in our cells",
+            "bin": "exo",
+            "say": "Glucose is oxidised and releases energy."
+          },
+          {
+            "text": "Water freezing into ice",
+            "bin": "exo",
+            "say": "Freezing gives out the latent heat of fusion."
+          },
+          {
+            "text": "An acid neutralising a base",
+            "bin": "exo",
+            "say": "Neutralisation warms the solution."
+          },
+          {
+            "text": "Ice melting",
+            "bin": "endo",
+            "say": "Melting takes in the latent heat of fusion."
+          },
+          {
+            "text": "Photosynthesis",
+            "bin": "endo",
+            "say": "Plants store the Sun's energy in glucose."
+          },
+          {
+            "text": "Dissolving ammonium chloride in water",
+            "bin": "endo",
+            "say": "The solution feels cold because it takes in heat."
+          },
+          {
+            "text": "Heating limestone to make lime",
+            "bin": "endo",
+            "say": "Calcium carbonate splits only when heat is supplied."
+          }
+        ],
+        "doneText": "Exothermic and endothermic sorted!"
+      }
+    },
+    {
+      "label": "Thermodynamics words",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "Thermodynamics follows energy as it moves between a system and its surroundings.",
+        "pairs": [
+          [
+            {
+              "text": "Isolated system"
+            },
+            {
+              "text": "Exchanges neither energy nor matter"
+            },
+            "A sealed, insulated flask is close to an isolated system."
+          ],
+          [
+            {
+              "text": "Enthalpy, H"
+            },
+            {
+              "text": "Internal energy plus pressure times volume"
+            },
+            "At constant pressure, the heat taken in equals the change in enthalpy."
+          ],
+          [
+            {
+              "text": "Hess's law"
+            },
+            {
+              "text": "The enthalpy change is the same whatever the path"
+            },
+            "So enthalpy changes can be added like equations."
+          ],
+          [
+            {
+              "text": "Entropy, S"
+            },
+            {
+              "text": "A measure of disorder or randomness"
+            },
+            "A gas has more entropy than the same substance as a liquid or a solid."
+          ],
+          [
+            {
+              "text": "Gibbs energy, G"
+            },
+            {
+              "text": "Enthalpy minus temperature times entropy"
+            },
+            "G = H − TS. When ΔG is negative, a change goes by itself."
+          ]
+        ],
+        "doneText": "Thermodynamics words matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "For a spontaneous process at constant temperature and pressure, ΔG is…",
+            "options": ["negative", "positive", "zero", "always 1"],
+            "answer": 0,
+            "explain": "A negative Gibbs energy change means the process goes by itself."
+          },
+          {
+            "q": "The standard enthalpy of formation of an element in its standard state is…",
+            "options": ["zero", "always negative", "always positive", "1 kJ/mol"],
+            "answer": 0,
+            "explain": "Elements in their standard states are the zero point of the enthalpy scale."
+          },
+          {
+            "q": "If ΔH is negative and ΔS is positive, the reaction is…",
+            "options": [
+              "spontaneous at every temperature",
+              "never spontaneous",
+              "spontaneous only when hot",
+              "spontaneous only when cold"
+            ],
+            "answer": 0,
+            "explain": "Both terms make ΔG = ΔH − TΔS negative at every temperature."
+          },
+          {
+            "q": "C + O₂ → CO₂ has ΔH = −393.5 kJ and CO + ½O₂ → CO₂ has ΔH = −283.0 kJ. For C + ½O₂ → CO, ΔH is…",
+            "options": ["−110.5 kJ", "−676.5 kJ", "+110.5 kJ", "−283.0 kJ"],
+            "answer": 0,
+            "explain": "By Hess's law, subtract the second equation from the first: −393.5 + 283.0 = −110.5 kilojoules."
+          },
+          {
+            "type": "truefalse",
+            "q": "A substance has more entropy as a gas than as a solid.",
+            "answer": true,
+            "explain": "Gas particles move freely, so there are far more ways to arrange them."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The enthalpy of combustion of methane is negative.",
+            "reason": "Burning methane gives out heat.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. A change that gives out heat has a negative ΔH."
+          },
+          {
+            "q": "The SI unit of entropy is…",
+            "options": ["J K⁻¹ mol⁻¹", "kJ mol⁻¹", "J mol⁻¹", "K mol⁻¹"],
+            "answer": 0,
+            "explain": "Entropy change is heat divided by temperature: joules per kelvin, per mole."
+          }
+        ]
+      }
+    }
+  ]
+}
