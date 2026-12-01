@@ -1,0 +1,291 @@
+{
+  "id": "p12-science-em-waves",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Electromagnetic waves",
+  "icon": "🌈",
+  "topic": "Displacement current, electromagnetic waves and their sources, the transverse nature of electromagnetic waves, the electromagnetic spectrum: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays, and their uses",
+  "concept": "science.physics.em-waves",
+  "doneText": "Chapter complete! You understand electromagnetic waves.",
+  "steps": [
+    {
+      "label": "Light in a medium",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the wavelength and the medium. Watch the frequency, the speed and the wavelength inside.",
+        "intro": "All electromagnetic waves travel at 3 × 10⁸ metres a second in a vacuum. In glass or water they slow down. Their frequency stays the same, so their wavelength gets shorter.",
+        "sliders": [
+          {
+            "id": "l",
+            "label": "Wavelength in vacuum",
+            "min": 100,
+            "max": 1000,
+            "step": 100,
+            "value": 600,
+            "unit": "nm"
+          },
+          {
+            "id": "n",
+            "label": "Refractive index",
+            "min": 1,
+            "max": 2,
+            "step": 0.5,
+            "value": 1.5,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "f": "3000/l",
+          "v": "3/n",
+          "lm": "l/n"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"emgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"emmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"emsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"emds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><linearGradient id=\"emsp\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E7FA6\"/><stop offset=\".25\" stop-color=\"#8E7FA6\"/><stop offset=\".333\" stop-color=\"#7A2FD0\"/><stop offset=\".4\" stop-color=\"#2F6FE0\"/><stop offset=\".46\" stop-color=\"#2FA86A\"/><stop offset=\".52\" stop-color=\"#F3D028\"/><stop offset=\".57\" stop-color=\"#E96E24\"/><stop offset=\".667\" stop-color=\"#C8202F\"/><stop offset=\".75\" stop-color=\"#8A6A70\"/><stop offset=\"1\" stop-color=\"#8A6A70\"/></linearGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"400\" y=\"40\" width=\"330\" height=\"150\" rx=\"14\" fill=\"#BFE0EE\" opacity=\"{(n - 1)*0.9}\" stroke=\"#8FC3DA\" stroke-width=\"2\"/><text x=\"210\" y=\"34\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">vacuum</text><text x=\"565\" y=\"34\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">medium, n = {n:1}</text><path d=\"M40,{115 + 46*sin(360*0/(l*0.25))} L43,{115 + 46*sin(360*3/(l*0.25))} L46,{115 + 46*sin(360*6/(l*0.25))} L49,{115 + 46*sin(360*9/(l*0.25))} L52,{115 + 46*sin(360*12/(l*0.25))} L55,{115 + 46*sin(360*15/(l*0.25))} L58,{115 + 46*sin(360*18/(l*0.25))} L61,{115 + 46*sin(360*21/(l*0.25))} L64,{115 + 46*sin(360*24/(l*0.25))} L67,{115 + 46*sin(360*27/(l*0.25))} L70,{115 + 46*sin(360*30/(l*0.25))} L73,{115 + 46*sin(360*33/(l*0.25))} L76,{115 + 46*sin(360*36/(l*0.25))} L79,{115 + 46*sin(360*39/(l*0.25))} L82,{115 + 46*sin(360*42/(l*0.25))} L85,{115 + 46*sin(360*45/(l*0.25))} L88,{115 + 46*sin(360*48/(l*0.25))} L91,{115 + 46*sin(360*51/(l*0.25))} L94,{115 + 46*sin(360*54/(l*0.25))} L97,{115 + 46*sin(360*57/(l*0.25))} L100,{115 + 46*sin(360*60/(l*0.25))} L103,{115 + 46*sin(360*63/(l*0.25))} L106,{115 + 46*sin(360*66/(l*0.25))} L109,{115 + 46*sin(360*69/(l*0.25))} L112,{115 + 46*sin(360*72/(l*0.25))} L115,{115 + 46*sin(360*75/(l*0.25))} L118,{115 + 46*sin(360*78/(l*0.25))} L121,{115 + 46*sin(360*81/(l*0.25))} L124,{115 + 46*sin(360*84/(l*0.25))} L127,{115 + 46*sin(360*87/(l*0.25))} L130,{115 + 46*sin(360*90/(l*0.25))} L133,{115 + 46*sin(360*93/(l*0.25))} L136,{115 + 46*sin(360*96/(l*0.25))} L139,{115 + 46*sin(360*99/(l*0.25))} L142,{115 + 46*sin(360*102/(l*0.25))} L145,{115 + 46*sin(360*105/(l*0.25))} L148,{115 + 46*sin(360*108/(l*0.25))} L151,{115 + 46*sin(360*111/(l*0.25))} L154,{115 + 46*sin(360*114/(l*0.25))} L157,{115 + 46*sin(360*117/(l*0.25))} L160,{115 + 46*sin(360*120/(l*0.25))} L163,{115 + 46*sin(360*123/(l*0.25))} L166,{115 + 46*sin(360*126/(l*0.25))} L169,{115 + 46*sin(360*129/(l*0.25))} L172,{115 + 46*sin(360*132/(l*0.25))} L175,{115 + 46*sin(360*135/(l*0.25))} L178,{115 + 46*sin(360*138/(l*0.25))} L181,{115 + 46*sin(360*141/(l*0.25))} L184,{115 + 46*sin(360*144/(l*0.25))} L187,{115 + 46*sin(360*147/(l*0.25))} L190,{115 + 46*sin(360*150/(l*0.25))} L193,{115 + 46*sin(360*153/(l*0.25))} L196,{115 + 46*sin(360*156/(l*0.25))} L199,{115 + 46*sin(360*159/(l*0.25))} L202,{115 + 46*sin(360*162/(l*0.25))} L205,{115 + 46*sin(360*165/(l*0.25))} L208,{115 + 46*sin(360*168/(l*0.25))} L211,{115 + 46*sin(360*171/(l*0.25))} L214,{115 + 46*sin(360*174/(l*0.25))} L217,{115 + 46*sin(360*177/(l*0.25))} L220,{115 + 46*sin(360*180/(l*0.25))} L223,{115 + 46*sin(360*183/(l*0.25))} L226,{115 + 46*sin(360*186/(l*0.25))} L229,{115 + 46*sin(360*189/(l*0.25))} L232,{115 + 46*sin(360*192/(l*0.25))} L235,{115 + 46*sin(360*195/(l*0.25))} L238,{115 + 46*sin(360*198/(l*0.25))} L241,{115 + 46*sin(360*201/(l*0.25))} L244,{115 + 46*sin(360*204/(l*0.25))} L247,{115 + 46*sin(360*207/(l*0.25))} L250,{115 + 46*sin(360*210/(l*0.25))} L253,{115 + 46*sin(360*213/(l*0.25))} L256,{115 + 46*sin(360*216/(l*0.25))} L259,{115 + 46*sin(360*219/(l*0.25))} L262,{115 + 46*sin(360*222/(l*0.25))} L265,{115 + 46*sin(360*225/(l*0.25))} L268,{115 + 46*sin(360*228/(l*0.25))} L271,{115 + 46*sin(360*231/(l*0.25))} L274,{115 + 46*sin(360*234/(l*0.25))} L277,{115 + 46*sin(360*237/(l*0.25))} L280,{115 + 46*sin(360*240/(l*0.25))} L283,{115 + 46*sin(360*243/(l*0.25))} L286,{115 + 46*sin(360*246/(l*0.25))} L289,{115 + 46*sin(360*249/(l*0.25))} L292,{115 + 46*sin(360*252/(l*0.25))} L295,{115 + 46*sin(360*255/(l*0.25))} L298,{115 + 46*sin(360*258/(l*0.25))} L301,{115 + 46*sin(360*261/(l*0.25))} L304,{115 + 46*sin(360*264/(l*0.25))} L307,{115 + 46*sin(360*267/(l*0.25))} L310,{115 + 46*sin(360*270/(l*0.25))} L313,{115 + 46*sin(360*273/(l*0.25))} L316,{115 + 46*sin(360*276/(l*0.25))} L319,{115 + 46*sin(360*279/(l*0.25))} L322,{115 + 46*sin(360*282/(l*0.25))} L325,{115 + 46*sin(360*285/(l*0.25))} L328,{115 + 46*sin(360*288/(l*0.25))} L331,{115 + 46*sin(360*291/(l*0.25))} L334,{115 + 46*sin(360*294/(l*0.25))} L337,{115 + 46*sin(360*297/(l*0.25))} L340,{115 + 46*sin(360*300/(l*0.25))} L343,{115 + 46*sin(360*303/(l*0.25))} L346,{115 + 46*sin(360*306/(l*0.25))} L349,{115 + 46*sin(360*309/(l*0.25))} L352,{115 + 46*sin(360*312/(l*0.25))} L355,{115 + 46*sin(360*315/(l*0.25))} L358,{115 + 46*sin(360*318/(l*0.25))} L361,{115 + 46*sin(360*321/(l*0.25))} L364,{115 + 46*sin(360*324/(l*0.25))} L367,{115 + 46*sin(360*327/(l*0.25))} L370,{115 + 46*sin(360*330/(l*0.25))}\" fill=\"none\" stroke=\"hsl({max(0, min(275, 275*(700 - l)/300))},{90*min(1, max(0, (l - 350)/50))*min(1, max(0, (750 - l)/50))}%,48%)\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M410,{115 + 46*sin(360*0/(l*0.25/n))} L413,{115 + 46*sin(360*3/(l*0.25/n))} L416,{115 + 46*sin(360*6/(l*0.25/n))} L419,{115 + 46*sin(360*9/(l*0.25/n))} L422,{115 + 46*sin(360*12/(l*0.25/n))} L425,{115 + 46*sin(360*15/(l*0.25/n))} L428,{115 + 46*sin(360*18/(l*0.25/n))} L431,{115 + 46*sin(360*21/(l*0.25/n))} L434,{115 + 46*sin(360*24/(l*0.25/n))} L437,{115 + 46*sin(360*27/(l*0.25/n))} L440,{115 + 46*sin(360*30/(l*0.25/n))} L443,{115 + 46*sin(360*33/(l*0.25/n))} L446,{115 + 46*sin(360*36/(l*0.25/n))} L449,{115 + 46*sin(360*39/(l*0.25/n))} L452,{115 + 46*sin(360*42/(l*0.25/n))} L455,{115 + 46*sin(360*45/(l*0.25/n))} L458,{115 + 46*sin(360*48/(l*0.25/n))} L461,{115 + 46*sin(360*51/(l*0.25/n))} L464,{115 + 46*sin(360*54/(l*0.25/n))} L467,{115 + 46*sin(360*57/(l*0.25/n))} L470,{115 + 46*sin(360*60/(l*0.25/n))} L473,{115 + 46*sin(360*63/(l*0.25/n))} L476,{115 + 46*sin(360*66/(l*0.25/n))} L479,{115 + 46*sin(360*69/(l*0.25/n))} L482,{115 + 46*sin(360*72/(l*0.25/n))} L485,{115 + 46*sin(360*75/(l*0.25/n))} L488,{115 + 46*sin(360*78/(l*0.25/n))} L491,{115 + 46*sin(360*81/(l*0.25/n))} L494,{115 + 46*sin(360*84/(l*0.25/n))} L497,{115 + 46*sin(360*87/(l*0.25/n))} L500,{115 + 46*sin(360*90/(l*0.25/n))} L503,{115 + 46*sin(360*93/(l*0.25/n))} L506,{115 + 46*sin(360*96/(l*0.25/n))} L509,{115 + 46*sin(360*99/(l*0.25/n))} L512,{115 + 46*sin(360*102/(l*0.25/n))} L515,{115 + 46*sin(360*105/(l*0.25/n))} L518,{115 + 46*sin(360*108/(l*0.25/n))} L521,{115 + 46*sin(360*111/(l*0.25/n))} L524,{115 + 46*sin(360*114/(l*0.25/n))} L527,{115 + 46*sin(360*117/(l*0.25/n))} L530,{115 + 46*sin(360*120/(l*0.25/n))} L533,{115 + 46*sin(360*123/(l*0.25/n))} L536,{115 + 46*sin(360*126/(l*0.25/n))} L539,{115 + 46*sin(360*129/(l*0.25/n))} L542,{115 + 46*sin(360*132/(l*0.25/n))} L545,{115 + 46*sin(360*135/(l*0.25/n))} L548,{115 + 46*sin(360*138/(l*0.25/n))} L551,{115 + 46*sin(360*141/(l*0.25/n))} L554,{115 + 46*sin(360*144/(l*0.25/n))} L557,{115 + 46*sin(360*147/(l*0.25/n))} L560,{115 + 46*sin(360*150/(l*0.25/n))} L563,{115 + 46*sin(360*153/(l*0.25/n))} L566,{115 + 46*sin(360*156/(l*0.25/n))} L569,{115 + 46*sin(360*159/(l*0.25/n))} L572,{115 + 46*sin(360*162/(l*0.25/n))} L575,{115 + 46*sin(360*165/(l*0.25/n))} L578,{115 + 46*sin(360*168/(l*0.25/n))} L581,{115 + 46*sin(360*171/(l*0.25/n))} L584,{115 + 46*sin(360*174/(l*0.25/n))} L587,{115 + 46*sin(360*177/(l*0.25/n))} L590,{115 + 46*sin(360*180/(l*0.25/n))} L593,{115 + 46*sin(360*183/(l*0.25/n))} L596,{115 + 46*sin(360*186/(l*0.25/n))} L599,{115 + 46*sin(360*189/(l*0.25/n))} L602,{115 + 46*sin(360*192/(l*0.25/n))} L605,{115 + 46*sin(360*195/(l*0.25/n))} L608,{115 + 46*sin(360*198/(l*0.25/n))} L611,{115 + 46*sin(360*201/(l*0.25/n))} L614,{115 + 46*sin(360*204/(l*0.25/n))} L617,{115 + 46*sin(360*207/(l*0.25/n))} L620,{115 + 46*sin(360*210/(l*0.25/n))} L623,{115 + 46*sin(360*213/(l*0.25/n))} L626,{115 + 46*sin(360*216/(l*0.25/n))} L629,{115 + 46*sin(360*219/(l*0.25/n))} L632,{115 + 46*sin(360*222/(l*0.25/n))} L635,{115 + 46*sin(360*225/(l*0.25/n))} L638,{115 + 46*sin(360*228/(l*0.25/n))} L641,{115 + 46*sin(360*231/(l*0.25/n))} L644,{115 + 46*sin(360*234/(l*0.25/n))} L647,{115 + 46*sin(360*237/(l*0.25/n))} L650,{115 + 46*sin(360*240/(l*0.25/n))} L653,{115 + 46*sin(360*243/(l*0.25/n))} L656,{115 + 46*sin(360*246/(l*0.25/n))} L659,{115 + 46*sin(360*249/(l*0.25/n))} L662,{115 + 46*sin(360*252/(l*0.25/n))} L665,{115 + 46*sin(360*255/(l*0.25/n))} L668,{115 + 46*sin(360*258/(l*0.25/n))} L671,{115 + 46*sin(360*261/(l*0.25/n))} L674,{115 + 46*sin(360*264/(l*0.25/n))} L677,{115 + 46*sin(360*267/(l*0.25/n))} L680,{115 + 46*sin(360*270/(l*0.25/n))} L683,{115 + 46*sin(360*273/(l*0.25/n))} L686,{115 + 46*sin(360*276/(l*0.25/n))} L689,{115 + 46*sin(360*279/(l*0.25/n))} L692,{115 + 46*sin(360*282/(l*0.25/n))} L695,{115 + 46*sin(360*285/(l*0.25/n))} L698,{115 + 46*sin(360*288/(l*0.25/n))} L701,{115 + 46*sin(360*291/(l*0.25/n))} L704,{115 + 46*sin(360*294/(l*0.25/n))} L707,{115 + 46*sin(360*297/(l*0.25/n))} L710,{115 + 46*sin(360*300/(l*0.25/n))} L713,{115 + 46*sin(360*303/(l*0.25/n))} L716,{115 + 46*sin(360*306/(l*0.25/n))} L719,{115 + 46*sin(360*309/(l*0.25/n))}\" fill=\"none\" stroke=\"hsl({max(0, min(275, 275*(700 - l)/300))},{90*min(1, max(0, (l - 350)/50))*min(1, max(0, (750 - l)/50))}%,48%)\" stroke-width=\"5\" stroke-linejoin=\"round\"/><rect x=\"40\" y=\"222\" width=\"680\" height=\"30\" rx=\"8\" fill=\"url(#emsp)\"/><path d=\"M{40 + (l - 100)*0.7556} 214 l-11 -18 h22 z\" fill=\"#3D0E37\"/><g font-size=\"18\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"140\" y=\"276\">ultraviolet</text><text x=\"380\" y=\"276\">visible</text><text x=\"620\" y=\"276\">infrared</text></g><text x=\"40\" y=\"326\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Wavelength in vacuum = {l} nm</text><text x=\"40\" y=\"368\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Frequency = {f:2} × 10¹⁴ Hz</text><text x=\"420\" y=\"326\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Speed = {v:1} × 10⁸ m/s</text><text x=\"420\" y=\"368\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">Wavelength inside = {lm:0} nm</text><text x=\"420\" y=\"404\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">c = f × λ, the same f in both</text></svg>",
+        "solution": {
+          "title": "Frequency and speed",
+          "lines": [
+            "f = c ÷ λ = 3 × 10⁸ ÷ {l} nm = {f:2} × 10¹⁴ Hz",
+            "v = c ÷ n = {v:1} × 10⁸ m/s, λ inside = {l} ÷ {n:1} = {lm:0} nm"
+          ],
+          "note": "The frequency is set by the source and never changes."
+        },
+        "predict": [
+          {
+            "text": "The wavelength is doubled from 400 nm to 800 nm. The frequency will…",
+            "set": {
+              "l": 400,
+              "n": 1
+            },
+            "then": {
+              "l": 800,
+              "n": 1
+            },
+            "options": ["halve", "double", "stay the same"],
+            "answer": 0,
+            "explain": "From 7.5 to 3.75 × 10¹⁴ hertz: the speed is fixed, so f falls as λ grows."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make light of frequency 6 × 10¹⁴ Hz.",
+            "outputs": [
+              {
+                "id": "f",
+                "equals": 6,
+                "tol": 0.001
+              }
+            ],
+            "say": "Green light, 500 nanometres."
+          },
+          {
+            "text": "Slow the light down to 2 × 10⁸ m/s.",
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "A refractive index of 1.5, like glass."
+          },
+          {
+            "text": "Make the wavelength inside the medium 300 nm.",
+            "outputs": [
+              {
+                "id": "lm",
+                "equals": 300,
+                "tol": 0.001
+              }
+            ],
+            "say": "The wavelength divided by the refractive index is 300."
+          }
+        ],
+        "doneText": "You can follow a wave into glass!"
+      }
+    },
+    {
+      "label": "Longer or shorter?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each wave to where it sits in the spectrum.",
+        "intro": "The electromagnetic spectrum runs from long radio waves to very short gamma rays. Visible light is a narrow band in the middle.",
+        "bins": [
+          {
+            "id": "l",
+            "label": "Longer than visible light"
+          },
+          {
+            "id": "v",
+            "label": "Visible light"
+          },
+          {
+            "id": "s",
+            "label": "Shorter than visible light"
+          }
+        ],
+        "items": [
+          {
+            "text": "Radio waves for FM",
+            "bin": "l",
+            "say": "Wavelengths of metres."
+          },
+          {
+            "text": "Microwaves in an oven",
+            "bin": "l",
+            "say": "They make water molecules vibrate."
+          },
+          {
+            "text": "Infrared from a TV remote",
+            "bin": "l",
+            "say": "Just beyond red light."
+          },
+          {
+            "text": "Red light",
+            "bin": "v",
+            "say": "About 700 nanometres."
+          },
+          {
+            "text": "Violet light",
+            "bin": "v",
+            "say": "About 400 nanometres."
+          },
+          {
+            "text": "Ultraviolet that causes sunburn",
+            "bin": "s",
+            "say": "Just beyond violet light."
+          },
+          {
+            "text": "X-rays for bones",
+            "bin": "s",
+            "say": "They pass through soft tissue."
+          },
+          {
+            "text": "Gamma rays from nuclei",
+            "bin": "s",
+            "say": "The shortest of all."
+          }
+        ],
+        "doneText": "Spectrum sorted!"
+      }
+    },
+    {
+      "label": "Key ideas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its meaning.",
+        "intro": "These ideas explain how electromagnetic waves are made and what they do.",
+        "pairs": [
+          [
+            {
+              "text": "Displacement current"
+            },
+            {
+              "text": "A changing electric field that acts like a current"
+            },
+            "Maxwell added it to Ampère's law."
+          ],
+          [
+            {
+              "text": "Transverse wave"
+            },
+            {
+              "text": "E and B at right angles to each other and to the motion"
+            },
+            "Electromagnetic waves are transverse."
+          ],
+          [
+            {
+              "text": "Accelerated charge"
+            },
+            {
+              "text": "The source of every electromagnetic wave"
+            },
+            "An oscillating charge radiates."
+          ],
+          [
+            {
+              "text": "Ozone layer"
+            },
+            {
+              "text": "Absorbs most of the sun's ultraviolet"
+            },
+            "It protects living things."
+          ],
+          [
+            {
+              "text": "Greenhouse effect"
+            },
+            {
+              "text": "Infrared trapped by the atmosphere"
+            },
+            "It keeps the earth warm."
+          ]
+        ],
+        "doneText": "Ideas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The speed of electromagnetic waves in a vacuum is…",
+            "options": ["3 × 10⁸ m/s", "3 × 10⁶ m/s", "340 m/s", "1.5 × 10⁸ m/s"],
+            "answer": 0,
+            "explain": "It equals one over the square root of μ₀ ε₀."
+          },
+          {
+            "q": "Which of these has the longest wavelength?",
+            "options": ["radio waves", "X-rays", "visible light", "ultraviolet"],
+            "answer": 0,
+            "explain": "Radio waves can be metres or kilometres long."
+          },
+          {
+            "q": "Which waves are used in a TV remote control?",
+            "options": ["infrared", "ultraviolet", "gamma rays", "X-rays"],
+            "answer": 0,
+            "explain": "An infrared LED sends the signal."
+          },
+          {
+            "q": "In an electromagnetic wave, the electric and magnetic fields are…",
+            "options": [
+              "at right angles to each other",
+              "parallel to each other",
+              "along the direction of travel",
+              "always zero"
+            ],
+            "answer": 0,
+            "explain": "Both are also at right angles to the direction of travel."
+          },
+          {
+            "type": "truefalse",
+            "q": "Electromagnetic waves need a medium to travel through.",
+            "answer": false,
+            "explain": "Light reaches us from the sun through empty space."
+          },
+          {
+            "type": "assertion",
+            "assertion": "X-rays are used to see broken bones.",
+            "reason": "X-rays pass easily through soft tissue but much less through bone.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Ultraviolet light from the sun is mostly absorbed by the…",
+            "options": ["ozone layer", "clouds", "oceans", "forests"],
+            "answer": 0,
+            "explain": "Ozone high in the atmosphere absorbs it."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "id": "p12-science-semiconductors",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Semiconductor electronics",
+  "icon": "🔌",
+  "topic": "Energy bands in conductors, semiconductors and insulators, intrinsic and extrinsic semiconductors, p-type and n-type, the p-n junction, the semiconductor diode and its I–V characteristics, the diode as a rectifier",
+  "concept": "science.physics.semiconductors",
+  "doneText": "Chapter complete! You understand semiconductor devices.",
+  "steps": [
+    {
+      "label": "A forward biased diode",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the battery voltage and the resistor. Watch the current through the diode.",
+        "intro": "A silicon diode lets current through in one direction only, and only once the forward voltage is more than about 0.7 volts. After that, the resistor sets the current.",
+        "sliders": [
+          {
+            "id": "V",
+            "label": "Battery voltage",
+            "min": 0,
+            "max": 5,
+            "step": 0.1,
+            "value": 2,
+            "unit": "V"
+          },
+          {
+            "id": "R",
+            "label": "Resistor",
+            "min": 100,
+            "max": 500,
+            "step": 100,
+            "value": 200,
+            "unit": "Ω"
+          }
+        ],
+        "formulas": {
+          "I": "max(0, V - 0.7)*1000/R"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"scgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"scmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"scsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"scds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"scE96E24\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"4\" markerHeight=\"4\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#E96E24\"/></marker><radialGradient id=\"scgl\"><stop offset=\"0\" stop-color=\"#F3A328\" stop-opacity=\".8\"/><stop offset=\"1\" stop-color=\"#F3A328\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"70\" y=\"70\" width=\"300\" height=\"210\" rx=\"18\" fill=\"none\" stroke=\"#3D0E37\" stroke-width=\"5\"/><circle cx=\"220\" cy=\"70\" r=\"46\" fill=\"url(#scgl)\" opacity=\"{min(1, I/20)}\"/><path d=\"M196 48 L196 92 L238 70 Z\" fill=\"#631654\" stroke=\"#3D0E37\" stroke-width=\"3\"/><line x1=\"242\" y1=\"46\" x2=\"242\" y2=\"94\" stroke=\"#3D0E37\" stroke-width=\"6\"/><rect x=\"344\" y=\"140\" width=\"52\" height=\"80\" rx=\"8\" fill=\"#F4D8C2\" stroke=\"#E96E24\" stroke-width=\"4\"/><text x=\"334\" y=\"186\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"end\">{R} Ω</text><rect x=\"40\" y=\"150\" width=\"60\" height=\"70\" rx=\"10\" fill=\"#F7F1F5\" stroke=\"#3D0E37\" stroke-width=\"4\"/><line x1=\"52\" y1=\"172\" x2=\"88\" y2=\"172\" stroke=\"#3D0E37\" stroke-width=\"5\"/><line x1=\"60\" y1=\"190\" x2=\"80\" y2=\"190\" stroke=\"#3D0E37\" stroke-width=\"5\"/><text x=\"110\" y=\"192\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">{V:1} V</text><line x1=\"120\" y1=\"300\" x2=\"320\" y2=\"300\" stroke=\"#E96E24\" stroke-width=\"{2 + I/6}\" marker-end=\"url(#scE96E24)\" opacity=\"{min(1, max(0, I))}\" transform=\"rotate(180 220 300)\"/><text x=\"220\" y=\"135\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(1, max(0, I))}\">conducting</text><text x=\"220\" y=\"135\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - I))}\">below 0.7 V: off</text><clipPath id=\"scclip\"><rect x=\"450\" y=\"50\" width=\"270\" height=\"220\"/></clipPath><rect x=\"450\" y=\"50\" width=\"270\" height=\"220\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"450\" y1=\"50\" x2=\"450\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"504\" y1=\"50\" x2=\"504\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"558\" y1=\"50\" x2=\"558\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"612\" y1=\"50\" x2=\"612\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"666\" y1=\"50\" x2=\"666\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"720\" y1=\"50\" x2=\"720\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"270\" x2=\"720\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"226\" x2=\"720\" y2=\"226\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"182\" x2=\"720\" y2=\"182\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"138\" x2=\"720\" y2=\"138\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"94\" x2=\"720\" y2=\"94\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"50\" x2=\"720\" y2=\"50\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"270\" x2=\"720\" y2=\"270\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"450\" y1=\"50\" x2=\"450\" y2=\"270\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"504\" y=\"292\">1</text><text x=\"558\" y=\"292\">2</text><text x=\"612\" y=\"292\">3</text><text x=\"666\" y=\"292\">4</text><text x=\"430\" y=\"232\">10</text><text x=\"430\" y=\"188\">20</text><text x=\"430\" y=\"144\">30</text><text x=\"430\" y=\"100\">40</text><text x=\"430\" y=\"56\">50</text></g><text x=\"716\" y=\"320\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">volts</text><text x=\"450\" y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">current (mA)</text><path d=\"M450,{270 - ((max(0, 0 - 0.7)*1000/R) - (0))*4.4000} L455.4,{270 - ((max(0, 0.1 - 0.7)*1000/R) - (0))*4.4000} L460.8,{270 - ((max(0, 0.2 - 0.7)*1000/R) - (0))*4.4000} L466.2,{270 - ((max(0, 0.3 - 0.7)*1000/R) - (0))*4.4000} L471.6,{270 - ((max(0, 0.4 - 0.7)*1000/R) - (0))*4.4000} L477,{270 - ((max(0, 0.5 - 0.7)*1000/R) - (0))*4.4000} L482.4,{270 - ((max(0, 0.6 - 0.7)*1000/R) - (0))*4.4000} L487.8,{270 - ((max(0, 0.7 - 0.7)*1000/R) - (0))*4.4000} L493.2,{270 - ((max(0, 0.8 - 0.7)*1000/R) - (0))*4.4000} L498.6,{270 - ((max(0, 0.9 - 0.7)*1000/R) - (0))*4.4000} L504,{270 - ((max(0, 1 - 0.7)*1000/R) - (0))*4.4000} L509.4,{270 - ((max(0, 1.1 - 0.7)*1000/R) - (0))*4.4000} L514.8,{270 - ((max(0, 1.2 - 0.7)*1000/R) - (0))*4.4000} L520.2,{270 - ((max(0, 1.3 - 0.7)*1000/R) - (0))*4.4000} L525.6,{270 - ((max(0, 1.4 - 0.7)*1000/R) - (0))*4.4000} L531,{270 - ((max(0, 1.5 - 0.7)*1000/R) - (0))*4.4000} L536.4,{270 - ((max(0, 1.6 - 0.7)*1000/R) - (0))*4.4000} L541.8,{270 - ((max(0, 1.7 - 0.7)*1000/R) - (0))*4.4000} L547.2,{270 - ((max(0, 1.8 - 0.7)*1000/R) - (0))*4.4000} L552.6,{270 - ((max(0, 1.9 - 0.7)*1000/R) - (0))*4.4000} L558,{270 - ((max(0, 2 - 0.7)*1000/R) - (0))*4.4000} L563.4,{270 - ((max(0, 2.1 - 0.7)*1000/R) - (0))*4.4000} L568.8,{270 - ((max(0, 2.2 - 0.7)*1000/R) - (0))*4.4000} L574.2,{270 - ((max(0, 2.3 - 0.7)*1000/R) - (0))*4.4000} L579.6,{270 - ((max(0, 2.4 - 0.7)*1000/R) - (0))*4.4000} L585,{270 - ((max(0, 2.5 - 0.7)*1000/R) - (0))*4.4000} L590.4,{270 - ((max(0, 2.6 - 0.7)*1000/R) - (0))*4.4000} L595.8,{270 - ((max(0, 2.7 - 0.7)*1000/R) - (0))*4.4000} L601.2,{270 - ((max(0, 2.8 - 0.7)*1000/R) - (0))*4.4000} L606.6,{270 - ((max(0, 2.9 - 0.7)*1000/R) - (0))*4.4000} L612,{270 - ((max(0, 3 - 0.7)*1000/R) - (0))*4.4000} L617.4,{270 - ((max(0, 3.1 - 0.7)*1000/R) - (0))*4.4000} L622.8,{270 - ((max(0, 3.2 - 0.7)*1000/R) - (0))*4.4000} L628.2,{270 - ((max(0, 3.3 - 0.7)*1000/R) - (0))*4.4000} L633.6,{270 - ((max(0, 3.4 - 0.7)*1000/R) - (0))*4.4000} L639,{270 - ((max(0, 3.5 - 0.7)*1000/R) - (0))*4.4000} L644.4,{270 - ((max(0, 3.6 - 0.7)*1000/R) - (0))*4.4000} L649.8,{270 - ((max(0, 3.7 - 0.7)*1000/R) - (0))*4.4000} L655.2,{270 - ((max(0, 3.8 - 0.7)*1000/R) - (0))*4.4000} L660.6,{270 - ((max(0, 3.9 - 0.7)*1000/R) - (0))*4.4000} L666,{270 - ((max(0, 4 - 0.7)*1000/R) - (0))*4.4000} L671.4,{270 - ((max(0, 4.1 - 0.7)*1000/R) - (0))*4.4000} L676.8,{270 - ((max(0, 4.2 - 0.7)*1000/R) - (0))*4.4000} L682.2,{270 - ((max(0, 4.3 - 0.7)*1000/R) - (0))*4.4000} L687.6,{270 - ((max(0, 4.4 - 0.7)*1000/R) - (0))*4.4000} L693,{270 - ((max(0, 4.5 - 0.7)*1000/R) - (0))*4.4000} L698.4,{270 - ((max(0, 4.6 - 0.7)*1000/R) - (0))*4.4000} L703.8,{270 - ((max(0, 4.7 - 0.7)*1000/R) - (0))*4.4000} L709.2,{270 - ((max(0, 4.8 - 0.7)*1000/R) - (0))*4.4000} L714.6,{270 - ((max(0, 4.9 - 0.7)*1000/R) - (0))*4.4000} L720,{270 - ((max(0, 5 - 0.7)*1000/R) - (0))*4.4000}\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"5\" stroke-linejoin=\"round\" clip-path=\"url(#scclip)\"/><circle cx=\"{450 + ((V) - (0))*54.0000}\" cy=\"{270 - ((min(50, I)) - (0))*4.4000}\" r=\"11\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"30\" y=\"350\" font-size=\"21\" font-weight=\"800\" fill=\"#631654\">Battery = {V:1} V, resistor = {R} Ω</text><text x=\"30\" y=\"392\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Current = {I:1} mA</text><text x=\"450\" y=\"350\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">silicon diode: about 0.7 V</text><text x=\"450\" y=\"380\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">I = (V − 0.7) ÷ R</text></svg>",
+        "solution": {
+          "title": "Current in the circuit",
+          "lines": ["Voltage across the resistor = {V:1} − 0.7 V, or zero", "I = that ÷ {R} Ω = {I:1} mA"],
+          "note": "Reverse the battery and almost no current flows."
+        },
+        "predict": [
+          {
+            "text": "The battery is raised from 0.5 V to 0.9 V with a 100 Ω resistor. The current will…",
+            "set": {
+              "V": 0.5,
+              "R": 100
+            },
+            "then": {
+              "V": 0.9,
+              "R": 100
+            },
+            "options": ["start to flow", "stay at zero", "flow backwards"],
+            "answer": 0,
+            "explain": "Past 0.7 volts the diode conducts: 2 milliamperes."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a current of 10 mA.",
+            "outputs": [
+              {
+                "id": "I",
+                "equals": 10,
+                "tol": 0.01
+              }
+            ],
+            "say": "One volt across 100 ohms, after the diode's 0.7 volts."
+          },
+          {
+            "text": "Make the largest current you can.",
+            "outputs": [
+              {
+                "id": "I",
+                "equals": 43,
+                "tol": 0.01
+              }
+            ],
+            "say": "5 volts and 100 ohms: 43 milliamperes."
+          },
+          {
+            "text": "Make 1 mA flow through the 500 Ω resistor.",
+            "inputs": [
+              {
+                "id": "R",
+                "equals": 500
+              }
+            ],
+            "outputs": [
+              {
+                "id": "I",
+                "equals": 1,
+                "tol": 0.01
+              }
+            ],
+            "say": "1.2 volts: 0.7 for the diode and 0.5 for the resistor."
+          }
+        ],
+        "doneText": "You can bias a diode!"
+      }
+    },
+    {
+      "label": "p-type or n-type?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each fact to the type of semiconductor it describes.",
+        "intro": "Adding a tiny amount of impurity to pure silicon makes an extrinsic semiconductor.",
+        "bins": [
+          {
+            "id": "n",
+            "label": "n-type"
+          },
+          {
+            "id": "p",
+            "label": "p-type"
+          }
+        ],
+        "items": [
+          {
+            "text": "Doped with phosphorus or arsenic",
+            "bin": "n",
+            "say": "Five outer electrons each."
+          },
+          {
+            "text": "Electrons are the majority carriers",
+            "bin": "n",
+            "say": "Each impurity gives an extra electron."
+          },
+          {
+            "text": "Donor impurity",
+            "bin": "n",
+            "say": "It donates an electron."
+          },
+          {
+            "text": "Doped with boron or aluminium",
+            "bin": "p",
+            "say": "Three outer electrons each."
+          },
+          {
+            "text": "Holes are the majority carriers",
+            "bin": "p",
+            "say": "Each impurity leaves a hole."
+          },
+          {
+            "text": "Acceptor impurity",
+            "bin": "p",
+            "say": "It accepts an electron."
+          }
+        ],
+        "doneText": "Semiconductors sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe semiconductor devices.",
+        "pairs": [
+          [
+            {
+              "text": "Depletion layer"
+            },
+            {
+              "text": "A region at the junction with no free charge carriers"
+            },
+            "It forms as electrons and holes recombine."
+          ],
+          [
+            {
+              "text": "Forward bias"
+            },
+            {
+              "text": "p side to the positive terminal"
+            },
+            "The diode conducts."
+          ],
+          [
+            {
+              "text": "Reverse bias"
+            },
+            {
+              "text": "p side to the negative terminal"
+            },
+            "Only a tiny current flows."
+          ],
+          [
+            {
+              "text": "Rectifier"
+            },
+            {
+              "text": "Changes alternating current into direct current"
+            },
+            "Diodes let current through one way."
+          ],
+          [
+            {
+              "text": "Energy gap"
+            },
+            {
+              "text": "The gap between the valence and conduction bands"
+            },
+            "About 1.1 electron volts for silicon."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Pure silicon is called…",
+            "options": [
+              "an intrinsic semiconductor",
+              "an n-type semiconductor",
+              "a p-type semiconductor",
+              "a conductor"
+            ],
+            "answer": 0,
+            "explain": "It has equal numbers of electrons and holes."
+          },
+          {
+            "q": "The barrier voltage of a silicon diode is about…",
+            "options": ["0.7 V", "7 V", "0.07 V", "70 V"],
+            "answer": 0,
+            "explain": "For germanium it is about 0.3 volts."
+          },
+          {
+            "q": "A full-wave rectifier uses…",
+            "options": ["both halves of the AC cycle", "only the positive half", "only the negative half", "no diodes"],
+            "answer": 0,
+            "explain": "Two or four diodes send both halves the same way."
+          },
+          {
+            "q": "As a semiconductor gets hotter, its resistance…",
+            "options": ["falls", "rises", "stays the same", "becomes infinite"],
+            "answer": 0,
+            "explain": "More electrons cross the energy gap."
+          },
+          {
+            "type": "truefalse",
+            "q": "An insulator has a very large energy gap between its bands.",
+            "answer": true,
+            "explain": "Electrons cannot easily jump into the conduction band."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A reverse biased diode lets almost no current through.",
+            "reason": "Reverse bias widens the depletion layer and raises the barrier.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "In a p-n junction, the depletion layer contains…",
+            "options": ["fixed ions", "free electrons only", "free holes only", "no charges at all"],
+            "answer": 0,
+            "explain": "Positive ions on the n side and negative ions on the p side."
+          }
+        ]
+      }
+    }
+  ]
+}

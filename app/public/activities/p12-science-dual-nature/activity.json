@@ -1,0 +1,278 @@
+{
+  "id": "p12-science-dual-nature",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Dual nature of radiation and matter",
+  "icon": "💡",
+  "topic": "Electron emission, the photoelectric effect and its experimental study, Einstein's photoelectric equation, the particle nature of light: the photon, wave nature of matter, the de Broglie wavelength",
+  "concept": "science.physics.dual-nature",
+  "doneText": "Chapter complete! You understand the dual nature of light and matter.",
+  "steps": [
+    {
+      "label": "The photoelectric effect",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the wavelength of the light and the metal's work function. Watch the electrons.",
+        "intro": "Light comes in packets called photons. A photon can free an electron from a metal only if its energy is more than the metal's work function. The rest of its energy becomes the electron's kinetic energy.",
+        "sliders": [
+          {
+            "id": "l",
+            "label": "Wavelength",
+            "min": 200,
+            "max": 600,
+            "step": 50,
+            "value": 400,
+            "unit": "nm"
+          },
+          {
+            "id": "p",
+            "label": "Work function",
+            "min": 2,
+            "max": 5,
+            "step": 0.5,
+            "value": 2.5,
+            "unit": "eV"
+          }
+        ],
+        "formulas": {
+          "E": "1240/l",
+          "K": "max(0, 1240/l - p)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"dngl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"dnmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"dnsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"dnds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"dn631654\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"4\" markerHeight=\"4\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#631654\"/></marker><linearGradient id=\"dnpl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E6E1EC\"/><stop offset=\"1\" stop-color=\"#8E8A99\"/></linearGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"230\" cy=\"352\" rx=\"170\" ry=\"10\" fill=\"url(#dnsh)\"/><rect x=\"70\" y=\"310\" width=\"320\" height=\"34\" rx=\"6\" fill=\"url(#dnpl)\" stroke=\"#7C7788\" stroke-width=\"2\"/><text x=\"230\" y=\"334\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">metal, work function {p:1} eV</text><path d=\"M40,{0 + 7*sin(360*0/(l*0.06))} L43,{0 + 7*sin(360*3/(l*0.06))} L46,{0 + 7*sin(360*6/(l*0.06))} L49,{0 + 7*sin(360*9/(l*0.06))} L52,{0 + 7*sin(360*12/(l*0.06))} L55,{0 + 7*sin(360*15/(l*0.06))} L58,{0 + 7*sin(360*18/(l*0.06))} L61,{0 + 7*sin(360*21/(l*0.06))} L64,{0 + 7*sin(360*24/(l*0.06))} L67,{0 + 7*sin(360*27/(l*0.06))} L70,{0 + 7*sin(360*30/(l*0.06))} L73,{0 + 7*sin(360*33/(l*0.06))} L76,{0 + 7*sin(360*36/(l*0.06))} L79,{0 + 7*sin(360*39/(l*0.06))} L82,{0 + 7*sin(360*42/(l*0.06))} L85,{0 + 7*sin(360*45/(l*0.06))} L88,{0 + 7*sin(360*48/(l*0.06))} L91,{0 + 7*sin(360*51/(l*0.06))} L94,{0 + 7*sin(360*54/(l*0.06))} L97,{0 + 7*sin(360*57/(l*0.06))} L100,{0 + 7*sin(360*60/(l*0.06))} L103,{0 + 7*sin(360*63/(l*0.06))} L106,{0 + 7*sin(360*66/(l*0.06))} L109,{0 + 7*sin(360*69/(l*0.06))} L112,{0 + 7*sin(360*72/(l*0.06))} L115,{0 + 7*sin(360*75/(l*0.06))} L118,{0 + 7*sin(360*78/(l*0.06))} L121,{0 + 7*sin(360*81/(l*0.06))} L124,{0 + 7*sin(360*84/(l*0.06))} L127,{0 + 7*sin(360*87/(l*0.06))} L130,{0 + 7*sin(360*90/(l*0.06))} L133,{0 + 7*sin(360*93/(l*0.06))} L136,{0 + 7*sin(360*96/(l*0.06))} L139,{0 + 7*sin(360*99/(l*0.06))} L142,{0 + 7*sin(360*102/(l*0.06))} L145,{0 + 7*sin(360*105/(l*0.06))} L148,{0 + 7*sin(360*108/(l*0.06))}\" transform=\"translate(0 60) rotate(38 40 0)\" fill=\"none\" stroke=\"hsl({max(0, min(275, 275*(700 - l)/300))},{90*min(1, max(0, (l - 350)/50))*min(1, max(0, (750 - l)/50))}%,48%)\" stroke-width=\"4\"/><path d=\"M80,{0 + 7*sin(360*0/(l*0.06))} L83,{0 + 7*sin(360*3/(l*0.06))} L86,{0 + 7*sin(360*6/(l*0.06))} L89,{0 + 7*sin(360*9/(l*0.06))} L92,{0 + 7*sin(360*12/(l*0.06))} L95,{0 + 7*sin(360*15/(l*0.06))} L98,{0 + 7*sin(360*18/(l*0.06))} L101,{0 + 7*sin(360*21/(l*0.06))} L104,{0 + 7*sin(360*24/(l*0.06))} L107,{0 + 7*sin(360*27/(l*0.06))} L110,{0 + 7*sin(360*30/(l*0.06))} L113,{0 + 7*sin(360*33/(l*0.06))} L116,{0 + 7*sin(360*36/(l*0.06))} L119,{0 + 7*sin(360*39/(l*0.06))} L122,{0 + 7*sin(360*42/(l*0.06))} L125,{0 + 7*sin(360*45/(l*0.06))} L128,{0 + 7*sin(360*48/(l*0.06))} L131,{0 + 7*sin(360*51/(l*0.06))} L134,{0 + 7*sin(360*54/(l*0.06))} L137,{0 + 7*sin(360*57/(l*0.06))} L140,{0 + 7*sin(360*60/(l*0.06))} L143,{0 + 7*sin(360*63/(l*0.06))} L146,{0 + 7*sin(360*66/(l*0.06))} L149,{0 + 7*sin(360*69/(l*0.06))} L152,{0 + 7*sin(360*72/(l*0.06))} L155,{0 + 7*sin(360*75/(l*0.06))} L158,{0 + 7*sin(360*78/(l*0.06))} L161,{0 + 7*sin(360*81/(l*0.06))} L164,{0 + 7*sin(360*84/(l*0.06))} L167,{0 + 7*sin(360*87/(l*0.06))} L170,{0 + 7*sin(360*90/(l*0.06))} L173,{0 + 7*sin(360*93/(l*0.06))} L176,{0 + 7*sin(360*96/(l*0.06))} L179,{0 + 7*sin(360*99/(l*0.06))} L182,{0 + 7*sin(360*102/(l*0.06))} L185,{0 + 7*sin(360*105/(l*0.06))} L188,{0 + 7*sin(360*108/(l*0.06))}\" transform=\"translate(0 120) rotate(38 80 0)\" fill=\"none\" stroke=\"hsl({max(0, min(275, 275*(700 - l)/300))},{90*min(1, max(0, (l - 350)/50))*min(1, max(0, (750 - l)/50))}%,48%)\" stroke-width=\"4\"/><path d=\"M120,{0 + 7*sin(360*0/(l*0.06))} L123,{0 + 7*sin(360*3/(l*0.06))} L126,{0 + 7*sin(360*6/(l*0.06))} L129,{0 + 7*sin(360*9/(l*0.06))} L132,{0 + 7*sin(360*12/(l*0.06))} L135,{0 + 7*sin(360*15/(l*0.06))} L138,{0 + 7*sin(360*18/(l*0.06))} L141,{0 + 7*sin(360*21/(l*0.06))} L144,{0 + 7*sin(360*24/(l*0.06))} L147,{0 + 7*sin(360*27/(l*0.06))} L150,{0 + 7*sin(360*30/(l*0.06))} L153,{0 + 7*sin(360*33/(l*0.06))} L156,{0 + 7*sin(360*36/(l*0.06))} L159,{0 + 7*sin(360*39/(l*0.06))} L162,{0 + 7*sin(360*42/(l*0.06))} L165,{0 + 7*sin(360*45/(l*0.06))} L168,{0 + 7*sin(360*48/(l*0.06))} L171,{0 + 7*sin(360*51/(l*0.06))} L174,{0 + 7*sin(360*54/(l*0.06))} L177,{0 + 7*sin(360*57/(l*0.06))} L180,{0 + 7*sin(360*60/(l*0.06))} L183,{0 + 7*sin(360*63/(l*0.06))} L186,{0 + 7*sin(360*66/(l*0.06))} L189,{0 + 7*sin(360*69/(l*0.06))} L192,{0 + 7*sin(360*72/(l*0.06))} L195,{0 + 7*sin(360*75/(l*0.06))} L198,{0 + 7*sin(360*78/(l*0.06))} L201,{0 + 7*sin(360*81/(l*0.06))} L204,{0 + 7*sin(360*84/(l*0.06))} L207,{0 + 7*sin(360*87/(l*0.06))} L210,{0 + 7*sin(360*90/(l*0.06))} L213,{0 + 7*sin(360*93/(l*0.06))} L216,{0 + 7*sin(360*96/(l*0.06))} L219,{0 + 7*sin(360*99/(l*0.06))} L222,{0 + 7*sin(360*102/(l*0.06))} L225,{0 + 7*sin(360*105/(l*0.06))} L228,{0 + 7*sin(360*108/(l*0.06))}\" transform=\"translate(0 180) rotate(38 120 0)\" fill=\"none\" stroke=\"hsl({max(0, min(275, 275*(700 - l)/300))},{90*min(1, max(0, (l - 350)/50))*min(1, max(0, (750 - l)/50))}%,48%)\" stroke-width=\"4\"/><g opacity=\"{min(1, max(0, K*5))}\"><line x1=\"120\" y1=\"306\" x2=\"130\" y2=\"{300 - K*48}\" stroke=\"#631654\" stroke-width=\"2.5\" stroke-dasharray=\"5 5\"/><circle cx=\"130\" cy=\"{292 - K*48}\" r=\"10\" fill=\"#3D6FD6\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"130\" y=\"{298 - K*48}\" font-size=\"14\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">−</text></g><g opacity=\"{min(1, max(0, K*5))}\"><line x1=\"180\" y1=\"306\" x2=\"190\" y2=\"{300 - K*48}\" stroke=\"#631654\" stroke-width=\"2.5\" stroke-dasharray=\"5 5\"/><circle cx=\"190\" cy=\"{292 - K*48}\" r=\"10\" fill=\"#3D6FD6\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"190\" y=\"{298 - K*48}\" font-size=\"14\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">−</text></g><g opacity=\"{min(1, max(0, K*5))}\"><line x1=\"240\" y1=\"306\" x2=\"250\" y2=\"{300 - K*48}\" stroke=\"#631654\" stroke-width=\"2.5\" stroke-dasharray=\"5 5\"/><circle cx=\"250\" cy=\"{292 - K*48}\" r=\"10\" fill=\"#3D6FD6\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"250\" y=\"{298 - K*48}\" font-size=\"14\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">−</text></g><g opacity=\"{min(1, max(0, K*5))}\"><line x1=\"300\" y1=\"306\" x2=\"310\" y2=\"{300 - K*48}\" stroke=\"#631654\" stroke-width=\"2.5\" stroke-dasharray=\"5 5\"/><circle cx=\"310\" cy=\"{292 - K*48}\" r=\"10\" fill=\"#3D6FD6\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"310\" y=\"{298 - K*48}\" font-size=\"14\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">−</text></g><g opacity=\"{min(1, max(0, K*5))}\"><line x1=\"360\" y1=\"306\" x2=\"370\" y2=\"{300 - K*48}\" stroke=\"#631654\" stroke-width=\"2.5\" stroke-dasharray=\"5 5\"/><circle cx=\"370\" cy=\"{292 - K*48}\" r=\"10\" fill=\"#3D6FD6\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"370\" y=\"{298 - K*48}\" font-size=\"14\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">−</text></g><text x=\"230\" y=\"270\" font-size=\"19\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - K*5))}\">No electrons: each photon has too little energy</text><text x=\"430\" y=\"70\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Wavelength = {l} nm</text><text x=\"430\" y=\"114\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Photon energy = {E:2} eV</text><text x=\"430\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#6E6170\">Work function = {p:1} eV</text><text x=\"430\" y=\"202\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Max kinetic energy = {K:2} eV</text><text x=\"430\" y=\"246\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Stopping potential = {K:2} V</text><text x=\"430\" y=\"320\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">K = h f − φ</text><text x=\"430\" y=\"348\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">photon energy = 1240 ÷ λ in nm</text></svg>",
+        "solution": {
+          "title": "Einstein's equation",
+          "lines": ["Photon energy = 1240 ÷ {l} = {E:2} eV", "Max kinetic energy = {E:2} − {p:1} = {K:2} eV, or zero"],
+          "note": "Brighter light frees more electrons, but not faster ones."
+        },
+        "predict": [
+          {
+            "text": "The wavelength is cut from 400 nm to 300 nm. The fastest electrons will…",
+            "set": {
+              "l": 400,
+              "p": 2.5
+            },
+            "then": {
+              "l": 300,
+              "p": 2.5
+            },
+            "options": ["move faster", "move slower", "stop coming out"],
+            "answer": 0,
+            "explain": "Shorter waves carry more energy per photon: 0.6 to 1.63 electron volts."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Give the electrons the most energy you can.",
+            "outputs": [
+              {
+                "id": "K",
+                "equals": 4.2,
+                "tol": 0.01
+              }
+            ],
+            "say": "The shortest wavelength on the easiest metal."
+          },
+          {
+            "text": "Shine light that frees no electrons at all.",
+            "outputs": [
+              {
+                "id": "K",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "The photon energy is below the work function."
+          },
+          {
+            "text": "Make electrons with 1.1 eV of energy.",
+            "outputs": [
+              {
+                "id": "K",
+                "equals": 1.1,
+                "tol": 0.01
+              }
+            ],
+            "say": "400 nanometre light on a 2 electron volt metal."
+          }
+        ],
+        "doneText": "You can free electrons with light!"
+      }
+    },
+    {
+      "label": "Wave or particle?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each observation to the picture of light that explains it.",
+        "intro": "Light behaves as a wave in some experiments and as a stream of particles in others.",
+        "bins": [
+          {
+            "id": "w",
+            "label": "Light as a wave"
+          },
+          {
+            "id": "p",
+            "label": "Light as particles"
+          }
+        ],
+        "items": [
+          {
+            "text": "Interference fringes",
+            "bin": "w",
+            "say": "Waves add and cancel."
+          },
+          {
+            "text": "Diffraction round an edge",
+            "bin": "w",
+            "say": "Waves bend round obstacles."
+          },
+          {
+            "text": "Polarisation",
+            "bin": "w",
+            "say": "Only transverse waves can be polarised."
+          },
+          {
+            "text": "Electrons freed at once, with no delay",
+            "bin": "p",
+            "say": "One photon gives all its energy at once."
+          },
+          {
+            "text": "A threshold frequency for each metal",
+            "bin": "p",
+            "say": "Each photon needs enough energy."
+          },
+          {
+            "text": "Electron energy set by frequency, not brightness",
+            "bin": "p",
+            "say": "E equals h f."
+          },
+          {
+            "text": "Brighter light frees more electrons",
+            "bin": "p",
+            "say": "More photons arrive each second."
+          }
+        ],
+        "doneText": "Observations sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe photons, electrons and matter waves.",
+        "pairs": [
+          [
+            {
+              "text": "Photon"
+            },
+            {
+              "text": "A packet of light energy equal to h f"
+            },
+            "It has no rest mass."
+          ],
+          [
+            {
+              "text": "Work function"
+            },
+            {
+              "text": "The least energy needed to free an electron from a metal"
+            },
+            "It is smallest for metals like caesium."
+          ],
+          [
+            {
+              "text": "Threshold frequency"
+            },
+            {
+              "text": "The lowest frequency that can free electrons"
+            },
+            "Below it, no electrons come out."
+          ],
+          [
+            {
+              "text": "Stopping potential"
+            },
+            {
+              "text": "The reverse voltage that just stops the fastest electrons"
+            },
+            "It measures their kinetic energy."
+          ],
+          [
+            {
+              "text": "de Broglie wavelength"
+            },
+            {
+              "text": "Planck's constant divided by momentum"
+            },
+            "Every moving particle has one."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The energy of a photon is…",
+            "options": ["h times f", "h divided by f", "m times c", "h times λ"],
+            "answer": 0,
+            "explain": "Planck's constant times the frequency."
+          },
+          {
+            "q": "Making light brighter, at the same colour, increases the…",
+            "options": [
+              "number of electrons freed",
+              "kinetic energy of each electron",
+              "work function",
+              "threshold frequency"
+            ],
+            "answer": 0,
+            "explain": "More photons, but each has the same energy."
+          },
+          {
+            "q": "An electron volt is…",
+            "options": ["1.6 × 10⁻¹⁹ J", "1 J", "9.1 × 10⁻³¹ J", "1.6 × 10¹⁹ J"],
+            "answer": 0,
+            "explain": "The energy an electron gains across one volt."
+          },
+          {
+            "q": "The de Broglie wavelength of a particle is larger when its momentum is…",
+            "options": ["smaller", "larger", "zero", "the same"],
+            "answer": 0,
+            "explain": "λ equals h divided by p."
+          },
+          {
+            "type": "truefalse",
+            "q": "Below the threshold frequency, very bright light can still free electrons.",
+            "answer": false,
+            "explain": "Each photon still has too little energy."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Electrons are freed almost at once when suitable light falls on a metal.",
+            "reason": "Each photon gives all of its energy to one electron in a single event.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Electron diffraction, seen by Davisson and Germer, shows that electrons…",
+            "options": ["behave as waves", "have no mass", "are photons", "have no charge"],
+            "answer": 0,
+            "explain": "It confirmed de Broglie's idea of matter waves."
+          }
+        ]
+      }
+    }
+  ]
+}
