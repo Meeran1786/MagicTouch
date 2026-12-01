@@ -1,0 +1,292 @@
+{
+  "id": "p11-science-thermal",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Thermal properties of matter",
+  "icon": "🌡️",
+  "topic": "Temperature scales, thermal expansion, specific heat capacity, calorimetry, change of state and latent heat, conduction, convection and radiation, Newton's law of cooling",
+  "concept": "science.physics.thermal-properties",
+  "doneText": "Chapter complete! You can follow heat as it warms, expands and moves.",
+  "steps": [
+    {
+      "label": "Expanding rails",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the length of the steel rail and how much it warms. Watch the gap at the joint close.",
+        "intro": "A rail grows by ΔL = α L ΔT. For steel, α is about 1.2 × 10⁻⁵ per degree Celsius. Railway lines leave small gaps at the joints for this.",
+        "sliders": [
+          {
+            "id": "L",
+            "label": "Length of the rail, L",
+            "min": 10,
+            "max": 100,
+            "step": 10,
+            "value": 20,
+            "unit": "m"
+          },
+          {
+            "id": "dT",
+            "label": "Rise in temperature, ΔT",
+            "min": 0,
+            "max": 50,
+            "step": 5,
+            "value": 10,
+            "unit": "°C"
+          }
+        ],
+        "formulas": {
+          "dl": "0.012 * L * dT"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"trgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"trmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"trsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"trds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><defs><linearGradient id=\"trra\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#C9C6D0\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient></defs><linearGradient id=\"trfl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9DDE5\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><rect x=\"0\" y=\"236\" width=\"760\" height=\"60\" fill=\"url(#trfl)\"/><line x1=\"0\" y1=\"236\" x2=\"760\" y2=\"236\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><g fill=\"#B98A5B\" stroke=\"#8A6238\" stroke-width=\"2\"><rect x=\"50\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/><rect x=\"96\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/><rect x=\"142\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/><rect x=\"188\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/><rect x=\"234\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/><rect x=\"280\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/><rect x=\"326\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/><rect x=\"372\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/><rect x=\"418\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/><rect x=\"464\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/><rect x=\"510\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/><rect x=\"556\" y=\"196\" width=\"26\" height=\"36\" rx=\"3\"/></g><rect x=\"40\" y=\"182\" width=\"320\" height=\"22\" rx=\"4\" fill=\"url(#trra)\" stroke=\"#5E5A68\" stroke-width=\"2.5\" filter=\"url(#trds)\"/><rect x=\"362\" y=\"182\" width=\"{3*min(60, dl)}\" height=\"22\" fill=\"#CC3054\" opacity=\".8\"/><rect x=\"{362 + 3*min(60, dl)}\" y=\"182\" width=\"{3*max(0, 60 - dl)}\" height=\"22\" fill=\"#FFFFFF\" stroke=\"#2FA86A\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"542\" y=\"182\" width=\"180\" height=\"22\" rx=\"4\" fill=\"url(#trra)\" stroke=\"#5E5A68\" stroke-width=\"2.5\"/><text x=\"200\" y=\"170\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">rail, L = {L} m</text><text x=\"452\" y=\"170\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">gap at the joint</text><g transform=\"translate(60 30)\"><rect x=\"0\" y=\"0\" width=\"22\" height=\"120\" rx=\"11\" fill=\"#FFFFFF\" stroke=\"#5E5A68\" stroke-width=\"3\"/><circle cx=\"11\" cy=\"128\" r=\"16\" fill=\"#CC3054\" stroke=\"#5E5A68\" stroke-width=\"3\"/><rect x=\"5\" y=\"{112 - dT*2}\" width=\"12\" height=\"{dT*2 + 12}\" fill=\"#CC3054\"/></g><text x=\"100\" y=\"80\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\">ΔT = {dT} °C</text><text x=\"40\" y=\"330\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">red: growth · dashed: gap left</text><text x=\"40\" y=\"356\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">the 60 mm gap is drawn larger</text><text x=\"440\" y=\"330\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\">ΔL = {dl:1} mm</text><text x=\"440\" y=\"374\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\">gap left = {max(0, 60 - dl):1} mm</text></svg>",
+        "solution": {
+          "title": "Linear expansion",
+          "lines": ["ΔL = α L ΔT = 1.2 × 10⁻⁵ × {L} × {dT} m", "ΔL = {dl:1} mm"],
+          "note": "Bridges have expansion joints and power lines are left to sag in winter for the same reason: they must have room to grow in summer."
+        },
+        "predict": [
+          {
+            "text": "A 50 metre rail grows by 6 millimetres when it warms by 10 degrees. If it warms by 20 degrees instead, it will grow by…",
+            "set": {
+              "L": 50,
+              "dT": 10
+            },
+            "then": {
+              "dT": 20
+            },
+            "options": ["12 mm", "6 mm", "24 mm"],
+            "answer": 0,
+            "explain": "The growth is proportional to the rise in temperature: twice the warming, twice the growth."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a 100 m bridge grow by 36 mm.",
+            "inputs": [
+              {
+                "id": "L",
+                "equals": 100
+              }
+            ],
+            "outputs": [
+              {
+                "id": "dl",
+                "equals": 36,
+                "tol": 0.01
+              }
+            ],
+            "say": "A 30 degree rise. 1.2 × 10⁻⁵ times 100 times 30 is 0.036 metres."
+          },
+          {
+            "text": "Make the rail grow by exactly 12 mm.",
+            "outputs": [
+              {
+                "id": "dl",
+                "equals": 12,
+                "tol": 0.01
+              }
+            ],
+            "say": "Length times temperature rise must be 1000: for example 100 metres and 10 degrees."
+          },
+          {
+            "text": "Close a 24 mm gap with a 40 m rail.",
+            "inputs": [
+              {
+                "id": "L",
+                "equals": 40
+              }
+            ],
+            "outputs": [
+              {
+                "id": "dl",
+                "equals": 24,
+                "tol": 0.01
+              }
+            ],
+            "say": "A 50 degree rise closes it. The gap must be wide enough for the hottest day."
+          }
+        ],
+        "doneText": "You can plan the gaps in a railway line!"
+      }
+    },
+    {
+      "label": "How heat travels",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each example onto the way heat travels in it.",
+        "intro": "Heat moves by conduction through solids, by convection in liquids and gases, and by radiation even through empty space.",
+        "bins": [
+          {
+            "id": "cond",
+            "label": "Conduction"
+          },
+          {
+            "id": "conv",
+            "label": "Convection"
+          },
+          {
+            "id": "rad",
+            "label": "Radiation"
+          }
+        ],
+        "items": [
+          {
+            "text": "The handle of a steel spoon in hot tea gets warm",
+            "bin": "cond",
+            "say": "Heat passes along the metal from particle to particle: conduction."
+          },
+          {
+            "text": "A hot tawa cooks the roti placed on it",
+            "bin": "cond",
+            "say": "Heat flows from the hot iron into the roti it touches."
+          },
+          {
+            "text": "A sea breeze blows during the day",
+            "bin": "conv",
+            "say": "Warm air over the land rises, and cooler air from the sea moves in: convection."
+          },
+          {
+            "text": "Water in a pot heats in rising currents",
+            "bin": "conv",
+            "say": "Hot water rises and cold water sinks, carrying heat round the pot."
+          },
+          {
+            "text": "A hot air balloon rises",
+            "bin": "conv",
+            "say": "Hot air is less dense, so it rises and carries the balloon up."
+          },
+          {
+            "text": "Sunlight warms the Earth",
+            "bin": "rad",
+            "say": "The Sun's heat crosses empty space as radiation."
+          },
+          {
+            "text": "You feel the warmth of a bonfire from a few metres away",
+            "bin": "rad",
+            "say": "Radiation reaches you directly, without heating the air between."
+          },
+          {
+            "text": "White clothes keep you cooler in summer",
+            "bin": "rad",
+            "say": "Light colours reflect more radiation and absorb less."
+          }
+        ],
+        "doneText": "Conduction, convection and radiation sorted!"
+      }
+    },
+    {
+      "label": "Heat ideas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its meaning.",
+        "intro": "Heat is energy that flows because of a difference in temperature.",
+        "pairs": [
+          [
+            {
+              "text": "Specific heat capacity"
+            },
+            {
+              "text": "Heat to warm 1 kg by 1 K"
+            },
+            "Water's specific heat capacity is high, about 4200 joules per kilogram per kelvin, so it warms and cools slowly."
+          ],
+          [
+            {
+              "text": "Latent heat"
+            },
+            {
+              "text": "Heat to change state at a fixed temperature"
+            },
+            "While ice melts, its temperature stays at 0 degrees Celsius: the heat goes into changing its state."
+          ],
+          [
+            {
+              "text": "Thermal conductivity"
+            },
+            {
+              "text": "How well a material passes on heat"
+            },
+            "Metals conduct heat well; air, wood and plastic conduct it poorly."
+          ],
+          [
+            {
+              "text": "Newton's law of cooling"
+            },
+            {
+              "text": "Rate of cooling ∝ temperature difference"
+            },
+            "A hot cup cools fastest at first, when it is much hotter than the room."
+          ],
+          [
+            {
+              "text": "Coefficient of linear expansion"
+            },
+            {
+              "text": "Growth in length per metre per degree"
+            },
+            "Steel grows by about 12 millionths of its length for each degree it warms."
+          ]
+        ],
+        "doneText": "Heat ideas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "27 °C on the kelvin scale is…",
+            "options": ["300 K", "246 K", "27 K", "327 K"],
+            "answer": 0,
+            "explain": "Add 273: 27 + 273 = 300 kelvin."
+          },
+          {
+            "q": "At which temperature do the Celsius and Fahrenheit scales read the same number?",
+            "options": ["−40°", "0°", "40°", "100°"],
+            "answer": 0,
+            "explain": "F = 9C ÷ 5 + 32. Putting F = C gives C = −40."
+          },
+          {
+            "q": "How much heat warms 2 kg of water by 10 °C? (c = 4200 J kg⁻¹ K⁻¹)",
+            "options": ["84,000 J", "8400 J", "42,000 J", "840 J"],
+            "answer": 0,
+            "explain": "Q = m c ΔT = 2 × 4200 × 10 = 84,000 joules."
+          },
+          {
+            "q": "Water is densest at about…",
+            "options": ["4 °C", "0 °C", "100 °C", "−4 °C"],
+            "answer": 0,
+            "explain": "Water contracts as it cools to 4 degrees, then expands. So lakes freeze from the top, and fish survive below."
+          },
+          {
+            "type": "truefalse",
+            "q": "While water boils, its temperature keeps rising.",
+            "answer": false,
+            "explain": "During boiling the temperature stays at the boiling point. The heat supplied is latent heat."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A metal plate feels colder than a wooden plate in the same room.",
+            "reason": "Metals are good conductors of heat.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. The metal carries heat away from your hand quickly."
+          },
+          {
+            "q": "The latent heat of fusion of ice is about 336 kJ/kg. The heat needed to melt 2 kg of ice at 0 °C is…",
+            "options": ["672 kJ", "336 kJ", "168 kJ", "84 kJ"],
+            "answer": 0,
+            "explain": "Q = m L = 2 × 336 = 672 kilojoules."
+          }
+        ]
+      }
+    }
+  ]
+}

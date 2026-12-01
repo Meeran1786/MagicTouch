@@ -1,0 +1,301 @@
+{
+  "id": "p11-science-thermodynamics",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Thermodynamics",
+  "icon": "🔥",
+  "topic": "Thermal equilibrium and the zeroth law, heat, work and internal energy, the first law, thermodynamic processes, heat engines, refrigerators, the second law, the Carnot engine",
+  "concept": "science.physics.thermodynamics",
+  "doneText": "Chapter complete! You can follow energy through an engine.",
+  "steps": [
+    {
+      "label": "Carnot engine",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the temperatures of the hot source and the cold sink. Watch how much of the heat becomes work.",
+        "intro": "An ideal Carnot engine takes in 1000 joules of heat each cycle. Its efficiency is 1 minus T₂ divided by T₁, with both temperatures in kelvin.",
+        "sliders": [
+          {
+            "id": "Th",
+            "label": "Hot source, T₁",
+            "min": 400,
+            "max": 1000,
+            "step": 50,
+            "value": 600,
+            "unit": "K"
+          },
+          {
+            "id": "Tc",
+            "label": "Cold sink, T₂",
+            "min": 250,
+            "max": 400,
+            "step": 50,
+            "value": 350,
+            "unit": "K"
+          }
+        ],
+        "formulas": {
+          "eta": "1 - Tc / Th",
+          "W": "1000 * (1 - Tc / Th)",
+          "Q2": "1000 * Tc / Th"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"thgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"thmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"thsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"thds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><defs><marker id=\"thah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker><linearGradient id=\"thhot\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#F7B267\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></linearGradient><linearGradient id=\"thcold\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#9BD3EE\"/><stop offset=\"1\" stop-color=\"#2F86B8\"/></linearGradient></defs><rect x=\"60\" y=\"20\" width=\"300\" height=\"70\" rx=\"14\" fill=\"url(#thhot)\" filter=\"url(#thds)\"/><text x=\"210\" y=\"52\" font-size=\"20\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">hot source</text><text x=\"210\" y=\"78\" font-size=\"20\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">T₁ = {Th} K</text><rect x=\"60\" y=\"330\" width=\"300\" height=\"70\" rx=\"14\" fill=\"url(#thcold)\" filter=\"url(#thds)\"/><text x=\"210\" y=\"362\" font-size=\"20\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">cold sink</text><text x=\"210\" y=\"388\" font-size=\"20\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">T₂ = {Tc} K</text><line x1=\"210\" y1=\"92\" x2=\"210\" y2=\"168\" stroke=\"#CC3054\" stroke-width=\"30\" opacity=\".85\"/><path d=\"M188 162 L232 162 L210 180 z\" fill=\"#CC3054\"/><line x1=\"210\" y1=\"252\" x2=\"210\" y2=\"318\" stroke=\"#2F86B8\" stroke-width=\"{max(2, Q2*0.03)}\" opacity=\".85\"/><path d=\"M{210 - max(4, Q2*0.022)} 312 L{210 + max(4, Q2*0.022)} 312 L210 328 z\" fill=\"#2F86B8\"/><circle cx=\"210\" cy=\"215\" r=\"40\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"5\" filter=\"url(#thds)\"/><text x=\"210\" y=\"222\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">engine</text><line x1=\"252\" y1=\"215\" x2=\"{262 + W*0.12}\" y2=\"215\" stroke=\"#2FA86A\" stroke-width=\"{max(2, W*0.03)}\" opacity=\".9\"/><path d=\"M{262 + W*0.12} {215 - max(4, W*0.022)} L{262 + W*0.12} {215 + max(4, W*0.022)} L{278 + W*0.12} 215 z\" fill=\"#2FA86A\"/><text x=\"230\" y=\"136\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\">Q₁ = 1000 J</text><text x=\"230\" y=\"296\" font-size=\"18\" font-weight=\"800\" fill=\"#2F86B8\">Q₂ = {Q2:0} J</text><text x=\"{270 + W*0.06}\" y=\"200\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">W = {W:0} J</text><text x=\"470\" y=\"70\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Efficiency</text><text x=\"470\" y=\"120\" font-size=\"40\" font-weight=\"800\" fill=\"#2FA86A\">η = {eta*100:1} %</text><rect x=\"470\" y=\"170\" width=\"250\" height=\"30\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"470\" y=\"170\" width=\"{eta*250}\" height=\"30\" rx=\"8\" fill=\"#2FA86A\"/><text x=\"470\" y=\"236\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">η = 1 − T₂ ÷ T₁</text></svg>",
+        "solution": {
+          "title": "Efficiency of a Carnot engine",
+          "lines": [
+            "η = 1 − T₂ ÷ T₁ = 1 − {Tc} ÷ {Th} = {eta:3}",
+            "Work out W = η × Q₁ = {W:0} J",
+            "Heat given to the sink Q₂ = Q₁ − W = {Q2:0} J"
+          ],
+          "note": "No engine working between the same two temperatures can beat the Carnot engine, and no engine can turn all the heat into work."
+        },
+        "predict": [
+          {
+            "text": "Between 600 kelvin and 300 kelvin, the engine is 50 % efficient. Raise the hot source to 900 kelvin. The efficiency becomes…",
+            "set": {
+              "Th": 600,
+              "Tc": 300
+            },
+            "then": {
+              "Th": 900
+            },
+            "options": ["about 67 %", "100 %", "75 %"],
+            "answer": 0,
+            "explain": "1 minus 300 ÷ 900 is two thirds. A hotter source helps, but the efficiency never reaches 100 %."
+          }
+        ],
+        "goals": [
+          {
+            "text": "With the cold sink at 350 K, make the engine 50 % efficient.",
+            "inputs": [
+              {
+                "id": "Tc",
+                "equals": 350
+              }
+            ],
+            "outputs": [
+              {
+                "id": "eta",
+                "equals": 0.5,
+                "tol": 0.0001
+              }
+            ],
+            "say": "700 kelvin. The source must be twice as hot as the sink."
+          },
+          {
+            "text": "Make the engine 70 % efficient.",
+            "outputs": [
+              {
+                "id": "eta",
+                "equals": 0.7,
+                "tol": 0.0001
+              }
+            ],
+            "say": "1000 kelvin and 300 kelvin: the sink is three tenths as hot as the source."
+          },
+          {
+            "text": "Make the engine give 600 J to the cold sink.",
+            "outputs": [
+              {
+                "id": "Q2",
+                "equals": 600,
+                "tol": 0.5
+              }
+            ],
+            "say": "500 kelvin and 300 kelvin. Only 400 joules become work."
+          }
+        ],
+        "doneText": "You found the limit of every heat engine!"
+      }
+    },
+    {
+      "label": "Name the process",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each example onto the kind of process it is closest to.",
+        "intro": "In an isothermal process the temperature stays the same. In an adiabatic one, no heat flows in or out. Isobaric keeps the pressure fixed, and isochoric the volume.",
+        "bins": [
+          {
+            "id": "iso",
+            "label": "Isothermal"
+          },
+          {
+            "id": "adi",
+            "label": "Adiabatic"
+          },
+          {
+            "id": "bar",
+            "label": "Isobaric"
+          },
+          {
+            "id": "cho",
+            "label": "Isochoric"
+          }
+        ],
+        "items": [
+          {
+            "text": "A gas squeezed very slowly inside a water bath",
+            "bin": "iso",
+            "say": "Heat flows out to the bath all the time, so the temperature stays the same."
+          },
+          {
+            "text": "A gas slowly expanding in contact with a hot reservoir",
+            "bin": "iso",
+            "say": "The reservoir keeps the gas at one temperature."
+          },
+          {
+            "text": "Air pushed quickly into a bicycle pump gets hot",
+            "bin": "adi",
+            "say": "It happens too fast for heat to escape, so the work done warms the air."
+          },
+          {
+            "text": "Air rushing out of a burst tyre feels cold",
+            "bin": "adi",
+            "say": "The gas does work as it expands quickly, and cools."
+          },
+          {
+            "text": "A gas heated under a freely moving piston",
+            "bin": "bar",
+            "say": "The piston moves out, keeping the pressure the same."
+          },
+          {
+            "text": "Water boiling in an open pot",
+            "bin": "bar",
+            "say": "It stays at the pressure of the air around it."
+          },
+          {
+            "text": "A gas heated in a sealed steel tank",
+            "bin": "cho",
+            "say": "The volume cannot change, so no work is done and all the heat raises the internal energy."
+          },
+          {
+            "text": "A closed pressure cooker before its whistle lifts",
+            "bin": "cho",
+            "say": "Its volume is fixed, so the pressure rises as it heats."
+          }
+        ],
+        "doneText": "You can name every process!"
+      }
+    },
+    {
+      "label": "Laws of thermodynamics",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each law or idea onto what it says.",
+        "intro": "The laws of thermodynamics tell us what heat and work can and cannot do.",
+        "pairs": [
+          [
+            {
+              "text": "Zeroth law"
+            },
+            {
+              "text": "Two bodies each in equilibrium with a third are in equilibrium with each other"
+            },
+            "The zeroth law lets us define temperature and use a thermometer."
+          ],
+          [
+            {
+              "text": "First law"
+            },
+            {
+              "text": "ΔQ = ΔU + ΔW"
+            },
+            "Heat given to a system raises its internal energy and lets it do work: energy is conserved."
+          ],
+          [
+            {
+              "text": "Second law"
+            },
+            {
+              "text": "No engine turns all its heat into work"
+            },
+            "Some heat must always flow to a colder body. A perfect engine is impossible."
+          ],
+          [
+            {
+              "text": "Internal energy"
+            },
+            {
+              "text": "Depends only on the state of the system"
+            },
+            "Internal energy depends on the state, not on how the system got there."
+          ],
+          [
+            {
+              "text": "Refrigerator"
+            },
+            {
+              "text": "Uses work to move heat from cold to hot"
+            },
+            "A refrigerator pumps heat out of the cold inside and gives it to the warmer room."
+          ]
+        ],
+        "doneText": "The laws of thermodynamics matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A gas takes in 500 J of heat and does 200 J of work. Its internal energy changes by…",
+            "options": ["+300 J", "+700 J", "−300 J", "−700 J"],
+            "answer": 0,
+            "explain": "By the first law, ΔU = ΔQ − ΔW = 500 − 200 = 300 joules."
+          },
+          {
+            "q": "In an adiabatic process…",
+            "options": [
+              "no heat flows in or out",
+              "the temperature stays the same",
+              "the pressure stays the same",
+              "the volume stays the same"
+            ],
+            "answer": 0,
+            "explain": "Adiabatic means no heat is exchanged with the surroundings."
+          },
+          {
+            "q": "A Carnot engine works between 500 K and 400 K. Its efficiency is…",
+            "options": ["20 %", "80 %", "25 %", "40 %"],
+            "answer": 0,
+            "explain": "η = 1 − 400 ÷ 500 = 0.2, or 20 %."
+          },
+          {
+            "q": "In an isochoric process, the work done by the gas is…",
+            "options": ["zero", "P ΔV", "always positive", "always negative"],
+            "answer": 0,
+            "explain": "The volume does not change, so the gas does no work."
+          },
+          {
+            "type": "truefalse",
+            "q": "A heat engine can turn all of the heat it takes in into work.",
+            "answer": false,
+            "explain": "The second law says some heat must always be given to a colder sink."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Air coming out of a burst tyre feels cold.",
+            "reason": "In a quick adiabatic expansion, a gas does work using its own internal energy.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. The gas uses its internal energy to push back the air, so it cools."
+          },
+          {
+            "q": "A refrigerator takes heat from inside and gives it out at the back. To do this it needs…",
+            "options": ["work from outside", "nothing more", "a hotter inside", "a vacuum"],
+            "answer": 0,
+            "explain": "Heat does not flow from cold to hot by itself. The compressor must do work."
+          }
+        ]
+      }
+    }
+  ]
+}

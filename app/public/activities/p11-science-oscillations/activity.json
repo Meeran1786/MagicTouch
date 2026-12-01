@@ -1,0 +1,281 @@
+{
+  "id": "p11-science-oscillations",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Oscillations",
+  "icon": "⏱️",
+  "topic": "Periodic motion, simple harmonic motion, displacement, velocity and acceleration in SHM, the spring–mass system, the simple pendulum",
+  "concept": "science.physics.oscillations",
+  "doneText": "Chapter complete! You can time any swing.",
+  "steps": [
+    {
+      "label": "Simple pendulum",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the length of the pendulum and the mass of its bob. Watch the time for one swing.",
+        "intro": "For small swings, a simple pendulum moves in simple harmonic motion with period T = 2π √(L ÷ g). Here g = 9.8 metres per second squared.",
+        "sliders": [
+          {
+            "id": "L",
+            "label": "Length, L",
+            "min": 0.25,
+            "max": 4,
+            "step": 0.25,
+            "value": 0.5,
+            "unit": "m"
+          },
+          {
+            "id": "m",
+            "label": "Mass of the bob, m",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.1,
+            "value": 0.2,
+            "unit": "kg"
+          }
+        ],
+        "formulas": {
+          "T": "2 * pi * sqrt(L / 9.8)",
+          "f": "1 / (2 * pi * sqrt(L / 9.8))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"osgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"osmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"ossh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"osds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"120\" y=\"14\" width=\"220\" height=\"18\" rx=\"4\" fill=\"url(#osmt)\" stroke=\"#5E5A68\" stroke-width=\"2.5\" filter=\"url(#osds)\"/><line x1=\"230\" y1=\"32\" x2=\"230\" y2=\"{32 + (60 + 70*L) + 30}\" stroke=\"#C9B6C4\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><path d=\"M{230 - (60 + 70*L)*sin(16)} {32 + (60 + 70*L)*cos(16)} A {(60 + 70*L)} {(60 + 70*L)} 0 0 0 {230 + (60 + 70*L)*sin(16)} {32 + (60 + 70*L)*cos(16)}\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/><line x1=\"230\" y1=\"32\" x2=\"{230 - (60 + 70*L)*sin(16)}\" y2=\"{32 + (60 + 70*L)*cos(16)}\" stroke=\"#C9B6C4\" stroke-width=\"2.5\"/><circle cx=\"{230 - (60 + 70*L)*sin(16)}\" cy=\"{32 + (60 + 70*L)*cos(16)}\" r=\"{10 + 18*m}\" fill=\"#CC3054\" opacity=\".25\"/><line x1=\"230\" y1=\"32\" x2=\"{230 + (60 + 70*L)*sin(16)}\" y2=\"{32 + (60 + 70*L)*cos(16)}\" stroke=\"#5E5A68\" stroke-width=\"3\"/><circle cx=\"{230 + (60 + 70*L)*sin(16)}\" cy=\"{32 + (60 + 70*L)*cos(16)}\" r=\"{10 + 18*m}\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"3\" filter=\"url(#osds)\"/><circle cx=\"230\" cy=\"32\" r=\"6\" fill=\"#3D0E37\"/><text x=\"214\" y=\"{40 + 30 + 35*L}\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">L = {L} m</text><text x=\"40\" y=\"404\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">string not drawn to scale</text><text x=\"480\" y=\"70\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\">Period T = {T:2} s</text><text x=\"480\" y=\"122\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">Frequency f = {f:2} Hz</text><text x=\"480\" y=\"174\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">Bob mass = {m} kg</text><rect x=\"480\" y=\"240\" width=\"250\" height=\"30\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"480\" y=\"240\" width=\"{min(250, T*60)}\" height=\"30\" rx=\"8\" fill=\"#CC3054\"/><text x=\"480\" y=\"300\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">one bar mark = 1 s</text><g stroke=\"#FFFFFF\" stroke-width=\"2\"><line x1=\"540\" y1=\"240\" x2=\"540\" y2=\"270\"/><line x1=\"600\" y1=\"240\" x2=\"600\" y2=\"270\"/><line x1=\"660\" y1=\"240\" x2=\"660\" y2=\"270\"/><line x1=\"720\" y1=\"240\" x2=\"720\" y2=\"270\"/></g></svg>",
+        "solution": {
+          "title": "Period of a simple pendulum",
+          "lines": ["T = 2π √(L ÷ g) = 2π √({L} ÷ 9.8) = {T:2} s", "f = 1 ÷ T = {f:2} Hz"],
+          "note": "The period depends on the length and on g, but not on the mass of the bob or, for small swings, on how wide it swings."
+        },
+        "predict": [
+          {
+            "text": "A pendulum with a 0.2 kilogram bob takes 1.42 seconds for one swing. Change the bob to 0.8 kilogram. The period will…",
+            "set": {
+              "L": 0.5,
+              "m": 0.2
+            },
+            "then": {
+              "m": 0.8
+            },
+            "options": ["stay the same", "double", "halve"],
+            "answer": 0,
+            "explain": "The mass cancels out. The period depends only on the length and on g."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a seconds pendulum, with a period of 2 s.",
+            "outputs": [
+              {
+                "id": "T",
+                "equals": 2,
+                "tol": 0.02
+              }
+            ],
+            "say": "About 1 metre. A seconds pendulum ticks once every second, at each end of its swing."
+          },
+          {
+            "text": "Make the period 4 s.",
+            "outputs": [
+              {
+                "id": "T",
+                "equals": 4,
+                "tol": 0.02
+              }
+            ],
+            "say": "4 metres. Twice the period needs four times the length."
+          },
+          {
+            "text": "Make the bob swing once every second: f = 1 Hz.",
+            "outputs": [
+              {
+                "id": "f",
+                "equals": 1,
+                "tol": 0.01
+              }
+            ],
+            "say": "25 centimetres. A short pendulum swings quickly."
+          }
+        ],
+        "doneText": "You can time any pendulum!"
+      }
+    },
+    {
+      "label": "Is it SHM?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each motion into the right group.",
+        "intro": "A periodic motion repeats itself. Simple harmonic motion is a special periodic motion, back and forth about a mean position, with a restoring force proportional to the displacement.",
+        "bins": [
+          {
+            "id": "shm",
+            "label": "Simple harmonic"
+          },
+          {
+            "id": "per",
+            "label": "Periodic, not SHM"
+          },
+          {
+            "id": "not",
+            "label": "Not periodic"
+          }
+        ],
+        "items": [
+          {
+            "text": "A pendulum making small swings",
+            "bin": "shm",
+            "say": "For small swings, the restoring force is proportional to the displacement."
+          },
+          {
+            "text": "A mass bobbing on a spring",
+            "bin": "shm",
+            "say": "The spring pulls back with F = −k x: simple harmonic motion."
+          },
+          {
+            "text": "A prong of a tuning fork vibrating",
+            "bin": "shm",
+            "say": "Each prong moves back and forth in simple harmonic motion."
+          },
+          {
+            "text": "The Earth going round the Sun",
+            "bin": "per",
+            "say": "It repeats every year, but it goes round; it does not swing to and fro."
+          },
+          {
+            "text": "The hands of a clock",
+            "bin": "per",
+            "say": "They repeat every hour or every twelve hours, turning in one direction."
+          },
+          {
+            "text": "A heartbeat",
+            "bin": "per",
+            "say": "It repeats, but the motion of the heart is not simple harmonic."
+          },
+          {
+            "text": "A cricket ball after it is thrown",
+            "bin": "not",
+            "say": "It moves once along its path and does not repeat."
+          },
+          {
+            "text": "A bus driving from Hyderabad to Vijayawada",
+            "bin": "not",
+            "say": "The journey does not repeat itself."
+          }
+        ],
+        "doneText": "You can spot simple harmonic motion!"
+      }
+    },
+    {
+      "label": "Words of SHM",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "In simple harmonic motion, x = A cos(ω t + φ).",
+        "pairs": [
+          [
+            {
+              "text": "Amplitude"
+            },
+            {
+              "text": "Largest displacement from the mean position"
+            },
+            "The amplitude A is how far the body goes from the middle."
+          ],
+          [
+            {
+              "text": "Period"
+            },
+            {
+              "text": "Time for one complete oscillation"
+            },
+            "The period T is the time to go there and back once."
+          ],
+          [
+            {
+              "text": "Frequency"
+            },
+            {
+              "text": "Oscillations in one second, in hertz"
+            },
+            "The frequency is 1 ÷ T."
+          ],
+          [
+            {
+              "text": "Restoring force"
+            },
+            {
+              "text": "F = −k x, always towards the mean position"
+            },
+            "The minus sign shows the force always pulls back towards the middle."
+          ],
+          [
+            {
+              "text": "Spring–mass system"
+            },
+            {
+              "text": "T = 2π √(m ÷ k)"
+            },
+            "A heavier mass or a softer spring makes a slower oscillation."
+          ]
+        ],
+        "doneText": "The words of SHM matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The length of a simple pendulum is made four times. Its period becomes…",
+            "options": ["twice", "four times", "half", "the same"],
+            "answer": 0,
+            "explain": "T ∝ √L, and √4 = 2."
+          },
+          {
+            "q": "In SHM, the speed of the body is greatest at…",
+            "options": ["the mean position", "the extreme positions", "halfway out", "nowhere"],
+            "answer": 0,
+            "explain": "All the energy is kinetic at the mean position, so the speed is greatest there."
+          },
+          {
+            "q": "In SHM, the acceleration is greatest at…",
+            "options": ["the extreme positions", "the mean position", "halfway out", "nowhere"],
+            "answer": 0,
+            "explain": "Acceleration is proportional to the displacement, which is largest at the extremes."
+          },
+          {
+            "q": "A mass on a spring has a period of 2 s. With four times the mass, the period is…",
+            "options": ["4 s", "8 s", "2 s", "1 s"],
+            "answer": 0,
+            "explain": "T ∝ √m, so four times the mass doubles the period."
+          },
+          {
+            "type": "truefalse",
+            "q": "A pendulum clock taken up a high mountain runs slow.",
+            "answer": true,
+            "explain": "g is a little smaller there, so the period T = 2π √(L ÷ g) is longer and the clock loses time."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The motion of the Earth round the Sun is periodic.",
+            "reason": "Every simple harmonic motion is periodic.",
+            "answer": 1,
+            "explain": "Both are true, but the reason does not explain it. The Earth's motion is periodic, but it is not simple harmonic."
+          },
+          {
+            "q": "A body in SHM makes 50 oscillations in 25 s. Its frequency is…",
+            "options": ["2 Hz", "0.5 Hz", "25 Hz", "50 Hz"],
+            "answer": 0,
+            "explain": "50 oscillations ÷ 25 seconds = 2 per second."
+          }
+        ]
+      }
+    }
+  ]
+}
