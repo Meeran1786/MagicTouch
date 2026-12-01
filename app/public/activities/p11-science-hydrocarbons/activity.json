@@ -1,0 +1,308 @@
+{
+  "id": "p11-science-hydrocarbons",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Hydrocarbons",
+  "icon": "🔥",
+  "topic": "Alkanes, alkenes and alkynes: nomenclature, isomerism, preparation, properties and reactions; conformations of ethane; aromatic hydrocarbons and benzene; electrophilic substitution",
+  "concept": "science.chemistry.hydrocarbons",
+  "doneText": "Chapter complete! You can burn a fuel cleanly.",
+  "steps": [
+    {
+      "label": "Burn an alkane",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the alkane and the oxygen it gets. Watch the flame and the products.",
+        "intro": "An alkane with n carbons needs (3n + 1) ÷ 2 moles of oxygen to burn completely to carbon dioxide and water. With less oxygen it burns with a sooty flame.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Carbon atoms, n",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "O2",
+            "label": "Oxygen given, n(O₂)",
+            "min": 1,
+            "max": 13,
+            "step": 0.5,
+            "value": 2,
+            "unit": "mol"
+          }
+        ],
+        "formulas": {
+          "need": "(3 * n + 1) / 2",
+          "ok": "min(1, max(0, 1 + 2 * (O2 - need)))",
+          "heat": "654 * n + 236"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"hcgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"hcmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"hcsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"hcds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"hcc\" cx=\".38\" cy=\".32\"><stop offset=\"0\" stop-color=\"#7A6E78\"/><stop offset=\"1\" stop-color=\"#2E2530\"/></radialGradient><radialGradient id=\"hcb\" cx=\".5\" cy=\".75\" r=\".7\"><stop offset=\"0\" stop-color=\"#E7F1FF\"/><stop offset=\".45\" stop-color=\"#5B8DEF\"/><stop offset=\"1\" stop-color=\"#2F5BD8\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"hcy\" cx=\".5\" cy=\".75\" r=\".7\"><stop offset=\"0\" stop-color=\"#FFF4C2\"/><stop offset=\".45\" stop-color=\"#F3A328\"/><stop offset=\"1\" stop-color=\"#E96E24\" stop-opacity=\"0\"/></radialGradient><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"225\" cy=\"396\" rx=\"150\" ry=\"11\" fill=\"url(#hcsh)\"/><g transform=\"translate({-18*(n - 1)} 0)\"><line x1=\"225\" y1=\"62\" x2=\"261\" y2=\"40\" stroke=\"#6E6170\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1))}\"/><line x1=\"261\" y1=\"40\" x2=\"297\" y2=\"62\" stroke=\"#6E6170\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 2))}\"/><line x1=\"297\" y1=\"62\" x2=\"333\" y2=\"40\" stroke=\"#6E6170\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 3))}\"/><line x1=\"333\" y1=\"40\" x2=\"369\" y2=\"62\" stroke=\"#6E6170\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 4))}\"/><line x1=\"369\" y1=\"62\" x2=\"405\" y2=\"40\" stroke=\"#6E6170\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 5))}\"/><line x1=\"405\" y1=\"40\" x2=\"441\" y2=\"62\" stroke=\"#6E6170\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 6))}\"/><line x1=\"441\" y1=\"62\" x2=\"477\" y2=\"40\" stroke=\"#6E6170\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 7))}\"/><circle cx=\"225\" cy=\"62\" r=\"17\" fill=\"url(#hcc)\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, n - 0))}\"/><circle cx=\"261\" cy=\"40\" r=\"17\" fill=\"url(#hcc)\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, n - 1))}\"/><circle cx=\"297\" cy=\"62\" r=\"17\" fill=\"url(#hcc)\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, n - 2))}\"/><circle cx=\"333\" cy=\"40\" r=\"17\" fill=\"url(#hcc)\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, n - 3))}\"/><circle cx=\"369\" cy=\"62\" r=\"17\" fill=\"url(#hcc)\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, n - 4))}\"/><circle cx=\"405\" cy=\"40\" r=\"17\" fill=\"url(#hcc)\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, n - 5))}\"/><circle cx=\"441\" cy=\"62\" r=\"17\" fill=\"url(#hcc)\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, n - 6))}\"/><circle cx=\"477\" cy=\"40\" r=\"17\" fill=\"url(#hcc)\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" opacity=\"{min(1, max(0, n - 7))}\"/></g><path d=\"M225 {240 - 8*n} C 262 {280 - 4*n} 272 312 225 332 C 178 312 188 {280 - 4*n} 225 {240 - 8*n} Z\" fill=\"url(#hcb)\" opacity=\"{ok}\"/><path d=\"M225 {200 - 9*n} C 290 {262 - 5*n} 290 312 225 332 C 160 312 160 {262 - 5*n} 225 {200 - 9*n} Z\" fill=\"url(#hcy)\" opacity=\"{1 - ok}\"/><g opacity=\"{1 - ok}\" fill=\"#4A4048\"><circle cx=\"200\" cy=\"118\" r=\"7\"/><circle cx=\"246\" cy=\"108\" r=\"9\"/><circle cx=\"222\" cy=\"96\" r=\"6\"/></g><rect x=\"190\" y=\"330\" width=\"70\" height=\"56\" rx=\"8\" fill=\"url(#hcmt)\" stroke=\"#7C7788\" stroke-width=\"2\"/><g opacity=\"{max(0, 1 - abs(n - 1))}\"><text x=\"420\" y=\"50\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\">methane, CH₄</text></g><g opacity=\"{max(0, 1 - abs(n - 2))}\"><text x=\"420\" y=\"50\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\">ethane, C₂H₆</text></g><g opacity=\"{max(0, 1 - abs(n - 3))}\"><text x=\"420\" y=\"50\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\">propane, C₃H₈</text></g><g opacity=\"{max(0, 1 - abs(n - 4))}\"><text x=\"420\" y=\"50\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\">butane, C₄H₁₀</text></g><g opacity=\"{max(0, 1 - abs(n - 5))}\"><text x=\"420\" y=\"50\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\">pentane, C₅H₁₂</text></g><g opacity=\"{max(0, 1 - abs(n - 6))}\"><text x=\"420\" y=\"50\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\">hexane, C₆H₁₄</text></g><g opacity=\"{max(0, 1 - abs(n - 7))}\"><text x=\"420\" y=\"50\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\">heptane, C₇H₁₆</text></g><g opacity=\"{max(0, 1 - abs(n - 8))}\"><text x=\"420\" y=\"50\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\">octane, C₈H₁₈</text></g><text x=\"420\" y=\"92\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\">needs {need:1} mol O₂ per mol to burn fully</text><text x=\"420\" y=\"140\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Oxygen given: {O2:1} mol</text><text x=\"420\" y=\"182\" font-size=\"22\" font-weight=\"800\" fill=\"#1F86A8\">H₂O formed: {n + 1} mol</text><g opacity=\"{ok}\"><text x=\"420\" y=\"224\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">CO₂ formed: {n} mol</text><text x=\"420\" y=\"266\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Heat: about {heat:0} kJ/mol</text><text x=\"420\" y=\"330\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">blue flame: complete combustion</text></g><g opacity=\"{1 - ok}\"><text x=\"420\" y=\"224\" font-size=\"22\" font-weight=\"800\" fill=\"#4A4048\">CO and soot instead of CO₂</text><text x=\"420\" y=\"266\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Less heat is given out</text><text x=\"420\" y=\"330\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">sooty yellow flame: not enough O₂</text></g></svg>",
+        "solution": {
+          "title": "Complete combustion",
+          "lines": [
+            "CₙH₂ₙ₊₂ + (3n + 1) ÷ 2 O₂ → n CO₂ + (n + 1) H₂O",
+            "n = {n}: needs {need:1} mol O₂, gives {n} mol CO₂ and {n + 1} mol H₂O"
+          ],
+          "note": "Each extra CH₂ adds about 654 kJ/mol of heat. Without enough oxygen, poisonous carbon monoxide and soot form instead of carbon dioxide."
+        },
+        "predict": [
+          {
+            "text": "Methane burns completely in 2 moles of oxygen. Now burn ethane with the same 2 moles of oxygen. The flame will…",
+            "set": {
+              "n": 1,
+              "O2": 2
+            },
+            "then": {
+              "n": 2
+            },
+            "options": ["turn yellow and sooty", "stay blue", "go out"],
+            "answer": 0,
+            "explain": "Ethane needs 3.5 moles of oxygen. With only 2 it burns incompletely, giving soot and carbon monoxide."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Burn propane, the main gas in LPG, completely with just enough oxygen.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 3
+              },
+              {
+                "id": "O2",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "ok",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, about 2200 kilojoules per mole."
+          },
+          {
+            "text": "Burn octane, a petrol molecule, completely.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 8
+              }
+            ],
+            "outputs": [
+              {
+                "id": "ok",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "Octane needs 12.5 moles of oxygen and gives about 5470 kilojoules per mole."
+          },
+          {
+            "text": "Make butane burn with a sooty flame.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 4
+              }
+            ],
+            "outputs": [
+              {
+                "id": "ok",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Butane needs 6.5 moles of oxygen. With 6 or less, soot and carbon monoxide form."
+          }
+        ],
+        "doneText": "You can burn a fuel cleanly!"
+      }
+    },
+    {
+      "label": "Alkane, alkene or alkyne?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each hydrocarbon into its family.",
+        "intro": "Alkanes have only single bonds, alkenes a carbon–carbon double bond and alkynes a triple bond.",
+        "bins": [
+          {
+            "id": "an",
+            "label": "Alkane, CₙH₂ₙ₊₂"
+          },
+          {
+            "id": "en",
+            "label": "Alkene, CₙH₂ₙ"
+          },
+          {
+            "id": "yn",
+            "label": "Alkyne, CₙH₂ₙ₋₂"
+          }
+        ],
+        "items": [
+          {
+            "text": "Ethane, C₂H₆",
+            "bin": "an",
+            "say": "Two carbons joined by a single bond."
+          },
+          {
+            "text": "Butane, C₄H₁₀",
+            "bin": "an",
+            "say": "The fuel in a gas lighter."
+          },
+          {
+            "text": "Only C–C single bonds",
+            "bin": "an",
+            "say": "Alkanes are saturated."
+          },
+          {
+            "text": "Ethene, C₂H₄",
+            "bin": "en",
+            "say": "Ethene ripens fruit and makes polythene."
+          },
+          {
+            "text": "Propene, C₃H₆",
+            "bin": "en",
+            "say": "Propene makes polypropylene."
+          },
+          {
+            "text": "One C=C double bond",
+            "bin": "en",
+            "say": "The double bond makes alkenes add other molecules."
+          },
+          {
+            "text": "Ethyne, C₂H₂",
+            "bin": "yn",
+            "say": "Ethyne, or acetylene, burns hot enough to cut metal."
+          },
+          {
+            "text": "A C≡C triple bond",
+            "bin": "yn",
+            "say": "A triple bond has one sigma and two pi bonds."
+          }
+        ],
+        "doneText": "Hydrocarbons sorted!"
+      }
+    },
+    {
+      "label": "Reactions",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each reaction onto its name.",
+        "intro": "Alkenes and alkynes add other molecules across their multiple bonds. Benzene keeps its ring and substitutes instead.",
+        "pairs": [
+          [
+            {
+              "text": "Ethene + H₂ over nickel → ethane"
+            },
+            {
+              "text": "Hydrogenation"
+            },
+            "Hydrogen adds across the double bond. This is how vegetable oils are hardened."
+          ],
+          [
+            {
+              "text": "Propene + HBr → 2-bromopropane"
+            },
+            {
+              "text": "Markovnikov addition"
+            },
+            "The hydrogen goes to the carbon that already has more hydrogens."
+          ],
+          [
+            {
+              "text": "Propene + HBr, with peroxide → 1-bromopropane"
+            },
+            {
+              "text": "Peroxide effect"
+            },
+            "With a peroxide the bromine adds the other way round: anti-Markovnikov."
+          ],
+          [
+            {
+              "text": "Benzene + Cl₂ with FeCl₃ → chlorobenzene"
+            },
+            {
+              "text": "Electrophilic substitution"
+            },
+            "A chlorine replaces a hydrogen and the ring stays aromatic."
+          ],
+          [
+            {
+              "text": "CH₃Br + Na in dry ether → ethane"
+            },
+            {
+              "text": "Wurtz reaction"
+            },
+            "Two methyl groups join to give an alkane with twice the carbons."
+          ]
+        ],
+        "doneText": "Reactions matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Benzene has how many delocalised pi electrons?",
+            "options": ["6", "3", "12", "4"],
+            "answer": 0,
+            "explain": "6 = 4n + 2 with n = 1, so benzene is aromatic by Hückel's rule."
+          },
+          {
+            "q": "Which of these is the most acidic?",
+            "options": ["ethyne", "ethene", "ethane", "methane"],
+            "answer": 0,
+            "explain": "The sp carbon in ethyne has the most s character, so it holds the electron pair closest."
+          },
+          {
+            "q": "Ozonolysis of ethene gives…",
+            "options": ["methanal", "ethanal", "ethanol", "methanol"],
+            "answer": 0,
+            "explain": "The double bond splits and each CH₂ becomes HCHO."
+          },
+          {
+            "q": "The most stable conformation of ethane is…",
+            "options": ["staggered", "eclipsed", "skew", "planar"],
+            "answer": 0,
+            "explain": "In the staggered form the hydrogens are as far apart as they can be."
+          },
+          {
+            "type": "truefalse",
+            "q": "cis-But-2-ene and trans-but-2-ene are geometrical isomers.",
+            "answer": true,
+            "explain": "The double bond cannot rotate, so the two groups sit on the same side or on opposite sides."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Benzene undergoes substitution more easily than addition.",
+            "reason": "Substitution keeps the stable delocalised ring of pi electrons.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. Addition would destroy the aromatic ring."
+          },
+          {
+            "q": "Propane is burnt completely. The moles of oxygen needed per mole are…",
+            "options": ["5", "3", "4", "7"],
+            "answer": 0,
+            "explain": "(3 × 3 + 1) ÷ 2 = 5."
+          }
+        ]
+      }
+    }
+  ]
+}

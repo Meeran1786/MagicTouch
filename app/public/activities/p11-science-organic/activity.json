@@ -1,0 +1,293 @@
+{
+  "id": "p11-science-organic",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Organic chemistry: some basic principles and techniques",
+  "icon": "🧪",
+  "topic": "Shapes of organic molecules, functional groups, homologous series, IUPAC names, isomerism, electron displacement effects, reaction intermediates, purification and analysis",
+  "concept": "science.chemistry.organic-basics",
+  "doneText": "Chapter complete! You can name a molecule from its chain and group.",
+  "steps": [
+    {
+      "label": "Homologous series",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the number of carbons and the functional group. Watch the name, the formula and the molar mass.",
+        "intro": "The functional group decides how a molecule reacts. Members of a homologous series have the same group and differ by one CH₂ unit.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Carbon atoms, n",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "g",
+            "label": "Functional group (1 to 4)",
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "M": "14 * n + max(0, 1 - abs(g - 1)) * 18 + max(0, 1 - abs(g - 2)) * 16 + max(0, 1 - abs(g - 3)) * 32 + max(0, 1 - abs(g - 4)) * 36.5"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"oggl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"ogmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"ogsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"ogds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"ogc\" cx=\".38\" cy=\".32\"><stop offset=\"0\" stop-color=\"#7A6E78\"/><stop offset=\"1\" stop-color=\"#2E2530\"/></radialGradient><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"210\" cy=\"250\" rx=\"190\" ry=\"12\" fill=\"url(#ogsh)\"/><line x1=\"56\" y1=\"190\" x2=\"112\" y2=\"150\" stroke=\"#6E6170\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1))}\"/><line x1=\"112\" y1=\"150\" x2=\"168\" y2=\"190\" stroke=\"#6E6170\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 2))}\"/><line x1=\"168\" y1=\"190\" x2=\"224\" y2=\"150\" stroke=\"#6E6170\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 3))}\"/><line x1=\"224\" y1=\"150\" x2=\"280\" y2=\"190\" stroke=\"#6E6170\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 4))}\"/><line opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 1))}\" x1=\"56\" y1=\"190\" x2=\"102\" y2=\"150\" stroke=\"#CC3054\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 2))}\" x1=\"56\" y1=\"190\" x2=\"102\" y2=\"150\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 3))}\" x1=\"56\" y1=\"190\" x2=\"102\" y2=\"150\" stroke=\"#2FA86A\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 4))}\" x1=\"56\" y1=\"190\" x2=\"102\" y2=\"150\" stroke=\"#3D6FD6\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 1))}\" x1=\"112\" y1=\"150\" x2=\"158\" y2=\"190\" stroke=\"#CC3054\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 2))}\" x1=\"112\" y1=\"150\" x2=\"158\" y2=\"190\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 3))}\" x1=\"112\" y1=\"150\" x2=\"158\" y2=\"190\" stroke=\"#2FA86A\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 4))}\" x1=\"112\" y1=\"150\" x2=\"158\" y2=\"190\" stroke=\"#3D6FD6\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 1))}\" x1=\"168\" y1=\"190\" x2=\"214\" y2=\"150\" stroke=\"#CC3054\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 2))}\" x1=\"168\" y1=\"190\" x2=\"214\" y2=\"150\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 3))}\" x1=\"168\" y1=\"190\" x2=\"214\" y2=\"150\" stroke=\"#2FA86A\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 4))}\" x1=\"168\" y1=\"190\" x2=\"214\" y2=\"150\" stroke=\"#3D6FD6\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 1))}\" x1=\"224\" y1=\"150\" x2=\"270\" y2=\"190\" stroke=\"#CC3054\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 2))}\" x1=\"224\" y1=\"150\" x2=\"270\" y2=\"190\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 3))}\" x1=\"224\" y1=\"150\" x2=\"270\" y2=\"190\" stroke=\"#2FA86A\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 4))}\" x1=\"224\" y1=\"150\" x2=\"270\" y2=\"190\" stroke=\"#3D6FD6\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 1))}\" x1=\"280\" y1=\"190\" x2=\"326\" y2=\"150\" stroke=\"#CC3054\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 2))}\" x1=\"280\" y1=\"190\" x2=\"326\" y2=\"150\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 3))}\" x1=\"280\" y1=\"190\" x2=\"326\" y2=\"150\" stroke=\"#2FA86A\" stroke-width=\"7\" stroke-linecap=\"round\"/><line opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 4))}\" x1=\"280\" y1=\"190\" x2=\"326\" y2=\"150\" stroke=\"#3D6FD6\" stroke-width=\"7\" stroke-linecap=\"round\"/><g opacity=\"{min(1, max(0, n - 0))}\"><circle cx=\"56\" cy=\"190\" r=\"24\" fill=\"url(#ogc)\" stroke=\"#FFFFFF\" stroke-width=\"3\" filter=\"url(#ogds)\"/><text x=\"56\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">C</text></g><g opacity=\"{min(1, max(0, n - 1))}\"><circle cx=\"112\" cy=\"150\" r=\"24\" fill=\"url(#ogc)\" stroke=\"#FFFFFF\" stroke-width=\"3\" filter=\"url(#ogds)\"/><text x=\"112\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">C</text></g><g opacity=\"{min(1, max(0, n - 2))}\"><circle cx=\"168\" cy=\"190\" r=\"24\" fill=\"url(#ogc)\" stroke=\"#FFFFFF\" stroke-width=\"3\" filter=\"url(#ogds)\"/><text x=\"168\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">C</text></g><g opacity=\"{min(1, max(0, n - 3))}\"><circle cx=\"224\" cy=\"150\" r=\"24\" fill=\"url(#ogc)\" stroke=\"#FFFFFF\" stroke-width=\"3\" filter=\"url(#ogds)\"/><text x=\"224\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">C</text></g><g opacity=\"{min(1, max(0, n - 4))}\"><circle cx=\"280\" cy=\"190\" r=\"24\" fill=\"url(#ogc)\" stroke=\"#FFFFFF\" stroke-width=\"3\" filter=\"url(#ogds)\"/><text x=\"280\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">C</text></g><g opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 1))}\"><rect x=\"98\" y=\"128\" width=\"54\" height=\"44\" rx=\"22\" fill=\"#CC3054\"/><text x=\"125\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">OH</text></g><g opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 2))}\"><rect x=\"98\" y=\"128\" width=\"72\" height=\"44\" rx=\"22\" fill=\"#E96E24\"/><text x=\"134\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">CHO</text></g><g opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 3))}\"><rect x=\"98\" y=\"128\" width=\"90\" height=\"44\" rx=\"22\" fill=\"#2FA86A\"/><text x=\"143\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">COOH</text></g><g opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 4))}\"><rect x=\"98\" y=\"128\" width=\"54\" height=\"44\" rx=\"22\" fill=\"#3D6FD6\"/><text x=\"125\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">Cl</text></g><g opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 1))}\"><rect x=\"154\" y=\"168\" width=\"54\" height=\"44\" rx=\"22\" fill=\"#CC3054\"/><text x=\"181\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">OH</text></g><g opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 2))}\"><rect x=\"154\" y=\"168\" width=\"72\" height=\"44\" rx=\"22\" fill=\"#E96E24\"/><text x=\"190\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">CHO</text></g><g opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 3))}\"><rect x=\"154\" y=\"168\" width=\"90\" height=\"44\" rx=\"22\" fill=\"#2FA86A\"/><text x=\"199\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">COOH</text></g><g opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 4))}\"><rect x=\"154\" y=\"168\" width=\"54\" height=\"44\" rx=\"22\" fill=\"#3D6FD6\"/><text x=\"181\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">Cl</text></g><g opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 1))}\"><rect x=\"210\" y=\"128\" width=\"54\" height=\"44\" rx=\"22\" fill=\"#CC3054\"/><text x=\"237\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">OH</text></g><g opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 2))}\"><rect x=\"210\" y=\"128\" width=\"72\" height=\"44\" rx=\"22\" fill=\"#E96E24\"/><text x=\"246\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">CHO</text></g><g opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 3))}\"><rect x=\"210\" y=\"128\" width=\"90\" height=\"44\" rx=\"22\" fill=\"#2FA86A\"/><text x=\"255\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">COOH</text></g><g opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 4))}\"><rect x=\"210\" y=\"128\" width=\"54\" height=\"44\" rx=\"22\" fill=\"#3D6FD6\"/><text x=\"237\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">Cl</text></g><g opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 1))}\"><rect x=\"266\" y=\"168\" width=\"54\" height=\"44\" rx=\"22\" fill=\"#CC3054\"/><text x=\"293\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">OH</text></g><g opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 2))}\"><rect x=\"266\" y=\"168\" width=\"72\" height=\"44\" rx=\"22\" fill=\"#E96E24\"/><text x=\"302\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">CHO</text></g><g opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 3))}\"><rect x=\"266\" y=\"168\" width=\"90\" height=\"44\" rx=\"22\" fill=\"#2FA86A\"/><text x=\"311\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">COOH</text></g><g opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 4))}\"><rect x=\"266\" y=\"168\" width=\"54\" height=\"44\" rx=\"22\" fill=\"#3D6FD6\"/><text x=\"293\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">Cl</text></g><g opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 1))}\"><rect x=\"322\" y=\"128\" width=\"54\" height=\"44\" rx=\"22\" fill=\"#CC3054\"/><text x=\"349\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">OH</text></g><g opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 2))}\"><rect x=\"322\" y=\"128\" width=\"72\" height=\"44\" rx=\"22\" fill=\"#E96E24\"/><text x=\"358\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">CHO</text></g><g opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 3))}\"><rect x=\"322\" y=\"128\" width=\"90\" height=\"44\" rx=\"22\" fill=\"#2FA86A\"/><text x=\"367\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">COOH</text></g><g opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 4))}\"><rect x=\"322\" y=\"128\" width=\"54\" height=\"44\" rx=\"22\" fill=\"#3D6FD6\"/><text x=\"349\" y=\"158\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">Cl</text></g><text x=\"200\" y=\"300\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">carbon chain + functional group</text><text x=\"200\" y=\"340\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">M = {M:1} g/mol</text><text x=\"200\" y=\"374\" font-size=\"18\" font-weight=\"700\" fill=\"#E96E24\" text-anchor=\"middle\">each extra carbon adds CH₂ = 14 g/mol</text><g opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 1))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">methanol</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">CH₃OH</text></g><g opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 1))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">ethanol</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">C₂H₅OH</text></g><g opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 1))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">propan-1-ol</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">C₃H₇OH</text></g><g opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 1))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">butan-1-ol</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">C₄H₉OH</text></g><g opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 1))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">pentan-1-ol</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">C₅H₁₁OH</text></g><g opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 2))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">methanal</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">HCHO</text></g><g opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 2))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">ethanal</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">CH₃CHO</text></g><g opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 2))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">propanal</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">C₂H₅CHO</text></g><g opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 2))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">butanal</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">C₃H₇CHO</text></g><g opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 2))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">pentanal</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">C₄H₉CHO</text></g><g opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 3))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">methanoic acid</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\">HCOOH</text></g><g opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 3))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">ethanoic acid</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\">CH₃COOH</text></g><g opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 3))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">propanoic acid</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\">C₂H₅COOH</text></g><g opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 3))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">butanoic acid</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\">C₃H₇COOH</text></g><g opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 3))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">pentanoic acid</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\">C₄H₉COOH</text></g><g opacity=\"{max(0, 1 - abs(n - 1))*max(0, 1 - abs(g - 4))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">chloromethane</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#3D6FD6\">CH₃Cl</text></g><g opacity=\"{max(0, 1 - abs(n - 2))*max(0, 1 - abs(g - 4))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">chloroethane</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#3D6FD6\">C₂H₅Cl</text></g><g opacity=\"{max(0, 1 - abs(n - 3))*max(0, 1 - abs(g - 4))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">1-chloropropane</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#3D6FD6\">C₃H₇Cl</text></g><g opacity=\"{max(0, 1 - abs(n - 4))*max(0, 1 - abs(g - 4))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">1-chlorobutane</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#3D6FD6\">C₄H₉Cl</text></g><g opacity=\"{max(0, 1 - abs(n - 5))*max(0, 1 - abs(g - 4))}\"><text x=\"430\" y=\"66\" font-size=\"32\" font-weight=\"800\" fill=\"#3D0E37\">1-chloropentane</text><text x=\"430\" y=\"106\" font-size=\"26\" font-weight=\"800\" fill=\"#3D6FD6\">C₅H₁₁Cl</text></g><text x=\"430\" y=\"150\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\">carbons: {n} · group {g}</text><rect x=\"420\" y=\"225\" width=\"300\" height=\"34\" rx=\"17\" fill=\"#CC3054\" opacity=\"{0.12 + 0.2*max(0, 1 - abs(g - 1))}\"/><rect x=\"420\" y=\"225\" width=\"300\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"3\" opacity=\"{max(0, 1 - abs(g - 1))}\"/><text x=\"436\" y=\"249\" font-size=\"19\" font-weight=\"800\" fill=\"#3D0E37\">1  –OH  alcohol</text><rect x=\"420\" y=\"263\" width=\"300\" height=\"34\" rx=\"17\" fill=\"#E96E24\" opacity=\"{0.12 + 0.2*max(0, 1 - abs(g - 2))}\"/><rect x=\"420\" y=\"263\" width=\"300\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{max(0, 1 - abs(g - 2))}\"/><text x=\"436\" y=\"287\" font-size=\"19\" font-weight=\"800\" fill=\"#3D0E37\">2  –CHO  aldehyde</text><rect x=\"420\" y=\"301\" width=\"300\" height=\"34\" rx=\"17\" fill=\"#2FA86A\" opacity=\"{0.12 + 0.2*max(0, 1 - abs(g - 3))}\"/><rect x=\"420\" y=\"301\" width=\"300\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#2FA86A\" stroke-width=\"3\" opacity=\"{max(0, 1 - abs(g - 3))}\"/><text x=\"436\" y=\"325\" font-size=\"19\" font-weight=\"800\" fill=\"#3D0E37\">3  –COOH  carboxylic acid</text><rect x=\"420\" y=\"339\" width=\"300\" height=\"34\" rx=\"17\" fill=\"#3D6FD6\" opacity=\"{0.12 + 0.2*max(0, 1 - abs(g - 4))}\"/><rect x=\"420\" y=\"339\" width=\"300\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#3D6FD6\" stroke-width=\"3\" opacity=\"{max(0, 1 - abs(g - 4))}\"/><text x=\"436\" y=\"363\" font-size=\"19\" font-weight=\"800\" fill=\"#3D0E37\">4  –Cl  haloalkane</text></svg>",
+        "solution": {
+          "title": "Homologous series",
+          "lines": ["Molar mass M = {M:1} g/mol", "Next member: {M + 14:1} g/mol"],
+          "note": "Names end in -ol for alcohols, -al for aldehydes and -oic acid for carboxylic acids; a haloalkane has a prefix such as chloro-. The stem (meth-, eth-, prop-, but-, pent-) counts the carbons."
+        },
+        "predict": [
+          {
+            "text": "Methanol, CH₃OH, has a molar mass of 32 grams per mole. Add one more carbon to make ethanol. The molar mass will…",
+            "set": {
+              "n": 1,
+              "g": 1
+            },
+            "then": {
+              "n": 2
+            },
+            "options": ["rise by 14", "rise by 12", "double"],
+            "answer": 0,
+            "explain": "The new carbon brings two hydrogens with it: CH₂ = 12 + 2 = 14 grams per mole. Ethanol is 46."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make ethanoic acid, the acid in vinegar.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 2
+              },
+              {
+                "id": "g",
+                "equals": 3
+              }
+            ],
+            "say": "Two carbons and a carboxyl group: CH₃COOH, 60 grams per mole."
+          },
+          {
+            "text": "Make an alcohol with a molar mass of 74 g/mol.",
+            "inputs": [
+              {
+                "id": "g",
+                "equals": 1
+              }
+            ],
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 74,
+                "tol": 0.01
+              }
+            ],
+            "say": "Butan-1-ol: four carbons. 14 × 4 + 18 = 74."
+          },
+          {
+            "text": "Make methanal, the simplest aldehyde.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 1
+              },
+              {
+                "id": "g",
+                "equals": 2
+              }
+            ],
+            "say": "HCHO, 30 grams per mole. Its solution in water is formalin."
+          }
+        ],
+        "doneText": "You can build a homologous series!"
+      }
+    },
+    {
+      "label": "Pull or push electrons?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each group onto the way it shifts electrons along a chain.",
+        "intro": "The inductive effect is a permanent shift of electrons along sigma bonds, towards the more electronegative group.",
+        "bins": [
+          {
+            "id": "mi",
+            "label": "Pulls electrons (−I)"
+          },
+          {
+            "id": "pi",
+            "label": "Pushes electrons (+I)"
+          }
+        ],
+        "items": [
+          {
+            "text": "–NO₂",
+            "bin": "mi",
+            "say": "The nitro group is one of the strongest electron-pulling groups."
+          },
+          {
+            "text": "–CN",
+            "bin": "mi",
+            "say": "The cyano group pulls electrons towards its nitrogen."
+          },
+          {
+            "text": "–F",
+            "bin": "mi",
+            "say": "Fluorine is the most electronegative atom."
+          },
+          {
+            "text": "–Cl",
+            "bin": "mi",
+            "say": "Chlorine pulls electrons, which is why chloroethanoic acid is stronger than ethanoic acid."
+          },
+          {
+            "text": "–COOH",
+            "bin": "mi",
+            "say": "The carboxyl group pulls electrons towards its oxygens."
+          },
+          {
+            "text": "–CH₃",
+            "bin": "pi",
+            "say": "Alkyl groups push electrons along the chain."
+          },
+          {
+            "text": "–C₂H₅",
+            "bin": "pi",
+            "say": "An ethyl group pushes a little more than a methyl group."
+          },
+          {
+            "text": "–C(CH₃)₃",
+            "bin": "pi",
+            "say": "A tert-butyl group pushes electrons the most of these."
+          }
+        ],
+        "doneText": "Inductive effects sorted!"
+      }
+    },
+    {
+      "label": "Purification",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each method onto what it separates.",
+        "intro": "An organic compound must be pure before it can be analysed. The method depends on how the compound and its impurities differ.",
+        "pairs": [
+          [
+            {
+              "text": "Sublimation"
+            },
+            {
+              "text": "Camphor from common salt"
+            },
+            "Camphor turns straight into vapour on heating; salt does not."
+          ],
+          [
+            {
+              "text": "Crystallisation"
+            },
+            {
+              "text": "A solid from its soluble impurities"
+            },
+            "The compound crystallises as the hot solution cools; impurities stay dissolved."
+          ],
+          [
+            {
+              "text": "Simple distillation"
+            },
+            {
+              "text": "Liquids with very different boiling points"
+            },
+            "The liquid with the lower boiling point boils off first."
+          ],
+          [
+            {
+              "text": "Steam distillation"
+            },
+            {
+              "text": "Aniline from water"
+            },
+            "Aniline is volatile in steam and does not mix with water."
+          ],
+          [
+            {
+              "text": "Chromatography"
+            },
+            {
+              "text": "The coloured pigments in a leaf"
+            },
+            "Each pigment moves at its own speed through the stationary phase."
+          ]
+        ],
+        "doneText": "Purification methods matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The IUPAC name of CH₃CH₂CH₂OH is…",
+            "options": ["propan-1-ol", "propan-2-ol", "propanal", "propanone"],
+            "answer": 0,
+            "explain": "Three carbons and an OH group on the first carbon."
+          },
+          {
+            "q": "Which of these is an electrophile?",
+            "options": ["NO₂⁺", "NH₃", "OH⁻", "H₂O"],
+            "answer": 0,
+            "explain": "An electrophile looks for electrons. The nitronium ion is positive and electron-poor."
+          },
+          {
+            "q": "A spot moves 3 cm while the solvent front moves 6 cm. Its Rf value is…",
+            "options": ["0.5", "2", "3", "0.33"],
+            "answer": 0,
+            "explain": "Rf = distance moved by the spot ÷ distance moved by the solvent = 3 ÷ 6."
+          },
+          {
+            "q": "In Lassaigne's test, nitrogen is shown by…",
+            "options": [
+              "a Prussian blue colour",
+              "a black precipitate",
+              "a white precipitate",
+              "a violet colour with nitric acid"
+            ],
+            "answer": 0,
+            "explain": "Sodium cyanide from the fusion forms Prussian blue with iron salts."
+          },
+          {
+            "type": "truefalse",
+            "q": "Butane and 2-methylpropane are isomers.",
+            "answer": true,
+            "explain": "Both are C₄H₁₀ with different carbon chains: chain isomers."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A tertiary carbocation is more stable than a primary one.",
+            "reason": "Alkyl groups release electrons by the inductive effect and hyperconjugation.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. More alkyl groups spread out the positive charge."
+          },
+          {
+            "q": "How many sigma and pi bonds are there in CH₂=CH–CH=CH₂?",
+            "options": ["9 sigma and 2 pi", "7 sigma and 2 pi", "9 sigma and 4 pi", "11 sigma and 0 pi"],
+            "answer": 0,
+            "explain": "6 C–H and 3 C–C sigma bonds, plus one pi bond in each double bond."
+          }
+        ]
+      }
+    }
+  ]
+}
