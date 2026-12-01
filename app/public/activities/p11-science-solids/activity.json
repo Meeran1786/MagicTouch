@@ -1,0 +1,270 @@
+{
+  "id": "p11-science-solids",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Mechanical properties of solids",
+  "icon": "🔩",
+  "topic": "Stress and strain, Hooke's law, the stress–strain curve, Young's, bulk and shear moduli, elastic behaviour in daily life",
+  "concept": "science.physics.mechanical-properties-solids",
+  "doneText": "Chapter complete! You can tell how much a wire will stretch before it gives way.",
+  "steps": [
+    {
+      "label": "Stress–strain curve",
+      "activity": {
+        "template": "explore",
+        "instruction": "Tap each glowing circle to follow a steel wire as it is stretched until it breaks.",
+        "intro": "Stress is the force on each square metre. Strain is the change in length divided by the length. This curve shows how they grow together.",
+        "scene": "<svg viewBox=\"0 0 600 440\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ssgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"ssmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"sssh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"ssds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"600\" height=\"440\" fill=\"#FFFFFF\"/><rect x=\"60\" y=\"30\" width=\"510\" height=\"360\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><g stroke=\"#F3E8EF\" stroke-width=\"1.5\"><line x1=\"110\" y1=\"30\" x2=\"110\" y2=\"390\"/><line x1=\"165\" y1=\"30\" x2=\"165\" y2=\"390\"/><line x1=\"220\" y1=\"30\" x2=\"220\" y2=\"390\"/><line x1=\"275\" y1=\"30\" x2=\"275\" y2=\"390\"/><line x1=\"330\" y1=\"30\" x2=\"330\" y2=\"390\"/><line x1=\"385\" y1=\"30\" x2=\"385\" y2=\"390\"/><line x1=\"440\" y1=\"30\" x2=\"440\" y2=\"390\"/><line x1=\"495\" y1=\"30\" x2=\"495\" y2=\"390\"/><line x1=\"550\" y1=\"30\" x2=\"550\" y2=\"390\"/><line x1=\"60\" y1=\"330\" x2=\"570\" y2=\"330\"/><line x1=\"60\" y1=\"270\" x2=\"570\" y2=\"270\"/><line x1=\"60\" y1=\"210\" x2=\"570\" y2=\"210\"/><line x1=\"60\" y1=\"150\" x2=\"570\" y2=\"150\"/><line x1=\"60\" y1=\"90\" x2=\"570\" y2=\"90\"/><line x1=\"60\" y1=\"30\" x2=\"570\" y2=\"30\"/></g><line x1=\"70\" y1=\"380\" x2=\"570\" y2=\"380\" stroke=\"#9A8A96\" stroke-width=\"3\"/><line x1=\"70\" y1=\"380\" x2=\"70\" y2=\"40\" stroke=\"#9A8A96\" stroke-width=\"3\"/><path d=\"M70 380 L190 180 Q205 158 222 160 Q238 162 252 164 Q330 100 430 90 Q480 92 520 140\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M70 380 L190 180\" fill=\"none\" stroke=\"#2FA86A\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".55\"/><line x1=\"300\" y1=\"128\" x2=\"149\" y2=\"380\" stroke=\"#631654\" stroke-width=\"3\" stroke-dasharray=\"8 7\"/><g fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"3\"><circle cx=\"190\" cy=\"180\" r=\"8\"/><circle cx=\"222\" cy=\"160\" r=\"8\"/><circle cx=\"430\" cy=\"90\" r=\"8\"/><circle cx=\"520\" cy=\"140\" r=\"8\"/></g><g font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\"><text x=\"168\" y=\"176\">A</text><text x=\"214\" y=\"146\">B</text><text x=\"446\" y=\"80\">D</text><text x=\"532\" y=\"140\">E</text></g><text x=\"560\" y=\"412\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">strain →</text><text x=\"80\" y=\"62\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">↑ stress</text><line x1=\"72\" y1=\"392\" x2=\"147\" y2=\"392\" stroke=\"#631654\" stroke-width=\"3\"/><text x=\"110\" y=\"414\" font-size=\"17\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">permanent set</text></svg>",
+        "look": "diagram",
+        "hotspots": [
+          {
+            "x": 26,
+            "y": 78,
+            "label": "Elastic region",
+            "text": "On the straight part, the wire goes back to its original length when the load is removed. This is elastic behaviour."
+          },
+          {
+            "x": 22,
+            "y": 36,
+            "label": "Proportional limit",
+            "text": "Up to point A, stress is proportional to strain. This is Hooke's law, and the slope of the line is Young's modulus."
+          },
+          {
+            "x": 42,
+            "y": 27,
+            "label": "Yield point",
+            "text": "Beyond point B the wire yields. Remove the load now, and it keeps a permanent stretch, called the permanent set."
+          },
+          {
+            "x": 61,
+            "y": 13,
+            "label": "Ultimate tensile strength",
+            "text": "Point D is the greatest stress the wire can bear. Beyond it, the wire gets thinner at one place."
+          },
+          {
+            "x": 93,
+            "y": 40,
+            "label": "Fracture",
+            "text": "At point E the wire breaks. When D and E are far apart the material is ductile, like copper. When they are close, it is brittle, like glass."
+          }
+        ],
+        "doneText": "You followed a wire from stretch to fracture!"
+      }
+    },
+    {
+      "label": "Stretch a wire",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Hang a load on a steel wire and change its length. Watch the stress, the strain and the stretch.",
+        "intro": "The wire has a cross-section of 1 square millimetre. Steel's Young's modulus is 2 × 10¹¹ newtons per square metre, and g = 10 metres per second squared.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Load, m",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": "kg"
+          },
+          {
+            "id": "L",
+            "label": "Length of the wire, L",
+            "min": 1,
+            "max": 4,
+            "step": 0.5,
+            "value": 1,
+            "unit": "m"
+          }
+        ],
+        "formulas": {
+          "F": "10 * m",
+          "stress": "10 * m",
+          "strain": "5 * m",
+          "dl": "0.05 * m * L"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"swgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"swmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"swsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"swds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"60\" y=\"22\" width=\"300\" height=\"24\" rx=\"4\" fill=\"url(#swmt)\" stroke=\"#5E5A68\" stroke-width=\"2.5\" filter=\"url(#swds)\"/><g stroke=\"#9A8A96\" stroke-width=\"2\"><line x1=\"70\" y1=\"22\" x2=\"82\" y2=\"8\"/><line x1=\"95\" y1=\"22\" x2=\"107\" y2=\"8\"/><line x1=\"120\" y1=\"22\" x2=\"132\" y2=\"8\"/><line x1=\"145\" y1=\"22\" x2=\"157\" y2=\"8\"/><line x1=\"170\" y1=\"22\" x2=\"182\" y2=\"8\"/><line x1=\"195\" y1=\"22\" x2=\"207\" y2=\"8\"/><line x1=\"220\" y1=\"22\" x2=\"232\" y2=\"8\"/><line x1=\"245\" y1=\"22\" x2=\"257\" y2=\"8\"/><line x1=\"270\" y1=\"22\" x2=\"282\" y2=\"8\"/><line x1=\"295\" y1=\"22\" x2=\"307\" y2=\"8\"/><line x1=\"320\" y1=\"22\" x2=\"332\" y2=\"8\"/><line x1=\"345\" y1=\"22\" x2=\"357\" y2=\"8\"/></g><line x1=\"150\" y1=\"46\" x2=\"150\" y2=\"{46 + 55*L + 40*dl}\" stroke=\"#5E5A68\" stroke-width=\"4\"/><line x1=\"120\" y1=\"{46 + 55*L}\" x2=\"180\" y2=\"{46 + 55*L}\" stroke=\"#631654\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/><rect x=\"{150 - (22 + 2*m)}\" y=\"{46 + 55*L + 40*dl}\" width=\"{44 + 4*m}\" height=\"{30 + 4*m}\" rx=\"6\" fill=\"#9A8A96\" stroke=\"#5E5A68\" stroke-width=\"2.5\" filter=\"url(#swds)\"/><text x=\"150\" y=\"{68 + 55*L + 40*dl + 2*m}\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">{m} kg</text><line x1=\"210\" y1=\"46\" x2=\"210\" y2=\"{46 + 55*L}\" stroke=\"#631654\" stroke-width=\"3\" marker-start=\"url(#swah)\" marker-end=\"url(#swah)\"/><defs><marker id=\"swah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker></defs><text x=\"222\" y=\"{52 + 27*L}\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">L = {L} m</text><rect x=\"240\" y=\"300\" width=\"170\" height=\"80\" rx=\"12\" fill=\"#F7F1F5\" stroke=\"#EADBE5\" stroke-width=\"2\"/><text x=\"325\" y=\"330\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">extension, drawn</text><text x=\"325\" y=\"356\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">40 times larger</text><text x=\"440\" y=\"50\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Stress = {stress} MPa</text><text x=\"440\" y=\"92\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">Strain = {strain} × 10⁻⁵</text><text x=\"440\" y=\"134\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\">ΔL = {dl:2} mm</text><clipPath id=\"swclip\"><rect x=\"440\" y=\"180\" width=\"290\" height=\"190\"/></clipPath><rect x=\"440\" y=\"180\" width=\"290\" height=\"190\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"440\" y1=\"180\" x2=\"440\" y2=\"370\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"512.5\" y1=\"180\" x2=\"512.5\" y2=\"370\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"585\" y1=\"180\" x2=\"585\" y2=\"370\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"657.5\" y1=\"180\" x2=\"657.5\" y2=\"370\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"730\" y1=\"180\" x2=\"730\" y2=\"370\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"440\" y1=\"370\" x2=\"730\" y2=\"370\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"440\" y1=\"322.5\" x2=\"730\" y2=\"322.5\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"440\" y1=\"275\" x2=\"730\" y2=\"275\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"440\" y1=\"227.5\" x2=\"730\" y2=\"227.5\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"440\" y1=\"180\" x2=\"730\" y2=\"180\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"440\" y1=\"370\" x2=\"730\" y2=\"370\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"440\" y1=\"180\" x2=\"440\" y2=\"370\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"512.5\" y=\"392\">0.5</text><text x=\"585\" y=\"392\">1</text><text x=\"657.5\" y=\"392\">1.5</text><text x=\"420\" y=\"328.5\">25</text><text x=\"420\" y=\"281\">50</text><text x=\"420\" y=\"233.5\">75</text><text x=\"420\" y=\"186\">100</text></g><text x=\"450\" y=\"204\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">F (N)</text><line x1=\"440\" y1=\"370\" x2=\"730\" y2=\"{370 - ((400/L) - (0))*1.9000}\" stroke=\"#CC3054\" stroke-width=\"4\" clip-path=\"url(#swclip)\"/><text x=\"730\" y=\"414\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">ΔL (mm)</text><circle cx=\"{440 + ((dl) - (0))*145.0000}\" cy=\"{370 - ((F) - (0))*1.9000}\" r=\"9\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/></svg>",
+        "solution": {
+          "title": "Young's modulus",
+          "lines": [
+            "Stress = F ÷ A = {F} ÷ (1 × 10⁻⁶) = {stress} × 10⁶ N/m²",
+            "Strain = stress ÷ Y = {stress} × 10⁶ ÷ (2 × 10¹¹) = {strain} × 10⁻⁵",
+            "ΔL = strain × L = {strain} × 10⁻⁵ × {L} m = {dl:2} mm"
+          ],
+          "note": "The strain depends only on the load and the wire. A longer wire stretches more, because every metre of it stretches by the same amount."
+        },
+        "predict": [
+          {
+            "text": "A 4 kilogram load stretches a 1 metre wire by 0.2 millimetre. Hang the same load on a wire twice as long. The extension will…",
+            "set": {
+              "m": 4,
+              "L": 1
+            },
+            "then": {
+              "L": 2
+            },
+            "options": ["double", "stay the same", "halve"],
+            "answer": 0,
+            "explain": "The strain stays the same, so the extension grows in step with the length: 0.4 millimetre."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the wire stretch by 0.5 mm.",
+            "outputs": [
+              {
+                "id": "dl",
+                "equals": 0.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Load times length is 10: for example 10 kilograms on 1 metre, or 5 kilograms on 2 metres."
+          },
+          {
+            "text": "Make the stress 70 MPa.",
+            "outputs": [
+              {
+                "id": "stress",
+                "equals": 70
+              }
+            ],
+            "say": "7 kilograms gives 70 newtons on 1 square millimetre: 70 million newtons per square metre."
+          },
+          {
+            "text": "Stretch a 3 m wire by 0.6 mm.",
+            "inputs": [
+              {
+                "id": "L",
+                "equals": 3
+              }
+            ],
+            "outputs": [
+              {
+                "id": "dl",
+                "equals": 0.6,
+                "tol": 0.001
+              }
+            ],
+            "say": "4 kilograms. The strain is 2 × 10⁻⁴, and 3 metres times that is 0.6 millimetre."
+          }
+        ],
+        "doneText": "You can predict how far a wire stretches!"
+      }
+    },
+    {
+      "label": "Elastic moduli",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each modulus onto what it measures.",
+        "intro": "Each modulus is a stress divided by the strain it causes.",
+        "pairs": [
+          [
+            {
+              "text": "Young's modulus"
+            },
+            {
+              "text": "Stretching or compressing along a length"
+            },
+            "Young's modulus is longitudinal stress divided by longitudinal strain."
+          ],
+          [
+            {
+              "text": "Bulk modulus"
+            },
+            {
+              "text": "Squeezing a volume from all sides"
+            },
+            "Bulk modulus is the pressure divided by the fractional change in volume."
+          ],
+          [
+            {
+              "text": "Shear modulus"
+            },
+            {
+              "text": "Changing the shape by a sideways force"
+            },
+            "Shear modulus, or the modulus of rigidity, is shearing stress divided by shearing strain."
+          ],
+          [
+            {
+              "text": "Poisson's ratio"
+            },
+            {
+              "text": "Sideways strain ÷ lengthwise strain"
+            },
+            "A stretched wire also gets thinner. Poisson's ratio compares the two strains."
+          ],
+          [
+            {
+              "text": "Elastic potential energy"
+            },
+            {
+              "text": "½ × stress × strain × volume"
+            },
+            "A stretched wire stores energy: half the stress times the strain, for every cubic metre."
+          ]
+        ],
+        "doneText": "Every modulus matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The SI unit of stress is…",
+            "options": ["N/m²", "N", "N m", "no unit"],
+            "answer": 0,
+            "explain": "Stress is force per unit area: newtons per square metre, or pascals."
+          },
+          {
+            "q": "Strain has…",
+            "options": ["no unit", "the unit N/m²", "the unit m", "the unit N"],
+            "answer": 0,
+            "explain": "Strain is a length divided by a length, so it has no unit."
+          },
+          {
+            "q": "Two wires of the same material and length are stretched by the same load. Wire A has twice the radius of wire B. The extension of A is…",
+            "options": ["a quarter of B's", "half of B's", "the same as B's", "twice B's"],
+            "answer": 0,
+            "explain": "Twice the radius gives four times the area, so a quarter of the stress and a quarter of the extension."
+          },
+          {
+            "q": "Which material is the most elastic in the physics sense?",
+            "options": ["steel", "rubber", "clay", "chewing gum"],
+            "answer": 0,
+            "explain": "Steel has a far larger Young's modulus: it needs a much bigger stress for the same strain."
+          },
+          {
+            "type": "truefalse",
+            "q": "A material that is stretched beyond its elastic limit always returns to its original length.",
+            "answer": false,
+            "explain": "Beyond the elastic limit, a permanent stretch, the permanent set, remains."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Steel is used to make the cables of cranes and bridges.",
+            "reason": "Steel has a high Young's modulus and a high breaking stress.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. Steel stretches very little and can carry large loads safely."
+          },
+          {
+            "q": "The bulk modulus of a gas compared with a solid is…",
+            "options": ["much smaller", "much larger", "the same", "zero"],
+            "answer": 0,
+            "explain": "Gases are easy to squeeze, so their bulk modulus is much smaller than that of solids."
+          }
+        ]
+      }
+    }
+  ]
+}

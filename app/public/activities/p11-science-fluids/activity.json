@@ -1,0 +1,300 @@
+{
+  "id": "p11-science-fluids",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Mechanical properties of fluids",
+  "icon": "💧",
+  "topic": "Pressure in a liquid, Pascal's law, streamline flow, Bernoulli's principle, viscosity, surface tension",
+  "concept": "science.physics.mechanical-properties-fluids",
+  "doneText": "Chapter complete! You can explain how liquids push, flow and pull.",
+  "steps": [
+    {
+      "label": "Pressure at depth",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the depth and the liquid. Watch the pressure grow as you go down.",
+        "intro": "Below the surface, pressure grows by ρ g h. Here g = 10 metres per second squared, and the air above the tank adds about 100 kilopascals.",
+        "sliders": [
+          {
+            "id": "h",
+            "label": "Depth, h",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": "m"
+          },
+          {
+            "id": "rho",
+            "label": "Density of the liquid, ρ",
+            "min": 800,
+            "max": 1300,
+            "step": 100,
+            "value": 1000,
+            "unit": "kg/m³"
+          }
+        ],
+        "formulas": {
+          "pg": "rho * 10 * h / 1000",
+          "pt": "100 + rho * 10 * h / 1000"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"fpgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"fpmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"fpsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"fpds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><defs><marker id=\"fpah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker><linearGradient id=\"fpwa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8FD0EC\"/><stop offset=\"1\" stop-color=\"#2F86B8\"/></linearGradient><linearGradient id=\"fpoi\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F9D27A\"/><stop offset=\"1\" stop-color=\"#D9921E\"/></linearGradient></defs><rect x=\"60\" y=\"60\" width=\"330\" height=\"330\" fill=\"url(#fpoi)\"/><rect x=\"60\" y=\"60\" width=\"330\" height=\"330\" fill=\"url(#fpwa)\" opacity=\"{min(1, max(0, (rho - 800) / 200))}\"/><rect x=\"56\" y=\"40\" width=\"338\" height=\"354\" rx=\"6\" fill=\"none\" stroke=\"#5E5A68\" stroke-width=\"5\"/><g stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\".55\"><line x1=\"60\" y1=\"92\" x2=\"76\" y2=\"92\"/><line x1=\"60\" y1=\"124\" x2=\"76\" y2=\"124\"/><line x1=\"60\" y1=\"156\" x2=\"76\" y2=\"156\"/><line x1=\"60\" y1=\"188\" x2=\"76\" y2=\"188\"/><line x1=\"60\" y1=\"220\" x2=\"76\" y2=\"220\"/><line x1=\"60\" y1=\"252\" x2=\"76\" y2=\"252\"/><line x1=\"60\" y1=\"284\" x2=\"76\" y2=\"284\"/><line x1=\"60\" y1=\"316\" x2=\"76\" y2=\"316\"/><line x1=\"60\" y1=\"348\" x2=\"76\" y2=\"348\"/><line x1=\"60\" y1=\"380\" x2=\"76\" y2=\"380\"/></g><g font-size=\"15\" font-weight=\"700\" fill=\"#FFFFFF\"><text x=\"82\" y=\"129\">2 m</text><text x=\"82\" y=\"193\">4 m</text><text x=\"82\" y=\"257\">6 m</text><text x=\"82\" y=\"321\">8 m</text><text x=\"82\" y=\"385\">10 m</text></g><line x1=\"230\" y1=\"60\" x2=\"230\" y2=\"{60 + 32*h}\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/><g stroke=\"#CC3054\" stroke-width=\"6\" marker-end=\"url(#fpah)\"><line x1=\"{230 - 20 - pg*0.5}\" y1=\"{60 + 32*h}\" x2=\"216\" y2=\"{60 + 32*h}\"/><line x1=\"{230 + 20 + pg*0.5}\" y1=\"{60 + 32*h}\" x2=\"244\" y2=\"{60 + 32*h}\"/><line x1=\"230\" y1=\"{60 + 32*h - 20 - pg*0.5}\" x2=\"230\" y2=\"{60 + 32*h - 14}\"/><line x1=\"230\" y1=\"{60 + 32*h + 20 + pg*0.5}\" x2=\"230\" y2=\"{60 + 32*h + 14}\"/></g><circle cx=\"230\" cy=\"{60 + 32*h}\" r=\"10\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"225\" y=\"30\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">air: about 100 kPa</text><text x=\"430\" y=\"80\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">Depth h = {h} m</text><text x=\"430\" y=\"126\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">ρ = {rho} kg/m³</text><text x=\"430\" y=\"172\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Gauge pressure = {pg:0} kPa</text><text x=\"430\" y=\"218\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">Total pressure = {pt:0} kPa</text><rect x=\"430\" y=\"300\" width=\"300\" height=\"34\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"430\" y=\"300\" width=\"{pt*1.3}\" height=\"34\" rx=\"8\" fill=\"#CC3054\" opacity=\".85\"/><rect x=\"430\" y=\"300\" width=\"130\" height=\"34\" rx=\"8\" fill=\"#9A8A96\"/><text x=\"430\" y=\"360\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">grey: air pressure · red: from the liquid</text></svg>",
+        "solution": {
+          "title": "Pressure in a liquid",
+          "lines": [
+            "Gauge pressure = ρ g h = {rho} × 10 × {h} = {pg*1000:0} Pa = {pg:0} kPa",
+            "Total pressure = air pressure + ρ g h = 100 + {pg:0} = {pt:0} kPa"
+          ],
+          "note": "At one depth the pressure is the same in every direction, and it does not depend on the shape of the tank."
+        },
+        "predict": [
+          {
+            "text": "At 3 metres under water the gauge pressure is 30 kilopascals. Go down to 6 metres. The gauge pressure will…",
+            "set": {
+              "h": 3,
+              "rho": 1000
+            },
+            "then": {
+              "h": 6
+            },
+            "options": ["double", "stay the same", "grow four times"],
+            "answer": 0,
+            "explain": "Gauge pressure is ρ g h, so twice the depth gives twice the pressure: 60 kilopascals."
+          }
+        ],
+        "goals": [
+          {
+            "text": "In water, find the depth where the gauge pressure is 50 kPa.",
+            "inputs": [
+              {
+                "id": "rho",
+                "equals": 1000
+              }
+            ],
+            "outputs": [
+              {
+                "id": "pg",
+                "equals": 50,
+                "tol": 0.01
+              }
+            ],
+            "say": "5 metres. 1000 times 10 times 5 is 50,000 pascals."
+          },
+          {
+            "text": "Make the total pressure 200 kPa, twice the air pressure.",
+            "outputs": [
+              {
+                "id": "pt",
+                "equals": 200,
+                "tol": 0.01
+              }
+            ],
+            "say": "10 metres of water adds another 100 kilopascals."
+          },
+          {
+            "text": "In oil of density 800 kg/m³, make the gauge pressure 48 kPa.",
+            "inputs": [
+              {
+                "id": "rho",
+                "equals": 800
+              }
+            ],
+            "outputs": [
+              {
+                "id": "pg",
+                "equals": 48,
+                "tol": 0.01
+              }
+            ],
+            "say": "6 metres. Oil is lighter, so you must go deeper for the same pressure."
+          }
+        ],
+        "doneText": "You can find the pressure at any depth!"
+      }
+    },
+    {
+      "label": "Which idea explains it?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each example onto the idea that explains it.",
+        "intro": "Pascal's law, Bernoulli's principle, viscosity and surface tension explain many things we see every day.",
+        "bins": [
+          {
+            "id": "pascal",
+            "label": "Pascal's law"
+          },
+          {
+            "id": "bern",
+            "label": "Bernoulli's principle"
+          },
+          {
+            "id": "st",
+            "label": "Surface tension"
+          },
+          {
+            "id": "visc",
+            "label": "Viscosity"
+          }
+        ],
+        "items": [
+          {
+            "text": "A hydraulic lift raises a car",
+            "bin": "pascal",
+            "say": "A small push on a small piston is passed on to a large piston, which gives a large force."
+          },
+          {
+            "text": "Hydraulic brakes stop all four wheels",
+            "bin": "pascal",
+            "say": "The pressure from the pedal reaches every brake equally."
+          },
+          {
+            "text": "An aeroplane wing gets lift",
+            "bin": "bern",
+            "say": "Air flows faster over the curved top, so the pressure there is lower."
+          },
+          {
+            "text": "A strong wind lifts a tin roof",
+            "bin": "bern",
+            "say": "Fast wind over the roof lowers the pressure above it."
+          },
+          {
+            "text": "Water rises in a thin glass tube",
+            "bin": "st",
+            "say": "Surface tension pulls water up a narrow tube: capillary rise."
+          },
+          {
+            "text": "Small raindrops are nearly round",
+            "bin": "st",
+            "say": "Surface tension pulls a drop into the shape with the least surface."
+          },
+          {
+            "text": "Honey flows more slowly than water",
+            "bin": "visc",
+            "say": "Honey is far more viscous: its layers drag on each other more."
+          },
+          {
+            "text": "A steel ball falling through oil reaches a steady speed",
+            "bin": "visc",
+            "say": "The viscous drag grows until it balances the weight: terminal velocity."
+          }
+        ],
+        "doneText": "You know which idea is at work!"
+      }
+    },
+    {
+      "label": "Flowing fluids",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its meaning.",
+        "intro": "A fluid can flow, so it pushes on every surface it touches and speeds up where its path narrows.",
+        "pairs": [
+          [
+            {
+              "text": "Pascal's law"
+            },
+            {
+              "text": "Pressure on an enclosed fluid reaches every part equally"
+            },
+            "In a closed fluid, pressure applied at one place is passed on undiminished to every part."
+          ],
+          [
+            {
+              "text": "Equation of continuity"
+            },
+            {
+              "text": "Area × speed stays the same along a pipe"
+            },
+            "Where a pipe narrows, the water speeds up, because the area times the speed stays the same."
+          ],
+          [
+            {
+              "text": "Bernoulli's principle"
+            },
+            {
+              "text": "Faster flow, lower pressure"
+            },
+            "Along a streamline, the pressure plus the kinetic and potential energy per volume stays the same."
+          ],
+          [
+            {
+              "text": "Streamline flow"
+            },
+            {
+              "text": "Each particle follows the path of the one before it"
+            },
+            "In steady streamline flow, the velocity at each point does not change with time."
+          ],
+          [
+            {
+              "text": "Terminal velocity"
+            },
+            {
+              "text": "The steady speed when drag balances weight"
+            },
+            "A falling body stops speeding up when the forces on it balance."
+          ]
+        ],
+        "doneText": "Fluid ideas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The pressure 20 m below the surface of a lake, due to the water alone, is about (g = 10 m/s²)…",
+            "options": ["2 × 10⁵ Pa", "2 × 10⁴ Pa", "2 × 10³ Pa", "20 Pa"],
+            "answer": 0,
+            "explain": "ρ g h = 1000 × 10 × 20 = 200,000 pascals."
+          },
+          {
+            "q": "In a hydraulic lift, the small piston has an area of 10 cm² and the large one 1000 cm². A force of 100 N on the small piston can lift…",
+            "options": ["10,000 N", "1000 N", "100 N", "1 N"],
+            "answer": 0,
+            "explain": "The pressure is the same, so the force grows with the area: 100 times 100 is 10,000 newtons."
+          },
+          {
+            "q": "Water flows through a pipe that narrows to half its area. Its speed…",
+            "options": ["doubles", "halves", "stays the same", "becomes four times"],
+            "answer": 0,
+            "explain": "By the equation of continuity, A v stays the same, so half the area means twice the speed."
+          },
+          {
+            "q": "Which liquid has the highest viscosity?",
+            "options": ["honey", "water", "petrol", "milk"],
+            "answer": 0,
+            "explain": "Honey flows the slowest: it is the most viscous."
+          },
+          {
+            "type": "truefalse",
+            "q": "The pressure at the bottom of a tank depends on the shape of the tank.",
+            "answer": false,
+            "explain": "It depends only on the depth, the density and g. This is called the hydrostatic paradox."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Detergents help water wash out greasy dirt.",
+            "reason": "Detergents lower the surface tension of water.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. Water with detergent wets the cloth and surrounds the grease more easily."
+          },
+          {
+            "q": "As a small sphere falls through oil at its terminal velocity, its acceleration is…",
+            "options": ["zero", "g", "increasing", "negative"],
+            "answer": 0,
+            "explain": "At terminal velocity the forces balance, so the speed stays constant and the acceleration is zero."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "p11-science-waves",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Waves",
+  "icon": "🌊",
+  "topic": "Transverse and longitudinal waves, wavelength, frequency and speed, the speed of a wave on a string and of sound, reflection, standing waves and normal modes, beats",
+  "concept": "science.physics.waves",
+  "doneText": "Chapter complete! You can tune a string and explain the sound it makes.",
+  "steps": [
+    {
+      "label": "Standing waves on a string",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the tension in the string and the number of loops. Watch the frequency of the standing wave.",
+        "intro": "A wave on a string moves at v = √(T ÷ μ). A string fixed at both ends vibrates in loops, with frequency f = n v ÷ 2L.",
+        "sliders": [
+          {
+            "id": "Tn",
+            "label": "Tension, T",
+            "min": 25,
+            "max": 400,
+            "step": 25,
+            "value": 25,
+            "unit": "N"
+          },
+          {
+            "id": "n",
+            "label": "Number of loops, n",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "v": "sqrt(Tn / 0.01)",
+          "f": "n * sqrt(Tn / 0.01) / 2",
+          "lam": "2 / n"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"wvgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"wvmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"wvsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"wvds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"40\" y=\"130\" width=\"40\" height=\"160\" rx=\"6\" fill=\"url(#wvmt)\" stroke=\"#5E5A68\" stroke-width=\"2.5\" filter=\"url(#wvds)\"/><rect x=\"680\" y=\"130\" width=\"40\" height=\"160\" rx=\"6\" fill=\"url(#wvmt)\" stroke=\"#5E5A68\" stroke-width=\"2.5\" filter=\"url(#wvds)\"/><line x1=\"80\" y1=\"210\" x2=\"680\" y2=\"210\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><path d=\"M{80 + 0*600/n} 210 Q{80 + 0.5*600/n} 90 {80 + 1*600/n} 210\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"6\"  stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1 + 1))}\"/><path d=\"M{80 + 0*600/n} 210 Q{80 + 0.5*600/n} 330 {80 + 1*600/n} 210\" fill=\"none\" stroke=\"#E7A2B4\" stroke-width=\"4\" stroke-dasharray=\"9 7\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1 + 1))}\"/><path d=\"M{80 + 1*600/n} 210 Q{80 + 1.5*600/n} 90 {80 + 2*600/n} 210\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"6\"  stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 2 + 1))}\"/><path d=\"M{80 + 1*600/n} 210 Q{80 + 1.5*600/n} 330 {80 + 2*600/n} 210\" fill=\"none\" stroke=\"#E7A2B4\" stroke-width=\"4\" stroke-dasharray=\"9 7\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 2 + 1))}\"/><path d=\"M{80 + 2*600/n} 210 Q{80 + 2.5*600/n} 90 {80 + 3*600/n} 210\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"6\"  stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 3 + 1))}\"/><path d=\"M{80 + 2*600/n} 210 Q{80 + 2.5*600/n} 330 {80 + 3*600/n} 210\" fill=\"none\" stroke=\"#E7A2B4\" stroke-width=\"4\" stroke-dasharray=\"9 7\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 3 + 1))}\"/><path d=\"M{80 + 3*600/n} 210 Q{80 + 3.5*600/n} 90 {80 + 4*600/n} 210\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"6\"  stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 4 + 1))}\"/><path d=\"M{80 + 3*600/n} 210 Q{80 + 3.5*600/n} 330 {80 + 4*600/n} 210\" fill=\"none\" stroke=\"#E7A2B4\" stroke-width=\"4\" stroke-dasharray=\"9 7\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 4 + 1))}\"/><path d=\"M{80 + 4*600/n} 210 Q{80 + 4.5*600/n} 90 {80 + 5*600/n} 210\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"6\"  stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 5 + 1))}\"/><path d=\"M{80 + 4*600/n} 210 Q{80 + 4.5*600/n} 330 {80 + 5*600/n} 210\" fill=\"none\" stroke=\"#E7A2B4\" stroke-width=\"4\" stroke-dasharray=\"9 7\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 5 + 1))}\"/><circle cx=\"{80 + 0*600/n}\" cy=\"210\" r=\"8\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"3\" opacity=\"{min(1, max(0, n - 0 + 1))}\"/><circle cx=\"{80 + 1*600/n}\" cy=\"210\" r=\"8\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"3\" opacity=\"{min(1, max(0, n - 1 + 1))}\"/><circle cx=\"{80 + 2*600/n}\" cy=\"210\" r=\"8\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"3\" opacity=\"{min(1, max(0, n - 2 + 1))}\"/><circle cx=\"{80 + 3*600/n}\" cy=\"210\" r=\"8\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"3\" opacity=\"{min(1, max(0, n - 3 + 1))}\"/><circle cx=\"{80 + 4*600/n}\" cy=\"210\" r=\"8\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"3\" opacity=\"{min(1, max(0, n - 4 + 1))}\"/><circle cx=\"{80 + 5*600/n}\" cy=\"210\" r=\"8\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"3\" opacity=\"{min(1, max(0, n - 5 + 1))}\"/><text x=\"380\" y=\"40\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">string 1 m long · 0.01 kg per metre · white dots are nodes</text><text x=\"80\" y=\"372\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">v = {v:0} m/s</text><text x=\"270\" y=\"372\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">f = {f:0} Hz</text><text x=\"450\" y=\"372\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">λ = {lam:2} m</text><text x=\"610\" y=\"372\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\">loops: {n}</text></svg>",
+        "solution": {
+          "title": "Normal modes of a string",
+          "lines": [
+            "v = √(T ÷ μ) = √({Tn} ÷ 0.01) = {v:0} m/s",
+            "λ = 2L ÷ n = 2 ÷ {n} = {lam:2} m",
+            "f = v ÷ λ = {v:0} ÷ {lam:2} = {f:0} Hz"
+          ],
+          "note": "With one loop the string plays its fundamental. With n loops it plays the n-th harmonic, n times the fundamental frequency."
+        },
+        "predict": [
+          {
+            "text": "With 100 newtons of tension, one loop vibrates at 50 hertz. Make the tension four times as large. The frequency will…",
+            "set": {
+              "Tn": 100,
+              "n": 1
+            },
+            "then": {
+              "Tn": 400
+            },
+            "options": ["double", "become four times", "stay the same"],
+            "answer": 0,
+            "explain": "The wave speed grows as the square root of the tension: √4 = 2, so 100 hertz."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the string vibrate at 150 Hz.",
+            "outputs": [
+              {
+                "id": "f",
+                "equals": 150,
+                "tol": 0.01
+              }
+            ],
+            "say": "For example 3 loops at 100 newtons, or 2 loops at 225 newtons."
+          },
+          {
+            "text": "With one loop, make the fundamental 100 Hz.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 1
+              }
+            ],
+            "outputs": [
+              {
+                "id": "f",
+                "equals": 100,
+                "tol": 0.01
+              }
+            ],
+            "say": "400 newtons. The wave moves at 200 metres per second."
+          },
+          {
+            "text": "Make 4 loops at 100 Hz.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 4
+              }
+            ],
+            "outputs": [
+              {
+                "id": "f",
+                "equals": 100,
+                "tol": 0.01
+              }
+            ],
+            "say": "Only 25 newtons. More loops at a lower speed give the same frequency."
+          }
+        ],
+        "doneText": "You can tune a string!"
+      }
+    },
+    {
+      "label": "Transverse or longitudinal?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each wave into the right group.",
+        "intro": "In a transverse wave the particles move across the direction of the wave. In a longitudinal wave they move back and forth along it.",
+        "bins": [
+          {
+            "id": "tr",
+            "label": "Transverse"
+          },
+          {
+            "id": "lo",
+            "label": "Longitudinal"
+          }
+        ],
+        "items": [
+          {
+            "text": "A wave on a plucked guitar string",
+            "bin": "tr",
+            "say": "The string moves up and down while the wave runs along it."
+          },
+          {
+            "text": "A slinky shaken from side to side",
+            "bin": "tr",
+            "say": "The coils move sideways, across the direction of the wave."
+          },
+          {
+            "text": "S waves from an earthquake",
+            "bin": "tr",
+            "say": "S waves are transverse, and they cannot pass through liquids."
+          },
+          {
+            "text": "Waves along a rope tied to a wall and flicked",
+            "bin": "tr",
+            "say": "The rope moves up and down as the pulse travels along it."
+          },
+          {
+            "text": "Sound travelling through air",
+            "bin": "lo",
+            "say": "Air is squeezed and stretched along the direction of travel: compressions and rarefactions."
+          },
+          {
+            "text": "Sound travelling through water",
+            "bin": "lo",
+            "say": "Sound in water is also longitudinal."
+          },
+          {
+            "text": "A slinky pushed and pulled along its length",
+            "bin": "lo",
+            "say": "The coils bunch up and spread out along the wave."
+          },
+          {
+            "text": "P waves from an earthquake",
+            "bin": "lo",
+            "say": "P waves are longitudinal, and they arrive first."
+          }
+        ],
+        "doneText": "Transverse and longitudinal sorted!"
+      }
+    },
+    {
+      "label": "Wave words",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "For every wave, speed equals frequency times wavelength: v = f λ.",
+        "pairs": [
+          [
+            {
+              "text": "Node"
+            },
+            {
+              "text": "A point of a standing wave that never moves"
+            },
+            "At a node the two waves always cancel."
+          ],
+          [
+            {
+              "text": "Antinode"
+            },
+            {
+              "text": "A point of a standing wave that vibrates the most"
+            },
+            "Antinodes lie halfway between nodes."
+          ],
+          [
+            {
+              "text": "Beats"
+            },
+            {
+              "text": "Loud and soft swells, f₁ − f₂ times a second"
+            },
+            "Two tuning forks of 256 and 260 hertz give 4 beats a second."
+          ],
+          [
+            {
+              "text": "Speed of sound in air"
+            },
+            {
+              "text": "About 343 m/s at 20 °C"
+            },
+            "Sound in air at room temperature travels about 343 metres every second."
+          ],
+          [
+            {
+              "text": "Fundamental of a string"
+            },
+            {
+              "text": "f = v ÷ 2L"
+            },
+            "The lowest note of a string fixed at both ends has a wavelength of twice its length."
+          ]
+        ],
+        "doneText": "Wave words matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A wave has a frequency of 500 Hz and a wavelength of 0.68 m. Its speed is…",
+            "options": ["340 m/s", "735 m/s", "500 m/s", "0.68 m/s"],
+            "answer": 0,
+            "explain": "v = f λ = 500 × 0.68 = 340 metres per second."
+          },
+          {
+            "q": "The distance between two neighbouring nodes of a standing wave is…",
+            "options": ["λ ÷ 2", "λ", "λ ÷ 4", "2λ"],
+            "answer": 0,
+            "explain": "Nodes are half a wavelength apart."
+          },
+          {
+            "q": "Sound cannot travel through…",
+            "options": ["a vacuum", "water", "steel", "air"],
+            "answer": 0,
+            "explain": "Sound is a mechanical wave: it needs a medium to travel."
+          },
+          {
+            "q": "Two tuning forks of 384 Hz and 380 Hz are sounded together. The number of beats each second is…",
+            "options": ["4", "764", "2", "382"],
+            "answer": 0,
+            "explain": "The beat frequency is the difference: 384 − 380 = 4 hertz."
+          },
+          {
+            "type": "truefalse",
+            "q": "Sound travels faster in steel than in air.",
+            "answer": true,
+            "explain": "Steel is far stiffer than air, so sound moves through it about 15 times faster."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Tightening a sitar string raises its pitch.",
+            "reason": "The speed of a wave on a string grows with the tension.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. A faster wave on the same length gives a higher frequency."
+          },
+          {
+            "q": "Doubling the frequency of a sound wave in air makes its wavelength…",
+            "options": ["half", "double", "the same", "four times"],
+            "answer": 0,
+            "explain": "The speed in air stays the same, so v = f λ means the wavelength halves."
+          }
+        ]
+      }
+    }
+  ]
+}
