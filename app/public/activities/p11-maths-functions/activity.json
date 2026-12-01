@@ -1,0 +1,296 @@
+{
+  "id": "p11-maths-functions",
+  "level": "inter-1",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Relations and functions",
+  "icon": "📈",
+  "topic": "Ordered pairs, Cartesian product, relations, functions, domain and range, real functions and their graphs: identity, constant, polynomial, modulus, signum and greatest integer functions",
+  "concept": "maths.functions.relations-functions",
+  "doneText": "Chapter complete! You can move and stretch a graph.",
+  "steps": [
+    {
+      "label": "Shift the modulus graph",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change a, h and k. Watch the V-shaped graph stretch, flip and move.",
+        "intro": "The modulus function f(x) = |x| makes a V. In f(x) = a|x − h| + k, the vertex moves to (h, k) and a stretches or flips the V.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "Stretch, a",
+            "min": -2,
+            "max": 2,
+            "step": 0.5,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "h",
+            "label": "Shift right, h",
+            "min": -3,
+            "max": 3,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          },
+          {
+            "id": "k",
+            "label": "Shift up, k",
+            "min": -3,
+            "max": 3,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "f0": "a * abs(0 - h) + k"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"fngl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"fnmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"fnsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"fnds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><clipPath id=\"fgclip\"><rect x=\"60\" y=\"30\" width=\"360\" height=\"360\"/></clipPath><rect x=\"60\" y=\"30\" width=\"360\" height=\"360\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"60\" y1=\"30\" x2=\"60\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"96\" y1=\"30\" x2=\"96\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"132\" y1=\"30\" x2=\"132\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"168\" y1=\"30\" x2=\"168\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"204\" y1=\"30\" x2=\"204\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"240\" y1=\"30\" x2=\"240\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"276\" y1=\"30\" x2=\"276\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"312\" y1=\"30\" x2=\"312\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"348\" y1=\"30\" x2=\"348\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"384\" y1=\"30\" x2=\"384\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"420\" y1=\"30\" x2=\"420\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"390\" x2=\"420\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"354\" x2=\"420\" y2=\"354\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"318\" x2=\"420\" y2=\"318\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"282\" x2=\"420\" y2=\"282\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"246\" x2=\"420\" y2=\"246\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"210\" x2=\"420\" y2=\"210\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"174\" x2=\"420\" y2=\"174\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"138\" x2=\"420\" y2=\"138\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"102\" x2=\"420\" y2=\"102\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"66\" x2=\"420\" y2=\"66\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"30\" x2=\"420\" y2=\"30\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"210\" x2=\"420\" y2=\"210\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"30\" x2=\"240\" y2=\"390\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"96\" y=\"232\">-4</text><text x=\"132\" y=\"232\">-3</text><text x=\"168\" y=\"232\">-2</text><text x=\"204\" y=\"232\">-1</text><text x=\"240\" y=\"232\">0</text><text x=\"276\" y=\"232\">1</text><text x=\"312\" y=\"232\">2</text><text x=\"348\" y=\"232\">3</text><text x=\"384\" y=\"232\">4</text><text x=\"220\" y=\"396\">-5</text><text x=\"220\" y=\"360\">-4</text><text x=\"220\" y=\"324\">-3</text><text x=\"220\" y=\"288\">-2</text><text x=\"220\" y=\"252\">-1</text><text x=\"220\" y=\"180\">1</text><text x=\"220\" y=\"144\">2</text><text x=\"220\" y=\"108\">3</text><text x=\"220\" y=\"72\">4</text><text x=\"220\" y=\"36\">5</text></g><text x=\"416\" y=\"234\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">x</text><text x=\"250\" y=\"54\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">y</text><path d=\"M60,{390 - ((a*abs(-5 - h) + k) - (-5))*36.0000} L78,{390 - ((a*abs(-4.5 - h) + k) - (-5))*36.0000} L96,{390 - ((a*abs(-4 - h) + k) - (-5))*36.0000} L114,{390 - ((a*abs(-3.5 - h) + k) - (-5))*36.0000} L132,{390 - ((a*abs(-3 - h) + k) - (-5))*36.0000} L150,{390 - ((a*abs(-2.5 - h) + k) - (-5))*36.0000} L168,{390 - ((a*abs(-2 - h) + k) - (-5))*36.0000} L186,{390 - ((a*abs(-1.5 - h) + k) - (-5))*36.0000} L204,{390 - ((a*abs(-1 - h) + k) - (-5))*36.0000} L222,{390 - ((a*abs(-0.5 - h) + k) - (-5))*36.0000} L240,{390 - ((a*abs(0 - h) + k) - (-5))*36.0000} L258,{390 - ((a*abs(0.5 - h) + k) - (-5))*36.0000} L276,{390 - ((a*abs(1 - h) + k) - (-5))*36.0000} L294,{390 - ((a*abs(1.5 - h) + k) - (-5))*36.0000} L312,{390 - ((a*abs(2 - h) + k) - (-5))*36.0000} L330,{390 - ((a*abs(2.5 - h) + k) - (-5))*36.0000} L348,{390 - ((a*abs(3 - h) + k) - (-5))*36.0000} L366,{390 - ((a*abs(3.5 - h) + k) - (-5))*36.0000} L384,{390 - ((a*abs(4 - h) + k) - (-5))*36.0000} L402,{390 - ((a*abs(4.5 - h) + k) - (-5))*36.0000} L420,{390 - ((a*abs(5 - h) + k) - (-5))*36.0000}\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"6\" stroke-linejoin=\"round\" clip-path=\"url(#fgclip)\"/><circle cx=\"{60 + ((h) - (-5))*36.0000}\" cy=\"{390 - ((k) - (-5))*36.0000}\" r=\"10\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"240\" cy=\"{390 - ((f0) - (-5))*36.0000}\" r=\"8\" fill=\"#2FA86A\" stroke=\"#FFFFFF\" stroke-width=\"3\" opacity=\"{min(1, max(0, 6 - abs(f0)))}\"/><text x=\"450\" y=\"60\" font-size=\"28\" font-weight=\"800\" fill=\"#3D0E37\">f(x) = a|x − h| + k</text><text x=\"450\" y=\"112\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">a = {a}, h = {h}, k = {k}</text><text x=\"450\" y=\"156\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">Vertex ({h}, {k})</text><text x=\"450\" y=\"200\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\">f(0) = {f0}</text><g opacity=\"{min(1, max(0, 2*a))}\"><text x=\"450\" y=\"260\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Range: y ≥ {k}</text></g><g opacity=\"{min(1, max(0, -2*a))}\"><text x=\"450\" y=\"260\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Range: y ≤ {k}</text></g><g opacity=\"{max(0, 1 - abs(a - 0))}\"><text x=\"450\" y=\"260\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Range: only y = {k}</text></g><text x=\"450\" y=\"304\" font-size=\"20\" font-weight=\"700\" fill=\"#6E6170\">Domain: all real numbers</text></svg>",
+        "solution": {
+          "title": "Graph of a modulus function",
+          "lines": ["f(x) = {a}|x − {h}| + {k}", "Vertex ({h}, {k}), f(0) = {f0}"],
+          "note": "h moves the graph sideways, k moves it up or down, and a negative a turns the V upside down."
+        },
+        "predict": [
+          {
+            "text": "f(x) = |x| is a V with its vertex at the origin. Change a from 1 to 2. The V will become…",
+            "set": {
+              "a": 1,
+              "h": 0,
+              "k": 0
+            },
+            "then": {
+              "a": 2
+            },
+            "options": ["narrower", "wider", "upside down"],
+            "answer": 0,
+            "explain": "Every y value doubles, so the arms rise twice as fast."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Move the vertex to (2, −1).",
+            "inputs": [
+              {
+                "id": "h",
+                "equals": 2
+              },
+              {
+                "id": "k",
+                "equals": -1
+              }
+            ],
+            "say": "f(x) = a|x − 2| − 1."
+          },
+          {
+            "text": "Make the V open downwards with its vertex at (−1, 3) and a = −1.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": -1
+              },
+              {
+                "id": "h",
+                "equals": -1
+              },
+              {
+                "id": "k",
+                "equals": 3
+              }
+            ],
+            "say": "f(x) = −|x + 1| + 3. Its range is y ≤ 3."
+          },
+          {
+            "text": "Make f(0) = 5.",
+            "outputs": [
+              {
+                "id": "f0",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "say": "a times the distance from 0 to h, plus k, gives 5."
+          }
+        ],
+        "doneText": "You can move and stretch a graph!"
+      }
+    },
+    {
+      "label": "Function or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each relation into the right group.",
+        "intro": "A relation is a function when every element of the domain has exactly one image.",
+        "bins": [
+          {
+            "id": "fn",
+            "label": "Function"
+          },
+          {
+            "id": "no",
+            "label": "Not a function"
+          }
+        ],
+        "items": [
+          {
+            "text": "{(1, 2), (2, 3), (3, 4)}",
+            "bin": "fn",
+            "say": "Each first element appears once."
+          },
+          {
+            "text": "{(1, 5), (2, 5), (3, 5)}",
+            "bin": "fn",
+            "say": "Different inputs may share an image: this is a constant function."
+          },
+          {
+            "text": "Each student → their roll number",
+            "bin": "fn",
+            "say": "Every student has exactly one roll number."
+          },
+          {
+            "text": "f(x) = x², x ∈ ℝ",
+            "bin": "fn",
+            "say": "Each x gives one square."
+          },
+          {
+            "text": "{(1, 2), (1, 3), (2, 4)}",
+            "bin": "no",
+            "say": "1 has two images, 2 and 3."
+          },
+          {
+            "text": "Each number → its square roots",
+            "bin": "no",
+            "say": "4 has two square roots, 2 and −2."
+          },
+          {
+            "text": "{(x, y) : x = y²}",
+            "bin": "no",
+            "say": "x = 4 pairs with both y = 2 and y = −2."
+          },
+          {
+            "text": "Each mother → her children",
+            "bin": "no",
+            "say": "A mother may have more than one child."
+          }
+        ],
+        "doneText": "Functions sorted!"
+      }
+    },
+    {
+      "label": "Ranges",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each real function onto its range.",
+        "intro": "The range is the set of all values a function can take.",
+        "pairs": [
+          [
+            {
+              "text": "f(x) = x² + 1"
+            },
+            {
+              "text": "[1, ∞)"
+            },
+            "x² is never negative, so x² + 1 is at least 1."
+          ],
+          [
+            {
+              "text": "f(x) = |x| − 2"
+            },
+            {
+              "text": "[−2, ∞)"
+            },
+            "|x| is at least 0, so |x| − 2 is at least −2."
+          ],
+          [
+            {
+              "text": "Signum function"
+            },
+            {
+              "text": "{−1, 0, 1}"
+            },
+            "It gives −1 for negatives, 0 at 0 and 1 for positives."
+          ],
+          [
+            {
+              "text": "Greatest integer, [x]"
+            },
+            {
+              "text": "The integers, ℤ"
+            },
+            "[x] is the largest integer not more than x."
+          ],
+          [
+            {
+              "text": "f(x) = 5"
+            },
+            {
+              "text": "{5}"
+            },
+            "A constant function has one value."
+          ]
+        ],
+        "doneText": "Ranges matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "If A = {1, 2} and B = {3, 4, 5}, the number of elements in A × B is…",
+            "options": ["6", "5", "8", "9"],
+            "answer": 0,
+            "explain": "n(A × B) = n(A) × n(B) = 2 × 3."
+          },
+          {
+            "q": "The domain of f(x) = 1 ÷ (x − 2) is…",
+            "options": ["all real numbers except 2", "all real numbers", "x > 2", "x ≥ 2"],
+            "answer": 0,
+            "explain": "At x = 2 we would divide by zero."
+          },
+          {
+            "q": "[−2.5], the greatest integer function at −2.5, is…",
+            "options": ["−3", "−2", "−2.5", "2"],
+            "answer": 0,
+            "explain": "−3 is the largest integer that is not more than −2.5."
+          },
+          {
+            "q": "If f(x) = 2x + 3, then f(4) is…",
+            "options": ["11", "8", "14", "9"],
+            "answer": 0,
+            "explain": "2 × 4 + 3 = 11."
+          },
+          {
+            "type": "truefalse",
+            "q": "Every function is a relation.",
+            "answer": true,
+            "explain": "A function is a special relation in which each input has exactly one image."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The range of f(x) = |x| is [0, ∞).",
+            "reason": "The modulus of a number is never negative.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it. Every non-negative number is |x| for some x."
+          },
+          {
+            "q": "How many relations are there from a set with 2 elements to a set with 3 elements?",
+            "options": ["64", "6", "8", "9"],
+            "answer": 0,
+            "explain": "A × B has 6 pairs, and each relation is a subset of it: 2⁶ = 64."
+          }
+        ]
+      }
+    }
+  ]
+}

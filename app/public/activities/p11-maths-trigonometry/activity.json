@@ -1,0 +1,294 @@
+{
+  "id": "p11-maths-trigonometry",
+  "level": "inter-1",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Trigonometric functions",
+  "icon": "📐",
+  "topic": "Angles in degrees and radians, trigonometric functions of any angle, signs in the four quadrants, graphs, sum and difference formulas, multiple angles",
+  "concept": "maths.trigonometry.functions",
+  "doneText": "Chapter complete! You can read a sine wave.",
+  "steps": [
+    {
+      "label": "Sine wave",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change A, B and the angle. Watch the wave and the point on it.",
+        "intro": "A changes the height of the wave, its amplitude. B squeezes it: the period of sin(Bθ) is 360° ÷ B.",
+        "sliders": [
+          {
+            "id": "A",
+            "label": "Amplitude, A",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "B",
+            "label": "Frequency, B",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "th",
+            "label": "Angle, θ",
+            "min": 0,
+            "max": 360,
+            "step": 15,
+            "value": 0,
+            "unit": "°"
+          }
+        ],
+        "formulas": {
+          "y": "A * sin(B * th)",
+          "period": "360 / B",
+          "rad": "th * pi / 180"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"trgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"trmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"trsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"trds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><clipPath id=\"tgclip\"><rect x=\"60\" y=\"40\" width=\"420\" height=\"300\"/></clipPath><rect x=\"60\" y=\"40\" width=\"420\" height=\"300\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"340\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"165\" y1=\"40\" x2=\"165\" y2=\"340\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"270\" y1=\"40\" x2=\"270\" y2=\"340\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"375\" y1=\"40\" x2=\"375\" y2=\"340\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"480\" y1=\"40\" x2=\"480\" y2=\"340\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"340\" x2=\"480\" y2=\"340\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"290\" x2=\"480\" y2=\"290\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"240\" x2=\"480\" y2=\"240\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"190\" x2=\"480\" y2=\"190\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"140\" x2=\"480\" y2=\"140\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"90\" x2=\"480\" y2=\"90\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"40\" x2=\"480\" y2=\"40\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"190\" x2=\"480\" y2=\"190\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"340\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"165\" y=\"362\">90</text><text x=\"270\" y=\"362\">180</text><text x=\"375\" y=\"362\">270</text><text x=\"40\" y=\"346\">-3</text><text x=\"40\" y=\"296\">-2</text><text x=\"40\" y=\"246\">-1</text><text x=\"40\" y=\"146\">1</text><text x=\"40\" y=\"96\">2</text><text x=\"40\" y=\"46\">3</text></g><text x=\"476\" y=\"390\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">θ in degrees</text><text x=\"70\" y=\"64\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">y</text><path d=\"M60,{340 - ((A*sin(B*0)) - (-3))*50.0000} L65.8,{340 - ((A*sin(B*5)) - (-3))*50.0000} L71.7,{340 - ((A*sin(B*10)) - (-3))*50.0000} L77.5,{340 - ((A*sin(B*15)) - (-3))*50.0000} L83.3,{340 - ((A*sin(B*20)) - (-3))*50.0000} L89.2,{340 - ((A*sin(B*25)) - (-3))*50.0000} L95,{340 - ((A*sin(B*30)) - (-3))*50.0000} L100.8,{340 - ((A*sin(B*35)) - (-3))*50.0000} L106.7,{340 - ((A*sin(B*40)) - (-3))*50.0000} L112.5,{340 - ((A*sin(B*45)) - (-3))*50.0000} L118.3,{340 - ((A*sin(B*50)) - (-3))*50.0000} L124.2,{340 - ((A*sin(B*55)) - (-3))*50.0000} L130,{340 - ((A*sin(B*60)) - (-3))*50.0000} L135.8,{340 - ((A*sin(B*65)) - (-3))*50.0000} L141.7,{340 - ((A*sin(B*70)) - (-3))*50.0000} L147.5,{340 - ((A*sin(B*75)) - (-3))*50.0000} L153.3,{340 - ((A*sin(B*80)) - (-3))*50.0000} L159.2,{340 - ((A*sin(B*85)) - (-3))*50.0000} L165,{340 - ((A*sin(B*90)) - (-3))*50.0000} L170.8,{340 - ((A*sin(B*95)) - (-3))*50.0000} L176.7,{340 - ((A*sin(B*100)) - (-3))*50.0000} L182.5,{340 - ((A*sin(B*105)) - (-3))*50.0000} L188.3,{340 - ((A*sin(B*110)) - (-3))*50.0000} L194.2,{340 - ((A*sin(B*115)) - (-3))*50.0000} L200,{340 - ((A*sin(B*120)) - (-3))*50.0000} L205.8,{340 - ((A*sin(B*125)) - (-3))*50.0000} L211.7,{340 - ((A*sin(B*130)) - (-3))*50.0000} L217.5,{340 - ((A*sin(B*135)) - (-3))*50.0000} L223.3,{340 - ((A*sin(B*140)) - (-3))*50.0000} L229.2,{340 - ((A*sin(B*145)) - (-3))*50.0000} L235,{340 - ((A*sin(B*150)) - (-3))*50.0000} L240.8,{340 - ((A*sin(B*155)) - (-3))*50.0000} L246.7,{340 - ((A*sin(B*160)) - (-3))*50.0000} L252.5,{340 - ((A*sin(B*165)) - (-3))*50.0000} L258.3,{340 - ((A*sin(B*170)) - (-3))*50.0000} L264.2,{340 - ((A*sin(B*175)) - (-3))*50.0000} L270,{340 - ((A*sin(B*180)) - (-3))*50.0000} L275.8,{340 - ((A*sin(B*185)) - (-3))*50.0000} L281.7,{340 - ((A*sin(B*190)) - (-3))*50.0000} L287.5,{340 - ((A*sin(B*195)) - (-3))*50.0000} L293.3,{340 - ((A*sin(B*200)) - (-3))*50.0000} L299.2,{340 - ((A*sin(B*205)) - (-3))*50.0000} L305,{340 - ((A*sin(B*210)) - (-3))*50.0000} L310.8,{340 - ((A*sin(B*215)) - (-3))*50.0000} L316.7,{340 - ((A*sin(B*220)) - (-3))*50.0000} L322.5,{340 - ((A*sin(B*225)) - (-3))*50.0000} L328.3,{340 - ((A*sin(B*230)) - (-3))*50.0000} L334.2,{340 - ((A*sin(B*235)) - (-3))*50.0000} L340,{340 - ((A*sin(B*240)) - (-3))*50.0000} L345.8,{340 - ((A*sin(B*245)) - (-3))*50.0000} L351.7,{340 - ((A*sin(B*250)) - (-3))*50.0000} L357.5,{340 - ((A*sin(B*255)) - (-3))*50.0000} L363.3,{340 - ((A*sin(B*260)) - (-3))*50.0000} L369.2,{340 - ((A*sin(B*265)) - (-3))*50.0000} L375,{340 - ((A*sin(B*270)) - (-3))*50.0000} L380.8,{340 - ((A*sin(B*275)) - (-3))*50.0000} L386.7,{340 - ((A*sin(B*280)) - (-3))*50.0000} L392.5,{340 - ((A*sin(B*285)) - (-3))*50.0000} L398.3,{340 - ((A*sin(B*290)) - (-3))*50.0000} L404.2,{340 - ((A*sin(B*295)) - (-3))*50.0000} L410,{340 - ((A*sin(B*300)) - (-3))*50.0000} L415.8,{340 - ((A*sin(B*305)) - (-3))*50.0000} L421.7,{340 - ((A*sin(B*310)) - (-3))*50.0000} L427.5,{340 - ((A*sin(B*315)) - (-3))*50.0000} L433.3,{340 - ((A*sin(B*320)) - (-3))*50.0000} L439.2,{340 - ((A*sin(B*325)) - (-3))*50.0000} L445,{340 - ((A*sin(B*330)) - (-3))*50.0000} L450.8,{340 - ((A*sin(B*335)) - (-3))*50.0000} L456.7,{340 - ((A*sin(B*340)) - (-3))*50.0000} L462.5,{340 - ((A*sin(B*345)) - (-3))*50.0000} L468.3,{340 - ((A*sin(B*350)) - (-3))*50.0000} L474.2,{340 - ((A*sin(B*355)) - (-3))*50.0000} L480,{340 - ((A*sin(B*360)) - (-3))*50.0000}\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"5\" stroke-linejoin=\"round\" clip-path=\"url(#tgclip)\"/><line x1=\"{60 + ((th) - (0))*1.1667}\" y1=\"190\" x2=\"{60 + ((th) - (0))*1.1667}\" y2=\"{340 - ((y) - (-3))*50.0000}\" stroke=\"#E96E24\" stroke-width=\"4\" stroke-dasharray=\"6 5\"/><circle cx=\"{60 + ((th) - (0))*1.1667}\" cy=\"{340 - ((y) - (-3))*50.0000}\" r=\"11\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"510\" y=\"60\" font-size=\"28\" font-weight=\"800\" fill=\"#3D0E37\">y = A sin(Bθ)</text><text x=\"510\" y=\"112\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">θ = {th}° = {rad:3} rad</text><text x=\"510\" y=\"158\" font-size=\"28\" font-weight=\"800\" fill=\"#E96E24\">y = {y:3}</text><text x=\"510\" y=\"204\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">Amplitude = {A}</text><text x=\"510\" y=\"250\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\">Period = {period}°</text><text x=\"510\" y=\"330\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">π radians = 180°</text></svg>",
+        "solution": {
+          "title": "Graph of y = A sin(Bθ)",
+          "lines": ["y = {A} × sin({B} × {th}°) = {y:3}", "Period = 360° ÷ {B} = {period}°"],
+          "note": "sin θ is positive in the first and second quadrants (0° to 180°) and negative in the third and fourth."
+        },
+        "predict": [
+          {
+            "text": "At θ = 90°, y = sin θ is 1, the top of the wave. Change B to 2. At θ = 90°, y will become…",
+            "set": {
+              "A": 1,
+              "B": 1,
+              "th": 90
+            },
+            "then": {
+              "B": 2
+            },
+            "options": ["0", "2", "1"],
+            "answer": 0,
+            "explain": "sin(2 × 90°) = sin 180° = 0. The wave now repeats every 180°."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the period 120°.",
+            "outputs": [
+              {
+                "id": "period",
+                "equals": 120,
+                "tol": 0.001
+              }
+            ],
+            "say": "B = 3: three full waves fit in 360°."
+          },
+          {
+            "text": "At θ = 45°, reach y = 2.",
+            "inputs": [
+              {
+                "id": "th",
+                "equals": 45
+              }
+            ],
+            "outputs": [
+              {
+                "id": "y",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "A = 2 and B = 2: 2 sin 90° = 2."
+          },
+          {
+            "text": "Reach the lowest point y = −3.",
+            "outputs": [
+              {
+                "id": "y",
+                "equals": -3,
+                "tol": 0.001
+              }
+            ],
+            "say": "A = 3 and sin(Bθ) = −1, for example at Bθ = 270°."
+          }
+        ],
+        "doneText": "You can read a sine wave!"
+      }
+    },
+    {
+      "label": "Positive or negative?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each value into the right group.",
+        "intro": "All are positive in the first quadrant, sine in the second, tangent in the third and cosine in the fourth.",
+        "bins": [
+          {
+            "id": "po",
+            "label": "Positive"
+          },
+          {
+            "id": "ne",
+            "label": "Negative"
+          }
+        ],
+        "items": [
+          {
+            "text": "sin 120°",
+            "bin": "po",
+            "say": "120° is in the second quadrant, where sine is positive."
+          },
+          {
+            "text": "tan 225°",
+            "bin": "po",
+            "say": "225° is in the third quadrant, where tangent is positive."
+          },
+          {
+            "text": "cos 330°",
+            "bin": "po",
+            "say": "330° is in the fourth quadrant, where cosine is positive."
+          },
+          {
+            "text": "cos 45°",
+            "bin": "po",
+            "say": "Everything is positive in the first quadrant."
+          },
+          {
+            "text": "cos 120°",
+            "bin": "ne",
+            "say": "Cosine is negative in the second quadrant."
+          },
+          {
+            "text": "tan 135°",
+            "bin": "ne",
+            "say": "Tangent is negative in the second quadrant."
+          },
+          {
+            "text": "sin 210°",
+            "bin": "ne",
+            "say": "Sine is negative in the third quadrant."
+          },
+          {
+            "text": "sin 300°",
+            "bin": "ne",
+            "say": "Sine is negative in the fourth quadrant."
+          }
+        ],
+        "doneText": "Signs sorted!"
+      }
+    },
+    {
+      "label": "Identities",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each expression onto what it equals.",
+        "intro": "An identity is true for every angle.",
+        "pairs": [
+          [
+            {
+              "text": "sin²x + cos²x"
+            },
+            {
+              "text": "1"
+            },
+            "This comes from Pythagoras' theorem on the unit circle."
+          ],
+          [
+            {
+              "text": "1 + tan²x"
+            },
+            {
+              "text": "sec²x"
+            },
+            "Divide sin²x + cos²x = 1 by cos²x."
+          ],
+          [
+            {
+              "text": "sin 2x"
+            },
+            {
+              "text": "2 sin x cos x"
+            },
+            "Put y = x in sin(x + y)."
+          ],
+          [
+            {
+              "text": "cos 2x"
+            },
+            {
+              "text": "cos²x − sin²x"
+            },
+            "Put y = x in cos(x + y)."
+          ],
+          [
+            {
+              "text": "π radians"
+            },
+            {
+              "text": "180°"
+            },
+            "Half a turn."
+          ]
+        ],
+        "doneText": "Identities matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "In radians, 60° is…",
+            "options": ["π/3", "π/6", "π/4", "2π/3"],
+            "answer": 0,
+            "explain": "60 × π ÷ 180 = π/3."
+          },
+          {
+            "q": "The value of sin 150° is…",
+            "options": ["1/2", "−1/2", "√3/2", "−√3/2"],
+            "answer": 0,
+            "explain": "sin(180° − 30°) = sin 30° = 1/2."
+          },
+          {
+            "q": "The period of tan x is…",
+            "options": ["180°", "360°", "90°", "720°"],
+            "answer": 0,
+            "explain": "tan repeats every π radians."
+          },
+          {
+            "q": "cos(−x) is equal to…",
+            "options": ["cos x", "−cos x", "sin x", "−sin x"],
+            "answer": 0,
+            "explain": "Cosine is an even function."
+          },
+          {
+            "type": "truefalse",
+            "q": "sin x can never be greater than 1.",
+            "answer": true,
+            "explain": "On the unit circle, sin x is a height, and it lies between −1 and 1."
+          },
+          {
+            "type": "assertion",
+            "assertion": "sin 75° = (√6 + √2) ÷ 4.",
+            "reason": "sin(45° + 30°) = sin 45° cos 30° + cos 45° sin 30°.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: (√2/2)(√3/2) + (√2/2)(1/2)."
+          },
+          {
+            "q": "A wheel turns through 3 radians. The arc of a circle of radius 2 m that it sweeps is…",
+            "options": ["6 m", "1.5 m", "3 m", "5 m"],
+            "answer": 0,
+            "explain": "Arc length = radius × angle in radians = 2 × 3."
+          }
+        ]
+      }
+    }
+  ]
+}

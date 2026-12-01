@@ -1,0 +1,269 @@
+{
+  "id": "p11-science-cell",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Cell: the unit of life",
+  "icon": "🔬",
+  "topic": "Cell theory, prokaryotic and eukaryotic cells, the cell membrane and wall, and the cell organelles: ER, Golgi, lysosomes, vacuoles, mitochondria, plastids, ribosomes, cytoskeleton, cilia, centrosome and nucleus",
+  "concept": "science.biology.cell",
+  "doneText": "Chapter complete! You know the parts of a cell.",
+  "steps": [
+    {
+      "label": "Why cells are small",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the size of a cube-shaped cell. Watch its surface, its volume and the ratio between them.",
+        "intro": "A cell takes in food and oxygen and gives out waste through its surface. As a cell grows, its volume grows faster than its surface, so each part of it is served by less membrane.",
+        "sliders": [
+          {
+            "id": "s",
+            "label": "Side of the cell",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 3,
+            "unit": "µm"
+          }
+        ],
+        "formulas": {
+          "SA": "6*s^2",
+          "V": "s^3",
+          "ratio": "6/s"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"cegl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"cemt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"cesh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"ceds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"190\" cy=\"356\" rx=\"150\" ry=\"14\" fill=\"url(#cesh)\"/><path d=\"M{170 - s*16/2} {350} l{s*16} 0 l0 {-s*16} l{-s*16} 0 Z\" fill=\"#F7B6CB\" stroke=\"#CC3054\" stroke-width=\"3\"/><path d=\"M{170 - s*16/2} {350 - s*16} l{s*16*0.45} {-s*16*0.45} l{s*16} 0 l{-s*16*0.45} {s*16*0.45} Z\" fill=\"#FBD3E0\" stroke=\"#CC3054\" stroke-width=\"3\"/><path d=\"M{170 + s*16/2} {350} l{s*16*0.45} {-s*16*0.45} l0 {-s*16} l{-s*16*0.45} {s*16*0.45} Z\" fill=\"#E68FAE\" stroke=\"#CC3054\" stroke-width=\"3\"/><text x=\"170\" y=\"396\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">side = {s} µm</text><text x=\"400\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">A cube-shaped cell</text><text x=\"400\" y=\"104\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Surface = 6 × {s}² = {SA} µm²</text><text x=\"400\" y=\"150\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Volume = {s}³ = {V} µm³</text><text x=\"400\" y=\"196\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Surface ÷ volume = {ratio:2}</text><rect x=\"400\" y=\"258\" width=\"320\" height=\"26\" rx=\"13\" fill=\"#F3E8EF\"/><rect x=\"400\" y=\"258\" width=\"{min(320, ratio*53)}\" height=\"26\" rx=\"13\" fill=\"#CC3054\"/><text x=\"400\" y=\"314\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">pink bar: surface for each unit of volume</text><text x=\"400\" y=\"340\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">more surface per volume = faster exchange</text></svg>",
+        "solution": {
+          "title": "Surface and volume",
+          "lines": ["Surface 6 × {s}² = {SA}, volume {s}³ = {V}", "Surface ÷ volume = 6 ÷ {s} = {ratio:2}"],
+          "note": "Doubling the side halves the surface for each unit of volume."
+        },
+        "predict": [
+          {
+            "text": "A cell 3 µm across is made twice as wide, 6 µm. Its surface for each unit of volume will…",
+            "set": {
+              "s": 3
+            },
+            "then": {
+              "s": 6
+            },
+            "options": ["halve", "double", "stay the same"],
+            "answer": 0,
+            "explain": "The ratio is 6 ÷ side: from 2 to 1."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the surface-to-volume ratio 3.",
+            "outputs": [
+              {
+                "id": "ratio",
+                "equals": 3
+              }
+            ],
+            "say": "A cell 2 µm wide: 24 ÷ 8 = 3."
+          },
+          {
+            "text": "Make a cell whose surface is 96 µm².",
+            "outputs": [
+              {
+                "id": "SA",
+                "equals": 96
+              }
+            ],
+            "say": "6 × 4² = 96."
+          },
+          {
+            "text": "Make the surface equal to the volume in number.",
+            "outputs": [
+              {
+                "id": "ratio",
+                "equals": 1
+              }
+            ],
+            "say": "At 6 µm: 216 and 216."
+          }
+        ],
+        "doneText": "You know why cells stay small!"
+      }
+    },
+    {
+      "label": "Prokaryote or eukaryote?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each feature into its cell type.",
+        "intro": "Prokaryotic cells have no nuclear membrane and no membrane-bound organelles. Eukaryotic cells have both.",
+        "bins": [
+          {
+            "id": "p",
+            "label": "Prokaryotic only"
+          },
+          {
+            "id": "e",
+            "label": "Eukaryotic only"
+          },
+          {
+            "id": "b",
+            "label": "Both"
+          }
+        ],
+        "items": [
+          {
+            "text": "No nuclear membrane",
+            "bin": "p",
+            "say": "The DNA lies free in the cytoplasm."
+          },
+          {
+            "text": "Mesosome",
+            "bin": "p",
+            "say": "Infoldings of the bacterial membrane."
+          },
+          {
+            "text": "Mitochondria",
+            "bin": "e",
+            "say": "Membrane-bound organelles."
+          },
+          {
+            "text": "Golgi apparatus",
+            "bin": "e",
+            "say": "Found in eukaryotic cells."
+          },
+          {
+            "text": "A true nucleus",
+            "bin": "e",
+            "say": "Bounded by a nuclear envelope."
+          },
+          {
+            "text": "Ribosomes",
+            "bin": "b",
+            "say": "70S in prokaryotes, 80S in eukaryotes."
+          },
+          {
+            "text": "Cell membrane",
+            "bin": "b",
+            "say": "Every cell has one."
+          },
+          {
+            "text": "Cytoplasm",
+            "bin": "b",
+            "say": "Every cell has it."
+          }
+        ],
+        "doneText": "Cells sorted!"
+      }
+    },
+    {
+      "label": "Organelles",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each organelle onto its job.",
+        "intro": "Each organelle has its own job in the cell.",
+        "pairs": [
+          [
+            {
+              "text": "Mitochondria"
+            },
+            {
+              "text": "Aerobic respiration, make ATP"
+            },
+            "The powerhouses of the cell."
+          ],
+          [
+            {
+              "text": "Ribosomes"
+            },
+            {
+              "text": "Make proteins"
+            },
+            "They have no membrane."
+          ],
+          [
+            {
+              "text": "Golgi apparatus"
+            },
+            {
+              "text": "Packages and sends out materials"
+            },
+            "It also forms glycoproteins and glycolipids."
+          ],
+          [
+            {
+              "text": "Lysosomes"
+            },
+            {
+              "text": "Digest with hydrolytic enzymes"
+            },
+            "Membrane bags full of enzymes."
+          ],
+          [
+            {
+              "text": "Chloroplasts"
+            },
+            {
+              "text": "Photosynthesis"
+            },
+            "They hold chlorophyll."
+          ]
+        ],
+        "doneText": "Organelles matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Cell theory was proposed by…",
+            "options": ["Schleiden and Schwann", "Watson and Crick", "Mendel and Morgan", "Darwin and Wallace"],
+            "answer": 0,
+            "explain": "Virchow later added that cells arise from cells."
+          },
+          {
+            "q": "Ribosomes of prokaryotes are of the type…",
+            "options": ["70S", "80S", "60S", "90S"],
+            "answer": 0,
+            "explain": "Eukaryotic ribosomes are 80S."
+          },
+          {
+            "q": "The fluid mosaic model of the cell membrane was given by…",
+            "options": ["Singer and Nicolson", "Robert Hooke", "Schleiden", "Virchow"],
+            "answer": 0,
+            "explain": "In 1972."
+          },
+          {
+            "q": "Mitochondria and chloroplasts both have…",
+            "options": ["their own DNA and ribosomes", "no membrane", "cell walls", "nuclei"],
+            "answer": 0,
+            "explain": "They can make some of their own proteins."
+          },
+          {
+            "type": "truefalse",
+            "q": "Centrioles are found in animal cells but usually not in plant cells.",
+            "answer": true,
+            "explain": "Most higher plant cells have no centrioles."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Lysosomes are called suicide bags.",
+            "reason": "Their enzymes can digest the cell itself if they are released.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "The largest single cell is…",
+            "options": ["the egg of an ostrich", "a nerve cell", "a red blood cell", "a bacterium"],
+            "answer": 0,
+            "explain": "The longest cells are nerve cells, but the largest single cell is the ostrich egg."
+          }
+        ]
+      }
+    }
+  ]
+}

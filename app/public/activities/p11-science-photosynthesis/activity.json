@@ -1,0 +1,286 @@
+{
+  "id": "p11-science-photosynthesis",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Photosynthesis in higher plants",
+  "icon": "🌱",
+  "topic": "Early experiments, where photosynthesis takes place, pigments, the light reaction, the electron transport chain, ATP and NADPH, the Calvin cycle, the C4 pathway, photorespiration and the factors affecting photosynthesis",
+  "concept": "science.biology.photosynthesis",
+  "doneText": "Chapter complete! You understand how plants make food from light.",
+  "steps": [
+    {
+      "label": "Limiting factors",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the light and the carbon dioxide. Watch which one holds back the rate of photosynthesis.",
+        "intro": "Blackman's law of limiting factors: when photosynthesis depends on several factors, its rate is set by the one in shortest supply. Raising any other factor changes nothing.",
+        "sliders": [
+          {
+            "id": "L",
+            "label": "Light",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "id": "Cc",
+            "label": "Carbon dioxide",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 6,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "rate": "10*min(L, Cc)",
+          "lightLim": "min(1, max(0, Cc - L))",
+          "co2Lim": "min(1, max(0, L - Cc))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"psgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"psmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"pssh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"psds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><clipPath id=\"psclip\"><rect x=\"60\" y=\"30\" width=\"340\" height=\"300\"/></clipPath><rect x=\"60\" y=\"30\" width=\"340\" height=\"300\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"60\" y1=\"30\" x2=\"60\" y2=\"330\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"128\" y1=\"30\" x2=\"128\" y2=\"330\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"196\" y1=\"30\" x2=\"196\" y2=\"330\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"264\" y1=\"30\" x2=\"264\" y2=\"330\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"332\" y1=\"30\" x2=\"332\" y2=\"330\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"400\" y1=\"30\" x2=\"400\" y2=\"330\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"330\" x2=\"400\" y2=\"330\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"270\" x2=\"400\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"210\" x2=\"400\" y2=\"210\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"150\" x2=\"400\" y2=\"150\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"90\" x2=\"400\" y2=\"90\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"30\" x2=\"400\" y2=\"30\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"330\" x2=\"400\" y2=\"330\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"60\" y1=\"30\" x2=\"60\" y2=\"330\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"128\" y=\"352\">2</text><text x=\"196\" y=\"352\">4</text><text x=\"264\" y=\"352\">6</text><text x=\"332\" y=\"352\">8</text><text x=\"40\" y=\"276\">20</text><text x=\"40\" y=\"216\">40</text><text x=\"40\" y=\"156\">60</text><text x=\"40\" y=\"96\">80</text><text x=\"40\" y=\"36\">100</text></g><text x=\"396\" y=\"380\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">light</text><text x=\"60\" y=\"20\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">rate</text><path d=\"M60,330 L{60 + ((Cc) - (0))*34.0000},{330 - ((10*Cc) - (0))*3.0000} L400,{330 - ((10*Cc) - (0))*3.0000}\" fill=\"none\" stroke=\"#2FA86A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"{60 + ((L) - (0))*34.0000}\" cy=\"{330 - ((rate) - (0))*3.0000}\" r=\"11\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"700\" cy=\"190\" r=\"{14 + 3*L}\" fill=\"#F3A328\" opacity=\"{0.25 + 0.075*L}\"/><text x=\"440\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">Rate = 10 × the</text><text x=\"440\" y=\"86\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">smaller of light, CO₂</text><text x=\"440\" y=\"140\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Light = {L}, CO₂ = {Cc}</text><text x=\"440\" y=\"186\" font-size=\"28\" font-weight=\"800\" fill=\"#CC3054\">Rate = {rate}</text><g opacity=\"{lightLim}\"><text x=\"440\" y=\"252\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Light is limiting</text></g><g opacity=\"{co2Lim}\"><text x=\"440\" y=\"252\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">CO₂ is limiting</text></g><g opacity=\"{(1 - lightLim)*(1 - co2Lim)}\"><text x=\"440\" y=\"252\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">Both are just enough</text></g><text x=\"440\" y=\"300\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">green: rate as light rises,</text><text x=\"440\" y=\"326\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">flat once CO₂ runs short</text></svg>",
+        "solution": {
+          "title": "The limiting factor",
+          "lines": [
+            "Rate = 10 × the smaller of {L} and {Cc} = {rate}",
+            "Raise the factor in short supply to go faster"
+          ],
+          "note": "In bright sunlight carbon dioxide is usually the limiting factor for C3 plants."
+        },
+        "predict": [
+          {
+            "text": "Light is 4 and carbon dioxide 6, so the rate is 40. Raise the light to 9. The rate will…",
+            "set": {
+              "L": 4,
+              "Cc": 6
+            },
+            "then": {
+              "L": 9
+            },
+            "options": ["rise only to 60: carbon dioxide now limits", "rise to 90", "stay at 40"],
+            "answer": 0,
+            "explain": "Past light 6, the carbon dioxide holds the rate at 60."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the rate 50 with carbon dioxide as the limiting factor.",
+            "outputs": [
+              {
+                "id": "rate",
+                "equals": 50
+              },
+              {
+                "id": "co2Lim",
+                "equals": 1
+              }
+            ],
+            "say": "Carbon dioxide 5 and light above 5."
+          },
+          {
+            "text": "Make the rate 30 with light as the limiting factor.",
+            "outputs": [
+              {
+                "id": "rate",
+                "equals": 30
+              },
+              {
+                "id": "lightLim",
+                "equals": 1
+              }
+            ],
+            "say": "Light 3, carbon dioxide above 3."
+          },
+          {
+            "text": "Reach the top rate, 100.",
+            "outputs": [
+              {
+                "id": "rate",
+                "equals": 100
+              }
+            ],
+            "say": "Both factors at their highest."
+          }
+        ],
+        "doneText": "You can find the limiting factor!"
+      }
+    },
+    {
+      "label": "Light or dark reaction?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each event into its stage.",
+        "intro": "The light reaction happens in the grana and makes ATP and NADPH. The Calvin cycle in the stroma uses them to fix carbon dioxide into sugar.",
+        "bins": [
+          {
+            "id": "l",
+            "label": "Light reaction (grana)"
+          },
+          {
+            "id": "c",
+            "label": "Calvin cycle (stroma)"
+          }
+        ],
+        "items": [
+          {
+            "text": "Splitting of water",
+            "bin": "l",
+            "say": "Photolysis gives oxygen."
+          },
+          {
+            "text": "Oxygen is released",
+            "bin": "l",
+            "say": "From the splitting of water."
+          },
+          {
+            "text": "ATP and NADPH are made",
+            "bin": "l",
+            "say": "Photophosphorylation."
+          },
+          {
+            "text": "Light is absorbed by chlorophyll",
+            "bin": "l",
+            "say": "In photosystems I and II."
+          },
+          {
+            "text": "Carbon dioxide joins RuBP",
+            "bin": "c",
+            "say": "Carboxylation by RuBisCO."
+          },
+          {
+            "text": "Sugar is formed",
+            "bin": "c",
+            "say": "Reduction using ATP and NADPH."
+          },
+          {
+            "text": "RuBP is made again",
+            "bin": "c",
+            "say": "Regeneration keeps the cycle going."
+          },
+          {
+            "text": "RuBisCO at work",
+            "bin": "c",
+            "say": "The enzyme that fixes carbon dioxide."
+          }
+        ],
+        "doneText": "Stages sorted!"
+      }
+    },
+    {
+      "label": "Key facts",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These ideas come up again and again in photosynthesis.",
+        "pairs": [
+          [
+            {
+              "text": "First product in C3 plants"
+            },
+            {
+              "text": "3-phosphoglyceric acid (PGA)"
+            },
+            "A 3-carbon compound."
+          ],
+          [
+            {
+              "text": "First product in C4 plants"
+            },
+            {
+              "text": "Oxaloacetic acid (OAA)"
+            },
+            "A 4-carbon compound."
+          ],
+          [
+            {
+              "text": "Kranz anatomy"
+            },
+            {
+              "text": "Bundle sheath cells round the veins"
+            },
+            "Seen in C4 plants like maize."
+          ],
+          [
+            {
+              "text": "Photorespiration"
+            },
+            {
+              "text": "RuBisCO binds oxygen instead"
+            },
+            "No sugar and no ATP is made."
+          ],
+          [
+            {
+              "text": "Reaction centre of PS II"
+            },
+            {
+              "text": "Chlorophyll a, P680"
+            },
+            "PS I has P700."
+          ]
+        ],
+        "doneText": "Facts matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The oxygen released in photosynthesis comes from…",
+            "options": ["water", "carbon dioxide", "glucose", "chlorophyll"],
+            "answer": 0,
+            "explain": "Shown by experiments with heavy oxygen."
+          },
+          {
+            "q": "The Calvin cycle takes place in the…",
+            "options": ["stroma", "grana", "mitochondria", "cytoplasm"],
+            "answer": 0,
+            "explain": "The light reaction is in the grana."
+          },
+          {
+            "q": "Which plant is a C4 plant?",
+            "options": ["Maize", "Wheat", "Rice", "Mango"],
+            "answer": 0,
+            "explain": "Maize, sugarcane and sorghum are C4 plants."
+          },
+          {
+            "q": "To fix one molecule of carbon dioxide the Calvin cycle needs…",
+            "options": ["3 ATP and 2 NADPH", "2 ATP and 3 NADPH", "1 ATP and 1 NADPH", "6 ATP and 6 NADPH"],
+            "answer": 0,
+            "explain": "So one glucose needs 18 ATP and 12 NADPH."
+          },
+          {
+            "type": "truefalse",
+            "q": "C4 plants do not show photorespiration.",
+            "answer": true,
+            "explain": "They keep carbon dioxide high round RuBisCO."
+          },
+          {
+            "type": "assertion",
+            "assertion": "In bright light, a plant may still photosynthesise slowly.",
+            "reason": "Another factor, such as carbon dioxide, can be limiting.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "The pigment at the reaction centre of photosystem I is…",
+            "options": ["P700", "P680", "chlorophyll b", "carotene"],
+            "answer": 0,
+            "explain": "It absorbs best at 700 nm."
+          }
+        ]
+      }
+    }
+  ]
+}

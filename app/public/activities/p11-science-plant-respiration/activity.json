@@ -1,0 +1,274 @@
+{
+  "id": "p11-science-plant-respiration",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Respiration in plants",
+  "icon": "🍃",
+  "topic": "Glycolysis, fermentation, aerobic respiration: the Krebs cycle and the electron transport system, the respiratory balance sheet, the amphibolic pathway and the respiratory quotient",
+  "concept": "science.biology.plant-respiration",
+  "doneText": "Chapter complete! You know how cells release energy.",
+  "steps": [
+    {
+      "label": "ATP from glucose",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose how much glucose is broken down and whether oxygen is present. Watch the ATP made.",
+        "intro": "Glycolysis splits glucose and gives 2 ATP. Without oxygen, yeast turns the rest into ethanol and carbon dioxide and gains nothing more. With oxygen, the Krebs cycle and the electron transport system bring the net total to 38 ATP.",
+        "sliders": [
+          {
+            "id": "g",
+            "label": "Glucose molecules",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "ox",
+            "label": "Oxygen",
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "per": "2 + 36*ox",
+          "atp": "g*(2 + 36*ox)",
+          "co2": "g*(2 + 4*ox)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"rsgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"rsmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"rssh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"rsds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"40\" y=\"36\" width=\"380\" height=\"320\" rx=\"14\" fill=\"#FBF7FA\" stroke=\"#EADBE5\" stroke-width=\"2\"/><g opacity=\"{min(1, max(0, g - 0))}\"><circle cx=\"70\" cy=\"64\" r=\"11\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/><rect x=\"96\" y=\"54\" width=\"{2 + 36*ox*7.6 + 2*7.6}\" height=\"20\" rx=\"10\" fill=\"#2FA86A\"/></g><g opacity=\"{min(1, max(0, g - 1))}\"><circle cx=\"70\" cy=\"94\" r=\"11\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/><rect x=\"96\" y=\"84\" width=\"{2 + 36*ox*7.6 + 2*7.6}\" height=\"20\" rx=\"10\" fill=\"#2FA86A\"/></g><g opacity=\"{min(1, max(0, g - 2))}\"><circle cx=\"70\" cy=\"124\" r=\"11\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/><rect x=\"96\" y=\"114\" width=\"{2 + 36*ox*7.6 + 2*7.6}\" height=\"20\" rx=\"10\" fill=\"#2FA86A\"/></g><g opacity=\"{min(1, max(0, g - 3))}\"><circle cx=\"70\" cy=\"154\" r=\"11\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/><rect x=\"96\" y=\"144\" width=\"{2 + 36*ox*7.6 + 2*7.6}\" height=\"20\" rx=\"10\" fill=\"#2FA86A\"/></g><g opacity=\"{min(1, max(0, g - 4))}\"><circle cx=\"70\" cy=\"184\" r=\"11\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/><rect x=\"96\" y=\"174\" width=\"{2 + 36*ox*7.6 + 2*7.6}\" height=\"20\" rx=\"10\" fill=\"#2FA86A\"/></g><g opacity=\"{min(1, max(0, g - 5))}\"><circle cx=\"70\" cy=\"214\" r=\"11\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/><rect x=\"96\" y=\"204\" width=\"{2 + 36*ox*7.6 + 2*7.6}\" height=\"20\" rx=\"10\" fill=\"#2FA86A\"/></g><g opacity=\"{min(1, max(0, g - 6))}\"><circle cx=\"70\" cy=\"244\" r=\"11\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/><rect x=\"96\" y=\"234\" width=\"{2 + 36*ox*7.6 + 2*7.6}\" height=\"20\" rx=\"10\" fill=\"#2FA86A\"/></g><g opacity=\"{min(1, max(0, g - 7))}\"><circle cx=\"70\" cy=\"274\" r=\"11\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/><rect x=\"96\" y=\"264\" width=\"{2 + 36*ox*7.6 + 2*7.6}\" height=\"20\" rx=\"10\" fill=\"#2FA86A\"/></g><g opacity=\"{min(1, max(0, g - 8))}\"><circle cx=\"70\" cy=\"304\" r=\"11\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/><rect x=\"96\" y=\"294\" width=\"{2 + 36*ox*7.6 + 2*7.6}\" height=\"20\" rx=\"10\" fill=\"#2FA86A\"/></g><g opacity=\"{min(1, max(0, g - 9))}\"><circle cx=\"70\" cy=\"334\" r=\"11\" fill=\"#F3A328\" stroke=\"#A9731C\" stroke-width=\"2\"/><rect x=\"96\" y=\"324\" width=\"{2 + 36*ox*7.6 + 2*7.6}\" height=\"20\" rx=\"10\" fill=\"#2FA86A\"/></g><text x=\"60\" y=\"390\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">yellow: one glucose · green bar: its ATP</text><g opacity=\"{ox}\"><text x=\"450\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\">With oxygen: aerobic</text><text x=\"450\" y=\"88\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">glucose → CO₂ + water</text></g><g opacity=\"{1 - ox}\"><text x=\"450\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">No oxygen: fermentation</text><text x=\"450\" y=\"88\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">glucose → ethanol + CO₂</text></g><text x=\"450\" y=\"140\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Glucose = {g}</text><text x=\"450\" y=\"186\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">ATP per glucose = {per}</text><text x=\"450\" y=\"232\" font-size=\"28\" font-weight=\"800\" fill=\"#CC3054\">Net ATP = {atp}</text><text x=\"450\" y=\"278\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">CO₂ given out = {co2}</text><text x=\"450\" y=\"346\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">oxygen: 0 none · 1 present</text></svg>",
+        "solution": {
+          "title": "Respiratory balance sheet",
+          "lines": ["{g} glucose × {per} ATP = {atp} ATP", "Aerobic: 6 CO₂ per glucose; fermentation: 2"],
+          "note": "The figure of 38 ATP assumes every step runs smoothly; it is a working estimate."
+        },
+        "predict": [
+          {
+            "text": "One glucose broken down with oxygen gives 38 ATP. Take the oxygen away. The ATP will…",
+            "set": {
+              "g": 1,
+              "ox": 1
+            },
+            "then": {
+              "ox": 0
+            },
+            "options": ["fall to 2", "stay 38", "fall to 19"],
+            "answer": 0,
+            "explain": "Only glycolysis runs: a net gain of 2 ATP."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make 380 ATP.",
+            "outputs": [
+              {
+                "id": "atp",
+                "equals": 380
+              }
+            ],
+            "say": "10 glucose with oxygen."
+          },
+          {
+            "text": "Make 76 ATP.",
+            "outputs": [
+              {
+                "id": "atp",
+                "equals": 76
+              }
+            ],
+            "say": "2 glucose with oxygen."
+          },
+          {
+            "text": "Give out 12 CO₂ and make only 12 ATP.",
+            "outputs": [
+              {
+                "id": "co2",
+                "equals": 12
+              },
+              {
+                "id": "atp",
+                "equals": 12
+              }
+            ],
+            "say": "6 glucose fermented: 2 carbon dioxide and 2 ATP each."
+          }
+        ],
+        "doneText": "You can balance the energy sheet!"
+      }
+    },
+    {
+      "label": "Where does it happen?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each step to where it happens.",
+        "intro": "Glycolysis and fermentation happen in the cytoplasm. The Krebs cycle runs in the matrix of the mitochondria, and the electron transport system on their inner membrane.",
+        "bins": [
+          {
+            "id": "c",
+            "label": "Cytoplasm"
+          },
+          {
+            "id": "m",
+            "label": "Mitochondria"
+          }
+        ],
+        "items": [
+          {
+            "text": "Glycolysis",
+            "bin": "c",
+            "say": "Glucose to pyruvic acid."
+          },
+          {
+            "text": "Alcoholic fermentation",
+            "bin": "c",
+            "say": "In yeast."
+          },
+          {
+            "text": "Lactic acid formation",
+            "bin": "c",
+            "say": "In muscles short of oxygen."
+          },
+          {
+            "text": "Krebs cycle",
+            "bin": "m",
+            "say": "In the matrix."
+          },
+          {
+            "text": "Electron transport system",
+            "bin": "m",
+            "say": "On the inner membrane."
+          },
+          {
+            "text": "Pyruvic acid to acetyl CoA",
+            "bin": "m",
+            "say": "Oxidative decarboxylation in the matrix."
+          },
+          {
+            "text": "Oxygen accepts electrons",
+            "bin": "m",
+            "say": "Water is formed at the end of the chain."
+          }
+        ],
+        "doneText": "Steps sorted!"
+      }
+    },
+    {
+      "label": "Respiratory quotient",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each food onto its respiratory quotient.",
+        "intro": "The respiratory quotient, RQ, is the carbon dioxide given out divided by the oxygen taken in.",
+        "pairs": [
+          [
+            {
+              "text": "Carbohydrates"
+            },
+            {
+              "text": "RQ = 1"
+            },
+            "6 carbon dioxide for 6 oxygen."
+          ],
+          [
+            {
+              "text": "Fats"
+            },
+            {
+              "text": "RQ less than 1, about 0.7"
+            },
+            "Fats need more oxygen."
+          ],
+          [
+            {
+              "text": "Proteins"
+            },
+            {
+              "text": "RQ about 0.9"
+            },
+            "Between fats and sugars."
+          ],
+          [
+            {
+              "text": "Glycolysis"
+            },
+            {
+              "text": "Also called the EMP pathway"
+            },
+            "After Embden, Meyerhof and Parnas."
+          ],
+          [
+            {
+              "text": "Krebs cycle"
+            },
+            {
+              "text": "Also called the citric acid cycle"
+            },
+            "Its first product is citric acid."
+          ]
+        ],
+        "doneText": "Matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Glycolysis ends with…",
+            "options": ["pyruvic acid", "citric acid", "ethanol", "carbon dioxide only"],
+            "answer": 0,
+            "explain": "Glucose is split into two pyruvic acid molecules."
+          },
+          {
+            "q": "The first product of the Krebs cycle is…",
+            "options": ["citric acid", "oxaloacetic acid", "pyruvic acid", "malic acid"],
+            "answer": 0,
+            "explain": "Acetyl CoA joins oxaloacetic acid to make citric acid."
+          },
+          {
+            "q": "The final acceptor of electrons in aerobic respiration is…",
+            "options": ["oxygen", "NAD", "carbon dioxide", "water"],
+            "answer": 0,
+            "explain": "It forms water."
+          },
+          {
+            "q": "The net gain of ATP when one glucose is fermented is…",
+            "options": ["2", "38", "36", "4"],
+            "answer": 0,
+            "explain": "Only glycolysis yields ATP."
+          },
+          {
+            "type": "truefalse",
+            "q": "Respiration is called an amphibolic pathway.",
+            "answer": true,
+            "explain": "It both breaks down and builds up molecules."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Muscles that work hard without enough oxygen feel tired.",
+            "reason": "Lactic acid builds up in them.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "The respiratory quotient of a carbohydrate is…",
+            "options": ["1", "0.7", "0.9", "0"],
+            "answer": 0,
+            "explain": "Equal volumes of carbon dioxide and oxygen."
+          }
+        ]
+      }
+    }
+  ]
+}

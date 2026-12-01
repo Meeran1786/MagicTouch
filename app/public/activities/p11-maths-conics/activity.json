@@ -1,0 +1,312 @@
+{
+  "id": "p11-maths-conics",
+  "level": "inter-1",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Conic sections",
+  "icon": "🥚",
+  "topic": "Sections of a cone, circle, parabola, ellipse and hyperbola, their standard equations, foci, eccentricity and latus rectum",
+  "concept": "maths.conics.conic-sections",
+  "doneText": "Chapter complete! You can shape a conic by its eccentricity.",
+  "steps": [
+    {
+      "label": "Parabola journey",
+      "ref": "c11-maths-parabola-journey"
+    },
+    {
+      "label": "Ellipse and foci",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change a, b and the point P. Watch the foci, the eccentricity and the two distances to P.",
+        "intro": "An ellipse is the set of points whose distances from two fixed points, the foci, add up to the same total: the length of the major axis.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "Half-width, a",
+            "min": 1,
+            "max": 6,
+            "step": 0.5,
+            "value": 5,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Half-height, b",
+            "min": 1,
+            "max": 6,
+            "step": 0.5,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "t",
+            "label": "Point P at angle",
+            "min": 0,
+            "max": 360,
+            "step": 15,
+            "value": 60,
+            "unit": "°"
+          }
+        ],
+        "formulas": {
+          "w": "min(1, max(0, 10*(a - b) + 1))",
+          "c": "sqrt(abs(a^2 - b^2))",
+          "fx": "c*w",
+          "fy": "c*(1 - w)",
+          "px": "a*cos(t)",
+          "py": "b*sin(t)",
+          "ds": "sqrt((px - fx)^2 + (py - fy)^2) + sqrt((px + fx)^2 + (py + fy)^2)",
+          "e": "c/max(a, b)",
+          "area": "pi*a*b",
+          "vert": "1 - w"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"cngl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"cnmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"cnsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"cnds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><clipPath id=\"egclip\"><rect x=\"50\" y=\"30\" width=\"360\" height=\"360\"/></clipPath><rect x=\"50\" y=\"30\" width=\"360\" height=\"360\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"95\" y1=\"30\" x2=\"95\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"140\" y1=\"30\" x2=\"140\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"185\" y1=\"30\" x2=\"185\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"230\" y1=\"30\" x2=\"230\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"275\" y1=\"30\" x2=\"275\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"320\" y1=\"30\" x2=\"320\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"365\" y1=\"30\" x2=\"365\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"410\" y1=\"30\" x2=\"410\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"390\" x2=\"410\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"345\" x2=\"410\" y2=\"345\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"300\" x2=\"410\" y2=\"300\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"255\" x2=\"410\" y2=\"255\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"210\" x2=\"410\" y2=\"210\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"165\" x2=\"410\" y2=\"165\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"120\" x2=\"410\" y2=\"120\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"75\" x2=\"410\" y2=\"75\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"30\" x2=\"410\" y2=\"30\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"210\" x2=\"410\" y2=\"210\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"230\" y1=\"30\" x2=\"230\" y2=\"390\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"95\" y=\"232\">-6</text><text x=\"140\" y=\"232\">-4</text><text x=\"185\" y=\"232\">-2</text><text x=\"230\" y=\"232\">0</text><text x=\"275\" y=\"232\">2</text><text x=\"320\" y=\"232\">4</text><text x=\"365\" y=\"232\">6</text><text x=\"210\" y=\"396\">-8</text><text x=\"210\" y=\"351\">-6</text><text x=\"210\" y=\"306\">-4</text><text x=\"210\" y=\"261\">-2</text><text x=\"210\" y=\"171\">2</text><text x=\"210\" y=\"126\">4</text><text x=\"210\" y=\"81\">6</text><text x=\"210\" y=\"36\">8</text></g><text x=\"406\" y=\"234\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">x</text><text x=\"240\" y=\"54\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">y</text><ellipse cx=\"230\" cy=\"210\" rx=\"{a*22.5000}\" ry=\"{b*22.5000}\" fill=\"#CC3054\" fill-opacity=\".1\" stroke=\"#CC3054\" stroke-width=\"5\"/><line x1=\"{50 + ((fx) - (-8))*22.5000}\" y1=\"{390 - ((fy) - (-8))*22.5000}\" x2=\"{50 + ((px) - (-8))*22.5000}\" y2=\"{390 - ((py) - (-8))*22.5000}\" stroke=\"#E96E24\" stroke-width=\"4\"/><line x1=\"{50 + ((-fx) - (-8))*22.5000}\" y1=\"{390 - ((-fy) - (-8))*22.5000}\" x2=\"{50 + ((px) - (-8))*22.5000}\" y2=\"{390 - ((py) - (-8))*22.5000}\" stroke=\"#3D6FD6\" stroke-width=\"4\"/><circle cx=\"{50 + ((fx) - (-8))*22.5000}\" cy=\"{390 - ((fy) - (-8))*22.5000}\" r=\"8\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"{50 + ((-fx) - (-8))*22.5000}\" cy=\"{390 - ((-fy) - (-8))*22.5000}\" r=\"8\" fill=\"#3D6FD6\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"{50 + ((px) - (-8))*22.5000}\" cy=\"{390 - ((py) - (-8))*22.5000}\" r=\"11\" fill=\"#2FA86A\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"440\" y=\"60\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\">x²/a² + y²/b² = 1</text><text x=\"440\" y=\"108\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">a = {a}, b = {b}</text><text x=\"440\" y=\"152\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Eccentricity e = {e:3}</text><text x=\"440\" y=\"196\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\">PF₁ + PF₂ = {ds:2}</text><text x=\"440\" y=\"240\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Area = πab = {area:2}</text><g opacity=\"{min(1, max(0, 1 - 20*e))}\"><text x=\"440\" y=\"300\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">a = b: a circle, e = 0</text></g><text x=\"440\" y=\"340\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">dots: the two foci and P on the curve</text></svg>",
+        "solution": {
+          "title": "Eccentricity",
+          "lines": ["c² = |a² − b²| = {c:3}²", "e = c ÷ {a} = {e:3}"],
+          "note": "e = 0 is a circle. As e grows towards 1 the ellipse gets flatter; e = 1 is a parabola and e > 1 a hyperbola."
+        },
+        "predict": [
+          {
+            "text": "With a = 5 and b = 3 the eccentricity is 0.8. Now make b = 5 too. The curve will become…",
+            "set": {
+              "a": 5,
+              "b": 3,
+              "t": 60
+            },
+            "then": {
+              "b": 5
+            },
+            "options": ["a circle", "flatter", "a parabola"],
+            "answer": 0,
+            "explain": "a = b gives c = 0: both foci meet at the centre and e = 0."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make an ellipse with eccentricity 0.6.",
+            "outputs": [
+              {
+                "id": "e",
+                "equals": 0.6,
+                "tol": 0.001
+              }
+            ],
+            "say": "a = 5 and b = 4: c = 3, so e = 3 ÷ 5."
+          },
+          {
+            "text": "Make PF₁ + PF₂ = 8 with the foci on the y-axis.",
+            "outputs": [
+              {
+                "id": "ds",
+                "equals": 8,
+                "tol": 0.01
+              },
+              {
+                "id": "vert",
+                "equals": 1
+              }
+            ],
+            "say": "b = 4 is now the longer half-axis, so the total is 2b = 8."
+          },
+          {
+            "text": "Make a circle of radius 3.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 3
+              }
+            ],
+            "outputs": [
+              {
+                "id": "e",
+                "equals": 0
+              }
+            ],
+            "say": "a = b = 3. Its area is 9π, about 28.27."
+          }
+        ],
+        "doneText": "You can shape an ellipse!"
+      }
+    },
+    {
+      "label": "Which conic?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each equation or eccentricity into the right group.",
+        "intro": "The eccentricity e tells the conics apart: e less than 1 is an ellipse (e = 0 a circle), e = 1 a parabola, e greater than 1 a hyperbola.",
+        "bins": [
+          {
+            "id": "el",
+            "label": "Ellipse or circle"
+          },
+          {
+            "id": "pa",
+            "label": "Parabola"
+          },
+          {
+            "id": "hy",
+            "label": "Hyperbola"
+          }
+        ],
+        "items": [
+          {
+            "text": "x² + y² = 25",
+            "bin": "el",
+            "say": "A circle of radius 5."
+          },
+          {
+            "text": "x²/9 + y²/4 = 1",
+            "bin": "el",
+            "say": "Two squares added: an ellipse."
+          },
+          {
+            "text": "e = 0.5",
+            "bin": "el",
+            "say": "e is less than 1."
+          },
+          {
+            "text": "y² = 8x",
+            "bin": "pa",
+            "say": "Only one variable is squared."
+          },
+          {
+            "text": "x² = −12y",
+            "bin": "pa",
+            "say": "A parabola opening downwards."
+          },
+          {
+            "text": "e = 1",
+            "bin": "pa",
+            "say": "Every parabola has e = 1."
+          },
+          {
+            "text": "x²/16 − y²/9 = 1",
+            "bin": "hy",
+            "say": "Two squares subtracted: a hyperbola."
+          },
+          {
+            "text": "e = 2",
+            "bin": "hy",
+            "say": "e is greater than 1."
+          }
+        ],
+        "doneText": "Conics sorted!"
+      }
+    },
+    {
+      "label": "Key facts",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its value.",
+        "intro": "Each conic has a standard equation, with its focus and size read off the numbers a and b.",
+        "pairs": [
+          [
+            {
+              "text": "Circle, centre (h, k), radius r"
+            },
+            {
+              "text": "(x − h)² + (y − k)² = r²"
+            },
+            "Every point is r from the centre."
+          ],
+          [
+            {
+              "text": "Focus of y² = 4ax"
+            },
+            {
+              "text": "(a, 0)"
+            },
+            "The focus lies inside the curve, on its axis."
+          ],
+          [
+            {
+              "text": "c² for the ellipse x²/a² + y²/b² = 1, a > b"
+            },
+            {
+              "text": "a² − b²"
+            },
+            "The foci are at (±c, 0)."
+          ],
+          [
+            {
+              "text": "c² for the hyperbola x²/a² − y²/b² = 1"
+            },
+            {
+              "text": "a² + b²"
+            },
+            "For a hyperbola c is larger than a."
+          ],
+          [
+            {
+              "text": "Latus rectum of y² = 4ax"
+            },
+            {
+              "text": "4a"
+            },
+            "The chord through the focus, at right angles to the axis."
+          ]
+        ],
+        "doneText": "Key facts matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The circle x² + y² − 4x + 6y − 12 = 0 has centre and radius…",
+            "options": ["(2, −3) and 5", "(−2, 3) and 5", "(2, −3) and 25", "(4, −6) and 12"],
+            "answer": 0,
+            "explain": "(x − 2)² + (y + 3)² = 12 + 4 + 9 = 25."
+          },
+          {
+            "q": "The focus of y² = 12x is…",
+            "options": ["(3, 0)", "(12, 0)", "(0, 3)", "(6, 0)"],
+            "answer": 0,
+            "explain": "4a = 12, so a = 3."
+          },
+          {
+            "q": "The eccentricity of x²/25 + y²/16 = 1 is…",
+            "options": ["3/5", "4/5", "5/3", "9/25"],
+            "answer": 0,
+            "explain": "c² = 25 − 16 = 9, so e = 3 ÷ 5."
+          },
+          {
+            "q": "The length of the major axis of x²/9 + y²/4 = 1 is…",
+            "options": ["6", "3", "9", "4"],
+            "answer": 0,
+            "explain": "a = 3, so the major axis is 2a = 6."
+          },
+          {
+            "type": "truefalse",
+            "q": "A circle is an ellipse with eccentricity 0.",
+            "answer": true,
+            "explain": "a = b makes c = 0, so e = 0."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Every point on an ellipse has the same total distance from the two foci.",
+            "reason": "That total distance is 2a, the length of the major axis.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "A conic with eccentricity greater than 1 is a…",
+            "options": ["hyperbola", "parabola", "ellipse", "circle"],
+            "answer": 0,
+            "explain": "e > 1 gives a hyperbola."
+          }
+        ]
+      }
+    }
+  ]
+}

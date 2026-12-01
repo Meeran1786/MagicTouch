@@ -392,7 +392,9 @@ function templates(l) {
       ...(dispTr[l] || {}),
       ...(actTr[l] || {}),
     })
-      .filter(([k]) => /\{[^}]+\}/.test(k))
+      // a key that is one {…} and nothing else (set-builder notation such as "{x : x is an even
+      // prime}") is a line of its own, not a template: as a pattern it would match every line
+      .filter(([k]) => /\{[^}]+\}/.test(k) && !/^\{[^}]+\}$/.test(k.trim()))
       .map(([k, v]) => {
         const names = [];
         const src = k

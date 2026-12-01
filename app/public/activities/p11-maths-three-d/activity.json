@@ -1,0 +1,307 @@
+{
+  "id": "p11-maths-three-d",
+  "level": "inter-1",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Introduction to three-dimensional geometry",
+  "icon": "🧊",
+  "topic": "Coordinate axes and coordinate planes in three dimensions, coordinates of a point in space, octants, distance between two points",
+  "concept": "maths.three-d.introduction",
+  "doneText": "Chapter complete! You can place a point in space.",
+  "steps": [
+    {
+      "label": "A point in space",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change x, y and z. Watch the point P move in space and its distance from the origin.",
+        "intro": "Three axes at right angles meet at the origin O. A point P(x, y, z) is x along, y across and z up. The three coordinate planes cut space into 8 octants.",
+        "sliders": [
+          {
+            "id": "x",
+            "label": "x",
+            "min": -4,
+            "max": 4,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "y",
+            "label": "y",
+            "min": -4,
+            "max": 4,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "z",
+            "label": "z",
+            "min": -4,
+            "max": 4,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "d2": "x^2 + y^2 + z^2",
+          "d": "sqrt(x^2 + y^2 + z^2)",
+          "px": "min(1, max(0, 10*x))",
+          "py": "min(1, max(0, 10*y))",
+          "pz": "min(1, max(0, 10*z))",
+          "oct": "px*py + 2*(1 - px)*py + 3*(1 - px)*(1 - py) + 4*px*(1 - py) + 4*(1 - pz)",
+          "onp": "1 - min(1, max(0, abs(x*y*z)))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"tdgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"tdmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"tdsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"tdds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"td-ah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#9A8A96\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"30\" y=\"20\" width=\"440\" height=\"380\" rx=\"14\" fill=\"#FBF7FA\" stroke=\"#EADBE5\" stroke-width=\"2\"/><path d=\"M214,260 L454,260 L310,152 L70,152 Z\" fill=\"#3D6FD6\" fill-opacity=\".06\" stroke=\"#C9D6F2\" stroke-width=\"1.5\"/><line x1=\"352\" y1=\"138.5\" x2=\"172\" y2=\"273.5\" stroke=\"#9A8A96\" stroke-width=\"2.5\" marker-end=\"url(#td-ah)\"/><text x=\"154\" y=\"302\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">x</text><line x1=\"112\" y1=\"206\" x2=\"412\" y2=\"206\" stroke=\"#9A8A96\" stroke-width=\"2.5\" marker-end=\"url(#td-ah)\"/><text x=\"420\" y=\"196\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">y</text><line x1=\"262\" y1=\"356\" x2=\"262\" y2=\"56\" stroke=\"#9A8A96\" stroke-width=\"2.5\" marker-end=\"url(#td-ah)\"/><text x=\"272\" y=\"58\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">z</text><line x1=\"{262 + 30*(0) - 18*(x)}\" y1=\"{206 - 30*(0) + 13.5*(x)}\" x2=\"{262 + 30*(y) - 18*(x)}\" y2=\"{206 - 30*(0) + 13.5*(x)}\" stroke=\"#3D6FD6\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/><line x1=\"{262 + 30*(y) - 18*(0)}\" y1=\"{206 - 30*(0) + 13.5*(0)}\" x2=\"{262 + 30*(y) - 18*(x)}\" y2=\"{206 - 30*(0) + 13.5*(x)}\" stroke=\"#3D6FD6\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/><line x1=\"{262 + 30*(y) - 18*(x)}\" y1=\"{206 - 30*(0) + 13.5*(x)}\" x2=\"{262 + 30*(y) - 18*(x)}\" y2=\"{206 - 30*(z) + 13.5*(x)}\" stroke=\"#2FA86A\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/><line x1=\"262\" y1=\"206\" x2=\"{262 + 30*(y) - 18*(x)}\" y2=\"{206 - 30*(z) + 13.5*(x)}\" stroke=\"#E96E24\" stroke-width=\"5\"/><circle cx=\"262\" cy=\"206\" r=\"6\" fill=\"#3D0E37\"/><circle cx=\"{262 + 30*(y) - 18*(x)}\" cy=\"{206 - 30*(z) + 13.5*(x)}\" r=\"12\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"500\" y=\"60\" font-size=\"28\" font-weight=\"800\" fill=\"#3D0E37\">P = ({x}, {y}, {z})</text><text x=\"500\" y=\"110\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">OP = √(x² + y² + z²)</text><text x=\"500\" y=\"154\" font-size=\"28\" font-weight=\"800\" fill=\"#E96E24\">OP = {d:3}</text><text x=\"500\" y=\"198\" font-size=\"22\" font-weight=\"800\" fill=\"#6E6170\">OP² = {d2}</text><g opacity=\"{1 - onp}\"><text x=\"500\" y=\"270\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Octant {oct}</text></g><g opacity=\"{onp}\"><text x=\"500\" y=\"270\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">on a coordinate plane</text></g><text x=\"500\" y=\"320\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">blue: the foot of P on the xy-plane</text></svg>",
+        "solution": {
+          "title": "Distance in space",
+          "lines": ["OP = √({x}² + {y}² + {z}²) = {d:3}", "OP² = {d2}"],
+          "note": "The signs of x, y and z tell the octant. A zero coordinate puts P on a coordinate plane."
+        },
+        "predict": [
+          {
+            "text": "P = (2, 3, 1) is in the first octant, where x, y and z are all positive. Change z to −1. P will move to…",
+            "set": {
+              "x": 2,
+              "y": 3,
+              "z": 1
+            },
+            "then": {
+              "z": -1
+            },
+            "options": ["octant 5, below the xy-plane", "octant 2", "stay in octant 1"],
+            "answer": 0,
+            "explain": "Only z changed sign, so P drops below the xy-plane into octant 5: (+, +, −)."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make OP = 3.",
+            "outputs": [
+              {
+                "id": "d2",
+                "equals": 9
+              }
+            ],
+            "say": "For example (2, 2, 1): 4 + 4 + 1 = 9."
+          },
+          {
+            "text": "Put P in octant 7 with OP² = 12.",
+            "outputs": [
+              {
+                "id": "oct",
+                "equals": 7
+              },
+              {
+                "id": "onp",
+                "equals": 0
+              },
+              {
+                "id": "d2",
+                "equals": 12
+              }
+            ],
+            "say": "(−2, −2, −2): all three coordinates are negative."
+          },
+          {
+            "text": "Put P on the yz-plane with OP = 5.",
+            "inputs": [
+              {
+                "id": "x",
+                "equals": 0
+              }
+            ],
+            "outputs": [
+              {
+                "id": "d2",
+                "equals": 25
+              }
+            ],
+            "say": "x = 0 and y² + z² = 25, such as (0, 3, 4)."
+          }
+        ],
+        "doneText": "You can place a point in space!"
+      }
+    },
+    {
+      "label": "Above or below?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each point into the right group.",
+        "intro": "The xy-plane is where z = 0. Points with z positive are above it, and points with z negative are below it.",
+        "bins": [
+          {
+            "id": "ab",
+            "label": "Above the xy-plane"
+          },
+          {
+            "id": "on",
+            "label": "On the xy-plane"
+          },
+          {
+            "id": "be",
+            "label": "Below the xy-plane"
+          }
+        ],
+        "items": [
+          {
+            "text": "(1, 2, 3)",
+            "bin": "ab",
+            "say": "z = 3 is positive."
+          },
+          {
+            "text": "(−4, 0, 2)",
+            "bin": "ab",
+            "say": "z = 2 is positive."
+          },
+          {
+            "text": "(6, −2, 1)",
+            "bin": "ab",
+            "say": "z = 1 is positive."
+          },
+          {
+            "text": "(2, 5, 0)",
+            "bin": "on",
+            "say": "z = 0."
+          },
+          {
+            "text": "(−1, −1, 0)",
+            "bin": "on",
+            "say": "z = 0, even though x and y are negative."
+          },
+          {
+            "text": "(3, −1, −5)",
+            "bin": "be",
+            "say": "z = −5 is negative."
+          },
+          {
+            "text": "(0, 0, −2)",
+            "bin": "be",
+            "say": "On the z-axis, below the origin."
+          },
+          {
+            "text": "(−3, 4, −1)",
+            "bin": "be",
+            "say": "z = −1 is negative."
+          }
+        ],
+        "doneText": "Points sorted!"
+      }
+    },
+    {
+      "label": "Key facts",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its value.",
+        "intro": "Space has three axes, three coordinate planes and eight octants.",
+        "pairs": [
+          [
+            {
+              "text": "Distance of (x, y, z) from the origin"
+            },
+            {
+              "text": "√(x² + y² + z²)"
+            },
+            "Pythagoras used twice."
+          ],
+          [
+            {
+              "text": "Distance between two points"
+            },
+            {
+              "text": "√((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)"
+            },
+            "Subtract the coordinates, then use Pythagoras."
+          ],
+          [
+            {
+              "text": "Any point on the x-axis"
+            },
+            {
+              "text": "(a, 0, 0)"
+            },
+            "On the x-axis, y and z are zero."
+          ],
+          [
+            {
+              "text": "Any point on the yz-plane"
+            },
+            {
+              "text": "(0, b, c)"
+            },
+            "On the yz-plane, x is zero."
+          ],
+          [
+            {
+              "text": "Number of octants"
+            },
+            {
+              "text": "8"
+            },
+            "Each coordinate can be positive or negative: 2 × 2 × 2."
+          ]
+        ],
+        "doneText": "Key facts matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The distance between (1, 2, 3) and (4, 6, 3) is…",
+            "options": ["5", "7", "25", "√7"],
+            "answer": 0,
+            "explain": "√(3² + 4² + 0²) = √25 = 5."
+          },
+          {
+            "q": "The point (−2, 3, −5) lies in octant…",
+            "options": ["6", "2", "7", "3"],
+            "answer": 0,
+            "explain": "Signs (−, +, −): octant 6."
+          },
+          {
+            "q": "Which point lies on the z-axis?",
+            "options": ["(0, 0, 7)", "(7, 0, 0)", "(0, 7, 0)", "(7, 7, 0)"],
+            "answer": 0,
+            "explain": "On the z-axis, x = 0 and y = 0."
+          },
+          {
+            "q": "The distance of (2, 3, 6) from the origin is…",
+            "options": ["7", "11", "49", "√11"],
+            "answer": 0,
+            "explain": "√(4 + 9 + 36) = √49 = 7."
+          },
+          {
+            "type": "truefalse",
+            "q": "The point (0, 4, 0) lies on the y-axis.",
+            "answer": true,
+            "explain": "Its x and z coordinates are both zero."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The point (3, −2, 5) is 2 units from the xz-plane.",
+            "reason": "The distance of a point from the xz-plane is the size of its y-coordinate.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "The points (1, 0, 0), (0, 1, 0) and (0, 0, 1) form a triangle that is…",
+            "options": ["equilateral", "right-angled", "isosceles but not equilateral", "scalene"],
+            "answer": 0,
+            "explain": "Each side is √2."
+          }
+        ]
+      }
+    }
+  ]
+}

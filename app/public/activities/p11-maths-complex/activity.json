@@ -1,0 +1,292 @@
+{
+  "id": "p11-maths-complex",
+  "level": "inter-1",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Complex numbers and quadratic equations",
+  "icon": "🔢",
+  "topic": "The imaginary unit i, complex numbers, algebra of complex numbers, modulus and conjugate, the Argand plane, quadratic equations with complex roots",
+  "concept": "maths.algebra.complex-numbers",
+  "doneText": "Chapter complete! You can place a complex number on the plane.",
+  "steps": [
+    {
+      "label": "Argand plane",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the real part a and the imaginary part b. Watch z, its conjugate and i z move.",
+        "intro": "The complex number z = a + ib is the point (a, b). Its modulus |z| is its distance from the origin, √(a² + b²).",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "Real part, a",
+            "min": -4,
+            "max": 4,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Imaginary part, b",
+            "min": -4,
+            "max": 4,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "r": "sqrt(a * a + b * b)",
+          "re2": "a * a - b * b",
+          "im2": "2 * a * b"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"cxgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"cxmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"cxsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"cxds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><clipPath id=\"cgclip\"><rect x=\"60\" y=\"30\" width=\"360\" height=\"360\"/></clipPath><rect x=\"60\" y=\"30\" width=\"360\" height=\"360\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"60\" y1=\"30\" x2=\"60\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"96\" y1=\"30\" x2=\"96\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"132\" y1=\"30\" x2=\"132\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"168\" y1=\"30\" x2=\"168\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"204\" y1=\"30\" x2=\"204\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"240\" y1=\"30\" x2=\"240\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"276\" y1=\"30\" x2=\"276\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"312\" y1=\"30\" x2=\"312\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"348\" y1=\"30\" x2=\"348\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"384\" y1=\"30\" x2=\"384\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"420\" y1=\"30\" x2=\"420\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"390\" x2=\"420\" y2=\"390\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"354\" x2=\"420\" y2=\"354\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"318\" x2=\"420\" y2=\"318\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"282\" x2=\"420\" y2=\"282\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"246\" x2=\"420\" y2=\"246\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"210\" x2=\"420\" y2=\"210\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"174\" x2=\"420\" y2=\"174\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"138\" x2=\"420\" y2=\"138\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"102\" x2=\"420\" y2=\"102\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"66\" x2=\"420\" y2=\"66\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"30\" x2=\"420\" y2=\"30\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"210\" x2=\"420\" y2=\"210\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"30\" x2=\"240\" y2=\"390\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"96\" y=\"232\">-4</text><text x=\"132\" y=\"232\">-3</text><text x=\"168\" y=\"232\">-2</text><text x=\"204\" y=\"232\">-1</text><text x=\"240\" y=\"232\">0</text><text x=\"276\" y=\"232\">1</text><text x=\"312\" y=\"232\">2</text><text x=\"348\" y=\"232\">3</text><text x=\"384\" y=\"232\">4</text><text x=\"220\" y=\"396\">-5</text><text x=\"220\" y=\"360\">-4</text><text x=\"220\" y=\"324\">-3</text><text x=\"220\" y=\"288\">-2</text><text x=\"220\" y=\"252\">-1</text><text x=\"220\" y=\"180\">1</text><text x=\"220\" y=\"144\">2</text><text x=\"220\" y=\"108\">3</text><text x=\"220\" y=\"72\">4</text><text x=\"220\" y=\"36\">5</text></g><text x=\"416\" y=\"234\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">Re</text><text x=\"250\" y=\"54\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Im</text><line x1=\"240\" y1=\"210\" x2=\"{60 + ((-b) - (-5))*36.0000}\" y2=\"{390 - ((a) - (-5))*36.0000}\" stroke=\"#2FA86A\" stroke-width=\"4\" stroke-dasharray=\"7 6\"/><line x1=\"240\" y1=\"210\" x2=\"{60 + ((a) - (-5))*36.0000}\" y2=\"{390 - ((-b) - (-5))*36.0000}\" stroke=\"#3D6FD6\" stroke-width=\"4\" stroke-dasharray=\"7 6\"/><line x1=\"240\" y1=\"210\" x2=\"{60 + ((a) - (-5))*36.0000}\" y2=\"{390 - ((b) - (-5))*36.0000}\" stroke=\"#CC3054\" stroke-width=\"6\"/><circle cx=\"{60 + ((-b) - (-5))*36.0000}\" cy=\"{390 - ((a) - (-5))*36.0000}\" r=\"10\" fill=\"#2FA86A\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"{60 + ((a) - (-5))*36.0000}\" cy=\"{390 - ((-b) - (-5))*36.0000}\" r=\"10\" fill=\"#3D6FD6\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"{60 + ((a) - (-5))*36.0000}\" cy=\"{390 - ((b) - (-5))*36.0000}\" r=\"13\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"450\" y=\"58\" font-size=\"28\" font-weight=\"800\" fill=\"#3D0E37\">z = a + ib</text><text x=\"450\" y=\"106\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">z = ({a}, {b})</text><text x=\"450\" y=\"148\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">|z| = {r:3}</text><text x=\"450\" y=\"190\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">z² = {re2} + ({im2})i</text><text x=\"450\" y=\"232\" font-size=\"20\" font-weight=\"800\" fill=\"#3D6FD6\">conjugate z̄ = ({a}, {-b})</text><text x=\"450\" y=\"274\" font-size=\"20\" font-weight=\"800\" fill=\"#2FA86A\">i z = ({-b}, {a}): turned 90°</text></svg>",
+        "solution": {
+          "title": "Modulus and square",
+          "lines": ["|z| = √({a}² + {b}²) = {r:3}", "z² = (a² − b²) + 2abi = {re2} + ({im2})i"],
+          "note": "The conjugate a − ib is the mirror image in the real axis. Multiplying by i turns a point through 90° about the origin."
+        },
+        "predict": [
+          {
+            "text": "z = 1 + i has modulus √2. Now make z = 2 + 2i. The modulus will…",
+            "set": {
+              "a": 1,
+              "b": 1
+            },
+            "then": {
+              "a": 2,
+              "b": 2
+            },
+            "options": ["double", "stay the same", "become four times as big"],
+            "answer": 0,
+            "explain": "The point is twice as far from the origin: |2 + 2i| = 2√2."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make |z| = 5.",
+            "outputs": [
+              {
+                "id": "r",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "say": "3 and 4 work: √(9 + 16) = 5."
+          },
+          {
+            "text": "Make z² = −4.",
+            "outputs": [
+              {
+                "id": "re2",
+                "equals": -4
+              },
+              {
+                "id": "im2",
+                "equals": 0
+              }
+            ],
+            "say": "z = 2i or −2i: (2i)² = 4i² = −4."
+          },
+          {
+            "text": "Make z equal to its own conjugate, with |z| = 3.",
+            "outputs": [
+              {
+                "id": "im2",
+                "equals": 0
+              },
+              {
+                "id": "r",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "inputs": [
+              {
+                "id": "b",
+                "equals": 0
+              }
+            ],
+            "say": "A real number, 3 or −3: it lies on the real axis, its own mirror image."
+          }
+        ],
+        "doneText": "You can place a complex number!"
+      }
+    },
+    {
+      "label": "Real or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each value into the right group.",
+        "intro": "i² = −1. A complex number is real when its imaginary part is zero.",
+        "bins": [
+          {
+            "id": "re",
+            "label": "A real number"
+          },
+          {
+            "id": "nr",
+            "label": "Not a real number"
+          }
+        ],
+        "items": [
+          {
+            "text": "i²",
+            "bin": "re",
+            "say": "i² = −1."
+          },
+          {
+            "text": "i⁴",
+            "bin": "re",
+            "say": "i⁴ = (i²)² = 1."
+          },
+          {
+            "text": "(1 + i)(1 − i)",
+            "bin": "re",
+            "say": "1 − i² = 2."
+          },
+          {
+            "text": "|3 + 4i|",
+            "bin": "re",
+            "say": "A modulus is always a real number: 5."
+          },
+          {
+            "text": "i",
+            "bin": "nr",
+            "say": "i is the imaginary unit."
+          },
+          {
+            "text": "i³",
+            "bin": "nr",
+            "say": "i³ = i² × i = −i."
+          },
+          {
+            "text": "√−4",
+            "bin": "nr",
+            "say": "√−4 = 2i."
+          },
+          {
+            "text": "1 + i",
+            "bin": "nr",
+            "say": "Its imaginary part is 1."
+          }
+        ],
+        "doneText": "Real and not real sorted!"
+      }
+    },
+    {
+      "label": "Powers and parts",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each expression onto its value.",
+        "intro": "The powers of i repeat in a cycle of four: i, −1, −i, 1.",
+        "pairs": [
+          [
+            {
+              "text": "i²"
+            },
+            {
+              "text": "−1"
+            },
+            "That is how i is defined."
+          ],
+          [
+            {
+              "text": "i³"
+            },
+            {
+              "text": "−i"
+            },
+            "i² × i = −i."
+          ],
+          [
+            {
+              "text": "i⁴"
+            },
+            {
+              "text": "1"
+            },
+            "(−1) × (−1) = 1."
+          ],
+          [
+            {
+              "text": "|3 + 4i|"
+            },
+            {
+              "text": "5"
+            },
+            "√(9 + 16) = 5."
+          ],
+          [
+            {
+              "text": "Conjugate of 2 − 5i"
+            },
+            {
+              "text": "2 + 5i"
+            },
+            "Change the sign of the imaginary part."
+          ]
+        ],
+        "doneText": "Powers and parts matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The roots of x² + 9 = 0 are…",
+            "options": ["±3i", "±3", "±9i", "3 and −9"],
+            "answer": 0,
+            "explain": "x² = −9, so x = ±√−9 = ±3i."
+          },
+          {
+            "q": "(2 + 3i) + (4 − i) is…",
+            "options": ["6 + 2i", "6 + 4i", "8 − 3i", "2 + 2i"],
+            "answer": 0,
+            "explain": "Add the real parts and the imaginary parts separately."
+          },
+          {
+            "q": "i¹⁰ is equal to…",
+            "options": ["−1", "1", "i", "−i"],
+            "answer": 0,
+            "explain": "10 = 4 × 2 + 2, so i¹⁰ = i² = −1."
+          },
+          {
+            "q": "The multiplicative inverse of i is…",
+            "options": ["−i", "i", "1", "−1"],
+            "answer": 0,
+            "explain": "i × (−i) = −i² = 1."
+          },
+          {
+            "type": "truefalse",
+            "q": "A quadratic equation with real coefficients and a negative discriminant has two complex roots that are conjugates.",
+            "answer": true,
+            "explain": "The roots are (−b ± i√(4ac − b²)) ÷ 2a."
+          },
+          {
+            "type": "assertion",
+            "assertion": "z × z̄ = |z|² for every complex number z.",
+            "reason": "(a + ib)(a − ib) = a² + b².",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "The modulus of 1 − i is…",
+            "options": ["√2", "2", "1", "0"],
+            "answer": 0,
+            "explain": "√(1² + (−1)²) = √2."
+          }
+        ]
+      }
+    }
+  ]
+}

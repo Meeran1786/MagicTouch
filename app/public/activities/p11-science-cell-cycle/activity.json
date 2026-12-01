@@ -1,0 +1,268 @@
+{
+  "id": "p11-science-cell-cycle",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Cell cycle and cell division",
+  "icon": "🧬",
+  "topic": "Phases of the cell cycle, M phase: mitosis and its significance, meiosis I and II and the significance of meiosis",
+  "concept": "science.biology.cell-cycle",
+  "doneText": "Chapter complete! You can follow a cell through its cycle.",
+  "steps": [
+    {
+      "label": "DNA through the cycle",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move through the 24 hours of a cell cycle. Watch the phase and the amount of DNA.",
+        "intro": "A human cell in culture divides about once every 24 hours. Mitosis lasts only about an hour; most of the time is interphase: G1, S, when the DNA doubles from 2C to 4C, and G2.",
+        "sliders": [
+          {
+            "id": "t",
+            "label": "Time",
+            "min": 0,
+            "max": 24,
+            "step": 1,
+            "value": 4,
+            "unit": "h"
+          }
+        ],
+        "formulas": {
+          "C": "2 + 2*min(1, max(0, (t - 11)/8)) - 2*max(0, t - 23)",
+          "ph": "1 + min(1, max(0, t - 10)) + min(1, max(0, t - 18)) + min(1, max(0, t - 22))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ccgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"ccmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"ccsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"ccds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><clipPath id=\"ccclip\"><rect x=\"60\" y=\"40\" width=\"360\" height=\"260\"/></clipPath><rect x=\"60\" y=\"40\" width=\"360\" height=\"260\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"300\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"120\" y1=\"40\" x2=\"120\" y2=\"300\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"40\" x2=\"180\" y2=\"300\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"240\" y1=\"40\" x2=\"240\" y2=\"300\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"300\" y1=\"40\" x2=\"300\" y2=\"300\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"360\" y1=\"40\" x2=\"360\" y2=\"300\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"420\" y1=\"40\" x2=\"420\" y2=\"300\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"300\" x2=\"420\" y2=\"300\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"248\" x2=\"420\" y2=\"248\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"196\" x2=\"420\" y2=\"196\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"144\" x2=\"420\" y2=\"144\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"92\" x2=\"420\" y2=\"92\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"40\" x2=\"420\" y2=\"40\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"300\" x2=\"420\" y2=\"300\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"300\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"120\" y=\"322\">4</text><text x=\"180\" y=\"322\">8</text><text x=\"240\" y=\"322\">12</text><text x=\"300\" y=\"322\">16</text><text x=\"360\" y=\"322\">20</text><text x=\"40\" y=\"254\">1</text><text x=\"40\" y=\"202\">2</text><text x=\"40\" y=\"150\">3</text><text x=\"40\" y=\"98\">4</text><text x=\"40\" y=\"46\">5</text></g><text x=\"416\" y=\"350\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">hours</text><text x=\"60\" y=\"30\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">DNA (C)</text><rect x=\"60\" y=\"40\" width=\"165\" height=\"260\" fill=\"#E8F3EA\"/><text x=\"142.5\" y=\"66\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">G1</text><rect x=\"225\" y=\"40\" width=\"120\" height=\"260\" fill=\"#FDEFD9\"/><text x=\"285\" y=\"66\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">S</text><rect x=\"345\" y=\"40\" width=\"60\" height=\"260\" fill=\"#E6EEFB\"/><text x=\"375\" y=\"66\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">G2</text><rect x=\"405\" y=\"40\" width=\"15\" height=\"260\" fill=\"#FBE0E8\"/><text x=\"412.5\" y=\"66\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">M</text><path d=\"M60,196 L225,196 L345,92 L405,92 L420,196\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"5\" stroke-linejoin=\"round\"/><line x1=\"{60 + ((t) - (0))*15.0000}\" y1=\"40\" x2=\"{60 + ((t) - (0))*15.0000}\" y2=\"300\" stroke=\"#3D0E37\" stroke-width=\"3\"/><circle cx=\"{60 + ((t) - (0))*15.0000}\" cy=\"{300 - ((C) - (0))*52.0000}\" r=\"11\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"460\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">A 24-hour cell cycle</text><text x=\"460\" y=\"104\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Time = {t} h</text><text x=\"460\" y=\"150\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">DNA = {C:1} C</text><g opacity=\"{max(0, 1 - abs(ph - 1))}\"><text x=\"460\" y=\"200\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">G1: the cell grows</text></g><g opacity=\"{max(0, 1 - abs(ph - 2))}\"><text x=\"460\" y=\"200\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">S: DNA is copied</text></g><g opacity=\"{max(0, 1 - abs(ph - 3))}\"><text x=\"460\" y=\"200\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">G2: ready to divide</text></g><g opacity=\"{max(0, 1 - abs(ph - 4))}\"><text x=\"460\" y=\"200\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">M: mitosis</text></g><text x=\"460\" y=\"262\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">C: amount of DNA in a</text><text x=\"460\" y=\"288\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">haploid set of chromosomes</text><text x=\"460\" y=\"330\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">phase lengths: a typical cycle</text></svg>",
+        "solution": {
+          "title": "DNA content",
+          "lines": ["At {t} hours the DNA is {C:1} C", "2C in G1, doubling in S, 4C in G2, back to 2C after division"],
+          "note": "The chromosome number stays the same in S phase: each chromosome now has two chromatids."
+        },
+        "predict": [
+          {
+            "text": "At 4 hours the cell is in G1 with 2C of DNA. Move to 21 hours, in G2. The DNA will be…",
+            "set": {
+              "t": 4
+            },
+            "then": {
+              "t": 21
+            },
+            "options": ["4C, doubled", "still 2C", "1C, halved"],
+            "answer": 0,
+            "explain": "The DNA was copied in S phase."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Find the moment the DNA is 3C.",
+            "outputs": [
+              {
+                "id": "C",
+                "equals": 3
+              }
+            ],
+            "say": "Halfway through S phase, at 15 hours."
+          },
+          {
+            "text": "Show the cell in G2.",
+            "outputs": [
+              {
+                "id": "ph",
+                "equals": 3
+              }
+            ],
+            "say": "DNA copied, the cell gets ready to divide."
+          },
+          {
+            "text": "Show the end of division: two cells, each with 2C.",
+            "outputs": [
+              {
+                "id": "ph",
+                "equals": 4
+              },
+              {
+                "id": "C",
+                "equals": 2
+              }
+            ],
+            "say": "After mitosis each daughter cell has 2C again."
+          }
+        ],
+        "doneText": "You can follow the cell cycle!"
+      }
+    },
+    {
+      "label": "Mitosis or meiosis?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each feature into its division.",
+        "intro": "Mitosis keeps the chromosome number. Meiosis halves it and makes variation.",
+        "bins": [
+          {
+            "id": "mi",
+            "label": "Mitosis"
+          },
+          {
+            "id": "me",
+            "label": "Meiosis"
+          }
+        ],
+        "items": [
+          {
+            "text": "Two daughter cells",
+            "bin": "mi",
+            "say": "One division."
+          },
+          {
+            "text": "Four daughter cells",
+            "bin": "me",
+            "say": "Two divisions: meiosis I and II."
+          },
+          {
+            "text": "Chromosome number stays the same",
+            "bin": "mi",
+            "say": "Equational division."
+          },
+          {
+            "text": "Chromosome number is halved",
+            "bin": "me",
+            "say": "Reductional division."
+          },
+          {
+            "text": "Crossing over in pachytene",
+            "bin": "me",
+            "say": "Homologous chromosomes swap pieces."
+          },
+          {
+            "text": "Growth and repair of the body",
+            "bin": "mi",
+            "say": "Healing a wound."
+          },
+          {
+            "text": "Makes gametes",
+            "bin": "me",
+            "say": "Sex cells are haploid."
+          },
+          {
+            "text": "Daughter cells identical to the parent",
+            "bin": "mi",
+            "say": "No new combinations."
+          }
+        ],
+        "doneText": "Divisions sorted!"
+      }
+    },
+    {
+      "label": "Stages",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each stage onto what happens in it.",
+        "intro": "Mitosis runs through four stages after interphase.",
+        "pairs": [
+          [
+            {
+              "text": "Prophase"
+            },
+            {
+              "text": "Chromosomes condense"
+            },
+            "The nuclear envelope starts to break up."
+          ],
+          [
+            {
+              "text": "Metaphase"
+            },
+            {
+              "text": "Chromosomes line up at the equator"
+            },
+            "The best stage to count chromosomes."
+          ],
+          [
+            {
+              "text": "Anaphase"
+            },
+            {
+              "text": "Chromatids move to opposite poles"
+            },
+            "The centromeres split."
+          ],
+          [
+            {
+              "text": "Telophase"
+            },
+            {
+              "text": "Nuclear envelopes form again"
+            },
+            "Two new nuclei."
+          ],
+          [
+            {
+              "text": "Cytokinesis"
+            },
+            {
+              "text": "The cytoplasm divides"
+            },
+            "A cell plate forms in plant cells."
+          ]
+        ],
+        "doneText": "Stages matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "DNA is copied in the…",
+            "options": ["S phase", "G1 phase", "G2 phase", "M phase"],
+            "answer": 0,
+            "explain": "S stands for synthesis."
+          },
+          {
+            "q": "Cells that stop dividing enter a quiet stage called…",
+            "options": ["G0", "G1", "S", "G2"],
+            "answer": 0,
+            "explain": "The quiescent stage."
+          },
+          {
+            "q": "Crossing over happens during…",
+            "options": ["pachytene", "leptotene", "diakinesis", "anaphase II"],
+            "answer": 0,
+            "explain": "Between non-sister chromatids of homologous chromosomes."
+          },
+          {
+            "q": "A cell with 2n = 20 goes through meiosis. Each daughter cell has…",
+            "options": ["10 chromosomes", "20 chromosomes", "40 chromosomes", "5 chromosomes"],
+            "answer": 0,
+            "explain": "Meiosis halves the number: n = 10."
+          },
+          {
+            "type": "truefalse",
+            "q": "In a 24-hour human cell cycle, mitosis takes only about an hour.",
+            "answer": true,
+            "explain": "Interphase takes more than 95 % of the time."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Meiosis creates variation in the offspring.",
+            "reason": "Crossing over and the independent sorting of chromosomes mix the genes.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Chromosomes are easiest to count and study at…",
+            "options": ["metaphase", "prophase", "telophase", "interphase"],
+            "answer": 0,
+            "explain": "They are most condensed and lined up."
+          }
+        ]
+      }
+    }
+  ]
+}
