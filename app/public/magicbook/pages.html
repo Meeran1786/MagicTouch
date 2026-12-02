@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MagicBook · Space: pages to print</title>
+    <!-- Print these on A4, landscape, "fit to page", in colour. Then open /magicbook/ on a phone. -->
+    <style>
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        margin: 0;
+        font-family: Calibri, Carlito, sans-serif;
+      }
+      img {
+        display: block;
+        width: 100%;
+        max-height: 190mm;
+        object-fit: contain;
+        page-break-after: always;
+        margin: 0 auto 12px;
+      }
+      @media screen {
+        body {
+          background: #f7f1f5;
+          padding: 20px;
+        }
+        img {
+          max-width: 900px;
+          box-shadow: 0 8px 24px #0003;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img src="pages/page-1.png" alt="MagicBook page 1: The Solar System" />
+    <img src="pages/page-2.png" alt="MagicBook page 2: Earth and Moon" />
+    <img src="pages/page-3.png" alt="MagicBook page 3: Saturn" />
+  </body>
+</html>

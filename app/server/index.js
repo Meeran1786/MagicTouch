@@ -14,7 +14,13 @@
 //   MT_SIGNUP=first      first = only the first wall account can be created from the
 //                        login screen; always = anyone can; never = nobody can
 //   MT_LICENCE=...       the school's licence file (default: data/licence.json)
+//   HTTPS_PORT=8443      a second, secure (https) address for phones: a phone browser opens the
+//                        camera only on https, which MagicBook AR (/magicbook/) needs. The wall makes
+//                        its own certificate in data/https/ with openssl the first time (the phone
+//                        warns once, "Advanced → Proceed"). HTTPS_PORT=0 turns it off.
 import http from "node:http";
+import https from "node:https";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -257,6 +263,40 @@ export function createServer({
   });
 }
 
+// A self-made certificate for the https address, made once with openssl and kept in data/https/.
+// Returns null (no https address) where openssl is missing.
+function localCertificate(dir) {
+  const key = path.join(dir, "key.pem"),
+    cert = path.join(dir, "cert.pem");
+  try {
+    if (!fs.existsSync(key) || !fs.existsSync(cert)) {
+      fs.mkdirSync(dir, { recursive: true });
+      execFileSync(
+        "openssl",
+        [
+          "req",
+          "-x509",
+          "-newkey",
+          "rsa:2048",
+          "-nodes",
+          "-keyout",
+          key,
+          "-out",
+          cert,
+          "-days",
+          "3650",
+          "-subj",
+          "/CN=MagicTouch wall",
+        ],
+        { stdio: "ignore" },
+      );
+    }
+    return { key: fs.readFileSync(key), cert: fs.readFileSync(cert) };
+  } catch {
+    return null;
+  }
+}
+
 function lanAddresses() {
   return Object.values(os.networkInterfaces())
     .flat()
@@ -280,6 +320,20 @@ async function main() {
       lanAddresses().forEach((a) => console.log(`  Phone remote: http://${a}:${port}/  (same Wi-Fi)`));
     console.log(`  Logins kept in: ${dataDir}\n  Press Ctrl+C to stop.`);
   });
+  // the same app on https, for phone pages that use the camera (MagicBook AR)
+  const httpsPort = +(process.env.HTTPS_PORT ?? 8443);
+  const tls = httpsPort ? localCertificate(path.join(dataDir, "https")) : null;
+  let secure = null;
+  if (tls) {
+    secure = https.createServer(tls, server.listeners("request")[0]);
+    secure.on("error", (e) => console.log(`  (no https address: ${e.message})`));
+    secure.listen(httpsPort, host, () => {
+      if (host === "0.0.0.0")
+        lanAddresses().forEach((a) =>
+          console.log(`  MagicBook AR: https://${a}:${httpsPort}/magicbook/  (phone camera, same Wi-Fi)`),
+        );
+    });
+  }
   // Tidy up once an hour: expired sign-ins, and usage totals older than USAGE.keepDays.
   const tidy = () =>
     store
@@ -289,6 +343,7 @@ async function main() {
   setInterval(tidy, 60 * 60 * 1000).unref();
   const stop = async () => {
     server.close();
+    if (secure) secure.close();
     await store.flush();
     process.exit(0);
   };
