@@ -1,0 +1,284 @@
+{
+  "id": "p12-science-biomolecules",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Biomolecules",
+  "icon": "🥚",
+  "topic": "Carbohydrates: classification, glucose and fructose, disaccharides and polysaccharides, importance; proteins: amino acids, the peptide bond, structure of proteins and denaturation; enzymes; vitamins: classification and deficiency diseases; nucleic acids: DNA and RNA; hormones",
+  "concept": "science.chemistry.biomolecules",
+  "doneText": "Chapter complete! You understand biomolecules.",
+  "steps": [
+    {
+      "label": "Building a peptide",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the number and kind of amino acids. Watch the peptide bonds and the mass of the chain.",
+        "intro": "Amino acids join by peptide bonds. Each bond links the COOH of one amino acid to the NH₂ of the next and gives off one molecule of water, 18 grams per mole.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Amino acids",
+            "min": 2,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "t",
+            "label": "Kind of amino acid",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "am": "75*max(0, 1 - abs(t - 1)) + 89*max(0, 1 - abs(t - 2)) + 105*max(0, 1 - abs(t - 3))",
+          "b": "n - 1",
+          "w": "18*(n - 1)",
+          "M": "am*n - 18*(n - 1)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"bmgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"bmmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"bmsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"bmds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><g font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\"><text x=\"380\" y=\"50\" opacity=\"{max(0, 1 - abs(t - 1))}\">glycine, 75 g per mol each</text><text x=\"380\" y=\"50\" opacity=\"{max(0, 1 - abs(t - 2))}\">alanine, 89 g per mol each</text><text x=\"380\" y=\"50\" opacity=\"{max(0, 1 - abs(t - 3))}\">serine, 105 g per mol each</text></g><g opacity=\"{min(1, max(0, n - 1))}\"><line x1=\"60\" y1=\"160\" x2=\"132\" y2=\"214\" stroke=\"#631654\" stroke-width=\"8\"/><path d=\"M96 92 q-8 12 0 18 q8 -6 0 -18 z\" fill=\"#3D6FD6\"/></g><g opacity=\"{min(1, max(0, n - 2))}\"><line x1=\"132\" y1=\"214\" x2=\"204\" y2=\"160\" stroke=\"#631654\" stroke-width=\"8\"/><path d=\"M168 92 q-8 12 0 18 q8 -6 0 -18 z\" fill=\"#3D6FD6\"/></g><g opacity=\"{min(1, max(0, n - 3))}\"><line x1=\"204\" y1=\"160\" x2=\"276\" y2=\"214\" stroke=\"#631654\" stroke-width=\"8\"/><path d=\"M240 92 q-8 12 0 18 q8 -6 0 -18 z\" fill=\"#3D6FD6\"/></g><g opacity=\"{min(1, max(0, n - 4))}\"><line x1=\"276\" y1=\"214\" x2=\"348\" y2=\"160\" stroke=\"#631654\" stroke-width=\"8\"/><path d=\"M312 92 q-8 12 0 18 q8 -6 0 -18 z\" fill=\"#3D6FD6\"/></g><g opacity=\"{min(1, max(0, n - 5))}\"><line x1=\"348\" y1=\"160\" x2=\"420\" y2=\"214\" stroke=\"#631654\" stroke-width=\"8\"/><path d=\"M384 92 q-8 12 0 18 q8 -6 0 -18 z\" fill=\"#3D6FD6\"/></g><g opacity=\"{min(1, max(0, n - 6))}\"><line x1=\"420\" y1=\"214\" x2=\"492\" y2=\"160\" stroke=\"#631654\" stroke-width=\"8\"/><path d=\"M456 92 q-8 12 0 18 q8 -6 0 -18 z\" fill=\"#3D6FD6\"/></g><g opacity=\"{min(1, max(0, n - 7))}\"><line x1=\"492\" y1=\"160\" x2=\"564\" y2=\"214\" stroke=\"#631654\" stroke-width=\"8\"/><path d=\"M528 92 q-8 12 0 18 q8 -6 0 -18 z\" fill=\"#3D6FD6\"/></g><g opacity=\"{min(1, max(0, n - 8))}\"><line x1=\"564\" y1=\"214\" x2=\"636\" y2=\"160\" stroke=\"#631654\" stroke-width=\"8\"/><path d=\"M600 92 q-8 12 0 18 q8 -6 0 -18 z\" fill=\"#3D6FD6\"/></g><g opacity=\"{min(1, max(0, n - 9))}\"><line x1=\"636\" y1=\"160\" x2=\"708\" y2=\"214\" stroke=\"#631654\" stroke-width=\"8\"/><path d=\"M672 92 q-8 12 0 18 q8 -6 0 -18 z\" fill=\"#3D6FD6\"/></g><g opacity=\"{min(1, max(0, n - 0))}\"><ellipse cx=\"60\" cy=\"194\" rx=\"22\" ry=\"6\" fill=\"url(#bmsh)\"/><circle cx=\"60\" cy=\"160\" r=\"24\" fill=\"hsl({330 - (t - 1)*100}, 62%, 52%)\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"60\" y=\"167\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">1</text></g><g opacity=\"{min(1, max(0, n - 1))}\"><ellipse cx=\"132\" cy=\"248\" rx=\"22\" ry=\"6\" fill=\"url(#bmsh)\"/><circle cx=\"132\" cy=\"214\" r=\"24\" fill=\"hsl({330 - (t - 1)*100}, 62%, 52%)\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"132\" y=\"221\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">2</text></g><g opacity=\"{min(1, max(0, n - 2))}\"><ellipse cx=\"204\" cy=\"194\" rx=\"22\" ry=\"6\" fill=\"url(#bmsh)\"/><circle cx=\"204\" cy=\"160\" r=\"24\" fill=\"hsl({330 - (t - 1)*100}, 62%, 52%)\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"204\" y=\"167\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">3</text></g><g opacity=\"{min(1, max(0, n - 3))}\"><ellipse cx=\"276\" cy=\"248\" rx=\"22\" ry=\"6\" fill=\"url(#bmsh)\"/><circle cx=\"276\" cy=\"214\" r=\"24\" fill=\"hsl({330 - (t - 1)*100}, 62%, 52%)\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"276\" y=\"221\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">4</text></g><g opacity=\"{min(1, max(0, n - 4))}\"><ellipse cx=\"348\" cy=\"194\" rx=\"22\" ry=\"6\" fill=\"url(#bmsh)\"/><circle cx=\"348\" cy=\"160\" r=\"24\" fill=\"hsl({330 - (t - 1)*100}, 62%, 52%)\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"348\" y=\"167\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">5</text></g><g opacity=\"{min(1, max(0, n - 5))}\"><ellipse cx=\"420\" cy=\"248\" rx=\"22\" ry=\"6\" fill=\"url(#bmsh)\"/><circle cx=\"420\" cy=\"214\" r=\"24\" fill=\"hsl({330 - (t - 1)*100}, 62%, 52%)\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"420\" y=\"221\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">6</text></g><g opacity=\"{min(1, max(0, n - 6))}\"><ellipse cx=\"492\" cy=\"194\" rx=\"22\" ry=\"6\" fill=\"url(#bmsh)\"/><circle cx=\"492\" cy=\"160\" r=\"24\" fill=\"hsl({330 - (t - 1)*100}, 62%, 52%)\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"492\" y=\"167\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">7</text></g><g opacity=\"{min(1, max(0, n - 7))}\"><ellipse cx=\"564\" cy=\"248\" rx=\"22\" ry=\"6\" fill=\"url(#bmsh)\"/><circle cx=\"564\" cy=\"214\" r=\"24\" fill=\"hsl({330 - (t - 1)*100}, 62%, 52%)\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"564\" y=\"221\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">8</text></g><g opacity=\"{min(1, max(0, n - 8))}\"><ellipse cx=\"636\" cy=\"194\" rx=\"22\" ry=\"6\" fill=\"url(#bmsh)\"/><circle cx=\"636\" cy=\"160\" r=\"24\" fill=\"hsl({330 - (t - 1)*100}, 62%, 52%)\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"636\" y=\"167\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">9</text></g><g opacity=\"{min(1, max(0, n - 9))}\"><ellipse cx=\"708\" cy=\"248\" rx=\"22\" ry=\"6\" fill=\"url(#bmsh)\"/><circle cx=\"708\" cy=\"214\" r=\"24\" fill=\"hsl({330 - (t - 1)*100}, 62%, 52%)\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"708\" y=\"221\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">10</text></g><text x=\"380\" y=\"80\" font-size=\"18\" font-weight=\"700\" fill=\"#3D6FD6\" text-anchor=\"middle\">one water molecule leaves at each peptide bond</text><text x=\"60\" y=\"300\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">Amino acids {n:0}</text><text x=\"60\" y=\"344\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">Peptide bonds {b:0}</text><text x=\"400\" y=\"300\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">Water lost {w:0} g per mol</text><text x=\"400\" y=\"344\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Mass = {M:0} g per mol</text><text x=\"60\" y=\"400\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">–CO–NH– links join the chain, end to end</text></svg>",
+        "solution": {
+          "title": "Mass of the peptide",
+          "lines": ["Peptide bonds = {n:0} − 1 = {b:0}", "Mass = {n:0} × {am:0} − 18 × {b:0} = {M:0} g per mol"],
+          "note": "Kind 1 is glycine (75), kind 2 alanine (89), kind 3 serine (105 g per mol)."
+        },
+        "predict": [
+          {
+            "text": "One more glycine joins a dipeptide of glycine. The mass of the chain will…",
+            "set": {
+              "n": 2,
+              "t": 1
+            },
+            "then": {
+              "n": 3,
+              "t": 1
+            },
+            "options": ["rise by 57", "rise by 75", "rise by 18"],
+            "answer": 0,
+            "explain": "75 for the glycine, less 18 for the water given off: from 132 to 189."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a chain with 9 peptide bonds.",
+            "outputs": [
+              {
+                "id": "b",
+                "equals": 9,
+                "tol": 0.001
+              }
+            ],
+            "say": "Ten amino acids in a row."
+          },
+          {
+            "text": "Make glycylglycine, mass 132 g per mol.",
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 132,
+                "tol": 0.001
+              }
+            ],
+            "say": "Two glycines, less one water."
+          },
+          {
+            "text": "Make a chain of mass 231 g per mol.",
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 231,
+                "tol": 0.001
+              }
+            ],
+            "say": "Three alanines, less two waters."
+          }
+        ],
+        "doneText": "You can build a peptide!"
+      }
+    },
+    {
+      "label": "Which biomolecule?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each example to its family of biomolecules.",
+        "intro": "Living things are built from carbohydrates, proteins, nucleic acids and more.",
+        "bins": [
+          {
+            "id": "c",
+            "label": "Carbohydrate"
+          },
+          {
+            "id": "p",
+            "label": "Protein"
+          },
+          {
+            "id": "n",
+            "label": "Nucleic acid"
+          }
+        ],
+        "items": [
+          {
+            "text": "Starch in rice and wheat",
+            "bin": "c",
+            "say": "A store of glucose in plants."
+          },
+          {
+            "text": "Cellulose in cotton",
+            "bin": "c",
+            "say": "Humans cannot digest it."
+          },
+          {
+            "text": "Sucrose, table sugar",
+            "bin": "c",
+            "say": "Glucose joined to fructose."
+          },
+          {
+            "text": "Keratin in hair and nails",
+            "bin": "p",
+            "say": "A fibrous protein."
+          },
+          {
+            "text": "Haemoglobin in blood",
+            "bin": "p",
+            "say": "A globular protein that carries oxygen."
+          },
+          {
+            "text": "Insulin, which controls blood sugar",
+            "bin": "p",
+            "say": "A protein hormone."
+          },
+          {
+            "text": "DNA, carrying the genes",
+            "bin": "n",
+            "say": "A double helix of nucleotides."
+          },
+          {
+            "text": "RNA, which helps make proteins",
+            "bin": "n",
+            "say": "It has ribose and uracil."
+          }
+        ],
+        "doneText": "Biomolecules sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe biomolecules.",
+        "pairs": [
+          [
+            {
+              "text": "Zwitterion"
+            },
+            {
+              "text": "An amino acid carrying both a positive and a negative charge"
+            },
+            "Its NH₃⁺ and COO⁻ groups balance."
+          ],
+          [
+            {
+              "text": "Denaturation"
+            },
+            {
+              "text": "A protein loses its shape when heated or acidified"
+            },
+            "Like an egg white turning solid when boiled."
+          ],
+          [
+            {
+              "text": "Enzyme"
+            },
+            {
+              "text": "A protein that speeds up a reaction in the body"
+            },
+            "Each one is specific to its substrate."
+          ],
+          [
+            {
+              "text": "Glycosidic linkage"
+            },
+            {
+              "text": "The oxygen bridge joining two sugar units"
+            },
+            "It joins glucose and fructose in sucrose."
+          ],
+          [
+            {
+              "text": "Nucleotide"
+            },
+            {
+              "text": "A sugar, a phosphate and a base joined together"
+            },
+            "The building block of DNA and RNA."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Lack of vitamin C causes…",
+            "options": ["scurvy", "rickets", "night blindness", "beriberi"],
+            "answer": 0,
+            "explain": "Bleeding gums are a sign of it."
+          },
+          {
+            "q": "Which sugar is a reducing sugar?",
+            "options": ["maltose", "sucrose", "starch", "cellulose"],
+            "answer": 0,
+            "explain": "Maltose has a free aldehyde group in its second glucose unit."
+          },
+          {
+            "q": "In DNA, adenine pairs with…",
+            "options": ["thymine", "uracil", "guanine", "cytosine"],
+            "answer": 0,
+            "explain": "Guanine pairs with cytosine."
+          },
+          {
+            "q": "The secondary structure of a protein, such as the alpha helix, is held by…",
+            "options": ["hydrogen bonds", "peptide bonds only", "ionic bonds with metals", "covalent bonds to water"],
+            "answer": 0,
+            "explain": "Between the C=O and N–H groups of the chain."
+          },
+          {
+            "type": "truefalse",
+            "q": "Vitamins A, D, E and K dissolve in fat and are stored in the body.",
+            "answer": true,
+            "explain": "The B vitamins and vitamin C dissolve in water."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Sucrose is called invert sugar after hydrolysis.",
+            "reason": "Hydrolysis changes the rotation of the solution from right to left.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: fructose turns light strongly to the left."
+          },
+          {
+            "q": "Glucose with hydroiodic acid on long heating gives…",
+            "options": ["n-hexane", "gluconic acid", "a pentaacetate", "fructose"],
+            "answer": 0,
+            "explain": "This shows its six carbons are in a straight chain."
+          }
+        ]
+      }
+    }
+  ]
+}

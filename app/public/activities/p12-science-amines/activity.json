@@ -1,0 +1,307 @@
+{
+  "id": "p12-science-amines",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Amines",
+  "icon": "🐟",
+  "topic": "Structure, classification and naming of amines, preparation, physical properties, basic character and the effect of alkyl groups, chemical reactions, telling primary, secondary and tertiary amines apart, diazonium salts: preparation, reactions and importance in making aromatic compounds and dyes",
+  "concept": "science.chemistry.amines",
+  "doneText": "Chapter complete! You understand amines.",
+  "steps": [
+    {
+      "label": "Base strength",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Put methyl groups on nitrogen and change the concentration. Watch the strength of the base.",
+        "intro": "An amine is a base because the lone pair on nitrogen takes an H⁺ from water. Methyl groups push electrons towards nitrogen and make it a stronger base, but three methyl groups crowd the ion, so water can hold it less well.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Methyl groups on nitrogen",
+            "min": 0,
+            "max": 3,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Concentration",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.1,
+            "value": 0.1,
+            "unit": "mol per L"
+          }
+        ],
+        "formulas": {
+          "pK": "4.75*max(0, 1 - abs(n - 0)) + 3.38*max(0, 1 - abs(n - 1)) + 3.27*max(0, 1 - abs(n - 2)) + 4.22*max(0, 1 - abs(n - 3))",
+          "K": "10^(-pK)",
+          "a": "100*(sqrt(K^2 + 4*K*c) - K)/(2*c)",
+          "pH": "14 + log(a*c/100)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"amgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"ammt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"amsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"amds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><radialGradient id=\"amn\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#C8D7FA\"/><stop offset=\"1\" stop-color=\"#3D6FD6\"/></radialGradient><radialGradient id=\"amm\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#E5C6DE\"/><stop offset=\"1\" stop-color=\"#631654\"/></radialGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"200\" cy=\"130\" rx=\"22\" ry=\"34\" fill=\"#F3A328\" opacity=\".45\"/><circle cx=\"192\" cy=\"122\" r=\"5\" fill=\"#3D0E37\"/><circle cx=\"208\" cy=\"122\" r=\"5\" fill=\"#3D0E37\"/><text x=\"240\" y=\"118\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">lone pair</text><g opacity=\"{a/10}\"><circle cx=\"200\" cy=\"58\" r=\"18\" fill=\"#F3A328\"/><text x=\"200\" y=\"65\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">H⁺</text></g><text x=\"250\" y=\"64\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">taken from water</text><g stroke=\"#8E8A99\" stroke-width=\"6\"><line x1=\"200\" y1=\"210\" x2=\"96\" y2=\"272\"/><line x1=\"200\" y1=\"210\" x2=\"304\" y2=\"272\"/><line x1=\"200\" y1=\"210\" x2=\"200\" y2=\"330\"/></g><g opacity=\"{1 - min(1, max(0, n - 0))}\"><circle cx=\"96\" cy=\"272\" r=\"20\" fill=\"#FFFFFF\" stroke=\"#8E8A99\" stroke-width=\"3\"/><text x=\"96\" y=\"279\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">H</text></g><g opacity=\"{min(1, max(0, n - 0))}\"><circle cx=\"96\" cy=\"272\" r=\"34\" fill=\"url(#amm)\"/><text x=\"96\" y=\"280\" font-size=\"20\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">CH₃</text></g><g opacity=\"{1 - min(1, max(0, n - 1))}\"><circle cx=\"304\" cy=\"272\" r=\"20\" fill=\"#FFFFFF\" stroke=\"#8E8A99\" stroke-width=\"3\"/><text x=\"304\" y=\"279\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">H</text></g><g opacity=\"{min(1, max(0, n - 1))}\"><circle cx=\"304\" cy=\"272\" r=\"34\" fill=\"url(#amm)\"/><text x=\"304\" y=\"280\" font-size=\"20\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">CH₃</text></g><g opacity=\"{1 - min(1, max(0, n - 2))}\"><circle cx=\"200\" cy=\"330\" r=\"20\" fill=\"#FFFFFF\" stroke=\"#8E8A99\" stroke-width=\"3\"/><text x=\"200\" y=\"337\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">H</text></g><g opacity=\"{min(1, max(0, n - 2))}\"><circle cx=\"200\" cy=\"330\" r=\"34\" fill=\"url(#amm)\"/><text x=\"200\" y=\"338\" font-size=\"20\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">CH₃</text></g><circle cx=\"200\" cy=\"210\" r=\"32\" fill=\"url(#amn)\"/><text x=\"200\" y=\"219\" font-size=\"24\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">N</text><g font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\"><text x=\"200\" y=\"396\" opacity=\"{max(0, 1 - abs(n - 0))}\">ammonia</text><text x=\"200\" y=\"396\" opacity=\"{max(0, 1 - abs(n - 1))}\">methanamine</text><text x=\"200\" y=\"396\" opacity=\"{max(0, 1 - abs(n - 2))}\">N-methylmethanamine</text><text x=\"200\" y=\"396\" opacity=\"{max(0, 1 - abs(n - 3))}\">N,N-dimethylmethanamine</text></g><text x=\"450\" y=\"80\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Methyl groups {n:0}</text><text x=\"450\" y=\"126\" font-size=\"26\" font-weight=\"800\" fill=\"#3D6FD6\">pKb = {pK:2}</text><text x=\"450\" y=\"172\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">Ionised {a:1} %</text><text x=\"450\" y=\"218\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">pH = {pH:2}</text><rect x=\"450\" y=\"282\" width=\"250\" height=\"26\" rx=\"13\" fill=\"#F7F1F5\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><rect x=\"453\" y=\"285\" width=\"{max(4, a*24.4)}\" height=\"20\" rx=\"10\" fill=\"#E96E24\"/><text x=\"450\" y=\"334\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">molecules that took H⁺ (bar to 10 %)</text><text x=\"450\" y=\"362\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">at {c:1} mol per L</text></svg>",
+        "solution": {
+          "title": "From the base's Kb",
+          "lines": [
+            "pKb = {pK:2}, so Kb = 10 to the power −{pK:2}",
+            "Ionised = {a:1} %, [OH⁻] = {a*c/100:4} mol per L, pH = {pH:2}"
+          ],
+          "note": "pKb values in water: ammonia 4.75, methanamine 3.38, N-methylmethanamine 3.27, N,N-dimethylmethanamine 4.22."
+        },
+        "predict": [
+          {
+            "text": "One hydrogen of ammonia is replaced by a methyl group. The pH of the solution will…",
+            "set": {
+              "n": 0,
+              "c": 0.1
+            },
+            "then": {
+              "n": 1,
+              "c": 0.1
+            },
+            "options": ["rise", "fall", "stay the same"],
+            "answer": 0,
+            "explain": "Methanamine is a stronger base than ammonia: the pH rises from 11.12 to 11.80."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the strongest base in the set.",
+            "outputs": [
+              {
+                "id": "pK",
+                "equals": 3.27,
+                "tol": 0.001
+              }
+            ],
+            "say": "Two methyl groups: N-methylmethanamine."
+          },
+          {
+            "text": "Make the least basic solution you can.",
+            "outputs": [
+              {
+                "id": "pH",
+                "equals": 11.12,
+                "tol": 0.006
+              }
+            ],
+            "say": "Ammonia at 0.1 molar."
+          },
+          {
+            "text": "Make a pH of 11.89.",
+            "outputs": [
+              {
+                "id": "pH",
+                "equals": 11.89,
+                "tol": 0.006
+              }
+            ],
+            "say": "The tertiary amine at 1 molar: weaker than the other two amines in water."
+          }
+        ],
+        "doneText": "You can compare base strengths!"
+      }
+    },
+    {
+      "label": "Primary, secondary or tertiary?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each amine or test result to its class.",
+        "intro": "A primary amine has one carbon group on nitrogen, a secondary amine two and a tertiary amine three.",
+        "bins": [
+          {
+            "id": "p",
+            "label": "Primary"
+          },
+          {
+            "id": "s",
+            "label": "Secondary"
+          },
+          {
+            "id": "t",
+            "label": "Tertiary"
+          }
+        ],
+        "items": [
+          {
+            "text": "Aniline, C₆H₅NH₂",
+            "bin": "p",
+            "say": "One benzene ring on nitrogen."
+          },
+          {
+            "text": "Ethanamine, C₂H₅NH₂",
+            "bin": "p",
+            "say": "One ethyl group."
+          },
+          {
+            "text": "Gives a foul-smelling isocyanide when warmed with chloroform and KOH",
+            "bin": "p",
+            "say": "The carbylamine test."
+          },
+          {
+            "text": "Its product with Hinsberg's reagent dissolves in alkali",
+            "bin": "p",
+            "say": "It still has an acidic N–H."
+          },
+          {
+            "text": "N-methylmethanamine, (CH₃)₂NH",
+            "bin": "s",
+            "say": "Two methyl groups."
+          },
+          {
+            "text": "Its product with Hinsberg's reagent does not dissolve in alkali",
+            "bin": "s",
+            "say": "No hydrogen is left on nitrogen."
+          },
+          {
+            "text": "N,N-dimethylmethanamine, (CH₃)₃N",
+            "bin": "t",
+            "say": "Three methyl groups: it smells of fish."
+          },
+          {
+            "text": "Does not react with Hinsberg's reagent",
+            "bin": "t",
+            "say": "It has no hydrogen on nitrogen."
+          }
+        ],
+        "doneText": "Amines sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe amines and diazonium salts.",
+        "pairs": [
+          [
+            {
+              "text": "Hoffmann bromamide degradation"
+            },
+            {
+              "text": "An amide becomes an amine with one carbon fewer"
+            },
+            "With bromine and sodium hydroxide."
+          ],
+          [
+            {
+              "text": "Gabriel phthalimide synthesis"
+            },
+            {
+              "text": "Makes pure primary amines"
+            },
+            "It cannot make aniline."
+          ],
+          [
+            {
+              "text": "Diazotisation"
+            },
+            {
+              "text": "Aniline and nitrous acid at 273 to 278 K"
+            },
+            "It forms benzenediazonium chloride."
+          ],
+          [
+            {
+              "text": "Sandmeyer reaction"
+            },
+            {
+              "text": "Copper(I) salts replace the diazo group"
+            },
+            "It gives chloro-, bromo- or cyanobenzene."
+          ],
+          [
+            {
+              "text": "Coupling reaction"
+            },
+            {
+              "text": "A diazonium salt and phenol make an azo dye"
+            },
+            "p-Hydroxyazobenzene is orange."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Aniline is a weaker base than ammonia because…",
+            "options": [
+              "its lone pair is spread over the benzene ring",
+              "it has no nitrogen",
+              "it is a gas",
+              "it has more hydrogen atoms"
+            ],
+            "answer": 0,
+            "explain": "Resonance makes the lone pair less available."
+          },
+          {
+            "q": "Which test is given only by primary amines?",
+            "options": ["the carbylamine test", "the iodoform test", "the Lucas test", "Tollens' test"],
+            "answer": 0,
+            "explain": "A foul-smelling isocyanide forms."
+          },
+          {
+            "q": "Benzenediazonium chloride is made at 273 to 278 K because…",
+            "options": [
+              "it decomposes at higher temperatures",
+              "it boils at room temperature",
+              "nitrous acid freezes above that",
+              "aniline is a solid"
+            ],
+            "answer": 0,
+            "explain": "Warm diazonium salts give off nitrogen and form phenol."
+          },
+          {
+            "q": "Aniline with bromine water gives…",
+            "options": [
+              "a white precipitate of 2,4,6-tribromoaniline",
+              "a violet colour",
+              "a silver mirror",
+              "no change"
+            ],
+            "answer": 0,
+            "explain": "The NH₂ group makes the ring very reactive."
+          },
+          {
+            "type": "truefalse",
+            "q": "Primary amines have higher boiling points than tertiary amines of similar mass.",
+            "answer": true,
+            "explain": "Primary amines form hydrogen bonds through N–H; tertiary amines have none."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Aniline does not undergo Friedel–Crafts reactions.",
+            "reason": "Aniline, a base, forms a salt with the aluminium chloride catalyst.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Nitrous acid used for diazotisation is made in the mixture from…",
+            "options": [
+              "sodium nitrite and hydrochloric acid",
+              "nitric acid and water",
+              "ammonia and oxygen",
+              "sodium nitrate and sugar"
+            ],
+            "answer": 0,
+            "explain": "It is unstable, so it is made where it is used."
+          }
+        ]
+      }
+    }
+  ]
+}

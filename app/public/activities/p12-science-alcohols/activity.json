@@ -1,0 +1,287 @@
+{
+  "id": "p12-science-alcohols",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Alcohols, phenols and ethers",
+  "icon": "🍇",
+  "topic": "Classification and naming, structures of the functional groups, preparation of alcohols and phenols, physical properties and hydrogen bonding, chemical reactions of alcohols and phenols, acidity of phenols, some commercially important alcohols: methanol and ethanol, ethers: preparation, properties and reactions",
+  "concept": "science.chemistry.alcohols",
+  "doneText": "Chapter complete! You understand alcohols, phenols and ethers.",
+  "steps": [
+    {
+      "label": "Fermentation",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the amount of glucose and the yield. Watch how much ethanol and carbon dioxide you make.",
+        "intro": "Yeast turns glucose into ethanol and carbon dioxide. One mole of glucose, 180 grams, gives two moles of ethanol, 92 grams, and two moles of carbon dioxide, 88 grams.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Glucose",
+            "min": 90,
+            "max": 360,
+            "step": 90,
+            "value": 180,
+            "unit": "g"
+          },
+          {
+            "id": "y",
+            "label": "Yield",
+            "min": 50,
+            "max": 100,
+            "step": 10,
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "formulas": {
+          "e": "m*92/180*y/100",
+          "c": "m*88/180*y/100"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"algl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"almt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"alsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"alds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><radialGradient id=\"alba\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#D6E6FB\"/><stop offset=\"1\" stop-color=\"#3D6FD6\"/></radialGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><text x=\"380\" y=\"34\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">glucose → ethanol + carbon dioxide (yeast enzymes)</text><ellipse cx=\"170\" cy=\"376\" rx=\"140\" ry=\"12\" fill=\"url(#alsh)\"/><path d=\"M76 360 L264 360 L200 250 L200 160 L140 160 L140 250 Z\" fill=\"#FCEBC2\"/><path d=\"M140 110 L140 250 L60 352 Q56 366 72 366 L268 366 Q284 366 280 352 L200 250 L200 110\" fill=\"url(#algl)\" fill-opacity=\".35\" stroke=\"#8E8A99\" stroke-width=\"3\"/><circle cx=\"110\" cy=\"300\" r=\"7\" fill=\"#F3A328\" stroke=\"#B9791A\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"330\" r=\"7\" fill=\"#F3A328\" stroke=\"#B9791A\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"310\" r=\"7\" fill=\"#F3A328\" stroke=\"#B9791A\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"335\" r=\"7\" fill=\"#F3A328\" stroke=\"#B9791A\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"340\" r=\"7\" fill=\"#F3A328\" stroke=\"#B9791A\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"345\" r=\"7\" fill=\"#F3A328\" stroke=\"#B9791A\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"290\" r=\"7\" fill=\"#F3A328\" stroke=\"#B9791A\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"330\" r=\"7\" fill=\"#F3A328\" stroke=\"#B9791A\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"270\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#3D6FD6\" stroke-width=\"2\" opacity=\"{min(1, max(0, c/22 - 0))}\"/><circle cx=\"175\" cy=\"230\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#3D6FD6\" stroke-width=\"2\" opacity=\"{min(1, max(0, c/22 - 1))}\"/><circle cx=\"195\" cy=\"190\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#3D6FD6\" stroke-width=\"2\" opacity=\"{min(1, max(0, c/22 - 2))}\"/><circle cx=\"165\" cy=\"150\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#3D6FD6\" stroke-width=\"2\" opacity=\"{min(1, max(0, c/22 - 3))}\"/><circle cx=\"185\" cy=\"120\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#3D6FD6\" stroke-width=\"2\" opacity=\"{min(1, max(0, c/22 - 4))}\"/><rect x=\"150\" y=\"96\" width=\"40\" height=\"18\" rx=\"4\" fill=\"#631654\"/><ellipse cx=\"170\" cy=\"{92 - (18 + c*0.12)}\" rx=\"{14 + c*0.1}\" ry=\"{18 + c*0.12}\" fill=\"url(#alba)\" opacity=\".9\"/><text x=\"250\" y=\"80\" font-size=\"18\" font-weight=\"700\" fill=\"#3D6FD6\">carbon dioxide</text><text x=\"170\" y=\"398\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">sugar solution with yeast, at about 35 °C</text><rect x=\"352\" y=\"{360 - e*1.3}\" width=\"70\" height=\"{e*1.3}\" rx=\"8\" fill=\"#E96E24\"/><rect x=\"452\" y=\"{360 - c*1.3}\" width=\"70\" height=\"{c*1.3}\" rx=\"8\" fill=\"#3D6FD6\"/><line x1=\"340\" y1=\"360\" x2=\"540\" y2=\"360\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><text x=\"387\" y=\"388\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">ethanol</text><text x=\"487\" y=\"388\" font-size=\"18\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">CO₂</text><text x=\"560\" y=\"110\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Glucose {m:0} g</text><text x=\"560\" y=\"154\" font-size=\"22\" font-weight=\"800\" fill=\"#6E6170\">Yield {y:0} %</text><text x=\"560\" y=\"198\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">Ethanol {e:1} g</text><text x=\"560\" y=\"242\" font-size=\"26\" font-weight=\"800\" fill=\"#3D6FD6\">CO₂ {c:1} g</text></svg>",
+        "solution": {
+          "title": "From the equation",
+          "lines": ["C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂", "Ethanol = {m:0} × 92 ÷ 180 × {y:0}% = {e:1} g"],
+          "note": "180 g of glucose gives 92 g of ethanol and 88 g of carbon dioxide at full yield."
+        },
+        "predict": [
+          {
+            "text": "The glucose is doubled from 90 g to 180 g. The ethanol made will…",
+            "set": {
+              "m": 90,
+              "y": 100
+            },
+            "then": {
+              "m": 180,
+              "y": 100
+            },
+            "options": ["double", "stay the same", "go up four times"],
+            "answer": 0,
+            "explain": "The amounts are in a fixed ratio: from 46 g to 92 g."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make as much ethanol as you can.",
+            "outputs": [
+              {
+                "id": "e",
+                "equals": 184,
+                "tol": 0.01
+              }
+            ],
+            "say": "360 grams of glucose at full yield."
+          },
+          {
+            "text": "Make exactly 44 g of carbon dioxide.",
+            "outputs": [
+              {
+                "id": "c",
+                "equals": 44,
+                "tol": 0.01
+              }
+            ],
+            "say": "Half a mole of glucose at full yield, or one mole at half yield."
+          },
+          {
+            "text": "Make 69 g of ethanol.",
+            "outputs": [
+              {
+                "id": "e",
+                "equals": 69,
+                "tol": 0.01
+              }
+            ],
+            "say": "270 grams of glucose at a 50 percent yield."
+          }
+        ],
+        "doneText": "You can work out a fermentation!"
+      }
+    },
+    {
+      "label": "Alcohol, phenol or ether?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each compound or fact to its family.",
+        "intro": "Alcohols have an OH on a carbon chain, phenols have an OH on a benzene ring, and ethers have an oxygen between two carbon groups.",
+        "bins": [
+          {
+            "id": "a",
+            "label": "Alcohol"
+          },
+          {
+            "id": "p",
+            "label": "Phenol"
+          },
+          {
+            "id": "e",
+            "label": "Ether"
+          }
+        ],
+        "items": [
+          {
+            "text": "Ethanol, in fermented drinks",
+            "bin": "a",
+            "say": "C₂H₅OH."
+          },
+          {
+            "text": "Methanol, poisonous wood spirit",
+            "bin": "a",
+            "say": "It can cause blindness."
+          },
+          {
+            "text": "Glycerol, in soaps and creams",
+            "bin": "a",
+            "say": "It has three OH groups."
+          },
+          {
+            "text": "Carbolic acid, an old antiseptic",
+            "bin": "p",
+            "say": "Phenol itself, C₆H₅OH."
+          },
+          {
+            "text": "Turns blue litmus red and reacts with NaOH",
+            "bin": "p",
+            "say": "Phenols are weak acids."
+          },
+          {
+            "text": "Gives a violet colour with neutral FeCl₃",
+            "bin": "p",
+            "say": "The test for phenols."
+          },
+          {
+            "text": "Diethyl ether, an old anaesthetic",
+            "bin": "e",
+            "say": "C₂H₅–O–C₂H₅."
+          },
+          {
+            "text": "Anisole, methoxybenzene",
+            "bin": "e",
+            "say": "An ether with a benzene ring."
+          }
+        ],
+        "doneText": "Families sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe alcohols, phenols and ethers.",
+        "pairs": [
+          [
+            {
+              "text": "Hydrogen bonding"
+            },
+            {
+              "text": "Why alcohols boil higher than ethers of the same mass"
+            },
+            "The OH groups attract each other."
+          ],
+          [
+            {
+              "text": "Lucas test"
+            },
+            {
+              "text": "Tells primary, secondary and tertiary alcohols apart"
+            },
+            "Tertiary alcohols turn cloudy at once."
+          ],
+          [
+            {
+              "text": "Williamson synthesis"
+            },
+            {
+              "text": "An alkyl halide and an alkoxide make an ether"
+            },
+            "It makes both simple and mixed ethers."
+          ],
+          [
+            {
+              "text": "Denatured alcohol"
+            },
+            {
+              "text": "Ethanol made unfit to drink"
+            },
+            "Some copper sulphate and pyridine are added."
+          ],
+          [
+            {
+              "text": "Kolbe's reaction"
+            },
+            {
+              "text": "Sodium phenoxide and carbon dioxide make salicylic acid"
+            },
+            "The first step towards aspirin."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Phenol is more acidic than ethanol because…",
+            "options": [
+              "the phenoxide ion is stabilised by resonance",
+              "phenol has more hydrogen atoms",
+              "ethanol is a gas",
+              "phenol has no oxygen"
+            ],
+            "answer": 0,
+            "explain": "The negative charge spreads over the ring."
+          },
+          {
+            "q": "Which alcohol reacts fastest with the Lucas reagent?",
+            "options": ["2-methylpropan-2-ol", "butan-2-ol", "butan-1-ol", "methanol"],
+            "answer": 0,
+            "explain": "A tertiary alcohol forms a stable carbocation."
+          },
+          {
+            "q": "Ethanol heated with concentrated sulphuric acid at 443 K gives…",
+            "options": ["ethene", "ethoxyethane", "ethanal", "ethanoic acid"],
+            "answer": 0,
+            "explain": "At the higher temperature, water is removed from one molecule."
+          },
+          {
+            "q": "Phenol with bromine water gives…",
+            "options": ["a white precipitate of 2,4,6-tribromophenol", "a violet colour", "a red gas", "no change"],
+            "answer": 0,
+            "explain": "The OH group makes the ring very reactive."
+          },
+          {
+            "type": "truefalse",
+            "q": "Lower alcohols dissolve in water because they form hydrogen bonds with water.",
+            "answer": true,
+            "explain": "Solubility falls as the carbon chain gets longer."
+          },
+          {
+            "type": "assertion",
+            "assertion": "o-Nitrophenol is more volatile than p-nitrophenol.",
+            "reason": "o-Nitrophenol has a hydrogen bond inside each molecule, while p-nitrophenol's molecules bond to each other.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: that is why steam distillation separates them."
+          },
+          {
+            "q": "Drinking methanol is dangerous because the body turns it into…",
+            "options": ["methanal and methanoic acid", "ethanol", "glucose", "carbon dioxide only"],
+            "answer": 0,
+            "explain": "These can damage the eyes and cause death."
+          }
+        ]
+      }
+    }
+  ]
+}
