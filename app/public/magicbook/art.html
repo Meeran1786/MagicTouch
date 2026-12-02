@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MagicBook page art</title>
+    <!-- Draws one printable MagicBook page (art.html?p=0). tools/magicbook-pages.cjs saves each
+         one as pages/page-N.png, which is both the printed page and the AR tracking image. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1600px;
+        height: 1131px;
+        overflow: hidden;
+      }
+      #pg {
+        position: relative;
+        width: 1600px;
+        height: 1131px;
+        background: radial-gradient(circle at 30% 45%, #2a0b3a, #12051a 70%);
+        font-family: Calibri, Carlito, sans-serif;
+        color: #fff;
+        overflow: hidden;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+      }
+      .frame {
+        position: absolute;
+        inset: 26px;
+        border: 10px solid #f3a328;
+        border-radius: 34px;
+      }
+      .pic {
+        position: absolute;
+        left: 90px;
+        top: 150px;
+        width: 760px;
+        height: 760px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow:
+          0 0 0 10px #cc3054,
+          0 0 0 22px #631654;
+      }
+      .no {
+        position: absolute;
+        left: 70px;
+        top: 70px;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: #e96e24;
+        font:
+          700 84px/130px Cambria,
+          Caladea,
+          serif;
+        text-align: center;
+        box-shadow: 0 0 0 8px #fff;
+      }
+      .brand {
+        position: absolute;
+        right: 90px;
+        top: 76px;
+        font:
+          700 40px Cambria,
+          Caladea,
+          serif;
+      }
+      .brand b {
+        color: #f3a328;
+      }
+      h1 {
+        position: absolute;
+        left: 920px;
+        right: 70px;
+        top: 210px;
+        margin: 0;
+        font:
+          700 92px/1.02 Cambria,
+          Caladea,
+          serif;
+        color: #fbd064;
+      }
+      ul {
+        position: absolute;
+        left: 920px;
+        right: 80px;
+        top: 470px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 40px;
+        line-height: 1.3;
+      }
+      li {
+        margin-bottom: 26px;
+        padding-left: 54px;
+        position: relative;
+      }
+      li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 12px;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #2fa86a;
+        transform: rotate(45deg);
+      }
+      .scan {
+        position: absolute;
+        left: 920px;
+        bottom: 90px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        background: #fff;
+        color: #631654;
+        border-radius: 26px;
+        padding: 20px 30px;
+        font:
+          700 36px Calibri,
+          Carlito,
+          sans-serif;
+      }
+      .scan svg {
+        width: 70px;
+        height: 70px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="pg">
+      <canvas id="sky" width="1600" height="1131"></canvas>
+      <div class="frame"></div>
+      <img class="pic" id="pic" alt="" />
+      <div class="no" id="no"></div>
+      <div class="brand">Magic<b>Book</b> · Space</div>
+      <h1 id="t"></h1>
+      <ul id="f"></ul>
+      <div class="scan">
+        <svg viewBox="0 0 70 70">
+          <rect x="16" y="4" width="38" height="62" rx="8" fill="#631654" />
+          <rect x="21" y="12" width="28" height="42" rx="3" fill="#fbd064" />
+          <circle cx="35" cy="60" r="3" fill="#fff" />
+        </svg>
+        Point your phone at this page
+      </div>
+    </div>
+    <script type="module">
+      const book = await (await fetch("book.json")).json();
+      const i = +(new URLSearchParams(location.search).get("p") || 0),
+        p = book.pages[i];
+      document.getElementById("t").textContent = p.title;
+      document.getElementById("no").textContent = i + 1;
+      p.facts.forEach((x) => {
+        const li = document.createElement("li");
+        li.textContent = x;
+        document.getElementById("f").appendChild(li);
+      });
+      // stars with a fixed seed per page, so the page is the same every time it is drawn
+      const g = document.getElementById("sky").getContext("2d");
+      let s = 1234 + i * 977;
+      const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      for (let k = 0; k < 520; k++) {
+        const r = rnd() * 2.6 + 0.6;
+        g.fillStyle = ["#ffffff", "#fbd064", "#f3a328", "#ffd6e6"][k % 4];
+        g.globalAlpha = 0.5 + rnd() * 0.5;
+        g.beginPath();
+        g.arc(rnd() * 1600, rnd() * 1131, r, 0, 7);
+        g.fill();
+      }
+      const img = document.getElementById("pic");
+      img.onload = () => (document.body.dataset.ready = "1");
+      img.src = "art/" + p.id + ".jpg";
+    </script>
+  </body>
+</html>

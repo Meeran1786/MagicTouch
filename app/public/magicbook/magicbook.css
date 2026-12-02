@@ -1,0 +1,206 @@
+/* MagicBook AR: a phone page. Studio palette, big tap targets, camera full screen. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #3d0e37;
+  font-family: var(--st-body, Calibri, Carlito, "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif);
+  color: #3d0e37;
+}
+#ar {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.mb-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background: linear-gradient(#3d0e37cc, #3d0e3700);
+  z-index: 5;
+}
+.mb-brand {
+  font-family: Cambria, Caladea, serif;
+  font-size: 24px;
+  color: #fff;
+}
+.mb-brand b {
+  color: #f3a328;
+}
+.mb-brand span {
+  font:
+    700 13px/1 Calibri,
+    Carlito,
+    sans-serif;
+  background: #cc3054;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.mb-start {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 35%, #631654, #3d0e37 70%);
+  z-index: 4;
+}
+.mb-start[hidden] {
+  display: none;
+}
+.mb-card {
+  max-width: 420px;
+  text-align: center;
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 24px 48px #0006;
+}
+.mb-card h1 {
+  font-family: Cambria, Caladea, serif;
+  color: #631654;
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+.mb-card p {
+  font-size: 19px;
+  line-height: 1.45;
+  margin: 0 0 20px;
+}
+.mb-go,
+.mb-say {
+  min-height: 60px;
+  min-width: 200px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(#e96e24, #cc3054);
+  color: #fff;
+  font:
+    700 21px Calibri,
+    Carlito,
+    sans-serif;
+  box-shadow:
+    0 6px 0 #8f1f3b,
+    0 12px 20px #0004;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mb-go:active,
+.mb-say:active {
+  transform: scale(0.94) translateY(3px);
+}
+.mb-note {
+  font-size: 15px !important;
+  margin: 16px 0 0 !important;
+  word-break: break-all;
+}
+.mb-note a {
+  color: #cc3054;
+  font-weight: 700;
+}
+.mb-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: #fffffff0;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #631654;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 24px #0005;
+  z-index: 3;
+  white-space: nowrap;
+}
+.mb-hint[hidden],
+.mb-label[hidden] {
+  display: none;
+}
+.mb-scan {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid #f3a328;
+  animation: mb-ping 1.2s ease-out infinite;
+}
+@keyframes mb-ping {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0.2;
+  }
+}
+.mb-label {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-radius: 22px;
+  padding: 16px 18px 18px;
+  box-shadow: 0 16px 36px #0006;
+  border-top: 6px solid #f3a328;
+  z-index: 3;
+  animation: mb-up 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes mb-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+.mb-title {
+  font-family: Cambria, Caladea, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #631654;
+}
+.mb-label ul {
+  margin: 6px 0 12px;
+  padding-left: 22px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.mb-say {
+  width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mb-scan,
+  .mb-label {
+    animation: none;
+  }
+}
+/* phone held sideways: the card moves to the right edge so the page stays in view */
+@media (orientation: landscape) and (max-height: 600px) {
+  .mb-label {
+    left: auto;
+    top: 70px;
+    bottom: auto;
+    width: 280px;
+    padding: 12px 14px 14px;
+  }
+  .mb-title {
+    font-size: 23px;
+  }
+  .mb-label ul {
+    font-size: 16px;
+  }
+  .mb-say {
+    min-width: 0;
+  }
+}
