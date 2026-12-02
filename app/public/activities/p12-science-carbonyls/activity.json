@@ -1,0 +1,297 @@
+{
+  "id": "p12-science-carbonyls",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Aldehydes, ketones and carboxylic acids",
+  "icon": "🍋",
+  "topic": "Naming and structure of the carbonyl group, preparation and physical properties of aldehydes and ketones, nucleophilic addition, oxidation and reduction, tests that tell aldehydes and ketones apart, uses; carboxylic acids: preparation, physical properties, acidity and the effect of substituents, reactions and uses",
+  "concept": "science.chemistry.carbonyls",
+  "doneText": "Chapter complete! You understand aldehydes, ketones and carboxylic acids.",
+  "steps": [
+    {
+      "label": "Stronger acids",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Swap hydrogen atoms for chlorine and change the concentration. Watch the strength of the acid.",
+        "intro": "Chlorine pulls electrons towards itself. Each chlorine on the carbon next to the COOH group spreads the negative charge of the acid's ion, so the acid gives up its H⁺ more easily.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Chlorine atoms",
+            "min": 0,
+            "max": 3,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Concentration",
+            "min": 0.02,
+            "max": 0.2,
+            "step": 0.02,
+            "value": 0.1,
+            "unit": "mol per L"
+          }
+        ],
+        "formulas": {
+          "pK": "4.76*max(0, 1 - abs(n - 0)) + 2.87*max(0, 1 - abs(n - 1)) + 1.35*max(0, 1 - abs(n - 2)) + 0.66*max(0, 1 - abs(n - 3))",
+          "K": "10^(-pK)",
+          "a": "100*(sqrt(K^2 + 4*K*c) - K)/(2*c)",
+          "pH": "-log(a*c/100)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"cagl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"camt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"cash\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"cads\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><radialGradient id=\"cacl\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#C9F0D9\"/><stop offset=\"1\" stop-color=\"#2FA86A\"/></radialGradient><radialGradient id=\"cac\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#8E7A8A\"/><stop offset=\"1\" stop-color=\"#3D0E37\"/></radialGradient><radialGradient id=\"cao\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#FBC9C9\"/><stop offset=\"1\" stop-color=\"#D23B3B\"/></radialGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><g stroke=\"#8E8A99\" stroke-width=\"6\"><line x1=\"150\" y1=\"210\" x2=\"150\" y2=\"112\"/><line x1=\"150\" y1=\"210\" x2=\"58\" y2=\"210\"/><line x1=\"150\" y1=\"210\" x2=\"150\" y2=\"308\"/><line x1=\"150\" y1=\"210\" x2=\"262\" y2=\"210\"/><line x1=\"262\" y1=\"210\" x2=\"312\" y2=\"132\"/><line x1=\"276\" y1=\"216\" x2=\"324\" y2=\"140\"/><line x1=\"262\" y1=\"210\" x2=\"322\" y2=\"284\"/></g><line x1=\"322\" y1=\"284\" x2=\"388\" y2=\"300\" stroke=\"#8E8A99\" stroke-width=\"6\" opacity=\"{1 - a/100}\"/><g opacity=\"{1 - min(1, max(0, n - 0))}\"><circle cx=\"150\" cy=\"112\" r=\"20\" fill=\"#FFFFFF\" stroke=\"#8E8A99\" stroke-width=\"3\"/><text x=\"150\" y=\"119\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">H</text></g><g opacity=\"{min(1, max(0, n - 0))}\"><circle cx=\"150\" cy=\"112\" r=\"32\" fill=\"url(#cacl)\"/><text x=\"150\" y=\"120\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">Cl</text></g><g opacity=\"{1 - min(1, max(0, n - 1))}\"><circle cx=\"58\" cy=\"210\" r=\"20\" fill=\"#FFFFFF\" stroke=\"#8E8A99\" stroke-width=\"3\"/><text x=\"58\" y=\"217\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">H</text></g><g opacity=\"{min(1, max(0, n - 1))}\"><circle cx=\"58\" cy=\"210\" r=\"32\" fill=\"url(#cacl)\"/><text x=\"58\" y=\"218\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">Cl</text></g><g opacity=\"{1 - min(1, max(0, n - 2))}\"><circle cx=\"150\" cy=\"308\" r=\"20\" fill=\"#FFFFFF\" stroke=\"#8E8A99\" stroke-width=\"3\"/><text x=\"150\" y=\"315\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">H</text></g><g opacity=\"{min(1, max(0, n - 2))}\"><circle cx=\"150\" cy=\"308\" r=\"32\" fill=\"url(#cacl)\"/><text x=\"150\" y=\"316\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">Cl</text></g><circle cx=\"150\" cy=\"210\" r=\"28\" fill=\"url(#cac)\"/><text x=\"150\" y=\"218\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">C</text><circle cx=\"262\" cy=\"210\" r=\"28\" fill=\"url(#cac)\"/><text x=\"262\" y=\"218\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">C</text><circle cx=\"318\" cy=\"132\" r=\"26\" fill=\"url(#cao)\"/><text x=\"318\" y=\"140\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">O</text><circle cx=\"322\" cy=\"284\" r=\"26\" fill=\"url(#cao)\"/><text x=\"322\" y=\"292\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">O</text><g opacity=\"{1 - a/100}\"><circle cx=\"392\" cy=\"302\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#8E8A99\" stroke-width=\"3\"/><text x=\"392\" y=\"309\" font-size=\"18\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">H</text></g><g opacity=\"{a/100}\"><circle cx=\"410\" cy=\"362\" r=\"18\" fill=\"#F3A328\"/><text x=\"410\" y=\"369\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">H⁺</text><text x=\"352\" y=\"330\" font-size=\"20\" font-weight=\"800\" fill=\"#D23B3B\">−</text></g><text x=\"210\" y=\"398\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">each chlorine pulls electrons away from O–H</text><text x=\"470\" y=\"70\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">Chlorine atoms {n:0}</text><text x=\"470\" y=\"116\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\">pKa = {pK:2}</text><text x=\"470\" y=\"162\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">Ionised {a:1} %</text><text x=\"470\" y=\"208\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">pH = {pH:2}</text><rect x=\"470\" y=\"282\" width=\"250\" height=\"26\" rx=\"13\" fill=\"#F7F1F5\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><rect x=\"473\" y=\"285\" width=\"{max(4, a*2.44)}\" height=\"20\" rx=\"10\" fill=\"#E96E24\"/><text x=\"470\" y=\"334\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">molecules that have lost H⁺</text><text x=\"470\" y=\"362\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">at {c:2} mol per L</text></svg>",
+        "solution": {
+          "title": "From the acid's Ka",
+          "lines": [
+            "pKa = {pK:2}, so Ka = 10 to the power −{pK:2}",
+            "Ionised = {a:1} %, [H⁺] = {a*c/100:4} mol per L, pH = {pH:2}"
+          ],
+          "note": "pKa values are about 4.76, 2.87, 1.35 and 0.66 for ethanoic acid and its three chloro acids."
+        },
+        "predict": [
+          {
+            "text": "One hydrogen of ethanoic acid is replaced by chlorine. The pH of the solution will…",
+            "set": {
+              "n": 0,
+              "c": 0.1
+            },
+            "then": {
+              "n": 1,
+              "c": 0.1
+            },
+            "options": ["fall", "rise", "stay the same"],
+            "answer": 0,
+            "explain": "Chloroethanoic acid is about 80 times stronger: the pH falls from 2.88 to 1.96."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the solution as acidic as you can.",
+            "outputs": [
+              {
+                "id": "pH",
+                "equals": 0.9,
+                "tol": 0.006
+              }
+            ],
+            "say": "Trichloroethanoic acid at the highest concentration."
+          },
+          {
+            "text": "Make an acid that is more than 90 percent ionised.",
+            "outputs": [
+              {
+                "id": "a",
+                "equals": 95,
+                "tol": 5
+              }
+            ],
+            "say": "A strong acid, very dilute."
+          },
+          {
+            "text": "Make a pH of 2.88, like the acid in vinegar.",
+            "outputs": [
+              {
+                "id": "pH",
+                "equals": 2.88,
+                "tol": 0.006
+              }
+            ],
+            "say": "Ethanoic acid at 0.1 molar."
+          }
+        ],
+        "doneText": "You can compare acid strengths!"
+      }
+    },
+    {
+      "label": "Which test?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each result to the family that gives it.",
+        "intro": "Simple tests tell aldehydes, ketones and carboxylic acids apart.",
+        "bins": [
+          {
+            "id": "al",
+            "label": "Aldehyde"
+          },
+          {
+            "id": "ke",
+            "label": "Ketone"
+          },
+          {
+            "id": "ac",
+            "label": "Carboxylic acid"
+          }
+        ],
+        "items": [
+          {
+            "text": "Silver mirror with Tollens' reagent",
+            "bin": "al",
+            "say": "Aldehydes are easily oxidised."
+          },
+          {
+            "text": "Red precipitate with Fehling's solution",
+            "bin": "al",
+            "say": "Copper(II) is reduced to copper(I) oxide."
+          },
+          {
+            "text": "Formalin, used to preserve specimens",
+            "bin": "al",
+            "say": "A solution of methanal."
+          },
+          {
+            "text": "Acetone, in nail polish remover",
+            "bin": "ke",
+            "say": "Propanone, the simplest ketone."
+          },
+          {
+            "text": "No silver mirror, but forms an orange 2,4-DNP precipitate",
+            "bin": "ke",
+            "say": "A carbonyl group that is hard to oxidise."
+          },
+          {
+            "text": "Fizzes with sodium hydrogencarbonate",
+            "bin": "ac",
+            "say": "Carbon dioxide is given off."
+          },
+          {
+            "text": "Vinegar, about 5 percent",
+            "bin": "ac",
+            "say": "Ethanoic acid in water."
+          },
+          {
+            "text": "Forms a sweet-smelling ester with ethanol",
+            "bin": "ac",
+            "say": "Esterification, with a little acid."
+          }
+        ],
+        "doneText": "Tests sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe carbonyl compounds and their reactions.",
+        "pairs": [
+          [
+            {
+              "text": "Nucleophilic addition"
+            },
+            {
+              "text": "A nucleophile attacks the carbon of C=O"
+            },
+            "The typical reaction of aldehydes and ketones."
+          ],
+          [
+            {
+              "text": "Aldol condensation"
+            },
+            {
+              "text": "Two molecules with an alpha hydrogen join in dilute alkali"
+            },
+            "It forms a β-hydroxy aldehyde or ketone."
+          ],
+          [
+            {
+              "text": "Cannizzaro reaction"
+            },
+            {
+              "text": "An aldehyde with no alpha hydrogen gives an alcohol and an acid salt"
+            },
+            "One molecule is oxidised, the other reduced."
+          ],
+          [
+            {
+              "text": "Clemmensen reduction"
+            },
+            {
+              "text": "C=O becomes CH₂ with zinc amalgam and HCl"
+            },
+            "Wolff–Kishner does the same with hydrazine."
+          ],
+          [
+            {
+              "text": "Hell–Volhard–Zelinsky reaction"
+            },
+            {
+              "text": "Chlorine or bromine goes onto the alpha carbon of an acid"
+            },
+            "Red phosphorus is the catalyst."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Aldehydes are generally more reactive than ketones in nucleophilic addition because…",
+            "options": [
+              "they are less crowded and their carbonyl carbon is more positive",
+              "they are heavier",
+              "they have no oxygen",
+              "they are gases"
+            ],
+            "answer": 0,
+            "explain": "Two alkyl groups crowd a ketone and push electrons in."
+          },
+          {
+            "q": "Which acid is the strongest?",
+            "options": ["CCl₃COOH", "CHCl₂COOH", "CH₂ClCOOH", "CH₃COOH"],
+            "answer": 0,
+            "explain": "Three chlorines pull the most electron density."
+          },
+          {
+            "q": "Carboxylic acids have higher boiling points than alcohols of similar mass because…",
+            "options": [
+              "they form hydrogen-bonded dimers",
+              "they are ionic",
+              "they have no hydrogen",
+              "they are aromatic"
+            ],
+            "answer": 0,
+            "explain": "Two hydrogen bonds join each pair of molecules."
+          },
+          {
+            "q": "Which reagent tells ethanal and propanone apart?",
+            "options": ["Tollens' reagent", "water", "litmus", "sodium chloride"],
+            "answer": 0,
+            "explain": "Only ethanal gives a silver mirror."
+          },
+          {
+            "type": "truefalse",
+            "q": "Methanoic acid gives a silver mirror with Tollens' reagent.",
+            "answer": true,
+            "explain": "It has an aldehyde-like H–C=O part."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Benzoic acid is a stronger acid than ethanoic acid.",
+            "reason": "The benzene ring draws electrons away from the COOH group.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: pKa 4.20 against 4.76."
+          },
+          {
+            "q": "Ethanal treated with HCN gives…",
+            "options": ["a cyanohydrin", "an ester", "an alkene", "a ketone"],
+            "answer": 0,
+            "explain": "CN⁻ adds to the carbonyl carbon."
+          }
+        ]
+      }
+    }
+  ]
+}
