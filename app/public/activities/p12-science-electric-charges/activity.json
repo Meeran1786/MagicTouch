@@ -1,0 +1,288 @@
+{
+  "id": "p12-science-electric-charges",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Electric charges and fields",
+  "icon": "⚡",
+  "topic": "Electric charge, conductors and insulators, charging by induction, properties of charge, Coulomb's law, electric field and field lines, electric flux, the electric dipole, Gauss's law and its applications",
+  "concept": "science.physics.electric-charges",
+  "doneText": "Chapter complete! You understand electric charges and fields.",
+  "steps": [
+    {
+      "label": "Coulomb's law",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the two charges and the distance between them. Watch the force.",
+        "intro": "Two point charges push or pull each other with a force that grows with each charge and falls with the square of the distance between them.",
+        "sliders": [
+          {
+            "id": "q1",
+            "label": "Charge q1",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 2,
+            "unit": "µC"
+          },
+          {
+            "id": "q2",
+            "label": "Charge q2",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 2,
+            "unit": "µC"
+          },
+          {
+            "id": "r",
+            "label": "Distance",
+            "min": 10,
+            "max": 50,
+            "step": 10,
+            "value": 20,
+            "unit": "cm"
+          }
+        ],
+        "formulas": {
+          "F": "90*q1*q2/r^2"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ecgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"ecmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"ecsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"ecds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"ecCC3054\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"4\" markerHeight=\"4\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#CC3054\"/></marker><radialGradient id=\"ecsp\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#FBD3E0\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><line x1=\"{380 - r*4}\" y1=\"150\" x2=\"{380 + r*4}\" y2=\"150\" stroke=\"#EADBE5\" stroke-width=\"3\" stroke-dasharray=\"8 8\"/><ellipse cx=\"{380 - r*4}\" cy=\"198\" rx=\"34\" ry=\"7\" fill=\"url(#ecsh)\"/><ellipse cx=\"{380 + r*4}\" cy=\"198\" rx=\"34\" ry=\"7\" fill=\"url(#ecsh)\"/><circle cx=\"{380 - r*4}\" cy=\"150\" r=\"30\" fill=\"url(#ecsp)\" stroke=\"#631654\" stroke-width=\"3\"/><circle cx=\"{380 + r*4}\" cy=\"150\" r=\"30\" fill=\"url(#ecsp)\" stroke=\"#631654\" stroke-width=\"3\"/><text x=\"{380 - r*4}\" y=\"159\" font-size=\"26\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">+</text><text x=\"{380 + r*4}\" y=\"159\" font-size=\"26\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">+</text><line x1=\"{380 - r*4 - 34}\" y1=\"150\" x2=\"{380 - r*4 - 34 - (20 + 40*log(F*10 + 1))}\" y2=\"150\" stroke=\"#CC3054\" stroke-width=\"6\" marker-end=\"url(#ecCC3054)\"/><line x1=\"{380 + r*4 + 34}\" y1=\"150\" x2=\"{380 + r*4 + 34 + (20 + 40*log(F*10 + 1))}\" y2=\"150\" stroke=\"#CC3054\" stroke-width=\"6\" marker-end=\"url(#ecCC3054)\"/><text x=\"{380 - r*4}\" y=\"92\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{q1} µC</text><text x=\"{380 + r*4}\" y=\"92\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{q2} µC</text><text x=\"380\" y=\"236\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">r = {r} cm</text><text x=\"60\" y=\"290\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">F = k × q1 × q2 ÷ r²</text><text x=\"60\" y=\"334\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Force on each = {F:2} N</text><text x=\"440\" y=\"290\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">like charges repel</text><text x=\"440\" y=\"318\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">k = 9 × 10⁹ N m² per C²</text><text x=\"440\" y=\"346\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">arrows: force, on a log scale</text></svg>",
+        "solution": {
+          "title": "Coulomb's law",
+          "lines": ["F = 9 × 10⁹ × {q1} µC × {q2} µC ÷ ({r} cm)²", "F = {F:2} N"],
+          "note": "Double the distance and the force falls to a quarter."
+        },
+        "predict": [
+          {
+            "text": "Two charges 10 cm apart are moved to 20 cm apart. The force between them will…",
+            "set": {
+              "q1": 2,
+              "q2": 2,
+              "r": 10
+            },
+            "then": {
+              "q1": 2,
+              "q2": 2,
+              "r": 20
+            },
+            "options": ["become a quarter", "halve", "double"],
+            "answer": 0,
+            "explain": "From 3.6 N to 0.9 N: twice the distance, a quarter of the force."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the largest force you can.",
+            "outputs": [
+              {
+                "id": "F",
+                "equals": 22.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Biggest charges, closest together: 22.5 newtons."
+          },
+          {
+            "text": "Make a force of just 0.1 N.",
+            "outputs": [
+              {
+                "id": "F",
+                "equals": 0.1,
+                "tol": 0.001
+              }
+            ],
+            "say": "Two 1 microcoulomb charges 30 cm apart."
+          },
+          {
+            "text": "Make a force of 1.8 N.",
+            "outputs": [
+              {
+                "id": "F",
+                "equals": 1.8,
+                "tol": 0.001
+              }
+            ],
+            "say": "Twice 0.9 newtons."
+          }
+        ],
+        "doneText": "You can use Coulomb's law!"
+      }
+    },
+    {
+      "label": "Conductor or insulator?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each material into the right group.",
+        "intro": "Conductors let charges move through them easily; insulators do not.",
+        "bins": [
+          {
+            "id": "c",
+            "label": "Conductor"
+          },
+          {
+            "id": "i",
+            "label": "Insulator"
+          }
+        ],
+        "items": [
+          {
+            "text": "Copper",
+            "bin": "c",
+            "say": "Used in electric wires."
+          },
+          {
+            "text": "Silver",
+            "bin": "c",
+            "say": "The best conductor of all metals."
+          },
+          {
+            "text": "Salt water",
+            "bin": "c",
+            "say": "Its ions carry charge."
+          },
+          {
+            "text": "The human body",
+            "bin": "c",
+            "say": "That is why shocks are dangerous."
+          },
+          {
+            "text": "Glass",
+            "bin": "i",
+            "say": "Rub it with silk and it keeps its charge."
+          },
+          {
+            "text": "Rubber",
+            "bin": "i",
+            "say": "Used for gloves and cable covers."
+          },
+          {
+            "text": "Dry wood",
+            "bin": "i",
+            "say": "Wet wood can conduct."
+          },
+          {
+            "text": "Plastic",
+            "bin": "i",
+            "say": "A comb of plastic can be charged by rubbing."
+          }
+        ],
+        "doneText": "Materials sorted!"
+      }
+    },
+    {
+      "label": "Key ideas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its meaning.",
+        "intro": "These ideas describe how charges and fields behave.",
+        "pairs": [
+          [
+            {
+              "text": "Quantisation of charge"
+            },
+            {
+              "text": "Charge comes in whole multiples of the electron's charge"
+            },
+            "No smaller free charge has been found."
+          ],
+          [
+            {
+              "text": "Conservation of charge"
+            },
+            {
+              "text": "The total charge of an isolated system never changes"
+            },
+            "Charge only moves from one body to another."
+          ],
+          [
+            {
+              "text": "Electric field lines"
+            },
+            {
+              "text": "Never cross each other"
+            },
+            "At each point the field has one direction."
+          ],
+          [
+            {
+              "text": "Electric flux"
+            },
+            {
+              "text": "The field lines passing through a surface"
+            },
+            "It depends on the field and the area."
+          ],
+          [
+            {
+              "text": "Gauss's law"
+            },
+            {
+              "text": "Flux through a closed surface depends only on the charge inside"
+            },
+            "Flux equals the enclosed charge divided by epsilon nought."
+          ]
+        ],
+        "doneText": "Ideas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The SI unit of electric charge is the…",
+            "options": ["coulomb", "ampere", "volt", "newton"],
+            "answer": 0,
+            "explain": "One coulomb is the charge of about 6 × 10¹⁸ electrons."
+          },
+          {
+            "q": "The charge of an electron is about…",
+            "options": ["1.6 × 10⁻¹⁹ C", "1 C", "9 × 10⁹ C", "1.6 × 10¹⁹ C"],
+            "answer": 0,
+            "explain": "It is negative; a proton carries the same amount of positive charge."
+          },
+          {
+            "q": "If the distance between two charges is halved, the force becomes…",
+            "options": ["4 times as large", "twice as large", "half as large", "a quarter as large"],
+            "answer": 0,
+            "explain": "Force depends on one over the distance squared."
+          },
+          {
+            "q": "Inside a charged conductor, in electrostatics, the electric field is…",
+            "options": ["zero", "largest", "the same as outside", "infinite"],
+            "answer": 0,
+            "explain": "The charges settle on the outer surface."
+          },
+          {
+            "type": "truefalse",
+            "q": "Electric field lines can form closed loops.",
+            "answer": false,
+            "explain": "They start on positive charges and end on negative charges."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A charged comb attracts small bits of paper.",
+            "reason": "The comb polarises the paper, so the nearer side of the paper gets the opposite charge.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "In a uniform electric field, the net force on an electric dipole is…",
+            "options": ["zero", "always along the field", "always against the field", "infinite"],
+            "answer": 0,
+            "explain": "The two equal and opposite forces cancel, though they can turn the dipole."
+          }
+        ]
+      }
+    }
+  ]
+}

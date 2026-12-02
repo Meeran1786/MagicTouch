@@ -1,0 +1,297 @@
+{
+  "id": "p12-science-magnetism",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Magnetism and matter",
+  "icon": "🧭",
+  "topic": "The bar magnet, field lines, the magnet as an equivalent solenoid, a dipole in a uniform field, Gauss's law for magnetism, magnetisation and magnetic intensity, magnetic properties of materials: diamagnetism, paramagnetism and ferromagnetism",
+  "concept": "science.physics.magnetism",
+  "doneText": "Chapter complete! You understand magnetism and matter.",
+  "steps": [
+    {
+      "label": "Turn a magnet",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the strength of the magnet and its angle to the field. Watch the turning force and the energy.",
+        "intro": "A bar magnet in a uniform field feels no net force, but a torque turns it to line up with the field, like a compass needle.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Magnetic moment",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 2,
+            "unit": "A m²"
+          },
+          {
+            "id": "th",
+            "label": "Angle to the field",
+            "min": 0,
+            "max": 180,
+            "step": 15,
+            "value": 60,
+            "unit": "°"
+          }
+        ],
+        "formulas": {
+          "tau": "0.4*m*sin(th)",
+          "U": "-0.4*m*cos(th)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"mmgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"mmmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"mmsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"mmds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"mm3D6FD6\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"4\" markerHeight=\"4\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#3D6FD6\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><line x1=\"40\" y1=\"90\" x2=\"360\" y2=\"90\" stroke=\"#3D6FD6\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\" opacity=\".5\"/><line x1=\"40\" y1=\"150\" x2=\"360\" y2=\"150\" stroke=\"#3D6FD6\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\" opacity=\".5\"/><line x1=\"40\" y1=\"210\" x2=\"360\" y2=\"210\" stroke=\"#3D6FD6\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\" opacity=\".5\"/><line x1=\"40\" y1=\"270\" x2=\"360\" y2=\"270\" stroke=\"#3D6FD6\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\" opacity=\".5\"/><line x1=\"40\" y1=\"330\" x2=\"360\" y2=\"330\" stroke=\"#3D6FD6\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\" opacity=\".5\"/><line x1=\"300\" y1=\"380\" x2=\"360\" y2=\"380\" stroke=\"#3D6FD6\" stroke-width=\"4\" marker-end=\"url(#mm3D6FD6)\"/><text x=\"290\" y=\"386\" font-size=\"18\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"end\">B = 0.4 T</text><g transform=\"translate(200 210) rotate({-th})\"><rect x=\"0\" y=\"-16\" width=\"{40 + m*16}\" height=\"32\" rx=\"6\" fill=\"#CC3054\" filter=\"url(#mmds)\"/><rect x=\"{-40 - m*16}\" y=\"-16\" width=\"{40 + m*16}\" height=\"32\" rx=\"6\" fill=\"#9A8A96\" filter=\"url(#mmds)\"/><text x=\"{20 + m*8}\" y=\"8\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">N</text><text x=\"{-20 - m*8}\" y=\"8\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">S</text></g><circle cx=\"200\" cy=\"210\" r=\"6\" fill=\"#3D0E37\"/><text x=\"440\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">A magnet in a field</text><text x=\"440\" y=\"104\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Magnetic moment = {m} A m²</text><text x=\"440\" y=\"148\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Angle to the field = {th}°</text><text x=\"440\" y=\"192\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Torque = {tau:2} N m</text><text x=\"440\" y=\"236\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\">Energy = {U:2} J</text><text x=\"440\" y=\"300\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">torque = m × B × sin θ</text><text x=\"440\" y=\"328\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">energy = −m × B × cos θ</text></svg>",
+        "solution": {
+          "title": "Torque and energy",
+          "lines": ["Torque = {m} × 0.4 × sin {th}° = {tau:2} N m", "Energy = −{m} × 0.4 × cos {th}° = {U:2} J"],
+          "note": "Lined up with the field, the energy is lowest and the magnet is stable."
+        },
+        "predict": [
+          {
+            "text": "The magnet turns from 60° to 90° to the field. The torque on it will…",
+            "set": {
+              "m": 2,
+              "th": 60
+            },
+            "then": {
+              "m": 2,
+              "th": 90
+            },
+            "options": ["become the largest", "become zero", "change direction"],
+            "answer": 0,
+            "explain": "The sine of 90° is 1, its largest value."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the largest torque you can.",
+            "outputs": [
+              {
+                "id": "tau",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "The strongest magnet at right angles to the field."
+          },
+          {
+            "text": "Put the strongest magnet in its most stable position.",
+            "outputs": [
+              {
+                "id": "U",
+                "equals": -2,
+                "tol": 0.001
+              }
+            ],
+            "say": "Lined up with the field: the lowest energy."
+          },
+          {
+            "text": "Make the energy plus 0.8 J.",
+            "outputs": [
+              {
+                "id": "U",
+                "equals": 0.8,
+                "tol": 0.001
+              }
+            ],
+            "say": "Pointing against the field is unstable."
+          }
+        ],
+        "doneText": "You can turn a magnet!"
+      }
+    },
+    {
+      "label": "Which kind of magnetism?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each material to the way it responds to a magnet.",
+        "intro": "Diamagnetic materials are weakly pushed away, paramagnetic ones weakly pulled in, and ferromagnetic ones strongly pulled in.",
+        "bins": [
+          {
+            "id": "d",
+            "label": "Diamagnetic"
+          },
+          {
+            "id": "p",
+            "label": "Paramagnetic"
+          },
+          {
+            "id": "f",
+            "label": "Ferromagnetic"
+          }
+        ],
+        "items": [
+          {
+            "text": "Bismuth",
+            "bin": "d",
+            "say": "One of the most strongly diamagnetic."
+          },
+          {
+            "text": "Copper",
+            "bin": "d",
+            "say": "Weakly pushed away."
+          },
+          {
+            "text": "Water",
+            "bin": "d",
+            "say": "Even a frog can float in a huge field."
+          },
+          {
+            "text": "Aluminium",
+            "bin": "p",
+            "say": "Weakly pulled in."
+          },
+          {
+            "text": "Oxygen gas",
+            "bin": "p",
+            "say": "Liquid oxygen clings to a magnet."
+          },
+          {
+            "text": "Iron",
+            "bin": "f",
+            "say": "Strongly attracted."
+          },
+          {
+            "text": "Nickel",
+            "bin": "f",
+            "say": "Used in coins and magnets."
+          },
+          {
+            "text": "Cobalt",
+            "bin": "f",
+            "say": "Used in strong permanent magnets."
+          }
+        ],
+        "doneText": "Materials sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe the earth's field and magnetic materials.",
+        "pairs": [
+          [
+            {
+              "text": "Declination"
+            },
+            {
+              "text": "Angle between true north and magnetic north"
+            },
+            "It changes from place to place."
+          ],
+          [
+            {
+              "text": "Dip"
+            },
+            {
+              "text": "Angle the earth's field makes with the horizontal"
+            },
+            "Zero at the magnetic equator."
+          ],
+          [
+            {
+              "text": "Curie temperature"
+            },
+            {
+              "text": "Above it, a ferromagnet becomes paramagnetic"
+            },
+            "About 770 °C for iron."
+          ],
+          [
+            {
+              "text": "Hysteresis"
+            },
+            {
+              "text": "Magnetisation lags behind the changing field"
+            },
+            "It wastes energy in transformer cores."
+          ],
+          [
+            {
+              "text": "Susceptibility"
+            },
+            {
+              "text": "How strongly a field magnetises a material"
+            },
+            "Negative for diamagnetic materials."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The SI unit of magnetic moment is the…",
+            "options": ["ampere square metre", "tesla", "weber", "henry"],
+            "answer": 0,
+            "explain": "A current loop's moment is current times area."
+          },
+          {
+            "q": "At the magnetic equator, the angle of dip is…",
+            "options": ["0°", "90°", "45°", "180°"],
+            "answer": 0,
+            "explain": "At the magnetic poles it is 90°."
+          },
+          {
+            "q": "A material for a permanent magnet should have…",
+            "options": [
+              "high retentivity and high coercivity",
+              "low retentivity and low coercivity",
+              "no magnetism",
+              "a low Curie temperature"
+            ],
+            "answer": 0,
+            "explain": "Soft iron, for electromagnets, has low coercivity."
+          },
+          {
+            "q": "Electromagnet cores are made of soft iron because it…",
+            "options": [
+              "magnetises and demagnetises easily",
+              "is a permanent magnet",
+              "is diamagnetic",
+              "does not conduct"
+            ],
+            "answer": 0,
+            "explain": "It loses little energy in each cycle."
+          },
+          {
+            "type": "truefalse",
+            "q": "Magnetic field lines always form closed loops.",
+            "answer": true,
+            "explain": "There are no separate magnetic poles: Gauss's law for magnetism."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Diamagnetic materials are weakly pushed away by a magnet.",
+            "reason": "An applied field induces a small magnetic moment that opposes it.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Cutting a bar magnet in half gives…",
+            "options": [
+              "two smaller magnets, each with N and S poles",
+              "a separate N pole and S pole",
+              "two non-magnets",
+              "one magnet and one piece of iron"
+            ],
+            "answer": 0,
+            "explain": "A single magnetic pole has never been found."
+          }
+        ]
+      }
+    }
+  ]
+}

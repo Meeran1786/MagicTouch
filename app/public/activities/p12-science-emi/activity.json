@@ -1,0 +1,288 @@
+{
+  "id": "p12-science-emi",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Electromagnetic induction",
+  "icon": "💡",
+  "topic": "The experiments of Faraday and Henry, magnetic flux, Faraday's law, Lenz's law and conservation of energy, motional emf, inductance: mutual and self-induction, the AC generator",
+  "concept": "science.physics.emi",
+  "doneText": "Chapter complete! You understand electromagnetic induction.",
+  "steps": [
+    {
+      "label": "Faraday's law",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the turns of the coil, how much the field changes and how fast. Watch the induced emf.",
+        "intro": "When the magnetic flux through a coil changes, an emf is induced in it. The faster the change and the more turns, the bigger the emf.",
+        "sliders": [
+          {
+            "id": "N",
+            "label": "Turns",
+            "min": 10,
+            "max": 100,
+            "step": 10,
+            "value": 50,
+            "unit": ""
+          },
+          {
+            "id": "dB",
+            "label": "Change in field",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.1,
+            "value": 0.4,
+            "unit": "T"
+          },
+          {
+            "id": "t",
+            "label": "Time taken",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.1,
+            "value": 0.5,
+            "unit": "s"
+          }
+        ],
+        "formulas": {
+          "emf": "0.01*N*dB/t"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"emgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"emmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"emsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"emds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"emgl\"><stop offset=\"0\" stop-color=\"#FFF4C2\"/><stop offset=\"1\" stop-color=\"#F3A328\" stop-opacity=\"0\"/></radialGradient><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"220\" cy=\"300\" rx=\"190\" ry=\"10\" fill=\"url(#emsh)\"/><g transform=\"translate({-70 + dB*60} 0)\"><rect x=\"70\" y=\"180\" width=\"80\" height=\"40\" rx=\"6\" fill=\"#CC3054\" filter=\"url(#emds)\"/><rect x=\"150\" y=\"180\" width=\"80\" height=\"40\" rx=\"6\" fill=\"#9A8A96\" filter=\"url(#emds)\"/><text x=\"110\" y=\"208\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">S</text><text x=\"190\" y=\"208\" font-size=\"22\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">N</text></g><ellipse cx=\"300\" cy=\"200\" rx=\"14\" ry=\"62\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\"/><ellipse cx=\"318\" cy=\"200\" rx=\"14\" ry=\"62\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\"/><ellipse cx=\"336\" cy=\"200\" rx=\"14\" ry=\"62\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\"/><ellipse cx=\"354\" cy=\"200\" rx=\"14\" ry=\"62\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\"/><ellipse cx=\"372\" cy=\"200\" rx=\"14\" ry=\"62\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\"/><ellipse cx=\"390\" cy=\"200\" rx=\"14\" ry=\"62\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"5\"/><path d=\"M300 262 L300 340 L210 340 M390 262 L390 340\" stroke=\"#3D0E37\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"190\" cy=\"340\" r=\"{24 + min(1, emf/5)*40}\" fill=\"url(#emgl)\"/><circle cx=\"190\" cy=\"340\" r=\"18\" fill=\"#FFF8DC\" stroke=\"#3D0E37\" stroke-width=\"3\"/><circle cx=\"190\" cy=\"340\" r=\"10\" fill=\"#F3A328\" opacity=\"{min(1, emf/5)}\"/><path d=\"M390 340 L300 340\" stroke=\"#3D0E37\" stroke-width=\"4\"/><text x=\"345\" y=\"120\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{N} turns</text><text x=\"440\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">Faraday's law</text><text x=\"440\" y=\"104\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Turns = {N}</text><text x=\"440\" y=\"148\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Change in field = {dB:1} T</text><text x=\"440\" y=\"192\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Time = {t:1} s</text><text x=\"440\" y=\"236\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Induced emf = {emf:2} V</text><text x=\"440\" y=\"300\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">emf = N × A × change in B ÷ time</text><text x=\"440\" y=\"328\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">coil area A = 0.01 m²</text></svg>",
+        "solution": {
+          "title": "Induced emf",
+          "lines": ["emf = {N} × 0.01 × {dB:1} ÷ {t:1} = {emf:2} V"],
+          "note": "By Lenz's law, the induced current always opposes the change that makes it."
+        },
+        "predict": [
+          {
+            "text": "The same change in field happens twice as fast. The induced emf will…",
+            "set": {
+              "N": 50,
+              "dB": 0.4,
+              "t": 0.4
+            },
+            "then": {
+              "N": 50,
+              "dB": 0.4,
+              "t": 0.2
+            },
+            "options": ["double", "halve", "stay the same"],
+            "answer": 0,
+            "explain": "The emf depends on the rate of change: from 0.5 to 1 volt."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the largest emf you can.",
+            "outputs": [
+              {
+                "id": "emf",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "say": "100 turns, a big change, very fast."
+          },
+          {
+            "text": "Make an emf of just 0.1 V.",
+            "outputs": [
+              {
+                "id": "emf",
+                "equals": 0.1,
+                "tol": 0.001
+              }
+            ],
+            "say": "Few turns and a small change."
+          },
+          {
+            "text": "Make an emf of 2 V.",
+            "outputs": [
+              {
+                "id": "emf",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "Turns times change divided by time must be 200."
+          }
+        ],
+        "doneText": "You can induce an emf!"
+      }
+    },
+    {
+      "label": "Induced emf or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each case to whether an emf is induced in the coil.",
+        "intro": "An emf is induced only while the magnetic flux through the coil is changing.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "EMF induced"
+          },
+          {
+            "id": "n",
+            "label": "No emf"
+          }
+        ],
+        "items": [
+          {
+            "text": "A magnet pushed into a coil",
+            "bin": "y",
+            "say": "The flux increases."
+          },
+          {
+            "text": "A magnet pulled out of a coil",
+            "bin": "y",
+            "say": "The flux decreases: the current reverses."
+          },
+          {
+            "text": "A coil turning in a magnetic field",
+            "bin": "y",
+            "say": "As in a generator."
+          },
+          {
+            "text": "A current switched on in a nearby coil",
+            "bin": "y",
+            "say": "Mutual induction."
+          },
+          {
+            "text": "A magnet held still inside a coil",
+            "bin": "n",
+            "say": "No change, no emf."
+          },
+          {
+            "text": "A steady current in a nearby coil",
+            "bin": "n",
+            "say": "The flux is not changing."
+          },
+          {
+            "text": "A coil and magnet moving together",
+            "bin": "n",
+            "say": "Nothing changes between them."
+          },
+          {
+            "text": "A coil far from any magnet",
+            "bin": "n",
+            "say": "No flux to change."
+          }
+        ],
+        "doneText": "Cases sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These ideas explain how generators and transformers work.",
+        "pairs": [
+          [
+            {
+              "text": "Faraday's law"
+            },
+            {
+              "text": "EMF equals the rate of change of flux"
+            },
+            "Times the number of turns."
+          ],
+          [
+            {
+              "text": "Lenz's law"
+            },
+            {
+              "text": "The induced current opposes the change"
+            },
+            "Energy must be spent to make it."
+          ],
+          [
+            {
+              "text": "Eddy currents"
+            },
+            {
+              "text": "Loops of current in a solid piece of metal"
+            },
+            "Used in induction cookers and brakes."
+          ],
+          [
+            {
+              "text": "Self-induction"
+            },
+            {
+              "text": "A coil opposes changes in its own current"
+            },
+            "Measured by its self-inductance."
+          ],
+          [
+            {
+              "text": "Mutual induction"
+            },
+            {
+              "text": "A changing current in one coil induces an emf in another"
+            },
+            "The idea behind a transformer."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The SI unit of magnetic flux is the…",
+            "options": ["weber", "tesla", "henry", "farad"],
+            "answer": 0,
+            "explain": "One weber is one tesla square metre."
+          },
+          {
+            "q": "The SI unit of inductance is the…",
+            "options": ["henry", "weber", "ohm", "coulomb"],
+            "answer": 0,
+            "explain": "Named after Joseph Henry."
+          },
+          {
+            "q": "An AC generator works on…",
+            "options": ["electromagnetic induction", "the heating effect", "electrolysis", "the photoelectric effect"],
+            "answer": 0,
+            "explain": "A coil turns in a magnetic field, so the flux keeps changing."
+          },
+          {
+            "q": "A rod of length l moving at speed v across a field B has an emf of…",
+            "options": ["B l v", "B ÷ l v", "B l ÷ v", "zero"],
+            "answer": 0,
+            "explain": "This is motional emf."
+          },
+          {
+            "type": "truefalse",
+            "q": "Eddy currents are used in electromagnetic brakes.",
+            "answer": true,
+            "explain": "They oppose the motion of the wheel."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Lenz's law follows from the conservation of energy.",
+            "reason": "If the induced current helped the change, energy would come from nothing.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Pushing the north pole of a magnet into a coil makes the near end of the coil…",
+            "options": ["a north pole", "a south pole", "neither", "a dipole along the wire"],
+            "answer": 0,
+            "explain": "It repels the magnet, opposing the change."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "id": "p12-science-wave-optics",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Wave optics",
+  "icon": "🌊",
+  "topic": "Huygens' principle, reflection and refraction of plane waves, coherent sources and interference, Young's double slit experiment and fringe width, diffraction at a single slit, polarisation and Brewster's law",
+  "concept": "science.physics.wave-optics",
+  "doneText": "Chapter complete! You understand wave optics.",
+  "steps": [
+    {
+      "label": "Young's double slit",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the colour of the light, the screen distance and the gap between the slits. Watch the fringes.",
+        "intro": "Light from two narrow slits overlaps on a screen. Where crests meet crests the light is bright; where crests meet troughs it is dark. The bright and dark bands are interference fringes.",
+        "sliders": [
+          {
+            "id": "l",
+            "label": "Wavelength",
+            "min": 400,
+            "max": 700,
+            "step": 100,
+            "value": 500,
+            "unit": "nm"
+          },
+          {
+            "id": "D",
+            "label": "Screen distance",
+            "min": 1,
+            "max": 3,
+            "step": 0.5,
+            "value": 2,
+            "unit": "m"
+          },
+          {
+            "id": "d",
+            "label": "Slit gap",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.5,
+            "value": 1,
+            "unit": "mm"
+          }
+        ],
+        "formulas": {
+          "b": "l*D/(d*1000)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"wogl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"womt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"wosh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"wods\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><linearGradient id=\"wofg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1C0A1A\"/><stop offset=\".5\" stop-color=\"hsl({270*min(1, max(0, 1 - abs(l/100 - 4))) + 170*min(1, max(0, 1 - abs(l/100 - 5))) + 35*min(1, max(0, 1 - abs(l/100 - 6)))},90%,55%)\"/><stop offset=\"1\" stop-color=\"#1C0A1A\"/></linearGradient><pattern id=\"wofr\" x=\"0\" y=\"{200 - b*17.5}\" width=\"70\" height=\"{b*35}\" patternUnits=\"userSpaceOnUse\"><rect width=\"70\" height=\"{b*35}\" fill=\"url(#wofg)\"/></pattern><radialGradient id=\"wosrc\"><stop offset=\"0\" stop-color=\"hsl({270*min(1, max(0, 1 - abs(l/100 - 4))) + 170*min(1, max(0, 1 - abs(l/100 - 5))) + 35*min(1, max(0, 1 - abs(l/100 - 6)))},90%,55%)\"/><stop offset=\"1\" stop-color=\"#FFFFFF\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><circle cx=\"70\" cy=\"200\" r=\"40\" fill=\"url(#wosrc)\"/><circle cx=\"70\" cy=\"200\" r=\"14\" fill=\"hsl({270*min(1, max(0, 1 - abs(l/100 - 4))) + 170*min(1, max(0, 1 - abs(l/100 - 5))) + 35*min(1, max(0, 1 - abs(l/100 - 6)))},90%,55%)\" stroke=\"#631654\" stroke-width=\"3\"/><line x1=\"84\" y1=\"200\" x2=\"230\" y2=\"{200 - d*30}\" stroke=\"hsl({270*min(1, max(0, 1 - abs(l/100 - 4))) + 170*min(1, max(0, 1 - abs(l/100 - 5))) + 35*min(1, max(0, 1 - abs(l/100 - 6)))},90%,55%)\" stroke-width=\"3\" opacity=\".7\"/><line x1=\"84\" y1=\"200\" x2=\"230\" y2=\"{200 + d*30}\" stroke=\"hsl({270*min(1, max(0, 1 - abs(l/100 - 4))) + 170*min(1, max(0, 1 - abs(l/100 - 5))) + 35*min(1, max(0, 1 - abs(l/100 - 6)))},90%,55%)\" stroke-width=\"3\" opacity=\".7\"/><rect x=\"226\" y=\"60\" width=\"10\" height=\"{140 - d*30 - 6}\" fill=\"#631654\"/><rect x=\"226\" y=\"{200 - d*30 + 6}\" width=\"10\" height=\"{d*60 - 12}\" fill=\"#631654\"/><rect x=\"226\" y=\"{200 + d*30 + 6}\" width=\"10\" height=\"{84 - d*30}\" fill=\"#631654\"/><line x1=\"236\" y1=\"{200 - d*30}\" x2=\"{380 + D*60}\" y2=\"120\" stroke=\"hsl({270*min(1, max(0, 1 - abs(l/100 - 4))) + 170*min(1, max(0, 1 - abs(l/100 - 5))) + 35*min(1, max(0, 1 - abs(l/100 - 6)))},90%,55%)\" stroke-width=\"2\" opacity=\".5\"/><line x1=\"236\" y1=\"{200 + d*30}\" x2=\"{380 + D*60}\" y2=\"120\" stroke=\"hsl({270*min(1, max(0, 1 - abs(l/100 - 4))) + 170*min(1, max(0, 1 - abs(l/100 - 5))) + 35*min(1, max(0, 1 - abs(l/100 - 6)))},90%,55%)\" stroke-width=\"2\" opacity=\".5\"/><line x1=\"236\" y1=\"{200 - d*30}\" x2=\"{380 + D*60}\" y2=\"200\" stroke=\"hsl({270*min(1, max(0, 1 - abs(l/100 - 4))) + 170*min(1, max(0, 1 - abs(l/100 - 5))) + 35*min(1, max(0, 1 - abs(l/100 - 6)))},90%,55%)\" stroke-width=\"2\" opacity=\".5\"/><line x1=\"236\" y1=\"{200 + d*30}\" x2=\"{380 + D*60}\" y2=\"200\" stroke=\"hsl({270*min(1, max(0, 1 - abs(l/100 - 4))) + 170*min(1, max(0, 1 - abs(l/100 - 5))) + 35*min(1, max(0, 1 - abs(l/100 - 6)))},90%,55%)\" stroke-width=\"2\" opacity=\".5\"/><rect x=\"{380 + D*60}\" y=\"50\" width=\"70\" height=\"250\" rx=\"6\" fill=\"url(#wofr)\" stroke=\"#631654\" stroke-width=\"3\"/><text x=\"231\" y=\"48\" font-size=\"18\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">two slits</text><text x=\"{415 + D*60}\" y=\"324\" font-size=\"18\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\">screen</text><text x=\"30\" y=\"350\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">λ = {l} nm, d = {d:1} mm, D = {D:1} m</text><text x=\"30\" y=\"390\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Fringe width = {b:2} mm</text><text x=\"440\" y=\"392\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">β = λ × D ÷ d</text></svg>",
+        "solution": {
+          "title": "Fringe width",
+          "lines": ["β = λ D ÷ d = {l} nm × {D:1} m ÷ {d:1} mm", "β = {b:2} mm"],
+          "note": "Red light gives wider fringes than blue light."
+        },
+        "predict": [
+          {
+            "text": "The slits are moved closer, from 1 mm apart to 0.5 mm apart. The fringes will…",
+            "set": {
+              "l": 500,
+              "D": 1,
+              "d": 1
+            },
+            "then": {
+              "l": 500,
+              "D": 1,
+              "d": 0.5
+            },
+            "options": ["become twice as wide", "become half as wide", "stay the same"],
+            "answer": 0,
+            "explain": "From 0.5 mm to 1 mm: the fringe width goes as one over the slit gap."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the widest fringes you can.",
+            "outputs": [
+              {
+                "id": "b",
+                "equals": 4.2,
+                "tol": 0.001
+              }
+            ],
+            "say": "Red light, a far screen and the slits close together."
+          },
+          {
+            "text": "Make the narrowest fringes you can.",
+            "outputs": [
+              {
+                "id": "b",
+                "equals": 0.2,
+                "tol": 0.001
+              }
+            ],
+            "say": "Violet light, a near screen and the slits far apart."
+          },
+          {
+            "text": "Make fringes 1.2 mm wide.",
+            "outputs": [
+              {
+                "id": "b",
+                "equals": 1.2,
+                "tol": 0.001
+              }
+            ],
+            "say": "Wavelength times distance over slit gap is 1.2 millimetres."
+          }
+        ],
+        "doneText": "You can make interference fringes!"
+      }
+    },
+    {
+      "label": "Interference or diffraction?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each fact to the effect it describes.",
+        "intro": "Interference comes from two coherent sources; diffraction comes from light bending round the edges of a single opening.",
+        "bins": [
+          {
+            "id": "i",
+            "label": "Interference"
+          },
+          {
+            "id": "d",
+            "label": "Diffraction"
+          }
+        ],
+        "items": [
+          {
+            "text": "Needs two coherent sources",
+            "bin": "i",
+            "say": "Their phase difference must stay constant."
+          },
+          {
+            "text": "All bright fringes equally wide",
+            "bin": "i",
+            "say": "Fringe width is lambda D over d."
+          },
+          {
+            "text": "Bright fringes equally bright",
+            "bin": "i",
+            "say": "In the ideal double slit."
+          },
+          {
+            "text": "Colours in a soap film",
+            "bin": "i",
+            "say": "Light from the top and bottom surfaces."
+          },
+          {
+            "text": "Light spreading through one narrow slit",
+            "bin": "d",
+            "say": "Bending round the edges."
+          },
+          {
+            "text": "A wide, bright central band",
+            "bin": "d",
+            "say": "Twice as wide as the others."
+          },
+          {
+            "text": "Side bands get fainter quickly",
+            "bin": "d",
+            "say": "Each is much dimmer than the centre."
+          },
+          {
+            "text": "Limits how sharp a telescope image can be",
+            "bin": "d",
+            "say": "This sets its resolving power."
+          }
+        ],
+        "doneText": "Effects sorted!"
+      }
+    },
+    {
+      "label": "Key ideas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its meaning.",
+        "intro": "These ideas describe light as a wave.",
+        "pairs": [
+          [
+            {
+              "text": "Wavefront"
+            },
+            {
+              "text": "A surface on which every point is in the same phase"
+            },
+            "Rays are at right angles to it."
+          ],
+          [
+            {
+              "text": "Huygens' principle"
+            },
+            {
+              "text": "Each point of a wavefront acts as a source of new wavelets"
+            },
+            "Their envelope is the new wavefront."
+          ],
+          [
+            {
+              "text": "Coherent sources"
+            },
+            {
+              "text": "Sources with a constant phase difference"
+            },
+            "Made by splitting light from one source."
+          ],
+          [
+            {
+              "text": "Polarisation"
+            },
+            {
+              "text": "Vibrations of light confined to one plane"
+            },
+            "It shows that light is a transverse wave."
+          ],
+          [
+            {
+              "text": "Brewster's law"
+            },
+            {
+              "text": "Tan of the polarising angle equals the refractive index"
+            },
+            "The reflected light is fully polarised."
+          ]
+        ],
+        "doneText": "Ideas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "In Young's experiment, if the screen is moved twice as far away, the fringe width…",
+            "options": ["doubles", "halves", "stays the same", "becomes four times as large"],
+            "answer": 0,
+            "explain": "Fringe width is proportional to D."
+          },
+          {
+            "q": "For a bright fringe, the path difference between the two waves is…",
+            "options": [
+              "a whole number of wavelengths",
+              "half a wavelength",
+              "an odd number of half wavelengths",
+              "always zero"
+            ],
+            "answer": 0,
+            "explain": "Crest meets crest when the path difference is n lambda."
+          },
+          {
+            "q": "Two separate bulbs do not give interference fringes because they are not…",
+            "options": ["coherent", "bright enough", "the same size", "close enough"],
+            "answer": 0,
+            "explain": "Their phase difference changes all the time."
+          },
+          {
+            "q": "Polarisation shows that light is…",
+            "options": ["a transverse wave", "a longitudinal wave", "a stream of particles only", "a sound wave"],
+            "answer": 0,
+            "explain": "Longitudinal waves cannot be polarised."
+          },
+          {
+            "type": "truefalse",
+            "q": "In single slit diffraction, the central bright band is the widest.",
+            "answer": true,
+            "explain": "It is twice as wide as each of the other bright bands."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Fringes in Young's experiment are wider for red light than for blue light.",
+            "reason": "Fringe width is proportional to the wavelength, and red light has a longer wavelength.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Polaroid sunglasses cut glare because they block…",
+            "options": ["polarised reflected light", "all infrared", "all colours equally", "ultraviolet only"],
+            "answer": 0,
+            "explain": "Light reflected from water and roads is partly polarised."
+          }
+        ]
+      }
+    }
+  ]
+}
