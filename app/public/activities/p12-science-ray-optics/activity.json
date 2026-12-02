@@ -1,0 +1,287 @@
+{
+  "id": "p12-science-ray-optics",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Ray optics and optical instruments",
+  "icon": "🔍",
+  "topic": "Reflection by spherical mirrors, refraction, total internal reflection and optical fibres, refraction at spherical surfaces and by lenses, the lens maker's formula, power of a lens, combination of lenses, refraction through a prism, optical instruments: the microscope and the telescope",
+  "concept": "science.physics.ray-optics",
+  "doneText": "Chapter complete! You understand ray optics.",
+  "steps": [
+    {
+      "label": "A convex lens",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move the object and change the focal length. Watch where the image forms.",
+        "intro": "A convex lens bends rays towards its focus. An object beyond the focus gives a real, inverted image on the other side; an object inside the focus gives a virtual, upright, magnified image.",
+        "sliders": [
+          {
+            "id": "u",
+            "label": "Object distance",
+            "min": 12,
+            "max": 60,
+            "step": 6,
+            "value": 36,
+            "unit": "cm"
+          },
+          {
+            "id": "f",
+            "label": "Focal length",
+            "min": 10,
+            "max": 25,
+            "step": 5,
+            "value": 15,
+            "unit": "cm"
+          }
+        ],
+        "formulas": {
+          "v": "u*f/(u - f)",
+          "m": "-(u*f/(u - f))/u"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"rogl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"romt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"rosh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"rods\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"roCC3054\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"4\" markerHeight=\"4\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#CC3054\"/></marker><marker id=\"ro3D6FD6\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"4\" markerHeight=\"4\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#3D6FD6\"/></marker><linearGradient id=\"rolz\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#BFE0EE\"/><stop offset=\".5\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><line x1=\"10\" y1=\"200\" x2=\"750\" y2=\"200\" stroke=\"#C9B6C4\" stroke-width=\"2.5\"/><ellipse cx=\"380\" cy=\"200\" rx=\"16\" ry=\"140\" fill=\"url(#rolz)\" stroke=\"#8FC3DA\" stroke-width=\"3\"/><g font-size=\"18\" font-weight=\"800\" fill=\"#6E6170\" text-anchor=\"middle\"><circle cx=\"{380 - f*3}\" cy=\"200\" r=\"6\" fill=\"#631654\"/><text x=\"{380 - f*3}\" y=\"230\">F</text><circle cx=\"{380 + f*3}\" cy=\"200\" r=\"6\" fill=\"#631654\"/><text x=\"{380 + f*3}\" y=\"230\">F</text></g><line x1=\"{380 - u*3}\" y1=\"150\" x2=\"380\" y2=\"150\" stroke=\"#E96E24\" stroke-width=\"3\"/><line x1=\"380\" y1=\"150\" x2=\"750\" y2=\"{150 + 50*370/(f*3)}\" stroke=\"#E96E24\" stroke-width=\"3\"/><line x1=\"{380 - u*3}\" y1=\"150\" x2=\"750\" y2=\"{200 + 50*370/(u*3)}\" stroke=\"#F3A328\" stroke-width=\"3\"/><g opacity=\"{min(1, max(0, -v))}\" stroke-dasharray=\"8 7\" stroke-width=\"2.5\"><line x1=\"380\" y1=\"150\" x2=\"{380 + min(355, max(-370, v*3))}\" y2=\"{200 - min(120, max(-120, 50*m))}\" stroke=\"#E96E24\"/><line x1=\"{380 - u*3}\" y1=\"150\" x2=\"{380 + min(355, max(-370, v*3))}\" y2=\"{200 - min(120, max(-120, 50*m))}\" stroke=\"#F3A328\"/></g><line x1=\"{380 - u*3}\" y1=\"200\" x2=\"{380 - u*3}\" y2=\"160\" stroke=\"#CC3054\" stroke-width=\"7\" marker-end=\"url(#roCC3054)\"/><line x1=\"{380 + min(355, max(-370, v*3))}\" y1=\"200\" x2=\"{380 + min(355, max(-370, v*3))}\" y2=\"{200 - min(120, max(-120, 50*m))}\" stroke=\"#3D6FD6\" stroke-width=\"7\" opacity=\".9\"/><circle cx=\"{380 + min(355, max(-370, v*3))}\" cy=\"{200 - min(120, max(-120, 50*m))}\" r=\"7\" fill=\"#3D6FD6\"/><text x=\"20\" y=\"34\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\">object</text><text x=\"740\" y=\"34\" font-size=\"20\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"end\" opacity=\"{min(1, max(0, v))}\">real, inverted image</text><text x=\"740\" y=\"34\" font-size=\"20\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"end\" opacity=\"{min(1, max(0, -v))}\">virtual, upright image</text><text x=\"30\" y=\"362\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">u = {u} cm, f = {f} cm</text><text x=\"30\" y=\"402\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">Image distance v = {v:1} cm</text><text x=\"420\" y=\"362\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Magnification = {m:2}</text><text x=\"420\" y=\"402\" font-size=\"20\" font-weight=\"800\" fill=\"#6E6170\">1/v − 1/u = 1/f</text></svg>",
+        "solution": {
+          "title": "The lens formula",
+          "lines": ["1/v = 1/f − 1/u, with u = −{u} cm", "v = {v:1} cm, m = v ÷ u = {m:2}"],
+          "note": "A negative v means a virtual image on the same side as the object."
+        },
+        "predict": [
+          {
+            "text": "An object moves from 60 cm to 24 cm in front of a lens of focal length 20 cm. The image will…",
+            "set": {
+              "u": 60,
+              "f": 20
+            },
+            "then": {
+              "u": 24,
+              "f": 20
+            },
+            "options": [
+              "move farther from the lens and grow",
+              "move closer to the lens and shrink",
+              "stay where it is"
+            ],
+            "answer": 0,
+            "explain": "It moves from 30 cm to 120 cm, and grows 10 times larger."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a real image the same size as the object.",
+            "outputs": [
+              {
+                "id": "m",
+                "equals": -1,
+                "tol": 0.001
+              }
+            ],
+            "say": "The object at twice the focal length: 30 cm for a 15 cm lens."
+          },
+          {
+            "text": "Make a real image twice as tall as the object.",
+            "outputs": [
+              {
+                "id": "m",
+                "equals": -2,
+                "tol": 0.001
+              }
+            ],
+            "say": "The object at one and a half times the focal length."
+          },
+          {
+            "text": "Make a virtual image 30 cm from the lens.",
+            "outputs": [
+              {
+                "id": "v",
+                "equals": -30,
+                "tol": 0.001
+              }
+            ],
+            "say": "The object inside the focus: a magnifying glass."
+          }
+        ],
+        "doneText": "You can place an image!"
+      }
+    },
+    {
+      "label": "Convex or concave?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each fact to the lens it describes.",
+        "intro": "A convex lens is thicker in the middle; a concave lens is thinner in the middle.",
+        "bins": [
+          {
+            "id": "x",
+            "label": "Convex lens"
+          },
+          {
+            "id": "c",
+            "label": "Concave lens"
+          }
+        ],
+        "items": [
+          {
+            "text": "Converges light",
+            "bin": "x",
+            "say": "Parallel rays meet at the focus."
+          },
+          {
+            "text": "Can form a real image",
+            "bin": "x",
+            "say": "When the object is beyond the focus."
+          },
+          {
+            "text": "Positive focal length",
+            "bin": "x",
+            "say": "Its power is positive."
+          },
+          {
+            "text": "Corrects long sight",
+            "bin": "x",
+            "say": "Hypermetropia needs extra converging."
+          },
+          {
+            "text": "Diverges light",
+            "bin": "c",
+            "say": "Rays spread out from a focus."
+          },
+          {
+            "text": "Always forms a smaller, virtual image",
+            "bin": "c",
+            "say": "Whatever the object distance."
+          },
+          {
+            "text": "Negative focal length",
+            "bin": "c",
+            "say": "Its power is negative."
+          },
+          {
+            "text": "Corrects short sight",
+            "bin": "c",
+            "say": "Myopia needs a diverging lens."
+          }
+        ],
+        "doneText": "Lenses sorted!"
+      }
+    },
+    {
+      "label": "Key ideas",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its meaning.",
+        "intro": "These ideas explain how light bends and how instruments use it.",
+        "pairs": [
+          [
+            {
+              "text": "Refractive index"
+            },
+            {
+              "text": "The speed of light in vacuum divided by its speed in the medium"
+            },
+            "About 1.5 for glass."
+          ],
+          [
+            {
+              "text": "Total internal reflection"
+            },
+            {
+              "text": "All the light reflects back beyond the critical angle"
+            },
+            "Light must go from a denser to a rarer medium."
+          ],
+          [
+            {
+              "text": "Optical fibre"
+            },
+            {
+              "text": "Carries light along by total internal reflection"
+            },
+            "Used for internet cables and endoscopes."
+          ],
+          [
+            {
+              "text": "Power of a lens"
+            },
+            {
+              "text": "One over the focal length in metres"
+            },
+            "Measured in dioptres."
+          ],
+          [
+            {
+              "text": "Dispersion"
+            },
+            {
+              "text": "White light splitting into its colours"
+            },
+            "Violet bends the most in a prism."
+          ]
+        ],
+        "doneText": "Ideas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The power of a lens of focal length 50 cm is…",
+            "options": ["2 dioptres", "0.5 dioptre", "50 dioptres", "5 dioptres"],
+            "answer": 0,
+            "explain": "Power is one over 0.5 metres."
+          },
+          {
+            "q": "The focal length of a spherical mirror is…",
+            "options": [
+              "half its radius of curvature",
+              "equal to its radius",
+              "twice its radius",
+              "unrelated to its radius"
+            ],
+            "answer": 0,
+            "explain": "f equals R divided by 2."
+          },
+          {
+            "q": "Diamond sparkles mainly because of…",
+            "options": ["total internal reflection", "diffraction", "polarisation", "dispersion alone"],
+            "answer": 0,
+            "explain": "Its critical angle is small, about 24°."
+          },
+          {
+            "q": "In a compound microscope, the objective lens has…",
+            "options": ["a short focal length", "a long focal length", "no focal length", "a negative power"],
+            "answer": 0,
+            "explain": "A short focal length gives a large first image."
+          },
+          {
+            "type": "truefalse",
+            "q": "Total internal reflection can happen when light goes from air into glass.",
+            "answer": false,
+            "explain": "Light must travel from a denser medium to a rarer one."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Two thin lenses in contact have a combined power equal to the sum of their powers.",
+            "reason": "Power is one over the focal length, and for lenses in contact the reciprocals of the focal lengths add.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "In a prism, which colour bends the most?",
+            "options": ["violet", "red", "yellow", "green"],
+            "answer": 0,
+            "explain": "Glass has the largest refractive index for violet."
+          }
+        ]
+      }
+    }
+  ]
+}

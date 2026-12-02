@@ -1,0 +1,292 @@
+{
+  "id": "p12-science-coordination",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Coordination compounds",
+  "icon": "💎",
+  "topic": "Werner's theory, ligands, coordination number, naming of coordination compounds, isomerism, bonding: valence bond theory and crystal field theory, colour and magnetic properties, bonding in metal carbonyls, importance in biology, medicine and industry",
+  "concept": "science.chemistry.coordination",
+  "doneText": "Chapter complete! You understand coordination compounds.",
+  "steps": [
+    {
+      "label": "Crystal field splitting",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the number of d electrons and the strength of the ligands. Watch how the electrons fill the orbitals.",
+        "intro": "In an octahedral complex the five d orbitals split into a lower set, t₂g, and an upper set, eg. Weak field ligands give a small split, so electrons spread out: high spin. Strong field ligands give a large split, so electrons pair up below: low spin.",
+        "sliders": [
+          {
+            "id": "d",
+            "label": "d electrons",
+            "min": 4,
+            "max": 7,
+            "step": 1,
+            "value": 6,
+            "unit": ""
+          },
+          {
+            "id": "Do",
+            "label": "Splitting Δo",
+            "min": 10,
+            "max": 30,
+            "step": 5,
+            "value": 15,
+            "unit": "× 1000 per cm"
+          }
+        ],
+        "formulas": {
+          "n": "(1 - min(1, max(0, (Do - 20)/5)))*(5 - abs(5 - d)) + min(1, max(0, (Do - 20)/5))*abs(d - 6)",
+          "mu": "sqrt(((1 - min(1, max(0, (Do - 20)/5)))*(5 - abs(5 - d)) + min(1, max(0, (Do - 20)/5))*abs(d - 6))*((1 - min(1, max(0, (Do - 20)/5)))*(5 - abs(5 - d)) + min(1, max(0, (Do - 20)/5))*abs(d - 6) + 2))",
+          "lam": "10000/Do"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ccgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"ccmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"ccsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"ccds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><text x=\"40\" y=\"36\" font-size=\"19\" font-weight=\"800\" fill=\"#3D0E37\">an octahedral complex, pairing energy 20</text><rect x=\"70\" y=\"300\" width=\"76\" height=\"62\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><rect x=\"160\" y=\"300\" width=\"76\" height=\"62\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><rect x=\"250\" y=\"300\" width=\"76\" height=\"62\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><rect x=\"115\" y=\"{230 - Do*5}\" width=\"76\" height=\"62\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><rect x=\"205\" y=\"{230 - Do*5}\" width=\"76\" height=\"62\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><path d=\"M94 357 L94 309 M85 321 L94 305 L103 321\" stroke=\"#CC3054\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{(1 - min(1, max(0, (Do - 20)/5)))*min(1, max(0, d - 0)) + min(1, max(0, (Do - 20)/5))*min(1, max(0, d - 0))}\"/><path d=\"M122 305 L122 353 M113 341 L122 357 L131 341\" stroke=\"#3D6FD6\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{(1 - min(1, max(0, (Do - 20)/5)))*min(1, max(0, d - 5)) + min(1, max(0, (Do - 20)/5))*min(1, max(0, d - 3))}\"/><path d=\"M184 357 L184 309 M175 321 L184 305 L193 321\" stroke=\"#CC3054\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{(1 - min(1, max(0, (Do - 20)/5)))*min(1, max(0, d - 1)) + min(1, max(0, (Do - 20)/5))*min(1, max(0, d - 1))}\"/><path d=\"M212 305 L212 353 M203 341 L212 357 L221 341\" stroke=\"#3D6FD6\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{(1 - min(1, max(0, (Do - 20)/5)))*min(1, max(0, d - 6)) + min(1, max(0, (Do - 20)/5))*min(1, max(0, d - 4))}\"/><path d=\"M274 357 L274 309 M265 321 L274 305 L283 321\" stroke=\"#CC3054\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{(1 - min(1, max(0, (Do - 20)/5)))*min(1, max(0, d - 2)) + min(1, max(0, (Do - 20)/5))*min(1, max(0, d - 2))}\"/><path d=\"M302 305 L302 353 M293 341 L302 357 L311 341\" stroke=\"#3D6FD6\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{(1 - min(1, max(0, (Do - 20)/5)))*min(1, max(0, d - 7)) + min(1, max(0, (Do - 20)/5))*min(1, max(0, d - 5))}\"/><g transform=\"translate(0 {261 - Do*5})\"><path d=\"M139 26 L139 -22 M130 -10 L139 -26 L148 -10\" stroke=\"#CC3054\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{(1 - min(1, max(0, (Do - 20)/5)))*min(1, max(0, d - 3)) + min(1, max(0, (Do - 20)/5))*min(1, max(0, d - 6))}\"/><path d=\"M167 -26 L167 22 M158 10 L167 26 L176 10\" stroke=\"#3D6FD6\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{(1 - min(1, max(0, (Do - 20)/5)))*min(1, max(0, d - 8)) + min(1, max(0, (Do - 20)/5))*min(1, max(0, d - 8))}\"/></g><g transform=\"translate(0 {261 - Do*5})\"><path d=\"M229 26 L229 -22 M220 -10 L229 -26 L238 -10\" stroke=\"#CC3054\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{(1 - min(1, max(0, (Do - 20)/5)))*min(1, max(0, d - 4)) + min(1, max(0, (Do - 20)/5))*min(1, max(0, d - 7))}\"/><path d=\"M257 -26 L257 22 M248 10 L257 26 L266 10\" stroke=\"#3D6FD6\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{(1 - min(1, max(0, (Do - 20)/5)))*min(1, max(0, d - 9)) + min(1, max(0, (Do - 20)/5))*min(1, max(0, d - 9))}\"/></g><text x=\"360\" y=\"342\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">t₂g</text><text x=\"315\" y=\"{266 - Do*5}\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">eg</text><line x1=\"40\" y1=\"{292 - Do*5}\" x2=\"40\" y2=\"331\" stroke=\"#E96E24\" stroke-width=\"4\"/><text x=\"50\" y=\"{316 - Do*2.5}\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\">Δo</text><text x=\"440\" y=\"80\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\" opacity=\"{1 - min(1, max(0, (Do - 20)/5))}\">High spin</text><text x=\"440\" y=\"80\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\" opacity=\"{min(1, max(0, (Do - 20)/5))}\">Low spin</text><text x=\"440\" y=\"126\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">d electrons = {d}</text><text x=\"440\" y=\"168\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">Δo = {Do} × 1000 per cm</text><text x=\"440\" y=\"210\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Unpaired = {n}</text><text x=\"440\" y=\"252\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Moment = {mu:2} BM</text><text x=\"440\" y=\"294\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Absorbs at {lam:0} nm</text><text x=\"440\" y=\"356\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">Δo bigger than pairing energy:</text><text x=\"440\" y=\"382\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">electrons pair in t₂g first</text></svg>",
+        "solution": {
+          "title": "High spin or low spin",
+          "lines": [
+            "Δo = {Do} and pairing energy = 20 (× 1000 per cm)",
+            "{n} unpaired electrons, μ = {mu:2} BM, light absorbed at {lam:0} nm"
+          ],
+          "note": "Strong field ligands such as CN⁻ give low spin complexes."
+        },
+        "predict": [
+          {
+            "text": "A d⁶ ion has weak field ligands replaced by strong field ligands. Its unpaired electrons will…",
+            "set": {
+              "d": 6,
+              "Do": 15
+            },
+            "then": {
+              "d": 6,
+              "Do": 30
+            },
+            "options": ["drop to zero", "rise to six", "stay at four"],
+            "answer": 0,
+            "explain": "All six pair up in t₂g: the complex becomes diamagnetic, like [Co(NH₃)₆]³⁺."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a high spin complex with the largest moment.",
+            "outputs": [
+              {
+                "id": "mu",
+                "equals": 5.92,
+                "tol": 0.01
+              }
+            ],
+            "say": "d⁵ with weak field ligands: five unpaired electrons."
+          },
+          {
+            "text": "Make a d⁶ complex with no unpaired electrons.",
+            "inputs": [
+              {
+                "id": "d",
+                "equals": 6
+              }
+            ],
+            "outputs": [
+              {
+                "id": "n",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Strong field ligands pair all six electrons in t₂g."
+          },
+          {
+            "text": "Make a complex with exactly 2 unpaired electrons.",
+            "outputs": [
+              {
+                "id": "n",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "A low spin d⁴ complex."
+          }
+        ],
+        "doneText": "You can split the d orbitals!"
+      }
+    },
+    {
+      "label": "Ligands",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each ligand to the number of places it binds by.",
+        "intro": "A ligand gives electron pairs to the metal. Some bind through one atom, others through two or more.",
+        "bins": [
+          {
+            "id": "u",
+            "label": "Unidentate"
+          },
+          {
+            "id": "b",
+            "label": "Bidentate"
+          },
+          {
+            "id": "p",
+            "label": "Polydentate"
+          }
+        ],
+        "items": [
+          {
+            "text": "Ammonia, NH₃",
+            "bin": "u",
+            "say": "Binds through nitrogen."
+          },
+          {
+            "text": "Water, H₂O",
+            "bin": "u",
+            "say": "Binds through oxygen."
+          },
+          {
+            "text": "Cyanide, CN⁻",
+            "bin": "u",
+            "say": "A strong field ligand."
+          },
+          {
+            "text": "Chloride, Cl⁻",
+            "bin": "u",
+            "say": "A weak field ligand."
+          },
+          {
+            "text": "Ethane-1,2-diamine, en",
+            "bin": "b",
+            "say": "Two nitrogen atoms bind."
+          },
+          {
+            "text": "Oxalate, C₂O₄²⁻",
+            "bin": "b",
+            "say": "Two oxygen atoms bind."
+          },
+          {
+            "text": "EDTA",
+            "bin": "p",
+            "say": "Six atoms bind: used to measure water hardness."
+          }
+        ],
+        "doneText": "Ligands sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe coordination compounds.",
+        "pairs": [
+          [
+            {
+              "text": "Coordination number"
+            },
+            {
+              "text": "The number of ligand atoms bound to the metal"
+            },
+            "Six in an octahedral complex."
+          ],
+          [
+            {
+              "text": "Chelate"
+            },
+            {
+              "text": "A ring formed when one ligand binds through two or more atoms"
+            },
+            "Chelates are extra stable."
+          ],
+          [
+            {
+              "text": "Spectrochemical series"
+            },
+            {
+              "text": "Ligands listed by how strongly they split d orbitals"
+            },
+            "Iodide is weak, cyanide is strong."
+          ],
+          [
+            {
+              "text": "Haemoglobin"
+            },
+            {
+              "text": "An iron complex that carries oxygen in blood"
+            },
+            "Iron sits in a porphyrin ring."
+          ],
+          [
+            {
+              "text": "Cisplatin"
+            },
+            {
+              "text": "A platinum complex used against cancer"
+            },
+            "It is the cis isomer."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "In [Co(NH₃)₆]Cl₃, the oxidation state of cobalt is…",
+            "options": ["+3", "+2", "+6", "0"],
+            "answer": 0,
+            "explain": "Ammonia is neutral and three chloride ions balance the charge."
+          },
+          {
+            "q": "The coordination number of the metal in [Fe(CN)₆]⁴⁻ is…",
+            "options": ["6", "4", "2", "3"],
+            "answer": 0,
+            "explain": "Six cyanide ligands."
+          },
+          {
+            "q": "Chlorophyll contains a complex of…",
+            "options": ["magnesium", "iron", "cobalt", "copper"],
+            "answer": 0,
+            "explain": "Haemoglobin has iron; vitamin B12 has cobalt."
+          },
+          {
+            "q": "Which ligand gives the largest crystal field splitting?",
+            "options": ["CN⁻", "I⁻", "Cl⁻", "H₂O"],
+            "answer": 0,
+            "explain": "Cyanide is near the strong end of the spectrochemical series."
+          },
+          {
+            "type": "truefalse",
+            "q": "A complex with no unpaired electrons is paramagnetic.",
+            "answer": false,
+            "explain": "It is diamagnetic."
+          },
+          {
+            "type": "assertion",
+            "assertion": "[Ni(CN)₄]²⁻ is square planar and diamagnetic.",
+            "reason": "Strong field cyanide ligands pair up the 3d electrons of Ni²⁺.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "The colour of a complex comes from…",
+            "options": [
+              "light absorbed as an electron jumps from t₂g to eg",
+              "the metal glowing",
+              "light reflected by the ligands only",
+              "the solvent"
+            ],
+            "answer": 0,
+            "explain": "We see the complementary colour of the light absorbed."
+          }
+        ]
+      }
+    }
+  ]
+}

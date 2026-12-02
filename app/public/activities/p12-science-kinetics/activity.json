@@ -1,0 +1,287 @@
+{
+  "id": "p12-science-kinetics",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Chemical kinetics",
+  "icon": "⏱️",
+  "topic": "Rate of a reaction, factors affecting rate, the rate law and rate constant, order and molecularity, integrated rate equations for zero and first order reactions, half-life, the effect of temperature: the Arrhenius equation, activation energy, collision theory, catalysts",
+  "concept": "science.chemistry.kinetics",
+  "doneText": "Chapter complete! You understand reaction rates.",
+  "steps": [
+    {
+      "label": "The rate law",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the concentrations of A and B. Watch the rate of the reaction.",
+        "intro": "For this reaction the rate law is rate = k [A]² [B]. It is second order in A and first order in B, so A affects the rate much more strongly.",
+        "sliders": [
+          {
+            "id": "A",
+            "label": "Concentration of A",
+            "min": 0.1,
+            "max": 0.5,
+            "step": 0.1,
+            "value": 0.2,
+            "unit": "M"
+          },
+          {
+            "id": "B",
+            "label": "Concentration of B",
+            "min": 0.1,
+            "max": 0.5,
+            "step": 0.1,
+            "value": 0.2,
+            "unit": "M"
+          }
+        ],
+        "formulas": {
+          "rate": "10*A^2*B"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"kigl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"kimt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"kish\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"kids\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><radialGradient id=\"kia\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#FBD3E0\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient><radialGradient id=\"kib\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#CFE0FA\"/><stop offset=\"1\" stop-color=\"#3D6FD6\"/></radialGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"40\" y=\"60\" width=\"350\" height=\"320\" rx=\"24\" fill=\"#F7F1F5\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><circle cx=\"80\" cy=\"120\" r=\"14\" fill=\"url(#kia)\" opacity=\"{min(1, max(0, A*20 - 0))}\"/><circle cx=\"150\" cy=\"90\" r=\"14\" fill=\"url(#kia)\" opacity=\"{min(1, max(0, A*20 - 1))}\"/><circle cx=\"230\" cy=\"140\" r=\"14\" fill=\"url(#kia)\" opacity=\"{min(1, max(0, A*20 - 2))}\"/><circle cx=\"300\" cy=\"100\" r=\"14\" fill=\"url(#kia)\" opacity=\"{min(1, max(0, A*20 - 3))}\"/><circle cx=\"110\" cy=\"210\" r=\"14\" fill=\"url(#kia)\" opacity=\"{min(1, max(0, A*20 - 4))}\"/><circle cx=\"190\" cy=\"250\" r=\"14\" fill=\"url(#kia)\" opacity=\"{min(1, max(0, A*20 - 5))}\"/><circle cx=\"270\" cy=\"200\" r=\"14\" fill=\"url(#kia)\" opacity=\"{min(1, max(0, A*20 - 6))}\"/><circle cx=\"340\" cy=\"240\" r=\"14\" fill=\"url(#kia)\" opacity=\"{min(1, max(0, A*20 - 7))}\"/><circle cx=\"130\" cy=\"310\" r=\"14\" fill=\"url(#kia)\" opacity=\"{min(1, max(0, A*20 - 8))}\"/><circle cx=\"250\" cy=\"320\" r=\"14\" fill=\"url(#kia)\" opacity=\"{min(1, max(0, A*20 - 9))}\"/><circle cx=\"100\" cy=\"160\" r=\"11\" fill=\"url(#kib)\" opacity=\"{min(1, max(0, B*20 - 0))}\"/><circle cx=\"200\" cy=\"120\" r=\"11\" fill=\"url(#kib)\" opacity=\"{min(1, max(0, B*20 - 1))}\"/><circle cx=\"320\" cy=\"160\" r=\"11\" fill=\"url(#kib)\" opacity=\"{min(1, max(0, B*20 - 2))}\"/><circle cx=\"70\" cy=\"260\" r=\"11\" fill=\"url(#kib)\" opacity=\"{min(1, max(0, B*20 - 3))}\"/><circle cx=\"160\" cy=\"200\" r=\"11\" fill=\"url(#kib)\" opacity=\"{min(1, max(0, B*20 - 4))}\"/><circle cx=\"230\" cy=\"280\" r=\"11\" fill=\"url(#kib)\" opacity=\"{min(1, max(0, B*20 - 5))}\"/><circle cx=\"310\" cy=\"300\" r=\"11\" fill=\"url(#kib)\" opacity=\"{min(1, max(0, B*20 - 6))}\"/><circle cx=\"90\" cy=\"350\" r=\"11\" fill=\"url(#kib)\" opacity=\"{min(1, max(0, B*20 - 7))}\"/><circle cx=\"190\" cy=\"340\" r=\"11\" fill=\"url(#kib)\" opacity=\"{min(1, max(0, B*20 - 8))}\"/><circle cx=\"350\" cy=\"200\" r=\"11\" fill=\"url(#kib)\" opacity=\"{min(1, max(0, B*20 - 9))}\"/><g font-size=\"18\" font-weight=\"800\"><circle cx=\"60\" cy=\"36\" r=\"10\" fill=\"url(#kia)\"/><text x=\"76\" y=\"42\" fill=\"#CC3054\">A</text><circle cx=\"120\" cy=\"36\" r=\"8\" fill=\"url(#kib)\"/><text x=\"134\" y=\"42\" fill=\"#3D6FD6\">B</text></g><text x=\"215\" y=\"404\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">more molecules, more collisions</text><rect x=\"470\" y=\"60\" width=\"60\" height=\"300\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><rect x=\"476\" y=\"{354 - min(288, rate*230)}\" width=\"48\" height=\"{min(288, rate*230)}\" rx=\"8\" fill=\"#E96E24\"/><text x=\"500\" y=\"44\" font-size=\"19\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">rate</text><text x=\"560\" y=\"110\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">[A] = {A:1} M</text><text x=\"560\" y=\"152\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">[B] = {B:1} M</text><text x=\"560\" y=\"194\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">Rate = {rate:3}</text><text x=\"560\" y=\"236\" font-size=\"18\" font-weight=\"800\" fill=\"#6E6170\">mol per L per s</text><text x=\"560\" y=\"300\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">rate = k [A]² [B]</text><text x=\"560\" y=\"328\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">k = 10, third order</text></svg>",
+        "solution": {
+          "title": "Using the rate law",
+          "lines": ["rate = 10 × ({A:1})² × {B:1}", "rate = {rate:3} mol per L per s"],
+          "note": "Double [A] and the rate goes up 4 times; double [B] and it doubles."
+        },
+        "predict": [
+          {
+            "text": "The concentration of A is doubled from 0.1 M to 0.2 M. The rate will…",
+            "set": {
+              "A": 0.1,
+              "B": 0.2
+            },
+            "then": {
+              "A": 0.2,
+              "B": 0.2
+            },
+            "options": ["become 4 times as fast", "double", "stay the same"],
+            "answer": 0,
+            "explain": "The reaction is second order in A: 2 squared is 4. From 0.02 to 0.08."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the reaction as fast as you can.",
+            "outputs": [
+              {
+                "id": "rate",
+                "equals": 1.25,
+                "tol": 0.001
+              }
+            ],
+            "say": "Both at 0.5 molar."
+          },
+          {
+            "text": "Make the reaction as slow as you can.",
+            "outputs": [
+              {
+                "id": "rate",
+                "equals": 0.01,
+                "tol": 0.0001
+              }
+            ],
+            "say": "Both at 0.1 molar."
+          },
+          {
+            "text": "Make a rate of 0.16 mol per L per s.",
+            "outputs": [
+              {
+                "id": "rate",
+                "equals": 0.16,
+                "tol": 0.001
+              }
+            ],
+            "say": "A squared times B must be 0.016."
+          }
+        ],
+        "doneText": "You can use a rate law!"
+      }
+    },
+    {
+      "label": "Faster or slower?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each change to its effect on the rate.",
+        "intro": "Reactions go faster when particles collide more often, or with more energy.",
+        "bins": [
+          {
+            "id": "f",
+            "label": "Faster"
+          },
+          {
+            "id": "s",
+            "label": "Slower"
+          }
+        ],
+        "items": [
+          {
+            "text": "Raising the temperature",
+            "bin": "f",
+            "say": "More molecules have the activation energy."
+          },
+          {
+            "text": "Adding a catalyst",
+            "bin": "f",
+            "say": "It gives a path with lower activation energy."
+          },
+          {
+            "text": "Powdering a solid",
+            "bin": "f",
+            "say": "More surface for collisions."
+          },
+          {
+            "text": "Raising the concentration",
+            "bin": "f",
+            "say": "More collisions each second."
+          },
+          {
+            "text": "Cooling the mixture",
+            "bin": "s",
+            "say": "That is why a fridge keeps food fresh."
+          },
+          {
+            "text": "Diluting a reactant",
+            "bin": "s",
+            "say": "Fewer collisions each second."
+          },
+          {
+            "text": "Using big lumps instead of powder",
+            "bin": "s",
+            "say": "Less surface area."
+          },
+          {
+            "text": "A higher activation energy",
+            "bin": "s",
+            "say": "Fewer molecules can react."
+          }
+        ],
+        "doneText": "Changes sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe how fast reactions go.",
+        "pairs": [
+          [
+            {
+              "text": "Order of reaction"
+            },
+            {
+              "text": "The sum of the powers in the rate law"
+            },
+            "It is found by experiment."
+          ],
+          [
+            {
+              "text": "Molecularity"
+            },
+            {
+              "text": "The number of particles colliding in one step"
+            },
+            "It is always a whole number."
+          ],
+          [
+            {
+              "text": "Half-life"
+            },
+            {
+              "text": "Time for half of the reactant to be used up"
+            },
+            "For first order it is 0.693 over k."
+          ],
+          [
+            {
+              "text": "Activation energy"
+            },
+            {
+              "text": "The least energy needed for a collision to react"
+            },
+            "The height of the energy barrier."
+          ],
+          [
+            {
+              "text": "Catalyst"
+            },
+            {
+              "text": "Speeds up a reaction without being used up"
+            },
+            "It lowers the activation energy."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The unit of the rate constant of a first order reaction is…",
+            "options": ["per second", "mol per L per s", "L per mol per s", "no unit"],
+            "answer": 0,
+            "explain": "s to the power minus one."
+          },
+          {
+            "q": "The half-life of a first order reaction…",
+            "options": [
+              "does not depend on the starting concentration",
+              "doubles as the concentration doubles",
+              "halves as the concentration doubles",
+              "is always one minute"
+            ],
+            "answer": 0,
+            "explain": "t half equals 0.693 divided by k."
+          },
+          {
+            "q": "As a rough rule, a 10 °C rise in temperature makes many reactions go about…",
+            "options": ["2 times as fast", "10 times as fast", "100 times as fast", "no faster"],
+            "answer": 0,
+            "explain": "The rate constant roughly doubles."
+          },
+          {
+            "q": "The Arrhenius equation links the rate constant with…",
+            "options": [
+              "temperature and activation energy",
+              "pressure and volume",
+              "mass and volume",
+              "colour and density"
+            ],
+            "answer": 0,
+            "explain": "k equals A times e to the power minus Ea over R T."
+          },
+          {
+            "type": "truefalse",
+            "q": "A catalyst changes the equilibrium constant of a reaction.",
+            "answer": false,
+            "explain": "It speeds up the forward and backward reactions equally."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Raising the temperature greatly increases the rate of a reaction.",
+            "reason": "More of the colliding molecules have energy greater than the activation energy.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "The order of the reaction rate = k [A]² [B] is…",
+            "options": ["3", "2", "1", "0"],
+            "answer": 0,
+            "explain": "2 plus 1."
+          }
+        ]
+      }
+    }
+  ]
+}

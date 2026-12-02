@@ -1,0 +1,282 @@
+{
+  "id": "p12-science-moving-charges",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Moving charges and magnetism",
+  "icon": "🧲",
+  "topic": "Magnetic force on a moving charge, motion in a magnetic field, the Biot–Savart law, the field of a circular loop, Ampère's circuital law, the solenoid, force between two parallel currents, torque on a current loop, the moving coil galvanometer",
+  "concept": "science.physics.moving-charges",
+  "doneText": "Chapter complete! You understand magnetic forces.",
+  "steps": [
+    {
+      "label": "Force on a wire",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the magnetic field and the current. Watch the force on the wire.",
+        "intro": "A wire carrying a current across a magnetic field feels a force at right angles to both. This force is what turns every electric motor.",
+        "sliders": [
+          {
+            "id": "B",
+            "label": "Magnetic field",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.1,
+            "value": 0.5,
+            "unit": "T"
+          },
+          {
+            "id": "I",
+            "label": "Current",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": "A"
+          }
+        ],
+        "formulas": {
+          "F": "B*I*0.5"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"mcgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"mcmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"mcsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"mcds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"mcCC3054\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"4\" markerHeight=\"4\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#CC3054\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"40\" y=\"96\" width=\"56\" height=\"248\" rx=\"10\" fill=\"#CC3054\" filter=\"url(#mcds)\"/><rect x=\"344\" y=\"96\" width=\"56\" height=\"248\" rx=\"10\" fill=\"#3D6FD6\" filter=\"url(#mcds)\"/><text x=\"68\" y=\"230\" font-size=\"30\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">N</text><text x=\"372\" y=\"230\" font-size=\"30\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">S</text><g opacity=\"{0.25 + B*0.75}\"><line x1=\"96\" y1=\"120\" x2=\"344\" y2=\"120\" stroke=\"#3D6FD6\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\" opacity=\".6\"/><line x1=\"96\" y1=\"170\" x2=\"344\" y2=\"170\" stroke=\"#3D6FD6\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\" opacity=\".6\"/><line x1=\"96\" y1=\"220\" x2=\"344\" y2=\"220\" stroke=\"#3D6FD6\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\" opacity=\".6\"/><line x1=\"96\" y1=\"270\" x2=\"344\" y2=\"270\" stroke=\"#3D6FD6\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\" opacity=\".6\"/><line x1=\"96\" y1=\"320\" x2=\"344\" y2=\"320\" stroke=\"#3D6FD6\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\" opacity=\".6\"/></g><line x1=\"220\" y1=\"226\" x2=\"220\" y2=\"{204 - F*30}\" stroke=\"#CC3054\" stroke-width=\"7\" marker-end=\"url(#mcCC3054)\"/><circle cx=\"220\" cy=\"246\" r=\"20\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"4\"/><circle cx=\"220\" cy=\"246\" r=\"6\" fill=\"#3D0E37\"/><text x=\"220\" y=\"384\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">the wire carries current out of the screen</text><text x=\"440\" y=\"56\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\">Force on a wire</text><text x=\"440\" y=\"104\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Field = {B:1} T</text><text x=\"440\" y=\"148\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Current = {I} A</text><text x=\"440\" y=\"192\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Length in the field = 0.5 m</text><text x=\"440\" y=\"236\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Force = {F:2} N</text><text x=\"440\" y=\"300\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">F = B × I × L</text><text x=\"440\" y=\"328\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">Fleming's left-hand rule:</text><text x=\"440\" y=\"356\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">the force is upward</text></svg>",
+        "solution": {
+          "title": "The force",
+          "lines": ["F = B × I × L = {B:1} × {I} × 0.5 = {F:2} N"],
+          "note": "Reverse the current or the field and the force points down."
+        },
+        "predict": [
+          {
+            "text": "The current through the wire is doubled. The force on it will…",
+            "set": {
+              "B": 0.5,
+              "I": 4
+            },
+            "then": {
+              "B": 0.5,
+              "I": 8
+            },
+            "options": ["double", "halve", "stay the same"],
+            "answer": 0,
+            "explain": "The force is proportional to the current: from 1 to 2 newtons."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the largest force you can.",
+            "outputs": [
+              {
+                "id": "F",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "say": "1 tesla and 10 amperes: 5 newtons."
+          },
+          {
+            "text": "Make the smallest force you can.",
+            "outputs": [
+              {
+                "id": "F",
+                "equals": 0.05,
+                "tol": 0.001
+              }
+            ],
+            "say": "0.1 tesla and 1 ampere."
+          },
+          {
+            "text": "Make a force of 1.2 N.",
+            "outputs": [
+              {
+                "id": "F",
+                "equals": 1.2,
+                "tol": 0.001
+              }
+            ],
+            "say": "B times I must be 2.4."
+          }
+        ],
+        "doneText": "You can push a wire with a field!"
+      }
+    },
+    {
+      "label": "Magnetic force or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each case to whether a magnetic field pushes on it.",
+        "intro": "A magnetic field pushes only on charges that move across it.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "Feels a magnetic force"
+          },
+          {
+            "id": "n",
+            "label": "Feels no magnetic force"
+          }
+        ],
+        "items": [
+          {
+            "text": "A charge moving across the field",
+            "bin": "y",
+            "say": "The force is q v B."
+          },
+          {
+            "text": "A wire with current across the field",
+            "bin": "y",
+            "say": "The force is B I L."
+          },
+          {
+            "text": "An electron beam near a magnet",
+            "bin": "y",
+            "say": "The beam bends."
+          },
+          {
+            "text": "A current loop in a motor",
+            "bin": "y",
+            "say": "It feels a turning force."
+          },
+          {
+            "text": "A charge at rest",
+            "bin": "n",
+            "say": "Only moving charges feel it."
+          },
+          {
+            "text": "A charge moving along the field",
+            "bin": "n",
+            "say": "The angle is zero, so the force is zero."
+          },
+          {
+            "text": "A wire with current along the field",
+            "bin": "n",
+            "say": "Parallel to the field: no force."
+          },
+          {
+            "text": "A neutron moving across the field",
+            "bin": "n",
+            "say": "It has no charge."
+          }
+        ],
+        "doneText": "Cases sorted!"
+      }
+    },
+    {
+      "label": "Devices",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each device onto what it is or does.",
+        "intro": "Magnetic forces on currents are put to work in many devices.",
+        "pairs": [
+          [
+            {
+              "text": "Galvanometer"
+            },
+            {
+              "text": "Detects small currents"
+            },
+            "A coil turns in a magnetic field."
+          ],
+          [
+            {
+              "text": "Ammeter"
+            },
+            {
+              "text": "A galvanometer with a small shunt in parallel"
+            },
+            "It has a very low resistance."
+          ],
+          [
+            {
+              "text": "Voltmeter"
+            },
+            {
+              "text": "A galvanometer with a large resistance in series"
+            },
+            "It has a very high resistance."
+          ],
+          [
+            {
+              "text": "Cyclotron"
+            },
+            {
+              "text": "Speeds up charged particles in a spiral"
+            },
+            "A magnetic field bends their path into circles."
+          ],
+          [
+            {
+              "text": "Solenoid"
+            },
+            {
+              "text": "A long coil with a uniform field inside"
+            },
+            "Like a bar magnet when current flows."
+          ]
+        ],
+        "doneText": "Devices matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The SI unit of magnetic field is the…",
+            "options": ["tesla", "weber", "henry", "gauss"],
+            "answer": 0,
+            "explain": "1 tesla is 10 000 gauss."
+          },
+          {
+            "q": "The magnetic force on a moving charge is largest when it moves…",
+            "options": ["at right angles to the field", "along the field", "against the field", "at rest"],
+            "answer": 0,
+            "explain": "The force is q v B times the sine of the angle."
+          },
+          {
+            "q": "The work done by a magnetic force on a moving charge is…",
+            "options": ["zero", "always positive", "always negative", "q v B"],
+            "answer": 0,
+            "explain": "The force is always at right angles to the motion, so the speed does not change."
+          },
+          {
+            "q": "Fleming's left-hand rule gives the direction of the…",
+            "options": [
+              "force on a current in a field",
+              "induced current",
+              "magnetic field of a wire",
+              "electric field"
+            ],
+            "answer": 0,
+            "explain": "First finger field, second finger current, thumb motion."
+          },
+          {
+            "type": "truefalse",
+            "q": "Two parallel wires carrying currents in the same direction attract each other.",
+            "answer": true,
+            "explain": "Opposite currents repel."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A charged particle moving at right angles to a uniform magnetic field moves in a circle.",
+            "reason": "The magnetic force is always at right angles to its velocity.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "The field at the centre of a circular loop of radius R carrying current I is…",
+            "options": ["μ₀ I ÷ 2R", "μ₀ I ÷ 2πR", "μ₀ I R", "zero"],
+            "answer": 0,
+            "explain": "For a long straight wire it is μ₀ I ÷ 2πr."
+          }
+        ]
+      }
+    }
+  ]
+}

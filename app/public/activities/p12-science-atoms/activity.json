@@ -1,0 +1,286 @@
+{
+  "id": "p12-science-atoms",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Atoms",
+  "icon": "⚛️",
+  "topic": "Alpha particle scattering and Rutherford's nuclear model of the atom, Bohr's model of the hydrogen atom, energy levels, the line spectra of hydrogen, de Broglie's explanation of Bohr's second postulate",
+  "concept": "science.physics.atoms",
+  "doneText": "Chapter complete! You understand the atom.",
+  "steps": [
+    {
+      "label": "Hydrogen spectrum",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose the level the electron starts on and the level it falls to. Watch the light it gives out.",
+        "intro": "In Bohr's model the electron in hydrogen can only have certain energies. When it falls from a higher level to a lower one, it gives out a photon carrying exactly the difference in energy.",
+        "sliders": [
+          {
+            "id": "nu",
+            "label": "Upper level",
+            "min": 2,
+            "max": 6,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "nl",
+            "label": "Lower level",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "dE": "max(0, 13.6/nl^2 - 13.6/nu^2)",
+          "lam": "1240/max(max(0, 13.6/nl^2 - 13.6/nu^2), 0.01)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"atgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"atmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"atsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"atds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"atCC3054\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"4\" markerHeight=\"4\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#CC3054\"/></marker><radialGradient id=\"atnu\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#FBD3E0\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><circle cx=\"200\" cy=\"210\" r=\"5\" fill=\"none\" stroke=\"#EADBE5\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"210\" r=\"5\" fill=\"none\" stroke=\"#631654\" stroke-width=\"3\" opacity=\"{min(1, max(0, 1 - abs(nu - 1))) + min(1, max(0, 1 - abs(nl - 1)))}\"/><circle cx=\"200\" cy=\"210\" r=\"20\" fill=\"none\" stroke=\"#EADBE5\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"210\" r=\"20\" fill=\"none\" stroke=\"#631654\" stroke-width=\"3\" opacity=\"{min(1, max(0, 1 - abs(nu - 2))) + min(1, max(0, 1 - abs(nl - 2)))}\"/><circle cx=\"200\" cy=\"210\" r=\"45\" fill=\"none\" stroke=\"#EADBE5\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"210\" r=\"45\" fill=\"none\" stroke=\"#631654\" stroke-width=\"3\" opacity=\"{min(1, max(0, 1 - abs(nu - 3))) + min(1, max(0, 1 - abs(nl - 3)))}\"/><circle cx=\"200\" cy=\"210\" r=\"80\" fill=\"none\" stroke=\"#EADBE5\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"210\" r=\"80\" fill=\"none\" stroke=\"#631654\" stroke-width=\"3\" opacity=\"{min(1, max(0, 1 - abs(nu - 4))) + min(1, max(0, 1 - abs(nl - 4)))}\"/><circle cx=\"200\" cy=\"210\" r=\"125\" fill=\"none\" stroke=\"#EADBE5\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"210\" r=\"125\" fill=\"none\" stroke=\"#631654\" stroke-width=\"3\" opacity=\"{min(1, max(0, 1 - abs(nu - 5))) + min(1, max(0, 1 - abs(nl - 5)))}\"/><circle cx=\"200\" cy=\"210\" r=\"180\" fill=\"none\" stroke=\"#EADBE5\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"210\" r=\"180\" fill=\"none\" stroke=\"#631654\" stroke-width=\"3\" opacity=\"{min(1, max(0, 1 - abs(nu - 6))) + min(1, max(0, 1 - abs(nl - 6)))}\"/><circle cx=\"200\" cy=\"210\" r=\"7\" fill=\"url(#atnu)\"/><line x1=\"{200 + 5*nu^2}\" y1=\"210\" x2=\"{200 + 5*nl^2 + 6}\" y2=\"210\" stroke=\"#CC3054\" stroke-width=\"4\" marker-end=\"url(#atCC3054)\" opacity=\"{min(1, max(0, dE*100))}\"/><circle cx=\"{200 + 5*nu^2}\" cy=\"210\" r=\"9\" fill=\"#3D6FD6\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><line x1=\"460\" y1=\"{60 + 272/(1)^2}\" x2=\"700\" y2=\"{60 + 272/(1)^2}\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><line x1=\"460\" y1=\"{60 + 272/(2)^2}\" x2=\"700\" y2=\"{60 + 272/(2)^2}\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><line x1=\"460\" y1=\"{60 + 272/(3)^2}\" x2=\"700\" y2=\"{60 + 272/(3)^2}\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><line x1=\"460\" y1=\"{60 + 272/(4)^2}\" x2=\"700\" y2=\"{60 + 272/(4)^2}\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><line x1=\"460\" y1=\"{60 + 272/(5)^2}\" x2=\"700\" y2=\"{60 + 272/(5)^2}\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><line x1=\"460\" y1=\"{60 + 272/(6)^2}\" x2=\"700\" y2=\"{60 + 272/(6)^2}\" stroke=\"#C9B6C4\" stroke-width=\"2\"/><line x1=\"460\" y1=\"60\" x2=\"700\" y2=\"60\" stroke=\"#C9B6C4\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><g font-size=\"17\" font-weight=\"800\" fill=\"#6E6170\"><text x=\"708\" y=\"66\">0 eV</text><text x=\"708\" y=\"{60 + 272/(1)^2 + 6}\">−13.6</text><text x=\"708\" y=\"{60 + 272/(2)^2 + 6}\">−3.4</text><text x=\"708\" y=\"{60 + 272/(3)^2 + 6}\">−1.51</text><text x=\"452\" y=\"{60 + 272/(1)^2 + 6}\" text-anchor=\"end\">n = 1</text><text x=\"452\" y=\"{60 + 272/(2)^2 + 6}\" text-anchor=\"end\">n = 2</text><text x=\"452\" y=\"{60 + 272/(3)^2 + 6}\" text-anchor=\"end\">n = 3</text></g><line x1=\"580\" y1=\"{60 + 272/(nu)^2}\" x2=\"580\" y2=\"{60 + 272/(nl)^2 - 8}\" stroke=\"#CC3054\" stroke-width=\"5\" marker-end=\"url(#atCC3054)\" opacity=\"{min(1, max(0, dE*100))}\"/><g font-size=\"19\" font-weight=\"800\" fill=\"#E96E24\"><text x=\"460\" y=\"368\" opacity=\"{min(1, max(0, 1 - abs(nl - 1)))*min(1, max(0, dE*100))}\">Lyman series: ultraviolet</text><text x=\"460\" y=\"368\" opacity=\"{min(1, max(0, 1 - abs(nl - 2)))*min(1, max(0, dE*100))}\">Balmer series: visible light</text><text x=\"460\" y=\"368\" opacity=\"{min(1, max(0, 1 - abs(nl - 3)))*min(1, max(0, dE*100))}\">Paschen series: infrared</text><text x=\"460\" y=\"368\" opacity=\"{min(1, max(0, nl - 3))*min(1, max(0, dE*100))}\">far infrared</text></g><text x=\"460\" y=\"368\" font-size=\"19\" font-weight=\"800\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 1 - dE*100))}\">Pick a lower level to give out light</text><text opacity=\"{min(1, max(0, dE*100))}\" x=\"460\" y=\"402\" font-size=\"21\" font-weight=\"800\" fill=\"#631654\">Photon = {dE:2} eV, λ = {lam:0} nm</text></svg>",
+        "solution": {
+          "title": "Energy levels",
+          "lines": [
+            "E = −13.6 ÷ n² eV, photon = 13.6 × (1 ÷ {nl}² − 1 ÷ {nu}²) = {dE:2} eV",
+            "λ = 1240 ÷ {dE:2} = {lam:0} nm"
+          ],
+          "note": "Bigger jumps give more energetic photons and shorter wavelengths."
+        },
+        "predict": [
+          {
+            "text": "The electron now falls from level 4 to level 2, not from 3 to 2. The light will…",
+            "set": {
+              "nu": 3,
+              "nl": 2
+            },
+            "then": {
+              "nu": 4,
+              "nl": 2
+            },
+            "options": ["get a shorter wavelength", "get a longer wavelength", "stay the same colour"],
+            "answer": 0,
+            "explain": "From 656 nm red light to 486 nm blue-green light: a bigger energy jump."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a photon of 10.2 eV.",
+            "outputs": [
+              {
+                "id": "dE",
+                "equals": 10.2,
+                "tol": 0.01
+              }
+            ],
+            "say": "From level 2 to level 1: the first Lyman line."
+          },
+          {
+            "text": "Make the red line of hydrogen, 656 nm.",
+            "outputs": [
+              {
+                "id": "lam",
+                "equals": 656,
+                "tol": 1
+              }
+            ],
+            "say": "From level 3 to level 2: the first Balmer line."
+          },
+          {
+            "text": "Make a photon of 12.75 eV.",
+            "outputs": [
+              {
+                "id": "dE",
+                "equals": 12.75,
+                "tol": 0.01
+              }
+            ],
+            "say": "From level 4 to level 1."
+          }
+        ],
+        "doneText": "You can read the hydrogen spectrum!"
+      }
+    },
+    {
+      "label": "Rutherford or Bohr?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each idea to the model it belongs to.",
+        "intro": "Rutherford found the nucleus. Bohr then explained why the atom is stable and gives line spectra.",
+        "bins": [
+          {
+            "id": "r",
+            "label": "Rutherford's model"
+          },
+          {
+            "id": "b",
+            "label": "Bohr's model"
+          }
+        ],
+        "items": [
+          {
+            "text": "A tiny, dense, positive nucleus",
+            "bin": "r",
+            "say": "Found by alpha particle scattering."
+          },
+          {
+            "text": "Most of the atom is empty space",
+            "bin": "r",
+            "say": "Most alpha particles went straight through."
+          },
+          {
+            "text": "A few alpha particles bounce back",
+            "bin": "r",
+            "say": "They came close to a nucleus."
+          },
+          {
+            "text": "Could not explain why the atom is stable",
+            "bin": "r",
+            "say": "An orbiting charge should radiate and spiral in."
+          },
+          {
+            "text": "Only certain orbits are allowed",
+            "bin": "b",
+            "say": "Stationary states."
+          },
+          {
+            "text": "Angular momentum is n h over 2 pi",
+            "bin": "b",
+            "say": "Bohr's quantum condition."
+          },
+          {
+            "text": "Light is given out only in jumps between levels",
+            "bin": "b",
+            "say": "Each line is one jump."
+          },
+          {
+            "text": "Explains the line spectrum of hydrogen",
+            "bin": "b",
+            "say": "Lyman, Balmer and Paschen series."
+          }
+        ],
+        "doneText": "Models sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe the structure of the atom.",
+        "pairs": [
+          [
+            {
+              "text": "Ground state"
+            },
+            {
+              "text": "The lowest energy level, n = 1"
+            },
+            "−13.6 electron volts for hydrogen."
+          ],
+          [
+            {
+              "text": "Ionisation energy"
+            },
+            {
+              "text": "Energy needed to remove the electron completely"
+            },
+            "13.6 electron volts for hydrogen."
+          ],
+          [
+            {
+              "text": "Distance of closest approach"
+            },
+            {
+              "text": "How near an alpha particle gets to the nucleus"
+            },
+            "It gives an upper limit for the nucleus's size."
+          ],
+          [
+            {
+              "text": "Impact parameter"
+            },
+            {
+              "text": "How far off centre an alpha particle is aimed"
+            },
+            "A small one gives a large deflection."
+          ],
+          [
+            {
+              "text": "Balmer series"
+            },
+            {
+              "text": "Lines from jumps down to level 2"
+            },
+            "Several are visible light."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "In the alpha scattering experiment, most alpha particles…",
+            "options": ["went straight through", "bounced straight back", "stuck to the foil", "were absorbed"],
+            "answer": 0,
+            "explain": "So most of the atom is empty space."
+          },
+          {
+            "q": "The energy of the electron in the n = 2 level of hydrogen is…",
+            "options": ["−3.4 eV", "−13.6 eV", "−6.8 eV", "−1.51 eV"],
+            "answer": 0,
+            "explain": "−13.6 divided by 2 squared."
+          },
+          {
+            "q": "The radius of the nth Bohr orbit is proportional to…",
+            "options": ["n squared", "n", "one over n", "one over n squared"],
+            "answer": 0,
+            "explain": "The second orbit is four times as large as the first."
+          },
+          {
+            "q": "The Lyman series of hydrogen lies in the…",
+            "options": ["ultraviolet", "visible", "infrared", "radio"],
+            "answer": 0,
+            "explain": "Jumps down to level 1 carry the most energy."
+          },
+          {
+            "type": "truefalse",
+            "q": "In Bohr's model, an electron in a stationary orbit does not radiate energy.",
+            "answer": true,
+            "explain": "That is Bohr's first postulate."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Hydrogen gives a line spectrum, not a continuous one.",
+            "reason": "Its electron can only have certain energies, so only certain photon energies are given out.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "De Broglie explained Bohr's orbits by saying each one holds…",
+            "options": [
+              "a whole number of electron wavelengths",
+              "exactly one photon",
+              "two electrons",
+              "half a wavelength"
+            ],
+            "answer": 0,
+            "explain": "2 pi r equals n lambda: a standing wave."
+          }
+        ]
+      }
+    }
+  ]
+}

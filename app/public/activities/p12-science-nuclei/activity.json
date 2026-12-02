@@ -1,0 +1,288 @@
+{
+  "id": "p12-science-nuclei",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Nuclei",
+  "icon": "⏳",
+  "topic": "Atomic masses and the composition of the nucleus, isotopes and isobars, size of the nucleus, nuclear force, mass defect and binding energy, binding energy per nucleon, radioactivity and the law of decay, half-life, nuclear energy: fission and fusion",
+  "concept": "science.physics.nuclei",
+  "doneText": "Chapter complete! You understand the nucleus.",
+  "steps": [
+    {
+      "label": "Half-life",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the time that passes and the half-life. Watch how many nuclei are left.",
+        "intro": "Radioactive nuclei decay at random, but a large number of them follows a rule: in every half-life, half of the nuclei that are left decay.",
+        "sliders": [
+          {
+            "id": "t",
+            "label": "Time",
+            "min": 0,
+            "max": 40,
+            "step": 5,
+            "value": 10,
+            "unit": "years"
+          },
+          {
+            "id": "T",
+            "label": "Half-life",
+            "min": 5,
+            "max": 20,
+            "step": 5,
+            "value": 10,
+            "unit": "years"
+          }
+        ],
+        "formulas": {
+          "N": "800*0.5^(t/T)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"nugl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"numt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"nush\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"nuds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><radialGradient id=\"nuat\" cx=\".35\" cy=\".3\"><stop offset=\"0\" stop-color=\"#FBD3E0\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"30\" y=\"40\" width=\"370\" height=\"250\" rx=\"16\" fill=\"#F7F1F5\" stroke=\"#EADBE5\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"78\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"70\" cy=\"78\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 0))}\"/><circle cx=\"111\" cy=\"78\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"111\" cy=\"78\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 1))}\"/><circle cx=\"152\" cy=\"78\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"152\" cy=\"78\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 2))}\"/><circle cx=\"193\" cy=\"78\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"193\" cy=\"78\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 3))}\"/><circle cx=\"234\" cy=\"78\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"234\" cy=\"78\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 4))}\"/><circle cx=\"275\" cy=\"78\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"275\" cy=\"78\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 5))}\"/><circle cx=\"316\" cy=\"78\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"316\" cy=\"78\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 6))}\"/><circle cx=\"357\" cy=\"78\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"357\" cy=\"78\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 7))}\"/><circle cx=\"70\" cy=\"122\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"70\" cy=\"122\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 8))}\"/><circle cx=\"111\" cy=\"122\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"111\" cy=\"122\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 9))}\"/><circle cx=\"152\" cy=\"122\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"152\" cy=\"122\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 10))}\"/><circle cx=\"193\" cy=\"122\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"193\" cy=\"122\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 11))}\"/><circle cx=\"234\" cy=\"122\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"234\" cy=\"122\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 12))}\"/><circle cx=\"275\" cy=\"122\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"275\" cy=\"122\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 13))}\"/><circle cx=\"316\" cy=\"122\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"316\" cy=\"122\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 14))}\"/><circle cx=\"357\" cy=\"122\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"357\" cy=\"122\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 15))}\"/><circle cx=\"70\" cy=\"166\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"70\" cy=\"166\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 16))}\"/><circle cx=\"111\" cy=\"166\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"111\" cy=\"166\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 17))}\"/><circle cx=\"152\" cy=\"166\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"152\" cy=\"166\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 18))}\"/><circle cx=\"193\" cy=\"166\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"193\" cy=\"166\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 19))}\"/><circle cx=\"234\" cy=\"166\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"234\" cy=\"166\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 20))}\"/><circle cx=\"275\" cy=\"166\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"275\" cy=\"166\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 21))}\"/><circle cx=\"316\" cy=\"166\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"316\" cy=\"166\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 22))}\"/><circle cx=\"357\" cy=\"166\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"357\" cy=\"166\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 23))}\"/><circle cx=\"70\" cy=\"210\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"70\" cy=\"210\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 24))}\"/><circle cx=\"111\" cy=\"210\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"111\" cy=\"210\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 25))}\"/><circle cx=\"152\" cy=\"210\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"152\" cy=\"210\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 26))}\"/><circle cx=\"193\" cy=\"210\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"193\" cy=\"210\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 27))}\"/><circle cx=\"234\" cy=\"210\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"234\" cy=\"210\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 28))}\"/><circle cx=\"275\" cy=\"210\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"275\" cy=\"210\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 29))}\"/><circle cx=\"316\" cy=\"210\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"316\" cy=\"210\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 30))}\"/><circle cx=\"357\" cy=\"210\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"357\" cy=\"210\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 31))}\"/><circle cx=\"70\" cy=\"254\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"70\" cy=\"254\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 32))}\"/><circle cx=\"111\" cy=\"254\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"111\" cy=\"254\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 33))}\"/><circle cx=\"152\" cy=\"254\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"152\" cy=\"254\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 34))}\"/><circle cx=\"193\" cy=\"254\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"193\" cy=\"254\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 35))}\"/><circle cx=\"234\" cy=\"254\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"234\" cy=\"254\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 36))}\"/><circle cx=\"275\" cy=\"254\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"275\" cy=\"254\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 37))}\"/><circle cx=\"316\" cy=\"254\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"316\" cy=\"254\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 38))}\"/><circle cx=\"357\" cy=\"254\" r=\"15\" fill=\"#D9CFD7\"/><circle cx=\"357\" cy=\"254\" r=\"15\" fill=\"url(#nuat)\" opacity=\"{min(1, max(0, N/20 - 39))}\"/><clipPath id=\"nuclip\"><rect x=\"450\" y=\"50\" width=\"270\" height=\"220\"/></clipPath><rect x=\"450\" y=\"50\" width=\"270\" height=\"220\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"450\" y1=\"50\" x2=\"450\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"517.5\" y1=\"50\" x2=\"517.5\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"585\" y1=\"50\" x2=\"585\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"652.5\" y1=\"50\" x2=\"652.5\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"720\" y1=\"50\" x2=\"720\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"270\" x2=\"720\" y2=\"270\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"215\" x2=\"720\" y2=\"215\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"160\" x2=\"720\" y2=\"160\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"105\" x2=\"720\" y2=\"105\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"50\" x2=\"720\" y2=\"50\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"270\" x2=\"720\" y2=\"270\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"450\" y1=\"50\" x2=\"450\" y2=\"270\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"517.5\" y=\"292\">10</text><text x=\"585\" y=\"292\">20</text><text x=\"652.5\" y=\"292\">30</text><text x=\"430\" y=\"221\">200</text><text x=\"430\" y=\"166\">400</text><text x=\"430\" y=\"111\">600</text><text x=\"430\" y=\"56\">800</text></g><text x=\"716\" y=\"320\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">years</text><text x=\"450\" y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">nuclei left</text><path d=\"M450,{270 - ((800*0.5^(0/T)) - (0))*0.2750} L456.8,{270 - ((800*0.5^(1/T)) - (0))*0.2750} L463.5,{270 - ((800*0.5^(2/T)) - (0))*0.2750} L470.3,{270 - ((800*0.5^(3/T)) - (0))*0.2750} L477,{270 - ((800*0.5^(4/T)) - (0))*0.2750} L483.8,{270 - ((800*0.5^(5/T)) - (0))*0.2750} L490.5,{270 - ((800*0.5^(6/T)) - (0))*0.2750} L497.3,{270 - ((800*0.5^(7/T)) - (0))*0.2750} L504,{270 - ((800*0.5^(8/T)) - (0))*0.2750} L510.8,{270 - ((800*0.5^(9/T)) - (0))*0.2750} L517.5,{270 - ((800*0.5^(10/T)) - (0))*0.2750} L524.3,{270 - ((800*0.5^(11/T)) - (0))*0.2750} L531,{270 - ((800*0.5^(12/T)) - (0))*0.2750} L537.8,{270 - ((800*0.5^(13/T)) - (0))*0.2750} L544.5,{270 - ((800*0.5^(14/T)) - (0))*0.2750} L551.3,{270 - ((800*0.5^(15/T)) - (0))*0.2750} L558,{270 - ((800*0.5^(16/T)) - (0))*0.2750} L564.8,{270 - ((800*0.5^(17/T)) - (0))*0.2750} L571.5,{270 - ((800*0.5^(18/T)) - (0))*0.2750} L578.3,{270 - ((800*0.5^(19/T)) - (0))*0.2750} L585,{270 - ((800*0.5^(20/T)) - (0))*0.2750} L591.8,{270 - ((800*0.5^(21/T)) - (0))*0.2750} L598.5,{270 - ((800*0.5^(22/T)) - (0))*0.2750} L605.3,{270 - ((800*0.5^(23/T)) - (0))*0.2750} L612,{270 - ((800*0.5^(24/T)) - (0))*0.2750} L618.8,{270 - ((800*0.5^(25/T)) - (0))*0.2750} L625.5,{270 - ((800*0.5^(26/T)) - (0))*0.2750} L632.3,{270 - ((800*0.5^(27/T)) - (0))*0.2750} L639,{270 - ((800*0.5^(28/T)) - (0))*0.2750} L645.8,{270 - ((800*0.5^(29/T)) - (0))*0.2750} L652.5,{270 - ((800*0.5^(30/T)) - (0))*0.2750} L659.3,{270 - ((800*0.5^(31/T)) - (0))*0.2750} L666,{270 - ((800*0.5^(32/T)) - (0))*0.2750} L672.8,{270 - ((800*0.5^(33/T)) - (0))*0.2750} L679.5,{270 - ((800*0.5^(34/T)) - (0))*0.2750} L686.3,{270 - ((800*0.5^(35/T)) - (0))*0.2750} L693,{270 - ((800*0.5^(36/T)) - (0))*0.2750} L699.8,{270 - ((800*0.5^(37/T)) - (0))*0.2750} L706.5,{270 - ((800*0.5^(38/T)) - (0))*0.2750} L713.3,{270 - ((800*0.5^(39/T)) - (0))*0.2750} L720,{270 - ((800*0.5^(40/T)) - (0))*0.2750}\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"5\" stroke-linejoin=\"round\" clip-path=\"url(#nuclip)\"/><circle cx=\"{450 + ((t) - (0))*6.7500}\" cy=\"{270 - ((N) - (0))*0.2750}\" r=\"11\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><g font-size=\"17\" font-weight=\"800\" fill=\"#6E6170\"><circle cx=\"46\" cy=\"314\" r=\"9\" fill=\"url(#nuat)\"/><text x=\"62\" y=\"320\">not yet decayed</text><circle cx=\"226\" cy=\"314\" r=\"9\" fill=\"#D9CFD7\"/><text x=\"242\" y=\"320\">decayed</text></g><text x=\"30\" y=\"366\" font-size=\"21\" font-weight=\"800\" fill=\"#631654\">Time = {t} years, half-life = {T} years</text><text x=\"30\" y=\"406\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Nuclei left = {N:0} of 800</text><text x=\"450\" y=\"366\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">N = N₀ × (½) ^ (t ÷ T)</text><text x=\"450\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">each dot: 20 nuclei</text></svg>",
+        "solution": {
+          "title": "The decay law",
+          "lines": ["N = 800 × (½) ^ ({t} ÷ {T})", "N = {N:0} nuclei"],
+          "note": "After 2 half-lives a quarter is left; after 3, an eighth."
+        },
+        "predict": [
+          {
+            "text": "After 10 years, a sample with a 5-year half-life is compared with one of 10 years. The 5-year sample has…",
+            "set": {
+              "t": 10,
+              "T": 10
+            },
+            "then": {
+              "t": 10,
+              "T": 5
+            },
+            "options": ["fewer nuclei left", "more nuclei left", "the same number left"],
+            "answer": 0,
+            "explain": "Two half-lives have passed, not one: 200 left instead of 400."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Let exactly half of the nuclei decay.",
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 400,
+                "tol": 0.5
+              }
+            ],
+            "say": "The time passed equals one half-life."
+          },
+          {
+            "text": "Leave only 50 nuclei.",
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 50,
+                "tol": 0.5
+              }
+            ],
+            "say": "Four half-lives: 800, 400, 200, 100, 50."
+          },
+          {
+            "text": "Leave 200 nuclei with a 20-year half-life.",
+            "inputs": [
+              {
+                "id": "T",
+                "equals": 20
+              }
+            ],
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 200,
+                "tol": 0.5
+              }
+            ],
+            "say": "Two half-lives: 40 years."
+          }
+        ],
+        "doneText": "You can use half-life!"
+      }
+    },
+    {
+      "label": "Fission or fusion?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each fact to the nuclear reaction it describes.",
+        "intro": "Energy is released when a heavy nucleus splits, or when light nuclei join, because the products are more tightly bound.",
+        "bins": [
+          {
+            "id": "f",
+            "label": "Fission"
+          },
+          {
+            "id": "u",
+            "label": "Fusion"
+          }
+        ],
+        "items": [
+          {
+            "text": "A heavy nucleus splits in two",
+            "bin": "f",
+            "say": "Like uranium 235."
+          },
+          {
+            "text": "Started by a slow neutron",
+            "bin": "f",
+            "say": "The nucleus absorbs it and splits."
+          },
+          {
+            "text": "A chain reaction",
+            "bin": "f",
+            "say": "Each split frees more neutrons."
+          },
+          {
+            "text": "Used in nuclear power stations",
+            "bin": "f",
+            "say": "In a controlled reactor."
+          },
+          {
+            "text": "Light nuclei join together",
+            "bin": "u",
+            "say": "Like hydrogen into helium."
+          },
+          {
+            "text": "Powers the sun and the stars",
+            "bin": "u",
+            "say": "Hydrogen fuses in their cores."
+          },
+          {
+            "text": "Needs a temperature of millions of degrees",
+            "bin": "u",
+            "say": "To overcome the repulsion between nuclei."
+          },
+          {
+            "text": "More energy for each kilogram of fuel",
+            "bin": "u",
+            "say": "Per unit mass, fusion releases more."
+          }
+        ],
+        "doneText": "Reactions sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe the nucleus and what holds it together.",
+        "pairs": [
+          [
+            {
+              "text": "Isotopes"
+            },
+            {
+              "text": "Same atomic number, different mass number"
+            },
+            "Like carbon 12 and carbon 14."
+          ],
+          [
+            {
+              "text": "Isobars"
+            },
+            {
+              "text": "Same mass number, different atomic number"
+            },
+            "Different elements of the same mass number."
+          ],
+          [
+            {
+              "text": "Mass defect"
+            },
+            {
+              "text": "The nucleus weighs less than its separate nucleons"
+            },
+            "The missing mass is the binding energy."
+          ],
+          [
+            {
+              "text": "Nuclear force"
+            },
+            {
+              "text": "A strong, short-range attraction between nucleons"
+            },
+            "It works only within a few femtometres."
+          ],
+          [
+            {
+              "text": "Half-life"
+            },
+            {
+              "text": "The time for half of a sample's nuclei to decay"
+            },
+            "It cannot be changed by heat or pressure."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A nucleus is made of…",
+            "options": ["protons and neutrons", "protons and electrons", "neutrons and electrons", "only protons"],
+            "answer": 0,
+            "explain": "Together they are called nucleons."
+          },
+          {
+            "q": "After 3 half-lives, the fraction of a sample left is…",
+            "options": ["one eighth", "one third", "one quarter", "one sixth"],
+            "answer": 0,
+            "explain": "Half of a half of a half."
+          },
+          {
+            "q": "The binding energy per nucleon is largest near…",
+            "options": ["iron", "uranium", "hydrogen", "helium"],
+            "answer": 0,
+            "explain": "Iron 56 is among the most tightly bound nuclei."
+          },
+          {
+            "q": "Energy from mass is given by…",
+            "options": ["E = m c²", "E = h f", "E = m g h", "E = ½ m v²"],
+            "answer": 0,
+            "explain": "Einstein's mass–energy relation."
+          },
+          {
+            "type": "truefalse",
+            "q": "Heating a radioactive sample makes it decay faster.",
+            "answer": false,
+            "explain": "Decay depends only on the nucleus, not on heat or pressure."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A nucleus does not fly apart, even though its protons repel each other.",
+            "reason": "The strong nuclear force between nucleons is much stronger than the electric repulsion at short range.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "The radius of a nucleus is proportional to…",
+            "options": [
+              "the cube root of its mass number",
+              "its mass number",
+              "the square of its mass number",
+              "its atomic number"
+            ],
+            "answer": 0,
+            "explain": "R equals R nought times A to the power one third."
+          }
+        ]
+      }
+    }
+  ]
+}

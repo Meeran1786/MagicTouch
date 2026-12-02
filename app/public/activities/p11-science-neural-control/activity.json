@@ -1,0 +1,299 @@
+{
+  "id": "p11-science-neural-control",
+  "level": "inter-1",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Neural control and coordination",
+  "icon": "🧠",
+  "topic": "The neural system; the human neural system; the neuron; generation and conduction of the nerve impulse; transmission across synapses; the central neural system: forebrain, midbrain and hindbrain",
+  "concept": "science.biology.neural-control",
+  "doneText": "Chapter complete! You know how nerves carry messages.",
+  "steps": [
+    {
+      "label": "A fast impulse",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the nerve, its myelin and the synapses. Watch how long the message takes.",
+        "intro": "In a myelinated fibre the impulse jumps from one node of Ranvier to the next, at up to about 100 metres a second. A bare fibre carries it at only a metre or two a second.",
+        "sliders": [
+          {
+            "id": "d",
+            "label": "Nerve length",
+            "min": 0.2,
+            "max": 1.2,
+            "step": 0.1,
+            "value": 0.8,
+            "unit": "m"
+          },
+          {
+            "id": "my",
+            "label": "Myelin sheath (0 none, 1 present)",
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "syn",
+            "label": "Synapses",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "v": "2 + 98*my",
+          "t": "2000*d/v + 0.5*syn"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"negl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"nemt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"nesh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"neds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><text x=\"40\" y=\"96\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">skin of the toe</text><circle cx=\"60\" cy=\"140\" r=\"16\" fill=\"#F7B6CB\" stroke=\"#CC3054\" stroke-width=\"3\"/><line x1=\"60\" y1=\"140\" x2=\"{60 + d*500}\" y2=\"140\" stroke=\"#631654\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"66\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 46)/4))}\"/><rect x=\"116\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 96)/4))}\"/><rect x=\"166\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 146)/4))}\"/><rect x=\"216\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 196)/4))}\"/><rect x=\"266\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 246)/4))}\"/><rect x=\"316\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 296)/4))}\"/><rect x=\"366\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 346)/4))}\"/><rect x=\"416\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 396)/4))}\"/><rect x=\"466\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 446)/4))}\"/><rect x=\"516\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 496)/4))}\"/><rect x=\"566\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 546)/4))}\"/><rect x=\"616\" y=\"128\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#F6E3B0\" stroke=\"#F3A328\" stroke-width=\"2.5\" opacity=\"{my*min(1, max(0, (d*500 - 596)/4))}\"/><rect x=\"{60 + d*500}\" y=\"86\" width=\"64\" height=\"110\" rx=\"20\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\" filter=\"url(#neds)\"/><text x=\"{92 + d*500}\" y=\"70\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">spinal cord</text><text x=\"60\" y=\"250\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Distance = {d:1} m</text><text x=\"60\" y=\"290\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">Speed = {v} m a second</text><text x=\"60\" y=\"330\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">Synapses = {syn}</text><text x=\"60\" y=\"370\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">Reflex time = {t:1} ms</text><text x=\"420\" y=\"250\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">yellow: the myelin sheath</text><text x=\"420\" y=\"278\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">the impulse goes in and comes back</text><text x=\"420\" y=\"306\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">about 0.5 ms at each synapse</text><text x=\"420\" y=\"334\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">a simple model</text></svg>",
+        "solution": {
+          "title": "Reflex time",
+          "lines": ["Speed = {v} m a second", "Time = 2000 × {d:1} ÷ {v} + 0.5 × {syn} = {t:1} ms"],
+          "note": "Myelin makes the impulse about 50 times faster in this model."
+        },
+        "predict": [
+          {
+            "text": "The myelin sheath is lost, as in multiple sclerosis. The time for the message will…",
+            "set": {
+              "d": 0.8,
+              "my": 1,
+              "syn": 1
+            },
+            "then": {
+              "d": 0.8,
+              "my": 0,
+              "syn": 1
+            },
+            "options": ["become many times longer", "halve", "stay the same"],
+            "answer": 0,
+            "explain": "Without myelin the impulse crawls along at about 2 metres a second."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a reflex time of 21 ms, with myelin.",
+            "outputs": [
+              {
+                "id": "t",
+                "equals": 21,
+                "tol": 0.001
+              }
+            ],
+            "say": "A metre of nerve each way and two synapses."
+          },
+          {
+            "text": "With no myelin, make the message take 400.5 ms.",
+            "outputs": [
+              {
+                "id": "t",
+                "equals": 400.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Only 0.4 metres, but so slow."
+          },
+          {
+            "text": "Make the fastest reflex possible.",
+            "outputs": [
+              {
+                "id": "t",
+                "equals": 4.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Short, myelinated and one synapse."
+          }
+        ],
+        "doneText": "You can time a nerve impulse!"
+      }
+    },
+    {
+      "label": "Central or peripheral?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each part into its part of the neural system.",
+        "intro": "The central neural system is the brain and the spinal cord. All the nerves joining them to the body are the peripheral neural system.",
+        "bins": [
+          {
+            "id": "c",
+            "label": "Central"
+          },
+          {
+            "id": "p",
+            "label": "Peripheral"
+          }
+        ],
+        "items": [
+          {
+            "text": "Brain",
+            "bin": "c",
+            "say": "Protected by the skull."
+          },
+          {
+            "text": "Spinal cord",
+            "bin": "c",
+            "say": "Protected by the vertebrae."
+          },
+          {
+            "text": "Cerebellum",
+            "bin": "c",
+            "say": "Part of the hindbrain."
+          },
+          {
+            "text": "Medulla",
+            "bin": "c",
+            "say": "It joins the brain to the spinal cord."
+          },
+          {
+            "text": "Cranial nerves",
+            "bin": "p",
+            "say": "They come from the brain."
+          },
+          {
+            "text": "Spinal nerves",
+            "bin": "p",
+            "say": "They come from the spinal cord."
+          },
+          {
+            "text": "Sympathetic nerves",
+            "bin": "p",
+            "say": "Part of the autonomic neural system."
+          },
+          {
+            "text": "Nerves to the skin",
+            "bin": "p",
+            "say": "They carry touch messages in."
+          }
+        ],
+        "doneText": "Neural system sorted!"
+      }
+    },
+    {
+      "label": "The brain",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each part of the brain onto its job.",
+        "intro": "The brain is divided into the forebrain, the midbrain and the hindbrain.",
+        "pairs": [
+          [
+            {
+              "text": "Cerebrum"
+            },
+            {
+              "text": "Thinking, memory and voluntary actions"
+            },
+            "The largest part of the brain."
+          ],
+          [
+            {
+              "text": "Cerebellum"
+            },
+            {
+              "text": "Balance and posture"
+            },
+            "It coordinates movement."
+          ],
+          [
+            {
+              "text": "Medulla"
+            },
+            {
+              "text": "Breathing, heartbeat and swallowing"
+            },
+            "Centres that keep us alive."
+          ],
+          [
+            {
+              "text": "Hypothalamus"
+            },
+            {
+              "text": "Body temperature, hunger and thirst"
+            },
+            "It also controls the pituitary."
+          ],
+          [
+            {
+              "text": "Corpus callosum"
+            },
+            {
+              "text": "Joins the two halves of the cerebrum"
+            },
+            "A broad band of nerve fibres."
+          ]
+        ],
+        "doneText": "Brain matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "At rest, the inside of an axon is…",
+            "options": [
+              "negative compared to the outside",
+              "positive compared to the outside",
+              "the same as the outside",
+              "full of air"
+            ],
+            "answer": 0,
+            "explain": "The resting potential: the membrane is polarised."
+          },
+          {
+            "q": "An impulse starts when the membrane suddenly lets in…",
+            "options": ["sodium ions", "potassium ions", "chloride ions", "glucose"],
+            "answer": 0,
+            "explain": "The inside briefly becomes positive: depolarisation."
+          },
+          {
+            "q": "The part of a neuron that carries impulses away from the cell body is the…",
+            "options": ["axon", "dendrite", "nucleus", "synapse"],
+            "answer": 0,
+            "explain": "Dendrites bring impulses towards the cell body."
+          },
+          {
+            "q": "The hindbrain is made of the pons, the cerebellum and the…",
+            "options": ["medulla", "cerebrum", "thalamus", "hypothalamus"],
+            "answer": 0,
+            "explain": "The medulla continues as the spinal cord."
+          },
+          {
+            "type": "truefalse",
+            "q": "At a chemical synapse, a neurotransmitter carries the message across the gap.",
+            "answer": true,
+            "explain": "It binds to receptors on the next neuron."
+          },
+          {
+            "type": "assertion",
+            "assertion": "At a chemical synapse the impulse travels only one way.",
+            "reason": "The neurotransmitter is released only from the axon terminal.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "In a myelinated fibre the impulse jumps from…",
+            "options": [
+              "one node of Ranvier to the next",
+              "one neuron to any other",
+              "the brain to the skin",
+              "one muscle to the next"
+            ],
+            "answer": 0,
+            "explain": "This is called saltatory conduction."
+          }
+        ]
+      }
+    }
+  ]
+}

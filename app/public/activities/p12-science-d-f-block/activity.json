@@ -1,0 +1,283 @@
+{
+  "id": "p12-science-d-f-block",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "sfx": "",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "The d- and f-block elements",
+  "icon": "🧲",
+  "topic": "Position in the periodic table, electronic configurations, general properties of transition elements: metallic character, ionisation enthalpies, oxidation states, magnetic properties, coloured ions, complex formation, catalytic properties, interstitial compounds, alloys; potassium dichromate and potassium permanganate; the lanthanoids and the lanthanoid contraction, the actinoids",
+  "concept": "science.chemistry.d-f-block",
+  "doneText": "Chapter complete! You understand the transition elements.",
+  "steps": [
+    {
+      "label": "Unpaired electrons",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move across the first transition series. Watch the 3d electrons, the magnetic moment and the colour.",
+        "intro": "Each M²⁺ ion of the first transition series has one more 3d electron than the one before. Electrons fill each orbital singly before they pair, and unpaired electrons make the ion magnetic.",
+        "sliders": [
+          {
+            "id": "Z",
+            "label": "Atomic number of the metal",
+            "min": 22,
+            "max": 30,
+            "step": 1,
+            "value": 26,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "d": "Z - 20",
+          "n": "5 - abs(5 - (Z - 20))",
+          "mu": "sqrt((5 - abs(5 - (Z - 20)))*(7 - abs(5 - (Z - 20))))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"dbgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"dbmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"dbsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"dbds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><text x=\"245\" y=\"58\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">3d orbitals</text><rect x=\"90\" y=\"80\" width=\"62\" height=\"82\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><path d=\"M110 150 L110 98 M100 110 L110 94 L120 110\" stroke=\"#CC3054\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, d - 0))}\"/><path d=\"M132 92 L132 144 M122 132 L132 148 L142 132\" stroke=\"#3D6FD6\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, d - 5))}\"/><rect x=\"156\" y=\"80\" width=\"62\" height=\"82\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><path d=\"M176 150 L176 98 M166 110 L176 94 L186 110\" stroke=\"#CC3054\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, d - 1))}\"/><path d=\"M198 92 L198 144 M188 132 L198 148 L208 132\" stroke=\"#3D6FD6\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, d - 6))}\"/><rect x=\"222\" y=\"80\" width=\"62\" height=\"82\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><path d=\"M242 150 L242 98 M232 110 L242 94 L252 110\" stroke=\"#CC3054\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, d - 2))}\"/><path d=\"M264 92 L264 144 M254 132 L264 148 L274 132\" stroke=\"#3D6FD6\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, d - 7))}\"/><rect x=\"288\" y=\"80\" width=\"62\" height=\"82\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><path d=\"M308 150 L308 98 M298 110 L308 94 L318 110\" stroke=\"#CC3054\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, d - 3))}\"/><path d=\"M330 92 L330 144 M320 132 L330 148 L340 132\" stroke=\"#3D6FD6\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, d - 8))}\"/><rect x=\"354\" y=\"80\" width=\"62\" height=\"82\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><path d=\"M374 150 L374 98 M364 110 L374 94 L384 110\" stroke=\"#CC3054\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, d - 4))}\"/><path d=\"M396 92 L396 144 M386 132 L396 148 L406 132\" stroke=\"#3D6FD6\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, d - 9))}\"/><ellipse cx=\"245\" cy=\"372\" rx=\"100\" ry=\"10\" fill=\"url(#dbsh)\"/><path d=\"M175 230 L175 350 Q175 362 187 362 L303 362 Q315 362 315 350 L315 230\" fill=\"url(#dbgl)\" fill-opacity=\".35\" stroke=\"#8E8A99\" stroke-width=\"3\"/><rect x=\"179\" y=\"262\" width=\"132\" height=\"96\" fill=\"#9C6FD0\" opacity=\"{min(1, max(0, 1 - abs(Z - 22)))*0.85}\"/><rect x=\"179\" y=\"262\" width=\"132\" height=\"96\" fill=\"#7A5BC8\" opacity=\"{min(1, max(0, 1 - abs(Z - 23)))*0.85}\"/><rect x=\"179\" y=\"262\" width=\"132\" height=\"96\" fill=\"#3D6FD6\" opacity=\"{min(1, max(0, 1 - abs(Z - 24)))*0.85}\"/><rect x=\"179\" y=\"262\" width=\"132\" height=\"96\" fill=\"#F4C6D6\" opacity=\"{min(1, max(0, 1 - abs(Z - 25)))*0.85}\"/><rect x=\"179\" y=\"262\" width=\"132\" height=\"96\" fill=\"#B7E3A0\" opacity=\"{min(1, max(0, 1 - abs(Z - 26)))*0.85}\"/><rect x=\"179\" y=\"262\" width=\"132\" height=\"96\" fill=\"#F08DB0\" opacity=\"{min(1, max(0, 1 - abs(Z - 27)))*0.85}\"/><rect x=\"179\" y=\"262\" width=\"132\" height=\"96\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, 1 - abs(Z - 28)))*0.85}\"/><rect x=\"179\" y=\"262\" width=\"132\" height=\"96\" fill=\"#3D8FE0\" opacity=\"{min(1, max(0, 1 - abs(Z - 29)))*0.85}\"/><rect x=\"179\" y=\"262\" width=\"132\" height=\"96\" fill=\"#F4F4F4\" opacity=\"{min(1, max(0, 1 - abs(Z - 30)))*0.85}\"/><text x=\"245\" y=\"214\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">colour in water</text><g font-size=\"34\" font-weight=\"800\" fill=\"#631654\"><text x=\"440\" y=\"110\" opacity=\"{min(1, max(0, 1 - abs(Z - 22)))}\">Ti²⁺</text><text x=\"440\" y=\"110\" opacity=\"{min(1, max(0, 1 - abs(Z - 23)))}\">V²⁺</text><text x=\"440\" y=\"110\" opacity=\"{min(1, max(0, 1 - abs(Z - 24)))}\">Cr²⁺</text><text x=\"440\" y=\"110\" opacity=\"{min(1, max(0, 1 - abs(Z - 25)))}\">Mn²⁺</text><text x=\"440\" y=\"110\" opacity=\"{min(1, max(0, 1 - abs(Z - 26)))}\">Fe²⁺</text><text x=\"440\" y=\"110\" opacity=\"{min(1, max(0, 1 - abs(Z - 27)))}\">Co²⁺</text><text x=\"440\" y=\"110\" opacity=\"{min(1, max(0, 1 - abs(Z - 28)))}\">Ni²⁺</text><text x=\"440\" y=\"110\" opacity=\"{min(1, max(0, 1 - abs(Z - 29)))}\">Cu²⁺</text><text x=\"440\" y=\"110\" opacity=\"{min(1, max(0, 1 - abs(Z - 30)))}\">Zn²⁺</text></g><text x=\"440\" y=\"166\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">3d electrons = {d}</text><text x=\"440\" y=\"210\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\">Unpaired electrons = {n}</text><text x=\"440\" y=\"254\" font-size=\"24\" font-weight=\"800\" fill=\"#3D6FD6\">Magnetic moment = {mu:2} BM</text><text x=\"440\" y=\"320\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">μ = √(n (n + 2)) BM</text><text x=\"440\" y=\"348\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\">one electron in each orbital first</text></svg>",
+        "solution": {
+          "title": "Spin-only magnetic moment",
+          "lines": ["d electrons = {Z} − 18 − 2 = {d}, unpaired n = {n}", "μ = √({n} × ({n} + 2)) = {mu:2} BM"],
+          "note": "Zinc ions have a full 3d set: no unpaired electrons and no colour."
+        },
+        "predict": [
+          {
+            "text": "Moving from Fe²⁺ to Mn²⁺ removes one 3d electron. The magnetic moment will…",
+            "set": {
+              "Z": 26
+            },
+            "then": {
+              "Z": 25
+            },
+            "options": ["rise", "fall", "stay the same"],
+            "answer": 0,
+            "explain": "Fe²⁺ has 4 unpaired electrons; Mn²⁺ has 5, the most possible."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Find an ion with no unpaired electrons.",
+            "outputs": [
+              {
+                "id": "n",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Zn²⁺: a full 3d¹⁰ set, so it is colourless."
+          },
+          {
+            "text": "Find the ion with a moment of 1.73 BM.",
+            "outputs": [
+              {
+                "id": "mu",
+                "equals": 1.73,
+                "tol": 0.01
+              }
+            ],
+            "say": "Cu²⁺: one unpaired electron."
+          },
+          {
+            "text": "Find an ion with 3 unpaired electrons and only 3 d electrons.",
+            "inputs": [
+              {
+                "id": "Z",
+                "equals": 23
+              }
+            ],
+            "outputs": [
+              {
+                "id": "n",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "say": "V²⁺: three electrons, one in each of three orbitals."
+          }
+        ],
+        "doneText": "You can count unpaired electrons!"
+      }
+    },
+    {
+      "label": "Which property?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each fact to the property of transition metals it shows.",
+        "intro": "Transition metals share some special properties because of their partly filled d orbitals.",
+        "bins": [
+          {
+            "id": "c",
+            "label": "Coloured ions"
+          },
+          {
+            "id": "o",
+            "label": "Many oxidation states"
+          },
+          {
+            "id": "k",
+            "label": "Catalysts"
+          }
+        ],
+        "items": [
+          {
+            "text": "Copper sulphate solution is blue",
+            "bin": "c",
+            "say": "d to d jumps absorb some light."
+          },
+          {
+            "text": "Potassium permanganate is purple",
+            "bin": "c",
+            "say": "A deep colour from charge transfer."
+          },
+          {
+            "text": "Nickel salts are green",
+            "bin": "c",
+            "say": "Ni²⁺ ions in water."
+          },
+          {
+            "text": "Manganese from +2 to +7",
+            "bin": "o",
+            "say": "It can use all its 4s and 3d electrons."
+          },
+          {
+            "text": "Iron as Fe²⁺ and Fe³⁺",
+            "bin": "o",
+            "say": "Their energies are close."
+          },
+          {
+            "text": "Iron in making ammonia",
+            "bin": "k",
+            "say": "The Haber process."
+          },
+          {
+            "text": "Vanadium pentoxide in making sulphuric acid",
+            "bin": "k",
+            "say": "The contact process."
+          },
+          {
+            "text": "Nickel for hardening oils",
+            "bin": "k",
+            "say": "Hydrogenation of vegetable oils."
+          }
+        ],
+        "doneText": "Properties sorted!"
+      }
+    },
+    {
+      "label": "Key terms",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each term onto its meaning.",
+        "intro": "These terms describe the d- and f-block elements.",
+        "pairs": [
+          [
+            {
+              "text": "Transition element"
+            },
+            {
+              "text": "Has a partly filled d subshell in the atom or a common ion"
+            },
+            "Zinc is not one."
+          ],
+          [
+            {
+              "text": "Lanthanoid contraction"
+            },
+            {
+              "text": "Steady shrinking of size across the lanthanoids"
+            },
+            "4f electrons shield the nucleus poorly."
+          ],
+          [
+            {
+              "text": "Interstitial compound"
+            },
+            {
+              "text": "Small atoms trapped in the gaps of a metal lattice"
+            },
+            "Like carbon in steel."
+          ],
+          [
+            {
+              "text": "Paramagnetic"
+            },
+            {
+              "text": "Attracted by a magnet because of unpaired electrons"
+            },
+            "Like Fe³⁺ ions."
+          ],
+          [
+            {
+              "text": "Actinoids"
+            },
+            {
+              "text": "The 5f series, all radioactive"
+            },
+            "From thorium to lawrencium."
+          ]
+        ],
+        "doneText": "Terms matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which ion is colourless?",
+            "options": ["Zn²⁺", "Cu²⁺", "Fe³⁺", "Ni²⁺"],
+            "answer": 0,
+            "explain": "Zn²⁺ has a full 3d set, so no d to d jumps."
+          },
+          {
+            "q": "The highest oxidation state of manganese is…",
+            "options": ["+7", "+4", "+2", "+3"],
+            "answer": 0,
+            "explain": "As in permanganate, MnO₄⁻."
+          },
+          {
+            "q": "The spin-only magnetic moment of an ion with 5 unpaired electrons is about…",
+            "options": ["5.92 BM", "1.73 BM", "3.87 BM", "0 BM"],
+            "answer": 0,
+            "explain": "√(5 × 7) = √35."
+          },
+          {
+            "q": "Because of the lanthanoid contraction, zirconium and hafnium have…",
+            "options": [
+              "almost the same size",
+              "very different sizes",
+              "different numbers of protons only",
+              "no electrons in d orbitals"
+            ],
+            "answer": 0,
+            "explain": "That is why they are so hard to separate."
+          },
+          {
+            "type": "truefalse",
+            "q": "Transition metals and their compounds are often good catalysts.",
+            "answer": true,
+            "explain": "They can change oxidation state and form surface bonds."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Cu²⁺ salts are coloured, but Cu⁺ salts are usually colourless.",
+            "reason": "Cu²⁺ has an unpaired 3d electron, while Cu⁺ has a full 3d¹⁰ set.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it."
+          },
+          {
+            "q": "Acidified potassium dichromate is…",
+            "options": ["a strong oxidising agent", "a strong reducing agent", "a catalyst only", "a base"],
+            "answer": 0,
+            "explain": "Orange dichromate turns green as it is reduced to Cr³⁺."
+          }
+        ]
+      }
+    }
+  ]
+}
