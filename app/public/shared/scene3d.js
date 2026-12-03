@@ -23,6 +23,7 @@
 // loop pauses while hidden (ME.loop). Drag (pen, mouse or touch) turns the object.
 import * as THREE from "three";
 import { ME } from "/shared/motion-engine.js";
+import { MagicAudio } from "/shared/audio-engine.js";
 
 let GLTF = null;
 function loadGltf(url) {
@@ -332,10 +333,10 @@ const KITS = {
         const rate = inp.rate || 72,
           per = 60 / rate,
           ph = (t % per) / per,
-          sq = 0.03 + 0.03 * Math.min(1, Math.max(0, ((inp.stroke || 70) - 40) / 60));
+          sq = 0.05 + 0.05 * Math.min(1, Math.max(0, ((inp.stroke || 70) - 40) / 60));
         const a = ph < 0.12 ? Math.sin((ph / 0.12) * Math.PI) : 0,
           v = ph > 0.16 && ph < 0.36 ? Math.sin(((ph - 0.16) / 0.2) * Math.PI) : 0;
-        beating.scale.set(1 - sq * 1.4 * v, 1 - sq * v + 0.015 * a, 1 - sq * 1.4 * v);
+        beating.scale.set(1 - sq * 1.3 * v + 0.02 * a, 1 - sq * v + 0.025 * a, 1 - sq * 1.3 * v + 0.02 * a);
         return { pulse: v, speed: (rate * (inp.stroke || 70)) / 5040 }; // 1 at rest (72 × 70 mL)
       },
       ecg: true,
@@ -466,11 +467,10 @@ function mount(holder, spec, opts) {
     holder.appendChild(ecg);
   }
 
-  // pen / mouse / touch drag turns the object; it eases back to a gentle sway when let go
+  // pen / mouse / touch drag turns the object; let go, it carries on its slow turn
   let yaw = 0,
     pitch = 0,
-    dragging = null,
-    idle = 0;
+    dragging = null;
   holder.addEventListener("pointerdown", (e) => {
     dragging = { x: e.clientX, y: e.clientY, yaw, pitch };
     holder.setPointerCapture(e.pointerId);
@@ -483,7 +483,6 @@ function mount(holder, spec, opts) {
   });
   const up = () => {
     dragging = null;
-    idle = 0;
   };
   holder.addEventListener("pointerup", up);
   holder.addEventListener("pointercancel", up);
@@ -527,6 +526,7 @@ function mount(holder, spec, opts) {
     }
   }
 
+  let lastBeat = null;
   let inputs = {},
     t = 0,
     shown = true,
@@ -538,9 +538,15 @@ function mount(holder, spec, opts) {
     if (!W) return;
     t += still ? 0 : dt;
     const m = kit.tick(t, inputs) || { pulse: 0, speed: 1 };
+    // a monitor beep as each R wave is written (the global mute silences it)
+    if (ecg && !still) {
+      const per = 60 / (inputs.rate || 72),
+        n = Math.floor((t - 0.205 * per) / per);
+      if (lastBeat !== null && n > lastBeat) MagicAudio.playTheme("ecg-beep", { now: true });
+      lastBeat = n;
+    }
     if (!dragging) {
-      idle += dt;
-      if (!still) yaw += (Math.sin(idle * 0.25) * 0.35 - yaw) * Math.min(1, dt * 0.6);
+      if (!still) yaw += dt * ((Math.PI * 2) / 40); // a slow, full turn every 40 s
       pitch += (0 - pitch) * Math.min(1, dt * 1.5);
     }
     turn.rotation.set(pitch, yaw, 0);
@@ -576,33 +582,83 @@ function mount(holder, spec, opts) {
             p.y = q.y + (l.h + q.l.h) / 2 + 4;
         placed.push(p);
         l.el.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -50%)`;
-        l.el.style.opacity = p.facing > -0.25 ? 1 : 0.15;
+        l.el.style.opacity = p.facing > -0.25 ? 1 : 0;
       });
     if (ecg) drawEcg(m);
   }
   // ECG strip: one spike per beat, scrolling at the live heart rate (6 seconds wide)
+  // ECG monitor: a bright trace sweeps left to right over 6 seconds, writing each beat as it
+  // happens (in step with the heart's squeeze), with a glowing pen point and a gap that wipes
+  // the oldest trace just ahead of it, as on a hospital monitor
+  const ecgWave = (q) =>
+    q < 0.16
+      ? 0.12 * Math.exp(-(((q - 0.09) / 0.03) ** 2)) // P: the atria squeeze
+      : q < 0.195
+        ? -0.1 * Math.exp(-(((q - 0.185) / 0.006) ** 2)) // Q
+        : q < 0.215
+          ? 1 - Math.abs(q - 0.205) / 0.01 // R
+          : q < 0.24
+            ? -0.28 * Math.exp(-(((q - 0.225) / 0.007) ** 2)) // S
+            : 0.24 * Math.exp(-(((q - 0.42) / 0.06) ** 2)); // T
   function drawEcg() {
     const g = ecg.getContext("2d"),
       w = ecg.width,
       h = ecg.height,
-      per = 60 / (inputs.rate || 72);
+      pr = R.getPixelRatio(),
+      per = 60 / (inputs.rate || 72),
+      span = 6,
+      head = ((t % span) / span) * w,
+      gap = 18 * pr,
+      base = h * 0.66,
+      amp = h * 0.52;
     g.clearRect(0, 0, w, h);
-    g.lineWidth = 2.5 * R.getPixelRatio();
-    g.strokeStyle = "#CC3054";
-    g.lineJoin = "round";
-    g.beginPath();
-    for (let x = 0; x <= w; x += 2) {
-      const q = (((((x / w) * 6 - t) / per) % 1) + 1) % 1;
-      let y = 0;
-      if (q > 0.1 && q < 0.13) y = -0.12;
-      else if (q > 0.2 && q < 0.23) y = 0.9 * Math.sin(((q - 0.2) / 0.03) * Math.PI);
-      else if (q > 0.23 && q < 0.26) y = -0.25;
-      else if (q > 0.42 && q < 0.55) y = 0.2 * Math.sin(((q - 0.42) / 0.13) * Math.PI);
-      const yy = h * 0.62 - y * h * 0.5;
-      if (x) g.lineTo(x, yy);
-      else g.moveTo(x, yy);
+    // faint monitor grid
+    g.strokeStyle = "rgba(204,48,84,.08)";
+    g.lineWidth = 1;
+    for (let x = 0; x < w; x += 20 * pr) {
+      g.beginPath();
+      g.moveTo(x, 0);
+      g.lineTo(x, h);
+      g.stroke();
     }
-    g.stroke();
+    const yAt = (x) => {
+      const back = (((head - x) % w) + w) % w,
+        tx = t - (back / w) * span;
+      return base - ecgWave((((tx % per) + per) % per) / per) * amp;
+    };
+    g.lineJoin = "round";
+    g.lineCap = "round";
+    g.lineWidth = 2.6 * pr;
+    // older trace fades towards the wipe gap
+    for (let x0 = 0; x0 < w; x0 += 24 * pr) {
+      const x1 = Math.min(w, x0 + 24 * pr),
+        back = (((head - x0) % w) + w) % w;
+      if (back < 2 || w - back < gap) continue;
+      g.strokeStyle = `rgba(204,48,84,${0.35 + 0.65 * (1 - back / w)})`;
+      g.beginPath();
+      for (let x = x0; x <= x1; x += pr) {
+        const bx = (((head - x) % w) + w) % w;
+        if (w - bx < gap || bx < 0.5) {
+          g.stroke();
+          g.beginPath();
+          continue;
+        }
+        g.lineTo(x, yAt(x));
+      }
+      g.stroke();
+    }
+    // the pen point
+    const py = yAt(head - 1);
+    if (!low) {
+      g.fillStyle = "rgba(204,48,84,.25)";
+      g.beginPath();
+      g.arc(head, py, 9 * pr, 0, 7);
+      g.fill();
+    }
+    g.fillStyle = "#CC3054";
+    g.beginPath();
+    g.arc(head, py, 3.6 * pr, 0, 7);
+    g.fill();
   }
   function start() {
     if (!stopLoop) stopLoop = ME.loop(holder, frame);

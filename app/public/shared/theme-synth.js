@@ -555,6 +555,8 @@ const SOUNDS = {
   ],
   // coins clinking (money, wallet, shop), 1.6 s
   coin: [1.6, (c) => [0, 0.16, 0.3, 0.52].forEach((t, i) => chime(c, t, [2637, 3520, 4186, 3136][i], 0.35))],
+  // a heart monitor's beep on each beat (ECG, cardiac monitor), 0.2 s
+  "ecg-beep": [0.2, (c) => beep(c, 0, 0.11, 988, 0.2)],
   // a heartbeat (stethoscope, heart), 2.4 s
   heartbeat: [2.4, (c) => [0, 0.28, 1.1, 1.38].forEach((t, i) => thump(c, t, i % 2 ? 0.7 : 1, 60))],
   // a mobile phone ringtone, 2.4 s
