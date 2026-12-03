@@ -52,3 +52,44 @@ test("every template used by an activity exists, and every template is used", ()
     .join("\n");
   for (const t of names) assert.ok(used.has(t) || packs.includes(`"template": "${t}"`), `unused template ${t}`);
 });
+
+// The frozen reference page has no import map, so nothing it loads statically may need three.js:
+// the 3D stage (shared/scene3d.js) is loaded with import() only by activities that ask for it.
+test("the Gold Standard reference never loads three.js", () => {
+  const pub = PUB;
+  const seen = new Set();
+  const walk = (file) => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    const src = fs.readFileSync(file, "utf8");
+    for (const m of src.matchAll(/^\s*import\s+(?:[^"'();]+?\s+from\s+)?["']([^"']+)["']/gm)) {
+      const spec = m[1];
+      assert.notEqual(spec, "three", `${path.relative(pub, file)} imports three.js statically`);
+      if (spec.startsWith("/")) walk(path.join(pub, spec));
+      else if (spec.startsWith(".")) walk(path.resolve(path.dirname(file), spec));
+    }
+  };
+  walk(path.join(pub, "engine/templates/simulate.js"));
+  assert.ok(seen.size > 1);
+});
+
+test("every scene3d activity names a 3D kit that exists", () => {
+  const pub = PUB;
+  const src = fs.readFileSync(path.join(pub, "shared/scene3d.js"), "utf8");
+  const body = src.slice(src.indexOf("const KITS = {"), src.indexOf("// ---------- the stage"));
+  const kits = new Set([...body.matchAll(/^ {2}([a-z0-9]+)\(low\) \{/gm)].map((m) => m[1]));
+  const dir = path.join(pub, "activities");
+  let n = 0;
+  for (const id of fs.readdirSync(dir)) {
+    const f = path.join(dir, id, "activity.json");
+    if (!fs.existsSync(f)) continue;
+    JSON.stringify(JSON.parse(fs.readFileSync(f, "utf8")), (k, v) => {
+      if (k === "scene3d" && v) {
+        n++;
+        assert.ok(kits.has(v.kind), `${id}: unknown 3D kit "${v.kind}"`);
+      }
+      return v;
+    });
+  }
+  assert.ok(n >= 6);
+});

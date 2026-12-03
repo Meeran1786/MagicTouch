@@ -746,6 +746,452 @@ const KITS = {
       },
     };
   },
+  // VSEPR shapes: bond pairs and lone pairs push apart; the molecule glides from one shape to the next
+  molecule(low) {
+    const root = new THREE.Group(),
+      mol = new THREE.Group();
+    root.add(mol);
+    const centre = new THREE.Mesh(
+      new THREE.SphereGeometry(0.55, 64, 48),
+      new THREE.MeshPhysicalMaterial({ color: 0x7a2266, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 }),
+    );
+    centre.castShadow = true;
+    mol.add(centre);
+    const LEN = 1.75;
+    const up = V(0, 1, 0);
+    const atomMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf3a328,
+      roughness: 0.3,
+      clearcoat: 1,
+      clearcoatRoughness: 0.15,
+      sheen: 0.4,
+      sheenColor: new THREE.Color(0xfff1c9),
+    });
+    const bondMat = new THREE.MeshPhysicalMaterial({
+      color: 0x8a7d8c,
+      roughness: 0.35,
+      metalness: 0.3,
+      clearcoat: 0.6,
+    });
+    const bondGeo = new THREE.CylinderGeometry(0.1, 0.1, 1, 20);
+    bondGeo.translate(0, 0.5, 0);
+    const bonds = [0, 1, 2, 3].map(() => {
+      const g = new THREE.Group();
+      const stick = new THREE.Mesh(bondGeo, bondMat);
+      stick.scale.y = LEN;
+      stick.castShadow = true;
+      const atom = new THREE.Mesh(new THREE.SphereGeometry(0.4, 48, 36), atomMat);
+      atom.position.y = LEN;
+      atom.castShadow = true;
+      g.add(stick, atom);
+      mol.add(g);
+      return { g, atom, dir: V(1, 0, 0), s: 0 };
+    });
+    const lobeMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf29ab4,
+      roughness: 0.2,
+      clearcoat: 1,
+      transparent: true,
+      opacity: 0.62,
+      depthWrite: false,
+      sheen: 0.8,
+      sheenColor: new THREE.Color(0xffffff),
+    });
+    const dotMat = new THREE.MeshPhysicalMaterial({ color: 0xcc3054, roughness: 0.3, clearcoat: 1 });
+    const lps = [0, 1].map(() => {
+      const g = new THREE.Group();
+      const lobe = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), lobeMat);
+      lobe.scale.set(0.38, 0.66, 0.38);
+      lobe.position.y = 0.95;
+      lobe.renderOrder = 2;
+      g.add(lobe);
+      [-1, 1].forEach((sx) => {
+        const d = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), dotMat);
+        d.position.set(sx * 0.12, 1.05, 0);
+        g.add(d);
+      });
+      mol.add(g);
+      return { g, dir: V(0, 1, 0), s: 0 };
+    });
+    // the bond angle: a dotted amber arc between the first two bonds
+    const arcDots = [];
+    const arcMat = new THREE.MeshBasicMaterial({ color: 0xe96e24 });
+    for (let i = 0; i < 16; i++) {
+      const d = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), arcMat);
+      mol.add(d);
+      arcDots.push(d);
+    }
+    // the frame the camera fits to: every shape stays inside it
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(3.9, 4.1, 1), new THREE.MeshBasicMaterial());
+    frame.visible = false;
+    root.add(frame);
+
+    const rad = (d) => (d * Math.PI) / 180;
+    const polar = (th, az) => V(Math.sin(th) * Math.cos(az), Math.cos(th), Math.sin(th) * Math.sin(az));
+    // bond-bond angle a for three bonds round an axis: cos a = 1 − 1.5 sin² θ
+    const thFor3 = (a) => Math.PI - Math.asin(Math.sqrt((1 - Math.cos(rad(a))) / 1.5));
+    const SHAPES = {
+      "2,0": { b: [V(1, 0, 0), V(-1, 0, 0)], l: [] },
+      "3,0": { b: [polar(rad(120), rad(90)), polar(rad(120), rad(-90)), up.clone()], l: [] },
+      "2,1": { b: [polar(rad(119.5), rad(90)), polar(rad(119.5), rad(-90))], l: [up.clone()] },
+      "4,0": {
+        b: [polar(thFor3(109.5), rad(30)), polar(thFor3(109.5), rad(150)), polar(thFor3(109.5), rad(270)), up.clone()],
+        l: [],
+      },
+      "3,1": {
+        b: [polar(thFor3(107), rad(30)), polar(thFor3(107), rad(150)), polar(thFor3(107), rad(270))],
+        l: [up.clone()],
+      },
+      "2,2": {
+        b: [polar(rad(180 - 52.25), rad(90)), polar(rad(180 - 52.25), rad(-90))],
+        l: [polar(rad(56), 0), polar(rad(56), Math.PI)],
+      },
+      "4,1": {
+        b: [
+          polar(rad(90), rad(90 + 51)),
+          polar(rad(90), rad(-90 - 51)),
+          polar(rad(4), Math.PI),
+          polar(rad(176), Math.PI),
+        ],
+        l: [V(1, 0, 0)],
+      },
+      "3,2": {
+        b: [polar(rad(2.5), Math.PI), polar(rad(90), Math.PI), polar(rad(177.5), Math.PI)],
+        l: [polar(rad(90), rad(60)), polar(rad(90), rad(-60))],
+      },
+      "4,2": { b: [V(1, 0, 0), V(0, 0, 1), V(-1, 0, 0), V(0, 0, -1)], l: [V(0, 1, 0), V(0, -1, 0)] },
+    };
+    let last = "";
+    const q = new THREE.Quaternion();
+    const place = (o) => {
+      o.g.quaternion.copy(q.setFromUnitVectors(up, o.dir));
+      o.g.scale.setScalar(Math.max(0.001, o.s));
+      o.g.visible = o.s > 0.01;
+    };
+    const partPos = {};
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.32, 0, 0],
+      spin: 40,
+      parts: {
+        centre: () => partPos.centre,
+        atom: () => partPos.atom,
+        lone: () => partPos.lone,
+        angle: () => partPos.angle,
+      },
+      labels: [
+        { text: "Central atom", part: "centre", color: "#631654" },
+        { text: "Bonded atom", part: "atom", color: "#E96E24" },
+        { text: "Lone pair", part: "lone", color: "#CC3054" },
+        { text: "Bond angle", part: "angle", color: "#E96E24" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        const bp = Math.round(Math.max(2, Math.min(4, inp.bonds == null ? 2 : inp.bonds))),
+          lp = Math.round(Math.max(0, Math.min(2, inp.lone == null ? 0 : inp.lone))),
+          key = bp + "," + lp,
+          sh = SHAPES[key] || SHAPES["2,0"],
+          k = Math.min(1, (dt || 0.016) * 4);
+        if (key !== last) last = key;
+        bonds.forEach((b, i) => {
+          const to = sh.b[i];
+          if (to) b.dir.lerp(to, k).normalize();
+          b.s += ((to ? 1 : 0) - b.s) * k;
+          place(b);
+        });
+        lps.forEach((l, i) => {
+          const to = sh.l[i];
+          if (to) l.dir.lerp(to, k).normalize();
+          l.s += ((to ? 1 : 0) - l.s) * k;
+          place(l);
+        });
+        // a lone pair's lobe breathes gently: the electrons are never still
+        lps.forEach((l, i) => (l.g.children[0].scale.y = 0.66 + 0.04 * Math.sin(t * 2 + i * 1.7)));
+        const a = bonds[0].dir,
+          b = bonds[1].dir,
+          ang = a.angleTo(b),
+          ax = V(0, 0, 0).crossVectors(a, b);
+        if (ax.lengthSq() < 1e-6) ax.set(0, 0, 1);
+        ax.normalize();
+        arcDots.forEach((d, i) => {
+          d.position
+            .copy(a)
+            .applyAxisAngle(ax, (ang * (i + 0.5)) / arcDots.length)
+            .multiplyScalar(0.9);
+          d.visible = bonds[1].s > 0.5;
+        });
+        partPos.centre = V(0, -0.6, 0.3);
+        partPos.atom = bonds[0].dir.clone().multiplyScalar(LEN + 0.42);
+        partPos.lone = lps[0].s > 0.5 ? lps[0].dir.clone().multiplyScalar(1.55) : null;
+        partPos.angle = a
+          .clone()
+          .applyAxisAngle(ax, ang / 2)
+          .multiplyScalar(1.0);
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
+  // Bohr model: protons and neutrons in the nucleus, electrons orbiting in K, L, M, N shells
+  atom(low) {
+    const root = new THREE.Group(),
+      atom = new THREE.Group();
+    root.add(atom);
+    const RADII = [1.0, 1.55, 2.1, 2.65];
+    // neutrons in the most common isotope of H … Ca (¹H, ⁴He, ⁷Li, ⁹Be, ¹¹B, ¹²C … ⁴⁰Ar, ³⁹K, ⁴⁰Ca)
+    const NEUTRONS = [0, 2, 4, 5, 6, 6, 7, 8, 10, 10, 12, 12, 14, 14, 16, 16, 18, 22, 20, 20];
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.9, 5.0), new THREE.MeshBasicMaterial());
+    frame.visible = false;
+    root.add(frame);
+    // nucleus: up to 20 protons and 20 neutrons, packed in a ball
+    const nuc = new THREE.Group();
+    atom.add(nuc);
+    const pMat = new THREE.MeshPhysicalMaterial({ color: 0xcc3054, roughness: 0.3, clearcoat: 1 });
+    const nMat = new THREE.MeshPhysicalMaterial({ color: 0xcdbfca, roughness: 0.35, clearcoat: 0.8 });
+    const nGeo = new THREE.SphereGeometry(0.14, 20, 14);
+    const nucleons = [];
+    for (let i = 0; i < 40; i++) {
+      const m = new THREE.Mesh(nGeo, pMat);
+      m.castShadow = true;
+      nuc.add(m);
+      nucleons.push(m);
+    }
+    // the shells: thin rings, the outer (valence) one glows orange
+    const shells = RADII.map((r) => {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(r, 0.014, 8, 160),
+        new THREE.MeshBasicMaterial({ color: 0x631654, transparent: true, opacity: 0 }),
+      );
+      ring.rotation.x = Math.PI / 2;
+      atom.add(ring);
+      return ring;
+    });
+    // electrons, each with a soft glow
+    const glowTex = canvasTex(64, 64, (g) => {
+      const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      r.addColorStop(0, "rgba(243,163,40,.5)");
+      r.addColorStop(1, "rgba(243,163,40,0)");
+      g.fillStyle = r;
+      g.fillRect(0, 0, 64, 64);
+    });
+    const eMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf3a328,
+      emissive: 0xe96e24,
+      emissiveIntensity: 0.35,
+      roughness: 0.25,
+      clearcoat: 1,
+    });
+    const eGeo = new THREE.SphereGeometry(0.12, 20, 14);
+    const electrons = [];
+    const CAP = [2, 8, 8, 2];
+    CAP.forEach((n, s) => {
+      for (let i = 0; i < n; i++) {
+        const e = new THREE.Mesh(eGeo, eMat);
+        if (!low) {
+          const sp = new THREE.Sprite(
+            new THREE.SpriteMaterial({
+              map: glowTex,
+              transparent: true,
+              depthWrite: false,
+            }),
+          );
+          sp.scale.setScalar(0.55);
+          e.add(sp);
+        }
+        e.userData = { s, i, k: 0 };
+        atom.add(e);
+        electrons.push(e);
+      }
+    });
+    let lastZ = 0,
+      scale = 1.4;
+    const ang = [0, 0, 0, 0];
+    const partPos = {};
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.42, 0, 0.08],
+      spin: 50,
+      parts: {
+        nucleus: () => partPos.nucleus,
+        shell: () => partPos.shell,
+        valence: () => partPos.valence,
+      },
+      labels: [
+        { text: "Nucleus", part: "nucleus", color: "#CC3054" },
+        { text: "Electron shell", part: "shell", color: "#631654" },
+        { text: "Valence electron", part: "valence", color: "#E96E24" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        dt = dt || 0;
+        const Z = Math.round(Math.max(1, Math.min(20, inp.z == null ? 1 : inp.z)));
+        const fill = [
+          Math.min(Z, 2),
+          Math.min(Math.max(Z - 2, 0), 8),
+          Math.min(Math.max(Z - 10, 0), 8),
+          Math.max(Z - 18, 0),
+        ];
+        const outer = fill.reduce((o, n, i) => (n ? i : o), 0);
+        if (Z !== lastZ) {
+          // rebuild the nucleus: Z protons and the neutrons of the commonest isotope
+          const N = NEUTRONS[Z - 1],
+            n = Z + N,
+            R = 0.14 * 1.2 * Math.cbrt(n);
+          nucleons.forEach((m, i) => {
+            m.visible = i < n;
+            if (i >= n) return;
+            const y = n === 1 ? 0 : 1 - (2 * (i + 0.5)) / n,
+              rr = Math.sqrt(1 - y * y),
+              a = i * 2.39996,
+              depth = n === 1 ? 0 : R * (0.55 + (0.45 * ((i * 7) % 5)) / 4);
+            m.position.set(Math.cos(a) * rr * depth, y * depth, Math.sin(a) * rr * depth);
+            m.material = i < 2 * Math.min(Z, N) ? (i % 2 ? nMat : pMat) : Z > N ? pMat : nMat;
+          });
+          lastZ = Z;
+        }
+        nuc.rotation.y += dt * 0.25;
+        nuc.scale.setScalar(1 + 0.015 * Math.sin(t * 3));
+        // the atom zooms so its outer shell fills the stage
+        const want = Math.min(1.9, 2.55 / (RADII[outer] + 0.12));
+        scale += (want - scale) * Math.min(1, dt * 3);
+        atom.scale.setScalar(scale);
+        shells.forEach((ring, s) => {
+          const on = fill[s] > 0 ? 1 : 0;
+          ring.material.color.setHex(s === outer ? 0xe96e24 : 0x631654);
+          ring.material.opacity += ((on ? (s === outer ? 0.8 : 0.4) : 0) - ring.material.opacity) * Math.min(1, dt * 4);
+          // inner electrons go round faster (Bohr: v ∝ 1/n)
+          ang[s] += dt * (1.3 / (s + 1));
+        });
+        electrons.forEach((e) => {
+          const u = e.userData,
+            n = fill[u.s],
+            on = u.i < n ? 1 : 0;
+          u.k += (on - u.k) * Math.min(1, dt * 5);
+          e.visible = u.k > 0.02;
+          e.scale.setScalar(Math.max(0.001, u.k));
+          const a = ang[u.s] + (u.i / Math.max(1, n)) * Math.PI * 2;
+          e.position.set(Math.cos(a) * RADII[u.s], 0, Math.sin(a) * RADII[u.s]);
+        });
+        partPos.nucleus = V(0, 0.5, 0).multiplyScalar(scale);
+        partPos.shell =
+          outer > 0 ? V(-RADII[outer - 1] * 0.72, 0, RADII[outer - 1] * 0.72).multiplyScalar(scale) : null;
+        const ve = electrons.find((e) => e.userData.s === outer && e.userData.i === 0);
+        partPos.valence = ve
+          ? ve.position
+              .clone()
+              .add(V(0, 0.28, 0))
+              .multiplyScalar(scale)
+          : null;
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
+  // a simple pendulum on a lab stand: it swings with the real period T = 2π√(L/g)
+  pendulum(low) {
+    const root = new THREE.Group();
+    const steel = new THREE.MeshPhysicalMaterial({ color: 0xc9c4ce, metalness: 0.85, roughness: 0.28, clearcoat: 0.5 });
+    const plum = new THREE.MeshPhysicalMaterial({ color: 0x3d0e37, roughness: 0.4, clearcoat: 0.8 });
+    const base = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.2, 1.4), plum);
+    base.position.set(-0.4, -2.35, 0);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 4.7, 24), steel);
+    pole.position.set(-1.6, 0, 0);
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.8, 20), steel);
+    arm.rotation.z = Math.PI / 2;
+    arm.position.set(-0.7, 2.25, 0);
+    const clamp = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.26), plum);
+    clamp.position.set(-1.6, 2.25, 0);
+    const pivot = new THREE.Mesh(new THREE.SphereGeometry(0.08, 20, 14), steel);
+    pivot.position.set(0.2, 2.25, 0);
+    [base, pole, arm, clamp, pivot].forEach((m) => {
+      m.castShadow = true;
+      root.add(m);
+    });
+    const swing = new THREE.Group();
+    swing.position.copy(pivot.position);
+    root.add(swing);
+    const string = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.012, 0.012, 1, 8),
+      new THREE.MeshStandardMaterial({ color: 0x631654 }),
+    );
+    string.geometry.translate(0, -0.5, 0);
+    const bob = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 48, 36),
+      new THREE.MeshPhysicalMaterial({ color: 0xd8a03c, metalness: 0.9, roughness: 0.22, clearcoat: 1 }),
+    );
+    bob.castShadow = true;
+    swing.add(string, bob);
+    // the path of the swing (faint amber dots) and the mean position (a dashed plum line)
+    const AMP = 0.36;
+    const pathDots = [],
+      meanDots = [];
+    const pathMat = new THREE.MeshBasicMaterial({ color: 0xf3a328, transparent: true, opacity: 0.7 });
+    const meanMat = new THREE.MeshBasicMaterial({ color: 0x631654, transparent: true, opacity: 0.45 });
+    for (let i = 0; i < 17; i++) {
+      const d = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), pathMat);
+      root.add(d);
+      pathDots.push(d);
+    }
+    for (let i = 0; i < 14; i++) {
+      const d = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.02), meanMat);
+      root.add(d);
+      meanDots.push(d);
+    }
+    let lv = 2,
+      br = 0.3,
+      phase = 0;
+    const partPos = {};
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.1, 0, 0],
+      spin: "sway",
+      parts: {
+        pivot: pivot.position.clone().add(V(0.6, 0.3, 0.3)),
+        string: () => partPos.string,
+        bob: () => partPos.bob,
+        mean: () => partPos.mean,
+      },
+      labels: [
+        { text: "Pivot", part: "pivot", color: "#631654" },
+        { text: "String", part: "string", color: "#631654" },
+        { text: "Bob", part: "bob", color: "#E96E24" },
+        { text: "Mean position", part: "mean", color: "#CC3054" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        dt = dt || 0;
+        const L = Math.max(0.25, Math.min(4, inp.length == null ? 1 : inp.length)),
+          m = Math.max(0.1, Math.min(1, inp.mass == null ? 0.2 : inp.mass)),
+          T = 2 * Math.PI * Math.sqrt(L / 9.8);
+        // the string is not to scale (0.25 m to 4 m fits one stand), the period is real
+        const wantL = 1.15 + 2.65 * Math.pow((L - 0.25) / 3.75, 0.75),
+          wantR = 0.15 + 0.17 * Math.cbrt(m),
+          k = Math.min(1, dt * 4);
+        lv += (wantL - lv) * k;
+        br += (wantR - br) * k;
+        phase += (dt * 2 * Math.PI) / T;
+        const th = AMP * Math.sin(phase);
+        swing.rotation.z = th;
+        string.scale.y = lv - br;
+        bob.scale.setScalar(br);
+        bob.position.y = -lv;
+        pathDots.forEach((d, i) => {
+          const a = -AMP + (2 * AMP * i) / (pathDots.length - 1);
+          d.position.set(pivot.position.x + Math.sin(a) * lv, pivot.position.y - Math.cos(a) * lv, -0.02);
+        });
+        meanDots.forEach((d, i) => {
+          d.position.set(pivot.position.x, pivot.position.y - 0.25 - (i * (lv + br + 0.1)) / meanDots.length, -0.05);
+        });
+        const bobAt = V(Math.sin(th) * lv, -Math.cos(th) * lv, 0).add(pivot.position);
+        partPos.bob = bobAt.clone().add(V(br + 0.85, -0.05, 0.4));
+        partPos.string =
+          lv > 1.4 ? V(Math.sin(th) * lv * 0.45 - 0.6, -Math.cos(th) * lv * 0.45, 0.3).add(pivot.position) : null;
+        partPos.mean = lv > 1.9 ? V(pivot.position.x + 0.75, pivot.position.y - lv * 0.55, 0.4) : null;
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
 };
 
 // ---------- the stage ----------
@@ -906,6 +1352,12 @@ function mount(holder, spec, opts) {
     // margin, above the ECG strip, left of the read-outs on wide stages, so nothing overlaps (§10).
     if (!box) {
       box = new THREE.Box3().setFromObject(pose);
+      // the flow beads run along their curves, which may reach past the meshes
+      pose.updateMatrixWorld(true);
+      kit.flows.forEach((f) => {
+        if (f.hidden || !f.curve) return;
+        for (let i = 0; i <= 24; i++) box.expandByPoint(kit.root.localToWorld(f.curve.getPointAt(i / 24)));
+      });
       floor.position.y = box.min.y - 0.04; // the shadow lies right under the object
     }
     const tan = Math.tan((cam.fov * Math.PI) / 360),

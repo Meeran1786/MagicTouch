@@ -20,7 +20,6 @@ import { MTExpr } from "../js/expr.js";
 import { simReal } from "../js/sim-real.js";
 import { simLive } from "../js/sim-live.js";
 import { mountMedia } from "../js/media.js";
-import { Scene3D } from "/shared/scene3d.js";
 
 // Runs inside the engine page's header and instruction line (not full screen).
 export const meta = { fullscreen: false };
@@ -336,13 +335,46 @@ export default function simulate(area, d, ctx) {
     const h = document.createElement("div");
     h.className = "st-stage-holder sim-3d";
     left.insertBefore(h, pic);
-    s3d = Scene3D.mount(h, d.scene3d, {
-      base: ctx.base,
-      fill: function (text, v) {
-        return X.fill(text, v);
+    // loaded only when an activity asks for it, so pages without three.js (the frozen reference)
+    // never fetch it; calls made before it arrives are replayed
+    let real = null,
+      lastVals = null,
+      lastShow = null,
+      stopped = false;
+    const drop = function () {
+      h.remove();
+      s3d = null;
+      pic.hidden = false;
+    };
+    s3d = {
+      update: function (v) {
+        lastVals = v;
+        if (real) real.update(v);
       },
-    });
-    if (!s3d) h.remove();
+      show: function (on) {
+        lastShow = on;
+        h.hidden = !on;
+        if (real) real.show(on);
+      },
+      stop: function () {
+        stopped = true;
+        if (real) real.stop();
+      },
+    };
+    import("/shared/scene3d.js")
+      .then(function (m) {
+        if (stopped) return;
+        real = m.Scene3D.mount(h, d.scene3d, {
+          base: ctx.base,
+          fill: function (text, v) {
+            return X.fill(text, v);
+          },
+        });
+        if (!real) return drop();
+        if (lastVals) real.update(lastVals);
+        if (lastShow !== null) real.show(lastShow);
+      })
+      .catch(drop);
   }
   // live Canvas stage: the picture, read-outs and graph move together every frame
   let live = null;
