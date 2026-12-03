@@ -163,6 +163,67 @@ function muscleMaterial(low) {
     sheenRoughness: 0.5,
   });
 }
+// lung tissue: soft pink sponge, mottled, with fine capillaries and tiny air-sac pores
+function lungMaterial(low) {
+  const rnd = rng(23),
+    size = low ? 512 : 1024;
+  const map = canvasTex(size, size, (g, w, h) => {
+    g.fillStyle = "#d98596";
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 900; i++) {
+      const x = rnd() * w,
+        y = rnd() * h,
+        r = 6 + rnd() * 26;
+      const f = g.createRadialGradient(x, y, 0, x, y, r);
+      const c = rnd() < 0.5 ? "214,120,140" : "246,190,198";
+      f.addColorStop(0, `rgba(${c},.45)`);
+      f.addColorStop(1, `rgba(${c},0)`);
+      g.fillStyle = f;
+      g.beginPath();
+      g.arc(x, y, r, 0, 7);
+      g.fill();
+    }
+    for (let i = 0; i < 260; i++) {
+      let x = rnd() * w,
+        y = rnd() * h;
+      g.strokeStyle = `rgba(160,60,90,${0.12 + rnd() * 0.12})`;
+      g.lineWidth = 0.7 + rnd();
+      g.beginPath();
+      g.moveTo(x, y);
+      for (let k = 0; k < 5; k++) {
+        x += (rnd() - 0.5) * 26;
+        y += (rnd() - 0.5) * 26;
+        g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+  });
+  map.colorSpace = THREE.SRGBColorSpace;
+  const bump = canvasTex(size, size, (g, w, h) => {
+    g.fillStyle = "#808080";
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) {
+      const x = rnd() * w,
+        y = rnd() * h;
+      g.fillStyle = rnd() < 0.5 ? "rgba(40,40,40,.25)" : "rgba(220,220,220,.2)";
+      g.beginPath();
+      g.arc(x, y, 1 + rnd() * 3, 0, 7);
+      g.fill();
+    }
+  });
+  return new THREE.MeshPhysicalMaterial({
+    map,
+    bumpMap: bump,
+    bumpScale: 1.6,
+    roughness: 0.55,
+    clearcoat: 0.5,
+    clearcoatRoughness: 0.35,
+    sheen: 0.3,
+    sheenColor: new THREE.Color(0xffd0da),
+    sheenRoughness: 0.6,
+  });
+}
+
 const gloss = (color, rough = 0.3) =>
   new THREE.MeshPhysicalMaterial({ color, roughness: rough, clearcoat: 1, clearcoatRoughness: 0.18 });
 
@@ -342,6 +403,349 @@ const KITS = {
       ecg: true,
     };
   },
+
+  // Lungs: two spongy lobes (the left one notched for the heart), trachea with cartilage rings,
+  // bronchi and the domed diaphragm. Each breath (rate f a minute) the diaphragm flattens and
+  // the lungs swell in proportion to the tidal volume; air beads flow in, then out.
+  lungs(low) {
+    const root = new THREE.Group(),
+      swell = new THREE.Group();
+    swell.position.y = 1.2; // the lungs swell from the hilum, so the apex rises a little
+    root.add(swell);
+    const tissue = lungMaterial(low);
+    function lobe(side) {
+      const sx = side; // -1 right lung (viewer's left), +1 left lung
+      const C = V(1.15 * sx, -1.35, 0);
+      const sdf = (p) => {
+        let d = ellipsoid(p, V(1.15 * sx, -1.45, 0), V(1.08, 1.6, 1.0));
+        d = smin(d, ellipsoid(p, V(1.0 * sx, -0.45, -0.05), V(0.78, 1.05, 0.78)), 0.6); // apex
+        d = smin(d, ellipsoid(p, V(1.25 * sx, -2.45, 0.05), V(1.15, 0.55, 1.0)), 0.45); // base on the diaphragm
+        if (sx > 0) d = Math.max(d, -ellipsoid(p, V(0.15, -2.0, 0.75), V(0.8, 0.85, 0.8))); // cardiac notch
+        return d;
+      };
+      const m = new THREE.Mesh(sdfBody(sdf, C, low ? 90 : 160), tissue);
+      m.castShadow = true;
+      m.position.y = -1.2;
+      swell.add(m);
+    }
+    lobe(-1);
+    lobe(1);
+    // airways: see-through so the air can be seen moving; cartilage rings round the trachea
+    const airway = new THREE.MeshPhysicalMaterial({
+      color: 0xf4dfe3,
+      roughness: 0.25,
+      clearcoat: 1,
+      transparent: true,
+      opacity: 0.5,
+      depthWrite: false,
+    });
+    const ring = new THREE.MeshPhysicalMaterial({ color: 0xf3ece2, roughness: 0.35, clearcoat: 0.8 });
+    const trachea = new THREE.CatmullRomCurve3([V(0, 3.3, 0.2), V(0, 2.4, 0.2), V(0, 1.45, 0.2)]);
+    root.add(new THREE.Mesh(new THREE.TubeGeometry(trachea, 30, 0.26, 20), airway));
+    for (let y = 1.6; y < 3.25; y += 0.17) {
+      const r = new THREE.Mesh(new THREE.TorusGeometry(0.265, 0.045, 8, 32), ring);
+      r.rotation.x = Math.PI / 2;
+      r.position.set(0, y, 0.2);
+      r.castShadow = true;
+      root.add(r);
+    }
+    const bronchus = (sx) =>
+      new THREE.CatmullRomCurve3([
+        V(0, 1.45, 0.2),
+        V(0.35 * sx, 1.15, 0.2),
+        V(0.8 * sx, 0.75, 0.15),
+        V(1.05 * sx, 0.3, 0.1),
+      ]);
+    const bR = bronchus(-1),
+      bL = bronchus(1);
+    [bR, bL].forEach((c) => root.add(new THREE.Mesh(new THREE.TubeGeometry(c, 30, 0.17, 16), airway)));
+    // the air's whole path, mouth side first: trachea, then each bronchus, then into the lung
+    const path = (sx) =>
+      new THREE.CatmullRomCurve3([
+        V(0, 3.9, 0.2),
+        V(0, 2.6, 0.2),
+        V(0, 1.5, 0.2),
+        V(0.4 * sx, 1.1, 0.2),
+        V(0.85 * sx, 0.6, 0.15),
+        V(1.15 * sx, -0.3, 0.3),
+      ]);
+    // diaphragm: a dome of muscle under the lungs with a paler central tendon
+    const dome = new THREE.Group();
+    const dm = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 64, 24, 0, Math.PI * 2, 0, Math.PI * 0.42),
+      new THREE.MeshPhysicalMaterial({ color: 0xc0505a, roughness: 0.45, clearcoat: 0.6, side: THREE.DoubleSide }),
+    );
+    dm.scale.set(2.45, 1.0, 1.35);
+    dm.castShadow = true;
+    const tendon = new THREE.Mesh(
+      new THREE.SphereGeometry(1.004, 48, 12, 0, Math.PI * 2, 0, Math.PI * 0.16),
+      new THREE.MeshPhysicalMaterial({ color: 0xf0d9c8, roughness: 0.4, clearcoat: 0.7 }),
+    );
+    tendon.scale.copy(dm.scale);
+    dome.add(dm, tendon);
+    dome.position.y = -3.35;
+    root.add(dome);
+    let b = 0;
+    return {
+      root,
+      fit: { y: -0.1, scale: 0.95, cam: 12 },
+      tilt: [0.1, 0, 0],
+      spin: "sway",
+      parts: {
+        trachea: V(0, 2.7, 0.5),
+        bronchus: V(0.75, 0.85, 0.4),
+        "right-lung": V(-1.9, -1.0, 0.6),
+        "left-lung": V(2.0, -1.4, 0.5),
+        diaphragm: V(0, -2.75, 1.4),
+      },
+      labels: [
+        { text: "Trachea", part: "trachea", color: "#631654" },
+        { text: "Bronchus", part: "bronchus", color: "#631654" },
+        { text: "Right lung", part: "right-lung", color: "#CC3054" },
+        { text: "Left lung", part: "left-lung", color: "#CC3054" },
+        { text: "Diaphragm", part: "diaphragm", color: "#E96E24" },
+      ],
+      flows: [
+        { curve: path(-1), color: 0x5fb8ff },
+        { curve: path(1), color: 0x5fb8ff },
+      ],
+      // one breath: in (40 %), out (60 %); a bigger tidal volume swells the lungs further
+      tick(t, inp) {
+        const per = 60 / (inp.rate || 16),
+          ph = (t % per) / per,
+          amp = Math.min(1.2, (inp.volume || 400) / 600),
+          nb =
+            ph < 0.4 ? 0.5 - 0.5 * Math.cos((ph / 0.4) * Math.PI) : 0.5 + 0.5 * Math.cos(((ph - 0.4) / 0.6) * Math.PI),
+          db = nb - b;
+        b = nb;
+        const k = 0.09 * amp * b;
+        swell.scale.set(1 + k, 1 + k * 1.15, 1 + k);
+        dome.position.y = -3.35 - 0.42 * amp * b;
+        dome.scale.set(1, 1 - 0.35 * amp * b, 1);
+        return { pulse: 0, speed: Math.min(3, Math.abs(db) * 60 * 2.2 + 0.05), dir: db >= 0 ? 1 : -1 };
+      },
+    };
+  },
+
+  // A cell through its 24-hour cycle (slider t, hours): it grows in G1, copies every chromosome
+  // in S (the copies fade in alongside), grows on in G2, then in M the chromosomes condense,
+  // line up on the spindle, are pulled apart and the cell pinches into two daughter cells.
+  cell(low) {
+    const root = new THREE.Group(),
+      body = new THREE.Group();
+    root.add(body);
+    const rnd = rng(11);
+    const glass = (color, opacity, extra = {}) =>
+      new THREE.MeshPhysicalMaterial({
+        color,
+        roughness: 0.15,
+        clearcoat: 1,
+        clearcoatRoughness: 0.1,
+        transparent: true,
+        opacity,
+        depthWrite: false,
+        sheen: 0.6,
+        sheenColor: new THREE.Color(0xffffff),
+        ...extra,
+      });
+    const membrane = new THREE.Mesh(new THREE.SphereGeometry(1.6, 96, 64), glass(0xf3b6c8, low ? 0.3 : 0.34));
+    membrane.renderOrder = 3; // see-through: no heavy shadow, the organelles cast their own
+    body.add(membrane);
+    const nucleus = new THREE.Mesh(new THREE.SphereGeometry(0.66, 64, 48), glass(0x8a4fb0, 0.38));
+    nucleus.renderOrder = 2;
+    body.add(nucleus);
+    const nucleolus = new THREE.Mesh(
+      new THREE.SphereGeometry(0.17, 24, 16),
+      new THREE.MeshPhysicalMaterial({ color: 0x4a1d5e, roughness: 0.4, clearcoat: 0.6, transparent: true }),
+    );
+    nucleolus.position.set(0.2, 0.15, 0.1);
+    body.add(nucleolus);
+    // cytoplasm: mitochondria (orange capsules) and small vesicles drifting slowly
+    const orgs = [];
+    const mito = new THREE.MeshPhysicalMaterial({ color: 0x2fa86a, roughness: 0.35, clearcoat: 0.8 });
+    const ves = new THREE.MeshPhysicalMaterial({ color: 0xf3a328, roughness: 0.3, clearcoat: 0.8 });
+    for (let i = 0; i < (low ? 10 : 22); i++) {
+      const isM = i % 2 === 0;
+      const m = new THREE.Mesh(
+        isM ? new THREE.CapsuleGeometry(0.06, 0.18, 6, 12) : new THREE.SphereGeometry(0.045 + rnd() * 0.03, 12, 10),
+        isM ? mito : ves,
+      );
+      const dir = V(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize(),
+        r = 0.85 + rnd() * 0.55;
+      m.userData = { home: dir.multiplyScalar(r), ph: rnd() * 6.3, spin: V(rnd(), rnd(), rnd()) };
+      m.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
+      body.add(m);
+      orgs.push(m);
+    }
+    // chromosomes: two pairs (magenta and amber), long and short
+    const kinds = [
+      { col: 0xcc3054, len: 0.42 },
+      { col: 0xcc3054, len: 0.26 },
+      { col: 0x7a2a8a, len: 0.42 },
+      { col: 0x7a2a8a, len: 0.26 },
+    ];
+    const chrom = kinds.map((k, i) => {
+      const mat = new THREE.MeshPhysicalMaterial({ color: k.col, roughness: 0.3, clearcoat: 0.9, transparent: true });
+      // loose chromatin thread (interphase) and its copy made in S
+      const pts = [];
+      let p = V((rnd() - 0.5) * 0.5, (rnd() - 0.5) * 0.5, (rnd() - 0.5) * 0.5);
+      for (let j = 0; j < 9; j++) {
+        pts.push(p.clone());
+        p = p.add(V(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(0.22));
+        if (p.length() > 0.5) p.multiplyScalar(0.5 / p.length());
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const thread = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.022, 6), mat);
+      const copy = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.022, 6), mat.clone());
+      copy.position.set(0.035, 0.03, 0.02);
+      body.add(thread, copy);
+      // condensed form (mitosis): two sister chromatids joined at the centromere, an X
+      const sis = [0, 1].map((s) => {
+        const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, k.len, 6, 12), mat.clone());
+        c.castShadow = true;
+        body.add(c);
+        return c;
+      });
+      return {
+        thread,
+        copy,
+        sis,
+        k,
+        start: V((rnd() - 0.5) * 0.7, (rnd() - 0.5) * 0.7, (rnd() - 0.5) * 0.4),
+        plateY: -0.45 + i * 0.3,
+      };
+    });
+    // spindle fibres from the two poles to each centromere
+    const fiberMat = new THREE.LineBasicMaterial({ color: 0x631654, transparent: true, opacity: 0 });
+    const fibers = chrom.flatMap(() =>
+      [0, 1].map(() => {
+        const g = new THREE.BufferGeometry().setFromPoints([V(0, 0, 0), V(0, 0, 0)]);
+        const l = new THREE.Line(g, fiberMat);
+        body.add(l);
+        return l;
+      }),
+    );
+    // the two daughter cells (shown as the parent pinches apart)
+    const daughters = [-1, 1].map((sx) => {
+      const g = new THREE.Group();
+      g.add(new THREE.Mesh(new THREE.SphereGeometry(1.15, 64, 48), glass(0xf3b6c8, 0)));
+      const n = new THREE.Mesh(new THREE.SphereGeometry(0.42, 40, 30), glass(0x8a4fb0, 0));
+      g.add(n);
+      g.userData.sx = sx;
+      body.add(g);
+      return g;
+    });
+    let shown = 4,
+      mt = 0;
+    const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+    const seg = (x, a, b) => ease((x - a) / (b - a));
+    const partPos = {};
+    return {
+      root,
+      fit: { y: 0, scale: 1.25, cam: 11 },
+      tilt: [0.15, 0, 0],
+      spin: 60,
+      parts: {
+        membrane: () => partPos.membrane,
+        nucleus: () => partPos.nucleus,
+        chromosome: () => partPos.chromosome,
+        spindle: () => partPos.spindle,
+        mitochondrion: () => partPos.mito,
+      },
+      labels: [
+        { text: "Cell membrane", part: "membrane", color: "#CC3054" },
+        { text: "Nucleus", part: "nucleus", color: "#631654" },
+        { text: "Chromosomes", part: "chromosome", color: "#CC3054" },
+        { text: "Spindle", part: "spindle", color: "#631654" },
+        { text: "Mitochondrion", part: "mitochondrion", color: "#2FA86A" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        const target = inp.time == null ? 4 : inp.time;
+        shown += (target - shown) * Math.min(1, (dt || 0.016) * 3);
+        const h = shown;
+        // growth through G1 and G2; S copies the DNA (11 → 19 h)
+        const grow = 0.86 + 0.14 * Math.min(1, h / 22);
+        const copied = Math.min(1, Math.max(0, (h - 11) / 8));
+        // mitosis plays on a 7-second loop while the slider is in M (23 h); at 24 h it rests divided
+        let m = 0;
+        if (h >= 22.5 && h < 23.5) {
+          mt = (mt + (dt || 0.016) / 7) % 1.15;
+          m = Math.min(1, mt);
+        } else if (h >= 23.5) m = 1;
+        else mt = 0;
+        const condense = seg(m, 0, 0.18),
+          align = seg(m, 0.15, 0.42),
+          apart = seg(m, 0.45, 0.72),
+          pinch = seg(m, 0.7, 0.95);
+        body.scale.setScalar(grow);
+        membrane.scale.set(1 + 0.35 * pinch, 1 - 0.12 * pinch, 1 - 0.12 * pinch);
+        membrane.material.opacity = (low ? 0.3 : 0.34) * (1 - pinch);
+        nucleus.material.opacity = 0.38 * (1 - condense);
+        nucleolus.material.opacity = 1 - condense;
+        nucleus.visible = nucleolus.visible = condense < 0.99;
+        daughters.forEach((d) => {
+          d.position.x = d.userData.sx * (0.35 + 0.65 * pinch);
+          d.children[0].material.opacity = 0.34 * pinch;
+          d.children[1].material.opacity = 0.38 * seg(m, 0.85, 1);
+        });
+        fiberMat.opacity = 0.55 * align * (1 - pinch);
+        chrom.forEach((c, i) => {
+          c.thread.material.opacity = 1 - condense;
+          c.copy.material.opacity = copied * (1 - condense);
+          c.thread.visible = c.copy.visible = condense < 0.99;
+          c.copy.visible = c.copy.visible && copied > 0.01;
+          const plate = V(0, c.plateY, 0.1);
+          const centre = c.start.clone().lerp(plate, align);
+          c.sis.forEach((s, j) => {
+            const sx = j ? 1 : -1;
+            // the two sisters cross as an X on the plate, are pulled to the poles, then loosen
+            // into the daughter nuclei
+            const loosen = seg(m, 0.85, 1);
+            s.visible = condense > 0.01 && loosen < 0.99;
+            s.material.opacity = condense * (1 - loosen);
+            s.position.copy(centre).add(V(sx * (0.04 + 1.0 * apart), 0, 0));
+            s.rotation.set(0, 0, Math.PI / 2 + sx * (0.55 - 0.35 * apart));
+            s.scale.setScalar((0.6 + 0.4 * condense) * 0.85);
+            const f = fibers[i * 2 + j];
+            const pole = V(sx * 1.45, 0, 0.1);
+            f.geometry.setFromPoints([pole, s.position]);
+            f.visible = s.visible;
+          });
+        });
+        orgs.forEach((o, k) => {
+          const u = o.userData;
+          const wob = Math.sin(t * 0.6 + u.ph) * 0.06;
+          o.position.copy(u.home).multiplyScalar(1 + wob);
+          o.position.x *= 1 + 0.3 * pinch;
+          o.rotation.x += 0.003 * u.spin.x;
+          o.rotation.y += 0.004 * u.spin.y;
+          if (k === 0) partPos.mito = o.position.clone().multiplyScalar(grow);
+        });
+        partPos.membrane = pinch < 0.5 ? V(0, 1.6, 0.4).multiplyScalar(grow) : V(-0.9, 1.2, 0.4).multiplyScalar(grow);
+        partPos.nucleus =
+          condense < 0.5
+            ? V(0.0, -0.45, 0.55).multiplyScalar(grow)
+            : m > 0.9
+              ? daughters[1].position
+                  .clone()
+                  .add(V(0, -0.35, 0.45))
+                  .multiplyScalar(grow)
+              : null;
+        partPos.chromosome =
+          m > 0.85
+            ? null
+            : copied > 0.05 || condense > 0.05
+              ? chrom[0].sis[0].position
+                  .clone()
+                  .add(V(0, 0.25, 0.1))
+                  .multiplyScalar(grow)
+              : V(-0.25, 0.3, 0.45).multiplyScalar(grow);
+        partPos.spindle = align > 0.5 && pinch < 0.5 ? V(1.1, 0.55, 0.1).multiplyScalar(grow) : null;
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
 };
 
 // ---------- the stage ----------
@@ -459,7 +863,7 @@ function mount(holder, spec, opts) {
     el.appendChild(dot);
     el.appendChild(document.createTextNode(l.name || l.text));
     tags.appendChild(el);
-    return { el, at: kit.parts[l.part] || V(...(l.at || [0, 0, 0])) };
+    return { el, part: l.part, at: kit.parts[l.part] || V(...(l.at || [0, 0, 0])) };
   });
   if (kit.ecg && spec.ecg !== false) {
     ecg = document.createElement("canvas");
@@ -502,6 +906,7 @@ function mount(holder, spec, opts) {
     // margin, above the ECG strip, left of the read-outs on wide stages, so nothing overlaps (§10).
     if (!box) {
       box = new THREE.Box3().setFromObject(pose);
+      floor.position.y = box.min.y - 0.04; // the shadow lies right under the object
     }
     const tan = Math.tan((cam.fov * Math.PI) / 360),
       bottomPx = ecg ? 64 + 14 + 10 : 12,
@@ -511,7 +916,10 @@ function mount(holder, spec, opts) {
       freeW = wide ? 0.62 : 0.94,
       bh = (box.max.y - box.min.y) * 1.04,
       bw = Math.max(box.max.x - box.min.x, box.max.z - box.min.z) * 1.04,
-      d = Math.max(bh / (2 * tan * freeH), bw / (2 * tan * cam.aspect * freeW)) + 0.6,
+      // the near face is closer than the centre, so pull back by the depth too (and 6 % for motion)
+      d =
+        Math.max((bh * 1.06) / (2 * tan * freeH), bw / (2 * tan * cam.aspect * freeW)) +
+        0.5 * Math.max(box.max.z, -box.min.z),
       viewH = 2 * tan * d,
       // world y at the middle of the free band, and the world x at 32 % of the width
       cy = (box.max.y + box.min.y) / 2,
@@ -526,7 +934,8 @@ function mount(holder, spec, opts) {
     }
   }
 
-  let lastBeat = null;
+  let lastBeat = null,
+    swayT = 0;
   let inputs = {},
     t = 0,
     shown = true,
@@ -537,7 +946,7 @@ function mount(holder, spec, opts) {
     size();
     if (!W) return;
     t += still ? 0 : dt;
-    const m = kit.tick(t, inputs) || { pulse: 0, speed: 1 };
+    const m = kit.tick(t, inputs, still ? 0 : dt) || { pulse: 0, speed: 1 };
     // a monitor beep as each R wave is written (the global mute silences it)
     if (ecg && !still) {
       const per = 60 / (inputs.rate || 72),
@@ -546,13 +955,17 @@ function mount(holder, spec, opts) {
       lastBeat = n;
     }
     if (!dragging) {
-      if (!still) yaw += dt * ((Math.PI * 2) / 40); // a slow, full turn every 40 s
+      // a slow, full turn every 40 s (or the kit's own pace); "sway" keeps the front in view
+      if (!still && kit.spin === "sway") {
+        swayT += dt;
+        yaw += (Math.sin(swayT * 0.3) * 0.45 - yaw) * Math.min(1, dt * 0.8);
+      } else if (!still) yaw += dt * ((Math.PI * 2) / (kit.spin || 40));
       pitch += (0 - pitch) * Math.min(1, dt * 1.5);
     }
     turn.rotation.set(pitch, yaw, 0);
     beads.forEach((b) => {
       const u = b.userData;
-      if (!still) u.t = (u.t + dt * (0.12 + 0.5 * m.pulse) * m.speed) % 1;
+      if (!still) u.t = (u.t + dt * (0.12 + 0.5 * m.pulse) * m.speed * (m.dir || 1) + 1) % 1;
       b.position.copy(u.f.curve.getPointAt(u.t));
       b.material.opacity = Math.min(1, Math.sin(u.t * Math.PI) * 2.2);
     });
@@ -563,7 +976,10 @@ function mount(holder, spec, opts) {
     const placed = [];
     labels
       .map((l) => {
-        tmp.copy(l.at);
+        // a part may move (a function) or be gone for now (null: its pill hides)
+        const at = typeof l.at === "function" ? l.at() : l.at;
+        if (!at) return { l, gone: true, facing: -1, x: -999, y: -999 };
+        tmp.copy(at);
         kit.root.localToWorld(tmp);
         toCam.copy(cam.position).sub(tmp);
         const facing = toCam.normalize().dot(tmp.clone().sub(turn.position).normalize());
@@ -573,6 +989,10 @@ function mount(holder, spec, opts) {
           l.h = l.el.offsetHeight;
         }
         return { l, facing, x: (tmp.x * 0.5 + 0.5) * W, y: (-tmp.y * 0.5 + 0.5) * H };
+      })
+      .filter((p) => {
+        if (p.gone) p.l.el.style.opacity = 0;
+        return !p.gone;
       })
       .sort((a, b) => a.y - b.y)
       .forEach((p) => {
