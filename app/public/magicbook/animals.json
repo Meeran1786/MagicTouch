@@ -1,0 +1,121 @@
+{
+  "id": "magicbook-animals",
+  "title": "MagicBook · Wild Animals",
+  "level": "prekg",
+  "subject": "nature",
+  "about": "AR sample like an animal picture book: each printed sketch animal is covered on the phone by a grass patch and the live 3D animal stands in it. Spots (x, y, r) are pixels of the printed page art (1600 × 1131).",
+  "targets": "/magicbook/animals-targets.mind",
+  "art": "animals-art.html",
+  "translations": "/activities/wildanimals3d/translations.json",
+  "w": 1600,
+  "h": 1131,
+  "pages": [
+    {
+      "id": "wild-1",
+      "title": "Wild Animals",
+      "spots": [
+        {
+          "id": "lion",
+          "word": "Lion",
+          "sfx": "lion",
+          "x": 300,
+          "y": 590,
+          "r": 215,
+          "cover": "grass",
+          "animal": {
+            "dir": "/activities/wildanimals3d/models/lion/",
+            "kind": "continuous",
+            "turn": 0.7
+          },
+          "facts": ["Lions live in family groups called prides", "A lion's roar can be heard about 8 km away"]
+        },
+        {
+          "id": "elephant",
+          "word": "Elephant",
+          "sfx": "elephant",
+          "x": 800,
+          "y": 590,
+          "r": 215,
+          "cover": "grass",
+          "animal": {
+            "dir": "/activities/wildanimals3d/models/elephant/",
+            "kind": "subclip",
+            "normal": "normal.jpg",
+            "idle": [190, 319, 30],
+            "turn": 0.7
+          },
+          "facts": ["Elephants are the biggest animals on land", "An elephant smells, drinks and lifts with its trunk"]
+        },
+        {
+          "id": "zebra",
+          "word": "Zebra",
+          "sfx": "zebra",
+          "x": 1300,
+          "y": 590,
+          "r": 215,
+          "cover": "grass",
+          "animal": {
+            "dir": "/activities/wildanimals3d/models/zebra/",
+            "kind": "meshWalk",
+            "walk": "walk.glb",
+            "turn": -0.7
+          },
+          "facts": ["No two zebras have the same stripes", "Zebras live together in herds"]
+        }
+      ]
+    },
+    {
+      "id": "wild-2",
+      "title": "More Wild Animals",
+      "spots": [
+        {
+          "id": "rhino",
+          "word": "Rhino",
+          "sfx": "rhino",
+          "x": 300,
+          "y": 590,
+          "r": 215,
+          "cover": "grass",
+          "animal": {
+            "dir": "/activities/wildanimals3d/models/rhino/",
+            "kind": "meshWalk",
+            "walk": "walk.glb",
+            "turn": 0.7
+          },
+          "facts": ["India's one-horned rhino lives in Assam", "A rhino's horn is made of keratin, like our nails"]
+        },
+        {
+          "id": "bear",
+          "word": "Bear",
+          "sfx": "bear",
+          "x": 800,
+          "y": 590,
+          "r": 215,
+          "cover": "grass",
+          "animal": {
+            "dir": "/activities/wildanimals3d/models/bear/",
+            "kind": "meshWalk",
+            "walk": "walk.glb",
+            "turn": 0.7
+          },
+          "facts": ["Bears have a very strong sense of smell", "Sloth bears live in India's forests"]
+        },
+        {
+          "id": "fox",
+          "word": "Fox",
+          "sfx": "fox",
+          "x": 1300,
+          "y": 590,
+          "r": 215,
+          "cover": "grass",
+          "animal": {
+            "dir": "/activities/wildanimals3d/models/fox/",
+            "kind": "continuous",
+            "turn": -0.7
+          },
+          "facts": ["A fox wraps its bushy tail round itself to keep warm", "Foxes often hunt at night"]
+        }
+      ]
+    }
+  ]
+}

@@ -25,15 +25,20 @@
     <section class="mb-start" id="start">
       <div class="mb-card st-card">
         <h1>MagicBook AR</h1>
-        <p>Point the camera at a MagicBook page.<br />The picture comes to life on the page.</p>
-        <button class="mb-go" id="go">Start camera</button>
+        <p>Pick your book, then point the camera at one of its pages.<br />The picture comes to life on the page.</p>
+        <div class="mb-books">
+          <button class="mb-go" data-book="animals" type="button">Wild Animals</button>
+          <button class="mb-go" data-book="space" type="button">Space</button>
+        </div>
         <p class="mb-note" id="note"></p>
       </div>
     </section>
     <div class="mb-hint" id="hint" hidden><span class="mb-scan"></span>Find a MagicBook page</div>
     <div class="mb-label" id="label" hidden>
-      <div class="mb-title" id="title"></div>
-      <ul id="facts"></ul>
+      <div class="mb-text">
+        <div class="mb-title" id="title"></div>
+        <ul id="facts" hidden></ul>
+      </div>
       <button class="mb-say" id="say">Tap to hear</button>
     </div>
     <script type="module" src="magicbook.js"></script>

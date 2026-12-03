@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MagicBook animal still</title>
+    <!-- Draws one 3D animal on a clear background (animal-still.html?a=lion), used by
+         tools/magicbook-targets.cjs for the printed sketch of each animal. -->
+    <script type="importmap">
+      { "imports": { "three": "/vendor/three/build/three.module.min.js" } }
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import * as THREE from "three";
+      import { loadAnimal } from "./animals.js";
+      const id = new URLSearchParams(location.search).get("a");
+      const book = await (await fetch("animals.json")).json();
+      const spot = book.pages.flatMap((p) => p.spots).find((s) => s.id === id);
+      const W = 800,
+        H = 800;
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setSize(W, H);
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      document.body.appendChild(renderer.domElement);
+      const scene = new THREE.Scene();
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x886644, 1.6));
+      const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+      sun.position.set(3, 6, 5);
+      scene.add(sun);
+      const a = await loadAnimal(spot.animal, 10);
+      a.root.rotation.y = spot.animal.turn ?? 0.6;
+      scene.add(a.root);
+      a.mixer.update(0.4);
+      const box = new THREE.Box3().setFromObject(a.root),
+        c = box.getCenter(new THREE.Vector3()),
+        s = box.getSize(new THREE.Vector3());
+      const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 500);
+      const d = (Math.max(s.x, s.y) / 2 / Math.tan((15 * Math.PI) / 180)) * 1.15;
+      cam.position.set(c.x, c.y + s.y * 0.15, c.z + d);
+      cam.lookAt(c);
+      renderer.render(scene, cam);
+      document.body.dataset.ready = "1";
+    </script>
+  </body>
+</html>
