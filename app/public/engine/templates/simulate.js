@@ -6,6 +6,8 @@
 //   d.display   [{id,label,unit,max,dp}]     with model "formula" and no picture: big read-outs with bars
 //   d.solution  {title, lines:["I = V ÷ R","I = {V} ÷ {R}","I = {V/R:2} A"]}   live worked solution
 //   d.predict   [{text, set:{V:6}, then:{V:12}, options:[…], answer:0, explain}]  predict, then watch it happen
+//   d.scene3d   {kind:"heart", bind:{rate:"HR"}, readouts:[{show,color}], model?:{src,credit}}
+//               realistic 3D stage (/shared/scene3d.js); the SVG picture becomes its Diagram view
 //   d.media     {type:"mp4"|"webm"|"lottie"|"rive", src, caption}  optional real-world clip under the picture;
 //               the simulation is complete without it (media.js falls back to code)
 // Models with a live Canvas stage (sim-live.js: "circuit") animate continuously and drive the read-outs
@@ -18,6 +20,7 @@ import { MTExpr } from "../js/expr.js";
 import { simReal } from "../js/sim-real.js";
 import { simLive } from "../js/sim-live.js";
 import { mountMedia } from "../js/media.js";
+import { Scene3D } from "/shared/scene3d.js";
 
 // Runs inside the engine page's header and instruction line (not full screen).
 export const meta = { fullscreen: false };
@@ -283,17 +286,18 @@ export default function simulate(area, d, ctx) {
   }
   // Look: "real" (lab bench, graph paper with a car, mango stall; sim-real.js) or the plain "diagram".
   // The school picks the default (stored as mtSimLook); the switch on the picture changes it here.
-  const REAL = simReal[d.model];
-  let look = REAL ? (localStorage.getItem("mtSimLook") === "diagram" ? "diagram" : "real") : "diagram";
+  const REAL = d.scene3d ? null : simReal[d.model];
+  const HAS3D = !!d.scene3d;
+  let look = REAL || HAS3D ? (localStorage.getItem("mtSimLook") === "diagram" ? "diagram" : "real") : "diagram";
   let lookBtn = null;
   const tools = document.createElement("div");
   tools.className = "st-toolbar";
   side.insertBefore(tools, goalEl);
-  if (REAL) {
+  if (REAL || HAS3D) {
     lookBtn = ME.toggle(
       tools,
       [
-        { id: "real", label: "Real" },
+        { id: "real", label: HAS3D ? "Real 3D" : "Real" },
         { id: "diagram", label: "Diagram" },
       ],
       look,
@@ -326,6 +330,20 @@ export default function simulate(area, d, ctx) {
       }
     });
   }
+  // realistic 3D stage over the picture; the SVG picture stays as the Diagram view
+  let s3d = null;
+  if (HAS3D) {
+    const h = document.createElement("div");
+    h.className = "st-stage-holder sim-3d";
+    left.insertBefore(h, pic);
+    s3d = Scene3D.mount(h, d.scene3d, {
+      base: ctx.base,
+      fill: function (text, v) {
+        return X.fill(text, v);
+      },
+    });
+    if (!s3d) h.remove();
+  }
   // live Canvas stage: the picture, read-outs and graph move together every frame
   let live = null;
   if (!simLive[d.model]) pic.classList.add("sim-svg");
@@ -347,8 +365,13 @@ export default function simulate(area, d, ctx) {
       if (phase === "goals") checkGoal(o);
       return;
     }
+    if (s3d) {
+      s3d.update(all());
+      s3d.show(look === "real");
+      pic.hidden = look === "real";
+    }
     paint(g);
-    pic.classList.toggle("sim-real", look === "real");
+    pic.classList.toggle("sim-real", look === "real" && !s3d);
     if (lookBtn) lookBtn.set(look);
     renderSolution();
     if (phase === "goals") checkGoal(o);
@@ -360,7 +383,7 @@ export default function simulate(area, d, ctx) {
     paintGoal = null;
   function drawSvg(v) {
     const o = calc(v);
-    pic.innerHTML = look === "real" ? REAL(v, o, paintGoal) : M.draw(v, o, paintGoal);
+    pic.innerHTML = look === "real" && REAL ? REAL(v, o, paintGoal) : M.draw(v, o, paintGoal);
     const sv = pic.querySelector("svg");
     if (sv) {
       sv.style.width = "100%";
@@ -606,6 +629,7 @@ export default function simulate(area, d, ctx) {
     clearTimeout(goalTimer);
     cancelAnimationFrame(anim);
     if (live) live.stop();
+    if (s3d) s3d.stop();
     if (tweenStop) tweenStop();
     if (media) media.stop();
     Object.keys(sliders).forEach(function (id) {
