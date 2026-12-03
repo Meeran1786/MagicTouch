@@ -100,6 +100,14 @@ let ctx = null,
 /** The one Web Audio context every part of the wall uses. */
 export function audioCtx() {
   if (!ctx) {
+    // iPhone/iPad (Safari 16.4+): play as media, so the voice is heard with the Ring/Silent
+    // switch on Silent (Web Audio otherwise follows the ringer) and while the camera is open
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== "playback")
+        navigator.audioSession.type = "playback";
+    } catch {
+      /* older browsers: keep the default session */
+    }
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     watchState();
   }
