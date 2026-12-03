@@ -360,7 +360,9 @@ async function start(id) {
   try {
     await mind.start();
   } catch {
-    $("note").textContent = "The camera was not allowed. Allow it in Chrome's settings and reload.";
+    $("note").textContent = /iPhone|iPad/.test(navigator.userAgent)
+      ? "The camera was not allowed. Turn it on in Settings › Safari › Camera, then reload."
+      : "The camera was not allowed. Allow it in Chrome's site settings, then reload.";
     return;
   }
   $("start").hidden = true;
