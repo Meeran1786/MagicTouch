@@ -100,12 +100,13 @@ let ctx = null,
 /** The one Web Audio context every part of the wall uses. */
 export function audioCtx() {
   if (!ctx) {
-    // iPhone/iPad: play through the speaker even when the ring/silent switch is on
-    // (Safari 16.4+; elsewhere navigator.audioSession is missing and nothing changes).
+    // iPhone/iPad (Safari 16.4+): play as media, so the voice is heard with the Ring/Silent
+    // switch on Silent (Web Audio otherwise follows the ringer) and while the camera is open
     try {
-      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      if (navigator.audioSession && navigator.audioSession.type !== "playback")
+        navigator.audioSession.type = "playback";
     } catch {
-      // an older browser refuses the setting; sound still plays with the switch off
+      /* older browsers: keep the default session */
     }
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     watchState();
@@ -219,12 +220,19 @@ function buffer(url, keep = VOICE_CACHE, after = null) {
     buffers.set(key, p);
     return p;
   }
-  p = fetch(url)
-    .then((r) => {
-      if (!r.ok) throw new Error(url + ": " + r.status);
-      return r.arrayBuffer();
+  const load = (u) =>
+    fetch(u)
+      .then((r) => {
+        if (!r.ok) throw new Error(u + ": " + r.status);
+        return r.arrayBuffer();
+      })
+      .then(decode);
+  // Safari before iOS 17 / macOS 14 cannot decode Ogg: every .ogg sound has an .mp3 twin beside it
+  p = load(url)
+    .catch((e) => {
+      if (!/\.ogg(\?|$)/.test(url)) throw e;
+      return load(url.replace(/\.ogg(\?|$)/, ".mp3$1"));
     })
-    .then(decode)
     .then((b) => (after ? after(b) : b));
   p.catch(() => buffers.delete(key));
   buffers.set(key, p);

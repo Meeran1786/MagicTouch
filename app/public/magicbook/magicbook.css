@@ -217,3 +217,14 @@ body {
     font-size: 21px;
   }
 }
+/* Face me | On the page: under the top bar, a big pen/finger target */
+.mb-view {
+  position: fixed;
+  top: calc(66px + env(safe-area-inset-top));
+  right: 12px;
+  z-index: 5;
+}
+.mb-view .st-toggle button {
+  min-height: 52px;
+  font-size: 17px;
+}

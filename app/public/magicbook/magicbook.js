@@ -16,6 +16,24 @@ const low = ME.lowSpec(),
 
 ME.soundButton($("tools"));
 
+// How an animal stands: "face" (default) turns it up toward the phone, so a page seen from straight
+// above (or a page on a screen, or a book turned round) still shows the animal's front, upright on
+// the phone; "page" stands it straight up out of the paper, as on a table seen from the side.
+let view = localStorage.getItem("mbView") === "page" ? "page" : "face";
+ME.toggle(
+  $("view"),
+  [
+    { id: "face", label: "Face me" },
+    { id: "page", label: "On the page" },
+  ],
+  view,
+  (id) => {
+    view = id;
+    localStorage.setItem("mbView", id);
+    MagicAudio.playSfx("toggle");
+  },
+);
+
 // The camera opens only on a secure page (https or localhost).
 if (!window.isSecureContext) {
   const https = `https://${location.hostname}:8443${location.pathname}`;
@@ -232,10 +250,18 @@ function buildSpot(b, q, i) {
   );
   hit.position.z = R * 0.9;
   hit.userData.spot = it;
-  spot.add(hit);
   it.hit = hit;
   it.model = new THREE.Group();
   spot.add(it.model);
+  if (grass) {
+    // the animal's own frame (y up, facing +z), turned each frame to face the phone (see the loop);
+    // its tap box turns with it
+    it.pose = new THREE.Group();
+    it.pose.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
+    it.model.add(it.pose);
+    hit.position.set(0, R * 0.75, 0);
+    it.pose.add(hit);
+  } else spot.add(hit);
   if (grass) {
     TUFT = TUFT || tuftTexture();
     const n = low ? 5 : 10;
@@ -260,11 +286,10 @@ function buildSpot(b, q, i) {
     }
     it.lift = 0.003;
     it.ready = loadAnimal(q.animal, R * 1.55).then((a) => {
-      a.root.rotation.y = q.animal.turn ?? 0.6; // a three-quarter view, like the printed sketch
-      const stand = new THREE.Group();
-      stand.rotation.x = Math.PI / 2; // the animals are y-up; the page's "up" is +z
-      stand.add(a.root);
-      it.model.add(stand);
+      it.turn = q.animal.turn ?? 0.6; // a three-quarter view, like the printed sketch
+      a.root.rotation.y = it.turn;
+      it.spin = a.root; // a sideways drag turns it round
+      it.pose.add(a.root);
       it.S = { update: (dt) => a.mixer.update(dt) };
     });
   } else {
@@ -382,10 +407,27 @@ async function start(id) {
     const s = picked || (shown && shown.spots.length === 1 && shown.spots[0]);
     if (s) say(s);
   });
+  // drag sideways to turn the animals round (a short tap still picks one)
+  let drag = null,
+    dragged = false,
+    yaw = 0;
+  $("ar").addEventListener("pointerdown", (e) => {
+    drag = { x: e.clientX, yaw };
+    dragged = false;
+  });
+  $("ar").addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 12) dragged = true;
+    if (dragged) yaw = drag.yaw + (dx / Math.max(320, innerWidth)) * Math.PI * 2;
+  });
+  window.addEventListener("pointerup", () => (drag = null));
+  window.addEventListener("pointercancel", () => (drag = null));
+
   // tap an animal (or a planet) on the page
   const ray = new THREE.Raycaster();
   $("ar").addEventListener("click", (e) => {
-    if (!shown) return;
+    if (!shown || dragged) return;
     const r = $("ar").getBoundingClientRect();
     ray.setFromCamera(
       new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1),
@@ -410,6 +452,38 @@ async function start(id) {
     pQuat = new THREE.Quaternion(),
     pScl = new THREE.Vector3();
   let time = 0;
+  // turning each animal to face the phone (all in the page's own frame: x right, y up, z out)
+  const Z = new THREE.Vector3(0, 0, 1),
+    inv = new THREE.Matrix4(),
+    toCam = new THREE.Vector3(),
+    camUp = new THREE.Vector3(),
+    up = new THREE.Vector3(),
+    fwd = new THREE.Vector3(),
+    side = new THREE.Vector3(),
+    basis = new THREE.Matrix4(),
+    want = new THREE.Quaternion();
+  function facePose(s, root, k) {
+    // where the phone is, seen from this spot on the page
+    inv.copy(root.matrix).invert();
+    toCam.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(inv).sub(s.spot.position).normalize();
+    // which way is "up" on the phone's screen, laid into the page
+    camUp.set(0, 1, 0).applyQuaternion(camera.quaternion).transformDirection(inv);
+    // nearly square-on (under about 25°): stand up the screen; slanting (over about 55°): stand on the paper
+    const tilt = Math.acos(Math.min(1, Math.abs(toCam.z))),
+      w = view === "face" ? THREE.MathUtils.smoothstep(55 - (tilt * 180) / Math.PI, 0, 30) : 0;
+    up.copy(camUp).addScaledVector(toCam, -camUp.dot(toCam)).normalize();
+    up.multiplyScalar(w)
+      .addScaledVector(Z, 1 - w)
+      .normalize();
+    // its front toward the phone, kept level with its own "up"
+    fwd.copy(toCam).addScaledVector(up, -toCam.dot(up));
+    if (view !== "face" || fwd.lengthSq() < 1e-4) fwd.set(0, -1, 0).addScaledVector(up, up.y);
+    fwd.normalize();
+    side.crossVectors(up, fwd);
+    basis.makeBasis(side, up, fwd);
+    want.setFromRotationMatrix(basis);
+    s.pose.quaternion.slerp(want, k);
+  }
 
   // one render loop; it stops while the page is hidden (ME.loop)
   ME.loop($("ar"), (dt) => {
@@ -457,7 +531,13 @@ async function start(id) {
         s.tap = Math.min(9, s.tap + dt);
         const sq = calm || s.tap > 0.6 ? 0 : Math.sin(s.tap * Math.PI * 3.3) * Math.exp(-6 * s.tap) * 0.18;
         const g = ready ? Math.max(0.01, ease(r) * springy(r) * closing) : 0.01;
-        s.model.scale.set(g * (1 - sq * 0.5), g * (1 - sq * 0.5), g * (1 + sq));
+        if (s.pose) {
+          // squash and stretch along the animal's own "up"
+          s.model.scale.setScalar(g);
+          s.pose.scale.set(1 - sq * 0.5, 1 + sq, 1 - sq * 0.5);
+          facePose(s, root, 1 - Math.exp(-dt * 6));
+          if (s.spin) s.spin.rotation.y = s.turn + yaw;
+        } else s.model.scale.set(g * (1 - sq * 0.5), g * (1 - sq * 0.5), g * (1 + sq));
         const bob = calm || s.q.cover === "grass" ? 0 : Math.sin(time * 1.6 + k) * s.R * 0.04;
         s.model.position.z = s.lift * ease(r) + bob;
         s.shadow.material.opacity = 0.8 * ease(r) * closing;
