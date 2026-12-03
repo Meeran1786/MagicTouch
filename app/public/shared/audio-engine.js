@@ -100,6 +100,13 @@ let ctx = null,
 /** The one Web Audio context every part of the wall uses. */
 export function audioCtx() {
   if (!ctx) {
+    // iPhone/iPad: play through the speaker even when the ring/silent switch is on
+    // (Safari 16.4+; elsewhere navigator.audioSession is missing and nothing changes).
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+    } catch {
+      // an older browser refuses the setting; sound still plays with the switch off
+    }
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     watchState();
   }
