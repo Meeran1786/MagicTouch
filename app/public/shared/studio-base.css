@@ -1979,3 +1979,110 @@ html.st-low .jr-pick {
     font-size: 20px;
   }
 }
+
+/* ---------- realistic 3D stage (/shared/scene3d.js, added 2026-12-03) ---------- */
+.s3d {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  background: radial-gradient(120% 90% at 50% 40%, #ffffff 0%, #f6eef3 55%, #e9dbe4 100%);
+  box-shadow: var(--mt-shadow, 0 18px 40px rgba(61, 14, 55, 0.16));
+}
+.s3d[hidden],
+.sim-pic[hidden] {
+  display: none !important;
+}
+.s3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.s3d-tags {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.s3d-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font:
+    700 20px Carlito,
+    Calibri,
+    "Noto Sans Devanagari",
+    "Noto Sans Telugu",
+    "Noto Nastaliq Urdu",
+    sans-serif;
+  color: #3d0e37;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 5px 13px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(61, 14, 55, 0.16);
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+.s3d-tag i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.s3d-hint {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  font:
+    700 18px Carlito,
+    Calibri,
+    sans-serif;
+  color: #631654;
+  background: #fff;
+  padding: 6px 14px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(61, 14, 55, 0.1);
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.s3d-hint.s3d-gone {
+  opacity: 0;
+}
+.s3d-reads {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+.s3d-read {
+  font:
+    700 28px Carlito,
+    Calibri,
+    "Noto Sans Devanagari",
+    "Noto Sans Telugu",
+    "Noto Nastaliq Urdu",
+    sans-serif;
+  color: #631654;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4px 14px;
+  border-radius: 12px;
+}
+.s3d-ecg {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  height: 64px;
+  width: calc(100% - 36px);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 14px;
+  pointer-events: none;
+}
