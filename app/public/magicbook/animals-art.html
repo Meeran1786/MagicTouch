@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MagicBook animals page art</title>
+    <!-- Draws one printable MagicBook · Wild Animals page (animals-art.html?p=0): each animal is a
+         quiet pencil-and-sepia sketch on a grass patch; on the phone the patch is covered and the
+         animal comes to life in colour. tools/magicbook-targets.cjs saves it as pages/animals-N.png. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1600px;
+        height: 1131px;
+        overflow: hidden;
+      }
+      #pg {
+        position: relative;
+        width: 1600px;
+        height: 1131px;
+        background: radial-gradient(circle at 50% 40%, #fffdf6, #fbefd6 75%);
+        font-family: Calibri, Carlito, sans-serif;
+        overflow: hidden;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+      }
+      .frame {
+        position: absolute;
+        inset: 26px;
+        border: 10px solid #2fa86a;
+        border-radius: 34px;
+      }
+      .brand {
+        position: absolute;
+        right: 90px;
+        top: 66px;
+        font:
+          700 38px Cambria,
+          Caladea,
+          serif;
+        color: #631654;
+      }
+      .brand b {
+        color: #e96e24;
+      }
+      h1 {
+        position: absolute;
+        left: 90px;
+        top: 52px;
+        margin: 0;
+        font:
+          700 84px Cambria,
+          Caladea,
+          serif;
+        color: #631654;
+      }
+      .spot {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow:
+          0 0 0 10px #fff,
+          0 0 0 18px #f3a328;
+      }
+      .spot img {
+        position: absolute;
+        left: 6%;
+        top: 2%;
+        width: 88%;
+        filter: grayscale(1) sepia(0.55) contrast(1.35) brightness(1.05);
+        mix-blend-mode: multiply;
+      }
+      .name {
+        position: absolute;
+        width: 420px;
+        text-align: center;
+        font:
+          700 54px Cambria,
+          Caladea,
+          serif;
+        color: #3d0e37;
+      }
+      .scan {
+        position: absolute;
+        left: 50%;
+        bottom: 62px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: #631654;
+        color: #fff;
+        border-radius: 26px;
+        padding: 16px 30px;
+        font:
+          700 34px Calibri,
+          Carlito,
+          sans-serif;
+        white-space: nowrap;
+      }
+      .scan svg {
+        width: 56px;
+        height: 56px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="pg">
+      <canvas id="bg" width="1600" height="1131"></canvas>
+      <div class="frame"></div>
+      <h1 id="t"></h1>
+      <div class="brand">Magic<b>Book</b></div>
+      <div class="scan">
+        <svg viewBox="0 0 70 70">
+          <rect x="16" y="4" width="38" height="62" rx="8" fill="#fbd064" />
+          <rect x="21" y="12" width="28" height="42" rx="3" fill="#fff" />
+        </svg>
+        Point your phone here and the animals come alive
+      </div>
+    </div>
+    <script type="module">
+      const book = await (await fetch("animals.json")).json();
+      const i = +(new URLSearchParams(location.search).get("p") || 0),
+        p = book.pages[i];
+      document.getElementById("t").textContent = p.title;
+      const g = document.getElementById("bg").getContext("2d");
+      let s = 777 + i * 1931;
+      const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      // leaves and flowers round the page (also give the camera plenty of detail to lock on to)
+      const inSpot = (x, y) => p.spots.some((q) => Math.hypot(x - q.x, y - q.y) < q.r + 40);
+      for (let k = 0; k < 340; k++) {
+        const x = rnd() * 1600,
+          y = 150 + rnd() * 900;
+        if (inSpot(x, y) || (y > 820 && y < 900)) continue;
+        const kind = k % 5;
+        g.save();
+        g.translate(x, y);
+        g.rotate(rnd() * 6.28);
+        if (kind < 3) {
+          g.fillStyle = ["#2fa86a", "#7cc576", "#1f7d4d"][kind];
+          g.beginPath();
+          g.ellipse(0, 0, 6 + rnd() * 10, 3 + rnd() * 4, 0, 0, 7);
+          g.fill();
+        } else {
+          g.fillStyle = kind === 3 ? "#f3a328" : "#cc3054";
+          for (let q = 0; q < 5; q++) {
+            g.rotate(1.2566);
+            g.beginPath();
+            g.ellipse(7, 0, 6, 3.5, 0, 0, 7);
+            g.fill();
+          }
+          g.fillStyle = "#fff";
+          g.beginPath();
+          g.arc(0, 0, 3.5, 0, 7);
+          g.fill();
+        }
+        g.restore();
+      }
+      const pg = document.getElementById("pg");
+      let left = p.spots.length;
+      for (const q of p.spots) {
+        const d = document.createElement("div");
+        d.className = "spot";
+        Object.assign(d.style, {
+          left: q.x - q.r + "px",
+          top: q.y - q.r + "px",
+          width: q.r * 2 + "px",
+          height: q.r * 2 + "px",
+          background: "radial-gradient(circle at 50% 35%, #fbfff2, #e4f2d2 60%, #b9dc9c)",
+        });
+        const im = new Image();
+        im.onload = () => --left || (document.body.dataset.ready = "1");
+        im.src = "art/" + q.id + ".png";
+        d.appendChild(im);
+        pg.appendChild(d);
+        const n = document.createElement("div");
+        n.className = "name";
+        n.textContent = q.word;
+        Object.assign(n.style, { left: q.x - 210 + "px", top: q.y + q.r + 26 + "px" });
+        pg.appendChild(n);
+      }
+    </script>
+  </body>
+</html>

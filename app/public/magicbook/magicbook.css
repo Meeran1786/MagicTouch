@@ -180,8 +180,20 @@ body {
   font-size: 16px;
   line-height: 1.35;
 }
-.mb-title {
+.mb-text {
   flex: 1;
+  min-width: 0;
+}
+.mb-books {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+.mb-say:disabled {
+  background: #f7f1f5;
+  color: #631654;
+  box-shadow: none;
 }
 .mb-say {
   min-width: 150px;
