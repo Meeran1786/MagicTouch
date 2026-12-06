@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3D0E37" />
+    <title>Classes and students · MagicTeacher · MagicTouch</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="teacher.css" />
+    <link rel="stylesheet" href="paper.css" />
+    <link rel="stylesheet" href="classes.css" />
+  </head>
+  <body class="tc pp cl">
+    <header class="tc-bar">
+      <a class="brand" href="/teacher/">MagicTeacher</a>
+      <span class="tc-title">Classes and students</span>
+      <span class="tc-wall" id="clWall"></span>
+      <span class="sp"></span>
+      <a class="link-btn" href="/teacher/">Lesson plans</a>
+      <a class="link-btn" href="/teacher/paper.html">Question papers</a>
+    </header>
+
+    <main class="pp-main" id="clMain">
+      <p id="clSignin" class="tc-empty hidden">
+        Sign in on the <a href="/teacher/">MagicTeacher page</a> with your classroom wall's login, or the school's
+        login, then come back here.
+      </p>
+
+      <div id="clBody" class="hidden">
+        <div class="pp-list-head">
+          <div>
+            <h1>Classes and students</h1>
+            <p class="pp-sub">
+              Make your class list for MagicTutor practice and the parent page. A student's practice is kept only after
+              a parent agrees.
+            </p>
+          </div>
+        </div>
+
+        <div class="cl-layout">
+          <aside class="cl-side" aria-labelledby="clSecTitle">
+            <h2 id="clSecTitle">Sections</h2>
+            <ul class="cl-sections" id="clSections"></ul>
+            <p class="tc-empty cl-none hidden" id="clNoSections">No sections yet. Add your first one below.</p>
+
+            <form class="pp-card cl-secform" id="clSecForm" autocomplete="off">
+              <h3 id="clSecFormTitle">Add a section</h3>
+              <label>Section name<input id="clSecName" type="text" maxlength="24" placeholder="10-A" /></label>
+              <label>Board<select id="clSecBoard"></select></label>
+              <label>Class<select id="clSecLevel"></select></label>
+              <label id="clSecWallWrap" class="hidden">Classroom wall<select id="clSecWall"></select></label>
+              <div class="tc-actions">
+                <button type="submit" class="btn btn-primary" id="clSecSave">Add section</button>
+                <button type="button" class="btn btn-line hidden" id="clSecCancel">Cancel</button>
+              </div>
+              <p class="cl-msg" id="clSecMsg" role="status" aria-live="polite"></p>
+            </form>
+          </aside>
+
+          <section class="cl-detail" id="clDetail" aria-live="polite">
+            <p class="tc-empty" id="clPick">Choose a section to see its students.</p>
+
+            <div id="clSection" class="hidden">
+              <div class="pp-card cl-head">
+                <div>
+                  <h2 id="clSecHead"></h2>
+                  <p class="pp-sub" id="clSecSub"></p>
+                </div>
+                <div class="cl-code">
+                  <span class="cl-code-label">Class code</span>
+                  <strong id="clCode"></strong>
+                  <button type="button" class="btn btn-line cl-small" id="clNewCode">New code</button>
+                </div>
+                <div class="cl-head-actions">
+                  <button type="button" class="btn btn-line" id="clEditSec">Edit section</button>
+                  <button type="button" class="btn btn-line hidden" id="clDelSec">Remove section</button>
+                </div>
+              </div>
+
+              <div class="cl-counts" id="clCounts"></div>
+
+              <div class="pp-card cl-add">
+                <h3>Add students</h3>
+                <form class="cl-one" id="clOneForm" autocomplete="off">
+                  <label>Roll no.<input id="clRoll" type="text" maxlength="12" inputmode="numeric" /></label>
+                  <label class="cl-grow">Name<input id="clName" type="text" maxlength="60" /></label>
+                  <button type="submit" class="btn btn-primary" id="clOneSave">Add</button>
+                </form>
+                <details class="cl-paste" id="clPaste">
+                  <summary>Paste a whole class list</summary>
+                  <p class="pp-help">
+                    One student a line: roll number and name, for example <code>12, Aarav Sharma</code>. You can copy
+                    two columns straight from a spreadsheet.
+                  </p>
+                  <textarea id="clPasteText" rows="8"></textarea>
+                  <p class="pp-help" id="clPasteInfo"></p>
+                  <button type="button" class="btn btn-primary" id="clPasteSave" disabled>Add these students</button>
+                </details>
+                <p class="cl-msg" id="clAddMsg" role="status" aria-live="polite"></p>
+              </div>
+
+              <div class="cl-tools">
+                <label class="cl-check"><input type="checkbox" id="clAll" /> Select all</label>
+                <button type="button" class="btn btn-line" id="clSelPending">Select those without an answer</button>
+                <span class="sp"></span>
+                <button type="button" class="btn btn-primary" id="clLetters" disabled>Print parent letters</button>
+              </div>
+              <table class="pp-table cl-table">
+                <thead>
+                  <tr>
+                    <th class="cl-c-sel"><span class="sr-only">Select</span></th>
+                    <th class="cl-c-roll">Roll</th>
+                    <th>Name</th>
+                    <th>Parent consent</th>
+                    <th class="cl-c-act"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="clRows"></tbody>
+              </table>
+              <p class="tc-empty hidden" id="clNoStudents">No students yet. Add them above.</p>
+            </div>
+          </section>
+        </div>
+        <p class="tc-note">
+          Class lists are kept on the school's MagicTouch server. When the school turns on online features, they are
+          copied to the MagicTouch cloud so students can practise at home and parents can see progress.
+        </p>
+      </div>
+    </main>
+
+    <dialog class="cl-dialog" id="clConsent" aria-labelledby="clConsentTitle">
+      <form method="dialog" id="clConsentForm" autocomplete="off">
+        <h2 id="clConsentTitle">Parent consent</h2>
+        <p class="pp-sub" id="clConsentWho"></p>
+        <fieldset class="cl-status" id="clConsentStatus">
+          <legend>The parent's answer</legend>
+        </fieldset>
+        <div class="pp-grid cl-parent">
+          <label>Parent's name<input id="clBy" type="text" maxlength="60" /></label>
+          <label>Relation<select id="clRelation"></select></label>
+          <label>How they answered<select id="clMethod"></select></label>
+        </div>
+        <label class="cl-note">Note (optional)<input id="clNote" type="text" maxlength="200" /></label>
+        <p class="cl-msg" id="clConsentMsg" role="status" aria-live="polite"></p>
+        <div class="tc-actions">
+          <button type="submit" class="btn btn-primary" id="clConsentSave" value="save">Save answer</button>
+          <button type="submit" class="btn btn-line" value="cancel" formnovalidate>Close</button>
+        </div>
+        <h3 class="cl-hist-title">History</h3>
+        <ol class="cl-hist" id="clHistory"></ol>
+      </form>
+    </dialog>
+
+    <div id="clPrint" class="cl-print" aria-hidden="true"></div>
+
+    <script type="module" src="classes.js"></script>
+  </body>
+</html>
