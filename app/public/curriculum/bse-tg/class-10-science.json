@@ -4,8 +4,155 @@
   "subject": "science",
   "subjectName": "Physical Science",
   "status": "draft",
-  "note": "Written by the MagicTouch team. Chapter and topic names follow the BSE-TG Class 10 Physical Science syllabus; check them against the current textbook before approval.",
+  "note": "Written by the MagicTouch team. Chapter names follow the Telangana SSC Class 10 Physical Science syllabus (2026-27 textbooks); check them against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
   "chapters": [
+    {
+      "id": "reflection-of-light-at-curved-surfaces",
+      "title": "Reflection of Light at Curved Surfaces",
+      "topics": [
+        {
+          "id": "spherical-mirrors",
+          "title": "Reflection of light at spherical mirrors",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Name the parts of a spherical mirror: pole, centre of curvature, focus, principal axis.",
+              "Draw ray diagrams for concave and convex mirrors.",
+              "Describe the image for each object position.",
+              "Use the mirror formula 1/f = 1/u + 1/v and magnification with the sign convention."
+            ],
+            "prerequisites": ["Laws of reflection.", "Plane mirror images."],
+            "keywords": [
+              {
+                "term": "Concave mirror",
+                "meaning": "A mirror curved inwards like the inside of a spoon; it converges light."
+              },
+              {
+                "term": "Convex mirror",
+                "meaning": "A mirror curved outwards; it diverges light and always gives a small upright image."
+              },
+              {
+                "term": "Focal length",
+                "meaning": "The distance from the pole to the focus, f = R/2."
+              },
+              {
+                "term": "Magnification",
+                "meaning": "m = h′/h = −v/u, the image height over the object height."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Spoon faces",
+                "steps": ["Students look into both sides of a shiny steel spoon."],
+                "ask": ["Why is your face upside down on one side and upright on the other?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Find the focus",
+                "steps": [
+                  "Hold a concave mirror facing a far window and move a paper screen until a sharp image of the window forms.",
+                  "Open the light activity on the wall and move the object; watch the image size and position change."
+                ],
+                "ask": ["Where is the image when the object is very far away?"],
+                "materials": ["Concave mirror", "White card", "Metre scale"],
+                "activity": {
+                  "id": "p10-science-light",
+                  "step": "Mirrors & lenses"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Rays for diagrams: parallel to the axis reflects through F; through F reflects parallel; through C reflects back on itself; at P reflects symmetrically.",
+                  "Concave mirror: object beyond C gives a real, inverted, small image between F and C; at F the image is at infinity; between F and P the image is virtual, upright and enlarged.",
+                  "Convex mirror: the image is always virtual, upright and smaller, behind the mirror; used as rear-view mirrors.",
+                  "Mirror formula 1/f = 1/v + 1/u; distances measured from the pole, along the incident light positive in the New Cartesian convention used in class (follow the textbook's sign rule)."
+                ],
+                "ask": ["Why do vehicles use convex mirrors as rear-view mirrors?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Shaving or dentist mirror",
+                "steps": [
+                  "A dentist holds a concave mirror close to a tooth. Use a ray diagram to explain why the tooth looks bigger."
+                ],
+                "ask": ["Where must the tooth be relative to F?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State one use each of concave and convex mirrors."
+                ]
+              }
+            ],
+            "recap": "Spherical mirrors are parts of a sphere. A concave mirror converges light and forms real or virtual images depending on where the object is; a convex mirror always forms a small, upright, virtual image. Standard rays give the image in a diagram, and the mirror formula with magnification gives it by calculation.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The focal length of a mirror with radius of curvature 20 cm is",
+                  "options": ["40 cm", "10 cm", "20 cm", "5 cm"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A rear-view mirror in a vehicle is",
+                  "options": ["plane", "concave", "convex", "cylindrical"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "An object at the focus of a concave mirror gives an image",
+                  "options": ["at C", "at infinity", "at F", "behind the mirror"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The image in a convex mirror is always",
+                  "options": [
+                    "real and inverted",
+                    "virtual and enlarged",
+                    "virtual and diminished",
+                    "real and enlarged"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "An object is 30 cm from a concave mirror of focal length 15 cm. The image distance is",
+                  "options": ["15 cm", "30 cm", "60 cm", "10 cm"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Define the principal focus of a concave mirror.",
+                  "answer": "The point on the principal axis where rays parallel to the axis meet after reflection."
+                },
+                {
+                  "q": "Why is a concave mirror used in torches?",
+                  "answer": "A bulb at its focus sends out a strong parallel beam."
+                },
+                {
+                  "q": "What does a negative magnification mean?",
+                  "answer": "The image is inverted (and real for a mirror)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
     {
       "id": "chemical-equations",
       "title": "Chemical equations",
@@ -402,7 +549,1419 @@
           }
         }
       ]
+    },
+    {
+      "id": "acids-bases-and-salts",
+      "title": "Acids, Bases and Salts",
+      "topics": [
+        {
+          "id": "acids-bases-indicators-and-ph",
+          "title": "Acids, bases, indicators and the pH scale",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Identify acids and bases with indicators.",
+              "Write reactions of acids and bases with metals, carbonates and each other.",
+              "Explain why acids conduct electricity (H⁺ ions in water).",
+              "Use the pH scale and describe uses of common salts."
+            ],
+            "prerequisites": ["Elements, compounds and chemical equations."],
+            "keywords": [
+              {
+                "term": "Acid",
+                "meaning": "A substance that gives H⁺ (H₃O⁺) ions in water; sour, turns blue litmus red."
+              },
+              {
+                "term": "Base",
+                "meaning": "A substance that gives OH⁻ ions in water; bitter, soapy, turns red litmus blue."
+              },
+              {
+                "term": "Neutralisation",
+                "meaning": "Acid + base → salt + water."
+              },
+              {
+                "term": "pH",
+                "meaning": "A scale from 0 to 14 for hydrogen ion concentration; 7 is neutral."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Kitchen chemistry",
+                "steps": ["Lemon juice, baking soda, soap water, vinegar and turmeric are on the table."],
+                "ask": ["How can turmeric tell us which is which?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Indicator test",
+                "steps": [
+                  "Groups test lemon juice, vinegar, soap water, lime water and sugar water with litmus, turmeric and phenolphthalein.",
+                  "Open the acids and bases activity on the wall and move samples onto the pH scale."
+                ],
+                "ask": ["Which samples turned turmeric red?"],
+                "materials": ["Litmus", "Turmeric paper", "Phenolphthalein", "Test tubes"],
+                "activity": {
+                  "id": "p10-science-acids-bases",
+                  "step": "Indicators"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Acid + metal → salt + hydrogen (pop test); acid + carbonate/hydrogen carbonate → salt + water + CO₂ (lime water turns milky).",
+                  "Acid + base → salt + water; metal oxides are basic, non-metal oxides are acidic.",
+                  "Acids give H⁺ only in water, so dry HCl gas does not turn dry litmus red; strong acids ionise fully; dilute acids by adding acid to water, never water to acid.",
+                  "pH < 7 acidic, 7 neutral, > 7 basic; our body works in pH 7.0–7.8; tooth decay starts below pH 5.5. Salts: NaCl, NaOH (chlor-alkali), bleaching powder, baking soda, washing soda, plaster of Paris."
+                ],
+                "ask": ["Why should acid be added to water and not water to acid?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Everyday pH",
+                "steps": [
+                  "An ant sting, acid indigestion and acidic soil are three problems. Suggest a remedy for each and write the reaction type."
+                ],
+                "ask": ["Which salt is used for each?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the reaction of zinc with dilute sulphuric acid."
+                ]
+              }
+            ],
+            "recap": "Acids give H⁺ ions in water and bases give OH⁻ ions; indicators and the pH scale tell them apart. Acids react with metals to give hydrogen and with carbonates to give CO₂, and acids and bases neutralise each other to give salt and water. pH matters in our body, teeth and soil, and salts like baking soda and plaster of Paris have many uses.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "An acid turns blue litmus",
+                  "options": ["red", "green", "blue", "yellow"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A solution with pH 7 is",
+                  "options": ["acidic", "basic", "neutral", "strongly acidic"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Acid + metal carbonate gives salt, water and",
+                  "options": ["hydrogen", "oxygen", "carbon dioxide", "chlorine"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "The chemical formula of baking soda is",
+                  "options": ["Na₂CO₃", "NaHCO₃", "NaCl", "CaCO₃"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Tooth decay starts when the pH of the mouth falls below",
+                  "options": ["7.0", "8.5", "5.5", "3.0"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why does dry HCl gas not change dry blue litmus?",
+                  "answer": "Without water HCl does not form H⁺ ions, so it shows no acidic behaviour."
+                },
+                {
+                  "q": "What is the formula of plaster of Paris and how does it set?",
+                  "answer": "CaSO₄·½H₂O; it takes up water and becomes hard gypsum, CaSO₄·2H₂O."
+                },
+                {
+                  "q": "Name the gas given off when an acid reacts with a metal and its test.",
+                  "answer": "Hydrogen; it burns with a pop sound."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "refraction-of-light-at-curved-surfaces",
+      "title": "Refraction of Light at Curved Surfaces",
+      "topics": [
+        {
+          "id": "lenses-and-images",
+          "title": "Refraction at curved surfaces and lenses",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe refraction at a curved surface.",
+              "Identify convex and concave lenses and their foci.",
+              "Draw ray diagrams and describe images for lenses.",
+              "Use the lens formula, magnification and lens maker's idea of focal length."
+            ],
+            "prerequisites": ["Refraction at plane surfaces and refractive index.", "Spherical mirrors."],
+            "keywords": [
+              {
+                "term": "Convex lens",
+                "meaning": "A lens thicker at the middle; it converges light."
+              },
+              {
+                "term": "Concave lens",
+                "meaning": "A lens thinner at the middle; it diverges light."
+              },
+              {
+                "term": "Power of a lens",
+                "meaning": "P = 1/f with f in metres; unit dioptre (D)."
+              },
+              {
+                "term": "Optical centre",
+                "meaning": "The central point of a lens through which light passes undeviated."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Water drop magnifier",
+                "steps": ["A drop of water on a plastic sheet is held over newsprint."],
+                "ask": ["Why do the letters look larger?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Lens images",
+                "steps": [
+                  "Groups focus a distant window onto a screen with a convex lens and measure the focal length.",
+                  "Open the light activity on the wall and move the object along the axis of a lens; note image position and size."
+                ],
+                "ask": ["Where must the object be for a magnified upright image?"],
+                "materials": ["Convex lens", "Concave lens", "Screen", "Metre scale"],
+                "activity": {
+                  "id": "p10-science-light",
+                  "step": "Lens formula"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Light bends at a curved surface; the amount depends on the refractive indices and the curvature (n₂/v − n₁/u = (n₂ − n₁)/R).",
+                  "Convex lens: object beyond 2F gives a real, inverted, small image between F and 2F; between F and O it gives a virtual, upright, magnified image (magnifying glass). Concave lens: always virtual, upright and small.",
+                  "Lens formula 1/f = 1/v − 1/u; magnification m = v/u; power P = 1/f (m).",
+                  "Lens maker's formula: 1/f = (n − 1)(1/R₁ − 1/R₂); a lens in a denser liquid can even act the opposite way."
+                ],
+                "ask": [
+                  "Why does a convex lens behave like a diverging lens when placed in a liquid denser than glass?"
+                ]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Lens problem",
+                "steps": [
+                  "An object 4 cm tall is 30 cm from a convex lens of focal length 20 cm. Find the image position, size and nature."
+                ],
+                "ask": ["Check your answer with a ray diagram."]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the lens formula and the unit of power."
+                ]
+              }
+            ],
+            "recap": "Light bends when it crosses a curved surface. A convex lens converges light and can form real or virtual images; a concave lens always forms small, upright, virtual images. The lens formula, magnification and power (P = 1/f) let us calculate images, and the lens maker's formula links the focal length to the glass and the curvature.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A lens that is thicker in the middle is",
+                  "options": ["concave", "convex", "plane", "cylindrical"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The SI unit of the power of a lens is",
+                  "options": ["metre", "watt", "dioptre", "joule"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "A concave lens always forms an image that is",
+                  "options": [
+                    "real and inverted",
+                    "virtual, upright and diminished",
+                    "real and magnified",
+                    "virtual and magnified"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A lens of focal length 50 cm has power",
+                  "options": ["+2 D", "+0.5 D", "+50 D", "−2 D"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "An object 30 cm from a convex lens of f = 20 cm gives an image at",
+                  "options": ["60 cm", "12 cm", "50 cm", "40 cm"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the power of a concave lens of focal length 25 cm?",
+                  "answer": "P = 1/(−0.25 m) = −4 D."
+                },
+                {
+                  "q": "Where should an object be placed to use a convex lens as a magnifying glass?",
+                  "answer": "Between the optical centre and the focus."
+                },
+                {
+                  "q": "What decides the focal length of a lens?",
+                  "answer": "The refractive index of the lens material (relative to the surroundings) and the radii of curvature of its surfaces."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "human-eye-and-colourful-world",
+      "title": "Human Eye and Colourful World",
+      "topics": [
+        {
+          "id": "eye-defects-and-dispersion",
+          "title": "The human eye, its defects, and dispersion of light",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe the parts of the eye and accommodation.",
+              "Explain myopia, hypermetropia and presbyopia and their correction.",
+              "Explain dispersion of white light by a prism.",
+              "Explain the rainbow, the blue sky and the red sunset by scattering."
+            ],
+            "prerequisites": ["Lenses and refraction."],
+            "keywords": [
+              {
+                "term": "Accommodation",
+                "meaning": "The eye lens changing its focal length to see near and far objects."
+              },
+              {
+                "term": "Myopia",
+                "meaning": "Near-sightedness; corrected with a concave lens."
+              },
+              {
+                "term": "Hypermetropia",
+                "meaning": "Far-sightedness; corrected with a convex lens."
+              },
+              {
+                "term": "Dispersion",
+                "meaning": "Splitting of white light into its colours."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Blackboard trouble",
+                "steps": ["A student in the last bench cannot read the board, but reads a book easily."],
+                "ask": ["What might be wrong, and how can glasses help?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Fix short sight",
+                "steps": [
+                  "Open the human eye activity on the wall: move the image point in a myopic eye and place a lens to fix it.",
+                  "Groups pass sunlight or torch light through a glass prism onto white paper and name the colours."
+                ],
+                "ask": ["Which colour bends most?"],
+                "materials": ["Glass prism", "White paper"],
+                "activity": {
+                  "id": "p10-science-human-eye",
+                  "step": "Fix short sight"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Parts: cornea, iris, pupil, lens, ciliary muscles, retina; least distance of distinct vision 25 cm; far point infinity.",
+                  "Myopia: image before the retina, concave lens; hypermetropia: image behind the retina, convex lens; presbyopia: weak accommodation with age, bifocal lenses.",
+                  "A prism disperses white light (VIBGYOR) because each colour has a slightly different refractive index; violet bends most.",
+                  "Rainbow: dispersion, refraction and internal reflection in raindrops; blue sky: scattering of short wavelengths; red sunrise and sunset: longer path scatters away blue."
+                ],
+                "ask": ["Why does the sky look black to astronauts?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Signal colours",
+                "steps": ["Explain why danger signals are red, using scattering."],
+                "ask": ["Which colour is scattered least by fog and dust?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the defect corrected by a concave lens."
+                ]
+              }
+            ],
+            "recap": "The eye focuses light on the retina and changes its focal length by accommodation. Myopia, hypermetropia and presbyopia are corrected with concave, convex and bifocal lenses. A prism splits white light into colours, raindrops make rainbows, and scattering makes the sky blue and the sunset red.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The part of the eye where the image forms is the",
+                  "options": ["cornea", "retina", "iris", "pupil"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Myopia is corrected by a",
+                  "options": ["convex lens", "concave lens", "plane glass", "prism"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The colour that bends most in a prism is",
+                  "options": ["red", "green", "violet", "yellow"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "The sky looks blue because of",
+                  "options": ["reflection", "dispersion", "scattering", "refraction only"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "A person cannot see clearly beyond 2 m. The power of the lens needed is",
+                  "options": ["+0.5 D", "−0.5 D", "−2 D", "+2 D"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is accommodation?",
+                  "answer": "The ability of the eye lens to change its focal length using the ciliary muscles to see near and far objects."
+                },
+                {
+                  "q": "Why do we see a rainbow only with the sun behind us?",
+                  "answer": "Sunlight enters raindrops in front of us and comes back to our eyes after refraction, internal reflection and dispersion."
+                },
+                {
+                  "q": "Why are sunsets red?",
+                  "answer": "Light travels a longer path through air; blue is scattered away and mostly red reaches us."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "structure-of-atom",
+      "title": "Structure of Atom",
+      "topics": [
+        {
+          "id": "electrons-and-quantum-numbers",
+          "title": "Structure of the atom: spectra, quantum numbers and electron configuration",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe line spectra and Bohr's idea of energy levels.",
+              "Explain the four quantum numbers.",
+              "Write electron configurations using the Aufbau principle, Pauli exclusion principle and Hund's rule.",
+              "Link configuration to an element's position."
+            ],
+            "prerequisites": [
+              "Atomic number, protons, neutrons, electrons.",
+              "Electromagnetic spectrum (colours of light)."
+            ],
+            "keywords": [
+              {
+                "term": "Orbital",
+                "meaning": "A region around the nucleus where an electron is most likely to be found."
+              },
+              {
+                "term": "Quantum numbers",
+                "meaning": "n, l, mₗ and mₛ, the address of an electron in an atom."
+              },
+              {
+                "term": "Aufbau principle",
+                "meaning": "Electrons fill orbitals in order of increasing energy."
+              },
+              {
+                "term": "Hund's rule",
+                "meaning": "Electrons fill orbitals of equal energy singly before pairing."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Fireworks colours",
+                "steps": ["Fireworks show red from strontium, green from barium and yellow from sodium."],
+                "ask": ["Why does each element give its own colour?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Atom builder",
+                "steps": [
+                  "Open the atom activity on the wall and add electrons one by one; watch shells and subshells fill.",
+                  "Groups write configurations for elements 1 to 20 on cards and arrange them."
+                ],
+                "ask": ["Which orbital fills after 3p?"],
+                "materials": ["Element cards"],
+                "activity": {
+                  "id": "p11-science-atom"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Excited electrons fall back to lower levels and give out light of definite energy, so each element has its own line spectrum.",
+                  "n: main shell and size; l: subshell and shape (s, p, d, f); mₗ: orientation; mₛ: spin +½ or −½.",
+                  "Filling order by n + l: 1s 2s 2p 3s 3p 4s 3d 4p …; an orbital holds at most two electrons of opposite spin (Pauli); Hund's rule for p and d orbitals.",
+                  "Configuration: Na 1s² 2s² 2p⁶ 3s¹; outer electrons decide chemical behaviour and place in the periodic table."
+                ],
+                "ask": ["Why does 4s fill before 3d?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Write and check",
+                "steps": ["Write the configurations of N, O, Cl and K, and draw orbital boxes for N."],
+                "ask": ["How many unpaired electrons does N have?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the electronic configuration of chlorine (Z = 17)."
+                ]
+              }
+            ],
+            "recap": "Atoms give line spectra because electrons have definite energy levels. Four quantum numbers describe each electron. Electrons fill orbitals in order of energy, two per orbital with opposite spins, and singly first in orbitals of equal energy. The outer configuration decides how an element behaves.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The maximum number of electrons in an orbital is",
+                  "options": ["1", "2", "8", "18"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The shape of an s orbital is",
+                  "options": ["dumbbell", "spherical", "double dumbbell", "ring"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "For l = 1 the subshell is",
+                  "options": ["s", "p", "d", "f"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The configuration of sodium is",
+                  "options": ["1s² 2s² 2p⁶ 3s¹", "1s² 2s² 2p⁷", "1s² 2s² 2p⁶ 3p¹", "1s² 2s² 3s¹"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The number of unpaired electrons in nitrogen (Z = 7) is",
+                  "options": ["1", "2", "3", "5"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the Pauli exclusion principle.",
+                  "answer": "No two electrons in an atom can have the same set of four quantum numbers; an orbital holds at most two electrons with opposite spins."
+                },
+                {
+                  "q": "What does the principal quantum number tell us?",
+                  "answer": "The main energy level (shell) and the size of the orbital."
+                },
+                {
+                  "q": "Why do elements give line spectra?",
+                  "answer": "Electrons jump between fixed energy levels, giving out light of only certain energies."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "classification-of-elements-the-periodic-table",
+      "title": "Classification of Elements: the Periodic Table",
+      "topics": [
+        {
+          "id": "modern-periodic-table-and-trends",
+          "title": "The modern periodic table and periodic trends",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Trace the history: Döbereiner, Newlands, Mendeleev.",
+              "State the modern periodic law and describe groups, periods and blocks.",
+              "Explain trends in atomic radius, ionisation energy, electron affinity, electronegativity and metallic character.",
+              "Place an element from its configuration."
+            ],
+            "prerequisites": ["Electron configuration."],
+            "keywords": [
+              {
+                "term": "Periodic law",
+                "meaning": "Properties of elements are a periodic function of their atomic numbers."
+              },
+              {
+                "term": "Group",
+                "meaning": "A vertical column; elements with the same outer configuration."
+              },
+              {
+                "term": "Period",
+                "meaning": "A horizontal row; elements with the same number of shells."
+              },
+              {
+                "term": "Ionisation energy",
+                "meaning": "The energy needed to remove an outer electron from a gaseous atom."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Library shelves",
+                "steps": ["Imagine a library with books placed at random."],
+                "ask": ["Why do we arrange books, and elements, by a rule?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Trends on the wall",
+                "steps": [
+                  "Open the periodicity activity on the wall and walk across period 3 and down group 1; watch atomic size and ionisation energy.",
+                  "Groups place element cards in a blank table using their configurations."
+                ],
+                "ask": ["Why does size fall across a period?"],
+                "materials": ["Element cards"],
+                "activity": {
+                  "id": "p11-science-periodicity"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Döbereiner's triads and Newlands' octaves were early patterns; Mendeleev arranged by atomic mass, left gaps and predicted eka-aluminium (gallium).",
+                  "Modern table: 18 groups, 7 periods; s, p, d and f blocks from the last filled subshell.",
+                  "Across a period: radius falls, ionisation energy and electronegativity rise, metallic character falls. Down a group: radius rises, ionisation energy falls, metallic character rises.",
+                  "Valency: equal to outer electrons (groups 1, 2) or 8 minus outer electrons (groups 15 to 17)."
+                ],
+                "ask": ["Why are noble gases very unreactive?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Predict it",
+                "steps": [
+                  "Element X has configuration 2, 8, 2. Find its group, period, valency and whether it is a metal."
+                ],
+                "ask": ["Which element is it?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the modern periodic law."
+                ]
+              }
+            ],
+            "recap": "The periodic table grew from early patterns to Mendeleev's table and then to the modern one arranged by atomic number. Groups share outer configurations and properties; periods share shells. Atomic size, ionisation energy, electronegativity and metallic character change in regular ways across periods and down groups.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The modern periodic table is arranged by",
+                  "options": ["atomic mass", "atomic number", "density", "valency"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The number of groups in the modern periodic table is",
+                  "options": ["7", "8", "18", "16"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Across a period from left to right, atomic radius",
+                  "options": ["increases", "decreases", "stays the same", "doubles"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The most electronegative element is",
+                  "options": ["oxygen", "chlorine", "fluorine", "nitrogen"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "An element with configuration 2, 8, 7 is in",
+                  "options": ["group 7, period 3", "group 17, period 3", "group 17, period 2", "group 1, period 3"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What gap did Mendeleev leave and what filled it?",
+                  "answer": "He left a gap for eka-aluminium, later filled by gallium with the properties he predicted."
+                },
+                {
+                  "q": "Why does ionisation energy fall down a group?",
+                  "answer": "The outer electron is farther from the nucleus and more shielded, so it is held less tightly."
+                },
+                {
+                  "q": "To which block does an element with outer configuration 3d⁵4s¹ belong?",
+                  "answer": "The d block."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chemical-bonding",
+      "title": "Chemical Bonding",
+      "topics": [
+        {
+          "id": "ionic-covalent-and-shapes",
+          "title": "Chemical bonding: ionic and covalent bonds and shapes of molecules",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain why atoms combine (octet rule).",
+              "Show ionic bond formation in NaCl and MgCl₂ with electron dot diagrams.",
+              "Show covalent bonds in H₂, O₂, N₂, H₂O and CH₄.",
+              "Use VSEPR ideas to predict shapes and bond angles; compare properties of ionic and covalent compounds."
+            ],
+            "prerequisites": ["Electron configuration.", "Valency."],
+            "keywords": [
+              {
+                "term": "Ionic bond",
+                "meaning": "A bond formed by transfer of electrons, holding oppositely charged ions together."
+              },
+              {
+                "term": "Covalent bond",
+                "meaning": "A bond formed by sharing a pair of electrons."
+              },
+              {
+                "term": "Octet rule",
+                "meaning": "Atoms tend to gain, lose or share electrons to get eight in the outer shell."
+              },
+              {
+                "term": "Bond angle",
+                "meaning": "The angle between two bonds at the same atom."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Why salt doesn't melt on the stove",
+                "steps": ["Salt does not melt in a hot pan, but wax melts easily."],
+                "ask": ["What holds salt so tightly together?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Molecule shapes",
+                "steps": [
+                  "Open the bonding activity on the wall; add bond pairs and lone pairs to a central atom and watch the shape change.",
+                  "Groups draw electron dot diagrams for NaCl, H₂O and NH₃."
+                ],
+                "ask": ["Why is water bent and not straight?"],
+                "materials": ["Notebook"],
+                "activity": {
+                  "id": "p11-science-bonding"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Atoms combine to reach a stable noble gas configuration.",
+                  "Ionic: Na gives an electron to Cl giving Na⁺ and Cl⁻; ionic solids have high melting points and conduct when molten or dissolved.",
+                  "Covalent: single (H₂), double (O₂), triple (N₂) bonds; covalent compounds usually have low melting points and do not conduct.",
+                  "VSEPR: electron pairs repel; CH₄ tetrahedral 109°28′, NH₃ pyramidal 107°, H₂O bent 104°31′, BeCl₂ linear 180°, BF₃ trigonal planar 120°."
+                ],
+                "ask": ["Why are lone pairs more repelling than bond pairs?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Predict properties",
+                "steps": [
+                  "Compare the melting point, solubility in water and conductivity of MgO and CH₄ and give reasons."
+                ],
+                "ask": ["Which type of bond explains each?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Draw the electron dot structure of nitrogen (N₂)."
+                ]
+              }
+            ],
+            "recap": "Atoms bond to become stable like noble gases. Ionic bonds form by transferring electrons and give hard, high-melting compounds that conduct when molten or dissolved. Covalent bonds form by sharing electrons. Electron pairs repel each other, so molecules take shapes such as linear, trigonal planar, tetrahedral, pyramidal and bent.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The bond in NaCl is",
+                  "options": ["covalent", "ionic", "metallic", "hydrogen"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The number of bonds between atoms in N₂ is",
+                  "options": ["1", "2", "3", "4"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "The shape of the methane molecule is",
+                  "options": ["linear", "trigonal planar", "tetrahedral", "bent"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Ionic compounds conduct electricity when",
+                  "options": ["solid", "molten or in solution", "cold", "powdered"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The bond angle in water is about",
+                  "options": ["109°28′", "107°", "104°31′", "120°"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why does sodium form Na⁺?",
+                  "answer": "Losing its one outer electron gives it the stable configuration of neon."
+                },
+                {
+                  "q": "Why is the bond angle in NH₃ less than in CH₄?",
+                  "answer": "The lone pair on nitrogen repels the bond pairs more strongly and squeezes them closer."
+                },
+                {
+                  "q": "Give two differences between ionic and covalent compounds.",
+                  "answer": "Ionic compounds have high melting points and conduct when molten; covalent compounds usually have low melting points and do not conduct."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "electric-current",
+      "title": "Electric Current",
+      "topics": [
+        {
+          "id": "ohms-law-and-circuits",
+          "title": "Electric current, Ohm's law and circuits",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define current, potential difference and resistance.",
+              "Verify Ohm's law and state the factors affecting resistance.",
+              "Find equivalent resistance in series and parallel.",
+              "Calculate electric power and energy, and explain safety in household wiring."
+            ],
+            "prerequisites": ["Charges and simple circuits."],
+            "keywords": [
+              {
+                "term": "Electric current",
+                "meaning": "Rate of flow of charge, I = Q/t, in amperes."
+              },
+              {
+                "term": "Potential difference",
+                "meaning": "Work done per unit charge between two points, in volts."
+              },
+              {
+                "term": "Resistance",
+                "meaning": "Opposition to current, R = V/I, in ohms."
+              },
+              {
+                "term": "Resistivity",
+                "meaning": "ρ in R = ρl/A; a property of the material."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Bulbs in a string",
+                "steps": [
+                  "In one string of festival lights, if one bulb goes, all go out. In our house, one bulb can be off while others glow."
+                ],
+                "ask": ["How are they connected differently?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Explore Ohm's law",
+                "steps": [
+                  "Open the electricity activity on the wall; change the voltage and resistance and watch the current and the beads.",
+                  "Groups record V and I for a resistor with 1, 2, 3 and 4 cells and plot V against I."
+                ],
+                "ask": ["What shape is the V–I graph?"],
+                "materials": ["Cells", "Ammeter", "Voltmeter", "Resistor"],
+                "activity": {
+                  "id": "p10-science-electricity",
+                  "step": "Explore"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Ohm's law: V = IR at constant temperature; the V–I graph of an ohmic conductor is a straight line.",
+                  "R = ρl/A: longer wire more resistance, thicker wire less; depends on material and temperature.",
+                  "Series: R = R₁ + R₂ + …, same current; parallel: 1/R = 1/R₁ + 1/R₂ + …, same voltage.",
+                  "Power P = VI = I²R = V²/R; energy in kWh (units); household circuits are in parallel with fuses and earthing; Kirchhoff's rules for junctions and loops."
+                ],
+                "ask": ["Why are houses wired in parallel?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Electricity bill",
+                "steps": [
+                  "A home uses a 1,000 W iron for 1 hour and four 60 W bulbs for 5 hours a day. Find the units used in 30 days and the cost at ₹5 per unit."
+                ],
+                "ask": ["Which device costs more?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the equivalent resistance of 4 Ω and 12 Ω in parallel."
+                ]
+              }
+            ],
+            "recap": "Current is the flow of charge, pushed by potential difference against resistance. Ohm's law says V = IR, and resistance depends on length, area, material and temperature. Resistors add in series and their reciprocals add in parallel. Power is VI, energy is bought in kilowatt hours, and household wiring is in parallel with fuses and earthing for safety.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of resistance is",
+                  "options": ["volt", "ampere", "ohm", "watt"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "Ohm's law is",
+                  "options": ["V = IR", "P = VI", "Q = It", "R = ρl"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Two 6 Ω resistors in parallel give",
+                  "options": ["12 Ω", "3 Ω", "6 Ω", "36 Ω"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If the length of a wire is doubled, its resistance",
+                  "options": ["halves", "doubles", "stays the same", "becomes four times"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 100 W bulb used for 10 hours uses",
+                  "options": ["1 unit", "10 units", "0.1 unit", "100 units"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Define one ampere.",
+                  "answer": "A current of one coulomb of charge passing a point in one second."
+                },
+                {
+                  "q": "Why is a fuse used in a circuit?",
+                  "answer": "It melts and breaks the circuit when too much current flows, protecting wires and appliances."
+                },
+                {
+                  "q": "Find the current through a 20 Ω resistor across 10 V.",
+                  "answer": "I = V/R = 10/20 = 0.5 A."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "electromagnetism",
+      "title": "Electromagnetism",
+      "topics": [
+        {
+          "id": "magnetic-fields-motors-and-induction",
+          "title": "Electromagnetism: fields, force, motors and induction",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Draw magnetic field lines of a bar magnet, a straight wire and a solenoid.",
+              "Find the force on a current-carrying wire in a field (F = BIL) and its direction.",
+              "Explain how an electric motor works.",
+              "Explain electromagnetic induction, Faraday's law, Lenz's law and the generator."
+            ],
+            "prerequisites": ["Magnets and electric current."],
+            "keywords": [
+              {
+                "term": "Magnetic field",
+                "meaning": "The space around a magnet where its force acts."
+              },
+              {
+                "term": "Solenoid",
+                "meaning": "A long coil of wire that acts like a bar magnet when current flows."
+              },
+              {
+                "term": "Electromagnetic induction",
+                "meaning": "Producing a current by changing the magnetic flux through a coil."
+              },
+              {
+                "term": "Lenz's law",
+                "meaning": "The induced current opposes the change that produces it."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Compass near a wire",
+                "steps": ["A compass needle swings when a current flows through a nearby wire."],
+                "ask": ["What does a current create around it?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Field lines",
+                "steps": [
+                  "Open the magnetic effects activity on the wall and switch the current on and off; watch the field round a wire and a coil.",
+                  "Groups sprinkle iron filings around a bar magnet on paper and sketch the pattern."
+                ],
+                "ask": ["Do field lines ever cross?"],
+                "materials": ["Bar magnet", "Iron filings", "Compass"],
+                "activity": {
+                  "id": "p10-science-magnetic-effects",
+                  "step": "Field lines"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Field lines go from N to S outside a magnet; around a straight wire they are circles (right-hand thumb rule); a solenoid gives a uniform field inside.",
+                  "Force on a wire: F = BIL sin θ; direction by Fleming's left-hand rule (or right-hand palm rule).",
+                  "Motor: a coil in a field turns because forces on opposite sides act in opposite directions; the split ring commutator reverses the current every half turn.",
+                  "Faraday's law: induced emf = rate of change of flux; Lenz's law gives its direction; a generator turns a coil in a field to make AC (slip rings) or DC (commutator)."
+                ],
+                "ask": ["What energy change happens in a motor, and in a generator?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Bicycle dynamo",
+                "steps": [
+                  "Explain how a bicycle dynamo lights the lamp, and why the lamp goes off when the bicycle stops."
+                ],
+                "ask": ["Which law explains it?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for the force on a current-carrying wire in a magnetic field."
+                ]
+              }
+            ],
+            "recap": "Currents make magnetic fields, shown by field lines around wires and coils. A wire carrying current in a field feels a force F = BIL, which turns the coil of a motor. A changing magnetic flux induces a current (Faraday's law) whose direction opposes the change (Lenz's law), which is how generators work.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Magnetic field lines outside a bar magnet go from",
+                  "options": ["S to N", "N to S", "centre to ends", "nowhere"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A device that changes electrical energy into mechanical energy is a",
+                  "options": ["generator", "motor", "transformer", "fuse"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The field inside a long solenoid is",
+                  "options": ["zero", "uniform", "circular", "strongest at the ends only"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The direction of the induced current is given by",
+                  "options": ["Ohm's law", "Lenz's law", "Snell's law", "Hooke's law"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 0.5 m wire carrying 2 A at right angles to a 0.4 T field feels a force of",
+                  "options": ["0.4 N", "1.6 N", "0.2 N", "4 N"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why do two field lines never cross?",
+                  "answer": "At a crossing point the field would have two directions, which is impossible."
+                },
+                {
+                  "q": "What does the commutator do in a DC motor?",
+                  "answer": "It reverses the current in the coil every half turn so the coil keeps turning in the same direction."
+                },
+                {
+                  "q": "State Faraday's law.",
+                  "answer": "The emf induced in a coil equals the rate of change of magnetic flux through it."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "principles-of-metallurgy",
+      "title": "Principles of Metallurgy",
+      "topics": [
+        {
+          "id": "extraction-and-corrosion",
+          "title": "Principles of metallurgy: occurrence, extraction and corrosion",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define minerals and ores and name some ores.",
+              "Describe concentration of ores (hand picking, washing, froth flotation, magnetic separation).",
+              "Explain extraction by reduction, electrolysis and refining, using the activity series.",
+              "Explain corrosion and its prevention."
+            ],
+            "prerequisites": ["Metals and non-metals.", "Oxidation and reduction."],
+            "keywords": [
+              {
+                "term": "Ore",
+                "meaning": "A mineral from which a metal can be extracted profitably."
+              },
+              {
+                "term": "Gangue",
+                "meaning": "Unwanted earthy material in an ore."
+              },
+              {
+                "term": "Roasting",
+                "meaning": "Heating a sulphide ore in air to change it into an oxide."
+              },
+              {
+                "term": "Corrosion",
+                "meaning": "Slow eating away of a metal by air, moisture and chemicals, like rusting."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Old iron gate",
+                "steps": ["The school's iron gate has brown flakes, but the gold ring a teacher wears still shines."],
+                "ask": ["Why does iron rust but gold does not?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Reactivity ladder",
+                "steps": [
+                  "Open the metals activity on the wall and place metals on the reactivity ladder.",
+                  "Groups set up three test tubes with iron nails: dry air, boiled water with oil, and ordinary water; observe over a week."
+                ],
+                "ask": ["In which tube does the nail rust?"],
+                "materials": ["Iron nails", "Test tubes", "Calcium chloride", "Oil"],
+                "activity": {
+                  "id": "p10-science-metals",
+                  "step": "Reactivity"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Metals at the bottom of the activity series (gold, platinum) occur free; others as oxides, sulphides, carbonates and halides.",
+                  "Concentration: hand picking, washing, froth flotation for sulphide ores, magnetic separation.",
+                  "Highly reactive metals (Na, Mg, Al) by electrolysis of molten compounds; middle metals by roasting/calcination then reduction with carbon or by the thermite process; low metals by heating alone. Refining by distillation, poling, liquation and electrolysis.",
+                  "Rusting needs air and water; prevented by painting, oiling, galvanising, alloying and electroplating."
+                ],
+                "ask": ["Why can't aluminium be extracted by heating its oxide with carbon?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Thermite welding",
+                "steps": ["Write the thermite reaction and explain why it is used to join railway tracks."],
+                "ask": ["Which metal is the reducing agent?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name two ways to prevent rusting."
+                ]
+              }
+            ],
+            "recap": "Metals occur as minerals, and ores are those worth mining. Ores are concentrated, then reduced: very reactive metals by electrolysis, middle ones by roasting or calcining and reduction, and less reactive ones by heating. Metals are refined to purity. Corrosion, like rusting, needs air and water and is prevented by painting, galvanising, alloying and plating.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The unwanted material in an ore is",
+                  "options": ["flux", "slag", "gangue", "alloy"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "Rusting of iron needs",
+                  "options": ["air only", "water only", "air and water", "sunlight"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Sulphide ores are concentrated by",
+                  "options": ["magnetic separation", "froth flotation", "hand picking only", "distillation"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Sodium is extracted by",
+                  "options": ["heating its oxide", "carbon reduction", "electrolysis of molten NaCl", "roasting"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "In the thermite process, iron oxide is reduced by",
+                  "options": ["carbon", "aluminium", "hydrogen", "zinc"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the difference between roasting and calcination?",
+                  "answer": "Roasting heats an ore in excess air (for sulphides); calcination heats it in little or no air (for carbonates)."
+                },
+                {
+                  "q": "What is galvanisation?",
+                  "answer": "Coating iron with a layer of zinc to prevent rusting."
+                },
+                {
+                  "q": "Why is gold found free in nature?",
+                  "answer": "It is very unreactive, so it does not combine with oxygen, water or other elements."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "carbon-and-its-compounds",
+      "title": "Carbon and its Compounds",
+      "topics": [
+        {
+          "id": "bonding-functional-groups-and-reactions",
+          "title": "Carbon and its compounds",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the bonding of carbon (tetravalency, hybridisation, catenation).",
+              "Name allotropes of carbon.",
+              "Name hydrocarbons and compounds with functional groups.",
+              "Describe combustion, oxidation, addition, substitution reactions, esterification and saponification."
+            ],
+            "prerequisites": ["Covalent bonding.", "Electron configuration."],
+            "keywords": [
+              {
+                "term": "Catenation",
+                "meaning": "Carbon's ability to bond with other carbon atoms to form chains and rings."
+              },
+              {
+                "term": "Functional group",
+                "meaning": "An atom or group that gives a compound its characteristic properties, like −OH or −COOH."
+              },
+              {
+                "term": "Homologous series",
+                "meaning": "A family of compounds with the same functional group, differing by CH₂."
+              },
+              {
+                "term": "Saponification",
+                "meaning": "Making soap by heating an ester (oil or fat) with an alkali."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Carbon everywhere",
+                "steps": ["Pencil lead, diamond, petrol, sugar, cloth and our own body all contain carbon."],
+                "ask": ["How can one element make so many things?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Build a chain",
+                "steps": [
+                  "Open the carbon activity on the wall and join carbon atoms into chains, branches and rings with single, double and triple bonds.",
+                  "Groups build methane, ethene and ethyne with ball-and-stick models (or clay and sticks)."
+                ],
+                "ask": ["How many bonds does each carbon make?"],
+                "materials": ["Clay balls", "Sticks"],
+                "activity": {
+                  "id": "p10-science-carbon",
+                  "step": "Build a chain"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Carbon is tetravalent and forms covalent bonds; sp³, sp² and sp hybridisation give single, double and triple bonds. Allotropes: diamond, graphite, fullerenes, graphene.",
+                  "Alkanes CₙH₂ₙ₊₂, alkenes CₙH₂ₙ, alkynes CₙH₂ₙ₋₂; IUPAC names from the chain length and functional group (−ol, −al, −one, −oic acid).",
+                  "Reactions: combustion, oxidation of ethanol to ethanoic acid, addition of hydrogen to unsaturated oils, substitution of alkanes with chlorine in sunlight.",
+                  "Ethanol + ethanoic acid → ester (esterification); soaps form micelles that remove grease; detergents work in hard water."
+                ],
+                "ask": ["Why does soap not lather well in hard water?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Name these",
+                "steps": [
+                  "Write IUPAC names of CH₃CH₂OH, CH₃COOH, CH₃CHO and CH₃COCH₃ and say which functional group each has."
+                ],
+                "ask": ["Which ones belong to the same homologous series?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the structural formula of ethanol."
+                ]
+              }
+            ],
+            "recap": "Carbon forms four covalent bonds and joins with itself into chains and rings, giving millions of compounds. Its allotropes include diamond and graphite. Hydrocarbons and compounds with functional groups are named by IUPAC rules and form homologous series. Key reactions are combustion, oxidation, addition, substitution, esterification and saponification, and soaps clean by forming micelles.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The valency of carbon is",
+                  "options": ["2", "3", "4", "1"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "The functional group in ethanol is",
+                  "options": ["−COOH", "−OH", "−CHO", "−CO−"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The general formula of alkenes is",
+                  "options": ["CₙH₂ₙ₊₂", "CₙH₂ₙ", "CₙH₂ₙ₋₂", "CₙHₙ"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Which allotrope of carbon conducts electricity?",
+                  "options": ["diamond", "graphite", "charcoal", "coal"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Ethanoic acid reacts with ethanol in the presence of conc. H₂SO₄ to give",
+                  "options": ["ethane", "ethyl ethanoate", "ethene", "sodium ethanoate"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is catenation?",
+                  "answer": "The property of carbon atoms to link with each other to form long chains, branches and rings."
+                },
+                {
+                  "q": "Why is graphite a good lubricant?",
+                  "answer": "Its layers are held by weak forces and slide over each other."
+                },
+                {
+                  "q": "What is hydrogenation of oils?",
+                  "answer": "Adding hydrogen to unsaturated oils with a nickel catalyst to make them saturated fats like vanaspati."
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
-  ],
-  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work."
+  ]
 }
