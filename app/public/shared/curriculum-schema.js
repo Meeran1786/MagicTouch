@@ -1,0 +1,156 @@
+// MagicTouch Teacher Copilot: the curriculum pack schema and its checks. Pure functions, no DOM.
+// Used by the teacher page (public/teacher/), tools/curriculum.js and tests/curriculum.test.js.
+//
+// A pack is one board + class + subject: public/curriculum/<board>/<level>-<subject>.json
+// {
+//   "board": "bse-tg", "level": "class-10", "subject": "science", "subjectName": "Physical Science",
+//   "status": "draft" | "approved",
+//   "chapters": [{ "id", "title", "topics": [{ "id", "title", "plan": {
+//     "minutes": 40,
+//     "outcomes": ["…"], "prerequisites": ["…"], "keywords": [{ "term", "meaning" }],
+//     "phases": [{ "phase": "engage" | "explore" | "explain" | "elaborate" | "evaluate",
+//                  "minutes", "title", "steps": ["…"], "ask": ["…"], "materials": ["…"],
+//                  "activity"?: { "id": "<activity id>", "step"?: "<pack step label>" } }],
+//     "recap": "…",
+//     "homework": { "mcq": [{ "level": "easy" | "medium" | "hard", "q", "options": [4], "answer": 0-3, "why"? }],
+//                   "short": [{ "q", "answer" }] } } }] }]
+// }
+
+export const PHASES = [
+  { key: "engage", label: "Engage", hint: "Spark curiosity" },
+  { key: "explore", label: "Explore", hint: "Hands-on discovery" },
+  { key: "explain", label: "Explain", hint: "Teach the idea" },
+  { key: "elaborate", label: "Elaborate", hint: "Apply it" },
+  { key: "evaluate", label: "Evaluate", hint: "Check understanding" },
+];
+export const PHASE_KEYS = PHASES.map((p) => p.key);
+export const MCQ_LEVELS = ["easy", "medium", "hard"];
+export const BOARDS = {
+  "bse-tg": "Board of Secondary Education, Telangana",
+  cbse: "Central Board of Secondary Education",
+  "bse-ap": "Board of Secondary Education, Andhra Pradesh",
+};
+
+const str = (v) => typeof v === "string" && v.trim().length > 0;
+const strList = (v) => Array.isArray(v) && v.length > 0 && v.every(str);
+const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Every activity this plan opens on the wall: [{ id, step, phase }]. */
+export function planActivities(plan) {
+  return ((plan && plan.phases) || [])
+    .filter((p) => p.activity && p.activity.id)
+    .map((p) => ({ id: p.activity.id, step: p.activity.step || "", phase: p.phase }));
+}
+
+/** Total minutes of a plan's phases. */
+export function phaseMinutes(plan) {
+  return ((plan && plan.phases) || []).reduce((n, p) => n + (+p.minutes || 0), 0);
+}
+
+/**
+ * Problems with one pack, as readable lines (empty = fine).
+ * opts.levels: known level keys; opts.activities: { id: activity } to check wall links and step labels.
+ */
+export function packProblems(pack, opts = {}) {
+  const out = [];
+  const e = (m) => out.push(m);
+  if (!pack || typeof pack !== "object") return ["the pack is not an object"];
+  if (!BOARDS[pack.board]) e(`unknown board "${pack.board}"`);
+  if (opts.levels && !opts.levels.includes(pack.level)) e(`unknown level "${pack.level}"`);
+  if (!str(pack.subject)) e("subject is missing");
+  if (!str(pack.subjectName)) e("subjectName is missing");
+  if (!["draft", "approved"].includes(pack.status)) e(`status must be draft or approved, not "${pack.status}"`);
+  if (!Array.isArray(pack.chapters) || !pack.chapters.length) {
+    e("a pack needs at least one chapter");
+    return out;
+  }
+  const chapterIds = new Set();
+  pack.chapters.forEach((c, ci) => {
+    const cw = `chapter ${ci + 1} (${c.id || "no id"})`;
+    if (!ID_RE.test(c.id || "")) e(`${cw}: id must be lower-case words joined by dashes`);
+    if (chapterIds.has(c.id)) e(`${cw}: duplicate chapter id`);
+    chapterIds.add(c.id);
+    if (!str(c.title)) e(`${cw}: title is missing`);
+    if (!Array.isArray(c.topics) || !c.topics.length) return e(`${cw}: needs at least one topic`);
+    const topicIds = new Set();
+    c.topics.forEach((t, ti) => {
+      const w = `${cw} › topic ${ti + 1} (${t.id || "no id"})`;
+      if (!ID_RE.test(t.id || "")) e(`${w}: id must be lower-case words joined by dashes`);
+      if (topicIds.has(t.id)) e(`${w}: duplicate topic id`);
+      topicIds.add(t.id);
+      if (!str(t.title)) e(`${w}: title is missing`);
+      planProblems(t.plan, opts).forEach((m) => e(`${w}: ${m}`));
+    });
+  });
+  return out;
+}
+
+/** Problems with one period plan. */
+export function planProblems(plan, opts = {}) {
+  const out = [];
+  const e = (m) => out.push(m);
+  if (!plan || typeof plan !== "object") return ["plan is missing"];
+  if (!(plan.minutes >= 20 && plan.minutes <= 90)) e("minutes must be between 20 and 90");
+  if (!strList(plan.outcomes)) e("outcomes must be a list of sentences");
+  if (!strList(plan.prerequisites)) e("prerequisites must be a list of sentences");
+  if (
+    !Array.isArray(plan.keywords) ||
+    !plan.keywords.length ||
+    !plan.keywords.every((k) => str(k.term) && str(k.meaning))
+  )
+    e("keywords must be a list of { term, meaning }");
+  const keys = (plan.phases || []).map((p) => p.phase);
+  if (keys.join() !== PHASE_KEYS.join()) e(`phases must be ${PHASE_KEYS.join(", ")} in that order`);
+  (plan.phases || []).forEach((p) => {
+    const w = `phase ${p.phase}`;
+    if (!(p.minutes > 0)) e(`${w}: minutes must be more than 0`);
+    if (!str(p.title)) e(`${w}: title is missing`);
+    if (!strList(p.steps)) e(`${w}: steps must be a list of sentences`);
+    if (p.ask != null && !strList(p.ask)) e(`${w}: ask must be a list of questions`);
+    if (p.materials != null && !strList(p.materials)) e(`${w}: materials must be a list`);
+    if (p.activity) {
+      const a = opts.activities && opts.activities[p.activity.id];
+      if (opts.activities && !a) e(`${w}: no activity "${p.activity.id}"`);
+      if (a && p.activity.step) {
+        const labels = (a.steps || []).map((s) => s.label);
+        if (!labels.includes(p.activity.step))
+          e(`${w}: activity "${p.activity.id}" has no step "${p.activity.step}" (has: ${labels.join(", ") || "none"})`);
+      }
+    }
+  });
+  const total = phaseMinutes(plan);
+  if (plan.minutes && total !== plan.minutes) e(`phase minutes add up to ${total}, not ${plan.minutes}`);
+  if (!str(plan.recap)) e("recap is missing");
+  const hw = plan.homework || {};
+  if (!Array.isArray(hw.mcq) || !hw.mcq.length) e("homework needs multiple-choice questions");
+  (hw.mcq || []).forEach((q, i) => {
+    const w = `homework MCQ ${i + 1}`;
+    if (!MCQ_LEVELS.includes(q.level)) e(`${w}: level must be ${MCQ_LEVELS.join(", ")}`);
+    if (!str(q.q)) e(`${w}: question is missing`);
+    if (!Array.isArray(q.options) || q.options.length !== 4 || !q.options.every(str)) e(`${w}: needs 4 options`);
+    else if (new Set(q.options).size !== 4) e(`${w}: options must differ`);
+    if (!(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4)) e(`${w}: answer must be 0 to 3`);
+  });
+  if (!Array.isArray(hw.short) || !hw.short.length) e("homework needs short-answer questions");
+  (hw.short || []).forEach((q, i) => {
+    if (!str(q.q) || !str(q.answer)) e(`homework short answer ${i + 1}: needs q and answer`);
+  });
+  return out;
+}
+
+/** The index the teacher page loads: one entry per pack, with its chapters and topics (no plans). */
+export function indexEntry(pack, file) {
+  return {
+    file,
+    board: pack.board,
+    level: pack.level,
+    subject: pack.subject,
+    subjectName: pack.subjectName,
+    status: pack.status,
+    chapters: pack.chapters.map((c) => ({
+      id: c.id,
+      title: c.title,
+      topics: c.topics.map((t) => ({ id: t.id, title: t.title })),
+    })),
+  };
+}

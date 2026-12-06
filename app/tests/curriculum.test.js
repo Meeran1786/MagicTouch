@@ -1,0 +1,88 @@
+// Teacher Copilot curriculum packs (shared/curriculum-schema.js, tools/curriculum.js): the schema
+// catches broken plans, every shipped pack passes, and every wall link names a real activity.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  PHASE_KEYS,
+  packProblems,
+  planProblems,
+  planActivities,
+  phaseMinutes,
+} from "../public/shared/curriculum-schema.js";
+import { LEVEL_KEYS } from "../public/shared/levels.js";
+import { buildIndex } from "../tools/curriculum.js";
+
+const phase = (key, minutes, extra = {}) => ({ phase: key, minutes, title: key, steps: ["Do it."], ...extra });
+const goodPlan = () => ({
+  minutes: 40,
+  outcomes: ["Balance an equation."],
+  prerequisites: ["Symbols."],
+  keywords: [{ term: "Reactant", meaning: "What we start with." }],
+  phases: [
+    phase("engage", 5, { activity: { id: "act-a", step: "One" } }),
+    phase("explore", 10),
+    phase("explain", 12),
+    phase("elaborate", 8),
+    phase("evaluate", 5),
+  ],
+  recap: "We balanced.",
+  homework: {
+    mcq: [{ level: "easy", q: "Which?", options: ["a", "b", "c", "d"], answer: 1 }],
+    short: [{ q: "Why?", answer: "Because." }],
+  },
+});
+const acts = { "act-a": { steps: [{ label: "One" }, { label: "Two" }] } };
+
+test("a complete 5E plan has no problems", () => {
+  assert.deepEqual(planProblems(goodPlan(), { activities: acts }), []);
+  assert.equal(phaseMinutes(goodPlan()), 40);
+  assert.deepEqual(planActivities(goodPlan()), [{ id: "act-a", step: "One", phase: "engage" }]);
+});
+
+test("phases must be the five 5E phases in order and add up to the period", () => {
+  const p = goodPlan();
+  p.phases.reverse();
+  assert.ok(planProblems(p).some((m) => m.includes(PHASE_KEYS.join(", "))));
+  const q = goodPlan();
+  q.phases[1].minutes = 20;
+  assert.ok(planProblems(q).some((m) => m.includes("add up to 50")));
+});
+
+test("wall links must name a real activity and step", () => {
+  const p = goodPlan();
+  p.phases[0].activity = { id: "missing" };
+  assert.ok(planProblems(p, { activities: acts }).some((m) => m.includes('no activity "missing"')));
+  const q = goodPlan();
+  q.phases[0].activity.step = "Three";
+  assert.ok(planProblems(q, { activities: acts }).some((m) => m.includes('no step "Three"')));
+});
+
+test("multiple-choice questions need four different options and an answer in range", () => {
+  const p = goodPlan();
+  p.homework.mcq[0].options = ["a", "a", "c", "d"];
+  p.homework.mcq[0].answer = 4;
+  const msgs = planProblems(p);
+  assert.ok(msgs.some((m) => m.includes("options must differ")));
+  assert.ok(msgs.some((m) => m.includes("answer must be 0 to 3")));
+});
+
+test("a pack checks its board, level and ids", () => {
+  const pack = {
+    board: "nowhere",
+    level: "class-99",
+    subject: "science",
+    subjectName: "Science",
+    status: "draft",
+    chapters: [{ id: "Bad Id", title: "X", topics: [{ id: "t", title: "T", plan: goodPlan() }] }],
+  };
+  const msgs = packProblems(pack, { levels: LEVEL_KEYS, activities: acts });
+  assert.ok(msgs.some((m) => m.includes('unknown board "nowhere"')));
+  assert.ok(msgs.some((m) => m.includes('unknown level "class-99"')));
+  assert.ok(msgs.some((m) => m.includes("lower-case words")));
+});
+
+test("every shipped curriculum pack passes and opens only real wall activities", () => {
+  const { problems, index } = buildIndex();
+  assert.deepEqual(problems, []);
+  assert.ok(index.packs.length >= 1);
+});
