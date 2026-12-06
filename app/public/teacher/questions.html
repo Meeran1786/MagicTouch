@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3D0E37" />
+    <title>Our own questions · MagicTeacher · MagicTouch</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="teacher.css" />
+    <link rel="stylesheet" href="paper.css" />
+    <link rel="stylesheet" href="questions.css" />
+  </head>
+  <body class="tc pp oq">
+    <header class="tc-bar">
+      <a class="brand" href="/teacher/">MagicTeacher</a>
+      <span class="tc-title">Our own questions</span>
+      <span class="tc-wall" id="oqWall"></span>
+      <span class="sp"></span>
+      <a class="link-btn" href="/teacher/">Lesson plans</a>
+      <a class="link-btn" href="/teacher/paper.html">Question papers</a>
+    </header>
+
+    <main class="pp-main">
+      <p id="oqSignin" class="tc-empty hidden">
+        Sign in on the <a href="/teacher/">MagicTeacher page</a> with your classroom wall's login, then come back here.
+      </p>
+
+      <div id="oqBody" class="hidden">
+        <div class="pp-list-head">
+          <div>
+            <h1>Our own questions</h1>
+            <p class="pp-sub">
+              Add your own questions to any chapter. They join the MagicTouch questions in question papers, worksheets,
+              exit tickets and Learning Path practice on the wall.
+            </p>
+          </div>
+        </div>
+
+        <section class="pp-card" aria-labelledby="oqPickTitle">
+          <h2 id="oqPickTitle">Choose the chapter</h2>
+          <div class="pp-grid">
+            <label>Board<select id="oqBoard"></select></label>
+            <label>Class<select id="oqLevel"></select></label>
+            <label>Subject<select id="oqSubject"></select></label>
+            <label>Chapter<select id="oqChapter"></select></label>
+          </div>
+          <p class="pp-count" id="oqCount" role="status" aria-live="polite"></p>
+        </section>
+
+        <form class="pp-card oq-form" id="oqForm" autocomplete="off">
+          <h2 id="oqFormTitle">Add a question</h2>
+          <div class="pp-grid">
+            <label>Question type<select id="oqType"></select></label>
+            <label>Skill tested<select id="oqObjective"></select></label>
+            <label>Level<select id="oqLevelQ"></select></label>
+          </div>
+          <label class="oq-field" id="oqQWrap"
+            >Question<textarea id="oqQ" rows="3" maxlength="1500" placeholder="Type the question"></textarea>
+          </label>
+          <p class="pp-help oq-hint" id="oqHint"></p>
+          <fieldset class="oq-options" id="oqOptions">
+            <legend>Options: tick the right answer</legend>
+          </fieldset>
+          <div class="oq-match" id="oqMatch">
+            <label class="oq-field">Column A<input id="oqLeft" type="text" maxlength="300" /></label>
+            <label class="oq-field">Column B (its match)<input id="oqRight" type="text" maxlength="300" /></label>
+          </div>
+          <label class="oq-field" id="oqAnsWrap"
+            >Answer<textarea id="oqAnswer" rows="3" maxlength="1500" placeholder="The answer for the key"></textarea>
+          </label>
+          <div class="tc-actions">
+            <button type="submit" class="btn btn-primary" id="oqSave">Save question</button>
+            <button type="button" class="btn btn-line hidden" id="oqCancel">Cancel editing</button>
+            <span class="oq-msg" id="oqMsg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <section aria-labelledby="oqListTitle">
+          <h2 class="oq-list-title" id="oqListTitle">Questions in this chapter</h2>
+          <ol class="oq-list" id="oqList"></ol>
+        </section>
+        <p class="tc-note">Your questions are kept on this wall's server with its login. Nothing goes online.</p>
+      </div>
+    </main>
+
+    <script type="module" src="questions.js"></script>
+  </body>
+</html>

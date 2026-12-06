@@ -20,6 +20,7 @@ import {
   seedOf,
   fmt,
 } from "/shared/paper-maker.js";
+import { withOwnQuestions } from "/shared/own-questions.js";
 
 const TOKEN_KEY = "wallAuthToken";
 const PREF_KEY = "mtPaperPrefs";
@@ -75,6 +76,27 @@ const packKey = (m) =>
     .split("/")
     .pop()
     .replace(/\.json$/, "")}`;
+// The MagicTouch bank of a pack with this login's own questions added (once per visit).
+const banks = new Map();
+function bankOf(meta) {
+  const key = packKey(meta);
+  if (!banks.has(key))
+    banks.set(
+      key,
+      (async () => {
+        const pack = await load(meta.file);
+        const bank = meta.bank ? await load(meta.bank).catch(() => null) : null;
+        let own = {};
+        try {
+          own = (await getJson(`/api/my-questions?pack=${encodeURIComponent(key)}`, { auth: true })).chapters;
+        } catch {
+          own = {};
+        }
+        return withOwnQuestions(bank, own, pack);
+      })(),
+    );
+  return banks.get(key);
+}
 const metaOf = (s) => packs.find((p) => p.board === s.board && p.level === s.level && p.subject === s.subject);
 
 // ── start ──
@@ -242,7 +264,7 @@ async function drawStep1() {
 async function drawChapters() {
   const meta = metaOf(st);
   if (!meta) return;
-  const [pack, bank] = await Promise.all([load(meta.file), meta.bank ? load(meta.bank) : null]);
+  const [pack, bank] = await Promise.all([load(meta.file), bankOf(meta)]);
   const usable = (c) => c.topics.length > 0 || (bank && bank.chapters.some((b) => b.id === c.id));
   st.chapters = st.chapters.filter((id) => pack.chapters.some((c) => c.id === id && usable(c)));
   if (st.scope === "single") st.chapters = st.chapters.slice(0, 1);
@@ -388,7 +410,7 @@ function formatTotal() {
 }
 async function questionsNow() {
   const meta = metaOf(st);
-  const [pack, bank] = await Promise.all([load(meta.file), meta.bank ? load(meta.bank) : null]);
+  const [pack, bank] = await Promise.all([load(meta.file), bankOf(meta)]);
   return { meta, pack, bank, questions: collectQuestions(pack, bank, st.chapters, st.topics) };
 }
 async function enterStep2() {
@@ -714,7 +736,7 @@ $("ppChapters").addEventListener("change", () => {
 $("ppTopics").addEventListener("change", async () => {
   st.topics = [...$("ppTopics").querySelectorAll("input:checked")].map((i) => i.value);
   const meta = metaOf(st);
-  bankInfo(await load(meta.file), meta.bank ? await load(meta.bank) : null);
+  bankInfo(await load(meta.file), await bankOf(meta));
 });
 $("ppAllTopics").addEventListener("click", async () => {
   $("ppTopics")

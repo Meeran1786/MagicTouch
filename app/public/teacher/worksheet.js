@@ -4,6 +4,7 @@
 // browser's print; an exit ticket prints four identical slips on one A4 page.
 import { parseLessonRef } from "/shared/curriculum-schema.js";
 import { buildWorksheet, buildExitTicket } from "/shared/worksheet.js";
+import { loadBankWithOwn } from "/shared/own-questions.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -35,12 +36,7 @@ async function main() {
   pack = await r.json();
   const chapter = pack.chapters[ref.chapter - 1];
   if (!chapter || !chapter.topics[ref.topic - 1]) return fail("this chapter has no period plan " + ref.topic + " yet.");
-  try {
-    const b = await fetch(`/question-bank/${ref.board}/${ref.pack}.json`);
-    bank = b.ok ? await b.json() : null;
-  } catch {
-    bank = null;
-  }
+  bank = await loadBankWithOwn(pack, `${ref.board}.${ref.pack}`, localStorage.getItem("wallAuthToken"));
   st.seed = (Date.now() % 100000) + 1;
   $("wsSchool").value = st.school;
   $("wsBack").href = "/teacher/";

@@ -15,6 +15,7 @@ const EMPTY = () => ({
   papers: {},
   planEdits: {},
   schedules: {},
+  ownQuestions: {},
 });
 
 // Version 1 files had no kinds of login: the first login becomes the school's own.
@@ -28,6 +29,7 @@ function migrate(data) {
   data.papers = data.papers || {};
   data.planEdits = data.planEdits || {};
   data.schedules = data.schedules || {};
+  data.ownQuestions = data.ownQuestions || {};
   data.version = 2;
   return data;
 }
@@ -236,6 +238,54 @@ export function createFileStore(file) {
     },
     async getSchedule(userId, week) {
       return data.schedules[`${userId}|${week}`] || {};
+    },
+    // A teacher's own questions (MagicTeacher), per wall login and pack: { "<chapter>": [question] }.
+    async getOwnQuestions(userId, pack) {
+      const v = data.ownQuestions[`${userId}|${pack}`] || {};
+      return Object.fromEntries(Object.entries(v).map(([k, l]) => [k, l.slice()]));
+    },
+    // Adds the question, or replaces the one with the same id (in any chapter). Returns it, or null
+    // when the pack already holds `keep` questions.
+    async saveOwnQuestion(userId, pack, chapter, q, keep) {
+      const k = `${userId}|${pack}`;
+      const all = (data.ownQuestions[k] = data.ownQuestions[k] || {});
+      let at = -1;
+      let from = null;
+      if (q.id)
+        for (const [ch, l] of Object.entries(all)) {
+          const i = l.findIndex((x) => x.id === q.id);
+          if (i >= 0) [from, at] = [ch, i];
+        }
+      if (q.id && at < 0) return undefined;
+      const n = Object.values(all).reduce((m, l) => m + l.length, 0);
+      if (at < 0 && n >= keep) return null;
+      const rec = {
+        ...q,
+        id: q.id || `q${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+        savedAt: new Date().toISOString(),
+      };
+      if (from && from !== chapter) {
+        all[from].splice(at, 1);
+        if (!all[from].length) delete all[from];
+        at = -1;
+      }
+      const list = (all[chapter] = all[chapter] || []);
+      if (at >= 0) list[at] = rec;
+      else list.push(rec);
+      await save();
+      return rec;
+    },
+    async deleteOwnQuestion(userId, pack, id) {
+      const all = data.ownQuestions[`${userId}|${pack}`] || {};
+      for (const [ch, l] of Object.entries(all)) {
+        const i = l.findIndex((x) => x.id === id);
+        if (i < 0) continue;
+        l.splice(i, 1);
+        if (!l.length) delete all[ch];
+        await save();
+        return true;
+      }
+      return false;
     },
     async getPapers(userId) {
       return (data.papers[String(userId)] || []).slice();
