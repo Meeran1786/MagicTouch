@@ -1,0 +1,152 @@
+/* MagicTeacher worksheets and exit tickets (worksheet.html), on top of teacher.css and paper.css */
+.ws-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.ws-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.ws-kind {
+  display: flex;
+  gap: 8px;
+}
+.ws-school {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.ws-school input {
+  min-width: 220px;
+}
+.ws-note {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--mute, #6b5a68);
+  font-size: 15px;
+}
+.ws-goals {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+.ws-match td:first-child {
+  font-weight: 700;
+  width: 28%;
+}
+.ws-slot {
+  width: 70px;
+  text-align: center;
+}
+.ws-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 4px 0 0;
+}
+.ws-lines span {
+  display: block;
+  height: 28px;
+  border-bottom: 1px solid #999;
+}
+/* exit tickets: four slips on one page, cut along the dashed lines */
+.ws-slips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.ws-slip {
+  padding: 14px 16px;
+  border: 1.5px dashed #888;
+  margin: -0.75px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.ws-slip .pp-qs {
+  padding-left: 20px;
+}
+.ws-slip .pp-qs > li {
+  margin: 6px 0;
+}
+.ws-slip .pp-opts {
+  grid-template-columns: 1fr;
+  padding-left: 18px;
+}
+.ws-slip .pp-student {
+  font-size: 12px;
+  margin: 4px 0;
+}
+.ws-slip-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+.ws-slip-title {
+  margin: 0 0 4px;
+  font-style: italic;
+}
+.ws-reflect {
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+.ws-slip .ws-lines span {
+  height: 22px;
+}
+body.ws-exit .ws-sheet {
+  padding: 24px;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm 12mm;
+  }
+  body.ws .tc-bar,
+  body.ws .ws-tools {
+    display: none !important;
+  }
+  body.ws .pp-main {
+    padding: 0;
+    max-width: none;
+  }
+  body.ws .pp-sheet {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+  }
+  .ws-slip {
+    break-inside: avoid;
+    min-height: 128mm;
+  }
+  body.ws:not(.ws-exit) .pp-sheet {
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  body.ws .pp-sheet h1 {
+    font-size: 19px;
+  }
+  body.ws .pp-sec h2 {
+    margin-top: 12px;
+    font-size: 15.5px;
+  }
+  body.ws .pp-qs > li {
+    margin: 5px 0;
+  }
+  body.ws .pp-match {
+    font-size: 13px;
+  }
+  body.ws .pp-match td,
+  body.ws .pp-match th {
+    padding: 3px 6px;
+  }
+  body.ws .ws-lines span {
+    height: 22px;
+  }
+  body.ws .pp-ins {
+    margin: 0 0 4px;
+  }
+}

@@ -209,6 +209,8 @@ async function drawPlan() {
         </button>
         <a class="btn btn-line" href="/teacher/wall.html?l=${esc(encodeURIComponent(lesson().slice(7)))}" target="_blank" rel="noopener">Preview the wall screen</a>
         <button type="button" class="btn btn-line" id="tcPrint"><svg aria-hidden="true"><use href="#i-print" /></svg>Print plan</button>
+        <a class="btn btn-line" href="/teacher/worksheet.html?l=${esc(encodeURIComponent(lesson().slice(7)))}" target="_blank" rel="noopener">Worksheet</a>
+        <a class="btn btn-line" href="/teacher/worksheet.html?k=exit&amp;l=${esc(encodeURIComponent(lesson().slice(7)))}" target="_blank" rel="noopener">Exit ticket</a>
         ${pack.status !== "approved" ? '<span class="tc-draft">Draft: under review</span>' : ""}
       </div>
       <div class="tc-timeline" aria-label="Lesson timeline">
