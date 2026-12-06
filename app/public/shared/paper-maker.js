@@ -67,6 +67,19 @@ export const PRESETS = [
       { type: "la", count: 5, marks: 5, required: 4 },
     ],
   },
+  {
+    key: "board-style",
+    label: "Board-style paper with case studies",
+    marks: 80,
+    minutes: 180,
+    rows: [
+      { type: "mcq", count: 20, marks: 1, required: 20 },
+      { type: "vsa", count: 6, marks: 2, required: 6 },
+      { type: "sa", count: 7, marks: 3, required: 7 },
+      { type: "la", count: 4, marks: 5, required: 3 },
+      { type: "case", count: 3, marks: 4, required: 3 },
+    ],
+  },
 ];
 
 /** Marks a format is worth (each row: required × marks). */

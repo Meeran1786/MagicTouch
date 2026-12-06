@@ -9,7 +9,7 @@ import { questionProblems, objectivesOf, QTYPE, LEVELS } from "./question-bank.j
 
 export const OWN_TOPIC = { id: "own", title: "Our own questions" };
 export const OWN_KEEP = 400; // questions per login and pack
-export const OWN_TEXT_MAX = 1500; // characters in a question or an answer
+export const OWN_TEXT_MAX = 2500; // characters in a question or an answer
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const QID_RE = /^q[a-z0-9]{4,20}$/;
 
@@ -19,6 +19,12 @@ export function cleanOwn(q) {
   const t = (s) => String(s ?? "").trim();
   if (q.type === "match") return { ...base, left: t(q.left), right: t(q.right) };
   if (q.type === "mcq") return { ...base, q: t(q.q), options: (q.options || []).map(t), answer: Number(q.answer) };
+  if (q.type === "case")
+    return {
+      ...base,
+      q: t(q.q),
+      parts: (Array.isArray(q.parts) ? q.parts : []).map((p) => ({ q: t(p && p.q), answer: t(p && p.answer) })),
+    };
   return { ...base, q: t(q.q), answer: t(q.answer) };
 }
 
@@ -33,7 +39,10 @@ export function ownQuestionProblems(q, board) {
     [OWN_TOPIC.id],
     objectivesOf(board).map((o) => o.key),
   );
-  const texts = c.type === "match" ? [c.left, c.right] : [c.q, ...(c.options || []), c.answer];
+  const texts =
+    c.type === "match"
+      ? [c.left, c.right]
+      : [c.q, ...(c.options || []), c.answer, ...(c.parts || []).flatMap((p) => [p.q, p.answer])];
   if (texts.some((s) => typeof s === "string" && s.length > OWN_TEXT_MAX))
     out.push(`keep each part under ${OWN_TEXT_MAX} characters`);
   return out;

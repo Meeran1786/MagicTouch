@@ -126,7 +126,8 @@ export function createServer({
   }
 
   // Small JSON bodies only; the school's team settings may carry two or three small mascot pictures.
-  const bodyLimit = (p) => (p === "/api/school/settings" ? 640 * 1024 : 16 * 1024);
+  const bodyLimit = (p) =>
+    p === "/api/school/settings" ? 640 * 1024 : p === "/api/my-questions" ? 96 * 1024 : 16 * 1024;
   async function readJson(req, limit) {
     return new Promise((resolve) => {
       let size = 0;
