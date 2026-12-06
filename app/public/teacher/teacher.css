@@ -476,6 +476,7 @@ body.tc .view {
   }
   .tc-bar,
   .tc-pick,
+  .tc-today,
   .tc-status,
   .tc-actions,
   .tc-send,
@@ -502,4 +503,117 @@ body.tc .view {
 /* "Show <phase> on the wall": opens the lesson screen at that phase */
 .tc-send-phase {
   margin-top: 12px;
+}
+
+/* ── today's periods (from My week) ── */
+.tc-today {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin: 0 0 16px;
+}
+.tc-today > b {
+  font: 700 18px var(--head);
+  color: var(--ink);
+}
+.tc-today-empty {
+  color: var(--mute);
+}
+.tc-today-chip {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 8px 14px;
+  min-height: 52px;
+  justify-content: center;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  max-width: 320px;
+}
+.tc-today-chip small {
+  color: var(--mute);
+  font-weight: 600;
+}
+.tc-today-chip:hover {
+  border-color: var(--plum);
+}
+
+/* ── your own version of a plan ── */
+.tc-mine {
+  margin-top: 0;
+}
+.tc-mine .sp {
+  flex: 1;
+}
+.tc-yours {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f7f1f5;
+  color: var(--plum);
+  font-weight: 700;
+  font-size: 14px;
+}
+.tc-addweek {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.tc-addweek select {
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+}
+.tc-notes {
+  border-left: 6px solid var(--amber);
+}
+.tc-ed {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+.tc-ed > span {
+  font-weight: 700;
+  color: var(--ink);
+}
+.tc-ed small {
+  margin-left: 10px;
+  font-weight: 500;
+  color: var(--mute);
+}
+.tc-ed textarea,
+.tc-ed input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font: 16px/1.5 var(--body, inherit);
+  color: var(--ink);
+  background: #fff;
+  resize: vertical;
+}
+.tc-ed textarea:focus,
+.tc-ed input:focus {
+  outline: 3px solid rgba(99, 22, 84, 0.25);
+  border-color: var(--plum);
+}
+.tc-edbar {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface, #f7f1f5);
+  padding: 12px 0;
+}
+.tc-edmsg {
+  color: var(--accent);
+  font-weight: 600;
 }

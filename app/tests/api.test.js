@@ -452,3 +452,52 @@ test("school teaching report: lessons shown, class mastery and papers per wall, 
   assert.equal(r.body.lessons[0].seconds, 20 * 60);
   assert.ok(!JSON.stringify(r.body.walls).includes("hash"));
 });
+
+test("plan edits: a login saves its own words for a period plan and can go back to the MagicTouch plan", async () => {
+  const { call } = setup({ allowSignup: "always" });
+  const a = (await call("POST", "/api/auth/signup", { username: "room-10a", password: "classroom1" })).body.token;
+  const b = (await call("POST", "/api/auth/signup", { username: "room-10b", password: "classroom1" })).body.token;
+  const ref = "cbse.class-10-science.1.1";
+  const edit = {
+    outcomes: ["Balance any equation."],
+    phases: [{ title: "Burning ribbon", steps: ["Show it."] }],
+    notes: "Bring Mg ribbon.",
+  };
+  assert.equal((await call("POST", "/api/plan-edits", { ref, edit })).status, 401);
+  assert.equal((await call("POST", "/api/plan-edits", { ref, edit }, a)).status, 200);
+  assert.equal((await call("GET", "/api/plan-edits?ref=" + ref, null, a)).body.edit.notes, "Bring Mg ribbon.");
+  assert.equal((await call("GET", "/api/plan-edits?ref=" + ref, null, b)).body.edit, null, "edits are per login");
+  assert.deepEqual(Object.keys((await call("GET", "/api/plan-edits?pack=cbse.class-10-science", null, a)).body.edits), [
+    "1.1",
+  ]);
+  for (const bad of [
+    { ref: "cbse.class-10-science.1.1.2", edit },
+    { ref: "../x", edit },
+    { ref, edit: { ...edit, phases: [{ steps: [] }] } },
+    { ref, edit: { ...edit, notes: "x".repeat(3000) } },
+    { ref, edit: { ...edit, plan: {} } },
+  ])
+    assert.equal((await call("POST", "/api/plan-edits", bad, a)).status, 400, JSON.stringify(bad).slice(0, 80));
+  await call("POST", "/api/plan-edits", { ref, edit: null }, a);
+  assert.equal((await call("GET", "/api/plan-edits?ref=" + ref, null, a)).body.edit, null);
+});
+
+test("weekly schedule: a login plans its week, Monday to Saturday, up to 8 periods a day", async () => {
+  const { call } = setup();
+  const wall = (await call("POST", "/api/auth/signup", { username: "room-10a", password: "classroom1" })).body.token;
+  const week = "2026-12-07";
+  const days = { "2026-12-07": ["cbse.class-10-science.1.1"], "2026-12-09": ["cbse.class-10-maths.2.1"] };
+  assert.equal((await call("POST", "/api/schedule", { week, days }, wall)).status, 200);
+  const got = (await call("GET", "/api/schedule?week=" + week, null, wall)).body.days;
+  assert.deepEqual(got["2026-12-09"], ["cbse.class-10-maths.2.1"]);
+  assert.deepEqual(got["2026-12-12"], []);
+  assert.deepEqual((await call("GET", "/api/schedule?week=2026-12-14", null, wall)).body.days, {});
+  for (const bad of [
+    { week: "2026-12-08", days },
+    { week, days: { "2026-12-13": ["cbse.class-10-science.1.1"] } },
+    { week, days: { "2026-12-07": ["lesson:cbse.class-10-science.1.1"] } },
+    { week, days: { "2026-12-07": Array(9).fill("cbse.class-10-science.1.1") } },
+  ])
+    assert.equal((await call("POST", "/api/schedule", bad, wall)).status, 400, JSON.stringify(bad).slice(0, 80));
+  assert.equal((await call("GET", "/api/schedule?week=nope", null, wall)).status, 400);
+});

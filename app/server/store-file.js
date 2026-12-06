@@ -13,6 +13,8 @@ const EMPTY = () => ({
   settings: {},
   mastery: {},
   papers: {},
+  planEdits: {},
+  schedules: {},
 });
 
 // Version 1 files had no kinds of login: the first login becomes the school's own.
@@ -24,6 +26,8 @@ function migrate(data) {
   data.usage = data.usage || {};
   data.mastery = data.mastery || {};
   data.papers = data.papers || {};
+  data.planEdits = data.planEdits || {};
+  data.schedules = data.schedules || {};
   data.version = 2;
   return data;
 }
@@ -207,6 +211,31 @@ export function createFileStore(file) {
       if (list.length > keep) list.length = keep;
       await save();
       return rec;
+    },
+    // A teacher's own edits to period plans (MagicTeacher), per wall login and period ref.
+    async setPlanEdit(userId, ref, edit) {
+      const k = `${userId}|${ref}`;
+      if (edit) data.planEdits[k] = { ...edit, savedAt: new Date().toISOString() };
+      else delete data.planEdits[k];
+      await save();
+      return edit ? data.planEdits[k] : null;
+    },
+    async getPlanEdits(userId, prefix) {
+      const out = {};
+      const head = `${userId}|${prefix}`;
+      for (const [k, v] of Object.entries(data.planEdits)) if (k.startsWith(head)) out[k.slice(head.length)] = v;
+      return out;
+    },
+    // The weekly schedule (MagicTeacher): per wall login and week (its Monday), { "<day>": [period refs] }.
+    async setSchedule(userId, week, days) {
+      const k = `${userId}|${week}`;
+      if (Object.values(days).some((l) => l.length)) data.schedules[k] = days;
+      else delete data.schedules[k];
+      await save();
+      return data.schedules[k] || {};
+    },
+    async getSchedule(userId, week) {
+      return data.schedules[`${userId}|${week}`] || {};
     },
     async getPapers(userId) {
       return (data.papers[String(userId)] || []).slice();

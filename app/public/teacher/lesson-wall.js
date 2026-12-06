@@ -15,6 +15,7 @@ import { Backdrops } from "/shared/scene-backdrops.js";
 import { startInput } from "/shared/input/pointer.js";
 import { levelLabel } from "/shared/levels.js";
 import { PHASES, parseLessonRef } from "/shared/curriculum-schema.js";
+import { applyPlanEdit } from "/shared/plan-edit.js";
 import { mountMastery } from "./mastery-wall.js";
 
 const $ = (id) => document.getElementById(id);
@@ -33,6 +34,21 @@ const ref = parseLessonRef(new URLSearchParams(location.search).get("l"));
 startInput();
 main().catch((e) => fail("This lesson could not open: " + e.message));
 
+// The teacher's own version of this plan, when they saved one with this wall's login.
+async function teacherEdit() {
+  const token = localStorage.getItem("wallAuthToken");
+  if (!token) return null;
+  try {
+    const r = await fetch(`/api/plan-edits?ref=${ref.board}.${ref.pack}.${ref.chapter}.${ref.topic}`, {
+      cache: "no-store",
+      headers: { Authorization: "Bearer " + token },
+    });
+    return r.ok ? (await r.json()).edit : null;
+  } catch {
+    return null;
+  }
+}
+
 function fail(text) {
   const box = el("div", "lw-fail st-card");
   box.append(el("b", null, "Lesson not found"), el("p", null, text));
@@ -47,7 +63,7 @@ async function main() {
   const chapter = pack.chapters[ref.chapter - 1];
   const topic = chapter && chapter.topics[ref.topic - 1];
   if (!topic) return fail("This chapter has no period plan " + ref.topic + " yet.");
-  const plan = topic.plan;
+  const plan = applyPlanEdit(topic.plan, await teacherEdit());
   const wall = plan.wall || {};
   const stageInfo = { level: pack.level, subject: pack.subject, title: chapter.title + " " + topic.title };
 
