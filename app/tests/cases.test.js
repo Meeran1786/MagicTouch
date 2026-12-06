@@ -4,7 +4,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const WITH_CASES = ["class-9", "class-10"].flatMap((l) => ["science", "maths", "social"].map((s) => `cbse/${l}-${s}`));
+const WITH_CASES = ["class-8", "class-9", "class-10"].flatMap((l) =>
+  ["science", "maths", "social"].map((s) => `cbse/${l}-${s}`),
+);
 
 test("every chapter of the classes with cases has a complete case", () => {
   for (const f of WITH_CASES) {
