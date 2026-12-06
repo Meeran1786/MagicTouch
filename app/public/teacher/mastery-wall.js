@@ -9,6 +9,7 @@ import { ME } from "/shared/motion-engine.js";
 import { MASTERY_LEVELS, masteryLevel, masterySummary } from "/shared/curriculum-schema.js";
 import { chapterPool, practiceSet, practiceResult, PRACTICE_SIZE } from "/shared/practice.js";
 import { runPractice } from "./practice-wall.js";
+import { loadBankWithOwn } from "/shared/own-questions.js";
 
 const TOKEN_KEY = "wallAuthToken";
 const el = (tag, cls, text) => {
@@ -316,12 +317,7 @@ export function mountMastery(view, ctx) {
   // ── a Learning Path practice set for the picked chapter ──
   async function practise() {
     if (bank === undefined) {
-      try {
-        const r = await fetch(`/question-bank/${ref.board}/${ref.pack}.json`);
-        bank = r.ok ? await r.json() : null;
-      } catch {
-        bank = null;
-      }
+      bank = await loadBankWithOwn(pack, `${ref.board}.${ref.pack}`, localStorage.getItem(TOKEN_KEY));
     }
     const ci = pick;
     const c = pack.chapters[ci];

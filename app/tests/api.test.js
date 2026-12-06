@@ -501,3 +501,59 @@ test("weekly schedule: a login plans its week, Monday to Saturday, up to 8 perio
     assert.equal((await call("POST", "/api/schedule", bad, wall)).status, 400, JSON.stringify(bad).slice(0, 80));
   assert.equal((await call("GET", "/api/schedule?week=nope", null, wall)).status, 400);
 });
+
+test("own questions: a login adds, edits and deletes its own questions per pack and chapter", async () => {
+  const { call } = setup({ allowSignup: "always" });
+  const a = (await call("POST", "/api/auth/signup", { username: "room-10a", password: "classroom1" })).body.token;
+  const b = (await call("POST", "/api/auth/signup", { username: "room-10b", password: "classroom1" })).body.token;
+  const pack = "cbse.class-10-science";
+  const question = {
+    type: "sa",
+    objective: "apply",
+    level: "hard",
+    q: "Why do we store chips in nitrogen?",
+    answer: "To stop rancidity.",
+  };
+  assert.equal(
+    (await call("POST", "/api/my-questions", { pack, chapter: "carbon-and-its-compounds", question })).status,
+    401,
+  );
+  const r = await call("POST", "/api/my-questions", { pack, chapter: "chemical-reactions-and-equations", question }, a);
+  assert.equal(r.status, 200);
+  assert.match(r.body.question.id, /^q[a-z0-9]+$/);
+  assert.equal(r.body.question.topic, "own");
+  const id = r.body.question.id;
+  let got = (await call("GET", "/api/my-questions?pack=" + pack, null, a)).body.chapters;
+  assert.equal(got["chemical-reactions-and-equations"].length, 1);
+  assert.deepEqual((await call("GET", "/api/my-questions?pack=" + pack, null, b)).body.chapters, {}, "per login");
+  // edit, and move it to another chapter
+  const edit = { ...question, id, level: "medium" };
+  assert.equal(
+    (await call("POST", "/api/my-questions", { pack, chapter: "acids-bases-and-salts", question: edit }, a)).status,
+    200,
+  );
+  got = (await call("GET", "/api/my-questions?pack=" + pack, null, a)).body.chapters;
+  assert.deepEqual(Object.keys(got), ["acids-bases-and-salts"]);
+  assert.equal(got["acids-bases-and-salts"][0].level, "medium");
+  assert.equal(
+    (await call("POST", "/api/my-questions", { pack, chapter: "x", question: { ...edit, id: "qzzzzzz" } }, a)).status,
+    404,
+  );
+  for (const bad of [
+    { pack: "../x", chapter: "x", question },
+    { pack, chapter: "Bad Id", question },
+    { pack, chapter: "x", question: { ...question, objective: "info" } },
+    { pack: "bse-tg.class-10-maths", chapter: "sets", question },
+    {
+      pack,
+      chapter: "x",
+      question: { type: "mcq", objective: "remember", level: "easy", q: "?", options: ["a", "a", "b", "c"], answer: 0 },
+    },
+    { pack, chapter: "x", question: { type: "blank", objective: "remember", level: "easy", q: "No gap", answer: "x" } },
+    { pack, chapter: "x", question: { ...question, answer: "x".repeat(2000) } },
+  ])
+    assert.equal((await call("POST", "/api/my-questions", bad, a)).status, 400, JSON.stringify(bad).slice(0, 90));
+  assert.equal((await call("POST", "/api/my-questions/delete", { pack, id }, b)).status, 404);
+  assert.equal((await call("POST", "/api/my-questions/delete", { pack, id }, a)).status, 200);
+  assert.deepEqual((await call("GET", "/api/my-questions?pack=" + pack, null, a)).body.chapters, {});
+});

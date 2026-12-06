@@ -12,6 +12,7 @@ import crypto from "node:crypto";
 import { parseLessonRef, quizProblems, masteryLevel, MASTERY_KEEP } from "../public/shared/curriculum-schema.js";
 import { paperProblems, PAPERS_KEEP } from "../public/shared/paper-maker.js";
 import { planEditProblems } from "../public/shared/plan-edit.js";
+import { ownQuestionProblems, cleanOwn, chapterIdOk, OWN_KEEP } from "../public/shared/own-questions.js";
 import { scheduleProblems, periodRef, weekDays } from "../public/shared/schedule.js";
 
 export const LIMITS = {
@@ -382,6 +383,43 @@ export function createApi({
       if (problems.length) return err(400, "Schedule: " + problems.join("; "));
       const days = Object.fromEntries(weekDays(body.week).map((d) => [d, (body.days[d] || []).slice()]));
       return ok({ week: body.week, days: await store.setSchedule(user.id, body.week, days) });
+    },
+
+    // A teacher's own questions (MagicTeacher), per wall login and pack ("<board>.<pack>").
+    // GET ?pack= → { pack, chapters: { "<chapter id>": [question] } }
+    "GET /api/my-questions": async ({ user, query }) => {
+      if (!user) return err(401, "Not logged in.");
+      const pack = String(query.pack || "");
+      if (!PACK_RE.test(pack)) return err(400, "Unknown curriculum pack.");
+      return ok({ pack, chapters: await store.getOwnQuestions(user.id, pack) });
+    },
+    // POST { pack, chapter, question } adds a question; with question.id it replaces that one.
+    "POST /api/my-questions": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const pack = String(body.pack || "");
+      if (!PACK_RE.test(pack)) return err(400, "Unknown curriculum pack.");
+      if (!chapterIdOk(body.chapter)) return err(400, "Unknown chapter.");
+      const q = body.question;
+      const problems = ownQuestionProblems(q, pack.split(".")[0]);
+      if (problems.length) return err(400, "Question: " + problems.join("; "));
+      const rec = await store.saveOwnQuestion(
+        user.id,
+        pack,
+        body.chapter,
+        { ...cleanOwn(q), ...(q.id ? { id: String(q.id) } : {}) },
+        OWN_KEEP,
+      );
+      if (rec === undefined) return err(404, "No such question.");
+      if (rec === null) return err(409, `This subject already has ${OWN_KEEP} of your own questions.`);
+      return ok({ question: rec });
+    },
+    // POST { pack, id } removes one of them.
+    "POST /api/my-questions/delete": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const pack = String(body.pack || "");
+      if (!PACK_RE.test(pack)) return err(400, "Unknown curriculum pack.");
+      const done = await store.deleteOwnQuestion(user.id, pack, String(body.id || ""));
+      return done ? ok({ deleted: true }) : err(404, "No such question.");
     },
 
     // Question papers (MagicTeacher paper maker): saved per wall login.
