@@ -365,3 +365,28 @@ test("teams: defaults, the school renames them, walls play a game", async () => 
 function api_poll(call, token) {
   return call("GET", "/api/state", {}, token, "1.1.1.1", { "x-mt-client": "wall" });
 }
+
+test("class mastery: the wall saves whole-class quiz results per period and reads them per pack", async () => {
+  const { call } = setup();
+  const wall = (await call("POST", "/api/auth/signup", { username: "room-4b", password: "classroom1" })).body.token;
+  const quiz = { score: 5, total: 6, hard: 1, hardTotal: 1 };
+  assert.equal((await call("POST", "/api/mastery", { lesson: "cbse.class-10-science.1.1", ...quiz })).status, 401);
+  const r = await call("POST", "/api/mastery", { lesson: "cbse.class-10-science.1.1", ...quiz }, wall);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.level, 3, "a strong first quiz is Proficient");
+  assert.equal(r.body.quizzes[0].day, "1970-01-01");
+  for (const bad of [
+    { lesson: "cbse.class-10-science.1.1.2", ...quiz },
+    { lesson: "../x", ...quiz },
+    { lesson: "cbse.class-10-science.1.1", ...quiz, score: 7 },
+    { lesson: "cbse.class-10-science.1.1", ...quiz, hard: 2 },
+  ])
+    assert.equal((await call("POST", "/api/mastery", bad, wall)).status, 400, JSON.stringify(bad));
+  for (let i = 0; i < 12; i++)
+    await call("POST", "/api/mastery", { lesson: "cbse.class-10-science.1.2", ...quiz }, wall);
+  const got = (await call("GET", "/api/mastery?pack=cbse.class-10-science", null, wall)).body.periods;
+  assert.deepEqual(Object.keys(got).sort(), ["1.1", "1.2"]);
+  assert.equal(got["1.2"].length, 10, "keeps the last 10 quizzes");
+  assert.equal((await call("GET", "/api/mastery?pack=cbse.class-10-maths", null, wall)).body.periods["1.1"], undefined);
+  assert.equal((await call("GET", "/api/mastery?pack=../etc", null, wall)).status, 400);
+});

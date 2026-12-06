@@ -53,7 +53,10 @@ _Show this lesson on the wall_ opens the lesson screen (`public/teacher/wall.htm
 `lesson:<board>.<pack>.<chapter>.<period>[.<phase>]`): the current phase, step and questions in projector-size
 text, the five phases, a phase clock and the key words, with **Diagram** (the phase's wall activity, else the plan's
 `wall.diagram`) and **3D model** (`wall.model3d`, an activity with a `scene3d` picture) tabs. A pack opens at a
-step with `/engine/?a=<id>&step=<label>`.
+step with `/engine/?a=<id>&step=<label>`. The **Class mastery** tab runs the period's multiple-choice questions as a
+whole-class quiz and shows the class's level for every period of the subject (Not started, Tried, Familiar,
+Proficient, Mastered; rules in `masteryLevel()`). Results are kept per wall login and period by
+`GET`/`POST /api/mastery`, the last 10 quizzes each, with nothing stored per child.
 
 **Phone remote:** the server prints a "Phone remote" address such as `http://192.168.1.20:8090/`.
 Open it on a phone on the same Wi-Fi and sign in with the same school login. From the phone the

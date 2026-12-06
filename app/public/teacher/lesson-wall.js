@@ -2,18 +2,20 @@
 // Opened by the wall launcher for the app id "lesson:<board>.<pack>.<chapter>.<topic>[.<phase>]"
 // as /teacher/wall.html?l=<that ref> (see parseLessonRef in shared/curriculum-schema.js).
 //
-// Three tabs: Lesson (the current 5E phase, its step and the questions to ask, in big projector
+// Four tabs: Lesson (the current 5E phase, its step and the questions to ask, in big projector
 // text, with the key words and a phase timer beside it), Diagram (the phase's wall activity, or the
 // plan's "wall.diagram") and 3D (the plan's "wall.model3d", a realistic 3D activity). Diagram and
 // 3D are the real activity pages in a frame; the frame is emptied when its tab is hidden, so its
 // loops, sounds and camera stop. This page keeps the one pen tracker and forwards taps into the
-// frame (data-mt-input="forward", shared/input/pointer.js).
+// frame (data-mt-input="forward", shared/input/pointer.js). Class mastery (mastery-wall.js) runs the
+// class quiz and shows the class's level for every period of the subject.
 // Gold Standard (CLAUDE.md §7): ME.split, ME.toggle, .st-steps chips, ME.reads, ME.sound, ME.solved.
 import { ME } from "/shared/motion-engine.js";
 import { Backdrops } from "/shared/scene-backdrops.js";
 import { startInput } from "/shared/input/pointer.js";
 import { levelLabel } from "/shared/levels.js";
 import { PHASES, parseLessonRef } from "/shared/curriculum-schema.js";
+import { mountMastery } from "./mastery-wall.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -230,20 +232,28 @@ async function main() {
   const tabs = [{ id: "lesson", label: "Lesson" }];
   if (diagramOf() || plan.phases.some((p) => p.activity)) tabs.push({ id: "diagram", label: "Diagram" });
   if (wall.model3d) tabs.push({ id: "model3d", label: "3D model" });
+  tabs.push({ id: "mastery", label: "Class mastery" });
   const toggle = ME.toggle($("lwTabs"), tabs, "lesson", (id) => show(id));
   toggle.el.classList.add("lw-tab-row");
   function drawTabs() {
     const b = toggle.el.querySelector('[data-id="diagram"]');
     if (b) b.disabled = !diagramOf();
   }
-  const views = { lesson: $("lwLesson"), diagram: $("lwDiagram"), model3d: $("lw3d") };
+  const views = { lesson: $("lwLesson"), diagram: $("lwDiagram"), model3d: $("lw3d"), mastery: $("lwMastery") };
+  let mastery = null;
   function show(id) {
     tab = id;
     document.body.dataset.tab = id;
     Object.entries(views).forEach(([k, v]) => v.classList.toggle("on", k === id));
-    if (id === "lesson") {
-      emptyFrames();
-    } else showFrame(id);
+    if (id === "lesson" || id === "mastery") emptyFrames();
+    else showFrame(id);
+    if (id === "mastery") {
+      if (!mastery) {
+        mastery = mountMastery(views.mastery, { pack, ref, chapter, topic });
+        Backdrops.attach(views.mastery, Object.assign({ backdropMode: "full" }, stageInfo));
+      }
+      mastery.refresh();
+    }
   }
   function emptyFrames() {
     [views.diagram, views.model3d].forEach((v) => v.replaceChildren());
