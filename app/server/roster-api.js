@@ -19,6 +19,7 @@ import {
 import { mondayOf } from "../public/shared/schedule.js";
 import { chapterExists } from "./curriculum-index.js";
 import { homeAddress } from "../public/shared/online.js";
+import { houseOk, splitHouses, houseTable, weekPoints, weekStreak } from "../public/shared/rewards.js";
 import {
   ROSTER,
   CLASS_CODE_LEN,
@@ -61,7 +62,14 @@ export async function eraseChildData(store, st, at) {
     }
 }
 
-export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms).toISOString().slice(0, 10) }) {
+export function rosterRoutes({
+  store,
+  now,
+  ok,
+  err,
+  dayKey = (ms) => new Date(ms).toISOString().slice(0, 10),
+  teams = async () => [],
+}) {
   const isSchool = (u) => u && u.role === "school";
   const mayUse = (user, section) => !!section && (isSchool(user) || section.wall === user.id);
   const iso = () => new Date(now()).toISOString();
@@ -78,6 +86,7 @@ export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms
     pinAt: s.pinAt || null,
     note: s.note || "",
     noteAt: s.noteAt || null,
+    house: houseOk(s.house ?? null) ? (s.house ?? null) : null,
     created: s.created,
     updated: s.updated,
   });
@@ -224,6 +233,10 @@ export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms
           const { st, e: e2 } = await studentFor(user, b.id);
           if (e2) return e2;
           const rec = { ...st, section: s.id, name, roll, updated: iso() };
+          if (b.house !== undefined) {
+            if (!houseOk(b.house)) return err(400, `Student ${i + 1}: choose one of the four houses`);
+            rec.house = b.house;
+          }
           // the teacher's short note for the parent page
           if (b.note !== undefined && mayKeepData(st)) {
             const note = cleanText(b.note, ROSTER.noteMax);
@@ -297,6 +310,32 @@ export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms
       const { st, e } = await studentFor(user, query.student);
       if (e) return e;
       return ok({ student: pubStudent(st), history: st.consentLog || [] });
+    },
+
+    // POST { section } splits the section's students into the four houses in roll order (phase 7).
+    "POST /api/roster/houses": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const { s, e } = await sectionFor(user, body.section);
+      if (e) return e;
+      const list = (await store.getRoster()).students.filter((x) => x.section === s.id).sort(byRoll);
+      if (!list.length) return err(400, "Add students first.");
+      const split = splitHouses(list);
+      const saved = await store.putStudents(
+        list.map((x) => ({ ...x, house: split[x.id], updated: iso() })),
+        ROSTER.logKeep,
+      );
+      return ok({ students: saved.map(pubStudent) });
+    },
+    // GET ?section= → { houses: [{ house, name, mascot, points, members }] } this week, students with consent
+    "GET /api/class/houses": async ({ user, query }) => {
+      if (!user) return err(401, "Not logged in.");
+      const { s, e } = await sectionFor(user, query.section);
+      if (e) return e;
+      const today = dayKey(now());
+      const rows = [];
+      for (const st of (await store.getRoster()).students.filter((x) => x.section === s.id && mayKeepData(x)))
+        rows.push({ house: st.house ?? null, points: weekPoints(await store.getStudentWork(st.id), today) });
+      return ok({ houses: houseTable(rows, await teams()) });
     },
 
     // POST { students: [id] } makes new parent codes. Each code is shown once, for the parent letter;
@@ -496,10 +535,14 @@ export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms
           sets,
           week: { sets: wSets, seconds: wSecs },
           homework: hw,
+          house: st.house ?? null,
+          points: weekPoints(all, today),
+          streak: weekStreak(all, today).weeks,
         });
       }
       const waiting = r.students.filter((x) => x.section === s.id && !mayKeepData(x)).length;
-      return ok({ pack, week, students, homework, waiting });
+      const houses = students.some((x) => x.house !== null) ? houseTable(students, await teams()) : [];
+      return ok({ pack, week, students, homework, waiting, houses });
     },
 
     // For the MagicTouch cloud sync (school login): changes after `after`, oldest first, each with

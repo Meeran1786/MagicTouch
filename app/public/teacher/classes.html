@@ -103,6 +103,14 @@
               <div class="cl-tools">
                 <label class="cl-check"><input type="checkbox" id="clAll" /> Select all</label>
                 <button type="button" class="btn btn-line" id="clSelPending">Select those without an answer</button>
+                <button
+                  type="button"
+                  class="btn btn-line"
+                  id="clHouses"
+                  title="Split the class into the school's four houses, in roll order"
+                >
+                  Split into houses
+                </button>
                 <span class="sp"></span>
                 <button type="button" class="btn btn-line" id="clCards" disabled>Print sign-in cards</button>
                 <button type="button" class="btn btn-primary" id="clLetters" disabled>Print parent letters</button>
@@ -154,6 +162,7 @@
                     <button type="button" class="btn btn-line" id="clRepCsv">Download CSV</button>
                   </div>
                   <p class="pp-help" id="clRepInfo"></p>
+                  <div class="cl-houses" id="clRepHouses" aria-label="Houses this week"></div>
                   <div class="cl-repwrap"><table class="cl-rep" id="clRep"></table></div>
                   <p class="cl-replegend" id="clRepLegend"></p>
                 </div>

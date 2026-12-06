@@ -116,6 +116,7 @@ export function mountMastery(view, ctx) {
     pickStudent();
   });
   let students = [];
+  let houses = []; // this week's house points of the class (phase 7)
   prac.append(el("div", "st-info-tag", "Practice a chapter"), pracCh, pracLv, pracGo, turnGo);
   s.panel.append(now, prac, key);
 
@@ -327,9 +328,12 @@ export function mountMastery(view, ctx) {
   // ── student turn: whose turn? (the class list of this wall's sections, parents agreed) ──
   async function loadStudents() {
     try {
-      students = (await api("GET", "/api/wall/students?pack=" + encodeURIComponent(packKey))).students || [];
+      const r = await api("GET", "/api/wall/students?pack=" + encodeURIComponent(packKey));
+      students = r.students || [];
+      houses = r.houses || [];
     } catch {
       students = [];
+      houses = [];
     }
     turnGo.hidden = !students.length || pracGo.hidden;
   }
@@ -341,6 +345,13 @@ export function mountMastery(view, ctx) {
     const head = el("div", "lw-head");
     head.append(el("span", "lw-count", `Whose turn? · ${c.title}`));
     const grid = el("div", "lp-names");
+    const hb = el("div", "lp-houses");
+    const lead = Math.max(0, ...houses.map((h) => h.points));
+    houses.forEach((h) => {
+      const x = el("span", "lp-house" + (lead && h.points === lead ? " top" : ""));
+      x.append(el("b", "", `${h.mascot} ${h.name}`), el("span", "", ` ${h.points}`));
+      hb.append(x);
+    });
     students.forEach((st) => {
       const lv = st.levels[c.id] || 0;
       const b = el("button", "st-btn lp-quiet lp-name");
@@ -363,7 +374,7 @@ export function mountMastery(view, ctx) {
     });
     const row = el("div", "lp-row");
     row.append(back);
-    board.append(head, grid, row);
+    board.append(head, ...(houses.length ? [hb] : []), grid, row);
   }
 
   async function practise(student = null) {
@@ -441,6 +452,11 @@ export function mountMastery(view, ctx) {
         seconds: Math.min(3600, Math.round((Date.now() - began) / 1000)),
       });
       student.levels[c.id] = r.level;
+      if (r.house && r.points) {
+        const h = houses.find((x) => x.house === r.house.index);
+        if (h) h.points += r.points;
+        done.insertBefore(el("p", "lw-last", `+${r.points} points for ${r.house.mascot} ${r.house.name}`), lvLine);
+      }
       const up = r.level > r.before && r.level >= 2;
       lvLine.textContent =
         (up ? `Level up for ${student.name.split(" ")[0]}: ` : `${student.name.split(" ")[0]}'s level: `) +

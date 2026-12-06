@@ -19,12 +19,13 @@ import {
   taughtInClass,
   recentPractice,
 } from "../public/shared/parent.js";
+import { weekStreak, weekPoints, houseOk } from "../public/shared/rewards.js";
 import { eraseChildData, CONSENT_LOG_KEEP, NO_NOTE } from "./roster-api.js";
 
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const DAY = 24 * 60 * 60 * 1000;
 
-export function parentRoutes({ store, now, ok, err, dayKey, licence }) {
+export function parentRoutes({ store, now, ok, err, dayKey, licence, teams = async () => [] }) {
   const fails = new Map(); // "ip:<ip>" → [times], memory only
   const blocked = (k) => {
     const t = now();
@@ -143,7 +144,14 @@ export function parentRoutes({ store, now, ok, err, dayKey, licence }) {
         tests: testSummary(await store.getClasswork("test", sec.id), st.id),
         inClass,
         note: st.note ? { text: st.note, at: st.noteAt } : null,
+        streak: weekStreak(work, today),
+        points: weekPoints(work, today),
+        house: null,
       };
+      if (houseOk(st.house ?? null) && st.house !== null && st.house !== undefined) {
+        const t = (await teams())[st.house];
+        if (t) out.progress.house = { name: t.name, mascot: t.mascot || "" };
+      }
       return ok(out);
     },
 

@@ -157,6 +157,14 @@ export function mountClasswork(api) {
       `${report.students.length} students with a parent's consent` +
       (report.waiting ? ` · ${report.waiting} waiting for consent are not shown` : "") +
       ". This week = from Monday.";
+    $("clRepHouses").innerHTML = (report.houses || [])
+      .slice()
+      .sort((a, b) => b.points - a.points)
+      .map(
+        (h, i) =>
+          `<span class="cl-hp${i === 0 && h.points ? " top" : ""}"><b>${esc(h.mascot)} ${esc(h.name)}</b> ${h.points} points <small>${h.members} students</small></span>`,
+      )
+      .join("");
     const head = `<thead><tr><th>Roll</th><th>Name</th>${chs
       .map((c, i) => `<th title="${esc(c.title)}">${i + 1}</th>`)
       .join(
@@ -177,7 +185,7 @@ export function mountClasswork(api) {
             return `<td>${st.done ? (st.late ? '<span class="cl-pill pending">late</span>' : '<span class="cl-pill given">done</span>') : st.overdue ? '<span class="cl-pill refused">not done</span>' : `${st.sets}/${st.need}`}</td>`;
           })
           .join("");
-        return `<tr><td>${esc(s.roll)}</td><th scope="row">${esc(s.name)}</th>${cells}<td>${s.week.sets} sets · ${mins} min</td>${hwCells}</tr>`;
+        return `<tr><td>${esc(s.roll)}</td><th scope="row">${esc(s.name)}</th>${cells}<td>${s.week.sets} sets · ${mins} min${s.streak ? ` · 🔥${s.streak}` : ""}${s.points ? ` · ${s.points} pts` : ""}</td>${hwCells}</tr>`;
       })
       .join("");
     $("clRep").innerHTML = head + `<tbody>${body}</tbody>`;

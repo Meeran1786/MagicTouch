@@ -5,6 +5,7 @@ import { levelLabel } from "/shared/levels.js";
 import { MASTERY_LEVELS } from "/shared/curriculum-schema.js";
 import { chapterPool, practiceSet, practiceResult } from "/shared/practice.js";
 import { sameAnswer, upNext, levelKey, levelText, PIN_LEN } from "/shared/tutor.js";
+import { REWARDS } from "/shared/rewards.js";
 import { MagicAudio } from "/shared/audio-engine.js";
 
 const KEY = "mtStudentToken";
@@ -191,9 +192,29 @@ async function drawWeek() {
     $("tuWeek").textContent = w.sets
       ? `This week: ${w.sets} ${w.sets === 1 ? "set" : "sets"}, ${mins} ${mins === 1 ? "minute" : "minutes"}, on ${w.days.length} ${w.days.length === 1 ? "day" : "days"}.`
       : "No practice yet this week. Five questions is all it takes.";
+    drawRewards(w);
   } catch {
     $("tuWeek").textContent = "";
   }
+}
+// streak and house points (phase 7)
+function rewardsLine(r) {
+  const parts = [];
+  if (r.streak)
+    parts.push(
+      r.streak.weeks
+        ? `🔥 ${r.streak.weeks}-week streak${r.streak.need ? ` · ${r.streak.need} more ${r.streak.need === 1 ? "set" : "sets"} this week keeps it` : ""}`
+        : r.streak.need
+          ? `Practise ${r.streak.need} more ${r.streak.need === 1 ? "set" : "sets"} this week to start a streak`
+          : "",
+    );
+  if (r.house) parts.push(`${r.house.mascot} ${r.house.name}: you earned ${r.weekPoints ?? r.points} points this week`);
+  return parts.filter(Boolean);
+}
+function drawRewards(w) {
+  const lines = rewardsLine(w);
+  $("tuRewards").classList.toggle("hidden", !lines.length);
+  $("tuRewards").innerHTML = lines.map((l) => `<span>${esc(l)}</span>`).join("");
 }
 async function drawHomework() {
   let list = [];
@@ -258,21 +279,26 @@ function drawChapters() {
     .map((c, i) => {
       const lv = levels[c.id] || 0;
       const n = (progress[c.id] && progress[c.id].results.length) || 0;
-      return `<li><button type="button" class="tu-chapter" data-ch="${esc(c.id)}">
+      const testable = lv >= REWARDS.testFromLevel && chapterPool(packData, bank, c.id).length >= REWARDS.testMin;
+      return `<li class="${testable ? "tu-has-test" : ""}"><button type="button" class="tu-chapter" data-ch="${esc(c.id)}">
         <span class="tu-num">${i + 1}</span>
         <span class="tu-ctitle">${esc(c.title)}${planned.includes(c.id) ? ' <em class="tu-week">this week</em>' : ""}</span>
         <span class="tu-lv ${levelKey(lv)}"><i></i>${esc(levelText(lv))}</span>
         <span class="tu-bar5">${[1, 2, 3, 4].map((k) => `<b class="${lv >= k ? "on" : ""}"></b>`).join("")}</span>
-        <small>${n ? n + (n === 1 ? " set" : " sets") : ""}</small></button></li>`;
+        <small>${n ? n + (n === 1 ? " set" : " sets") : ""}</small></button>${
+          testable
+            ? `<button type="button" class="tu-btn tu-line tu-test-btn" data-test="${esc(c.id)}" aria-label="Chapter test: ${esc(c.title)}">Test</button>`
+            : ""
+        }</li>`;
     })
     .join("");
 }
 
 // ── practice ──
-function startPractice(chapterId) {
+function startPractice(chapterId, test = false) {
   const ch = packData.chapters.find((c) => c.id === chapterId);
   const pool = chapterPool(packData, bank, chapterId);
-  if (pool.length < 3) return;
+  if (pool.length < 3 || (test && pool.length < REWARDS.testMin)) return;
   const lastKey = `mtTutorLast:${keyOf(pack)}.${chapterId}`;
   let avoid = [];
   try {
@@ -280,10 +306,12 @@ function startPractice(chapterId) {
   } catch {
     avoid = [];
   }
-  const set = practiceSet(pool, { seed: Date.now() % 100000, avoid, board: pack.board });
+  const size = test ? Math.min(REWARDS.testSize, pool.length) : undefined;
+  const set = practiceSet(pool, { seed: Date.now() % 100000, avoid: test ? [] : avoid, board: pack.board, size });
   sessionStorage.setItem(lastKey, JSON.stringify(set.map((q) => q.key)));
-  run = { ch, set, i: 0, answers: [], started: Date.now(), hintsUsed: 0 };
-  $("tuPChap").textContent = ch.title;
+  run = { ch, set, i: 0, answers: [], started: Date.now(), hintsUsed: 0, test };
+  $("tuPChap").textContent = test ? `Chapter test · ${ch.title}` : ch.title;
+  $("tuHint").classList.toggle("hidden", test);
   show("tuPractice");
   drawQuestion();
 }
@@ -296,8 +324,9 @@ function drawQuestion() {
       return `<i class="${a ? (a.right ? "right" : "wrong") : i === run.i ? "now" : ""}"></i>`;
     })
     .join("");
-  $("tuQLevel").textContent =
-    `Question ${run.i + 1} of ${run.set.length} · ${q.level === "hard" ? "Challenge" : q.level === "easy" ? "Warm-up" : "Practice"}`;
+  $("tuQLevel").textContent = run.test
+    ? `Question ${run.i + 1} of ${run.set.length} · one try, no hints`
+    : `Question ${run.i + 1} of ${run.set.length} · ${q.level === "hard" ? "Challenge" : q.level === "easy" ? "Warm-up" : "Practice"}`;
   $("tuQTitle").textContent = q.q;
   $("tuHints").innerHTML = "";
   $("tuFeedback").textContent = "";
@@ -359,7 +388,7 @@ function check() {
   if (right) {
     sfx("success");
     finishQuestion(run.q.tries === 1, "Yes! That's right.");
-  } else if (run.q.tries === 1) {
+  } else if (run.q.tries === 1 && !run.test) {
     sfx("wrong");
     $("tuFeedback").textContent = "Not quite. Try again, or take a hint.";
     $("tuFeedback").className = "tu-feedback bad";
@@ -415,15 +444,26 @@ async function nextQuestion() {
       pack: keyOf(pack),
       chapter: run.ch.id,
       ...res,
-      hints: run.hintsUsed,
+      hints: run.test ? 0 : run.hintsUsed,
       seconds,
+      ...(run.test ? { test: true } : {}),
     });
   } catch (err) {
     $("tuDoneTip").textContent = err.message;
   }
-  $("tuDoneTitle").textContent =
-    res.score === res.total ? "Perfect!" : res.score >= res.total - 1 ? "Great work!" : "Good practice!";
-  $("tuScore").textContent = `${res.score} of ${res.total} right first time`;
+  $("tuDoneTitle").textContent = run.test
+    ? res.score / res.total >= 0.8
+      ? "Chapter test passed!"
+      : "Chapter test done"
+    : res.score === res.total
+      ? "Perfect!"
+      : res.score >= res.total - 1
+        ? "Great work!"
+        : "Good practice!";
+  $("tuScore").textContent = run.test
+    ? `${res.score} of ${res.total} right`
+    : `${res.score} of ${res.total} right first time`;
+  $("tuPoints").textContent = "";
   if (out) {
     progress[run.ch.id] = { level: out.level, results: out.results };
     const up = out.level > out.before;
@@ -431,6 +471,9 @@ async function nextQuestion() {
       ? `Level up! <span class="tu-lv ${levelKey(out.before)}"><i></i>${esc(levelText(out.before))}</span> → <span class="tu-lv ${levelKey(out.level)}"><i></i>${esc(levelText(out.level))}</span>`
       : `Your level: <span class="tu-lv ${levelKey(out.level)}"><i></i>${esc(levelText(out.level))}</span>`;
     $("tuStar").classList.toggle("go", up);
+    const won = [`+${out.points} points${out.house ? ` for ${out.house.mascot} ${out.house.name}` : ""}`];
+    if (out.streak && out.streak.weeks) won.push(`🔥 ${out.streak.weeks}-week streak`);
+    $("tuPoints").textContent = won.join(" · ");
     if (up) sfx("success");
     $("tuDoneTip").textContent =
       out.level === 4
@@ -471,6 +514,8 @@ async function start() {
   });
   const goChapter = (e) => {
     const b = e.target.closest("[data-ch]");
+    const t = e.target.closest("[data-test]");
+    if (t) return startPractice(t.dataset.test, true);
     if (b) startPractice(b.dataset.ch);
   };
   $("tuChapters").addEventListener("click", goChapter);
