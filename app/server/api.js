@@ -436,6 +436,42 @@ export function createApi({
       });
     },
 
+    // MagicTeacher reports for the School view: for every wall, the period plans shown on it (from
+    // the daily usage totals), the class's mastery level for every period with quizzes or practice,
+    // and how many question papers it has saved. Per wall only; nothing about a child.
+    // GET ?days=N → { from, to, days, walls, lessons: [{ wall, app, day, sessions, seconds }],
+    //                 mastery: { <wall id>: { "<board>.<pack>.<chapter>.<period>": level } }, papers: { <wall id>: n } }
+    "GET /api/school/teaching": async ({ user, query }) => {
+      if (!user) return err(401, "Not logged in.");
+      if (!school(user)) return err(403, "The School view needs a school login.");
+      const days = Math.min(USAGE.maxDays, Math.max(1, parseInt(query.days, 10) || 30));
+      const t = now(),
+        to = dayKey(t, timeZone),
+        from = dayKey(t - (days - 1) * 864e5, timeZone);
+      const [accounts, rows] = await Promise.all([store.listUsers(), store.getUsage(from, to)]);
+      const mastery = {};
+      const papers = {};
+      for (const u of accounts) {
+        const quizzes = await store.getQuizzes(u.id, "");
+        const levels = {};
+        for (const [k, list] of Object.entries(quizzes)) levels[k] = masteryLevel(list);
+        if (Object.keys(levels).length) mastery[u.id] = levels;
+        const n = (await store.getPapers(u.id)).length;
+        if (n) papers[u.id] = n;
+      }
+      return ok({
+        from,
+        to,
+        days,
+        walls: accounts.map(pubAccount),
+        lessons: rows
+          .filter((r) => String(r.app).startsWith("lesson:"))
+          .map(({ day, userId, app, sessions, seconds }) => ({ day, wall: userId, app, sessions, seconds })),
+        mastery,
+        papers,
+      });
+    },
+
     "GET /api/school/accounts": async ({ user }) => {
       if (!user) return err(401, "Not logged in.");
       if (!school(user)) return err(403, "The School view needs a school login.");

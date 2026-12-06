@@ -415,3 +415,40 @@ test("question papers: a login saves, lists and deletes its own papers", async (
   assert.equal((await call("POST", "/api/papers/delete", { id: r.body.paper.id }, a)).status, 200);
   assert.equal((await call("GET", "/api/papers", null, a)).body.papers.length, 0);
 });
+
+test("school teaching report: lessons shown, class mastery and papers per wall, school logins only", async () => {
+  const { call, clock, admin } = await schoolSetup();
+  await call(
+    "POST",
+    "/api/school/accounts",
+    { username: "room-10a", label: "Class 10 A", password: "classroom1" },
+    admin.token,
+  );
+  const wall = (await call("POST", "/api/auth/login", { username: "room-10a", password: "classroom1" })).body.token;
+  await call("POST", "/api/state", { app: "lesson:cbse.class-10-science.1.1" }, wall);
+  clock.advance(20 * 60_000);
+  await api_poll(call, wall);
+  await call("POST", "/api/state", { app: "alphabets" }, wall);
+  await call(
+    "POST",
+    "/api/mastery",
+    { lesson: "cbse.class-10-science.1.1", score: 5, total: 6, hard: 1, hardTotal: 1 },
+    wall,
+  );
+  await call(
+    "POST",
+    "/api/mastery",
+    { lesson: "cbse.class-10-science.2.1", score: 1, total: 6, hard: 0, hardTotal: 1 },
+    wall,
+  );
+  assert.equal((await call("GET", "/api/school/teaching", {}, wall)).status, 403);
+  assert.equal((await call("GET", "/api/school/teaching")).status, 401);
+  const r = await call("GET", "/api/school/teaching?days=30", {}, admin.token);
+  assert.equal(r.status, 200);
+  const id = r.body.walls.find((w) => w.username === "room-10a").id;
+  assert.deepEqual(r.body.mastery[id], { "cbse.class-10-science.1.1": 3, "cbse.class-10-science.2.1": 1 });
+  assert.equal(r.body.lessons.length, 1, "only lesson screens count as taught");
+  assert.equal(r.body.lessons[0].app, "lesson:cbse.class-10-science.1.1");
+  assert.equal(r.body.lessons[0].seconds, 20 * 60);
+  assert.ok(!JSON.stringify(r.body.walls).includes("hash"));
+});

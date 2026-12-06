@@ -75,6 +75,7 @@
         <span class="sp"></span>
         <nav class="sv-tabs" role="tablist">
           <button type="button" role="tab" data-tab="usage" aria-selected="true">Usage</button>
+          <button type="button" role="tab" data-tab="teaching" aria-selected="false">Teaching</button>
           <button type="button" role="tab" data-tab="logins" aria-selected="false">Logins</button>
           <button type="button" role="tab" data-tab="teams" aria-selected="false">Teams and looks</button>
         </nav>
@@ -123,6 +124,40 @@
           Time counts while an activity is on a wall, up to one hour per opening, and stops when the wall goes off.
           MagicTouch keeps no names, photos or scores of children.
         </p>
+      </main>
+
+      <main class="sv-body hidden" id="tabTeaching">
+        <div class="sv-filters">
+          <div class="seg sv-period" id="tcPeriod" role="radiogroup" aria-label="Period">
+            <button type="button" role="radio" data-days="7">7 days</button>
+            <button type="button" role="radio" data-days="30">30 days</button>
+            <button type="button" role="radio" data-days="90">90 days</button>
+            <button type="button" role="radio" data-days="120">120 days</button>
+          </div>
+          <span class="sv-range" id="tcRange"></span>
+          <span class="sp"></span>
+          <button type="button" class="btn btn-line sv-csv" id="tcCsv">
+            <svg aria-hidden="true"><use href="#i-down" /></svg>Download CSV
+          </button>
+        </div>
+        <section class="kpis" id="tcKpis"></section>
+        <section class="panel">
+          <h2>Syllabus covered on the walls</h2>
+          <p class="sv-help">
+            A chapter counts as taught when its period plan was opened on the wall's lesson screen in this period.
+          </p>
+          <div id="tcCover" class="tbl-wrap"></div>
+        </section>
+        <section class="panel">
+          <h2>Class mastery</h2>
+          <p class="sv-help">
+            From the whole-class quizzes and practice sets on each wall, over every period of the syllabus. It is the
+            class's level today, so it does not change with the period above.
+          </p>
+          <div class="tc-key" id="tcKey"></div>
+          <div id="tcMastery" class="tbl-wrap"></div>
+        </section>
+        <p class="sv-note">Counted per classroom wall. MagicTouch keeps no names, photos or marks of children.</p>
       </main>
 
       <main class="sv-body hidden" id="tabLogins">

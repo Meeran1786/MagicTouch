@@ -3,6 +3,8 @@
 // and activity) and manages the logins. Counts are per wall; nothing about a child.
 import { loadCatalog } from "/shared/catalog.js";
 import { cardArt } from "/shared/studio/card-art.js";
+import { teachingRows, teachingTotals } from "/shared/teaching-report.js";
+import { MASTERY_LEVELS } from "/shared/curriculum-schema.js";
 const TOKEN_KEY = "wallAuthToken",
   USERNAME_KEY = "wallAuthUsername",
   DAYS_KEY = "mtSchoolDays";
@@ -121,8 +123,10 @@ $("svMain")
     if (!b) return;
     document.querySelectorAll(".sv-tabs [data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
     $("tabUsage").classList.toggle("hidden", b.dataset.tab !== "usage");
+    $("tabTeaching").classList.toggle("hidden", b.dataset.tab !== "teaching");
     $("tabLogins").classList.toggle("hidden", b.dataset.tab !== "logins");
     $("tabTeams").classList.toggle("hidden", b.dataset.tab !== "teams");
+    if (b.dataset.tab === "teaching") loadTeaching();
     if (b.dataset.tab === "logins") loadAccounts();
     if (b.dataset.tab === "teams") loadTeams();
   });
@@ -378,6 +382,127 @@ $("svCsv").addEventListener("click", () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv" }));
   a.download = `magictouch-usage-${data.from}-to-${data.to}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+
+// ══ teaching (MagicTeacher) ══
+// Per wall and syllabus: chapters taught on the lesson screen, lessons, time, and class mastery.
+const TC_DAYS_KEY = "mtSchoolTeachDays";
+let tcDays = [7, 30, 90, 120].includes(+localStorage.getItem(TC_DAYS_KEY)) ? +localStorage.getItem(TC_DAYS_KEY) : 30;
+let tcData = null,
+  tcRows = [],
+  tcIndex = null;
+function drawTcPeriod() {
+  $("tcPeriod")
+    .querySelectorAll("button")
+    .forEach((b) => b.setAttribute("aria-checked", String(+b.dataset.days === tcDays)));
+}
+$("tcPeriod").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-days]");
+  if (!b) return;
+  tcDays = +b.dataset.days;
+  localStorage.setItem(TC_DAYS_KEY, tcDays);
+  drawTcPeriod();
+  loadTeaching();
+});
+async function loadTeaching() {
+  drawTcPeriod();
+  try {
+    if (!tcIndex) tcIndex = await fetch("/curriculum/index.json", { cache: "no-store" }).then((r) => r.json());
+    tcData = await api("GET", "/api/school/teaching?days=" + tcDays);
+    tcRows = teachingRows(tcData, tcIndex);
+    renderTeaching();
+  } catch (e) {
+    if (e.status === 401 || e.status === 403) return showAuth(e.status === 403 ? e.message : "");
+    $("tcRange").textContent = "Could not load the teaching report: " + e.message;
+  }
+}
+const pct = (n, of) => (of ? Math.round((n / of) * 100) : 0);
+function renderTeaching() {
+  const { from, to, walls } = tcData;
+  const wallsById = Object.fromEntries(walls.map((w) => [w.id, w]));
+  const t = teachingTotals(tcRows, tcData);
+  $("tcRange").textContent = from === to ? fmtDay(to) : `${fmtDay(from)} to ${fmtDay(to)}`;
+  $("tcKpis").innerHTML = [
+    ["Lessons shown", t.lessons.toLocaleString("en-IN"), t.lessons ? dur(t.seconds) + " of teaching" : "none yet"],
+    ["Walls teaching", String(t.walls), t.walls ? plural(t.chaptersTaught, "chapter") + " taught" : "no lesson yet"],
+    [
+      "Periods checked",
+      t.checked.toLocaleString("en-IN"),
+      t.checked ? `${t.strong} at Proficient or above` : "no class quiz yet",
+    ],
+    ["Question papers", t.papers.toLocaleString("en-IN"), t.papers ? "saved by teachers" : "none saved yet"],
+  ]
+    .map(([k, v, s]) => `<div class="kpi"><small>${k}</small><b>${v}</b><span>${s}</span></div>`)
+    .join("");
+
+  const name = (id) => {
+    const w = wallsById[id];
+    return `<b>${esc(wallName(w))}</b>${w && w.label ? `<br><small>${esc(w.username)}</small>` : ""}`;
+  };
+  const taught = tcRows.filter((r) => r.lessons > 0);
+  $("tcCover").innerHTML = taught.length
+    ? `<table class="t"><thead><tr><th>Wall</th><th>Syllabus</th><th>Chapters taught</th><th class="num">Periods</th><th class="num">Lessons</th><th class="num">Time</th><th>Last taught</th></tr></thead><tbody>${taught
+        .map(
+          (r) =>
+            `<tr><td>${name(r.wall)}</td><td><b>${esc(r.title)}</b><br><small>${esc(r.board)}</small></td><td class="tc-cov"><span class="tc-bar" data-tip="${esc(`<b>${esc(r.title)}</b>${r.chaptersTaught} of ${r.chapters} chapters`)}"><span style="width:${pct(r.chaptersTaught, r.chapters)}%"></span></span><span class="v">${r.chaptersTaught} of ${r.chapters}</span></td><td class="num">${r.periodsTaught} of ${r.periods}</td><td class="num">${r.lessons}</td><td class="num">${dur(r.seconds)}</td><td>${r.lastDay === to ? "Today" : fmtDay(r.lastDay)}</td></tr>`,
+        )
+        .join("")}</tbody></table>`
+    : '<p class="empty">No period plan was opened on a wall in this period. Teachers open plans from MagicTeacher on the wall.</p>';
+
+  $("tcKey").innerHTML = MASTERY_LEVELS.map((l, i) => `<span><i class="tc-l${i}"></i>${esc(l.label)}</span>`).join("");
+  const checked = tcRows.filter((r) => r.mastery.checked > 0);
+  $("tcMastery").innerHTML = checked.length
+    ? `<table class="t"><thead><tr><th>Wall</th><th>Syllabus</th><th class="tc-mcol">Periods by level</th><th class="num">Mastery</th></tr></thead><tbody>${checked
+        .map((r) => {
+          const segs = r.mastery.levels
+            .map((n, i) =>
+              n
+                ? `<span class="tc-l${i}" style="flex:${n}" data-tip="${esc(`<b>${esc(MASTERY_LEVELS[i].label)}</b>${plural(n, "period")}`)}"></span>`
+                : "",
+            )
+            .join("");
+          return `<tr><td>${name(r.wall)}</td><td><b>${esc(r.title)}</b><br><small>${plural(r.mastery.checked, "period")} checked of ${r.periods}</small></td><td><span class="tc-stack">${segs}</span></td><td class="num"><b class="tc-pct">${r.mastery.percent}%</b></td></tr>`;
+        })
+        .join("")}</tbody></table>`
+    : '<p class="empty">No class has taken a quiz or practice set yet. They start from the Class mastery tab on the wall.</p>';
+}
+
+// CSV: one row per wall and syllabus.
+$("tcCsv").addEventListener("click", () => {
+  if (!tcData) return;
+  const wallsById = Object.fromEntries(tcData.walls.map((w) => [w.id, w]));
+  const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
+  const head = ["Wall", "Login", "Board", "Syllabus", "Chapters taught", "Chapters", "Periods taught", "Periods"];
+  head.push("Lessons", "Minutes", "Last taught", "Periods checked", ...MASTERY_LEVELS.map((l) => l.label), "Mastery %");
+  const lines = [head.join(",")];
+  tcRows.forEach((r) => {
+    const w = wallsById[r.wall];
+    lines.push(
+      [
+        q(wallName(w)),
+        q(w ? w.username : ""),
+        q(r.board),
+        q(r.title),
+        r.chaptersTaught,
+        r.chapters,
+        r.periodsTaught,
+        r.periods,
+        r.lessons,
+        (r.seconds / 60).toFixed(1),
+        r.lastDay,
+        r.mastery.checked,
+        ...r.mastery.levels,
+        r.mastery.percent,
+      ].join(","),
+    );
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv" }));
+  a.download = `magictouch-teaching-${tcData.from}-to-${tcData.to}.csv`;
   document.body.appendChild(a);
   a.click();
   a.remove();
