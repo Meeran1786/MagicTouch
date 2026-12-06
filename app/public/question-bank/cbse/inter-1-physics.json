@@ -146,6 +146,27 @@
           "level": "hard",
           "q": "The resistance R = V/I with V = (100 ± 5) V and I = (10 ± 0.2) A. Find R with its percentage error and explain the rule used.",
           "answer": "R = 100/10 = 10 Ω. For a quotient, relative errors add: 5/100 + 0.2/10 = 0.05 + 0.02 = 0.07, i.e. 7%. So R = 10 Ω ± 7% (± 0.7 Ω)."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A student measures the length of a pendulum string with a metre scale as 98.5 cm and the time for 20 oscillations with a stopwatch as 39.8 s. The scale's least count is 0.1 cm and the watch's is 0.1 s.",
+          "parts": [
+            {
+              "q": "What is the time period of one oscillation?",
+              "answer": "1.99 s."
+            },
+            {
+              "q": "How many significant figures are in 98.5 cm?",
+              "answer": "Three."
+            },
+            {
+              "q": "Why did the student time 20 oscillations instead of one?",
+              "answer": "To reduce the percentage error in timing."
+            }
+          ]
         }
       ]
     },
@@ -296,6 +317,27 @@
           "level": "hard",
           "q": "Derive v² = u² + 2as from the velocity-time graph of a uniformly accelerated body.",
           "answer": "On the v-t graph, displacement s is the area of the trapezium = ½(u + v)t. From the slope, a = (v − u)/t so t = (v − u)/a. Substituting, s = ½(u + v)(v − u)/a = (v² − u²)/2a, so v² = u² + 2as."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A car starts from rest at a signal and accelerates uniformly at 2 m/s² for 10 s, then moves at constant speed for 20 s.",
+          "parts": [
+            {
+              "q": "What is its speed after 10 s?",
+              "answer": "20 m/s."
+            },
+            {
+              "q": "How far does it travel while accelerating?",
+              "answer": "100 m."
+            },
+            {
+              "q": "What is the total distance in 30 s?",
+              "answer": "500 m."
+            }
+          ]
         }
       ]
     },
@@ -441,6 +483,27 @@
           "level": "hard",
           "q": "Show that the path of a projectile is a parabola and derive its horizontal range.",
           "answer": "x = (u cos θ)t and y = (u sin θ)t − ½gt². Eliminating t: y = x tan θ − g x²/(2u² cos²θ), which is of the form y = bx − cx², a parabola. Time of flight T = 2u sin θ/g, so range R = u cos θ × T = u² sin 2θ/g, greatest at θ = 45°."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "In a cricket match, a fielder throws a ball at 20 m/s at 45° to the ground. Take g = 10 m/s² and ignore air resistance.",
+          "parts": [
+            {
+              "q": "What is the horizontal range?",
+              "answer": "40 m (u² sin 2θ / g)."
+            },
+            {
+              "q": "What is the maximum height?",
+              "answer": "10 m."
+            },
+            {
+              "q": "Which other throwing angle gives the same range as 30°?",
+              "answer": "60°, because angles θ and 90° − θ give equal ranges."
+            }
+          ]
         }
       ]
     },
@@ -586,6 +649,27 @@
           "level": "hard",
           "q": "Explain how a car turns safely on a banked road and find the speed at which no friction is needed.",
           "answer": "On a banked road the horizontal component of the normal force gives part or all of the centripetal force. With no friction: N cos θ = mg and N sin θ = mv²/r, so tan θ = v²/(rg) and v = √(rg tan θ). Friction helps up to a larger maximum speed."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "medium",
+          "q": "A 60 kg passenger stands in a lift. The lift accelerates upward at 2 m/s². Take g = 10 m/s².",
+          "parts": [
+            {
+              "q": "What is the normal force on the passenger?",
+              "answer": "720 N."
+            },
+            {
+              "q": "What would a weighing scale under the passenger read (in kg)?",
+              "answer": "72 kg."
+            },
+            {
+              "q": "What would it read if the lift fell freely?",
+              "answer": "Zero."
+            }
+          ]
         }
       ]
     },
@@ -736,6 +820,27 @@
           "level": "hard",
           "q": "Two equal masses collide head on elastically in one dimension. Show they exchange velocities.",
           "answer": "Momentum: m u₁ + m u₂ = m v₁ + m v₂. Elastic: relative speed of separation equals approach, v₂ − v₁ = u₁ − u₂. Adding gives 2v₂ = 2u₁, so v₂ = u₁ and v₁ = u₂: the bodies exchange velocities (as in Newton's cradle)."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A pump lifts 500 kg of water to a tank 20 m high in 100 s. Take g = 10 m/s².",
+          "parts": [
+            {
+              "q": "How much work does the pump do?",
+              "answer": "1,00,000 J (10⁵ J)."
+            },
+            {
+              "q": "What is its power?",
+              "answer": "1,000 W (1 kW)."
+            },
+            {
+              "q": "If the pump is 80% efficient, what input power does it need?",
+              "answer": "1,250 W."
+            }
+          ]
         }
       ]
     },
@@ -881,6 +986,27 @@
           "level": "hard",
           "q": "Derive the kinetic energy of a body rolling without slipping and show that a solid sphere rolling down a slope is slower than one sliding without friction.",
           "answer": "KE = ½mv² + ½Iω² with v = ωR, so KE = ½mv²(1 + I/(mR²)). For a sphere I = (2/5)mR², so mgh = (7/10)mv² and v = √(10gh/7). A frictionless sliding body has v = √(2gh), which is larger, because some energy of the rolling sphere goes into rotation."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "medium",
+          "q": "A figure skater spinning with arms stretched pulls them close to her body and spins much faster. No outside torque acts on her.",
+          "parts": [
+            {
+              "q": "Which quantity is conserved?",
+              "answer": "Angular momentum."
+            },
+            {
+              "q": "Why does she spin faster?",
+              "answer": "Her moment of inertia falls, so angular speed rises to keep Iω constant."
+            },
+            {
+              "q": "If I becomes half, what happens to ω?",
+              "answer": "It doubles."
+            }
+          ]
         }
       ]
     },
@@ -1026,6 +1152,27 @@
           "level": "hard",
           "q": "Derive the escape speed from the Earth.",
           "answer": "To escape, the kinetic energy must at least cancel the negative potential energy: ½mv² = GMm/R, so v_e = √(2GM/R) = √(2gR). With g = 9.8 m s⁻² and R = 6.4 × 10⁶ m, v_e ≈ 11.2 km s⁻¹, independent of the mass of the body."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A communication satellite stays above the same point on the equator. It orbits at about 36,000 km above the Earth.",
+          "parts": [
+            {
+              "q": "What is its period?",
+              "answer": "24 hours."
+            },
+            {
+              "q": "What is such an orbit called?",
+              "answer": "Geostationary orbit."
+            },
+            {
+              "q": "What provides the centripetal force for the satellite?",
+              "answer": "The Earth's gravitational pull."
+            }
+          ]
         }
       ]
     },
@@ -1171,6 +1318,27 @@
           "level": "hard",
           "q": "Describe the stress-strain curve of a metal wire, naming its important points.",
           "answer": "Straight line up to the proportional limit (Hooke's law); then the elastic limit; beyond the yield point the wire stretches plastically and does not return; stress rises to the ultimate tensile strength and then the wire narrows and breaks at the fracture point. Ductile metals have a long plastic region; brittle ones break soon after the elastic limit."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "A steel wire 2 m long with cross-section 1 mm² stretches by 1 mm under a load of 100 N.",
+          "parts": [
+            {
+              "q": "What is the stress?",
+              "answer": "10⁸ N/m²."
+            },
+            {
+              "q": "What is the strain?",
+              "answer": "5 × 10⁻⁴."
+            },
+            {
+              "q": "What is Young's modulus?",
+              "answer": "2 × 10¹¹ N/m²."
+            }
+          ]
         }
       ]
     },
@@ -1316,6 +1484,27 @@
           "level": "hard",
           "q": "State Bernoulli's principle and explain how it gives lift to an aeroplane wing.",
           "answer": "Along a streamline, p + ½ρv² + ρgh is constant. A wing is shaped and tilted so air flows faster over the top than below. Faster flow means lower pressure on top, so the pressure difference pushes the wing up, giving lift."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A hydraulic lift at a garage has a small piston of area 0.01 m² and a large piston of area 1 m². A force of 100 N is applied on the small piston.",
+          "parts": [
+            {
+              "q": "Which principle is used?",
+              "answer": "Pascal's law."
+            },
+            {
+              "q": "What force acts on the large piston?",
+              "answer": "10,000 N."
+            },
+            {
+              "q": "Why does the small piston move much farther than the large one?",
+              "answer": "Volume is the same, so the smaller area moves a larger distance."
+            }
+          ]
         }
       ]
     },
@@ -1461,6 +1650,27 @@
           "level": "hard",
           "q": "Explain conduction, convection and radiation with one example each, and say why a vacuum flask keeps tea hot.",
           "answer": "Conduction: heat through a solid by molecular collisions, e.g. a spoon in hot tea. Convection: transfer by moving fluid, e.g. sea breeze. Radiation: by electromagnetic waves, e.g. sunlight. A flask's vacuum stops conduction and convection, and its silvered walls reflect radiation, so little heat escapes."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "medium",
+          "q": "Railway tracks have small gaps between rails. Telephone wires sag more in summer. A thick glass tumbler cracks when boiling water is poured in.",
+          "parts": [
+            {
+              "q": "Why are gaps left between rails?",
+              "answer": "To allow for thermal expansion in heat."
+            },
+            {
+              "q": "Why do wires sag in summer?",
+              "answer": "They expand and get longer."
+            },
+            {
+              "q": "Why does thick glass crack?",
+              "answer": "Inner layer expands faster than the outer; uneven expansion causes stress."
+            }
+          ]
         }
       ]
     },
@@ -1606,6 +1816,27 @@
           "level": "hard",
           "q": "Describe the four steps of a Carnot cycle and state why its efficiency is the maximum possible.",
           "answer": "1. Isothermal expansion at T₁ taking heat Q₁. 2. Adiabatic expansion cooling the gas to T₂. 3. Isothermal compression at T₂ giving out Q₂. 4. Adiabatic compression back to T₁. All steps are reversible, and Carnot's theorem says no engine between the same two temperatures can beat a reversible one: η = 1 − T₂/T₁."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "An engine takes in 1,000 J of heat from a hot source at 500 K and gives out 600 J to a sink at 300 K in each cycle.",
+          "parts": [
+            {
+              "q": "What work does it do in each cycle?",
+              "answer": "400 J."
+            },
+            {
+              "q": "What is its efficiency?",
+              "answer": "40%."
+            },
+            {
+              "q": "What is the Carnot efficiency between these temperatures?",
+              "answer": "40%, so this engine works at the ideal limit."
+            }
+          ]
         }
       ]
     },
@@ -1751,6 +1982,27 @@
           "level": "hard",
           "q": "Derive the expression for pressure of an ideal gas from kinetic theory.",
           "answer": "A molecule with velocity component v_x hits a wall and changes momentum by 2mv_x; it returns after 2L/v_x. Force from one molecule is mv_x²/L. For N molecules in volume V, p = (N m ⟨v_x²⟩)/V. By random motion ⟨v_x²⟩ = ⅓⟨v²⟩, so p = ⅓ n m ⟨v²⟩ = ⅓ρv²_rms."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A bicycle tyre pumped in the morning feels harder by afternoon in the hot sun. Its volume hardly changes.",
+          "parts": [
+            {
+              "q": "Why does pressure rise?",
+              "answer": "Molecules move faster at higher temperature and hit the walls harder and more often."
+            },
+            {
+              "q": "Which gas law relates pressure and temperature at fixed volume?",
+              "answer": "Gay-Lussac's (pressure) law."
+            },
+            {
+              "q": "How does average kinetic energy depend on temperature?",
+              "answer": "It is directly proportional to the absolute temperature."
+            }
+          ]
         }
       ]
     },
@@ -1896,6 +2148,27 @@
           "level": "hard",
           "q": "Show that the motion of a simple pendulum is SHM for small angles and derive its period.",
           "answer": "The restoring force is −mg sin θ. For small θ, sin θ ≈ θ = x/l, so F = −(mg/l)x, which is proportional to x and opposite to it: SHM with ω² = g/l. So T = 2π/ω = 2π√(l/g), independent of mass and of small amplitude."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A simple pendulum of length 1 m swings in a lab. Take g = 9.8 m/s² and π² ≈ 9.8.",
+          "parts": [
+            {
+              "q": "What is its time period?",
+              "answer": "About 2 s."
+            },
+            {
+              "q": "What will the period be if the length is made 4 m?",
+              "answer": "About 4 s."
+            },
+            {
+              "q": "Does the period depend on the mass of the bob?",
+              "answer": "No."
+            }
+          ]
         }
       ]
     },
@@ -2041,6 +2314,27 @@
           "level": "hard",
           "q": "Find the frequencies of the first three harmonics of an open pipe and a closed pipe each 0.5 m long (v = 340 m s⁻¹) and explain the difference.",
           "answer": "Open pipe: f = nv/2L = 340, 680, 1020 Hz (all harmonics, antinodes at both ends). Closed pipe: f = (2n−1)v/4L = 170, 510, 850 Hz (only odd harmonics, a node at the closed end and an antinode at the open end)."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "medium",
+          "q": "During a thunderstorm, Rani sees lightning and hears thunder 3 s later. Sound travels at 340 m/s in air.",
+          "parts": [
+            {
+              "q": "How far away is the lightning?",
+              "answer": "About 1,020 m."
+            },
+            {
+              "q": "Why is the flash seen before thunder is heard?",
+              "answer": "Light is much faster than sound."
+            },
+            {
+              "q": "Is sound a longitudinal or transverse wave in air?",
+              "answer": "Longitudinal."
+            }
+          ]
         }
       ]
     }
