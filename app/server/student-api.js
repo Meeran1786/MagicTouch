@@ -17,7 +17,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const PACK_RE = /^[a-z0-9-]{1,20}\.[a-z0-9-]{1,40}$/;
 const CHAPTER_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-export function studentRoutes({ store, now, ok, err, dayKey, licence }) {
+export function studentRoutes({ store, now, ok, err, dayKey, licence, where: appWhere = "app" }) {
   const fails = new Map(); // "<student id>" or "ip:<ip>" → [times], memory only
   const blocked = (k, max) => {
     const t = now();
@@ -45,7 +45,8 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence }) {
     const s = await store.findStudentSession(h);
     if (!s) return null;
     const st = await store.getStudent(s.studentId);
-    if (!st || s.expiresAt <= now() || !mayKeepData(st)) {
+    // a new sign-in card (new PIN) ends sign-ins made with the old one, here and on the cloud copy
+    if (!st || s.expiresAt <= now() || !mayKeepData(st) || (s.pinAt !== undefined && s.pinAt !== (st.pinAt || null))) {
       await store.deleteStudentSession(h);
       return null;
     }
@@ -95,6 +96,7 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence }) {
       await store.createStudentSession({
         tokenHash: sha256(token),
         studentId: st.id,
+        pinAt: st.pinAt || null,
         expiresAt: now() + TUTOR.sessionDays * DAY,
       });
       return ok({
@@ -221,7 +223,7 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence }) {
     "POST /api/student/practice": async ({ headers, body }) => {
       const me = await currentStudent(headers);
       if (!me) return signin();
-      return savePractice(me, body);
+      return savePractice(me, body, appWhere);
     },
   };
   return routes;
@@ -240,6 +242,7 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence }) {
     const key = `${pack}.${body.chapter}`;
     const before = tutorLevel((await store.getStudentWork(me.st.id, key))[""] || []);
     const rec = {
+      id: crypto.randomBytes(9).toString("base64url"), // the cloud sync tells results apart by it
       day: dayKey(now()),
       score: body.score,
       total: body.total,

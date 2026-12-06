@@ -20,6 +20,7 @@ const EMPTY = () => ({
   studentSessions: [],
   studentWork: {},
   parentSessions: [],
+  syncSeen: [],
 });
 
 // Version 1 files had no kinds of login: the first login becomes the school's own.
@@ -40,6 +41,7 @@ function migrate(data) {
   data.studentSessions = data.studentSessions || [];
   data.studentWork = data.studentWork || {};
   data.parentSessions = data.parentSessions || [];
+  data.syncSeen = data.syncSeen || [];
   data.version = 2;
   return data;
 }
@@ -395,8 +397,8 @@ export function createFileStore(file) {
       return { seq: r.seq, oldest: r.log.length ? r.log[0].seq : r.seq + 1, changes: out };
     },
     // MagicTutor: students' own sign-ins and practice results.
-    async createStudentSession({ tokenHash, studentId, expiresAt }) {
-      data.studentSessions.push({ tokenHash, studentId, expiresAt });
+    async createStudentSession({ tokenHash, studentId, pinAt, expiresAt }) {
+      data.studentSessions.push({ tokenHash, studentId, pinAt, expiresAt });
       await save();
     },
     async findStudentSession(tokenHash) {
@@ -448,6 +450,63 @@ export function createFileStore(file) {
       if (!data.studentWork[studentId]) return;
       delete data.studentWork[studentId];
       await save();
+    },
+    // MagicTouch cloud copy (student side, phase 6). The school's part that home practice and the
+    // parent page need: class lists (with the PIN and parent-code hashes, so sign-in works at home),
+    // homework, tests, practice, the class walls' plans of this and next week, and their lesson usage
+    // of the last 7 days. Never the wall logins, papers, own questions or anything else.
+    async exportSnapshot(weeks, fromDay) {
+      const r = data.roster;
+      const walls = new Set(
+        Object.values(r.sections)
+          .map((s) => s.wall)
+          .filter((w) => w !== null && w !== undefined),
+      );
+      const schedules = {};
+      for (const w of walls)
+        for (const wk of weeks) {
+          const k = `${w}|${wk}`;
+          if (data.schedules[k]) schedules[k] = data.schedules[k];
+        }
+      const usage = {};
+      for (const [k, v] of Object.entries(data.usage)) {
+        const [day, uid, app] = k.split("|");
+        if (day >= fromDay && walls.has(Number(uid)) && String(app).startsWith("lesson:")) usage[k] = v;
+      }
+      return structuredClone({
+        roster: { sections: r.sections, students: r.students, assignments: r.assignments, tests: r.tests },
+        studentWork: data.studentWork,
+        schedules,
+        usage,
+      });
+    },
+    // The cloud copy takes the school's snapshot as it is (sign-ins made at home are kept).
+    async importSnapshot(snap) {
+      const r = data.roster;
+      for (const k of ["sections", "students", "assignments", "tests"]) r[k] = structuredClone(snap.roster[k] || {});
+      data.studentWork = structuredClone(snap.studentWork || {});
+      data.schedules = structuredClone(snap.schedules || {});
+      data.usage = structuredClone(snap.usage || {});
+      const ids = new Set(Object.keys(r.students));
+      data.studentSessions = data.studentSessions.filter((x) => ids.has(x.studentId));
+      data.parentSessions = data.parentSessions.filter((x) => ids.has(x.studentId));
+      await save();
+    },
+    async getSnapshotParts() {
+      return structuredClone({ students: data.roster.students, studentWork: data.studentWork });
+    },
+    // A result practised at home (from the cloud copy), added once: false when it was already taken.
+    async addHomeWork(studentId, key, rec, keep, seenKeep) {
+      if (data.syncSeen.includes(rec.id)) return false;
+      const list = (data.studentWork[studentId] || {})[key] || [];
+      data.syncSeen.push(rec.id);
+      if (data.syncSeen.length > seenKeep) data.syncSeen.splice(0, data.syncSeen.length - seenKeep);
+      if (list.some((x) => x.id === rec.id)) {
+        await save();
+        return false;
+      }
+      await this.addStudentWork(studentId, key, rec, keep);
+      return true;
     },
     async getSettings() {
       return data.settings || {};

@@ -13,6 +13,8 @@ import { PARENT_TEXT } from "./parent-text.js";
 
 const KIDS = "mtParentKids";
 const $ = (id) => document.getElementById(id);
+// on the MagicTouch cloud copy (home), the page lives at /s/<school>/…, and so does its API
+const BASE = (/^\/s\/[a-z0-9]+(?=\/)/.exec(location.pathname) || [""])[0];
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -65,7 +67,7 @@ const dateText = (day, opts = { weekday: "short", day: "numeric", month: "short"
 };
 
 async function api(path, body, token) {
-  const r = await fetch(path, {
+  const r = await fetch(BASE + path, {
     cache: "no-cache",
     method: body ? "POST" : "GET",
     headers: {
