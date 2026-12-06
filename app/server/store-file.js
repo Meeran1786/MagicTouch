@@ -17,6 +17,8 @@ const EMPTY = () => ({
   schedules: {},
   ownQuestions: {},
   roster: { sections: {}, students: {}, log: [], seq: 0 },
+  studentSessions: [],
+  studentWork: {},
 });
 
 // Version 1 files had no kinds of login: the first login becomes the school's own.
@@ -32,6 +34,8 @@ function migrate(data) {
   data.schedules = data.schedules || {};
   data.ownQuestions = data.ownQuestions || {};
   data.roster = { sections: {}, students: {}, log: [], seq: 0, ...(data.roster || {}) };
+  data.studentSessions = data.studentSessions || [];
+  data.studentWork = data.studentWork || {};
   data.version = 2;
   return data;
 }
@@ -347,6 +351,11 @@ export function createFileStore(file) {
       const box = kind === "section" ? r.sections : r.students;
       if (!box[id]) return false;
       delete box[id];
+      if (kind === "student") {
+        // everything kept about the child goes with the record
+        delete data.studentWork[id];
+        data.studentSessions = data.studentSessions.filter((x) => x.studentId !== id);
+      }
       logChange(r, kind, id, "delete", keepLog);
       await save();
       return true;
@@ -361,6 +370,45 @@ export function createFileStore(file) {
         if (out.length >= limit) break;
       }
       return { seq: r.seq, oldest: r.log.length ? r.log[0].seq : r.seq + 1, changes: out };
+    },
+    // MagicTutor: students' own sign-ins and practice results.
+    async createStudentSession({ tokenHash, studentId, expiresAt }) {
+      data.studentSessions.push({ tokenHash, studentId, expiresAt });
+      await save();
+    },
+    async findStudentSession(tokenHash) {
+      const s = data.studentSessions.find((x) => x.tokenHash === tokenHash);
+      return s ? { ...s } : null;
+    },
+    async deleteStudentSession(tokenHash) {
+      const n = data.studentSessions.length;
+      data.studentSessions = data.studentSessions.filter((x) => x.tokenHash !== tokenHash);
+      if (n !== data.studentSessions.length) await save();
+    },
+    async deleteStudentSessionsFor(studentId) {
+      const n = data.studentSessions.length;
+      data.studentSessions = data.studentSessions.filter((x) => x.studentId !== studentId);
+      if (n !== data.studentSessions.length) await save();
+    },
+    // Results per student and "<board>.<pack>.<chapter>", oldest first, the newest `keep` kept.
+    async addStudentWork(studentId, key, rec, keep) {
+      const all = (data.studentWork[studentId] = data.studentWork[studentId] || {});
+      const list = (all[key] = all[key] || []);
+      list.push(rec);
+      if (list.length > keep) list.splice(0, list.length - keep);
+      await save();
+      return list.slice();
+    },
+    async getStudentWork(studentId, prefix = "") {
+      const all = data.studentWork[studentId] || {};
+      const out = {};
+      for (const [k, v] of Object.entries(all)) if (k.startsWith(prefix)) out[k.slice(prefix.length)] = v.slice();
+      return out;
+    },
+    async clearStudentWork(studentId) {
+      if (!data.studentWork[studentId]) return;
+      delete data.studentWork[studentId];
+      await save();
     },
     async getSettings() {
       return data.settings || {};

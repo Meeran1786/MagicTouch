@@ -8,6 +8,7 @@
 //                  students, record a parent's answer, make parent codes.
 // Practice and results are kept only for students whose parent has agreed (phase 2 onwards).
 import crypto from "node:crypto";
+import { makePin, PIN_LEN } from "../public/shared/tutor.js";
 import {
   ROSTER,
   CLASS_CODE_LEN,
@@ -22,6 +23,16 @@ import {
   byRoll,
 } from "../public/shared/roster.js";
 
+// A PIN is only 4 digits, so the real guard is the wrong-PIN limit; the salted hash keeps it off disk.
+export function pinHash(pin, salt = crypto.randomBytes(16).toString("hex")) {
+  return { pinHash: crypto.scryptSync(String(pin), salt, 32).toString("hex"), pinSalt: salt };
+}
+export function pinMatches(pin, st) {
+  if (!st.pinHash || !st.pinSalt) return false;
+  const a = Buffer.from(pinHash(pin, st.pinSalt).pinHash, "hex");
+  const b = Buffer.from(st.pinHash, "hex");
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const CONSENT_LOG_KEEP = 20;
 
@@ -38,6 +49,8 @@ export function rosterRoutes({ store, now, ok, err }) {
     consent: s.consent || { status: "pending" },
     parentCode: !!s.parentCodeHash,
     parentCodeAt: s.parentCodeAt || null,
+    pin: !!s.pinHash,
+    pinAt: s.pinAt || null,
     created: s.created,
     updated: s.updated,
   });
@@ -268,6 +281,27 @@ export function rosterRoutes({ store, now, ok, err }) {
       return ok({ codes });
     },
 
+    // POST { students: [id] } makes new MagicTutor PINs for the sign-in cards. Each PIN is shown once;
+    // the server keeps only a salted hash, and a new PIN signs the student out everywhere.
+    "POST /api/roster/pins": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const ids = body.students;
+      if (!Array.isArray(ids) || !ids.length || ids.length > ROSTER.studentsPerSection)
+        return err(400, "Choose the students.");
+      const recs = [];
+      const pins = {};
+      for (const id of ids) {
+        const { st, e } = await studentFor(user, id);
+        if (e) return e;
+        const pin = makePin(crypto.randomInt);
+        pins[st.id] = pin;
+        recs.push({ ...st, ...pinHash(pin), pinAt: iso(), updated: iso() });
+      }
+      await store.putStudents(recs, ROSTER.logKeep);
+      for (const id of Object.keys(pins)) await store.deleteStudentSessionsFor(id);
+      return ok({ pins, length: PIN_LEN });
+    },
+
     // For the MagicTouch cloud sync (school login): changes after `after`, oldest first, each with
     // the record as it is now (null once removed). Parent-code hashes never leave the school here.
     // → { seq, oldest, changes: [{ seq, at, kind, id, op, record }] }; when `after` < oldest - 1 the
@@ -280,7 +314,7 @@ export function rosterRoutes({ store, now, ok, err }) {
       const out = await store.rosterChanges(after, limit);
       for (const c of out.changes)
         if (c.record && c.kind === "student") {
-          const { parentCodeHash, ...rest } = c.record;
+          const { parentCodeHash, pinHash, pinSalt, ...rest } = c.record;
           c.record = rest;
         }
       return ok(out);
