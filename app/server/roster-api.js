@@ -8,7 +8,16 @@
 //                  students, record a parent's answer, make parent codes.
 // Practice and results are kept only for students whose parent has agreed (phase 2 onwards).
 import crypto from "node:crypto";
-import { makePin, PIN_LEN } from "../public/shared/tutor.js";
+import { makePin, PIN_LEN, tutorLevel } from "../public/shared/tutor.js";
+import {
+  CLASSWORK,
+  assignmentProblems,
+  cleanAssignment,
+  assignmentStatus,
+  testProblems,
+} from "../public/shared/classwork.js";
+import { mondayOf } from "../public/shared/schedule.js";
+import { chapterExists } from "./curriculum-index.js";
 import {
   ROSTER,
   CLASS_CODE_LEN,
@@ -21,6 +30,7 @@ import {
   studentProblems,
   consentProblems,
   byRoll,
+  mayKeepData,
 } from "../public/shared/roster.js";
 
 // A PIN is only 4 digits, so the real guard is the wrong-PIN limit; the salted hash keeps it off disk.
@@ -36,7 +46,7 @@ export function pinMatches(pin, st) {
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const CONSENT_LOG_KEEP = 20;
 
-export function rosterRoutes({ store, now, ok, err }) {
+export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms).toISOString().slice(0, 10) }) {
   const isSchool = (u) => u && u.role === "school";
   const mayUse = (user, section) => !!section && (isSchool(user) || section.wall === user.id);
   const iso = () => new Date(now()).toISOString();
@@ -250,6 +260,18 @@ export function rosterRoutes({ store, now, ok, err }) {
         { ...st, consent: rec, consentLog, updated: iso() },
         ROSTER.logKeep,
       );
+      // Without consent nothing about the child's practice is kept: what there was goes (also their
+      // test marks), and the student is signed out of MagicTutor.
+      if (rec.status !== "given") {
+        await store.clearStudentWork(st.id);
+        await store.deleteStudentSessionsFor(st.id);
+        for (const t of await store.getClasswork("test", st.section))
+          if (t.marks && st.id in t.marks) {
+            const marks = { ...t.marks };
+            delete marks[st.id];
+            await store.putRoster("test", { ...t, marks, updated: iso() }, ROSTER.logKeep);
+          }
+      }
       return ok({ student: pubStudent(saved), history: consentLog });
     },
 
@@ -300,6 +322,168 @@ export function rosterRoutes({ store, now, ok, err }) {
       await store.putStudents(recs, ROSTER.logKeep);
       for (const id of Object.keys(pins)) await store.deleteStudentSessionsFor(id);
       return ok({ pins, length: PIN_LEN });
+    },
+
+    // ── classwork (phase 4): homework from a chapter, and the school's own test marks ──
+    // GET ?section= → { homework: [{ …, done, of }] } newest due first
+    "GET /api/class/homework": async ({ user, query }) => {
+      if (!user) return err(401, "Not logged in.");
+      const { s, e } = await sectionFor(user, query.section);
+      if (e) return e;
+      const list = await store.getClasswork("assignment", s.id);
+      const ready = (await store.getRoster()).students.filter((x) => x.section === s.id && mayKeepData(x));
+      const today = dayKey(now());
+      const out = [];
+      for (const a of list) {
+        let done = 0;
+        for (const st of ready) {
+          const res = (await store.getStudentWork(st.id, `${a.pack}.${a.chapter}`))[""] || [];
+          if (assignmentStatus(a, res, today).done) done++;
+        }
+        out.push({ ...a, done, of: ready.length });
+      }
+      out.sort((a, b) => b.due.localeCompare(a.due) || b.created.localeCompare(a.created));
+      return ok({ homework: out });
+    },
+    // POST { section, homework: { id?, pack, chapter, sets, due, note } }
+    "POST /api/class/homework": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const { s, e } = await sectionFor(user, body.section);
+      if (e) return e;
+      const h = body.homework;
+      const problems = assignmentProblems(h, s);
+      if (!problems.length && !chapterExists(h.pack, h.chapter)) problems.push("choose a chapter of this subject");
+      if (problems.length) return err(400, "Homework: " + problems.join("; "));
+      let rec;
+      if (h.id) {
+        const old = (await store.getClasswork("assignment", s.id)).find((x) => x.id === h.id);
+        if (!old) return err(404, "No such homework.");
+        rec = { ...old, ...cleanAssignment(h), updated: iso() };
+      } else {
+        const list = await store.getClasswork("assignment", s.id);
+        if (list.length >= CLASSWORK.assignmentsMax) {
+          const oldest = list.sort((a, b) => a.created.localeCompare(b.created))[0];
+          await store.deleteRoster("assignment", oldest.id, ROSTER.logKeep);
+        }
+        rec = {
+          id: makeId("hw_", crypto.randomBytes),
+          section: s.id,
+          ...cleanAssignment(h),
+          by: user.username,
+          created: iso(),
+          updated: iso(),
+        };
+      }
+      return ok({ homework: await store.putRoster("assignment", rec, ROSTER.logKeep) });
+    },
+    "POST /api/class/homework/delete": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const { s, e } = await sectionFor(user, body.section);
+      if (e) return e;
+      const old = (await store.getClasswork("assignment", s.id)).find((x) => x.id === body.id);
+      if (!old) return err(404, "No such homework.");
+      await store.deleteRoster("assignment", old.id, ROSTER.logKeep);
+      return ok({ deleted: true });
+    },
+
+    // GET ?section= → { tests: [...] } newest first
+    "GET /api/class/tests": async ({ user, query }) => {
+      if (!user) return err(401, "Not logged in.");
+      const { s, e } = await sectionFor(user, query.section);
+      if (e) return e;
+      const tests = (await store.getClasswork("test", s.id)).sort((a, b) => b.date.localeCompare(a.date));
+      return ok({ tests });
+    },
+    // POST { section, test: { id?, name, date, max, pack?, marks: { <student id>: number | "AB" | null } } }
+    // Marks are kept only for students whose parent agreed.
+    "POST /api/class/tests": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const { s, e } = await sectionFor(user, body.section);
+      if (e) return e;
+      const t = body.test;
+      const problems = testProblems(t);
+      if (problems.length) return err(400, "Test: " + problems.join("; "));
+      const ready = new Set(
+        (await store.getRoster()).students.filter((x) => x.section === s.id && mayKeepData(x)).map((x) => x.id),
+      );
+      const marks = {};
+      for (const [id, m] of Object.entries(t.marks || {})) if (ready.has(id) && m !== null) marks[id] = m;
+      const base = { name: cleanText(t.name, CLASSWORK.testNameMax), date: t.date, max: t.max, marks };
+      let rec;
+      if (t.id) {
+        const old = (await store.getClasswork("test", s.id)).find((x) => x.id === t.id);
+        if (!old) return err(404, "No such test.");
+        rec = { ...old, ...base, updated: iso() };
+      } else {
+        if ((await store.getClasswork("test", s.id)).length >= CLASSWORK.testsMax)
+          return err(409, `This section already has ${CLASSWORK.testsMax} tests. Remove an old one first.`);
+        rec = {
+          id: makeId("tst_", crypto.randomBytes),
+          section: s.id,
+          ...base,
+          by: user.username,
+          created: iso(),
+          updated: iso(),
+        };
+      }
+      return ok({ test: await store.putRoster("test", rec, ROSTER.logKeep) });
+    },
+    "POST /api/class/tests/delete": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const { s, e } = await sectionFor(user, body.section);
+      if (e) return e;
+      const old = (await store.getClasswork("test", s.id)).find((x) => x.id === body.id);
+      if (!old) return err(404, "No such test.");
+      await store.deleteRoster("test", old.id, ROSTER.logKeep);
+      return ok({ deleted: true });
+    },
+
+    // The class report for one subject: every student with consent, their level and sets per chapter,
+    // this week's practice, and each homework's status for them.
+    // GET ?section=&pack= → { pack, students: [{ id, name, roll, levels, sets, week: { sets, seconds }, homework: { <id>: status } }] }
+    "GET /api/class/report": async ({ user, query }) => {
+      if (!user) return err(401, "Not logged in.");
+      const { s, e } = await sectionFor(user, query.section);
+      if (e) return e;
+      const pack = String(query.pack || "");
+      if (!/^[a-z0-9-]{1,20}\.[a-z0-9-]{1,40}$/.test(pack) || !pack.startsWith(`${s.board}.${s.level}-`))
+        return err(400, "Choose a subject of this class.");
+      const today = dayKey(now());
+      const week = mondayOf(today);
+      const homework = (await store.getClasswork("assignment", s.id)).filter((a) => a.pack === pack);
+      const r = await store.getRoster();
+      const students = [];
+      for (const st of r.students.filter((x) => x.section === s.id && mayKeepData(x)).sort(byRoll)) {
+        const all = await store.getStudentWork(st.id);
+        const levels = {};
+        const sets = {};
+        let wSets = 0;
+        let wSecs = 0;
+        for (const [k, list] of Object.entries(all)) {
+          for (const x of list)
+            if (x.day >= week) {
+              wSets++;
+              wSecs += x.seconds || 0;
+            }
+          if (!k.startsWith(pack + ".")) continue;
+          const ch = k.slice(pack.length + 1);
+          levels[ch] = tutorLevel(list);
+          sets[ch] = list.length;
+        }
+        const hw = {};
+        for (const a of homework) hw[a.id] = assignmentStatus(a, all[`${a.pack}.${a.chapter}`] || [], today);
+        students.push({
+          id: st.id,
+          name: st.name,
+          roll: st.roll || "",
+          levels,
+          sets,
+          week: { sets: wSets, seconds: wSecs },
+          homework: hw,
+        });
+      }
+      const waiting = r.students.filter((x) => x.section === s.id && !mayKeepData(x)).length;
+      return ok({ pack, week, students, homework, waiting });
     },
 
     // For the MagicTouch cloud sync (school login): changes after `after`, oldest first, each with

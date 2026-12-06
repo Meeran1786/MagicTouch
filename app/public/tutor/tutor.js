@@ -164,6 +164,7 @@ async function startHome() {
     (l, i) => `<span class="tu-lv ${l.key}"><i></i>${esc(levelText(i))}</span>`,
   ).join("");
   drawWeek();
+  drawHomework();
   if (!packs.length) {
     $("tuChapters").innerHTML = `<li class="tu-empty">No subjects for your class yet.</li>`;
     return show("tuHome");
@@ -186,6 +187,38 @@ async function drawWeek() {
     $("tuWeek").textContent = "";
   }
 }
+async function drawHomework() {
+  let list = [];
+  try {
+    list = (await api("/api/student/homework")).homework;
+  } catch {
+    list = [];
+  }
+  const open = list.filter((h) => !h.status.done);
+  $("tuHomework").classList.toggle("hidden", !list.length);
+  if (!list.length) return;
+  const index = await fetch("/curriculum/index.json", { cache: "force-cache" }).then((r) => r.json());
+  const title = (h) => {
+    const p = index.packs.find((x) => keyOf(x) === h.pack);
+    const c = p && p.chapters.find((x) => x.id === h.chapter);
+    return { chapter: c ? c.title : h.chapter, subject: p ? p.subjectName : "" };
+  };
+  const due = (d) =>
+    new Date(d + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+  $("tuHomework").innerHTML =
+    `<h2>Homework${open.length ? ` <span class="tu-count">${open.length}</span>` : ""}</h2><ul>` +
+    list
+      .map((h) => {
+        const t = title(h);
+        const s = h.status;
+        return `<li class="${s.done ? "done" : s.overdue ? "late" : ""}"><div><strong>${esc(t.chapter)}</strong>
+          <small>${esc(t.subject)} · due ${esc(due(h.due))} · ${Math.min(s.sets, s.need)} of ${s.need} ${s.need === 1 ? "set" : "sets"}${h.note ? " · " + esc(h.note) : ""}</small></div>
+          ${s.done ? '<span class="tu-done">Done ✓</span>' : `<button type="button" class="tu-btn tu-primary" data-hw-pack="${esc(h.pack)}" data-hw-ch="${esc(h.chapter)}">Practise</button>`}</li>`;
+      })
+      .join("") +
+    "</ul>";
+}
+
 async function choosePack(p) {
   pack = p;
   prefs.pack = keyOf(p);
@@ -402,6 +435,7 @@ async function nextQuestion() {
   }
   show("tuDone");
   drawWeek();
+  drawHomework();
 }
 
 // ── start ──
@@ -433,6 +467,14 @@ async function start() {
   };
   $("tuChapters").addEventListener("click", goChapter);
   $("tuNext").addEventListener("click", goChapter);
+  $("tuHomework").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-hw-pack]");
+    if (!b) return;
+    const p = packs.find((x) => keyOf(x) === b.dataset.hwPack);
+    if (!p) return;
+    if (!pack || keyOf(pack) !== keyOf(p)) await choosePack(p);
+    startPractice(b.dataset.hwCh);
+  });
   $("tuOptions").addEventListener("click", chooseOption);
   $("tuSayIn").addEventListener("input", () => ($("tuCheck").disabled = !$("tuSayIn").value.trim()));
   $("tuSay").addEventListener("submit", (e) => {

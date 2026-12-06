@@ -14,6 +14,7 @@ import {
   consentCounts,
   showCode,
 } from "/shared/roster.js";
+import { mountClasswork } from "./classwork-ui.js";
 
 const TOKEN_KEY = "wallAuthToken";
 const BOARD_SHORT = { cbse: "CBSE", "bse-tg": "Telangana SSC", "bse-ap": "Andhra Pradesh SSC" };
@@ -38,6 +39,7 @@ let editingStudent = null;
 let removing = null;
 let consentFor = null;
 const selected = new Set();
+let work = null; // Homework, Class report and Test marks (classwork-ui.js)
 
 async function api(path, body) {
   const token = localStorage.getItem(TOKEN_KEY);
@@ -136,6 +138,8 @@ async function openSection(id) {
   editingStudent = removing = null;
   showSection(data.section);
   drawStudents();
+  if (!work) work = mountClasswork(api);
+  work.show(current, students).catch(() => {});
 }
 function drawStudents() {
   const c = consentCounts(students);

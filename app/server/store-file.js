@@ -16,7 +16,7 @@ const EMPTY = () => ({
   planEdits: {},
   schedules: {},
   ownQuestions: {},
-  roster: { sections: {}, students: {}, log: [], seq: 0 },
+  roster: { sections: {}, students: {}, assignments: {}, tests: {}, log: [], seq: 0 },
   studentSessions: [],
   studentWork: {},
 });
@@ -33,7 +33,9 @@ function migrate(data) {
   data.planEdits = data.planEdits || {};
   data.schedules = data.schedules || {};
   data.ownQuestions = data.ownQuestions || {};
-  data.roster = { sections: {}, students: {}, log: [], seq: 0, ...(data.roster || {}) };
+  data.roster = { sections: {}, students: {}, assignments: {}, tests: {}, log: [], seq: 0, ...(data.roster || {}) };
+  data.roster.assignments = data.roster.assignments || {};
+  data.roster.tests = data.roster.tests || {};
   data.studentSessions = data.studentSessions || [];
   data.studentWork = data.studentWork || {};
   data.version = 2;
@@ -41,6 +43,7 @@ function migrate(data) {
 }
 
 // One line per change of a section or student, oldest first; the newest `keep` are kept.
+const BOX = { section: "sections", student: "students", assignment: "assignments", test: "tests" };
 function logChange(r, kind, id, op, keep) {
   r.seq += 1;
   r.log.push({ seq: r.seq, at: Date.now(), kind, id, op });
@@ -321,6 +324,11 @@ export function createFileStore(file) {
         seq: r.seq,
       };
     },
+    async getClasswork(kind, sectionId) {
+      return Object.values(data.roster[BOX[kind]])
+        .filter((x) => x.section === sectionId)
+        .map((x) => structuredClone(x));
+    },
     async getSection(id) {
       const x = data.roster.sections[id];
       return x ? structuredClone(x) : null;
@@ -331,7 +339,7 @@ export function createFileStore(file) {
     },
     async putRoster(kind, rec, keepLog) {
       const r = data.roster;
-      (kind === "section" ? r.sections : r.students)[rec.id] = structuredClone(rec);
+      r[BOX[kind]][rec.id] = structuredClone(rec);
       logChange(r, kind, rec.id, "put", keepLog);
       await save();
       return structuredClone(rec);
@@ -348,14 +356,26 @@ export function createFileStore(file) {
     // Removes the record itself: the log keeps only that it was removed, nothing about who it was.
     async deleteRoster(kind, id, keepLog) {
       const r = data.roster;
-      const box = kind === "section" ? r.sections : r.students;
+      const box = r[BOX[kind]];
       if (!box[id]) return false;
       delete box[id];
       if (kind === "student") {
         // everything kept about the child goes with the record
         delete data.studentWork[id];
         data.studentSessions = data.studentSessions.filter((x) => x.studentId !== id);
+        for (const t of Object.values(r.tests))
+          if (t.marks && id in t.marks) {
+            delete t.marks[id];
+            logChange(r, "test", t.id, "put", keepLog);
+          }
       }
+      if (kind === "section")
+        for (const k of ["assignments", "tests"])
+          for (const x of Object.values(r[k]))
+            if (x.section === id) {
+              delete r[k][x.id];
+              logChange(r, k === "tests" ? "test" : "assignment", x.id, "delete", keepLog);
+            }
       logChange(r, kind, id, "delete", keepLog);
       await save();
       return true;
@@ -365,7 +385,7 @@ export function createFileStore(file) {
       const out = [];
       for (const c of r.log) {
         if (c.seq <= after) continue;
-        const box = c.kind === "section" ? r.sections : r.students;
+        const box = r[BOX[c.kind]];
         out.push({ ...c, record: c.op === "put" && box[c.id] ? structuredClone(box[c.id]) : null });
         if (out.length >= limit) break;
       }
