@@ -215,3 +215,66 @@ export function indexEntry(pack, file) {
     })),
   };
 }
+
+// ── Class mastery (the wall's Class mastery tab) ──
+// The class answers a period plan's multiple-choice questions together on the wall; each finished quiz
+// is kept as { day: "YYYY-MM-DD", score, total, hard, hardTotal } (hard = hard questions right). The
+// server keeps the last MASTERY_KEEP quizzes per class and period. Nothing is stored per child.
+export const MASTERY_LEVELS = [
+  { key: "not-started", label: "Not started", points: 0 },
+  { key: "tried", label: "Tried", points: 0 },
+  { key: "familiar", label: "Familiar", points: 50 },
+  { key: "proficient", label: "Proficient", points: 80 },
+  { key: "mastered", label: "Mastered", points: 100 },
+];
+export const MASTERY_KEEP = 10;
+export const MASTERY_STRONG = 0.8; // share right for a strong quiz (with every hard question right)
+export const MASTERY_OK = 0.6; // share right for a fair quiz
+
+/**
+ * The class's level for one period from its quizzes, oldest first, as an index into MASTERY_LEVELS.
+ * A strong quiz (≥ 80 % and every hard question right) makes the class Proficient, and a second strong
+ * quiz on a later day while Proficient makes it Mastered. A fair quiz (≥ 60 %) is Familiar (Mastered
+ * slips to Proficient). A weak quiz is Tried (Proficient or Mastered slip to Familiar).
+ */
+export function masteryLevel(quizzes) {
+  let level = 0;
+  let strongDay = null;
+  for (const q of quizzes || []) {
+    if (!(q && q.total > 0)) continue;
+    const share = q.score / q.total;
+    const strong = share >= MASTERY_STRONG && (q.hard || 0) >= (q.hardTotal || 0);
+    if (strong) {
+      level = level >= 3 && strongDay && q.day > strongDay ? 4 : Math.max(level, 3);
+      if (!strongDay || q.day > strongDay) strongDay = q.day;
+    } else {
+      strongDay = null;
+      if (share >= MASTERY_OK) level = level === 4 ? 3 : 2;
+      else level = level >= 3 ? 2 : 1;
+    }
+  }
+  return level;
+}
+
+/** Mastery of a set of periods: { levels: counts per level, percent: points / (100 × periods) }. */
+export function masterySummary(levelIndexes) {
+  const levels = MASTERY_LEVELS.map(() => 0);
+  let points = 0;
+  levelIndexes.forEach((i) => {
+    levels[i]++;
+    points += MASTERY_LEVELS[i].points;
+  });
+  return { levels, percent: levelIndexes.length ? Math.round(points / levelIndexes.length) : 0 };
+}
+
+/** Problems with a quiz result sent to the server (empty = fine). */
+export function quizProblems(q) {
+  const n = (v) => Number.isInteger(v) && v >= 0 && v <= 50;
+  if (!q || typeof q !== "object") return ["result is missing"];
+  const out = [];
+  if (!n(q.total) || q.total < 1) out.push("total must be 1 to 50");
+  if (!n(q.score) || q.score > q.total) out.push("score must be 0 to total");
+  if (!n(q.hardTotal) || q.hardTotal > q.total) out.push("hardTotal must be 0 to total");
+  if (!n(q.hard) || q.hard > q.hardTotal || q.hard > q.score) out.push("hard must be 0 to hardTotal");
+  return out;
+}

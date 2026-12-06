@@ -12,6 +12,9 @@ import {
   lessonRef,
   parseLessonRef,
   LESSON_RE,
+  masteryLevel,
+  masterySummary,
+  quizProblems,
 } from "../public/shared/curriculum-schema.js";
 import { LEVEL_KEYS } from "../public/shared/levels.js";
 import { buildIndex } from "../tools/curriculum.js";
@@ -141,4 +144,21 @@ test("a lesson address round-trips and fits the wall's app id rule", () => {
   const id = "lesson:" + lessonRef("bse-tg", "inter-2-economics.json", 999, 999, 5);
   assert.match(id, /^[a-zA-Z0-9:_.-]{1,80}$/);
   assert.ok(LESSON_RE.test(id.slice(7)));
+});
+
+test("class mastery levels follow the class's quizzes, up and down", () => {
+  const q = (day, score, hard = 1) => ({ day, score, total: 5, hard, hardTotal: 1 });
+  const level = (...qs) => masteryLevel(qs);
+  assert.equal(level(), 0, "not started");
+  assert.equal(level(q("2026-12-01", 2)), 1, "tried");
+  assert.equal(level(q("2026-12-01", 3)), 2, "familiar at 60%");
+  assert.equal(level(q("2026-12-01", 4)), 3, "proficient at 80% with the hard question right");
+  assert.equal(level(q("2026-12-01", 5, 0)), 2, "a hard question wrong keeps it familiar");
+  assert.equal(level(q("2026-12-01", 5), q("2026-12-01", 5)), 3, "mastered needs a later day");
+  assert.equal(level(q("2026-12-01", 5), q("2026-12-02", 5)), 4, "mastered");
+  assert.equal(level(q("2026-12-01", 5), q("2026-12-02", 5), q("2026-12-03", 3)), 3, "mastered slips to proficient");
+  assert.equal(level(q("2026-12-01", 5), q("2026-12-03", 1)), 2, "proficient slips to familiar");
+  assert.deepEqual(masterySummary([0, 3, 4, 4]), { levels: [1, 0, 0, 1, 2], percent: 70 });
+  assert.deepEqual(quizProblems({ score: 3, total: 5, hard: 1, hardTotal: 1 }), []);
+  assert.ok(quizProblems({ score: 6, total: 5, hard: 0, hardTotal: 0 }).length);
 });

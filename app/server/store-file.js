@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const EMPTY = () => ({ version: 2, nextUserId: 1, users: [], sessions: [], usage: {}, settings: {} });
+const EMPTY = () => ({ version: 2, nextUserId: 1, users: [], sessions: [], usage: {}, settings: {}, mastery: {} });
 
 // Version 1 files had no kinds of login: the first login becomes the school's own.
 function migrate(data) {
@@ -13,6 +13,7 @@ function migrate(data) {
       u.role = i === 0 ? "school" : "wall";
     });
   data.usage = data.usage || {};
+  data.mastery = data.mastery || {};
   data.version = 2;
   return data;
 }
@@ -168,6 +169,22 @@ export function createFileStore(file) {
         if (patch[k] !== undefined) u[k] = patch[k];
       await save();
       return view(u);
+    },
+    // Class mastery (MagicTeacher): the last `keep` whole-class quiz results per wall and period plan,
+    // keyed "<userId>|<board>.<pack>.<chapter>.<period>". Nothing per child.
+    async addQuiz(userId, lesson, quiz, keep) {
+      const k = `${userId}|${lesson}`;
+      const list = (data.mastery[k] = data.mastery[k] || []);
+      list.push(quiz);
+      if (list.length > keep) list.splice(0, list.length - keep);
+      await save();
+      return list.slice();
+    },
+    async getQuizzes(userId, prefix) {
+      const out = {};
+      const head = `${userId}|${prefix}`;
+      for (const [k, v] of Object.entries(data.mastery)) if (k.startsWith(head)) out[k.slice(head.length)] = v.slice();
+      return out;
     },
     async getSettings() {
       return data.settings || {};

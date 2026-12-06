@@ -9,6 +9,7 @@
 //            every wall, and managing the logins. It can also drive a wall itself.
 // Usage is counted per wall and per activity (how often, how long), never per child.
 import crypto from "node:crypto";
+import { parseLessonRef, quizProblems, masteryLevel, MASTERY_KEEP } from "../public/shared/curriculum-schema.js";
 
 export const LIMITS = {
   passwordMin: 8,
@@ -27,6 +28,7 @@ const LABEL_MAX = 60;
 export const USAGE = { capMs: 60 * 60 * 1000, graceMs: 2 * 60 * 1000, minMs: 5 * 1000, keepDays: 400, maxDays: 120 };
 const USERNAME_RE = /^[a-zA-Z0-9_.-]{3,32}$/;
 const APP_ID_RE = /^[a-zA-Z0-9:_.-]{1,80}$/;
+const PACK_RE = /^[a-z0-9-]{1,20}\.[a-z0-9-]{1,40}$/;
 const DAY = 24 * 60 * 60 * 1000;
 const CONTROL = /[^\x20-\uffff]/g; // control characters (anything below a space)
 
@@ -307,6 +309,33 @@ export function createApi({
       if (prev && prev.app !== patch.app) await closeUsage(user.id, prev, now());
       const { since, ...state } = await store.setState(user.id, patch);
       return ok(state);
+    },
+
+    // Class mastery (MagicTeacher): the wall's whole-class quiz results for one curriculum pack.
+    // GET ?pack=<board>.<pack> → { periods: { "<chapter>.<period>": [quiz, …] } }
+    "GET /api/mastery": async ({ user, query }) => {
+      if (!user) return err(401, "Not logged in.");
+      const pack = String(query.pack || "");
+      if (!PACK_RE.test(pack)) return err(400, "Unknown curriculum pack.");
+      const found = await store.getQuizzes(user.id, pack + ".");
+      return ok({ pack, periods: found });
+    },
+    // POST { lesson: "<board>.<pack>.<chapter>.<period>", score, total, hard, hardTotal }
+    "POST /api/mastery": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const ref = parseLessonRef(body.lesson);
+      if (!ref || String(body.lesson).split(".").length !== 4) return err(400, "Unknown lesson.");
+      const problems = quizProblems(body);
+      if (problems.length) return err(400, "Quiz result: " + problems.join("; "));
+      const quiz = {
+        day: dayKey(now(), timeZone),
+        score: body.score,
+        total: body.total,
+        hard: body.hard,
+        hardTotal: body.hardTotal,
+      };
+      const quizzes = await store.addQuiz(user.id, body.lesson, quiz, MASTERY_KEEP);
+      return ok({ lesson: body.lesson, quizzes, level: masteryLevel(quizzes) });
     },
 
     // Team names and mascots: every login reads them (the wall and the phone show them);
