@@ -4,7 +4,16 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const EMPTY = () => ({ version: 2, nextUserId: 1, users: [], sessions: [], usage: {}, settings: {}, mastery: {} });
+const EMPTY = () => ({
+  version: 2,
+  nextUserId: 1,
+  users: [],
+  sessions: [],
+  usage: {},
+  settings: {},
+  mastery: {},
+  papers: {},
+});
 
 // Version 1 files had no kinds of login: the first login becomes the school's own.
 function migrate(data) {
@@ -14,6 +23,7 @@ function migrate(data) {
     });
   data.usage = data.usage || {};
   data.mastery = data.mastery || {};
+  data.papers = data.papers || {};
   data.version = 2;
   return data;
 }
@@ -185,6 +195,29 @@ export function createFileStore(file) {
       const head = `${userId}|${prefix}`;
       for (const [k, v] of Object.entries(data.mastery)) if (k.startsWith(head)) out[k.slice(head.length)] = v.slice();
       return out;
+    },
+    // Question papers (MagicTeacher): each wall login's saved papers, newest first, at most `keep`.
+    // A paper is its settings, format, blueprint and seed; the questions are drawn again from the bank.
+    async addPaper(userId, paper, keep) {
+      const k = String(userId);
+      const list = (data.papers[k] = data.papers[k] || []);
+      const id = `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+      const rec = { ...paper, id, savedAt: new Date().toISOString() };
+      list.unshift(rec);
+      if (list.length > keep) list.length = keep;
+      await save();
+      return rec;
+    },
+    async getPapers(userId) {
+      return (data.papers[String(userId)] || []).slice();
+    },
+    async deletePaper(userId, id) {
+      const list = data.papers[String(userId)] || [];
+      const i = list.findIndex((p) => p.id === id);
+      if (i < 0) return false;
+      list.splice(i, 1);
+      await save();
+      return true;
     },
     async getSettings() {
       return data.settings || {};

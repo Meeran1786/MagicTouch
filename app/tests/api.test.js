@@ -390,3 +390,28 @@ test("class mastery: the wall saves whole-class quiz results per period and read
   assert.equal((await call("GET", "/api/mastery?pack=cbse.class-10-maths", null, wall)).body.periods["1.1"], undefined);
   assert.equal((await call("GET", "/api/mastery?pack=../etc", null, wall)).status, 400);
 });
+
+test("question papers: a login saves, lists and deletes its own papers", async () => {
+  const { call } = setup({ allowSignup: "always" });
+  const a = (await call("POST", "/api/auth/signup", { username: "teacher-a", password: "classroom1" })).body.token;
+  const b = (await call("POST", "/api/auth/signup", { username: "teacher-b", password: "classroom1" }, null, "2.2.2.2"))
+    .body.token;
+  const paper = {
+    name: "Unit Test 1",
+    pack: "cbse.class-10-science",
+    chapters: ["chemical-reactions"],
+    rows: [{ type: "mcq", count: 5, marks: 1, required: 5 }],
+    slots: [],
+    seed: 42,
+  };
+  assert.equal((await call("POST", "/api/papers", { paper })).status, 401);
+  const r = await call("POST", "/api/papers", { paper }, a);
+  assert.equal(r.status, 200);
+  assert.ok(r.body.paper.id && r.body.paper.savedAt);
+  assert.equal((await call("POST", "/api/papers", { paper: { ...paper, pack: "../x" } }, a)).status, 400);
+  assert.equal((await call("GET", "/api/papers", null, a)).body.papers.length, 1);
+  assert.equal((await call("GET", "/api/papers", null, b)).body.papers.length, 0, "another login sees none");
+  assert.equal((await call("POST", "/api/papers/delete", { id: r.body.paper.id }, b)).status, 404);
+  assert.equal((await call("POST", "/api/papers/delete", { id: r.body.paper.id }, a)).status, 200);
+  assert.equal((await call("GET", "/api/papers", null, a)).body.papers.length, 0);
+});

@@ -10,6 +10,7 @@
 // Usage is counted per wall and per activity (how often, how long), never per child.
 import crypto from "node:crypto";
 import { parseLessonRef, quizProblems, masteryLevel, MASTERY_KEEP } from "../public/shared/curriculum-schema.js";
+import { paperProblems, PAPERS_KEEP } from "../public/shared/paper-maker.js";
 
 export const LIMITS = {
   passwordMin: 8,
@@ -336,6 +337,26 @@ export function createApi({
       };
       const quizzes = await store.addQuiz(user.id, body.lesson, quiz, MASTERY_KEEP);
       return ok({ lesson: body.lesson, quizzes, level: masteryLevel(quizzes) });
+    },
+
+    // Question papers (MagicTeacher paper maker): saved per wall login.
+    "GET /api/papers": async ({ user }) => {
+      if (!user) return err(401, "Not logged in.");
+      return ok({ papers: await store.getPapers(user.id) });
+    },
+    // POST { paper: { name, pack, rows, slots, seed, … } } → the saved paper with its id
+    "POST /api/papers": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const p = body && body.paper;
+      const problems = paperProblems(p);
+      if (problems.length) return err(400, "Paper: " + problems.join("; "));
+      return ok({ paper: await store.addPaper(user.id, p, PAPERS_KEEP) });
+    },
+    // POST { id } → removes one saved paper
+    "POST /api/papers/delete": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const done = await store.deletePaper(user.id, String((body && body.id) || ""));
+      return done ? ok({ deleted: true }) : err(404, "No such paper.");
     },
 
     // Team names and mascots: every login reads them (the wall and the phone show them);
