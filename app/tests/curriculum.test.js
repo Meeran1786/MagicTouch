@@ -9,6 +9,9 @@ import {
   planActivities,
   phaseMinutes,
   packCounts,
+  lessonRef,
+  parseLessonRef,
+  LESSON_RE,
 } from "../public/shared/curriculum-schema.js";
 import { LEVEL_KEYS } from "../public/shared/levels.js";
 import { buildIndex } from "../tools/curriculum.js";
@@ -101,4 +104,41 @@ test("a pack must carry the Maqsusi EduTech copyright, and a chapter may wait fo
   pack.copyright = "© 2026 Maqsusi EduTech. All rights reserved.";
   assert.deepEqual(packProblems(pack, { levels: LEVEL_KEYS }), []);
   assert.deepEqual(packCounts(pack), { chapters: 1, planned: 0, plans: 0 });
+});
+
+test("a plan's wall tabs name real activities, and the 3D tab needs a 3D picture", () => {
+  const activities = {
+    "act-a": { steps: [{ label: "One" }] },
+    flat: { steps: [{ label: "Draw" }] },
+    solid: { steps: [{ label: "Turn it", activity: { template: "simulate", scene3d: { kind: "molecule" } } }] },
+  };
+  const plan = goodPlan();
+  plan.wall = { diagram: { id: "flat", step: "Draw" }, model3d: { id: "solid", step: "Turn it" } };
+  assert.deepEqual(planProblems(plan, { activities }), []);
+  plan.wall = { model3d: { id: "flat" }, board: { id: "act-a" } };
+  const problems = planProblems(plan, { activities });
+  assert.ok(problems.some((m) => m.includes("no 3D picture")));
+  assert.ok(problems.some((m) => m.includes('unknown tab "board"')));
+  plan.wall = { diagram: { id: "flat", step: "Paint" } };
+  assert.ok(planProblems(plan, { activities }).some((m) => m.includes('no step "Paint"')));
+});
+
+test("a lesson address round-trips and fits the wall's app id rule", () => {
+  const ref = lessonRef("cbse", "/curriculum/cbse/class-10-science.json", 1, 2, 3);
+  assert.equal(ref, "cbse.class-10-science.1.2.3");
+  assert.deepEqual(parseLessonRef(ref), {
+    board: "cbse",
+    pack: "class-10-science",
+    chapter: 1,
+    topic: 2,
+    phase: 3,
+    file: "/curriculum/cbse/class-10-science.json",
+  });
+  assert.equal(parseLessonRef("cbse.class-10-science.1.1").phase, 1);
+  for (const bad of ["", "cbse.class-10-science.0.1", "cbse/../x.class-10.1.1", "cbse.class-10-science.1.1.6"])
+    assert.equal(parseLessonRef(bad), null, bad);
+  // server/api.js APP_ID_RE: the longest pack name still fits in 80 characters
+  const id = "lesson:" + lessonRef("bse-tg", "inter-2-economics.json", 999, 999, 5);
+  assert.match(id, /^[a-zA-Z0-9:_.-]{1,80}$/);
+  assert.ok(LESSON_RE.test(id.slice(7)));
 });

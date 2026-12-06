@@ -11,6 +11,8 @@
 //     "phases": [{ "phase": "engage" | "explore" | "explain" | "elaborate" | "evaluate",
 //                  "minutes", "title", "steps": ["…"], "ask": ["…"], "materials": ["…"],
 //                  "activity"?: { "id": "<activity id>", "step"?: "<pack step label>" } }],
+//     "wall"?: { "diagram"?: { "id", "step"? }, "model3d"?: { "id", "step"? } },   the lesson screen's
+//              Diagram and 3D tabs (model3d must be an activity with a "scene3d" picture),
 //     "recap": "…",
 //     "homework": { "mcq": [{ "level": "easy" | "medium" | "hard", "q", "options": [4], "answer": 0-3, "why"? }],
 //                   "short": [{ "q", "answer" }] } } }] }]
@@ -35,6 +37,39 @@ export const BOARDS = {
 const str = (v) => typeof v === "string" && v.trim().length > 0;
 const strList = (v) => Array.isArray(v) && v.length > 0 && v.every(str);
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** True when an activity (or a step of its lesson pack) draws a realistic 3D picture (scene3d). */
+function has3d(a, all) {
+  if (a.scene3d) return true;
+  return (a.steps || []).some(
+    (s) => (s.activity && s.activity.scene3d) || (s.ref && all && all[s.ref] && all[s.ref].scene3d),
+  );
+}
+
+/**
+ * The lesson screen's address: "<board>.<pack>.<chapter>.<topic>[.<phase>]" with 1-based numbers,
+ * e.g. "cbse.class-10-science.1.1". The wall opens it as the app id "lesson:" + that.
+ */
+export const LESSON_RE = /^([a-z0-9-]+)\.([a-z0-9-]+)\.([1-9][0-9]{0,2})\.([1-9][0-9]{0,2})(?:\.([1-5]))?$/;
+export function lessonRef(board, file, chapter, topic, phase) {
+  const name = String(file)
+    .split("/")
+    .pop()
+    .replace(/\.json$/, "");
+  return [board, name, chapter, topic].concat(phase ? [phase] : []).join(".");
+}
+export function parseLessonRef(ref) {
+  const m = LESSON_RE.exec(String(ref || ""));
+  if (!m) return null;
+  return {
+    board: m[1],
+    pack: m[2],
+    chapter: +m[3],
+    topic: +m[4],
+    phase: m[5] ? +m[5] : 1,
+    file: `/curriculum/${m[1]}/${m[2]}.json`,
+  };
+}
 
 /** Every activity this plan opens on the wall: [{ id, step, phase }]. */
 export function planActivities(plan) {
@@ -130,6 +165,20 @@ export function planProblems(plan, opts = {}) {
       }
     }
   });
+  if (plan.wall != null) {
+    if (typeof plan.wall !== "object" || Array.isArray(plan.wall)) e("wall must be { diagram, model3d }");
+    else
+      Object.keys(plan.wall).forEach((k) => {
+        const v = plan.wall[k];
+        if (k !== "diagram" && k !== "model3d") return e(`wall: unknown tab "${k}" (use diagram or model3d)`);
+        if (!v || !str(v.id)) return e(`wall ${k}: needs an activity id`);
+        const a = opts.activities && opts.activities[v.id];
+        if (opts.activities && !a) return e(`wall ${k}: no activity "${v.id}"`);
+        if (a && v.step && !(a.steps || []).some((s) => s.label === v.step))
+          e(`wall ${k}: activity "${v.id}" has no step "${v.step}"`);
+        if (a && k === "model3d" && !has3d(a, opts.activities)) e(`wall model3d: activity "${v.id}" has no 3D picture`);
+      });
+  }
   const total = phaseMinutes(plan);
   if (plan.minutes && total !== plan.minutes) e(`phase minutes add up to ${total}, not ${plan.minutes}`);
   if (!str(plan.recap)) e("recap is missing");

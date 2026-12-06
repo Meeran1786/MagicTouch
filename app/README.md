@@ -49,6 +49,12 @@ phase that names a wall activity has _Open on the wall_. Plans are our own writi
 and subject in `public/curriculum/<board>/<level>-<subject>.json`; `node tools/curriculum.js` checks them and
 writes `public/curriculum/index.json`.
 
+_Show this lesson on the wall_ opens the lesson screen (`public/teacher/wall.html`, wall app id
+`lesson:<board>.<pack>.<chapter>.<period>[.<phase>]`): the current phase, step and questions in projector-size
+text, the five phases, a phase clock and the key words, with **Diagram** (the phase's wall activity, else the plan's
+`wall.diagram`) and **3D model** (`wall.model3d`, an activity with a `scene3d` picture) tabs. A pack opens at a
+step with `/engine/?a=<id>&step=<label>`.
+
 **Phone remote:** the server prints a "Phone remote" address such as `http://192.168.1.20:8090/`.
 Open it on a phone on the same Wi-Fi and sign in with the same school login. From the phone the
 teacher can open any activity on the wall, go back to the menu, lock the wall, and start the pen

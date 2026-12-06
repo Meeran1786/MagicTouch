@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson · MagicTeacher · MagicTouch</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/shared/studio/tokens.css" />
+    <link rel="stylesheet" href="/shared/studio-base.css" />
+    <link rel="stylesheet" href="/engine/css/magictouch.css" />
+    <link rel="stylesheet" href="lesson-wall.css" />
+  </head>
+  <body class="lw">
+    <!-- MagicTeacher on the wall: one lesson screen with Lesson | Diagram | 3D tabs -->
+    <header class="lw-bar">
+      <div class="lw-where">
+        <b id="lwChapter"></b>
+        <span id="lwCrumb"></span>
+      </div>
+      <div class="lw-tabs" id="lwTabs"></div>
+    </header>
+    <main class="lw-main">
+      <section class="lw-view on" id="lwLesson" aria-label="Lesson"></section>
+      <section class="lw-view" id="lwDiagram" aria-label="Diagram"></section>
+      <section class="lw-view" id="lw3d" aria-label="3D model"></section>
+    </main>
+    <p class="lw-copy" id="lwCopy"></p>
+    <script type="module" src="lesson-wall.js"></script>
+  </body>
+</html>

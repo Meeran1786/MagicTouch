@@ -7,6 +7,7 @@ import { loadCatalog } from "/shared/catalog.js";
 import { cardArt } from "/shared/studio/card-art.js";
 import { teams } from "./teams.js";
 import { MagicAudio } from "/shared/audio-engine.js";
+import { parseLessonRef } from "/shared/curriculum-schema.js";
 const POLL_MS = 1500;
 const TOKEN_KEY = "wallAuthToken",
   USERNAME_KEY = "wallAuthUsername";
@@ -79,7 +80,23 @@ const licensed = (key) =>
 const levelsShown = () => CAT.levels.filter((l) => licensed(l.key));
 const itemsFor = (key) => CAT.items.filter((i) => i.level === key);
 const levelLabel = (key) => (CAT.levels.find((l) => l.key === key) || { label: key }).label;
-const itemLabel = (id) => (id === "menu" || !CAT.byId[id] ? "Menu" : CAT.byId[id].title);
+// MagicTeacher: the app id "lesson:<board>.<pack>.<chapter>.<topic>[.<phase>]" opens a period plan's
+// lesson screen (teacher/wall.html) on the wall, like any activity
+function lessonItem(id) {
+  if (typeof id !== "string" || !id.startsWith("lesson:")) return null;
+  const ref = parseLessonRef(id.slice(7));
+  const level = ref && (/^(class-\d+|inter-\d)-/.exec(ref.pack) || [])[1];
+  if (!level) return null;
+  return {
+    id,
+    lesson: true,
+    level,
+    title: `Lesson: ${levelLabel(level)}, chapter ${ref.chapter}, period ${ref.topic}`,
+    path: "/teacher/wall.html?l=" + encodeURIComponent(id.slice(7)),
+  };
+}
+const itemOf = (id) => CAT.byId[id] || lessonItem(id);
+const itemLabel = (id) => (id === "menu" || !itemOf(id) ? "Menu" : itemOf(id).title);
 function subjectsOf(key) {
   const order = [],
     seen = new Set();
@@ -399,7 +416,7 @@ function startWall() {
     frame.addEventListener("load", () => frame.focus(), { once: true });
   }
   function openApp(id) {
-    const item = CAT.byId[id];
+    const item = itemOf(id);
     if (!item || !licensed(item.level)) {
       closeApp();
       if (route.screen !== "home" && route.screen !== "level") renderHome();
@@ -411,7 +428,7 @@ function startWall() {
       return;
     } // opens the activity afterwards
     calibrating = false;
-    remember(id);
+    if (!item.lesson) remember(id);
     frame.src = item.path;
     frame.classList.remove("hidden");
     document.body.classList.add("app-open");
@@ -420,7 +437,7 @@ function startWall() {
     crumb([
       { label: "Home", go: { screen: "home" } },
       { label: levelLabel(item.level), go: { screen: "level", level: item.level, subject: item.subject } },
-      { label: item.title },
+      { label: item.lesson ? "Lesson" : item.title },
     ]);
     route = { screen: "level", level: item.level, subject: item.subject };
     renderLevel(item.level, item.subject);
@@ -554,7 +571,7 @@ function startWall() {
     if (s.ts > lastTs) {
       lastTs = s.ts;
       if (s.app !== currentApp && !calibrating) {
-        if (s.app === "menu" || !CAT.byId[s.app]) {
+        if (s.app === "menu" || !itemOf(s.app)) {
           closeApp();
           renderHome();
         } else openApp(s.app);
