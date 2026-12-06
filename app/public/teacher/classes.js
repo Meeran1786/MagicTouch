@@ -168,14 +168,18 @@ function rowHtml(s) {
   if (editingStudent === s.id)
     return `<tr class="editing" data-id="${esc(s.id)}">${sel}
       <td><input type="text" class="cl-e-roll" maxlength="12" value="${esc(s.roll)}" aria-label="Roll number" /></td>
-      <td><input type="text" class="cl-e-name" maxlength="60" value="${esc(s.name)}" aria-label="Name" /></td>
+      <td><input type="text" class="cl-e-name" maxlength="60" value="${esc(s.name)}" aria-label="Name" />${
+        status === "given"
+          ? `<input type="text" class="cl-e-note" maxlength="200" value="${esc(s.note)}" placeholder="Note for the parent page (optional)" aria-label="Note for the parent page" />`
+          : ""
+      }</td>
       <td>${consentChip(s)}</td>
       <td class="cl-c-act"><button type="button" class="btn btn-primary cl-small" data-act="save">Save</button>
         <button type="button" class="btn btn-line cl-small" data-act="cancel">Cancel</button></td></tr>`;
   const sure = removing === s.id;
   return `<tr data-id="${esc(s.id)}" class="${status}">${sel}
     <td class="cl-c-roll">${esc(s.roll)}</td>
-    <td>${esc(s.name)}${s.parentCode ? ` <small class="cl-letter" title="Parent letter printed ${esc(when(s.parentCodeAt))}">letter sent</small>` : ""}${s.pin ? ` <small class="cl-letter" title="Sign-in card printed ${esc(when(s.pinAt))}">card</small>` : ""}</td>
+    <td>${esc(s.name)}${s.parentCode ? ` <small class="cl-letter" title="Parent letter printed ${esc(when(s.parentCodeAt))}">letter sent</small>` : ""}${s.pin ? ` <small class="cl-letter" title="Sign-in card printed ${esc(when(s.pinAt))}">card</small>` : ""}${s.note ? `<small class="cl-note">${esc(s.note)}</small>` : ""}</td>
     <td>${consentChip(s)}</td>
     <td class="cl-c-act">
       <button type="button" class="btn btn-line cl-small" data-act="consent">Consent</button>
@@ -249,6 +253,8 @@ async function rowAction(e) {
   else if (act === "consent") return openConsent(s);
   else if (act === "save") {
     const patch = { id: s.id, roll: tr.querySelector(".cl-e-roll").value, name: tr.querySelector(".cl-e-name").value };
+    const note = tr.querySelector(".cl-e-note");
+    if (note) patch.note = note.value;
     try {
       await api("/api/roster/students", { section: current.id, students: [patch] });
       editingStudent = null;
@@ -403,7 +409,8 @@ function letterHtml(s, code) {
     <p>You can change your mind at any time. Tell the class teacher, and your child's practice stops being kept. You can also
       ask the school to remove everything kept about your child.</p>
     <div class="cl-letter-code"><span>Your parent code</span><strong>${esc(showCode(code))}</strong>
-      <small>Keep this safe. You will use it to open the parent page when the school starts it.</small></div>
+      <small>Keep this safe. Open <b>${esc(location.origin + "/parent/")}</b> and type this code to answer this letter
+        online and see your child's progress. A new letter makes the old code stop working.</small></div>
     <div class="cl-letter-form">
       <p><strong>Please tick one, sign and return this part to the class teacher.</strong></p>
       <p>☐ I agree that MagicTouch keeps my child's practice and shows me their progress.</p>

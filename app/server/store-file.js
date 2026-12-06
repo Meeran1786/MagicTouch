@@ -19,6 +19,7 @@ const EMPTY = () => ({
   roster: { sections: {}, students: {}, assignments: {}, tests: {}, log: [], seq: 0 },
   studentSessions: [],
   studentWork: {},
+  parentSessions: [],
 });
 
 // Version 1 files had no kinds of login: the first login becomes the school's own.
@@ -38,6 +39,7 @@ function migrate(data) {
   data.roster.tests = data.roster.tests || {};
   data.studentSessions = data.studentSessions || [];
   data.studentWork = data.studentWork || {};
+  data.parentSessions = data.parentSessions || [];
   data.version = 2;
   return data;
 }
@@ -363,6 +365,7 @@ export function createFileStore(file) {
         // everything kept about the child goes with the record
         delete data.studentWork[id];
         data.studentSessions = data.studentSessions.filter((x) => x.studentId !== id);
+        data.parentSessions = data.parentSessions.filter((x) => x.studentId !== id);
         for (const t of Object.values(r.tests))
           if (t.marks && id in t.marks) {
             delete t.marks[id];
@@ -409,6 +412,22 @@ export function createFileStore(file) {
       const n = data.studentSessions.length;
       data.studentSessions = data.studentSessions.filter((x) => x.studentId !== studentId);
       if (n !== data.studentSessions.length) await save();
+    },
+    // Parent page: a parent's sign-in follows one child; a new parent letter (code) ends it.
+    async createParentSession({ tokenHash, studentId, codeHash, expiresAt }) {
+      const t = Date.now();
+      data.parentSessions = data.parentSessions.filter((x) => x.expiresAt > t);
+      data.parentSessions.push({ tokenHash, studentId, codeHash, expiresAt });
+      await save();
+    },
+    async findParentSession(tokenHash) {
+      const s = data.parentSessions.find((x) => x.tokenHash === tokenHash);
+      return s ? { ...s } : null;
+    },
+    async deleteParentSession(tokenHash) {
+      const n = data.parentSessions.length;
+      data.parentSessions = data.parentSessions.filter((x) => x.tokenHash !== tokenHash);
+      if (n !== data.parentSessions.length) await save();
     },
     // Results per student and "<board>.<pack>.<chapter>", oldest first, the newest `keep` kept.
     async addStudentWork(studentId, key, rec, keep) {

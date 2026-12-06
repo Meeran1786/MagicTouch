@@ -44,7 +44,21 @@ export function pinMatches(pin, st) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
-const CONSENT_LOG_KEEP = 20;
+export const CONSENT_LOG_KEEP = 20;
+export const NO_NOTE = { note: "", noteAt: null };
+
+// Without consent nothing about the child's practice is kept: what there was goes (also their test
+// marks), and the student is signed out of MagicTutor. Used by the Classes page and the parent page.
+export async function eraseChildData(store, st, at) {
+  await store.clearStudentWork(st.id);
+  await store.deleteStudentSessionsFor(st.id);
+  for (const t of await store.getClasswork("test", st.section))
+    if (t.marks && st.id in t.marks) {
+      const marks = { ...t.marks };
+      delete marks[st.id];
+      await store.putRoster("test", { ...t, marks, updated: at }, ROSTER.logKeep);
+    }
+}
 
 export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms).toISOString().slice(0, 10) }) {
   const isSchool = (u) => u && u.role === "school";
@@ -61,6 +75,8 @@ export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms
     parentCodeAt: s.parentCodeAt || null,
     pin: !!s.pinHash,
     pinAt: s.pinAt || null,
+    note: s.note || "",
+    noteAt: s.noteAt || null,
     created: s.created,
     updated: s.updated,
   });
@@ -183,7 +199,7 @@ export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms
       return ok({ section: pubSection(s, r.students), students });
     },
 
-    // POST { section, students: [{ id?, name, roll }] } adds students (or changes those with an id).
+    // POST { section, students: [{ id?, name, roll, note? }] } adds students (or changes those with an id).
     // A student with an id may move to another section the login can use.
     "POST /api/roster/students": async ({ user, body }) => {
       if (!user) return err(401, "Not logged in.");
@@ -204,7 +220,13 @@ export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms
         if (b.id) {
           const { st, e: e2 } = await studentFor(user, b.id);
           if (e2) return e2;
-          recs.push({ ...st, section: s.id, name, roll, updated: iso() });
+          const rec = { ...st, section: s.id, name, roll, updated: iso() };
+          // the teacher's short note for the parent page
+          if (b.note !== undefined && mayKeepData(st)) {
+            const note = cleanText(b.note, ROSTER.noteMax);
+            if (note !== (st.note || "")) Object.assign(rec, { note, noteAt: note ? iso() : null });
+          }
+          recs.push(rec);
         } else
           recs.push({
             id: makeId("stu_", crypto.randomBytes),
@@ -257,21 +279,12 @@ export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms
       const consentLog = [...(st.consentLog || []), rec].slice(-CONSENT_LOG_KEEP);
       const saved = await store.putRoster(
         "student",
-        { ...st, consent: rec, consentLog, updated: iso() },
+        { ...st, consent: rec, consentLog, updated: iso(), ...(rec.status === "given" ? {} : NO_NOTE) },
         ROSTER.logKeep,
       );
       // Without consent nothing about the child's practice is kept: what there was goes (also their
       // test marks), and the student is signed out of MagicTutor.
-      if (rec.status !== "given") {
-        await store.clearStudentWork(st.id);
-        await store.deleteStudentSessionsFor(st.id);
-        for (const t of await store.getClasswork("test", st.section))
-          if (t.marks && st.id in t.marks) {
-            const marks = { ...t.marks };
-            delete marks[st.id];
-            await store.putRoster("test", { ...t, marks, updated: iso() }, ROSTER.logKeep);
-          }
-      }
+      if (rec.status !== "given") await eraseChildData(store, st, iso());
       return ok({ student: pubStudent(saved), history: consentLog });
     },
 

@@ -17,6 +17,7 @@ import { ownQuestionProblems, cleanOwn, chapterIdOk, OWN_KEEP } from "../public/
 import { scheduleProblems, periodRef, weekDays } from "../public/shared/schedule.js";
 import { rosterRoutes } from "./roster-api.js";
 import { studentRoutes } from "./student-api.js";
+import { parentRoutes } from "./parent-api.js";
 
 export const LIMITS = {
   passwordMin: 8,
@@ -613,6 +614,7 @@ export function createApi({
 
   Object.assign(routes, rosterRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone) }));
   Object.assign(routes, studentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence }));
+  Object.assign(routes, parentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence }));
 
   return {
     async handle({ method, path, headers = {}, body = {}, query = {}, ip = "local" }) {
