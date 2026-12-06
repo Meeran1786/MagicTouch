@@ -501,3 +501,81 @@ table.t {
 .sv-look button {
   padding: 12px 22px;
 }
+
+/* ── Teaching (MagicTeacher): syllabus covered and class mastery ── */
+.tc-cov {
+  min-width: 220px;
+  white-space: nowrap;
+}
+.tc-bar {
+  display: inline-block;
+  vertical-align: middle;
+  width: 140px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+  margin-right: 10px;
+}
+.tc-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--plum);
+  border-radius: 6px;
+  min-width: 2px;
+}
+.tc-cov .v {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.tc-mcol {
+  width: 46%;
+}
+.tc-stack {
+  display: flex;
+  height: 18px;
+  border-radius: 6px;
+  overflow: hidden;
+  min-width: 200px;
+  gap: 2px;
+}
+.tc-l0 {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.tc-l1 {
+  background: #fbe3b8;
+}
+.tc-l2 {
+  background: #f3a328;
+}
+.tc-l3 {
+  background: #cc3054;
+}
+.tc-l4 {
+  background: #631654;
+}
+.tc-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 12px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.tc-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tc-key i {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+.tc-pct {
+  font: 700 20px var(--head);
+  color: var(--plum);
+}

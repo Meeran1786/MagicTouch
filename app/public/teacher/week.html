@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3D0E37" />
+    <title>My week · MagicTeacher</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="teacher.css" />
+    <link rel="stylesheet" href="week.css" />
+  </head>
+  <body class="tc wk">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-mark" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="#631654" />
+          <circle cx="20" cy="20" r="11" fill="none" stroke="#F3A328" stroke-width="2.4" opacity=".7" />
+          <circle cx="20" cy="20" r="5" fill="#FBD064" />
+          <path d="M26 8l1.4 3.2L30.6 12.6 27.4 14 26 17.2 24.6 14 21.4 12.6 24.6 11.2z" fill="#E96E24" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></symbol>
+      </defs>
+    </svg>
+    <header class="tc-bar">
+      <a class="brand" href="/" aria-label="MagicTouch wall"
+        ><svg aria-hidden="true"><use href="#i-mark" /></svg>MagicTouch</a
+      >
+      <span class="tc-title">My week</span>
+      <span class="tc-wall" id="wkWall"></span>
+      <span class="sp"></span>
+      <a class="link-btn" href="/teacher/">Lesson plans</a>
+      <a class="link-btn" href="/teacher/paper.html">Question papers</a>
+    </header>
+
+    <main class="tc-body wk-body">
+      <div class="wk-nav">
+        <button type="button" class="btn btn-line" id="wkPrev" aria-label="Previous week">← Previous</button>
+        <h1 id="wkTitle"></h1>
+        <button type="button" class="btn btn-line" id="wkNext" aria-label="Next week">Next →</button>
+        <button type="button" class="link-btn" id="wkThis">This week</button>
+        <span class="sp"></span>
+        <button type="button" class="btn btn-line" id="wkPrint">Print week</button>
+      </div>
+
+      <section class="tc-card wk-fill" aria-label="Fill the week">
+        <h2>Fill the week</h2>
+        <p class="wk-help">
+          Pick a subject and the period to start from. Each chosen day gets the next period plan, in syllabus order.
+        </p>
+        <div class="wk-fill-row">
+          <label>Subject<select id="fSubject"></select></label>
+          <label>Start at<select id="fFrom"></select></label>
+        </div>
+        <div class="wk-days" id="fDays" role="group" aria-label="Days"></div>
+        <div class="tc-actions">
+          <button type="button" class="btn btn-primary" id="fGo">Fill the week</button>
+          <button type="button" class="link-btn" id="wkClear">Clear this week</button>
+          <span class="wk-msg" id="wkMsg" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="wk-grid" id="wkGrid" aria-label="The week"></section>
+      <p class="tc-note">
+        Your week is kept with this wall's login. Add a single plan from its page with "Add to my week".
+      </p>
+    </main>
+
+    <script type="module" src="week.js"></script>
+  </body>
+</html>

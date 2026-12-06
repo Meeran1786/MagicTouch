@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3D0E37" />
+    <title>Worksheet · MagicTeacher · MagicTouch</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="teacher.css" />
+    <link rel="stylesheet" href="paper.css" />
+    <link rel="stylesheet" href="worksheet.css" />
+  </head>
+  <body class="tc pp ws">
+    <header class="tc-bar">
+      <a class="brand" href="/teacher/">MagicTeacher</a>
+      <span class="tc-title">Worksheets</span>
+      <span class="sp"></span>
+      <a class="link-btn" id="wsBack" href="/teacher/">Back to the plan</a>
+    </header>
+
+    <main class="pp-main ws-main">
+      <section class="pp-card ws-tools" aria-label="Worksheet settings">
+        <div class="ws-kind" role="group" aria-label="What to print">
+          <button type="button" class="btn btn-line" data-kind="worksheet">Worksheet</button>
+          <button type="button" class="btn btn-line" data-kind="exit">Exit ticket</button>
+        </div>
+        <label class="ws-school"
+          >School name<input id="wsSchool" maxlength="80" placeholder="Shown at the top"
+        /></label>
+        <label class="pp-switch"><input type="checkbox" id="wsKey" /> Show answer key</label>
+        <span class="sp"></span>
+        <button type="button" class="btn btn-line" id="wsNew">New questions</button>
+        <button type="button" class="btn btn-primary" id="wsPrint">Print / PDF</button>
+        <p class="ws-note" id="wsNote" role="status" aria-live="polite"></p>
+      </section>
+      <section class="pp-preview">
+        <article class="pp-sheet ws-sheet" id="wsSheet" aria-label="Worksheet"></article>
+      </section>
+    </main>
+    <script type="module" src="worksheet.js"></script>
+  </body>
+</html>
