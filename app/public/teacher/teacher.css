@@ -457,8 +457,12 @@ body.tc .view {
   .tc-body {
     padding: 16px 14px 48px;
   }
-  .tc-tl small {
-    display: none;
+  .tc-timeline {
+    flex-wrap: wrap;
+  }
+  .tc-tl {
+    flex: 1 1 30% !important;
+    min-height: 48px;
   }
 }
 
