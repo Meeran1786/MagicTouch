@@ -39,8 +39,21 @@ function make({
   return { questions, slots, rows, paper: fillPaper({ questions, rows, slots, seed: seed + set * 7919 }) };
 }
 
-test("the Class 10 Science bank is well formed", () => {
-  assert.deepEqual(bankProblems(bank, science), []);
+test("the CBSE Class 10 banks are well formed and fill a Summative paper", () => {
+  for (const subject of ["science", "maths", "social"]) {
+    const pk = read(`curriculum/cbse/class-10-${subject}.json`);
+    const bk = read(`question-bank/cbse/class-10-${subject}.json`);
+    assert.deepEqual(bankProblems(bk, pk), [], subject);
+    const chapters = pk.chapters.map((c) => c.id);
+    assert.equal(bk.chapters.length, chapters.length, `${subject}: a bank chapter for every chapter`);
+    const topicKeys = chapters.flatMap((id) => chapterTopics(pk, bk, id).map((t) => t.key));
+    const questions = collectQuestions(pk, bk, chapters);
+    const rows = PRESETS[3].rows;
+    const slots = planBlueprint({ questions, rows, weights, topicKeys, seed: 11 });
+    const p = fillPaper({ questions, rows, slots, seed: 11 });
+    assert.deepEqual(p.notes, [], subject);
+    assert.equal(p.marks, 80, subject);
+  }
 });
 
 test("every preset adds up to its marks and passes the format check", () => {
