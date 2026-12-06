@@ -1,10 +1,14 @@
 // MagicTeacher on the wall: the Class mastery tab of the lesson screen (teacher/wall.html).
-// The class answers the period plan's multiple-choice questions together on the wall; the result
-// goes to POST /api/mastery and the class's level for every period of the subject is drawn from
-// GET /api/mastery with the rules in shared/curriculum-schema.js (masteryLevel). Nothing per child.
+// The class answers the period plan's multiple-choice questions together on the wall, or a Learning
+// Path practice set of any chapter (practice-wall.js: questions from the question bank, with hints);
+// the result goes to POST /api/mastery and the class's level for every period of the subject is
+// drawn from GET /api/mastery with the rules in shared/curriculum-schema.js (masteryLevel). The
+// chapter map doubles as the Learning Path: tap a chapter to pick it for practice. Nothing per child.
 // Gold Standard (CLAUDE.md §7): ME.split, .st-opt answers, ME.sound good/bad/win, ME.solved, ME.roll.
 import { ME } from "/shared/motion-engine.js";
 import { MASTERY_LEVELS, masteryLevel, masterySummary } from "/shared/curriculum-schema.js";
+import { chapterPool, practiceSet, practiceResult, PRACTICE_SIZE } from "/shared/practice.js";
+import { runPractice } from "./practice-wall.js";
 
 const TOKEN_KEY = "wallAuthToken";
 const el = (tag, cls, text) => {
@@ -88,11 +92,38 @@ export function mountMastery(view, ctx) {
     keyList.append(li);
   });
   key.append(keyList);
-  s.panel.append(now, key);
+
+  // Learning Path practice: the chapter picked on the map (this lesson's chapter at first)
+  let pick = ref.chapter - 1;
+  let bank; // the pack's question bank, loaded on first use; null when there is none
+  const lastSet = {}; // chapter index → the keys of its last set, so the next set brings new questions
+  const prac = el("div", "st-card lw-now lp-card");
+  const pracCh = el("p", "lp-ch");
+  const pracLv = el("div", "lw-badge");
+  const pracGo = el("button", "st-btn lw-start", "Start practice");
+  pracGo.type = "button";
+  pracGo.addEventListener("click", () => {
+    ME.sound.tap();
+    practise();
+  });
+  prac.append(el("div", "st-info-tag", "Practice a chapter"), pracCh, pracLv, pracGo);
+  s.panel.append(now, prac, key);
 
   const levelOf = (k) => masteryLevel(periods[k] || []);
+  // a chapter's level: its weakest period (practice counts for period 1)
+  const chapterLevel = (ci) => {
+    const c = pack.chapters[ci];
+    const n = Math.max(1, c.topics.length);
+    let lv = 4;
+    for (let t = 1; t <= n; t++) lv = Math.min(lv, levelOf(`${ci + 1}.${t}`));
+    return lv;
+  };
 
   function drawPanel() {
+    const plv = chapterLevel(pick);
+    pracCh.textContent = `${pick + 1}. ${pack.chapters[pick].title}`;
+    pracLv.className = "lw-badge lp-badge lw-l" + plv;
+    pracLv.textContent = MASTERY_LEVELS[plv].label;
     const lv = levelOf(`${ref.chapter}.${ref.topic}`);
     badge.className = "lw-badge lw-l" + lv;
     badge.textContent = MASTERY_LEVELS[lv].label;
@@ -135,10 +166,29 @@ export function mountMastery(view, ctx) {
       it.append(el("span", "lw-sw lw-l" + i), document.createTextNode(`${l.label} ${sum.levels[i]}`));
       legend.append(it);
     });
-    const list = el("ol", "lw-m-list");
+    const list = el(
+      "ol",
+      "lw-m-list lp-map" + (pack.chapters.length > 16 ? " lp-three" : pack.chapters.length > 8 ? " lp-two" : ""),
+    );
     pack.chapters.forEach((c, ci) => {
+      // tap a chapter to pick it for practice
       const li = el("li", c.topics.length ? "" : "lw-m-wait");
+      li.tabIndex = 0;
+      li.setAttribute("role", "button");
+      li.setAttribute("aria-pressed", String(ci === pick));
       if (ci + 1 === ref.chapter) li.classList.add("here");
+      if (ci === pick) li.classList.add("lp-pick");
+      li.addEventListener("click", () => {
+        if (pick === ci) return;
+        ME.sound.tap();
+        pick = ci;
+        list.querySelectorAll("li").forEach((x, k) => {
+          x.classList.toggle("lp-pick", k === ci);
+          x.setAttribute("aria-pressed", String(k === ci));
+        });
+        drawPanel();
+        ME.pop(prac);
+      });
       li.append(el("span", "lw-m-no", String(ci + 1)), el("span", "lw-m-ch", c.title));
       const cells = el("span", "lw-m-cells");
       if (!c.topics.length) cells.append(el("small", null, "plans coming"));
@@ -167,7 +217,7 @@ export function mountMastery(view, ctx) {
     let i = 0;
     let score = 0;
     let hard = 0;
-    start.hidden = true;
+    start.hidden = pracGo.hidden = true;
     function ask() {
       const q = qs[i];
       board.replaceChildren();
@@ -239,7 +289,7 @@ export function mountMastery(view, ctx) {
       back.type = "button";
       back.addEventListener("click", () => {
         ME.sound.tap();
-        start.hidden = false;
+        start.hidden = pracGo.hidden = false;
         overview();
       });
       done.append(back);
@@ -261,6 +311,86 @@ export function mountMastery(view, ctx) {
       drawPanel();
     }
     ask();
+  }
+
+  // ── a Learning Path practice set for the picked chapter ──
+  async function practise() {
+    if (bank === undefined) {
+      try {
+        const r = await fetch(`/question-bank/${ref.board}/${ref.pack}.json`);
+        bank = r.ok ? await r.json() : null;
+      } catch {
+        bank = null;
+      }
+    }
+    const ci = pick;
+    const c = pack.chapters[ci];
+    const pool = chapterPool(pack, bank, c.id);
+    if (pool.length < 3) {
+      note = `${c.title} has no practice questions yet.`;
+      overview();
+      return;
+    }
+    const set = practiceSet(pool, {
+      size: Math.min(PRACTICE_SIZE, pool.length),
+      seed: Date.now() % 1000000007,
+      avoid: lastSet[ci] || [],
+      board: pack.board,
+    });
+    lastSet[ci] = set.map((q) => q.key);
+    start.hidden = pracGo.hidden = true;
+    s.goal.textContent = "Practice: " + c.title;
+    const back = () => {
+      start.hidden = pracGo.hidden = false;
+      s.goal.textContent = "Class quiz: " + topic.title;
+      overview();
+    };
+    runPractice(board, { set, title: c.title, exit: back, finish: (answers) => practiceDone(ci, set, answers, back) });
+  }
+
+  async function practiceDone(ci, set, answers, back) {
+    const before = chapterLevel(ci);
+    const result = practiceResult(set, answers);
+    const used = answers.filter((a) => a && a.hints).length;
+    board.replaceChildren();
+    const done = el("div", "lw-done");
+    done.append(
+      el("p", "lw-done-k", "Practice result · " + pack.chapters[ci].title),
+      el("p", "lw-done-n", `${result.score} of ${result.total} right`),
+      el("p", "lw-last", used ? `Hints used on ${used} ${used === 1 ? "question" : "questions"}.` : "No hints used."),
+    );
+    const lvLine = el("p", "lw-done-l");
+    const again = el("button", "st-btn lp-quiet", "Practise again");
+    again.type = "button";
+    again.addEventListener("click", () => {
+      ME.sound.tap();
+      practise();
+    });
+    const map = el("button", "st-btn", "Back to the chapters");
+    map.type = "button";
+    map.addEventListener("click", () => {
+      ME.sound.tap();
+      back();
+    });
+    const row = el("div", "lp-row");
+    row.append(again, map);
+    done.append(lvLine, row);
+    board.append(done);
+    try {
+      const r = await api("POST", "/api/mastery", { lesson: `${packKey}.${ci + 1}.1`, ...result });
+      periods[`${ci + 1}.1`] = r.quizzes;
+      note = "";
+      const after = chapterLevel(ci);
+      const up = after > before && after >= 2;
+      lvLine.textContent = (up ? "Level up: " : "Chapter level: ") + MASTERY_LEVELS[after].label + (up ? "!" : "");
+      if (up) {
+        ME.sound.win();
+        ME.solved(done);
+      }
+    } catch (e) {
+      lvLine.textContent = e.message;
+    }
+    drawPanel();
   }
 
   async function refresh() {

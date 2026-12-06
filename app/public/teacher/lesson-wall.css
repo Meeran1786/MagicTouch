@@ -518,6 +518,180 @@ body.lw[data-tab="model3d"] .lw-copy {
   color: var(--mt-plum-dark);
 }
 
+/* ---------- Learning Path: chapter map and practice sets (practice-wall.js) ---------- */
+.lp-map li {
+  min-height: 52px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition:
+    transform 0.28s var(--mt-spring),
+    border-color 0.2s;
+}
+.lp-map li:active {
+  transform: scale(0.98, 0.95);
+}
+.lp-map li.lp-pick {
+  border-color: var(--mt-plum);
+  background: var(--mt-white);
+  box-shadow: 0 8px 14px -10px rgba(61, 14, 55, 0.45);
+}
+.lp-map.lp-two,
+.lp-map.lp-three {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  align-content: start;
+}
+.lp-map.lp-three {
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px 8px;
+}
+.lp-map.lp-three li {
+  gap: 8px;
+  padding: 3px 6px;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.lp-map.lp-three .lw-m-no {
+  flex-basis: 28px;
+  height: 28px;
+  font-size: 15px;
+}
+.lp-map.lp-three .lw-m-ch {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.lp-map.lp-three .lw-cell {
+  width: 24px;
+  height: 24px;
+}
+/* the level key only where the panel has room for it beside the practice card */
+@media (max-height: 1000px) {
+  .lw-key {
+    display: none;
+  }
+}
+@media (max-height: 800px) {
+  .lw-mastery .lw-m-sub {
+    display: none;
+  }
+  .lp-map.lp-three {
+    gap: 2px 8px;
+  }
+  .lw-board.lw-mastery {
+    gap: 10px;
+    padding: 18px 26px;
+  }
+  .lw-mastery .lw-m-big b {
+    font-size: 44px;
+  }
+  .lw-mastery .lw-m-bar {
+    height: 16px;
+  }
+}
+.lp-card .lp-ch {
+  margin: 0;
+  font: 700 22px/1.25 var(--mt-body);
+  color: var(--mt-plum-dark);
+}
+.lp-badge {
+  font-size: 26px;
+  padding: 4px 18px;
+}
+.lp-dots {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.lp-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--mt-tint);
+  border: 3px solid var(--mt-line);
+}
+.lp-dot.here {
+  border-color: var(--mt-plum);
+}
+.lp-dot.right {
+  background: var(--mt-green);
+  border-color: var(--mt-green);
+}
+.lp-dot.wrong {
+  background: var(--mt-magenta);
+  border-color: var(--mt-magenta);
+}
+.st-opt.lp-chosen {
+  border-color: var(--mt-plum);
+  background: var(--mt-tint);
+  transform: scale(1.02);
+}
+.st-opt.lp-gone {
+  opacity: 0.25 !important;
+  text-decoration: line-through;
+}
+.lp-hint p {
+  margin: 0;
+}
+.lp-hint {
+  margin: 0;
+  font: 700 22px/1.3 var(--mt-body);
+  color: var(--mt-plum-dark);
+  background: #fff6e3;
+  border-left: 6px solid var(--mt-amber);
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+.lp-nav {
+  justify-content: space-between;
+}
+.lp-left,
+.lp-right,
+.lp-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.st-btn.lp-quiet {
+  background: var(--mt-white);
+  color: var(--mt-plum);
+  border: 3px solid var(--mt-plum);
+  box-shadow: none;
+}
+.st-btn.lp-quiet:disabled,
+.st-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.st-btn.lp-got {
+  background: var(--mt-green);
+}
+.lp-say {
+  grid-column: 1 / -1;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 3px dashed var(--mt-line);
+  border-radius: 18px;
+  background: var(--mt-white);
+}
+.lp-say-k {
+  margin: 0;
+  font: 700 22px var(--mt-body);
+  color: var(--mt-mute);
+}
+.lp-say-a {
+  margin: 0;
+  font: 800 44px/1.15 var(--mt-head);
+  color: var(--mt-plum);
+  text-align: center;
+}
+
 /* 768-px-high projectors */
 @media (max-height: 800px) {
   .lw-phases-card > .st-info-tag {
@@ -575,6 +749,10 @@ body.lw[data-tab="model3d"] .lw-copy {
   }
   .lw-key ul {
     font-size: 17px;
+  }
+  .lp-hint {
+    font-size: 20px;
+    padding: 6px 14px;
   }
 }
 body.lw [hidden] {
