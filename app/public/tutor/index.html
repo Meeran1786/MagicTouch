@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#631654" />
+    <title>MagicTutor · MagicTouch</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="tutor.css" />
+  </head>
+  <body>
+    <header class="tu-bar">
+      <span class="tu-brand">MagicTutor</span>
+      <span class="tu-who" id="tuWho"></span>
+      <button type="button" class="tu-link hidden" id="tuOut">Sign out</button>
+    </header>
+
+    <main class="tu-main">
+      <!-- sign in: class code → which one is you → PIN -->
+      <section class="tu-screen hidden" id="tuCode" aria-labelledby="tuCodeTitle">
+        <h1 id="tuCodeTitle">Hello! Let's practise.</h1>
+        <form id="tuCodeForm" class="tu-card" autocomplete="off">
+          <label for="tuCodeIn">Class code from your card</label>
+          <input
+            id="tuCodeIn"
+            class="tu-code-in"
+            maxlength="6"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="ABC234"
+          />
+          <button type="submit" class="tu-btn tu-primary">Next</button>
+          <p class="tu-msg" id="tuCodeMsg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="tu-screen hidden" id="tuPick" aria-labelledby="tuPickTitle">
+        <h1 id="tuPickTitle">Which one is you?</h1>
+        <p class="tu-sub" id="tuPickSub"></p>
+        <ul class="tu-names" id="tuNames"></ul>
+        <button type="button" class="tu-link" id="tuPickBack">Use another class code</button>
+      </section>
+
+      <section class="tu-screen hidden" id="tuPin" aria-labelledby="tuPinTitle">
+        <h1 id="tuPinTitle">Your PIN</h1>
+        <p class="tu-sub" id="tuPinWho"></p>
+        <div class="tu-dots" id="tuDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="tu-pad" id="tuPad"></div>
+        <label class="tu-remember"><input type="checkbox" id="tuRemember" /> Keep me signed in on this phone</label>
+        <p class="tu-msg" id="tuPinMsg" role="status" aria-live="polite"></p>
+        <button type="button" class="tu-link" id="tuPinBack">That's not me</button>
+      </section>
+
+      <!-- home: subjects, up next, chapters -->
+      <section class="tu-screen hidden" id="tuHome" aria-labelledby="tuHomeTitle">
+        <h1 id="tuHomeTitle"></h1>
+        <p class="tu-sub" id="tuWeek"></p>
+        <div class="tu-subjects" id="tuSubjects" role="tablist"></div>
+        <div class="tu-next hidden" id="tuNext"></div>
+        <ol class="tu-chapters" id="tuChapters"></ol>
+        <p class="tu-legend" id="tuLegend"></p>
+      </section>
+
+      <!-- practice -->
+      <section class="tu-screen hidden" id="tuPractice" aria-labelledby="tuQTitle">
+        <div class="tu-ptop">
+          <button type="button" class="tu-link" id="tuQuit">Stop</button>
+          <span class="tu-pchap" id="tuPChap"></span>
+          <span class="tu-progress" id="tuProgress"></span>
+        </div>
+        <div class="tu-card tu-q">
+          <p class="tu-qlevel" id="tuQLevel"></p>
+          <h2 id="tuQTitle" class="tu-qtext"></h2>
+          <div class="tu-options" id="tuOptions"></div>
+          <form class="tu-say hidden" id="tuSay" autocomplete="off">
+            <label for="tuSayIn">Type the missing word</label>
+            <input id="tuSayIn" maxlength="80" spellcheck="false" />
+          </form>
+          <ol class="tu-hints" id="tuHints"></ol>
+          <p class="tu-feedback" id="tuFeedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="tu-actions">
+          <button type="button" class="tu-btn tu-line" id="tuHint">Hint</button>
+          <button type="button" class="tu-btn tu-line" id="tuSkip">Skip</button>
+          <button type="button" class="tu-btn tu-primary" id="tuCheck" disabled>Check</button>
+        </div>
+      </section>
+
+      <section class="tu-screen hidden" id="tuDone" aria-labelledby="tuDoneTitle">
+        <div class="tu-card tu-result">
+          <div class="tu-star" id="tuStar" aria-hidden="true">★</div>
+          <h1 id="tuDoneTitle"></h1>
+          <p class="tu-score" id="tuScore"></p>
+          <p class="tu-level" id="tuLevel"></p>
+          <p class="tu-sub" id="tuDoneTip"></p>
+          <div class="tu-actions">
+            <button type="button" class="tu-btn tu-line" id="tuAgain">Practise again</button>
+            <button type="button" class="tu-btn tu-primary" id="tuBack">My chapters</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="tu-loading" id="tuLoading">Loading…</p>
+    </main>
+    <footer class="tu-foot">
+      MagicTouch © Maqsusi EduTech · Only your practice results are kept, never your photo.
+    </footer>
+
+    <script type="module" src="tutor.js"></script>
+  </body>
+</html>

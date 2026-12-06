@@ -152,6 +152,10 @@ function drawStudents() {
   $("clRows").innerHTML = students.map(rowHtml).join("");
   $("clAll").checked = students.length > 0 && students.every((s) => selected.has(s.id));
   $("clLetters").disabled = selected.size === 0;
+  $("clCards").disabled = ![...selected].some((id) => {
+    const s = students.find((x) => x.id === id);
+    return s && s.consent && s.consent.status === "given";
+  });
   $("clLetters").textContent = selected.size ? `Print parent letters (${selected.size})` : "Print parent letters";
 }
 function rowHtml(s) {
@@ -167,7 +171,7 @@ function rowHtml(s) {
   const sure = removing === s.id;
   return `<tr data-id="${esc(s.id)}" class="${status}">${sel}
     <td class="cl-c-roll">${esc(s.roll)}</td>
-    <td>${esc(s.name)}${s.parentCode ? ` <small class="cl-letter" title="Parent letter printed ${esc(when(s.parentCodeAt))}">letter sent</small>` : ""}</td>
+    <td>${esc(s.name)}${s.parentCode ? ` <small class="cl-letter" title="Parent letter printed ${esc(when(s.parentCodeAt))}">letter sent</small>` : ""}${s.pin ? ` <small class="cl-letter" title="Sign-in card printed ${esc(when(s.pinAt))}">card</small>` : ""}</td>
     <td>${consentChip(s)}</td>
     <td class="cl-c-act">
       <button type="button" class="btn btn-line cl-small" data-act="consent">Consent</button>
@@ -345,6 +349,35 @@ async function printLetters() {
     say("clAddMsg", err.message, true);
   }
 }
+// ── MagicTutor sign-in cards: only for students whose parent agreed; 8 to an A4 page ──
+async function printCards() {
+  const list = students.filter((s) => selected.has(s.id) && s.consent && s.consent.status === "given");
+  if (!list.length) return;
+  try {
+    const { pins } = await api("/api/roster/pins", { students: list.map((s) => s.id) });
+    const url = location.origin + "/tutor/";
+    $("clPrint").innerHTML = `<div class="cl-cards">${list.map((s) => cardHtml(s, pins[s.id], url)).join("")}</div>`;
+    document.body.classList.add("cl-printing");
+    window.print();
+    document.body.classList.remove("cl-printing");
+    $("clPrint").innerHTML = "";
+    const skipped = [...selected].length - list.length;
+    say("clAddMsg", `Printed ${list.length} cards.` + (skipped ? ` ${skipped} skipped: no parent consent yet.` : ""));
+    await refresh();
+  } catch (err) {
+    say("clAddMsg", err.message, true);
+  }
+}
+function cardHtml(s, pin, url) {
+  return `<article class="cl-card">
+    <header><strong>MagicTutor</strong><span>${esc(schoolName || "")}</span></header>
+    <p class="cl-card-name">${esc(s.name)}</p>
+    <p class="cl-card-class">${esc(classLabel(current.board, current.level))} · ${esc(current.name)}${s.roll ? " · roll " + esc(s.roll) : ""}</p>
+    <dl><dt>Open</dt><dd>${esc(url)}</dd><dt>Class code</dt><dd class="cl-mono">${esc(current.code)}</dd><dt>Your PIN</dt><dd class="cl-mono">${esc(pin)}</dd></dl>
+    <footer>Keep your PIN secret. A new card makes the old PIN stop working.</footer>
+  </article>`;
+}
+
 function letterHtml(s, code) {
   const cls = `${classLabel(current.board, current.level)}, section ${current.name}`;
   return `<article class="cl-letter-page">
@@ -457,6 +490,7 @@ async function start() {
     drawStudents();
   });
   $("clLetters").addEventListener("click", printLetters);
+  $("clCards").addEventListener("click", printCards);
   $("clConsentForm").addEventListener("submit", saveConsent);
   $("clConsentStatus").addEventListener("change", toggleParentFields);
 }

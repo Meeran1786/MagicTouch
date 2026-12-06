@@ -1,0 +1,193 @@
+// MagicTutor: students sign in on a phone or a school computer and practise the chapters of their
+// class. Mounted by server/api.js. Rules are in public/shared/tutor.js.
+//
+// Sign-in: the class code (on the classroom card), the student's own name from the class list, and the
+// 4-digit PIN on their sign-in card. Only students whose parent agreed can sign in, and only their
+// practice results are kept: per chapter, score, hard questions, hints used, seconds and the day.
+import crypto from "node:crypto";
+import { TUTOR, pinOk, packFits, practiceProblems, tutorLevel } from "../public/shared/tutor.js";
+import { classCodeOk, mayKeepData, byRoll } from "../public/shared/roster.js";
+import { mondayOf, weekDays } from "../public/shared/schedule.js";
+import { pinMatches } from "./roster-api.js";
+
+const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
+const DAY = 24 * 60 * 60 * 1000;
+const PACK_RE = /^[a-z0-9-]{1,20}\.[a-z0-9-]{1,40}$/;
+const CHAPTER_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function studentRoutes({ store, now, ok, err, dayKey, licence }) {
+  const fails = new Map(); // "<student id>" or "ip:<ip>" → [times], memory only
+  const blocked = (k, max) => {
+    const t = now();
+    const list = (fails.get(k) || []).filter((x) => t - x < TUTOR.pinWindowMs);
+    fails.set(k, list);
+    return list.length >= max;
+  };
+  const hit = (k) => fails.set(k, [...(fails.get(k) || []), now()]);
+
+  async function sectionByCode(code) {
+    const c = String(code || "")
+      .toUpperCase()
+      .trim();
+    if (!classCodeOk(c)) return null;
+    const r = await store.getRoster();
+    const sec = r.sections.find((s) => s.code === c);
+    return sec ? { sec, students: r.students.filter((x) => x.section === sec.id) } : null;
+  }
+
+  // The signed-in student from "Authorization: Student <token>", or null.
+  async function currentStudent(headers) {
+    const m = /^Student\s+([a-f0-9]{64})$/i.exec(headers.authorization || "");
+    if (!m) return null;
+    const h = sha256(m[1].toLowerCase());
+    const s = await store.findStudentSession(h);
+    if (!s) return null;
+    const st = await store.getStudent(s.studentId);
+    if (!st || s.expiresAt <= now() || !mayKeepData(st)) {
+      await store.deleteStudentSession(h);
+      return null;
+    }
+    const sec = await store.getSection(st.section);
+    return sec ? { st, sec, tokenHash: h } : null;
+  }
+  const signin = () => err(401, "Please sign in again.");
+
+  return {
+    // POST { code } → the section and its class list for the "Which one is you?" step.
+    "POST /api/student/class": async ({ body, ip }) => {
+      if (blocked("ip:" + ip, 30)) return err(429, "Too many tries. Wait 15 minutes.");
+      const found = await sectionByCode(body.code);
+      if (!found) {
+        hit("ip:" + ip);
+        return err(404, "No class has that code. Check the card and try again.");
+      }
+      const { sec, students } = found;
+      return ok({
+        section: { name: sec.name, board: sec.board, level: sec.level },
+        students: students
+          .slice()
+          .sort(byRoll)
+          .map((s) => ({ id: s.id, name: s.name, roll: s.roll || "", ready: mayKeepData(s) && !!s.pinHash })),
+      });
+    },
+
+    // POST { code, student, pin } → { token, student, section }
+    "POST /api/student/login": async ({ body, ip }) => {
+      if (blocked("ip:" + ip, 30)) return err(429, "Too many tries. Wait 15 minutes.");
+      const found = await sectionByCode(body.code);
+      const st = found && found.students.find((s) => s.id === body.student);
+      if (!st) {
+        hit("ip:" + ip);
+        return err(404, "Choose your name from the list.");
+      }
+      if (!mayKeepData(st)) return err(403, "Your teacher needs your parent's answer first.");
+      if (!st.pinHash) return err(403, "Ask your teacher for your sign-in card.");
+      if (blocked(st.id, TUTOR.pinFails)) return err(429, "Too many wrong PINs. Wait 15 minutes, or ask your teacher.");
+      if (!pinOk(body.pin) || !pinMatches(body.pin, st)) {
+        hit(st.id);
+        hit("ip:" + ip);
+        return err(401, "That PIN is not right. Try again.");
+      }
+      fails.delete(st.id);
+      const token = crypto.randomBytes(32).toString("hex");
+      await store.createStudentSession({
+        tokenHash: sha256(token),
+        studentId: st.id,
+        expiresAt: now() + TUTOR.sessionDays * DAY,
+      });
+      return ok({
+        token,
+        student: { name: st.name, roll: st.roll || "" },
+        section: { name: found.sec.name, board: found.sec.board, level: found.sec.level },
+      });
+    },
+
+    "POST /api/student/logout": async ({ headers }) => {
+      const me = await currentStudent(headers);
+      if (me) await store.deleteStudentSession(me.tokenHash);
+      return ok({ ok: true });
+    },
+
+    // → { student, section, school, planned: [{ pack, chapter }] } (planned = this week's periods on the class's wall)
+    "GET /api/student/me": async ({ headers }) => {
+      const me = await currentStudent(headers);
+      if (!me) return signin();
+      const l = typeof licence === "function" ? await licence() : licence;
+      const planned = [];
+      if (me.sec.wall) {
+        const week = mondayOf(dayKey(now()));
+        const days = await store.getSchedule(me.sec.wall, week);
+        for (const d of weekDays(week))
+          for (const ref of days[d] || []) {
+            const [board, file, chapter] = String(ref).split(".");
+            const pack = `${board}.${file}`;
+            if (packFits(pack, me.sec) && !planned.some((p) => p.pack === pack && p.chapter === chapter))
+              planned.push({ pack, chapter, day: d });
+          }
+      }
+      return ok({
+        student: { name: me.st.name, roll: me.st.roll || "" },
+        section: { name: me.sec.name, board: me.sec.board, level: me.sec.level },
+        school: (l && !l.demo && l.school) || "",
+        levels: l && Array.isArray(l.levels) ? l.levels : "all",
+        planned,
+      });
+    },
+
+    // GET ?pack=<board>.<pack> → { pack, chapters: { <chapter>: { level, results } } }
+    "GET /api/student/progress": async ({ headers, query }) => {
+      const me = await currentStudent(headers);
+      if (!me) return signin();
+      const pack = String(query.pack || "");
+      if (!PACK_RE.test(pack) || !packFits(pack, me.sec)) return err(400, "That subject is not for your class.");
+      const work = await store.getStudentWork(me.st.id, pack + ".");
+      const chapters = {};
+      for (const [ch, results] of Object.entries(work)) chapters[ch] = { level: tutorLevel(results), results };
+      return ok({ pack, chapters });
+    },
+
+    // GET → this week's practice: { week, sets, seconds, days: [day] } over every subject
+    "GET /api/student/week": async ({ headers }) => {
+      const me = await currentStudent(headers);
+      if (!me) return signin();
+      const week = mondayOf(dayKey(now()));
+      const all = await store.getStudentWork(me.st.id);
+      let sets = 0;
+      let seconds = 0;
+      const days = new Set();
+      for (const list of Object.values(all))
+        for (const r of list)
+          if (r.day >= week) {
+            sets++;
+            seconds += r.seconds || 0;
+            days.add(r.day);
+          }
+      return ok({ week, sets, seconds, days: [...days].sort() });
+    },
+
+    // POST { pack, chapter, score, total, hard, hardTotal, hints, seconds } → { level, before, results }
+    "POST /api/student/practice": async ({ headers, body }) => {
+      const me = await currentStudent(headers);
+      if (!me) return signin();
+      const pack = String(body.pack || "");
+      if (!PACK_RE.test(pack) || !packFits(pack, me.sec)) return err(400, "That subject is not for your class.");
+      if (!CHAPTER_RE.test(String(body.chapter || "")) || String(body.chapter).length > 80)
+        return err(400, "Unknown chapter.");
+      const problems = practiceProblems(body);
+      if (problems.length) return err(400, "Result: " + problems.join("; "));
+      const key = `${pack}.${body.chapter}`;
+      const before = tutorLevel((await store.getStudentWork(me.st.id, key))[""] || []);
+      const rec = {
+        day: dayKey(now()),
+        score: body.score,
+        total: body.total,
+        hard: body.hard,
+        hardTotal: body.hardTotal,
+        hints: body.hints,
+        seconds: body.seconds,
+      };
+      const results = await store.addStudentWork(me.st.id, key, rec, TUTOR.keep);
+      return ok({ before, level: tutorLevel(results), results });
+    },
+  };
+}
