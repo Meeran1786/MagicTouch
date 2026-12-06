@@ -5,7 +5,7 @@
 import { loadCatalog } from "/shared/catalog.js";
 import { cardArt } from "/shared/studio/card-art.js";
 import { levelLabel, LEVEL_KEYS } from "/shared/levels.js";
-import { PHASES, BOARDS, planActivities, packCounts } from "/shared/curriculum-schema.js";
+import { PHASES, BOARDS, planActivities, packCounts, lessonRef } from "/shared/curriculum-schema.js";
 
 const BOARD_SHORT = { cbse: "CBSE", "bse-tg": "Telangana SSC" };
 // Inter 1st and 2nd year are Classes 11 and 12 on CBSE
@@ -195,6 +195,8 @@ async function drawPlan() {
   const plan = topic.plan;
   const phaseOf = Object.fromEntries(PHASES.map((p) => [p.key, p]));
   const opens = planActivities(plan).length;
+  const lesson = (phase) =>
+    "lesson:" + lessonRef(pack.board, meta.file, pack.chapters.indexOf(chapter) + 1, topicIndex + 1, phase);
 
   $("tcPlan").innerHTML = `
     <header class="tc-head tc-card">
@@ -202,6 +204,10 @@ async function drawPlan() {
       <h1>${esc(topic.title)}</h1>
       <p class="tc-sub">Chapter: ${esc(chapter.title)} · Period ${topicIndex + 1} of ${chapter.topics.length} · ${plan.minutes} minutes · ${opens} wall ${opens === 1 ? "activity" : "activities"}</p>
       <div class="tc-actions">
+        <button type="button" class="btn btn-primary tc-send" data-send="${esc(lesson())}" data-title="this lesson">
+          <svg aria-hidden="true"><use href="#i-play" /></svg>Show this lesson on the wall
+        </button>
+        <a class="btn btn-line" href="/teacher/wall.html?l=${esc(encodeURIComponent(lesson().slice(7)))}" target="_blank" rel="noopener">Preview the wall screen</a>
         <button type="button" class="btn btn-line" id="tcPrint"><svg aria-hidden="true"><use href="#i-print" /></svg>Print plan</button>
         ${pack.status !== "approved" ? '<span class="tc-draft">Draft: under review</span>' : ""}
       </div>
@@ -234,6 +240,9 @@ async function drawPlan() {
           <div><p class="tc-phase-kind">${esc(phaseOf[p.phase].label)} · ${esc(phaseOf[p.phase].hint)}</p><h2>${esc(p.title)}</h2></div>
           <span class="tc-min">${p.minutes} min</span>
         </div>
+        <button type="button" class="btn btn-line tc-send tc-send-phase" data-send="${esc(lesson(i + 1))}" data-title="${esc(phaseOf[p.phase].label)} on the lesson screen">
+          <svg aria-hidden="true"><use href="#i-play" /></svg>Show ${esc(phaseOf[p.phase].label)} on the wall
+        </button>
         ${p.activity ? activityButton(p.activity) : ""}
         <h3>What to do</h3>
         <ol class="tc-steps">${p.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
@@ -290,7 +299,7 @@ $("tcPlan").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-send]");
   if (!b) return;
   const id = b.dataset.send;
-  const title = (CAT.byId[id] || { title: id }).title;
+  const title = b.dataset.title || (CAT.byId[id] || { title: id }).title;
   $("tcStatus").textContent = "Sending to the wall…";
   b.disabled = true;
   try {

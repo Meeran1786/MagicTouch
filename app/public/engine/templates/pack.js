@@ -156,7 +156,9 @@ export default function pack(area, d, ctx) {
       list,
     );
   }
-  run(0);
+  // ?step=<label> (the MagicTeacher lesson screen) opens the pack at that step
+  const first = ctx.startStep ? steps.findIndex((s) => s.label === ctx.startStep) : -1;
+  run(Math.max(0, first));
   return function () {
     stop();
     MT.next = null;

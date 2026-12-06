@@ -29,6 +29,7 @@ const back = $("mt-back");
 const query = new URLSearchParams(location.search);
 const ONLY = query.get("a");
 const WALL = query.get("wall") === "1";
+const STEP = query.get("step"); // a lesson pack opens at the step with this label (MagicTeacher)
 const DEMO = query.has("demo");
 const SUBJECTS = { maths: "Maths", science: "Science", social: "Social", evs: "EVS" };
 const NAME = /^[a-z0-9][a-z0-9-]*$/;
@@ -143,6 +144,7 @@ async function run(id) {
     home: goHome,
     activity: (ref) => byId[ref] || null,
     loadTemplate,
+    startStep: STEP || null,
   };
   // early-years templates ask for the soft background music (meta.music); the frame shows its toggle
   if (mount.meta.music) {

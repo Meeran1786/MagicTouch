@@ -14,6 +14,11 @@
 //
 // Games that follow several pens or both hands at once also call onPoints(), which
 // hands them every point the camera sees on each frame, in screen pixels.
+//
+// A page that shows another activity page inside itself (the MagicTeacher lesson screen) marks
+// that frame <iframe data-mt-input="forward">: this page keeps the one camera tracker and sends
+// taps inside the frame to the element under the pen there, in the frame's own coordinates, and
+// the page in the frame starts no tracker of its own.
 import { applyHomography } from "./homography.js";
 import { calStorageKey, createTracker, getInputMode } from "./config.js";
 
@@ -86,6 +91,7 @@ export function requestCalibration() {
 export async function startInput({ maxPoints = 1 } = {}) {
   if (started) return mode;
   started = true;
+  if (forwardedHere()) return "mouse"; // the page around this frame turns the pen into events here
   mode = getInputMode();
   document.documentElement.dataset.input = mode;
   installKeys();
@@ -144,9 +150,47 @@ function frame() {
 }
 
 // ── events ──────────────────────────────────────────────────────
+/** True when this page sits in a same-origin frame whose parent forwards the pen into it. */
+function forwardedHere() {
+  try {
+    const f = window.frameElement;
+    return !!(f && f.dataset && f.dataset.mtInput === "forward");
+  } catch {
+    return false;
+  }
+}
 function targetAt(x, y) {
-  const el = document.elementFromPoint(x, y);
-  return el && el !== document.documentElement ? el : document.body;
+  let doc = document;
+  for (let depth = 0; depth < 4; depth++) {
+    const el = doc.elementFromPoint(x, y);
+    if (!el || el === doc.documentElement) return doc.body;
+    let inner = null;
+    if (el.tagName === "IFRAME" && el.dataset.mtInput === "forward") {
+      try {
+        inner = el.contentDocument;
+      } catch {
+        inner = null; // another origin: the frame itself gets the event
+      }
+    }
+    if (!inner || !inner.body) return el;
+    const r = el.getBoundingClientRect();
+    x -= r.left + el.clientLeft;
+    y -= r.top + el.clientTop;
+    doc = inner;
+  }
+  return doc.body;
+}
+/** Screen point (x, y) in the coordinates of el's own window (el may be in a forwarded frame). */
+function localPoint(el, x, y) {
+  let w = el.ownerDocument.defaultView;
+  while (w && w !== window && w.frameElement) {
+    const f = w.frameElement;
+    const r = f.getBoundingClientRect();
+    x -= r.left + f.clientLeft;
+    y -= r.top + f.clientTop;
+    w = w.parent;
+  }
+  return { x, y, view: el.ownerDocument.defaultView || window };
 }
 
 // Fires a pointer event and, like a real browser, the matching mouse event after it,
@@ -154,18 +198,19 @@ function targetAt(x, y) {
 const MOUSE_FOR = { pointerdown: "mousedown", pointermove: "mousemove", pointerup: "mouseup" };
 function fire(type, el, x, y, pressed) {
   if (!el || paused) return;
+  const at = localPoint(el, x, y);
   const init = {
     bubbles: true,
     cancelable: true,
     composed: true,
-    clientX: x,
-    clientY: y,
+    clientX: at.x,
+    clientY: at.y,
     pointerId: POINTER_ID,
     pointerType: mode === "irpen" ? "pen" : "touch",
     isPrimary: true,
     button: type === "pointermove" ? -1 : 0,
     buttons: pressed ? 1 : 0,
-    view: window,
+    view: at.view,
   };
   if (type === "click") {
     // browsers send click as a PointerEvent too, so pointerType says pen or touch
