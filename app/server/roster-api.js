@@ -18,6 +18,7 @@ import {
 } from "../public/shared/classwork.js";
 import { mondayOf } from "../public/shared/schedule.js";
 import { chapterExists } from "./curriculum-index.js";
+import { homeAddress } from "../public/shared/online.js";
 import {
   ROSTER,
   CLASS_CODE_LEN,
@@ -117,7 +118,9 @@ export function rosterRoutes({ store, now, ok, err, dayKey = (ms) => new Date(ms
       const walls = isSchool(user)
         ? (await store.listUsers()).map((u) => ({ id: u.id, username: u.username, label: u.label || "" }))
         : [];
-      return ok({ sections, walls, me: user.id, school: isSchool(user) });
+      // with online features on, the sign-in cards and parent letters also give the home addresses
+      const home = homeAddress(((await store.getSettings()) || {}).online);
+      return ok({ sections, walls, me: user.id, school: isSchool(user), home });
     },
 
     // POST { section: { id?, name, board, level, wall? } } adds a section, or changes the one with that id.

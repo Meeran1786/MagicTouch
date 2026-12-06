@@ -10,6 +10,8 @@ import { MagicAudio } from "/shared/audio-engine.js";
 const KEY = "mtStudentToken";
 const PREF = "mtTutorPrefs";
 const $ = (id) => document.getElementById(id);
+// on the MagicTouch cloud copy (home), the page lives at /s/<school>/…, and so does its API
+const BASE = (/^\/s\/[a-z0-9]+(?=\/)/.exec(location.pathname) || [""])[0];
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -48,7 +50,7 @@ try {
 }
 
 async function api(path, body) {
-  const r = await fetch(path, {
+  const r = await fetch(BASE + path, {
     cache: "no-cache",
     method: body ? "POST" : "GET",
     headers: {
@@ -62,7 +64,13 @@ async function api(path, body) {
     forget();
     location.reload();
   }
-  if (!r.ok) throw new Error(data.error || "The school server did not answer. Are you on the school Wi-Fi?");
+  if (!r.ok)
+    throw new Error(
+      data.error ||
+        (BASE
+          ? "MagicTouch did not answer. Check the internet and try again."
+          : "The school server did not answer. Are you on the school Wi-Fi?"),
+    );
   return data;
 }
 function forget() {

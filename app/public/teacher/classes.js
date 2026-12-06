@@ -383,7 +383,7 @@ function cardHtml(s, pin, url) {
     <header><strong>MagicTutor</strong><span>${esc(schoolName || "")}</span></header>
     <p class="cl-card-name">${esc(s.name)}</p>
     <p class="cl-card-class">${esc(classLabel(current.board, current.level))} · ${esc(current.name)}${s.roll ? " · roll " + esc(s.roll) : ""}</p>
-    <dl><dt>Open</dt><dd>${esc(url)}</dd><dt>Class code</dt><dd class="cl-mono">${esc(current.code)}</dd><dt>Your PIN</dt><dd class="cl-mono">${esc(pin)}</dd></dl>
+    <dl><dt>At school</dt><dd>${esc(url)}</dd>${roster.home ? `<dt>At home</dt><dd>${esc(roster.home.tutor)}</dd>` : ""}<dt>Class code</dt><dd class="cl-mono">${esc(current.code)}</dd><dt>Your PIN</dt><dd class="cl-mono">${esc(pin)}</dd></dl>
     <footer>Keep your PIN secret. A new card makes the old PIN stop working.</footer>
   </article>`;
 }
@@ -409,7 +409,7 @@ function letterHtml(s, code) {
     <p>You can change your mind at any time. Tell the class teacher, and your child's practice stops being kept. You can also
       ask the school to remove everything kept about your child.</p>
     <div class="cl-letter-code"><span>Your parent code</span><strong>${esc(showCode(code))}</strong>
-      <small>Keep this safe. Open <b>${esc(location.origin + "/parent/")}</b> and type this code to answer this letter
+      <small>Keep this safe. Open <b>${esc(roster.home ? roster.home.parent : location.origin + "/parent/")}</b> and type this code to answer this letter
         online and see your child's progress. A new letter makes the old code stop working.</small></div>
     <div class="cl-letter-form">
       <p><strong>Please tick one, sign and return this part to the class teacher.</strong></p>

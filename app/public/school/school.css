@@ -579,3 +579,28 @@ table.t {
   font: 700 20px var(--head);
   color: var(--plum);
 }
+.sv-online-state {
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f7f1f5;
+  color: #6e6170;
+}
+.sv-online-state.good {
+  background: #e3f5eb;
+  color: #1d7a4a;
+}
+.sv-online-state.bad {
+  background: #fdecef;
+  color: #b3263e;
+}
+.sv-home {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px dashed #eadbd0;
+  border-radius: 12px;
+}
+.sv-home p {
+  margin: 4px 0;
+  word-break: break-all;
+}

@@ -126,6 +126,8 @@ $("svMain")
     $("tabTeaching").classList.toggle("hidden", b.dataset.tab !== "teaching");
     $("tabLogins").classList.toggle("hidden", b.dataset.tab !== "logins");
     $("tabTeams").classList.toggle("hidden", b.dataset.tab !== "teams");
+    $("tabOnline").classList.toggle("hidden", b.dataset.tab !== "online");
+    if (b.dataset.tab === "online") loadOnline();
     if (b.dataset.tab === "teaching") loadTeaching();
     if (b.dataset.tab === "logins") loadAccounts();
     if (b.dataset.tab === "teams") loadTeams();
@@ -761,3 +763,65 @@ async function start() {
     } else showAuth(e.message);
   }
 })();
+
+// ══ online features (student side, phase 6) ══
+const when = (iso) =>
+  iso ? new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "never";
+function drawOnline(o) {
+  $("onUrl").value = o.url;
+  $("onSchool").value = o.school;
+  $("onKey").placeholder = o.keySet ? "Saved (type again only to change it)" : "From MagicTouch";
+  $("onSave").textContent = o.on ? "Save" : "Turn online features on";
+  $("onNow").classList.toggle("hidden", !o.on);
+  $("onOff").classList.toggle("hidden", !o.on);
+  const st = o.status || {};
+  $("onState").className = "sv-online-state " + (o.on ? (st.error ? "bad" : "good") : "");
+  $("onState").textContent = !o.on
+    ? "Online features are off. Nothing leaves this computer."
+    : st.error
+      ? `On, but the last sync did not work: ${st.error} Last good sync: ${when(st.lastOk)}.`
+      : `On. Last sync: ${when(st.lastOk)}. Changes from home taken in: ${st.received || 0}.`;
+  $("onHome").classList.toggle("hidden", !o.home);
+  $("onHome").innerHTML = o.home
+    ? `<p><b>Students at home:</b> <span>${esc(o.home.tutor)}</span></p><p><b>Parents:</b> <span>${esc(o.home.parent)}</span></p>
+       <p class="sv-help">New sign-in cards and parent letters print these addresses too.</p>`
+    : "";
+}
+async function loadOnline() {
+  try {
+    drawOnline(await api("GET", "/api/school/online"));
+  } catch (e) {
+    $("onMsg").textContent = e.message;
+  }
+}
+$("onForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("onMsg").textContent = "Connecting…";
+  try {
+    const body = { on: true, url: $("onUrl").value.trim(), school: $("onSchool").value.trim() };
+    if ($("onKey").value.trim()) body.key = $("onKey").value.trim();
+    const o = await api("POST", "/api/school/online", body);
+    $("onKey").value = "";
+    $("onMsg").textContent = o.status && o.status.error ? "" : "Saved.";
+    drawOnline(o);
+  } catch (err) {
+    $("onMsg").textContent = err.message;
+  }
+});
+$("onNow").addEventListener("click", async () => {
+  $("onMsg").textContent = "Syncing…";
+  try {
+    drawOnline(await api("POST", "/api/school/online/now"));
+    $("onMsg").textContent = "";
+  } catch (err) {
+    $("onMsg").textContent = err.message;
+  }
+});
+$("onOff").addEventListener("click", async () => {
+  try {
+    drawOnline(await api("POST", "/api/school/online", { on: false }));
+    $("onMsg").textContent = "Online features are off. The cloud copy stays as it was until you turn them on again.";
+  } catch (err) {
+    $("onMsg").textContent = err.message;
+  }
+});

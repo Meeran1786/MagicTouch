@@ -18,6 +18,7 @@ import { scheduleProblems, periodRef, weekDays } from "../public/shared/schedule
 import { rosterRoutes } from "./roster-api.js";
 import { studentRoutes } from "./student-api.js";
 import { parentRoutes } from "./parent-api.js";
+import { onlineRoutes } from "./sync.js";
 
 export const LIMITS = {
   passwordMin: 8,
@@ -135,6 +136,8 @@ export function createApi({
   now = () => Date.now(),
   timeZone = "Asia/Kolkata",
   log = console,
+  practiceWhere = "app", // "home" on the MagicTouch cloud copy
+  sync = null, // the cloud sync of this school server (server/sync.js), when there is one
 } = {}) {
   const lastSeen = new Map(); // wall id -> last time that wall polled (memory only, never written)
   const loginFails = createLimiter(LIMITS.loginFailsPerWindow, LIMITS.loginWindowMs, now);
@@ -613,7 +616,11 @@ export function createApi({
   };
 
   Object.assign(routes, rosterRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone) }));
-  Object.assign(routes, studentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence }));
+  Object.assign(
+    routes,
+    studentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence, where: practiceWhere }),
+  );
+  Object.assign(routes, onlineRoutes({ store, ok, err, sync, isSchool: school }));
   Object.assign(routes, parentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence }));
 
   return {

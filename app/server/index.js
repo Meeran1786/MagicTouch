@@ -27,6 +27,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createApi, DEMO_LICENCE, USAGE, dayKey } from "./api.js";
 import { createFileStore } from "./store-file.js";
+import { createSync } from "./sync.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP_DIR = path.resolve(HERE, "..");
@@ -65,7 +66,7 @@ export const MIME = {
   ".md": "text/plain; charset=utf-8",
 };
 
-const SECURITY_HEADERS = {
+export const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
   "X-Frame-Options": "SAMEORIGIN",
@@ -92,8 +93,16 @@ export function createServer({
   signup = "first",
   licence = DEMO_LICENCE,
   log = console,
+  sync = null,
 } = {}) {
-  const api = createApi({ store, allowSignup: signup, licence, timeZone: process.env.MT_TZ || "Asia/Kolkata", log });
+  const api = createApi({
+    store,
+    allowSignup: signup,
+    licence,
+    timeZone: process.env.MT_TZ || "Asia/Kolkata",
+    log,
+    sync,
+  });
   const mounts = [["/", publicDir]];
 
   function resolveFile(urlPath) {
@@ -314,8 +323,13 @@ async function main() {
   const host = process.env.HOST || "0.0.0.0";
   const dataDir = path.resolve(process.env.MT_DATA_DIR || path.join(APP_DIR, "data"));
   const store = createFileStore(path.join(dataDir, "store.json"));
+  // online features (School view → Online): keeps the MagicTouch cloud copy in step when turned on
+  const tz = process.env.MT_TZ || "Asia/Kolkata";
+  const sync = createSync({ store, dayKey: (ms) => dayKey(ms, tz) });
+  sync.start();
   const server = createServer({
     store,
+    sync,
     signup: process.env.MT_SIGNUP || "first",
     licence: licenceLoader(process.env.MT_LICENCE || path.join(dataDir, "licence.json")),
   });

@@ -1,0 +1,134 @@
+#!/usr/bin/env node
+// The MagicTouch cloud copy's web server (student side, phase 6). Run by Maqsusi EduTech, not by
+// schools. Serves MagicTutor and the parent page for every school that turned online features on,
+// and the sync address their school servers call. See server/cloud.js.
+//
+//   node server/cloud-index.js                     → http://localhost:8095/
+//   node server/cloud-index.js add-school "Name"   → prints the school id and key (shown once)
+//   node server/cloud-index.js schools             → lists the schools and when each last synced
+//
+// Settings: PORT=8095, HOST=0.0.0.0, MT_CLOUD_DIR=./cloud-data. Put it behind https (a reverse proxy
+// with a certificate) before schools use it.
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createCloud } from "./cloud.js";
+import { MIME, SECURITY_HEADERS } from "./index.js";
+import { ONLINE } from "../public/shared/online.js";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC = path.resolve(HERE, "..", "public");
+// only what MagicTutor and the parent page load
+const SERVED = /^\/(tutor|parent|shared|curriculum|question-bank|vendor|assets\/sfx|assets\/voice)\//;
+
+export function createCloudServer({ cloud, publicDir = PUBLIC }) {
+  const send = (res, status, headers, body) => {
+    res.writeHead(status, { ...SECURITY_HEADERS, ...headers });
+    res.end(body);
+  };
+  function fileFor(urlPath) {
+    let p;
+    try {
+      p = decodeURIComponent(urlPath);
+    } catch {
+      return null;
+    }
+    if (p.includes("\0")) return null;
+    // /s/<school>/tutor/… and /s/<school>/parent/… are the same pages for every school
+    const m = /^\/s\/[a-z0-9]+(\/(?:tutor|parent)\/.*)$/.exec(p);
+    if (m) p = m[1];
+    else if (/^\/s\/[a-z0-9]+\/?$/.test(p)) return { redirect: p.replace(/\/?$/, "/tutor/") };
+    if (!SERVED.test(p)) return null;
+    const full = path.resolve(publicDir, "." + path.posix.normalize(p));
+    if (!full.startsWith(publicDir + path.sep)) return null;
+    let f = full;
+    try {
+      if (fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
+    } catch {
+      return null;
+    }
+    return fs.existsSync(f) ? { file: f } : null;
+  }
+  const readJson = (req, limit) =>
+    new Promise((resolve) => {
+      let size = 0;
+      const chunks = [];
+      req.on("data", (c) => {
+        size += c.length;
+        if (size > limit) {
+          req.destroy();
+          resolve(null);
+        } else chunks.push(c);
+      });
+      req.on("end", () => {
+        try {
+          resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString("utf8")) : {});
+        } catch {
+          resolve({});
+        }
+      });
+      req.on("error", () => resolve(null));
+    });
+
+  return http.createServer(async (req, res) => {
+    const url = new URL(req.url, "http://cloud.local");
+    if (url.pathname.startsWith("/api/") || /^\/s\/[a-z0-9]+\/api\//.test(url.pathname)) {
+      const limit = url.pathname === "/api/cloud/sync" ? ONLINE.snapshotMax : 16 * 1024;
+      const body = req.method === "POST" ? await readJson(req, limit) : {};
+      if (body === null)
+        return send(res, 413, { "Content-Type": "application/json" }, '{"error":"Request too large."}');
+      const out = await cloud.handle({
+        method: req.method,
+        path: url.pathname,
+        query: Object.fromEntries(url.searchParams),
+        headers: req.headers,
+        body,
+        ip: req.headers["x-forwarded-for"]?.split(",")[0].trim() || req.socket.remoteAddress || "?",
+      });
+      return send(
+        res,
+        out.status,
+        { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        JSON.stringify(out.body),
+      );
+    }
+    if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, { "Content-Type": "text/plain" }, "");
+    const f = fileFor(url.pathname);
+    if (f && f.redirect) return send(res, 302, { Location: f.redirect }, "");
+    if (!f) return send(res, 404, { "Content-Type": "text/plain; charset=utf-8" }, "Not found");
+    const ext = path.extname(f.file).toLowerCase();
+    const stat = fs.statSync(f.file);
+    res.writeHead(200, {
+      ...SECURITY_HEADERS,
+      "Content-Type": MIME[ext] || "application/octet-stream",
+      "Content-Length": stat.size,
+      "Cache-Control": [".html", ".js", ".css", ".json"].includes(ext) ? "no-cache" : "public, max-age=604800",
+    });
+    if (req.method === "HEAD") return res.end();
+    fs.createReadStream(f.file).pipe(res);
+  });
+}
+
+function main() {
+  const dir = path.resolve(process.env.MT_CLOUD_DIR || path.join(HERE, "..", "cloud-data"));
+  const cloud = createCloud({ dir });
+  const [cmd, arg] = process.argv.slice(2);
+  if (cmd === "add-school") {
+    const { id, key } = cloud.addSchool(arg || "School");
+    console.log(
+      `School added: ${arg || "School"}\n  School id:  ${id}\n  School key: ${key}\n` +
+        "Type both into the school's School view → Online. The key is shown only now.",
+    );
+    return;
+  }
+  if (cmd === "schools") {
+    for (const s of cloud.schools()) console.log(`${s.id}  ${s.name}  last sync: ${s.lastSync || "never"}`);
+    return;
+  }
+  const port = +(process.env.PORT || 8095);
+  createCloudServer({ cloud }).listen(port, process.env.HOST || "0.0.0.0", () =>
+    console.log(`MagicTouch cloud copy is running on port ${port}. Data in ${dir}`),
+  );
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
