@@ -20,7 +20,8 @@
   gap: 8px;
   font-weight: 700;
 }
-.ws-school input {
+.ws-school input,
+.ws-school select {
   min-width: 220px;
 }
 .ws-note {
@@ -149,4 +150,25 @@ body.ws-exit .ws-sheet {
   body.ws .pp-ins {
     margin: 0 0 4px;
   }
+}
+/* the sheet's headings and instructions in a second language (shared/worksheet-text.js) */
+.ws-tr {
+  font-family: "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Nastaliq Urdu", Calibri, Carlito, sans-serif;
+  font-weight: 400;
+  color: #6e6170;
+}
+.ws-tr::before {
+  content: "/ ";
+  color: #c9b3c4;
+}
+.ws-tr[dir="rtl"] {
+  unicode-bidi: isolate;
+  line-height: 1.9;
+}
+.ws-tr[dir="rtl"]::before {
+  content: "";
+}
+.pp-sec h2:has(.ws-tr) {
+  justify-content: flex-start;
+  gap: 8px;
 }

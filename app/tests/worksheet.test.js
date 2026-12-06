@@ -66,3 +66,21 @@ test("without a bank, a worksheet still comes from the plan's homework", () => {
   assert.ok(w.sections.some((x) => x.kind === "mcq"));
   assert.ok(!w.sections.some((x) => x.kind === "blank"));
 });
+
+test("worksheet words in Hindi, Telugu and Urdu: every line, pure script", async () => {
+  const { WS_TEXT } = await import("../public/shared/worksheet-text.js");
+  const script = { "hi-IN": /[ऀ-ॿ]/, "te-IN": /[ఀ-౿]/, "ur-IN": /[؀-ۿ]/ };
+  const keys = Object.keys(WS_TEXT["hi-IN"]).sort();
+  const { pack, bank } = SUBJECTS[0];
+  const w = buildWorksheet(pack, bank, 0, 0, { seed: 1 });
+  const t = buildExitTicket(pack, bank, 0, 0, { seed: 1 });
+  for (const line of [...w.sections.flatMap((x) => [x.label, x.ins]), ...t.reflect])
+    assert.ok(keys.includes(line), `translated: ${line}`);
+  for (const l of Object.keys(script)) {
+    assert.deepEqual(Object.keys(WS_TEXT[l]).sort(), keys);
+    for (const v of Object.values(WS_TEXT[l])) {
+      assert.ok(script[l].test(v), v);
+      assert.ok(!/[A-Za-z]/.test(v), `no Latin letters: ${v}`);
+    }
+  }
+});
