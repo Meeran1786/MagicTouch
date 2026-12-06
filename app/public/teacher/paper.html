@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3D0E37" />
+    <title>Question papers · MagicTeacher · MagicTouch</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="teacher.css" />
+    <link rel="stylesheet" href="paper.css" />
+  </head>
+  <body class="tc pp">
+    <header class="tc-bar">
+      <a class="brand" href="/teacher/">MagicTeacher</a>
+      <span class="tc-title">Question papers</span>
+      <span class="tc-wall" id="ppWall"></span>
+      <span class="sp"></span>
+      <a class="link-btn" href="/teacher/">Lesson plans</a>
+    </header>
+
+    <main class="pp-body">
+      <p id="ppSignin" class="tc-empty hidden">
+        Sign in on the <a href="/teacher/">MagicTeacher page</a> with your classroom wall's login, then come back here.
+      </p>
+
+      <form id="ppForm" class="pp-form tc-card hidden" autocomplete="off">
+        <h2>Make a paper</h2>
+        <div class="pp-row">
+          <label>Board<select id="ppBoard"></select></label>
+          <label>Class<select id="ppLevel"></select></label>
+          <label>Subject<select id="ppSubject"></select></label>
+        </div>
+        <fieldset class="pp-chapters">
+          <legend>Chapters <button type="button" class="link-btn" id="ppAll">Select all</button></legend>
+          <div id="ppChapters"></div>
+        </fieldset>
+        <div class="pp-row">
+          <label>Exam<select id="ppExam"></select></label>
+          <label>Difficulty<select id="ppMix"></select></label>
+        </div>
+        <div class="pp-row pp-nums">
+          <label>Multiple choice<input id="ppMcq" type="number" min="0" max="30" /></label>
+          <label>Marks each<input id="ppMcqMarks" type="number" min="1" max="5" /></label>
+          <label>Short answer<input id="ppShort" type="number" min="0" max="15" /></label>
+          <label>Marks each<input id="ppShortMarks" type="number" min="1" max="10" /></label>
+          <label>Minutes<input id="ppMinutes" type="number" min="10" max="240" /></label>
+        </div>
+        <div class="pp-row">
+          <label class="pp-wide">School name<input id="ppSchool" type="text" maxlength="80" /></label>
+          <label>Section<input id="ppSection" type="text" maxlength="20" placeholder="e.g. 10 A" /></label>
+          <label>Date<input id="ppDate" type="date" /></label>
+        </div>
+        <div class="pp-actions">
+          <span class="pp-set">Set <b id="ppSetLetter">A</b></span>
+          <button type="button" class="btn btn-line" id="ppNewSet">Make another set</button>
+          <span class="sp"></span>
+          <button type="button" class="btn btn-line" id="ppPrintKey">Print answer key</button>
+          <button type="button" class="btn btn-primary" id="ppPrint">Print paper</button>
+        </div>
+        <ul class="pp-notes" id="ppNotes" role="status" aria-live="polite"></ul>
+      </form>
+
+      <section class="pp-preview">
+        <article class="pp-sheet" id="ppPaper" aria-label="Question paper"></article>
+        <article class="pp-sheet pp-key" id="ppKey" aria-label="Answer key"></article>
+      </section>
+    </main>
+
+    <script type="module" src="paper.js"></script>
+  </body>
+</html>
