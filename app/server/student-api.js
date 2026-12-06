@@ -9,6 +9,8 @@ import { TUTOR, pinOk, packFits, practiceProblems, tutorLevel } from "../public/
 import { classCodeOk, mayKeepData, byRoll } from "../public/shared/roster.js";
 import { mondayOf, weekDays } from "../public/shared/schedule.js";
 import { pinMatches } from "./roster-api.js";
+import { assignmentStatus } from "../public/shared/classwork.js";
+import { chapterExists } from "./curriculum-index.js";
 
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const DAY = 24 * 60 * 60 * 1000;
@@ -134,6 +136,28 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence }) {
       });
     },
 
+    // GET → { homework: [{ id, pack, chapter, sets, due, note, status }] }: open ones first, then the last 2 weeks'
+    "GET /api/student/homework": async ({ headers }) => {
+      const me = await currentStudent(headers);
+      if (!me) return signin();
+      const today = dayKey(now());
+      const since = dayKey(now() - 14 * DAY);
+      const all = await store.getStudentWork(me.st.id);
+      const list = (await store.getClasswork("assignment", me.sec.id))
+        .filter((a) => a.due >= since)
+        .map((a) => ({
+          id: a.id,
+          pack: a.pack,
+          chapter: a.chapter,
+          sets: a.sets,
+          due: a.due,
+          note: a.note || "",
+          status: assignmentStatus(a, all[`${a.pack}.${a.chapter}`] || [], today),
+        }))
+        .sort((a, b) => Number(a.status.done) - Number(b.status.done) || a.due.localeCompare(b.due));
+      return ok({ homework: list });
+    },
+
     // GET ?pack=<board>.<pack> → { pack, chapters: { <chapter>: { level, results } } }
     "GET /api/student/progress": async ({ headers, query }) => {
       const me = await currentStudent(headers);
@@ -205,7 +229,11 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence }) {
   async function savePractice(me, body, where = "app") {
     const pack = String(body.pack || "");
     if (!PACK_RE.test(pack) || !packFits(pack, me.sec)) return err(400, "That subject is not for your class.");
-    if (!CHAPTER_RE.test(String(body.chapter || "")) || String(body.chapter).length > 80)
+    if (
+      !CHAPTER_RE.test(String(body.chapter || "")) ||
+      String(body.chapter).length > 80 ||
+      !chapterExists(pack, body.chapter)
+    )
       return err(400, "Unknown chapter.");
     const problems = practiceProblems(body);
     if (problems.length) return err(400, "Result: " + problems.join("; "));

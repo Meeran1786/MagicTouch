@@ -120,6 +120,58 @@
                 <tbody id="clRows"></tbody>
               </table>
               <p class="tc-empty hidden" id="clNoStudents">No students yet. Add them above.</p>
+
+              <div class="cl-work" id="clWork">
+                <div class="cl-tabs" role="tablist">
+                  <button type="button" role="tab" data-tab="hw" aria-selected="true">Homework</button>
+                  <button type="button" role="tab" data-tab="report" aria-selected="false">Class report</button>
+                  <button type="button" role="tab" data-tab="marks" aria-selected="false">Test marks</button>
+                </div>
+
+                <div class="pp-card cl-pane" data-pane="hw">
+                  <h3>Set homework</h3>
+                  <p class="pp-help">
+                    Students practise the chapter in MagicTutor on their phone, in the lab or on the wall. A set is 5
+                    questions.
+                  </p>
+                  <form class="cl-hwform" id="clHwForm" autocomplete="off">
+                    <label>Subject<select id="clHwPack"></select></label>
+                    <label class="cl-grow">Chapter<select id="clHwChapter"></select></label>
+                    <label>Sets<select id="clHwSets"></select></label>
+                    <label>Due<input id="clHwDue" type="date" /></label>
+                    <label class="cl-grow">Note (optional)<input id="clHwNote" type="text" maxlength="200" /></label>
+                    <button type="submit" class="btn btn-primary">Set homework</button>
+                  </form>
+                  <p class="cl-msg" id="clHwMsg" role="status" aria-live="polite"></p>
+                  <ul class="cl-hwlist" id="clHwList"></ul>
+                </div>
+
+                <div class="pp-card cl-pane hidden" data-pane="report">
+                  <div class="cl-rephead">
+                    <h3>Class report</h3>
+                    <label>Subject<select id="clRepPack"></select></label>
+                    <label class="cl-check"><input type="checkbox" id="clRepHelp" checked /> Needs help first</label>
+                    <button type="button" class="btn btn-line" id="clRepCsv">Download CSV</button>
+                  </div>
+                  <p class="pp-help" id="clRepInfo"></p>
+                  <div class="cl-repwrap"><table class="cl-rep" id="clRep"></table></div>
+                  <p class="cl-replegend" id="clRepLegend"></p>
+                </div>
+
+                <div class="pp-card cl-pane hidden" data-pane="marks">
+                  <h3>Test marks</h3>
+                  <form class="cl-hwform" id="clTestForm" autocomplete="off">
+                    <label class="cl-grow"
+                      >Test name<input id="clTestName" type="text" maxlength="60" placeholder="Unit Test 1"
+                    /></label>
+                    <label>Date<input id="clTestDate" type="date" /></label>
+                    <label>Out of<input id="clTestMax" type="number" min="1" max="500" step="0.5" value="25" /></label>
+                    <button type="submit" class="btn btn-primary" id="clTestAdd">Add test</button>
+                  </form>
+                  <p class="cl-msg" id="clTestMsg" role="status" aria-live="polite"></p>
+                  <div class="cl-tests" id="clTests"></div>
+                </div>
+              </div>
             </div>
           </section>
         </div>

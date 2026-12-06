@@ -142,16 +142,16 @@ test("MagicTutor end to end: cards, consent gate, sign-in, practice, levels, wit
     (await call("POST", "/api/student/practice", { ...r, pack: "cbse.class-9-science", chapter: "x" }, S)).status,
     400,
   );
-  let p = (await call("POST", "/api/student/practice", { ...r, pack, chapter: "light" }, S)).body;
+  let p = (await call("POST", "/api/student/practice", { ...r, pack, chapter: "electricity" }, S)).body;
   assert.equal(p.before, 0);
   assert.equal(p.level, 3, "Proficient after a strong set");
-  p = (await call("POST", "/api/student/practice", { ...r, pack, chapter: "light" }, S)).body;
+  p = (await call("POST", "/api/student/practice", { ...r, pack, chapter: "electricity" }, S)).body;
   assert.equal(p.level, 3, "the same day does not make Mastered");
   clock.advance(24 * 60 * 60 * 1000);
-  p = (await call("POST", "/api/student/practice", { ...r, pack, chapter: "light" }, S)).body;
+  p = (await call("POST", "/api/student/practice", { ...r, pack, chapter: "electricity" }, S)).body;
   assert.equal(p.level, 4, "a strong set on a later day makes Mastered");
   const prog = (await call("GET", `/api/student/progress?pack=${pack}`, null, S)).body;
-  assert.equal(prog.chapters.light.level, 4);
+  assert.equal(prog.chapters.electricity.level, 4);
   const week = (await call("GET", "/api/student/week", null, S)).body;
   assert.equal(week.sets, 3);
   assert.equal(week.seconds, 420);
@@ -160,7 +160,9 @@ test("MagicTutor end to end: cards, consent gate, sign-in, practice, levels, wit
   await call("POST", "/api/roster/consent", { student: aarav.id, consent: { status: "withdrawn" } }, T);
   assert.equal((await call("GET", "/api/student/me", null, S)).status, 401);
   await store.flush();
-  assert.ok(!fs.readFileSync(file, "utf8").includes('"light"'), "practice removed on withdrawal");
+  const raw0 = fs.readFileSync(file, "utf8");
+  const at = raw0.indexOf("cbse.class-10-science.electricity");
+  assert.ok(at < 0, "practice removed on withdrawal: " + raw0.slice(Math.max(0, at - 300), at + 60));
 
   // consent again, practise, then remove the student: everything goes
   await call(
@@ -221,12 +223,12 @@ test("student turns on the wall: only the wall's own sections and only with cons
   );
   assert.equal((await call("GET", `/api/wall/students?pack=cbse.class-9-science`, null, W)).body.students.length, 0);
   assert.equal((await call("GET", `/api/wall/students?pack=${pack}`, null, W2)).body.students.length, 0);
-  const r = { pack, chapter: "light", score: 4, total: 5, hard: 1, hardTotal: 1, hints: 1, seconds: 90 };
+  const r = { pack, chapter: "electricity", score: 4, total: 5, hard: 1, hardTotal: 1, hints: 1, seconds: 90 };
   const ok = await call("POST", "/api/wall/student-practice", { ...r, student: a.id }, W);
   assert.equal(ok.status, 200);
   assert.equal(ok.body.level, 3);
   assert.equal(ok.body.results[0].where, "wall");
   assert.equal((await call("POST", "/api/wall/student-practice", { ...r, student: b.id }, W)).status, 403);
   assert.equal((await call("POST", "/api/wall/student-practice", { ...r, student: a.id }, W2)).status, 404);
-  assert.equal((await call("GET", `/api/wall/students?pack=${pack}`, null, W)).body.students[0].levels.light, 3);
+  assert.equal((await call("GET", `/api/wall/students?pack=${pack}`, null, W)).body.students[0].levels.electricity, 3);
 });

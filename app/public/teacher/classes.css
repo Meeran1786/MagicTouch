@@ -476,3 +476,188 @@
   font-size: 8.5pt;
   color: #666;
 }
+
+/* phase 4: Homework, Class report and Test marks */
+.cl-work {
+  margin-top: 22px;
+}
+.cl-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: -1px;
+}
+.cl-tabs button {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid #f0e4ea;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: #f7f1f5;
+  font: 700 16px var(--body, Calibri, sans-serif);
+  color: #6e6170;
+  cursor: pointer;
+}
+.cl-tabs button[aria-selected="true"] {
+  background: #fff;
+  color: var(--plum, #631654);
+}
+.cl-pane {
+  padding: 16px 20px;
+  border-top-left-radius: 0;
+}
+.cl-pane h3 {
+  margin: 0 0 6px;
+}
+.cl-hwform {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-top: 10px;
+}
+.cl-hwform label,
+.cl-rephead label:not(.cl-check) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6e6170;
+}
+.cl-hwform input[type="date"],
+.cl-hwform input[type="number"] {
+  min-height: 44px;
+}
+.cl-hwlist {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cl-hwlist li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid #f0e4ea;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.cl-hwlist li > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.cl-hwlist li span:not(.cl-pill) {
+  color: #6e6170;
+  font-size: 14px;
+}
+.cl-rephead {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.cl-rephead h3 {
+  flex: 1;
+}
+.cl-repwrap {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+.cl-rep {
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 100%;
+}
+.cl-rep th,
+.cl-rep td {
+  border-bottom: 1px solid #f0e4ea;
+  padding: 6px 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+.cl-rep tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+.cl-rep td small {
+  display: block;
+  color: #6e6170;
+  font-size: 11px;
+}
+.cl-lv {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 2px solid #c9b8c4;
+  background: #fff;
+  color: #6e6170;
+  font-size: 13px;
+}
+.cl-lv.l1 {
+  border-color: #e96e24;
+  color: #a24510;
+}
+.cl-lv.l2 {
+  border-color: #e96e24;
+  background: #fbd9c3;
+  color: #7a3209;
+}
+.cl-lv.l3 {
+  border-color: #8f63c9;
+  background: #c8b2ea;
+  color: #3b1f66;
+}
+.cl-lv.l4 {
+  border-color: #631654;
+  background: #631654;
+  color: #fff;
+}
+.cl-replegend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: #6e6170;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.cl-replegend span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.cl-tests {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.cl-test {
+  border: 1px solid #f0e4ea;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.cl-test summary {
+  cursor: pointer;
+  min-height: 40px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cl-test summary span {
+  color: #6e6170;
+  font-size: 14px;
+}
+.cl-mark {
+  width: 90px;
+  min-height: 40px;
+  border: 1px solid #eadbd0;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font: 16px var(--body, Calibri, sans-serif);
+}

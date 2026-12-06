@@ -611,7 +611,7 @@ export function createApi({
     },
   };
 
-  Object.assign(routes, rosterRoutes({ store, now, ok, err }));
+  Object.assign(routes, rosterRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone) }));
   Object.assign(routes, studentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence }));
 
   return {

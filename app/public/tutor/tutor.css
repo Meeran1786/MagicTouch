@@ -593,3 +593,59 @@ input {
     transition: none;
   }
 }
+.tu-homework {
+  background: #fff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 22px rgba(61, 14, 55, 0.08);
+}
+.tu-homework h2 {
+  margin: 0 0 8px;
+  font: 700 20px var(--head);
+  color: var(--ink);
+}
+.tu-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--magenta);
+  color: #fff;
+  font: 700 14px var(--body);
+}
+.tu-homework ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tu-homework li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-left: 5px solid var(--amber);
+  padding: 6px 0 6px 10px;
+}
+.tu-homework li.late {
+  border-color: var(--magenta);
+}
+.tu-homework li.done {
+  border-color: var(--green);
+  opacity: 0.75;
+}
+.tu-homework li > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.tu-homework small {
+  color: var(--mute);
+}
+.tu-done {
+  color: var(--green);
+  font-weight: 700;
+}
