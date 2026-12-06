@@ -8,6 +8,7 @@ import {
   planProblems,
   planActivities,
   phaseMinutes,
+  packCounts,
 } from "../public/shared/curriculum-schema.js";
 import { LEVEL_KEYS } from "../public/shared/levels.js";
 import { buildIndex } from "../tools/curriculum.js";
@@ -85,4 +86,19 @@ test("every shipped curriculum pack passes and opens only real wall activities",
   const { problems, index } = buildIndex();
   assert.deepEqual(problems, []);
   assert.ok(index.packs.length >= 1);
+});
+
+test("a pack must carry the Maqsusi EduTech copyright, and a chapter may wait for its plans", () => {
+  const pack = {
+    board: "cbse",
+    level: "class-6",
+    subject: "maths",
+    subjectName: "Mathematics",
+    status: "draft",
+    chapters: [{ id: "fractions", title: "Fractions", book: "Ganita Prakash", topics: [] }],
+  };
+  assert.ok(packProblems(pack).some((m) => m.includes("copyright")));
+  pack.copyright = "© 2026 Maqsusi EduTech. All rights reserved.";
+  assert.deepEqual(packProblems(pack, { levels: LEVEL_KEYS }), []);
+  assert.deepEqual(packCounts(pack), { chapters: 1, planned: 0, plans: 0 });
 });

@@ -4,8 +4,13 @@
 // (the phone remote's own POST /api/state). Plans come from public/curriculum/ (tools/curriculum.js).
 import { loadCatalog } from "/shared/catalog.js";
 import { cardArt } from "/shared/studio/card-art.js";
-import { levelLabel } from "/shared/levels.js";
-import { PHASES, BOARDS, planActivities } from "/shared/curriculum-schema.js";
+import { levelLabel, LEVEL_KEYS } from "/shared/levels.js";
+import { PHASES, BOARDS, planActivities, packCounts } from "/shared/curriculum-schema.js";
+
+const BOARD_SHORT = { cbse: "CBSE", "bse-tg": "Telangana SSC" };
+// Inter 1st and 2nd year are Classes 11 and 12 on CBSE
+const levelName = (l) =>
+  (pick.board === "cbse" ? { "inter-1": "Class 11", "inter-2": "Class 12" }[l] : null) || levelLabel(l);
 
 const TOKEN_KEY = "wallAuthToken",
   USERNAME_KEY = "wallAuthUsername",
@@ -95,15 +100,26 @@ async function start() {
   drawPickers();
 }
 
-// ── pickers: class → subject → chapter → topic ──
+// ── pickers: board → class → subject → chapter → topic ──
 function fill(sel, options, value) {
-  sel.innerHTML = options.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("");
+  let html = "",
+    group = null;
+  for (const o of options) {
+    if (o.group !== group) {
+      if (group) html += "</optgroup>";
+      group = o.group;
+      if (group) html += `<optgroup label="${esc(group)}">`;
+    }
+    html += `<option value="${esc(o.value)}">${esc(o.label)}</option>`;
+  }
+  if (group) html += "</optgroup>";
+  sel.innerHTML = html;
   sel.value = options.some((o) => o.value === value) ? value : options.length ? options[0].value : "";
   sel.disabled = options.length < 2;
   return sel.value;
 }
 function currentPack() {
-  return packs.find((p) => p.level === pick.level && p.subject === pick.subject);
+  return packs.find((p) => p.board === pick.board && p.level === pick.level && p.subject === pick.subject);
 }
 function drawPickers() {
   if (!packs.length) {
@@ -111,22 +127,38 @@ function drawPickers() {
       '<p class="tc-empty">No lesson plans for this school\'s classes yet. Plans are being written class by class.</p>';
     return;
   }
-  const levels = [...new Set(packs.map((p) => p.level))].map((l) => ({ value: l, label: levelLabel(l) }));
+  const order = Object.keys(BOARDS);
+  const boards = [...new Set(packs.map((p) => p.board))]
+    .sort((a, b) => order.indexOf(a) - order.indexOf(b))
+    .map((b) => ({ value: b, label: BOARD_SHORT[b] || b }));
+  pick.board = fill($("pkBoard"), boards, pick.board);
+  const inBoard = packs.filter((p) => p.board === pick.board);
+  const levels = [...new Set(inBoard.map((p) => p.level))]
+    .sort((a, b) => LEVEL_KEYS.indexOf(a) - LEVEL_KEYS.indexOf(b))
+    .map((l) => ({ value: l, label: levelName(l) }));
   pick.level = fill($("pkLevel"), levels, pick.level);
-  const subjects = packs.filter((p) => p.level === pick.level).map((p) => ({ value: p.subject, label: p.subjectName }));
+  const subjects = inBoard
+    .filter((p) => p.level === pick.level)
+    .map((p) => ({ value: p.subject, label: p.subjectName }));
   pick.subject = fill($("pkSubject"), subjects, pick.subject);
   const pack = currentPack();
-  const chapters = pack.chapters.map((c, i) => ({ value: c.id, label: `${i + 1}. ${c.title}` }));
+  const chapters = pack.chapters.map((c, i) => ({
+    value: c.id,
+    label: `${i + 1}. ${c.title}${c.topics.length ? "" : " · plan coming"}`,
+    group: c.book,
+  }));
   pick.chapter = fill($("pkChapter"), chapters, pick.chapter);
   const chapter = pack.chapters.find((c) => c.id === pick.chapter);
   const topics = chapter.topics.map((t, i) => ({ value: t.id, label: `Period ${i + 1}: ${t.title}` }));
-  pick.topic = fill($("pkTopic"), topics, pick.topic);
+  pick.topic = fill($("pkTopic"), topics.length ? topics : [{ value: "", label: "Plans being written" }], pick.topic);
   localStorage.setItem(PICK_KEY, JSON.stringify(pick));
   drawPlan();
 }
-["pkLevel", "pkSubject", "pkChapter", "pkTopic"].forEach((id) =>
+["pkBoard", "pkLevel", "pkSubject", "pkChapter", "pkTopic"].forEach((id) =>
   $(id).addEventListener("change", (e) => {
-    const key = { pkLevel: "level", pkSubject: "subject", pkChapter: "chapter", pkTopic: "topic" }[id];
+    const key = { pkBoard: "board", pkLevel: "level", pkSubject: "subject", pkChapter: "chapter", pkTopic: "topic" }[
+      id
+    ];
     pick[key] = e.target.value;
     drawPickers();
   }),
@@ -157,6 +189,7 @@ async function drawPlan() {
   const meta = currentPack();
   const pack = await loadPack(meta.file);
   const chapter = pack.chapters.find((c) => c.id === pick.chapter);
+  if (!chapter.topics.length) return drawComing(pack, chapter);
   const topicIndex = chapter.topics.findIndex((t) => t.id === pick.topic);
   const topic = chapter.topics[topicIndex];
   const plan = topic.plan;
@@ -165,7 +198,7 @@ async function drawPlan() {
 
   $("tcPlan").innerHTML = `
     <header class="tc-head tc-card">
-      <p class="tc-crumb">${esc(BOARDS[pack.board] || pack.board)} · ${esc(levelLabel(pack.level))} · ${esc(pack.subjectName)}</p>
+      <p class="tc-crumb">${esc(BOARDS[pack.board] || pack.board)} · ${esc(levelName(pack.level))} · ${esc(pack.subjectName)}</p>
       <h1>${esc(topic.title)}</h1>
       <p class="tc-sub">Chapter: ${esc(chapter.title)} · Period ${topicIndex + 1} of ${chapter.topics.length} · ${plan.minutes} minutes · ${opens} wall ${opens === 1 ? "activity" : "activities"}</p>
       <div class="tc-actions">
@@ -227,10 +260,29 @@ async function drawPlan() {
         .map((q) => `<li>${esc(q.q)}<p class="tc-ans">${esc(q.answer)}</p></li>`)
         .join("")}</ol>
     </section>
-    ${pack.note ? `<p class="tc-note">${esc(pack.note)}</p>` : ""}`;
+    ${pack.note ? `<p class="tc-note">${esc(pack.note)}</p>` : ""}
+    <p class="tc-note">${esc(pack.copyright || "")}</p>`;
 
   $("tcPrint").addEventListener("click", () => print());
   $("tcAnswers").addEventListener("change", (e) => $("tcPlan").classList.toggle("answers", e.target.checked));
+}
+
+// A chapter on the syllabus map whose period plans are still being written.
+function drawComing(pack, chapter) {
+  const n = pack.chapters.indexOf(chapter) + 1;
+  const c = packCounts(pack);
+  $("tcPlan").innerHTML = `
+    <header class="tc-head tc-card">
+      <p class="tc-crumb">${esc(BOARDS[pack.board] || pack.board)} · ${esc(levelName(pack.level))} · ${esc(pack.subjectName)}</p>
+      <h1>${n}. ${esc(chapter.title)}</h1>
+      <p class="tc-sub">${chapter.book ? `Textbook: ${esc(chapter.book)}` : ""}</p>
+    </header>
+    <section class="tc-card tc-box tc-coming">
+      <h2>Period plans are being written</h2>
+      <p>This chapter is on the MagicTouch syllabus map. Its 5E period plans, wall activities and homework are being written by the MagicTouch team and will appear here.</p>
+      <p class="tc-lead">${esc(pack.subjectName)}, ${esc(levelName(pack.level))}: ${c.planned} of ${c.chapters} chapters have plans so far.</p>
+    </section>
+    <p class="tc-note">${esc(pack.copyright || "")}</p>`;
 }
 
 // ── send a step to the wall ──

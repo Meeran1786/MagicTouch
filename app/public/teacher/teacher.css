@@ -92,7 +92,7 @@ body.tc .view {
 /* pickers */
 .tc-pick {
   display: grid;
-  grid-template-columns: 1fr 1.2fr 1.4fr 2fr;
+  grid-template-columns: 1fr 0.9fr 1.1fr 1.7fr 1.7fr;
   gap: 14px;
   margin-bottom: 8px;
 }
@@ -438,6 +438,9 @@ body.tc .view {
 .tc-plan.answers .tc-right::after {
   content: " ✓";
 }
+.tc-coming {
+  border-left: 6px solid var(--amber);
+}
 .tc-note {
   color: var(--mute) !important;
   font-size: 14px !important;
@@ -448,7 +451,7 @@ body.tc .view {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-  .tc-pick label:nth-child(n + 3) {
+  .tc-pick label:nth-child(n + 4) {
     grid-column: 1 / -1;
   }
   .tc-grid {
