@@ -4,8 +4,8 @@
 // A pack is one board + class + subject: public/curriculum/<board>/<level>-<subject>.json
 // {
 //   "board": "bse-tg", "level": "class-10", "subject": "science", "subjectName": "Physical Science",
-//   "status": "draft" | "approved",
-//   "chapters": [{ "id", "title", "topics": [{ "id", "title", "plan": {
+//   "status": "draft" | "approved", "copyright": "© Maqsusi EduTech …",
+//   "chapters": [{ "id", "title", "book"?: "<textbook>", "topics": [{ "id", "title", "plan": {
 //     "minutes": 40,
 //     "outcomes": ["…"], "prerequisites": ["…"], "keywords": [{ "term", "meaning" }],
 //     "phases": [{ "phase": "engage" | "explore" | "explain" | "elaborate" | "evaluate",
@@ -15,6 +15,7 @@
 //     "homework": { "mcq": [{ "level": "easy" | "medium" | "hard", "q", "options": [4], "answer": 0-3, "why"? }],
 //                   "short": [{ "q", "answer" }] } } }] }]
 // }
+// A chapter with "topics": [] is on the syllabus map but its period plans are still being written.
 
 export const PHASES = [
   { key: "engage", label: "Engage", hint: "Spark curiosity" },
@@ -26,8 +27,8 @@ export const PHASES = [
 export const PHASE_KEYS = PHASES.map((p) => p.key);
 export const MCQ_LEVELS = ["easy", "medium", "hard"];
 export const BOARDS = {
+  cbse: "Central Board of Secondary Education (CBSE)",
   "bse-tg": "Board of Secondary Education, Telangana",
-  cbse: "Central Board of Secondary Education",
   "bse-ap": "Board of Secondary Education, Andhra Pradesh",
 };
 
@@ -40,6 +41,14 @@ export function planActivities(plan) {
   return ((plan && plan.phases) || [])
     .filter((p) => p.activity && p.activity.id)
     .map((p) => ({ id: p.activity.id, step: p.activity.step || "", phase: p.phase }));
+}
+
+/** Chapters and written period plans in a pack (or its index entry): { chapters, planned, plans }. */
+export function packCounts(pack) {
+  const chapters = (pack.chapters || []).length;
+  const planned = (pack.chapters || []).filter((c) => (c.topics || []).length).length;
+  const plans = (pack.chapters || []).reduce((n, c) => n + (c.topics || []).length, 0);
+  return { chapters, planned, plans };
 }
 
 /** Total minutes of a plan's phases. */
@@ -60,6 +69,8 @@ export function packProblems(pack, opts = {}) {
   if (!str(pack.subject)) e("subject is missing");
   if (!str(pack.subjectName)) e("subjectName is missing");
   if (!["draft", "approved"].includes(pack.status)) e(`status must be draft or approved, not "${pack.status}"`);
+  if (!str(pack.copyright) || !pack.copyright.includes("Maqsusi EduTech"))
+    e('copyright must name Maqsusi EduTech, e.g. "© 2026 Maqsusi EduTech. All rights reserved."');
   if (!Array.isArray(pack.chapters) || !pack.chapters.length) {
     e("a pack needs at least one chapter");
     return out;
@@ -71,7 +82,8 @@ export function packProblems(pack, opts = {}) {
     if (chapterIds.has(c.id)) e(`${cw}: duplicate chapter id`);
     chapterIds.add(c.id);
     if (!str(c.title)) e(`${cw}: title is missing`);
-    if (!Array.isArray(c.topics) || !c.topics.length) return e(`${cw}: needs at least one topic`);
+    if (c.book != null && !str(c.book)) e(`${cw}: book must be the textbook's name`);
+    if (!Array.isArray(c.topics)) return e(`${cw}: topics must be a list (empty while its plans are being written)`);
     const topicIds = new Set();
     c.topics.forEach((t, ti) => {
       const w = `${cw} › topic ${ti + 1} (${t.id || "no id"})`;
