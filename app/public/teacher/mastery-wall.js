@@ -107,7 +107,16 @@ export function mountMastery(view, ctx) {
     ME.sound.tap();
     practise();
   });
-  prac.append(el("div", "st-info-tag", "Practice a chapter"), pracCh, pracLv, pracGo);
+  // a student's turn (MagicTutor): one child practises at the wall; the result goes to their own record
+  const turnGo = el("button", "st-btn lp-quiet lw-start", "Student turn");
+  turnGo.type = "button";
+  turnGo.hidden = true;
+  turnGo.addEventListener("click", () => {
+    ME.sound.tap();
+    pickStudent();
+  });
+  let students = [];
+  prac.append(el("div", "st-info-tag", "Practice a chapter"), pracCh, pracLv, pracGo, turnGo);
   s.panel.append(now, prac, key);
 
   const levelOf = (k) => masteryLevel(periods[k] || []);
@@ -315,7 +324,49 @@ export function mountMastery(view, ctx) {
   }
 
   // ── a Learning Path practice set for the picked chapter ──
-  async function practise() {
+  // ── student turn: whose turn? (the class list of this wall's sections, parents agreed) ──
+  async function loadStudents() {
+    try {
+      students = (await api("GET", "/api/wall/students?pack=" + encodeURIComponent(packKey))).students || [];
+    } catch {
+      students = [];
+    }
+    turnGo.hidden = !students.length || pracGo.hidden;
+  }
+  function pickStudent() {
+    const c = pack.chapters[pick];
+    board.replaceChildren();
+    s.goal.textContent = "Student turn: " + c.title;
+    start.hidden = pracGo.hidden = turnGo.hidden = true;
+    const head = el("div", "lw-head");
+    head.append(el("span", "lw-count", `Whose turn? · ${c.title}`));
+    const grid = el("div", "lp-names");
+    students.forEach((st) => {
+      const lv = st.levels[c.id] || 0;
+      const b = el("button", "st-btn lp-quiet lp-name");
+      b.type = "button";
+      b.append(el("span", "lp-name-n", st.name), el("span", "lw-badge lp-mini lw-l" + lv, MASTERY_LEVELS[lv].label));
+      b.addEventListener("click", () => {
+        ME.sound.tap();
+        practise(st);
+      });
+      grid.append(b);
+    });
+    const back = el("button", "st-btn lp-quiet", "Back to the chapters");
+    back.type = "button";
+    back.addEventListener("click", () => {
+      ME.sound.tap();
+      start.hidden = pracGo.hidden = false;
+      turnGo.hidden = !students.length;
+      s.goal.textContent = "Class quiz: " + topic.title;
+      overview();
+    });
+    const row = el("div", "lp-row");
+    row.append(back);
+    board.append(head, grid, row);
+  }
+
+  async function practise(student = null) {
     if (bank === undefined) {
       bank = await loadBankWithOwn(pack, `${ref.board}.${ref.pack}`, localStorage.getItem(TOKEN_KEY));
     }
@@ -334,14 +385,74 @@ export function mountMastery(view, ctx) {
       board: pack.board,
     });
     lastSet[ci] = set.map((q) => q.key);
-    start.hidden = pracGo.hidden = true;
-    s.goal.textContent = "Practice: " + c.title;
+    start.hidden = pracGo.hidden = turnGo.hidden = true;
+    s.goal.textContent = (student ? student.name + ": " : "Practice: ") + c.title;
     const back = () => {
       start.hidden = pracGo.hidden = false;
+      turnGo.hidden = !students.length;
       s.goal.textContent = "Class quiz: " + topic.title;
       overview();
     };
-    runPractice(board, { set, title: c.title, exit: back, finish: (answers) => practiceDone(ci, set, answers, back) });
+    const began = Date.now();
+    runPractice(board, {
+      set,
+      title: student ? `${c.title} · ${student.name}` : c.title,
+      exit: back,
+      finish: (answers) =>
+        student ? studentDone(student, ci, set, answers, back, began) : practiceDone(ci, set, answers, back),
+    });
+  }
+
+  async function studentDone(student, ci, set, answers, back, began) {
+    const c = pack.chapters[ci];
+    const result = practiceResult(set, answers);
+    const hints = answers.reduce((n, a) => n + ((a && a.hints) || 0), 0);
+    board.replaceChildren();
+    const done = el("div", "lw-done");
+    done.append(
+      el("p", "lw-done-k", `${student.name} · ${c.title}`),
+      el("p", "lw-done-n", `${result.score} of ${result.total} right`),
+      el("p", "lw-last", hints ? `Hints used: ${hints}.` : "No hints used."),
+    );
+    const lvLine = el("p", "lw-done-l");
+    const next = el("button", "st-btn lp-quiet", "Next student");
+    next.type = "button";
+    next.addEventListener("click", () => {
+      ME.sound.tap();
+      pickStudent();
+    });
+    const map = el("button", "st-btn", "Back to the chapters");
+    map.type = "button";
+    map.addEventListener("click", () => {
+      ME.sound.tap();
+      back();
+    });
+    const row = el("div", "lp-row");
+    row.append(next, map);
+    done.append(lvLine, row);
+    board.append(done);
+    try {
+      const r = await api("POST", "/api/wall/student-practice", {
+        student: student.id,
+        pack: packKey,
+        chapter: c.id,
+        ...result,
+        hints,
+        seconds: Math.min(3600, Math.round((Date.now() - began) / 1000)),
+      });
+      student.levels[c.id] = r.level;
+      const up = r.level > r.before && r.level >= 2;
+      lvLine.textContent =
+        (up ? `Level up for ${student.name.split(" ")[0]}: ` : `${student.name.split(" ")[0]}'s level: `) +
+        MASTERY_LEVELS[r.level].label +
+        (up ? "!" : "");
+      if (up) {
+        ME.sound.win();
+        ME.solved(done);
+      }
+    } catch (e) {
+      lvLine.textContent = e.message;
+    }
   }
 
   async function practiceDone(ci, set, answers, back) {
@@ -390,6 +501,7 @@ export function mountMastery(view, ctx) {
   }
 
   async function refresh() {
+    loadStudents();
     try {
       periods = (await api("GET", "/api/mastery?pack=" + encodeURIComponent(packKey))).periods || {};
       note = "";

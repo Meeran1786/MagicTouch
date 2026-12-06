@@ -179,3 +179,54 @@ test("MagicTutor end to end: cards, consent gate, sign-in, practice, levels, wit
   const raw = fs.readFileSync(file, "utf8");
   assert.ok(!raw.includes("acids-bases") && !raw.includes("Aarav"), "a removed student leaves nothing behind");
 });
+
+test("student turns on the wall: only the wall's own sections and only with consent", async () => {
+  const { call } = setup();
+  const office = (await call("POST", "/api/auth/signup", { username: "office", password: "classroom1" })).body.token;
+  const T = "Bearer " + office;
+  await call("POST", "/api/school/accounts", { username: "room-10a", password: "classroom1" }, T);
+  await call("POST", "/api/school/accounts", { username: "room-9b", password: "classroom1" }, T);
+  const W =
+    "Bearer " + (await call("POST", "/api/auth/login", { username: "room-10a", password: "classroom1" })).body.token;
+  const W2 =
+    "Bearer " + (await call("POST", "/api/auth/login", { username: "room-9b", password: "classroom1" })).body.token;
+  const sec = (
+    await call("POST", "/api/roster/sections", { section: { name: "10-A", board: "cbse", level: "class-10" } }, W)
+  ).body.section;
+  const [a, b] = (
+    await call(
+      "POST",
+      "/api/roster/students",
+      {
+        section: sec.id,
+        students: [
+          { roll: "1", name: "Aarav" },
+          { roll: "2", name: "Fatima" },
+        ],
+      },
+      W,
+    )
+  ).body.students;
+  await call(
+    "POST",
+    "/api/roster/consent",
+    { student: a.id, consent: { status: "given", by: "Sunita", relation: "mother", method: "paper" } },
+    W,
+  );
+  const pack = "cbse.class-10-science";
+  const list = (await call("GET", `/api/wall/students?pack=${pack}`, null, W)).body.students;
+  assert.deepEqual(
+    list.map((s) => s.name),
+    ["Aarav"],
+  );
+  assert.equal((await call("GET", `/api/wall/students?pack=cbse.class-9-science`, null, W)).body.students.length, 0);
+  assert.equal((await call("GET", `/api/wall/students?pack=${pack}`, null, W2)).body.students.length, 0);
+  const r = { pack, chapter: "light", score: 4, total: 5, hard: 1, hardTotal: 1, hints: 1, seconds: 90 };
+  const ok = await call("POST", "/api/wall/student-practice", { ...r, student: a.id }, W);
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.level, 3);
+  assert.equal(ok.body.results[0].where, "wall");
+  assert.equal((await call("POST", "/api/wall/student-practice", { ...r, student: b.id }, W)).status, 403);
+  assert.equal((await call("POST", "/api/wall/student-practice", { ...r, student: a.id }, W2)).status, 404);
+  assert.equal((await call("GET", `/api/wall/students?pack=${pack}`, null, W)).body.students[0].levels.light, 3);
+});

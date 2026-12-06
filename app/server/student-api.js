@@ -52,7 +52,7 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence }) {
   }
   const signin = () => err(401, "Please sign in again.");
 
-  return {
+  const routes = {
     // POST { code } → the section and its class list for the "Which one is you?" step.
     "POST /api/student/class": async ({ body, ip }) => {
       if (blocked("ip:" + ip, 30)) return err(429, "Too many tries. Wait 15 minutes.");
@@ -165,29 +165,63 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence }) {
       return ok({ week, sets, seconds, days: [...days].sort() });
     },
 
+    // ── student turns on the wall: the wall's own login vouches for the student (no PIN in front of
+    // the class), only for its own sections and only for students whose parent agreed ──
+    // GET ?pack=<board>.<pack> → { students: [{ id, name, roll, section, levels: { <chapter>: level } }] }
+    "GET /api/wall/students": async ({ user, query }) => {
+      if (!user) return err(401, "Not logged in.");
+      const pack = String(query.pack || "");
+      if (!PACK_RE.test(pack)) return err(400, "Unknown curriculum pack.");
+      const r = await store.getRoster();
+      const secs = r.sections.filter((s) => s.wall === user.id && packFits(pack, s));
+      const out = [];
+      for (const st of r.students.filter((x) => secs.some((s) => s.id === x.section) && mayKeepData(x)).sort(byRoll)) {
+        const work = await store.getStudentWork(st.id, pack + ".");
+        const levels = Object.fromEntries(Object.entries(work).map(([ch, list]) => [ch, tutorLevel(list)]));
+        const sec = secs.find((s) => s.id === st.section);
+        out.push({ id: st.id, name: st.name, roll: st.roll || "", section: sec.name, levels });
+      }
+      return ok({ pack, students: out });
+    },
+    // POST { student, pack, chapter, score, total, hard, hardTotal, hints, seconds } → { level, before, results }
+    "POST /api/wall/student-practice": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      const st = await store.getStudent(String(body.student || ""));
+      const sec = st && (await store.getSection(st.section));
+      if (!st || !sec || sec.wall !== user.id) return err(404, "That student is not in this classroom's list.");
+      if (!mayKeepData(st)) return err(403, "This student's parent has not agreed yet, so nothing is saved.");
+      return savePractice({ st, sec }, body, "wall");
+    },
+
     // POST { pack, chapter, score, total, hard, hardTotal, hints, seconds } → { level, before, results }
     "POST /api/student/practice": async ({ headers, body }) => {
       const me = await currentStudent(headers);
       if (!me) return signin();
-      const pack = String(body.pack || "");
-      if (!PACK_RE.test(pack) || !packFits(pack, me.sec)) return err(400, "That subject is not for your class.");
-      if (!CHAPTER_RE.test(String(body.chapter || "")) || String(body.chapter).length > 80)
-        return err(400, "Unknown chapter.");
-      const problems = practiceProblems(body);
-      if (problems.length) return err(400, "Result: " + problems.join("; "));
-      const key = `${pack}.${body.chapter}`;
-      const before = tutorLevel((await store.getStudentWork(me.st.id, key))[""] || []);
-      const rec = {
-        day: dayKey(now()),
-        score: body.score,
-        total: body.total,
-        hard: body.hard,
-        hardTotal: body.hardTotal,
-        hints: body.hints,
-        seconds: body.seconds,
-      };
-      const results = await store.addStudentWork(me.st.id, key, rec, TUTOR.keep);
-      return ok({ before, level: tutorLevel(results), results });
+      return savePractice(me, body);
     },
   };
+  return routes;
+
+  async function savePractice(me, body, where = "app") {
+    const pack = String(body.pack || "");
+    if (!PACK_RE.test(pack) || !packFits(pack, me.sec)) return err(400, "That subject is not for your class.");
+    if (!CHAPTER_RE.test(String(body.chapter || "")) || String(body.chapter).length > 80)
+      return err(400, "Unknown chapter.");
+    const problems = practiceProblems(body);
+    if (problems.length) return err(400, "Result: " + problems.join("; "));
+    const key = `${pack}.${body.chapter}`;
+    const before = tutorLevel((await store.getStudentWork(me.st.id, key))[""] || []);
+    const rec = {
+      day: dayKey(now()),
+      score: body.score,
+      total: body.total,
+      hard: body.hard,
+      hardTotal: body.hardTotal,
+      hints: body.hints,
+      seconds: body.seconds,
+      where,
+    };
+    const results = await store.addStudentWork(me.st.id, key, rec, TUTOR.keep);
+    return ok({ before, level: tutorLevel(results), results });
+  }
 }
