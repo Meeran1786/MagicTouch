@@ -615,13 +615,15 @@ export function createApi({
     },
   };
 
-  Object.assign(routes, rosterRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone) }));
+  // the school's four teams are also the students' houses (phase 7)
+  const teams = async () => ((await store.getSettings()) || {}).teams || DEFAULT_TEAMS;
+  Object.assign(routes, rosterRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), teams }));
   Object.assign(
     routes,
-    studentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence, where: practiceWhere }),
+    studentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence, where: practiceWhere, teams }),
   );
   Object.assign(routes, onlineRoutes({ store, ok, err, sync, isSchool: school }));
-  Object.assign(routes, parentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence }));
+  Object.assign(routes, parentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence, teams }));
 
   return {
     async handle({ method, path, headers = {}, body = {}, query = {}, ip = "local" }) {

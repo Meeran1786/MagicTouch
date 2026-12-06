@@ -11,13 +11,36 @@ import { mondayOf, weekDays } from "../public/shared/schedule.js";
 import { pinMatches } from "./roster-api.js";
 import { assignmentStatus } from "../public/shared/classwork.js";
 import { chapterExists } from "./curriculum-index.js";
+import {
+  weekStreak,
+  weekPoints,
+  setPoints,
+  houseOk,
+  houseTable,
+  chapterTestProblems,
+} from "../public/shared/rewards.js";
 
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const DAY = 24 * 60 * 60 * 1000;
 const PACK_RE = /^[a-z0-9-]{1,20}\.[a-z0-9-]{1,40}$/;
 const CHAPTER_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-export function studentRoutes({ store, now, ok, err, dayKey, licence, where: appWhere = "app" }) {
+export function studentRoutes({
+  store,
+  now,
+  ok,
+  err,
+  dayKey,
+  licence,
+  where: appWhere = "app",
+  teams = async () => [],
+}) {
+  // a student's house (one of the school's four teams) and this week's points
+  async function houseOf(st) {
+    if (!houseOk(st.house ?? null) || st.house === null || st.house === undefined) return null;
+    const t = (await teams())[st.house];
+    return t ? { index: st.house, name: t.name, mascot: t.mascot || "" } : null;
+  }
   const fails = new Map(); // "<student id>" or "ip:<ip>" → [times], memory only
   const blocked = (k, max) => {
     const t = now();
@@ -135,6 +158,7 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence, where: app
         school: (l && !l.demo && l.school) || "",
         levels: l && Array.isArray(l.levels) ? l.levels : "all",
         planned,
+        house: await houseOf(me.st),
       });
     },
 
@@ -188,7 +212,16 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence, where: app
             seconds += r.seconds || 0;
             days.add(r.day);
           }
-      return ok({ week, sets, seconds, days: [...days].sort() });
+      const today = dayKey(now());
+      return ok({
+        week,
+        sets,
+        seconds,
+        days: [...days].sort(),
+        streak: weekStreak(all, today),
+        points: weekPoints(all, today),
+        house: await houseOf(me.st),
+      });
     },
 
     // ── student turns on the wall: the wall's own login vouches for the student (no PIN in front of
@@ -205,9 +238,19 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence, where: app
         const work = await store.getStudentWork(st.id, pack + ".");
         const levels = Object.fromEntries(Object.entries(work).map(([ch, list]) => [ch, tutorLevel(list)]));
         const sec = secs.find((s) => s.id === st.section);
-        out.push({ id: st.id, name: st.name, roll: st.roll || "", section: sec.name, levels });
+        const all = await store.getStudentWork(st.id);
+        out.push({
+          id: st.id,
+          name: st.name,
+          roll: st.roll || "",
+          section: sec.name,
+          levels,
+          house: houseOk(st.house ?? null) ? (st.house ?? null) : null,
+          points: weekPoints(all, dayKey(now())),
+        });
       }
-      return ok({ pack, students: out });
+      const houses = out.some((x) => x.house !== null) ? houseTable(out, await teams()) : [];
+      return ok({ pack, students: out, houses });
     },
     // POST { student, pack, chapter, score, total, hard, hardTotal, hints, seconds } → { level, before, results }
     "POST /api/wall/student-practice": async ({ user, body }) => {
@@ -237,7 +280,7 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence, where: app
       !chapterExists(pack, body.chapter)
     )
       return err(400, "Unknown chapter.");
-    const problems = practiceProblems(body);
+    const problems = [...practiceProblems(body), ...chapterTestProblems(body)];
     if (problems.length) return err(400, "Result: " + problems.join("; "));
     const key = `${pack}.${body.chapter}`;
     const before = tutorLevel((await store.getStudentWork(me.st.id, key))[""] || []);
@@ -251,8 +294,19 @@ export function studentRoutes({ store, now, ok, err, dayKey, licence, where: app
       hints: body.hints,
       seconds: body.seconds,
       where,
+      ...(body.test === true ? { test: true } : {}),
     };
     const results = await store.addStudentWork(me.st.id, key, rec, TUTOR.keep);
-    return ok({ before, level: tutorLevel(results), results });
+    const all = await store.getStudentWork(me.st.id);
+    const today = dayKey(now());
+    return ok({
+      before,
+      level: tutorLevel(results),
+      results,
+      points: setPoints(rec),
+      weekPoints: weekPoints(all, today),
+      streak: weekStreak(all, today),
+      house: await houseOf(me.st),
+    });
   }
 }

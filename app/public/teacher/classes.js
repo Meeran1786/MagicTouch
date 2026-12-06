@@ -31,6 +31,7 @@ const when = (iso) =>
 
 let me = null;
 let schoolName = "";
+let teams = []; // the school's four teams, also the students' houses
 let roster = { sections: [], walls: [], school: false };
 let current = null; // the chosen section
 let students = [];
@@ -172,6 +173,15 @@ function rowHtml(s) {
         status === "given"
           ? `<input type="text" class="cl-e-note" maxlength="200" value="${esc(s.note)}" placeholder="Note for the parent page (optional)" aria-label="Note for the parent page" />`
           : ""
+      }${
+        teams.length
+          ? `<select class="cl-e-house" aria-label="House"><option value="">No house</option>${teams
+              .map(
+                (t, i) =>
+                  `<option value="${i}"${s.house === i ? " selected" : ""}>${esc(t.mascot)} ${esc(t.name)}</option>`,
+              )
+              .join("")}</select>`
+          : ""
       }</td>
       <td>${consentChip(s)}</td>
       <td class="cl-c-act"><button type="button" class="btn btn-primary cl-small" data-act="save">Save</button>
@@ -179,13 +189,35 @@ function rowHtml(s) {
   const sure = removing === s.id;
   return `<tr data-id="${esc(s.id)}" class="${status}">${sel}
     <td class="cl-c-roll">${esc(s.roll)}</td>
-    <td>${esc(s.name)}${s.parentCode ? ` <small class="cl-letter" title="Parent letter printed ${esc(when(s.parentCodeAt))}">letter sent</small>` : ""}${s.pin ? ` <small class="cl-letter" title="Sign-in card printed ${esc(when(s.pinAt))}">card</small>` : ""}${s.note ? `<small class="cl-note">${esc(s.note)}</small>` : ""}</td>
+    <td>${esc(s.name)}${s.parentCode ? ` <small class="cl-letter" title="Parent letter printed ${esc(when(s.parentCodeAt))}">letter sent</small>` : ""}${s.pin ? ` <small class="cl-letter" title="Sign-in card printed ${esc(when(s.pinAt))}">card</small>` : ""}${houseChip(s)}${s.note ? `<small class="cl-note">${esc(s.note)}</small>` : ""}</td>
     <td>${consentChip(s)}</td>
     <td class="cl-c-act">
       <button type="button" class="btn btn-line cl-small" data-act="consent">Consent</button>
       <button type="button" class="btn btn-line cl-small" data-act="edit">Edit</button>
       <button type="button" class="btn ${sure ? "btn-danger" : "btn-line"} cl-small" data-act="${sure ? "remove-sure" : "remove"}">${sure ? "Remove for good" : "Remove"}</button>
     </td></tr>`;
+}
+function houseChip(s) {
+  const t = s.house !== null && s.house !== undefined && teams[s.house];
+  return t ? ` <small class="cl-house" title="House">${esc(t.mascot)} ${esc(t.name)}</small>` : "";
+}
+async function splitHouses() {
+  const done = students.filter((s) => s.house !== null && s.house !== undefined).length;
+  const b = $("clHouses");
+  if (done && !b.dataset.sure) {
+    b.dataset.sure = "1";
+    b.textContent = `${done} have a house: split again?`;
+    return;
+  }
+  delete b.dataset.sure;
+  b.textContent = "Split into houses";
+  try {
+    await api("/api/roster/houses", { section: current.id });
+    say("clAddMsg", `Split into ${teams.map((t) => t.name).join(", ")}.`);
+    await refresh();
+  } catch (err) {
+    say("clAddMsg", err.message, true);
+  }
 }
 function consentChip(s) {
   const c = s.consent || { status: "pending" };
@@ -255,6 +287,8 @@ async function rowAction(e) {
     const patch = { id: s.id, roll: tr.querySelector(".cl-e-roll").value, name: tr.querySelector(".cl-e-name").value };
     const note = tr.querySelector(".cl-e-note");
     if (note) patch.note = note.value;
+    const house = tr.querySelector(".cl-e-house");
+    if (house) patch.house = house.value === "" ? null : Number(house.value);
     try {
       await api("/api/roster/students", { section: current.id, students: [patch] });
       editingStudent = null;
@@ -426,8 +460,9 @@ function letterHtml(s, code) {
 async function start() {
   if (!localStorage.getItem(TOKEN_KEY)) return $("clSignin").classList.remove("hidden");
   try {
-    const [m, lic] = await Promise.all([api("/api/auth/me"), api("/api/licence")]);
+    const [m, lic, set] = await Promise.all([api("/api/auth/me"), api("/api/licence"), api("/api/school/settings")]);
     me = m;
+    teams = set.teams || [];
     schoolName = lic.school && !lic.demo ? lic.school : "";
   } catch {
     return $("clSignin").classList.remove("hidden");
@@ -502,6 +537,7 @@ async function start() {
   });
   $("clLetters").addEventListener("click", printLetters);
   $("clCards").addEventListener("click", printCards);
+  $("clHouses").addEventListener("click", splitHouses);
   $("clConsentForm").addEventListener("submit", saveConsent);
   $("clConsentStatus").addEventListener("change", toggleParentFields);
 }

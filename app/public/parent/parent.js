@@ -237,6 +237,16 @@ function drawProgress(p) {
     })
     .join("");
   $("paLast").textContent = `Last week: ${p.week.lastSets} sets`;
+  // streak and house points (phase 7)
+  const bits = [];
+  if (p.streak && p.streak.weeks) bits.push(`<span>${esc(`🔥 ${p.streak.weeks}-week streak`)}</span>`);
+  if (p.house)
+    bits.push(
+      `<span>${esc(p.house.mascot)} <b>${esc(p.house.name)}</b></span>`,
+      `<span>${esc(`${p.points} points this week`)}</span>`,
+    );
+  $("paRewards").classList.toggle("hidden", !bits.length);
+  $("paRewards").innerHTML = bits.join("");
 
   // homework
   $("paHomework").innerHTML = p.homework.length
