@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const WITH_CASES = ["class-7", "class-8", "class-9", "class-10"].flatMap((l) =>
+const WITH_CASES = ["class-6", "class-7", "class-8", "class-9", "class-10"].flatMap((l) =>
   ["science", "maths", "social"].map((s) => `cbse/${l}-${s}`),
 );
 
