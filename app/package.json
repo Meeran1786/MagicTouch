@@ -6,16 +6,17 @@
   "description": "MagicTouch classroom wall: launcher, phone remote, IR pen input and all activities.",
   "scripts": {
     "start": "node server/index.js",
-    "test": "node --test tests/*.test.js && node tools/activities.js --check",
+    "test": "node --test tests/*.test.js && node tools/activities.js --check && node tools/curriculum.js --check",
     "test:browser": "node tests/browser/run-all.cjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run lint && npm run format:check && node tools/activities.js --check && node tools/attach-sfx.js --check && node tools/voice-audit.js --check && node tools/offline.js && node tools/asset-audit.js --check && node tools/twemoji.js --check && npm test",
+    "check": "npm run lint && npm run format:check && node tools/activities.js --check && node tools/curriculum.js --check && node tools/attach-sfx.js --check && node tools/voice-audit.js --check && node tools/offline.js && node tools/asset-audit.js --check && node tools/twemoji.js --check && npm test",
     "voices": "node scripts/generate-voices.js",
     "voices:audition": "node scripts/voice-audition.js",
     "voices:check": "node scripts/generate-voices.js --dry-run",
-    "voices:audit": "node tools/voice-audit.js"
+    "voices:audit": "node tools/voice-audit.js",
+    "curriculum": "node tools/curriculum.js"
   },
   "engines": {
     "node": ">=18"
