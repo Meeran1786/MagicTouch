@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#631654" />
+    <meta name="robots" content="noindex" />
+    <title>MagicTouch for parents</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="parent.css" />
+  </head>
+  <body>
+    <header class="pa-bar">
+      <span class="pa-brand">MagicTouch <small>for parents</small></span>
+      <nav class="pa-langs st-langs" id="paLangs" aria-label="Language">
+        <button type="button" data-lang="en-IN">English</button>
+        <button type="button" data-lang="hi-IN" lang="hi">हिंदी</button>
+        <button type="button" data-lang="te-IN" lang="te">తెలుగు</button>
+        <button type="button" data-lang="ur-IN" lang="ur">اردو</button>
+      </nav>
+    </header>
+
+    <main class="pa-main">
+      <p class="pa-loading" id="paLoading">Loading…</p>
+
+      <!-- the parent code from the school's letter -->
+      <section class="pa-screen hidden" id="paCode" aria-labelledby="paCodeTitle">
+        <h1 id="paCodeTitle">See your child's progress</h1>
+        <p class="pa-sub">Type the parent code from the school's letter.</p>
+        <form id="paCodeForm" class="pa-card" autocomplete="off">
+          <label for="paCodeIn">Parent code</label>
+          <input
+            id="paCodeIn"
+            class="pa-code-in"
+            maxlength="11"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="ABCDE-23456"
+            data-no-translate
+          />
+          <button type="submit" class="pa-btn pa-primary">Open</button>
+          <p class="pa-msg" id="paCodeMsg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="pa-small">The code is only for you. Other parents never see your child's work.</p>
+        <button type="button" class="pa-link hidden" id="paCodeBack">Back to my children</button>
+      </section>
+
+      <!-- one child -->
+      <section class="pa-screen hidden" id="paChild" aria-labelledby="paName">
+        <div class="pa-kids hidden" id="paKids" role="tablist" aria-label="Your children"></div>
+        <h1 id="paName" data-no-translate></h1>
+        <p class="pa-sub" id="paClass"></p>
+
+        <!-- the letter's question, answered here -->
+        <article class="pa-card pa-consent hidden" id="paConsent">
+          <h2>The school's question</h2>
+          <p class="pa-said hidden" id="paSaid"></p>
+          <p>
+            With your permission, your child can practise the chapters taught in class on a phone or the school
+            computers, and you can see their progress here.
+          </p>
+          <h3>What is kept</h3>
+          <ul>
+            <li>Their practice: which questions they answered, right or wrong, and their level in each chapter.</li>
+            <li>Marks of tests set by the school, and short notes from the teacher.</li>
+          </ul>
+          <h3>What is never done</h3>
+          <ul>
+            <li>No photos, no advertising, and nothing is sold or shared outside the school.</li>
+            <li>Other parents never see your child's work.</li>
+          </ul>
+          <p>You can change your mind at any time, here or with the class teacher.</p>
+          <form id="paConsentForm" class="pa-form">
+            <label for="paBy">Your name</label>
+            <input id="paBy" maxlength="60" autocomplete="name" />
+            <label for="paRel">You are the child's</label>
+            <select id="paRel">
+              <option value="mother">Mother</option>
+              <option value="father">Father</option>
+              <option value="guardian">Guardian</option>
+            </select>
+            <div class="pa-row">
+              <button type="button" class="pa-btn pa-primary" data-answer="given">I agree</button>
+              <button type="button" class="pa-btn pa-line" data-answer="refused">I do not agree</button>
+            </div>
+            <p class="pa-msg" id="paConsentMsg" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <div id="paProgress" class="hidden">
+          <article class="pa-card pa-note hidden" id="paNote">
+            <h2>From the class teacher</h2>
+            <p id="paNoteText" data-no-translate></p>
+            <p class="pa-small" id="paNoteAt"></p>
+          </article>
+
+          <article class="pa-card">
+            <h2>This week</h2>
+            <div class="pa-stats">
+              <div><strong id="paSets">0</strong><span>practice sets</span></div>
+              <div><strong id="paMins">0</strong><span>minutes</span></div>
+              <div><strong id="paDays">0</strong><span>days</span></div>
+            </div>
+            <div class="pa-week" id="paWeek" aria-label="Days practised this week"></div>
+            <p class="pa-small" id="paLast"></p>
+          </article>
+
+          <article class="pa-card">
+            <h2>Homework</h2>
+            <ul class="pa-list" id="paHomework"></ul>
+          </article>
+
+          <article class="pa-card">
+            <h2>Taught in class</h2>
+            <p class="pa-small">Chapters shown on the class's MagicTouch wall in the last 7 days.</p>
+            <ul class="pa-list" id="paTaught"></ul>
+          </article>
+
+          <article class="pa-card">
+            <h2>Level in each chapter</h2>
+            <div class="pa-subjects" id="paSubjects"></div>
+            <p class="pa-small">
+              Levels: Not started, Tried, Familiar, Proficient, Mastered. Proficient means 80% right with the hard
+              questions right too; Mastered means it held on a later day.
+            </p>
+          </article>
+
+          <article class="pa-card">
+            <h2>Test marks</h2>
+            <ul class="pa-list" id="paTests"></ul>
+          </article>
+
+          <article class="pa-card">
+            <h2>Latest practice</h2>
+            <ul class="pa-list" id="paRecent"></ul>
+          </article>
+
+          <article class="pa-card pa-change">
+            <h2>Change your answer</h2>
+            <p>If you stop, your child's practice, levels and marks are erased, and they can no longer practise.</p>
+            <button type="button" class="pa-btn pa-line" id="paStop">Stop keeping my child's practice</button>
+            <div class="pa-sure hidden" id="paSure">
+              <p><strong>Are you sure? This cannot be undone.</strong></p>
+              <div class="pa-row">
+                <button type="button" class="pa-btn pa-danger" id="paStopYes">Yes, stop and erase it</button>
+                <button type="button" class="pa-btn pa-line" id="paStopNo">Keep it</button>
+              </div>
+            </div>
+            <p class="pa-msg" id="paStopMsg" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+
+        <div class="pa-foot">
+          <button type="button" class="pa-link" id="paAdd">Add another child</button>
+          <button type="button" class="pa-link" id="paOut">Sign out of this child</button>
+        </div>
+      </section>
+    </main>
+    <footer class="pa-copy" data-no-translate>MagicTouch © Maqsusi EduTech</footer>
+    <script type="module" src="parent.js"></script>
+  </body>
+</html>
