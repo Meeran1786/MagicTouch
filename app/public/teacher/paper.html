@@ -19,52 +19,244 @@
       <a class="link-btn" href="/teacher/">Lesson plans</a>
     </header>
 
-    <main class="pp-body">
+    <main class="pp-main">
       <p id="ppSignin" class="tc-empty hidden">
         Sign in on the <a href="/teacher/">MagicTeacher page</a> with your classroom wall's login, then come back here.
       </p>
 
-      <form id="ppForm" class="pp-form tc-card hidden" autocomplete="off">
-        <h2>Make a paper</h2>
-        <div class="pp-row">
-          <label>Board<select id="ppBoard"></select></label>
-          <label>Class<select id="ppLevel"></select></label>
-          <label>Subject<select id="ppSubject"></select></label>
+      <!-- saved papers -->
+      <section id="ppList" class="pp-list hidden" aria-labelledby="ppListTitle">
+        <div class="pp-list-head">
+          <div>
+            <h1 id="ppListTitle">Question papers</h1>
+            <p class="pp-sub">
+              Make Unit Tests, Formative Assessments and term papers in your own format, with a blueprint and an answer
+              key.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="ppNew">New question paper</button>
         </div>
-        <fieldset class="pp-chapters">
-          <legend>Chapters <button type="button" class="link-btn" id="ppAll">Select all</button></legend>
-          <div id="ppChapters"></div>
-        </fieldset>
-        <div class="pp-row">
-          <label>Exam<select id="ppExam"></select></label>
-          <label>Difficulty<select id="ppMix"></select></label>
+        <div class="pp-filter">
+          <label>Class<select id="ppListLevel"></select></label>
+          <label>Subject<select id="ppListSubject"></select></label>
         </div>
-        <div class="pp-row pp-nums">
-          <label>Multiple choice<input id="ppMcq" type="number" min="0" max="30" /></label>
-          <label>Marks each<input id="ppMcqMarks" type="number" min="1" max="5" /></label>
-          <label>Short answer<input id="ppShort" type="number" min="0" max="15" /></label>
-          <label>Marks each<input id="ppShortMarks" type="number" min="1" max="10" /></label>
-          <label>Minutes<input id="ppMinutes" type="number" min="10" max="240" /></label>
-        </div>
-        <div class="pp-row">
-          <label class="pp-wide">School name<input id="ppSchool" type="text" maxlength="80" /></label>
-          <label>Section<input id="ppSection" type="text" maxlength="20" placeholder="e.g. 10 A" /></label>
-          <label>Date<input id="ppDate" type="date" /></label>
-        </div>
-        <div class="pp-actions">
-          <span class="pp-set">Set <b id="ppSetLetter">A</b></span>
-          <button type="button" class="btn btn-line" id="ppNewSet">Make another set</button>
-          <span class="sp"></span>
-          <button type="button" class="btn btn-line" id="ppPrintKey">Print answer key</button>
-          <button type="button" class="btn btn-primary" id="ppPrint">Print paper</button>
-        </div>
-        <ul class="pp-notes" id="ppNotes" role="status" aria-live="polite"></ul>
-      </form>
-
-      <section class="pp-preview">
-        <article class="pp-sheet" id="ppPaper" aria-label="Question paper"></article>
-        <article class="pp-sheet pp-key" id="ppKey" aria-label="Answer key"></article>
+        <p class="pp-count" id="ppListCount" role="status" aria-live="polite"></p>
+        <div class="pp-cards" id="ppCards"></div>
       </section>
+
+      <!-- the four steps -->
+      <section id="ppWizard" class="pp-wizard hidden" aria-label="Make a question paper">
+        <div class="pp-wiz-head">
+          <button type="button" class="link-btn" id="ppBack">← All papers</button>
+          <h1>Make a question paper</h1>
+        </div>
+        <ol class="pp-steps" id="ppSteps">
+          <li data-step="1"><span>1</span>Setup</li>
+          <li data-step="2"><span>2</span>Format</li>
+          <li data-step="3"><span>3</span>Blueprint</li>
+          <li data-step="4"><span>4</span>Paper</li>
+        </ol>
+
+        <!-- 1. setup -->
+        <form class="pp-card pp-step" id="ppStep1" data-step="1" autocomplete="off">
+          <h2>Step 1 of 4 · Setup</h2>
+          <p class="pp-help">Choose the class, the chapters and how much of the paper tests each skill.</p>
+          <div class="pp-grid">
+            <label>Board<select id="ppBoard"></select></label>
+            <label>Class<select id="ppLevel"></select></label>
+            <label>Subject<select id="ppSubject"></select></label>
+            <label class="pp-span2"
+              >Examination name<input id="ppName" type="text" maxlength="80" placeholder="e.g. Unit Test 1"
+            /></label>
+            <label>Total marks<input id="ppMarks" type="number" min="1" max="200" step="1" /></label>
+            <label>Time (minutes)<input id="ppMinutes" type="number" min="5" max="300" step="5" /></label>
+            <label class="pp-span2">School name<input id="ppSchool" type="text" maxlength="80" /></label>
+            <label>Section<input id="ppSection" type="text" maxlength="20" placeholder="e.g. 10 A" /></label>
+            <label>Date<input id="ppDate" type="date" /></label>
+          </div>
+
+          <fieldset class="pp-scope">
+            <legend>Scope</legend>
+            <label><input type="radio" name="ppScope" value="single" checked /> Single chapter</label>
+            <label><input type="radio" name="ppScope" value="multiple" /> Multiple chapters</label>
+          </fieldset>
+          <div class="pp-two">
+            <fieldset class="pp-box">
+              <legend>Chapters</legend>
+              <div id="ppChapters" class="pp-checks"></div>
+            </fieldset>
+            <fieldset class="pp-box">
+              <legend>Topics <button type="button" class="link-btn" id="ppAllTopics">Select all</button></legend>
+              <div id="ppTopics" class="pp-checks"></div>
+            </fieldset>
+          </div>
+
+          <h3>Skills weightage (%)</h3>
+          <p class="pp-help">How much of the paper tests each kind of thinking. The total must be 100%.</p>
+          <table class="pp-table" id="ppWeights">
+            <thead>
+              <tr>
+                <th>Skill</th>
+                <th class="pp-num">Weightage</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr>
+                <th>Total</th>
+                <th class="pp-num" id="ppWeightTotal"></th>
+              </tr>
+            </tfoot>
+          </table>
+          <h3>Difficulty mix (%)</h3>
+          <p class="pp-help">How much of the paper is easy, medium and hard. The total must be 100%.</p>
+          <div class="pp-mixes" id="ppMixes"></div>
+          <table class="pp-table" id="ppLevels">
+            <thead>
+              <tr>
+                <th>Difficulty</th>
+                <th class="pp-num">Share</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr>
+                <th>Total</th>
+                <th class="pp-num" id="ppLevelTotal"></th>
+              </tr>
+            </tfoot>
+          </table>
+          <p class="pp-bank" id="ppBankInfo" role="status" aria-live="polite"></p>
+          <ul class="pp-errors" id="ppErr1" role="alert"></ul>
+          <div class="pp-nav">
+            <span class="sp"></span><button type="submit" class="btn btn-primary">Next: format</button>
+          </div>
+        </form>
+
+        <!-- 2. format -->
+        <form class="pp-card pp-step hidden" id="ppStep2" data-step="2" autocomplete="off">
+          <h2>Step 2 of 4 · Format</h2>
+          <p class="pp-help">
+            Build the paper row by row. "Answer" is how many of the row's questions a student must answer, so 3
+            questions with "Answer 2" gives an internal choice.
+          </p>
+          <div class="pp-preset">
+            <label>Start from<select id="ppPreset"></select></label>
+            <button type="button" class="btn btn-line" id="ppUsePreset">Use this format</button>
+          </div>
+          <table class="pp-table pp-format" id="ppRows">
+            <thead>
+              <tr>
+                <th>Question type</th>
+                <th class="pp-num">Questions</th>
+                <th class="pp-num">Marks each</th>
+                <th class="pp-num">Answer</th>
+                <th class="pp-num">In bank</th>
+                <th><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="pp-rowbar">
+            <button type="button" class="btn btn-line" id="ppAddRow">+ Add a row</button>
+            <span class="pp-total" id="ppFormatTotal"></span>
+          </div>
+          <ul class="pp-errors" id="ppErr2" role="alert"></ul>
+          <div class="pp-nav">
+            <button type="button" class="btn btn-line" data-go="1">Previous</button><span class="sp"></span
+            ><button type="submit" class="btn btn-primary">Next: blueprint</button>
+          </div>
+        </form>
+
+        <!-- 3. blueprint -->
+        <form class="pp-card pp-step hidden" id="ppStep3" data-step="3" autocomplete="off">
+          <h2>Step 3 of 4 · Blueprint</h2>
+          <p class="pp-help">Each question's topic and skill. Change any of them, then make the paper.</p>
+          <div class="pp-three pp-sums">
+            <table class="pp-table" id="ppSumLvl">
+              <thead>
+                <tr>
+                  <th>Difficulty</th>
+                  <th class="pp-num">Wanted</th>
+                  <th class="pp-num">Planned</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <table class="pp-table" id="ppSumObj">
+              <thead>
+                <tr>
+                  <th>Skill</th>
+                  <th class="pp-num">Wanted</th>
+                  <th class="pp-num">Planned</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <table class="pp-table" id="ppSumTopic">
+              <thead>
+                <tr>
+                  <th>Topic</th>
+                  <th class="pp-num">Marks</th>
+                  <th class="pp-num">Share</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="ppSlots" class="pp-slots"></div>
+          <div class="pp-nav">
+            <button type="button" class="btn btn-line" data-go="2">Previous</button>
+            <button type="button" class="btn btn-line" id="ppReplan">Plan again</button><span class="sp"></span
+            ><button type="submit" class="btn btn-primary">Make the paper</button>
+          </div>
+        </form>
+
+        <!-- 4. paper -->
+        <section class="pp-card pp-step hidden" id="ppStep4" data-step="4">
+          <h2>Step 4 of 4 · Paper</h2>
+          <div class="pp-tools">
+            <label class="pp-switch"><input type="checkbox" id="ppShowKey" /> Show answer key</label>
+            <span class="pp-versions" role="group" aria-label="Difficulty of this paper">
+              <button type="button" class="btn btn-line" data-version="easy">Easy version</button>
+              <button type="button" class="btn btn-line" data-version="balanced">Balanced</button>
+              <button type="button" class="btn btn-line" data-version="hard">Hard version</button>
+            </span>
+            <span class="pp-set">Set <b id="ppSetLetter">A</b></span>
+            <button type="button" class="btn btn-line" id="ppNewSet">Make another set</button>
+            <span class="sp"></span>
+            <button type="button" class="btn btn-primary" id="ppSave">Save paper</button>
+          </div>
+          <ul class="pp-notes" id="ppNotes" role="status" aria-live="polite"></ul>
+          <div class="pp-downloads">
+            <div class="pp-dl">
+              <b>Question paper</b>
+              <button type="button" class="btn btn-line" data-print="paper">Print / PDF</button>
+              <button type="button" class="btn btn-line" data-word="paper">Word</button>
+            </div>
+            <div class="pp-dl">
+              <b>Blueprint</b>
+              <button type="button" class="btn btn-line" data-print="blueprint">Print / PDF</button>
+              <button type="button" class="btn btn-line" data-word="blueprint">Word</button>
+            </div>
+            <div class="pp-dl">
+              <b>Paper + answer key</b>
+              <button type="button" class="btn btn-line" data-print="key">Print / PDF</button>
+              <button type="button" class="btn btn-line" data-word="key">Word</button>
+            </div>
+          </div>
+          <div class="pp-nav pp-nav-top">
+            <button type="button" class="btn btn-line" data-go="3">Previous</button>
+          </div>
+        </section>
+
+        <section class="pp-preview" id="ppPreview" aria-label="Preview">
+          <article class="pp-sheet" id="ppPaper" aria-label="Question paper"></article>
+        </section>
+      </section>
+
+      <!-- print-only copies -->
+      <article class="pp-sheet pp-print-only" id="ppPrintSheet" aria-hidden="true"></article>
     </main>
 
     <script type="module" src="paper.js"></script>
