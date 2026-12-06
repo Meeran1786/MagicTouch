@@ -550,7 +550,7 @@ test("own questions: a login adds, edits and deletes its own questions per pack 
       question: { type: "mcq", objective: "remember", level: "easy", q: "?", options: ["a", "a", "b", "c"], answer: 0 },
     },
     { pack, chapter: "x", question: { type: "blank", objective: "remember", level: "easy", q: "No gap", answer: "x" } },
-    { pack, chapter: "x", question: { ...question, answer: "x".repeat(2000) } },
+    { pack, chapter: "x", question: { ...question, answer: "x".repeat(3000) } },
   ])
     assert.equal((await call("POST", "/api/my-questions", bad, a)).status, 400, JSON.stringify(bad).slice(0, 90));
   assert.equal((await call("POST", "/api/my-questions/delete", { pack, id }, b)).status, 404);

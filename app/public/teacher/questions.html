@@ -56,11 +56,15 @@
             <label>Level<select id="oqLevelQ"></select></label>
           </div>
           <label class="oq-field" id="oqQWrap"
-            >Question<textarea id="oqQ" rows="3" maxlength="1500" placeholder="Type the question"></textarea>
+            ><span id="oqQLabel">Question</span
+            ><textarea id="oqQ" rows="3" maxlength="1500" placeholder="Type the question"></textarea>
           </label>
           <p class="pp-help oq-hint" id="oqHint"></p>
           <fieldset class="oq-options" id="oqOptions">
             <legend>Options: tick the right answer</legend>
+          </fieldset>
+          <fieldset class="oq-parts" id="oqParts">
+            <legend>Questions on the passage (fill 2 to 4)</legend>
           </fieldset>
           <div class="oq-match" id="oqMatch">
             <label class="oq-field">Column A<input id="oqLeft" type="text" maxlength="300" /></label>

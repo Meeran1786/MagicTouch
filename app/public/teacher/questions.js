@@ -24,7 +24,9 @@ const HINTS = {
   sa: "A short answer of a few sentences.",
   la: "A long answer. Put the main points the key should look for.",
   match: "One pair: the paper puts the pairs of a chapter together in one table and mixes column B.",
+  case: "A short real-life situation, data or a source, then 2 to 4 questions on it. The case's marks are shared by its questions.",
 };
+const ROMAN_PARTS = ["i", "ii", "iii", "iv"];
 
 let packs = [];
 let st = { board: "", level: "", subject: "", chapter: "" };
@@ -114,6 +116,13 @@ async function start() {
       )
       .join(""),
   );
+  $("oqParts").insertAdjacentHTML(
+    "beforeend",
+    ROMAN_PARTS.map(
+      (r, i) =>
+        `<div class="oq-part"><span>(${r})</span><input type="text" id="oqPartQ${i}" maxlength="600" aria-label="Question ${r}" placeholder="Question (${r})" /><input type="text" id="oqPartA${i}" maxlength="900" aria-label="Answer ${r}" placeholder="Its answer" /></div>`,
+    ).join(""),
+  );
   $("oqBody").classList.remove("hidden");
   await drawPickers();
 }
@@ -168,6 +177,10 @@ function drawList() {
           let body;
           if (q.type === "match")
             body = `<p class="oq-q">${esc(q.left)}</p><p class="oq-ans"><b>Match:</b> ${esc(q.right)}</p>`;
+          else if (q.type === "case")
+            body = `<p class="oq-case">${esc(q.q)}</p><ol class="oq-opts" type="i">${q.parts
+              .map((p) => `<li>${esc(p.q)}<br /><span class="right">${esc(p.answer)}</span></li>`)
+              .join("")}</ol>`;
           else if (q.type === "mcq")
             body = `<p class="oq-q">${esc(q.q)}</p><ol class="oq-opts" type="a">${q.options
               .map((o, i) => `<li${i === q.answer ? ' class="right"' : ""}>${esc(o)}${i === q.answer ? " ✓" : ""}</li>`)
@@ -186,7 +199,11 @@ function showType() {
   $("oqQWrap").classList.toggle("hidden", t === "match");
   $("oqOptions").classList.toggle("hidden", t !== "mcq");
   $("oqMatch").classList.toggle("hidden", t !== "match");
-  $("oqAnsWrap").classList.toggle("hidden", t === "mcq" || t === "match");
+  $("oqAnsWrap").classList.toggle("hidden", t === "mcq" || t === "match" || t === "case");
+  $("oqParts").classList.toggle("hidden", t !== "case");
+  $("oqQLabel").textContent = t === "case" ? "Passage" : "Question";
+  $("oqQ").placeholder = t === "case" ? "The situation, data or source the questions are about" : "Type the question";
+  $("oqQ").rows = t === "case" ? 6 : 3;
   $("oqHint").textContent = HINTS[t] || "";
 }
 
@@ -196,6 +213,10 @@ function resetForm() {
   $("oqSave").textContent = "Save question";
   $("oqCancel").classList.add("hidden");
   for (const id of ["oqQ", "oqAnswer", "oqLeft", "oqRight", "oqOpt0", "oqOpt1", "oqOpt2", "oqOpt3"]) $(id).value = "";
+  ROMAN_PARTS.forEach((_, i) => {
+    $("oqPartQ" + i).value = "";
+    $("oqPartA" + i).value = "";
+  });
   document.querySelectorAll('input[name="oqRight"]').forEach((r) => (r.checked = false));
   showType();
 }
@@ -214,7 +235,12 @@ function readForm() {
       options: [0, 1, 2, 3].map((i) => $("oqOpt" + i).value.trim()),
       answer: right ? Number(right.value) : -1,
     });
-  } else Object.assign(q, { q: $("oqQ").value, answer: $("oqAnswer").value });
+  } else if (q.type === "case")
+    Object.assign(q, {
+      q: $("oqQ").value,
+      parts: ROMAN_PARTS.map((_, i) => ({ q: $("oqPartQ" + i).value.trim(), answer: $("oqPartA" + i).value.trim() })),
+    });
+  else Object.assign(q, { q: $("oqQ").value, answer: $("oqAnswer").value });
   if (editing) q.id = editing;
   return q;
 }
@@ -228,6 +254,12 @@ function formProblem(q) {
     if (new Set(q.options).size < 4) return "The four options must be different.";
     if (q.answer < 0) return "Tick the right option.";
     return "";
+  }
+  if (q.type === "case") {
+    if (q.parts.some((p) => !p.q !== !p.answer)) return "Give each question on the passage its answer.";
+    q.parts = q.parts.filter((p) => p.q);
+    if (q.parts.length < 2) return "Write at least two questions on the passage.";
+    return ownQuestionProblems(q, st.board)[0] || "";
   }
   if (q.type === "blank" && !/_{3,}/.test(q.q)) return "Put ____ where the missing word goes.";
   if (!q.answer.trim()) return "Type the answer for the key.";
@@ -287,7 +319,12 @@ $("oqList").addEventListener("click", async (e) => {
       $("oqRight").value = q.right;
     } else {
       $("oqQ").value = q.q;
-      if (q.type === "mcq") {
+      if (q.type === "case")
+        q.parts.forEach((p, i) => {
+          $("oqPartQ" + i).value = p.q;
+          $("oqPartA" + i).value = p.answer;
+        });
+      else if (q.type === "mcq") {
         q.options.forEach((o, i) => ($("oqOpt" + i).value = o));
         document.querySelector(`input[name="oqRight"][value="${q.answer}"]`).checked = true;
       } else $("oqAnswer").value = q.answer;

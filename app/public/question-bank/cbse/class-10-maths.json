@@ -198,6 +198,56 @@
           "level": "easy",
           "left": "A rational number",
           "right": "0.375"
+        },
+        {
+          "type": "case",
+          "topic": "fta",
+          "objective": "apply",
+          "level": "medium",
+          "q": "For a sports day, a school has 144 students in red house and 180 in blue house. The PE teacher wants to arrange them in rows so that every row has the same number of students and each row has students of one house only.",
+          "parts": [
+            {
+              "q": "Write 144 and 180 as products of primes.",
+              "answer": "144 = 2⁴ × 3²; 180 = 2² × 3² × 5."
+            },
+            {
+              "q": "What is the largest number of students in each row?",
+              "answer": "HCF = 2² × 3² = 36."
+            },
+            {
+              "q": "How many rows will there be in all?",
+              "answer": "144/36 + 180/36 = 4 + 5 = 9 rows."
+            },
+            {
+              "q": "Find the LCM of 144 and 180.",
+              "answer": "2⁴ × 3² × 5 = 720."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "fta",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Two bells at a temple ring at intervals of 18 minutes and 24 minutes. They ring together at 6:00 am. A third bell, added later, rings every 30 minutes and also starts at 6:00 am.",
+          "parts": [
+            {
+              "q": "When will the first two bells next ring together?",
+              "answer": "LCM(18, 24) = 72 minutes, so at 7:12 am."
+            },
+            {
+              "q": "When will all three ring together next?",
+              "answer": "LCM(18, 24, 30) = 360 minutes, so at 12:00 noon."
+            },
+            {
+              "q": "Write the prime factorisation of 360.",
+              "answer": "2³ × 3² × 5."
+            },
+            {
+              "q": "Check HCF × LCM = product for 18 and 24.",
+              "answer": "HCF = 6, LCM = 72; 6 × 72 = 432 = 18 × 24."
+            }
+          ]
         }
       ]
     },
@@ -395,6 +445,56 @@
           "level": "easy",
           "left": "Product of zeros of ax² + bx + c",
           "right": "c/a"
+        },
+        {
+          "type": "case",
+          "topic": "zeros",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A ball thrown upward follows the path y = −x² + 4x + 5, where y metres is its height above the ground and x is the horizontal distance in metres. The graph of this polynomial is a parabola.",
+          "parts": [
+            {
+              "q": "Does the parabola open upward or downward? Why?",
+              "answer": "Downward, because the coefficient of x² is negative."
+            },
+            {
+              "q": "Find the zeros of the polynomial.",
+              "answer": "−x² + 4x + 5 = 0 gives x² − 4x − 5 = 0, (x − 5)(x + 1) = 0, so x = 5 or x = −1."
+            },
+            {
+              "q": "Check the sum and product of zeros with the coefficients.",
+              "answer": "Sum = 4 = −b/a = −4/−1; product = −5 = c/a = 5/−1."
+            },
+            {
+              "q": "At what horizontal distance does the ball hit the ground?",
+              "answer": "At x = 5 m (the negative zero has no meaning here)."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "rel",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "In a maths quiz, a team is told that α and β are the zeros of p(x) = x² − 7x + 10 and must answer questions without finding the zeros first.",
+          "parts": [
+            {
+              "q": "Find α + β and αβ.",
+              "answer": "α + β = 7 and αβ = 10."
+            },
+            {
+              "q": "Find α² + β².",
+              "answer": "(α + β)² − 2αβ = 49 − 20 = 29."
+            },
+            {
+              "q": "Find 1/α + 1/β.",
+              "answer": "(α + β)/αβ = 7/10."
+            },
+            {
+              "q": "Write a quadratic whose zeros are 2α and 2β.",
+              "answer": "Sum 14, product 40: x² − 14x + 40."
+            }
+          ]
         }
       ]
     },
@@ -596,6 +696,56 @@
           "level": "easy",
           "left": "Make the coefficients of one variable equal and add or subtract",
           "right": "Elimination method"
+        },
+        {
+          "type": "case",
+          "topic": "word",
+          "objective": "apply",
+          "level": "medium",
+          "q": "At a school canteen, 2 samosas and 3 cups of tea cost ₹50, while 3 samosas and 2 cups of tea cost ₹55.",
+          "parts": [
+            {
+              "q": "Write the pair of linear equations.",
+              "answer": "2x + 3y = 50 and 3x + 2y = 55, where x is the price of a samosa and y of a cup of tea."
+            },
+            {
+              "q": "Find the price of one samosa and one cup of tea.",
+              "answer": "Adding: 5x + 5y = 105, so x + y = 21. Subtracting: x − y = 5. So x = 13 and y = 8."
+            },
+            {
+              "q": "How much do 4 samosas and 4 teas cost?",
+              "answer": "4 × 21 = ₹84."
+            },
+            {
+              "q": "Is the pair consistent? Give the reason using ratios.",
+              "answer": "Yes; 2/3 ≠ 3/2, so the lines intersect at one point and there is a unique solution."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "graph",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Two auto-rickshaw companies charge as follows. Company A charges a fixed ₹20 plus ₹10 per km. Company B charges a fixed ₹40 plus ₹8 per km. A student wants to decide which is cheaper for different distances.",
+          "parts": [
+            {
+              "q": "Write the cost y for x km for each company.",
+              "answer": "A: y = 10x + 20; B: y = 8x + 40."
+            },
+            {
+              "q": "For what distance do both charge the same?",
+              "answer": "10x + 20 = 8x + 40 gives x = 10 km (cost ₹120)."
+            },
+            {
+              "q": "Which is cheaper for a 6 km trip?",
+              "answer": "A: ₹80, B: ₹88, so A is cheaper."
+            },
+            {
+              "q": "How would the graphs of the two lines look?",
+              "answer": "Two straight lines crossing at (10, 120); A is below B before 10 km and above it after."
+            }
+          ]
         }
       ]
     },
@@ -797,6 +947,56 @@
           "level": "easy",
           "left": "Roots of x(x − 4) = 0",
           "right": "0 and 4"
+        },
+        {
+          "type": "case",
+          "topic": "word",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A rectangular school garden has an area of 544 m². Its length is 2 m more than twice its breadth. The gardener wants a path around it, so first he needs its dimensions.",
+          "parts": [
+            {
+              "q": "Form the quadratic equation.",
+              "answer": "x(2x + 2) = 544, so 2x² + 2x − 544 = 0, or x² + x − 272 = 0."
+            },
+            {
+              "q": "Solve for the breadth.",
+              "answer": "(x + 17)(x − 16) = 0, so x = 16 (breadth cannot be negative)."
+            },
+            {
+              "q": "Find the length.",
+              "answer": "2 × 16 + 2 = 34 m."
+            },
+            {
+              "q": "Find the discriminant of x² + x − 272 = 0 and state the nature of roots.",
+              "answer": "D = 1 + 1088 = 1089 = 33² > 0, so there are two distinct real (rational) roots."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "formula",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A motorboat's speed in still water is 18 km/h. It takes 1 hour more to go 24 km upstream than to come back 24 km downstream.",
+          "parts": [
+            {
+              "q": "Form the equation if the stream's speed is x km/h.",
+              "answer": "24/(18 − x) − 24/(18 + x) = 1."
+            },
+            {
+              "q": "Simplify it to a quadratic.",
+              "answer": "48x = 324 − x², so x² + 48x − 324 = 0."
+            },
+            {
+              "q": "Find the speed of the stream.",
+              "answer": "(x + 54)(x − 6) = 0, so x = 6 km/h."
+            },
+            {
+              "q": "How long does the trip upstream take?",
+              "answer": "24/(18 − 6) = 2 hours."
+            }
+          ]
         }
       ]
     },
@@ -994,6 +1194,56 @@
           "level": "easy",
           "left": "Sum of first n natural numbers",
           "right": "n(n + 1)/2"
+        },
+        {
+          "type": "case",
+          "topic": "nth",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A company pays a new employee ₹25,000 a month in the first year, with an increase of ₹1,500 every year after that.",
+          "parts": [
+            {
+              "q": "Does the yearly monthly salary form an AP? Give a and d.",
+              "answer": "Yes: a = 25,000 and d = 1,500."
+            },
+            {
+              "q": "What is the monthly salary in the 8th year?",
+              "answer": "a₈ = 25,000 + 7 × 1,500 = ₹35,500."
+            },
+            {
+              "q": "In which year will the monthly salary first reach ₹40,000?",
+              "answer": "25,000 + (n − 1)1,500 = 40,000 gives n − 1 = 10, so the 11th year."
+            },
+            {
+              "q": "What is the difference between the 15th and 10th years' monthly salaries?",
+              "answer": "5d = ₹7,500."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "sum",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "In a potato race, potatoes are placed in a line 3 m apart, the first potato 5 m from the bucket. A runner picks one potato at a time, runs back to the bucket, drops it, and runs for the next. There are 10 potatoes.",
+          "parts": [
+            {
+              "q": "Write the distances from the bucket to the potatoes.",
+              "answer": "5, 8, 11, … m (an AP with a = 5 and d = 3)."
+            },
+            {
+              "q": "How far is the 10th potato from the bucket?",
+              "answer": "5 + 9 × 3 = 32 m."
+            },
+            {
+              "q": "Find the sum of the distances to all 10 potatoes.",
+              "answer": "S = 10/2 (5 + 32) = 185 m."
+            },
+            {
+              "q": "What total distance does the runner cover?",
+              "answer": "Each potato needs a round trip, so 2 × 185 = 370 m."
+            }
+          ]
         }
       ]
     },
@@ -1191,6 +1441,56 @@
           "level": "easy",
           "left": "Same shape and same size",
           "right": "Congruent"
+        },
+        {
+          "type": "case",
+          "topic": "sim",
+          "objective": "apply",
+          "level": "medium",
+          "q": "At 4 pm, a 1.6 m tall student's shadow is 1.2 m long. At the same time, the shadow of the school building is 9 m long. The sun's rays make the same angle with the ground everywhere nearby.",
+          "parts": [
+            {
+              "q": "Why are the two triangles similar?",
+              "answer": "Both have a right angle and the same angle of the sun's rays, so they are similar by AA."
+            },
+            {
+              "q": "Find the height of the building.",
+              "answer": "h/9 = 1.6/1.2, so h = 12 m."
+            },
+            {
+              "q": "What is the ratio of the areas of the two triangles?",
+              "answer": "(9/1.2)² = 7.5² = 56.25, so 56.25 : 1."
+            },
+            {
+              "q": "At another time the student's shadow is 1.6 m. How long is the building's shadow?",
+              "answer": "Heights equal shadows, so the building's shadow is 12 m."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "bpt",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A triangular plot ABC has a straight fence DE parallel to BC, with D on AB and E on AC. AD = 4 m, DB = 6 m and AE = 5 m. The owner wants to know the length of EC and how the areas compare.",
+          "parts": [
+            {
+              "q": "State the theorem that applies.",
+              "answer": "The basic proportionality theorem: a line parallel to one side divides the other two sides in the same ratio."
+            },
+            {
+              "q": "Find EC.",
+              "answer": "4/6 = 5/EC, so EC = 7.5 m."
+            },
+            {
+              "q": "Find the ratio DE : BC.",
+              "answer": "Triangles ADE and ABC are similar with ratio AD/AB = 4/10 = 2 : 5."
+            },
+            {
+              "q": "What fraction of the plot's area is triangle ADE?",
+              "answer": "(2/5)² = 4/25 of the area of triangle ABC."
+            }
+          ]
         }
       ]
     },
@@ -1393,6 +1693,56 @@
           "level": "easy",
           "left": "A point on the x-axis",
           "right": "(x, 0)"
+        },
+        {
+          "type": "case",
+          "topic": "dist",
+          "objective": "apply",
+          "level": "medium",
+          "q": "On a town map drawn on a grid with 1 unit = 1 km, the school is at S(2, 3), the hospital at H(8, 11) and the bus stand at B(5, 7).",
+          "parts": [
+            {
+              "q": "Find the distance between the school and the hospital.",
+              "answer": "√((8 − 2)² + (11 − 3)²) = √(36 + 64) = 10 km."
+            },
+            {
+              "q": "Is the bus stand the midpoint of SH?",
+              "answer": "Midpoint = ((2 + 8)/2, (3 + 11)/2) = (5, 7), so yes."
+            },
+            {
+              "q": "How far is the bus stand from the school?",
+              "answer": "5 km, half of SH."
+            },
+            {
+              "q": "A park P divides SH in the ratio 1 : 3. Find P.",
+              "answer": "((1 × 8 + 3 × 2)/4, (1 × 11 + 3 × 3)/4) = (3.5, 5)."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "sec",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "In a drill, four students stand at A(1, 2), B(4, 2), C(4, 6) and D(1, 6) on a ground marked with a grid in metres. The teacher asks the class about the shape they form.",
+          "parts": [
+            {
+              "q": "Find AB and BC.",
+              "answer": "AB = 3 m and BC = 4 m."
+            },
+            {
+              "q": "Find the diagonal AC.",
+              "answer": "√(3² + 4²) = 5 m."
+            },
+            {
+              "q": "What shape is ABCD? Justify.",
+              "answer": "A rectangle: opposite sides are equal (AB = CD = 3, BC = DA = 4) and the diagonals are equal (AC = BD = 5)."
+            },
+            {
+              "q": "Find the point where the diagonals meet.",
+              "answer": "The midpoint of AC: (2.5, 4)."
+            }
+          ]
         }
       ]
     },
@@ -1594,6 +1944,56 @@
           "level": "easy",
           "left": "sec² A − tan² A",
           "right": "1"
+        },
+        {
+          "type": "case",
+          "topic": "ratios",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A ramp for wheelchairs at a school rises 1 m over a horizontal distance of √3 m, so the ramp makes an angle θ with the ground.",
+          "parts": [
+            {
+              "q": "Find tan θ and the angle θ.",
+              "answer": "tan θ = 1/√3, so θ = 30°."
+            },
+            {
+              "q": "Find the length of the ramp.",
+              "answer": "√(1 + 3) = 2 m."
+            },
+            {
+              "q": "Find sin θ and cos θ.",
+              "answer": "sin θ = 1/2 and cos θ = √3/2."
+            },
+            {
+              "q": "Verify sin²θ + cos²θ = 1.",
+              "answer": "1/4 + 3/4 = 1."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "ident",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "In a right triangle PQR, right-angled at Q, PQ = 5 cm and QR = 12 cm. A student is asked to find all the ratios for angle R and check an identity.",
+          "parts": [
+            {
+              "q": "Find PR.",
+              "answer": "√(25 + 144) = 13 cm."
+            },
+            {
+              "q": "Find sin R, cos R and tan R.",
+              "answer": "sin R = 5/13, cos R = 12/13, tan R = 5/12."
+            },
+            {
+              "q": "Find sec²R − tan²R.",
+              "answer": "(13/12)² − (5/12)² = (169 − 25)/144 = 1."
+            },
+            {
+              "q": "Find sin P using complementary angles.",
+              "answer": "sin P = cos R = 12/13."
+            }
+          ]
         }
       ]
     },
@@ -1791,6 +2191,56 @@
           "level": "easy",
           "left": "Looking up",
           "right": "Angle of elevation"
+        },
+        {
+          "type": "case",
+          "topic": "elev",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A student stands 30 m from the foot of a mobile tower. Her eye is 1.5 m above the ground and the angle of elevation of the top of the tower from her eye is 60°.",
+          "parts": [
+            {
+              "q": "Draw the figure: which ratio links the height and the distance?",
+              "answer": "tan 60° = (height above eye level)/30."
+            },
+            {
+              "q": "Find the height above her eye level.",
+              "answer": "30√3 ≈ 51.96 m."
+            },
+            {
+              "q": "Find the total height of the tower.",
+              "answer": "About 51.96 + 1.5 = 53.46 m."
+            },
+            {
+              "q": "If she walks closer, what happens to the angle of elevation?",
+              "answer": "It increases."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "depr",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "From the top of a 75 m lighthouse, a sailor sees two ships on the same side, in a straight line with the lighthouse. The angles of depression are 30° and 45°.",
+          "parts": [
+            {
+              "q": "Find the distance of the nearer ship from the foot of the lighthouse.",
+              "answer": "tan 45° = 75/d, so d = 75 m."
+            },
+            {
+              "q": "Find the distance of the farther ship.",
+              "answer": "tan 30° = 75/d, so d = 75√3 ≈ 129.9 m."
+            },
+            {
+              "q": "Find the distance between the ships.",
+              "answer": "75√3 − 75 = 75(√3 − 1) ≈ 54.9 m."
+            },
+            {
+              "q": "Why are the angles of depression used as angles of elevation at the ships?",
+              "answer": "They are alternate angles between the horizontal at the top and the ground line, so they are equal."
+            }
+          ]
         }
       ]
     },
@@ -1988,6 +2438,56 @@
           "level": "easy",
           "left": "Point where a tangent touches the circle",
           "right": "Point of contact"
+        },
+        {
+          "type": "case",
+          "topic": "tangent",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A circular fountain of radius 5 m sits in a park. Two straight paths start at a bench P, 13 m from the centre O, and just touch the fountain at A and B.",
+          "parts": [
+            {
+              "q": "What angle does OA make with PA? Why?",
+              "answer": "90°, because a tangent is perpendicular to the radius at the point of contact."
+            },
+            {
+              "q": "Find the length of path PA.",
+              "answer": "√(13² − 5²) = 12 m."
+            },
+            {
+              "q": "Compare PA and PB.",
+              "answer": "They are equal, 12 m each: tangents from an external point are equal."
+            },
+            {
+              "q": "Find the area of the quadrilateral OAPB.",
+              "answer": "2 × ½ × 5 × 12 = 60 m²."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "length",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A circle is inscribed in triangle ABC, touching AB at D, BC at E and CA at F. AD = 4 cm, BE = 6 cm and CF = 5 cm.",
+          "parts": [
+            {
+              "q": "Which tangent lengths are equal?",
+              "answer": "AD = AF, BD = BE and CE = CF."
+            },
+            {
+              "q": "Find the sides of the triangle.",
+              "answer": "AB = 4 + 6 = 10 cm, BC = 6 + 5 = 11 cm, CA = 5 + 4 = 9 cm."
+            },
+            {
+              "q": "Find the perimeter.",
+              "answer": "30 cm."
+            },
+            {
+              "q": "If the radius is 2√2 cm, find the area of the triangle using area = r × s.",
+              "answer": "s = 15, so area = 2√2 × 15 = 30√2 cm² (about 42.4 cm²)."
+            }
+          ]
         }
       ]
     },
@@ -2190,6 +2690,56 @@
           "level": "easy",
           "left": "Area of a minor segment",
           "right": "Sector − triangle"
+        },
+        {
+          "type": "case",
+          "topic": "sector",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A wall clock has a minute hand 14 cm long. A student watches it from 10:00 to 10:20. Use π = 22/7.",
+          "parts": [
+            {
+              "q": "What angle does the minute hand turn in 20 minutes?",
+              "answer": "120°."
+            },
+            {
+              "q": "Find the area swept by the minute hand.",
+              "answer": "(120/360) × 22/7 × 14 × 14 = 205⅓ cm² (about 205.33 cm²)."
+            },
+            {
+              "q": "Find the length of the arc traced by its tip.",
+              "answer": "(120/360) × 2 × 22/7 × 14 = 29⅓ cm."
+            },
+            {
+              "q": "What area does it sweep in one hour?",
+              "answer": "The whole circle: 22/7 × 196 = 616 cm²."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "segment",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A round table cover of radius 21 cm has a design: a chord AB makes an angle of 90° at the centre, and the minor segment is embroidered. Use π = 22/7.",
+          "parts": [
+            {
+              "q": "Find the area of the sector OAB.",
+              "answer": "(90/360) × 22/7 × 441 = 346.5 cm²."
+            },
+            {
+              "q": "Find the area of triangle OAB.",
+              "answer": "½ × 21 × 21 = 220.5 cm²."
+            },
+            {
+              "q": "Find the area of the embroidered segment.",
+              "answer": "346.5 − 220.5 = 126 cm²."
+            },
+            {
+              "q": "Find the area of the major segment.",
+              "answer": "Circle 1,386 − 126 = 1,260 cm²."
+            }
+          ]
         }
       ]
     },
@@ -2387,6 +2937,56 @@
           "level": "easy",
           "left": "Curved surface area of a cylinder",
           "right": "2πrh"
+        },
+        {
+          "type": "case",
+          "topic": "vol",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A juice seller uses a cylindrical glass of inner diameter 5 cm and height 10 cm, but the glass has a raised hemispherical bottom of diameter 5 cm, so it holds less than it seems. Use π = 3.14.",
+          "parts": [
+            {
+              "q": "Find the apparent capacity of the glass.",
+              "answer": "π × 2.5² × 10 = 196.25 cm³."
+            },
+            {
+              "q": "Find the volume of the hemispherical part.",
+              "answer": "(2/3) × 3.14 × 2.5³ ≈ 32.71 cm³."
+            },
+            {
+              "q": "Find the actual capacity.",
+              "answer": "196.25 − 32.71 ≈ 163.54 cm³."
+            },
+            {
+              "q": "Is the customer getting what they expect? Comment.",
+              "answer": "No, they get about 17% less juice than the glass appears to hold."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "sa",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A tent is a cylinder of diameter 4.2 m and height 4 m with a cone of the same base and slant height 2.8 m on top. Canvas costs ₹100 per m². Use π = 22/7.",
+          "parts": [
+            {
+              "q": "Find the curved surface area of the cylinder.",
+              "answer": "2 × 22/7 × 2.1 × 4 = 52.8 m²."
+            },
+            {
+              "q": "Find the curved surface area of the cone.",
+              "answer": "22/7 × 2.1 × 2.8 = 18.48 m²."
+            },
+            {
+              "q": "Find the canvas needed and its cost.",
+              "answer": "71.28 m², costing ₹7,128."
+            },
+            {
+              "q": "Why is the base area not included?",
+              "answer": "The tent has no canvas floor and the joint between the parts is not covered."
+            }
+          ]
         }
       ]
     },
@@ -2584,6 +3184,56 @@
           "level": "easy",
           "left": "Mid-point of a class",
           "right": "Class mark"
+        },
+        {
+          "type": "case",
+          "topic": "mean",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A survey of 40 families on daily water use (litres) gave: 0–50: 6, 50–100: 10, 100–150: 12, 150–200: 8, 200–250: 4.",
+          "parts": [
+            {
+              "q": "Find the class marks.",
+              "answer": "25, 75, 125, 175, 225."
+            },
+            {
+              "q": "Find Σfx.",
+              "answer": "150 + 750 + 1,500 + 1,400 + 900 = 4,700."
+            },
+            {
+              "q": "Find the mean daily use.",
+              "answer": "4,700/40 = 117.5 litres."
+            },
+            {
+              "q": "Find the modal class.",
+              "answer": "100–150, the class with the highest frequency (12)."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "mm",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "The heights (cm) of 50 students: 140–145: 5, 145–150: 10, 150–155: 15, 155–160: 12, 160–165: 8.",
+          "parts": [
+            {
+              "q": "Find the cumulative frequencies.",
+              "answer": "5, 15, 30, 42, 50."
+            },
+            {
+              "q": "Identify the median class.",
+              "answer": "n/2 = 25 lies in 150–155."
+            },
+            {
+              "q": "Find the median.",
+              "answer": "150 + [(25 − 15)/15] × 5 = 150 + 3.33 = 153.33 cm."
+            },
+            {
+              "q": "Find the mode.",
+              "answer": "l = 150, f₁ = 15, f₀ = 10, f₂ = 12, h = 5: 150 + [5/(30 − 22)] × 5 = 150 + 3.125 = 153.125 cm."
+            }
+          ]
         }
       ]
     },
@@ -2781,6 +3431,56 @@
           "level": "easy",
           "left": "P(not E)",
           "right": "1 − P(E)"
+        },
+        {
+          "type": "case",
+          "topic": "basic",
+          "objective": "apply",
+          "level": "medium",
+          "q": "At a school fair, a game has a box of 20 cards numbered 1 to 20. A player draws one card; she wins a prize if the number is a multiple of 3 or 5.",
+          "parts": [
+            {
+              "q": "List the multiples of 3 or 5 from 1 to 20.",
+              "answer": "3, 5, 6, 9, 10, 12, 15, 18, 20 (9 numbers)."
+            },
+            {
+              "q": "Find the probability of winning.",
+              "answer": "9/20."
+            },
+            {
+              "q": "Find the probability of not winning.",
+              "answer": "11/20."
+            },
+            {
+              "q": "Find the probability that the card is a prime number.",
+              "answer": "Primes 2, 3, 5, 7, 11, 13, 17, 19: 8/20 = 2/5."
+            }
+          ]
+        },
+        {
+          "type": "case",
+          "topic": "comp",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Two dice are thrown together in a board game. A player moves forward by the sum shown and gets another turn if both dice show the same number.",
+          "parts": [
+            {
+              "q": "How many outcomes are there?",
+              "answer": "36."
+            },
+            {
+              "q": "Find the probability of another turn.",
+              "answer": "6/36 = 1/6."
+            },
+            {
+              "q": "Find the probability that the sum is 8.",
+              "answer": "(2,6), (3,5), (4,4), (5,3), (6,2): 5/36."
+            },
+            {
+              "q": "Find the probability that the sum is at most 3.",
+              "answer": "(1,1), (1,2), (2,1): 3/36 = 1/12."
+            }
+          ]
         }
       ]
     }

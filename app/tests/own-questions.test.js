@@ -60,3 +60,51 @@ test("own question checks use the board's skills", () => {
     ownQuestionProblems({ type: "match", objective: "info", level: "easy", left: "A", right: "" }, "bse-tg").length,
   );
 });
+
+test("case-based questions: checked, stored by teachers and filled into a paper section", async () => {
+  const { questionProblems } = await import("../public/shared/question-bank.js");
+  const { fillPaper, PRESETS, templateMarks } = await import("../public/shared/paper-maker.js");
+  const c = {
+    type: "case",
+    topic: "own",
+    objective: "apply",
+    level: "medium",
+    q: "A shop sells pens at ₹10 each.",
+    parts: [
+      { q: "Cost of 3 pens?", answer: "₹30" },
+      { q: "Pens for ₹50?", answer: "5" },
+    ],
+  };
+  assert.deepEqual(questionProblems(c, ["own"], ["apply"]), []);
+  assert.ok(questionProblems({ ...c, parts: [c.parts[0]] }, ["own"], ["apply"]).length, "needs 2 parts");
+  assert.ok(
+    questionProblems({ ...c, parts: [...c.parts, { q: "x" }] }, ["own"], ["apply"]).length,
+    "parts need answers",
+  );
+  assert.deepEqual(ownQuestionProblems({ ...c, extra: 1 }, "cbse"), []);
+  const board = PRESETS.find((p) => p.key === "board-style");
+  assert.equal(templateMarks(board.rows), board.marks);
+  const sci = collectQuestions(
+    pack,
+    bank,
+    pack.chapters.map((x) => x.id),
+  );
+  const cases = sci.filter((q) => q.type === "case");
+  assert.ok(cases.length >= 13, "the Class 10 science bank has case questions");
+  const rows = [{ type: "case", count: 2, marks: 4, required: 2 }];
+  const slots = [0, 1].map(() => ({
+    row: 0,
+    type: "case",
+    topicKey: cases[0].topicKey,
+    objective: "apply",
+    level: "",
+  }));
+  const paper = fillPaper({ questions: sci, rows, slots, seed: 2 });
+  assert.equal(paper.sections[0].items.length, 2);
+  assert.ok(paper.sections[0].items.every((q) => q.parts.length >= 2));
+  assert.equal(
+    chapterPool(pack, bank, ch).some((q) => q.q === cases[0].q),
+    false,
+    "practice skips cases",
+  );
+});

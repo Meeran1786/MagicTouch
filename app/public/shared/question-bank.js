@@ -15,6 +15,8 @@
 //   sa     { q, answer }            short answer
 //   la     { q, answer }            long answer
 //   match  { left, right }          one pair; the paper puts pairs together in one table
+//   case   { q (the passage: a short real-life situation, data or a source), parts: [{ q, answer }] }
+//          2 to 5 parts; the case's marks are shared by its parts
 // level: easy | medium | hard. objective: one of the board's objectives (OBJECTIVES below).
 
 export const QTYPES = [
@@ -24,7 +26,14 @@ export const QTYPES = [
   { key: "sa", label: "Short answer questions", marks: 2, ins: "Answer in a few sentences." },
   { key: "la", label: "Long answer questions", marks: 5, ins: "Answer in detail. Draw diagrams where needed." },
   { key: "match", label: "Match the following", marks: 1, ins: "Match each item in column A with one in column B." },
+  {
+    key: "case",
+    label: "Case-based questions",
+    marks: 4,
+    ins: "Read each passage carefully and answer the questions that follow it.",
+  },
 ];
+export const CASE_PARTS = { min: 2, max: 5 };
 export const QTYPE = Object.fromEntries(QTYPES.map((t) => [t.key, t]));
 export const LEVELS = ["easy", "medium", "hard"];
 
@@ -61,6 +70,13 @@ export function questionProblems(q, topicIds, objectiveKeys) {
     return out;
   }
   if (!str(q.q)) out.push("q is missing");
+  if (q.type === "case") {
+    const parts = q.parts;
+    if (!Array.isArray(parts) || parts.length < CASE_PARTS.min || parts.length > CASE_PARTS.max)
+      out.push(`a case needs ${CASE_PARTS.min} to ${CASE_PARTS.max} parts`);
+    else if (!parts.every((p) => p && str(p.q) && str(p.answer))) out.push("each part needs q and answer");
+    return out;
+  }
   if (q.type === "mcq") {
     if (!Array.isArray(q.options) || q.options.length !== 4 || !q.options.every(str)) out.push("needs 4 options");
     else if (new Set(q.options).size !== 4) out.push("options must differ");

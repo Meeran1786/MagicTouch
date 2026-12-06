@@ -549,6 +549,20 @@ function paperHtml({ key = false, title = "" } = {}) {
             }</tr>`,
         )
         .join("")}</tbody></table>`;
+    } else if (s.type === "case") {
+      html += `<ol class="pp-qs pp-cases">${s.items
+        .map((q) => {
+          const each = q.parts.length ? fmt(s.marks / q.parts.length) : "";
+          return `<li><p class="pp-case">${esc(q.q)}</p><ol class="pp-parts" type="i">${q.parts
+            .map(
+              (p) =>
+                `<li><span class="pp-q">${esc(p.q)}</span> <small class="pp-pm">(${each})</small>${
+                  key ? `<p class="pp-ans"><b>Answer:</b> ${esc(p.answer)}</p>` : ""
+                }</li>`,
+            )
+            .join("")}</ol></li>`;
+        })
+        .join("")}</ol>`;
     } else {
       html += `<ol class="pp-qs">${s.items
         .map((q) => {
