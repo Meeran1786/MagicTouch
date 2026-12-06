@@ -2,7 +2,8 @@
 // Framework-free: handle() takes a plain request and returns {status, body}, so the
 // same code runs in the classroom server (server/index.js) and in cloud functions.
 //
-// Version 1 stores NO student data. There are two kinds of login:
+// The wall itself stores NO student data. Class lists for the student side (server/roster-api.js)
+// hold only a student's name, roll number, section and the parent's consent. There are two kinds of login:
 //   wall   - one classroom wall (for example "room-4b"); its state is the activity
 //            on show and whether the teacher has locked it.
 //   school - the School view for the principal, HODs and floor in-charges: usage of
@@ -14,6 +15,7 @@ import { paperProblems, PAPERS_KEEP } from "../public/shared/paper-maker.js";
 import { planEditProblems } from "../public/shared/plan-edit.js";
 import { ownQuestionProblems, cleanOwn, chapterIdOk, OWN_KEEP } from "../public/shared/own-questions.js";
 import { scheduleProblems, periodRef, weekDays } from "../public/shared/schedule.js";
+import { rosterRoutes } from "./roster-api.js";
 
 export const LIMITS = {
   passwordMin: 8,
@@ -607,6 +609,8 @@ export function createApi({
       return ok({ account: pubAccount((await store.listUsers()).find((u) => u.id === id)) });
     },
   };
+
+  Object.assign(routes, rosterRoutes({ store, now, ok, err }));
 
   return {
     async handle({ method, path, headers = {}, body = {}, query = {}, ip = "local" }) {

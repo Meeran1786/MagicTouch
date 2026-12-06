@@ -16,6 +16,7 @@ const EMPTY = () => ({
   planEdits: {},
   schedules: {},
   ownQuestions: {},
+  roster: { sections: {}, students: {}, log: [], seq: 0 },
 });
 
 // Version 1 files had no kinds of login: the first login becomes the school's own.
@@ -30,8 +31,16 @@ function migrate(data) {
   data.planEdits = data.planEdits || {};
   data.schedules = data.schedules || {};
   data.ownQuestions = data.ownQuestions || {};
+  data.roster = { sections: {}, students: {}, log: [], seq: 0, ...(data.roster || {}) };
   data.version = 2;
   return data;
+}
+
+// One line per change of a section or student, oldest first; the newest `keep` are kept.
+function logChange(r, kind, id, op, keep) {
+  r.seq += 1;
+  r.log.push({ seq: r.seq, at: Date.now(), kind, id, op });
+  if (r.log.length > keep) r.log.splice(0, r.log.length - keep);
 }
 
 export function createFileStore(file) {
@@ -297,6 +306,61 @@ export function createFileStore(file) {
       list.splice(i, 1);
       await save();
       return true;
+    },
+    // Class lists (student side): sections and students by id, and a change log for the cloud sync.
+    // The store only keeps records; server/api.js checks them and decides who may change what.
+    async getRoster() {
+      const r = data.roster;
+      return {
+        sections: Object.values(r.sections).map((x) => structuredClone(x)),
+        students: Object.values(r.students).map((x) => structuredClone(x)),
+        seq: r.seq,
+      };
+    },
+    async getSection(id) {
+      const x = data.roster.sections[id];
+      return x ? structuredClone(x) : null;
+    },
+    async getStudent(id) {
+      const x = data.roster.students[id];
+      return x ? structuredClone(x) : null;
+    },
+    async putRoster(kind, rec, keepLog) {
+      const r = data.roster;
+      (kind === "section" ? r.sections : r.students)[rec.id] = structuredClone(rec);
+      logChange(r, kind, rec.id, "put", keepLog);
+      await save();
+      return structuredClone(rec);
+    },
+    async putStudents(recs, keepLog) {
+      const r = data.roster;
+      for (const rec of recs) {
+        r.students[rec.id] = structuredClone(rec);
+        logChange(r, "student", rec.id, "put", keepLog);
+      }
+      await save();
+      return recs.map((x) => structuredClone(x));
+    },
+    // Removes the record itself: the log keeps only that it was removed, nothing about who it was.
+    async deleteRoster(kind, id, keepLog) {
+      const r = data.roster;
+      const box = kind === "section" ? r.sections : r.students;
+      if (!box[id]) return false;
+      delete box[id];
+      logChange(r, kind, id, "delete", keepLog);
+      await save();
+      return true;
+    },
+    async rosterChanges(after, limit) {
+      const r = data.roster;
+      const out = [];
+      for (const c of r.log) {
+        if (c.seq <= after) continue;
+        const box = c.kind === "section" ? r.sections : r.students;
+        out.push({ ...c, record: c.op === "put" && box[c.id] ? structuredClone(box[c.id]) : null });
+        if (out.length >= limit) break;
+      }
+      return { seq: r.seq, oldest: r.log.length ? r.log[0].seq : r.seq + 1, changes: out };
     },
     async getSettings() {
       return data.settings || {};

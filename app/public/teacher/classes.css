@@ -1,0 +1,418 @@
+/* MagicTeacher: Classes and students (teacher/classes.html). Builds on teacher.css and paper.css.
+   On print, only the parent letters (#clPrint) print, one per page. */
+.cl-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.cl-side h2 {
+  margin: 0 0 10px;
+  font: 700 22px var(--head, Cambria, serif);
+  color: var(--ink, #3d0e37);
+}
+.cl-sections {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cl-sec {
+  width: 100%;
+  min-height: 56px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid #f0e4ea;
+  border-radius: 14px;
+  background: #fff;
+  font: 16px var(--body, Calibri, sans-serif);
+  color: #242430;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(61, 14, 55, 0.05);
+}
+.cl-sec strong {
+  font-size: 18px;
+  color: var(--plum, #631654);
+}
+.cl-sec span {
+  color: #6e6170;
+  font-size: 14px;
+}
+.cl-sec.on {
+  border-color: #cc3054;
+  box-shadow: 0 0 0 3px rgba(204, 48, 84, 0.18);
+}
+.cl-secform {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cl-secform h3 {
+  margin: 0;
+}
+.cl-secform label,
+.cl-one label,
+.cl-note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6e6170;
+}
+.cl-msg {
+  margin: 6px 0 0;
+  color: #2fa86a;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+.cl-msg.bad {
+  color: #b3263e;
+}
+.cl-head {
+  padding: 16px 20px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cl-head h2 {
+  margin: 0;
+  font: 700 24px var(--head, Cambria, serif);
+  color: var(--plum, #631654);
+}
+.cl-head > div:first-child {
+  flex: 1;
+  min-width: 220px;
+}
+.cl-code {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f7f1f5;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+.cl-code-label {
+  font-size: 13px;
+  color: #6e6170;
+}
+.cl-code strong {
+  font:
+    700 24px ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.12em;
+  color: var(--ink, #3d0e37);
+}
+.cl-head-actions {
+  display: flex;
+  gap: 8px;
+}
+.btn.cl-small {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 15px;
+}
+.btn-danger {
+  background: #b3263e;
+  border-color: #b3263e;
+  color: #fff;
+}
+.cl-counts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.cl-pill,
+.cl-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f7f1f5;
+  color: var(--ink, #3d0e37);
+  font-weight: 600;
+  font-size: 14px;
+}
+.cl-pill.given,
+.cl-chip.given {
+  background: #e5f4e4;
+  color: #1d6b43;
+}
+.cl-pill.pending,
+.cl-chip.pending {
+  background: #f9eeda;
+  color: #8a5a07;
+}
+.cl-pill.refused,
+.cl-chip.refused,
+.cl-pill.withdrawn,
+.cl-chip.withdrawn {
+  background: #fbebeb;
+  color: #8f1d31;
+}
+.cl-chip + small {
+  display: block;
+  color: #6e6170;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.cl-add {
+  padding: 16px 20px;
+  margin-bottom: 14px;
+}
+.cl-add h3 {
+  margin: 0 0 10px;
+}
+.cl-one {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.cl-one label:first-child {
+  width: 110px;
+}
+.cl-grow {
+  flex: 1;
+  min-width: 200px;
+}
+.cl-paste {
+  margin-top: 12px;
+}
+.cl-paste summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--plum, #631654);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.cl-paste textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #eadbd0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font: 16px var(--body, Calibri, sans-serif);
+  margin: 6px 0;
+}
+.cl-tools {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 6px 0 10px;
+}
+.cl-tools .sp {
+  flex: 1;
+}
+.cl-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+}
+.cl-check input,
+.cl-pick {
+  width: 22px;
+  height: 22px;
+  accent-color: #631654;
+}
+.cl-table {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.cl-table td {
+  vertical-align: middle;
+}
+.cl-c-sel {
+  width: 40px;
+}
+.cl-c-roll {
+  width: 70px;
+}
+.cl-c-act {
+  text-align: right;
+  white-space: nowrap;
+}
+.cl-table tr.editing input {
+  width: 100%;
+  min-height: 40px;
+  box-sizing: border-box;
+}
+.cl-letter {
+  color: #6e6170;
+  font-size: 12px;
+  background: #f7f1f5;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+.cl-dialog {
+  border: 0;
+  border-radius: 18px;
+  padding: 22px 24px;
+  width: min(640px, 94vw);
+  box-shadow: 0 20px 60px rgba(61, 14, 55, 0.25);
+}
+.cl-dialog::backdrop {
+  background: rgba(61, 14, 55, 0.35);
+}
+.cl-dialog h2 {
+  margin: 0;
+  font: 700 24px var(--head, Cambria, serif);
+  color: var(--plum, #631654);
+}
+.cl-status {
+  border: 0;
+  padding: 0;
+  margin: 14px 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cl-status legend {
+  font-weight: 600;
+  color: #6e6170;
+  margin-bottom: 6px;
+}
+.cl-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #eadbd0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.cl-radio input {
+  width: 22px;
+  height: 22px;
+}
+.cl-radio:has(input:checked) {
+  border-color: #631654;
+  background: #f7f1f5;
+}
+.no-parent .cl-parent {
+  display: none;
+}
+.cl-note {
+  margin-top: 10px;
+}
+.cl-hist-title {
+  margin: 18px 0 6px;
+  font-size: 16px;
+}
+.cl-hist {
+  margin: 0;
+  padding-left: 20px;
+  color: #444;
+  font-size: 14px;
+  max-height: 160px;
+  overflow: auto;
+}
+.cl-print {
+  display: none;
+}
+@media (max-width: 860px) {
+  .cl-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* parent letters: A4, one per page */
+@media print {
+  body.cl-printing > *:not(#clPrint) {
+    display: none !important;
+  }
+  body.cl-printing #clPrint {
+    display: block;
+  }
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+}
+.cl-letter-page {
+  font: 12pt/1.45 var(--body, Calibri, Carlito, sans-serif);
+  color: #111;
+  break-after: page;
+}
+.cl-letter-page header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #631654;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  font-size: 14pt;
+}
+.cl-letter-page header span {
+  color: #631654;
+  font-size: 11pt;
+}
+.cl-letter-page h3 {
+  margin: 10px 0 2px;
+  font-size: 12pt;
+}
+.cl-letter-page ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.cl-letter-code {
+  margin: 14px 0;
+  padding: 10px 14px;
+  border: 1.5px dashed #631654;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.cl-letter-code strong {
+  font:
+    700 20pt ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.1em;
+}
+.cl-letter-code small {
+  font-size: 10pt;
+}
+.cl-letter-form {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1.5px dashed #888;
+}
+.cl-letter-form p {
+  margin: 6px 0;
+}
+.cl-lines {
+  display: flex;
+  gap: 24px;
+}
+.cl-lines span {
+  flex: 1;
+  border-bottom: 1px solid #555;
+  padding-top: 18px;
+  font-size: 10pt;
+  color: #555;
+}
+.cl-letter-child {
+  font-size: 10pt;
+  color: #555;
+}
+.cl-letter-page footer {
+  margin-top: 14px;
+  font-size: 9pt;
+  color: #666;
+}
