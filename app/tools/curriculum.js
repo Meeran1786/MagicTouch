@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Teacher Copilot curriculum packs (public/curriculum/<board>/<level>-<subject>.json).
+// MagicTeacher curriculum packs (public/curriculum/<board>/<level>-<subject>.json).
 //
 //   node tools/curriculum.js           checks every pack and writes public/curriculum/index.json
 //   node tools/curriculum.js --check   checks every pack and that index.json is up to date (npm run check)

@@ -1,4 +1,4 @@
-// MagicTouch Teacher Copilot, Phase 1: pick a class, subject, chapter and topic and read a ready
+// MagicTouch MagicTeacher, Phase 1: pick a class, subject, chapter and topic and read a ready
 // 5E period plan written by the MagicTouch team. Each phase that names a wall activity has an
 // "Open on the wall" button that sends it to the classroom wall signed in with the same login
 // (the phone remote's own POST /api/state). Plans come from public/curriculum/ (tools/curriculum.js).
@@ -9,7 +9,7 @@ import { PHASES, BOARDS, planActivities } from "/shared/curriculum-schema.js";
 
 const TOKEN_KEY = "wallAuthToken",
   USERNAME_KEY = "wallAuthUsername",
-  PICK_KEY = "mtCopilotPick";
+  PICK_KEY = "mtTeacherPick";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s ?? "").replace(

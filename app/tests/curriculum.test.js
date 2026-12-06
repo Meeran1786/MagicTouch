@@ -1,4 +1,4 @@
-// Teacher Copilot curriculum packs (shared/curriculum-schema.js, tools/curriculum.js): the schema
+// MagicTeacher curriculum packs (shared/curriculum-schema.js, tools/curriculum.js): the schema
 // catches broken plans, every shipped pack passes, and every wall link names a real activity.
 import { test } from "node:test";
 import assert from "node:assert/strict";

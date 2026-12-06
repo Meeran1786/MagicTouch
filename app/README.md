@@ -14,7 +14,7 @@ activity, early-years ones included, is JSON data on the shared templates in `pu
 | Offline server, logins, licence, usage counts          | `server/` (file store in `data/store.json`)                  |
 | Wall launcher, phone remote, team play                 | `public/index.html`, `public/launcher.js`, `public/teams.js` |
 | School view                                            | `public/school/`                                             |
-| Teacher Copilot (5E period plans, open on the wall)    | `public/teacher/`, plans in `public/curriculum/`             |
+| MagicTeacher (5E period plans, open on the wall)       | `public/teacher/`, plans in `public/curriculum/`             |
 | IR pen and hand input, 9-dot calibration               | `public/shared/input/`, `public/calibrate/`                  |
 | The engine and its templates                           | `public/engine/` (`/engine/?a=<id>` runs one activity)       |
 | Activities (150: Nursery to Intermediate)              | `public/activities/<id>/activity.json` plus media            |
@@ -42,7 +42,7 @@ HOD or in-charge (or they share one), names them, resets passwords and turns log
 Time counts while an activity is on a wall, up to one hour per opening, and stops when the wall
 goes off. Days follow India time (`MT_TZ` changes it).
 
-**Teacher Copilot** (`/teacher/`, or _Teacher Copilot_ on the phone remote): the teacher signs in with the
+**MagicTeacher** (`/teacher/`, or _MagicTeacher_ on the phone remote): the teacher signs in with the
 classroom wall's login, picks class, subject, chapter and topic, and reads a 5E period plan (Engage, Explore,
 Explain, Elaborate, Evaluate) with outcomes, key words, steps, questions to ask and homework with answers. Each
 phase that names a wall activity has _Open on the wall_. Plans are our own writing, one JSON pack per board, class

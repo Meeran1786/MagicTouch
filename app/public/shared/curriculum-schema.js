@@ -1,4 +1,4 @@
-// MagicTouch Teacher Copilot: the curriculum pack schema and its checks. Pure functions, no DOM.
+// MagicTouch MagicTeacher: the curriculum pack schema and its checks. Pure functions, no DOM.
 // Used by the teacher page (public/teacher/), tools/curriculum.js and tests/curriculum.test.js.
 //
 // A pack is one board + class + subject: public/curriculum/<board>/<level>-<subject>.json
