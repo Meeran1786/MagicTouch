@@ -73,3 +73,40 @@ test("the school logo: set by a school login, read without one, sent to the clou
   assert.equal(cloud.setSlug(id, "model-school"), "https://model-school.magictouch.maqsusi.education");
   assert.equal(cloud.schoolOfHost("ms.magictouch.maqsusi.education"), null);
 });
+
+test("on-demand certificates: only the main address and known schools", async () => {
+  const { createCloudServer } = await import("../server/cloud-index.js");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mt-tls-"));
+  const cloud = createCloud({ dir, domain: "magictouch.maqsusi.education", log: {} });
+  cloud.addSchool("Model School", "ms");
+  const srv = createCloudServer({ cloud }).listen(0, "127.0.0.1");
+  await new Promise((r) => srv.once("listening", r));
+  const base = `http://127.0.0.1:${srv.address().port}/tls-check?domain=`;
+  const code = async (d) => (await fetch(base + d)).status;
+  assert.equal(await code("magictouch.maqsusi.education"), 200);
+  assert.equal(await code("ms.magictouch.maqsusi.education"), 200);
+  assert.equal(await code("xx.magictouch.maqsusi.education"), 404);
+  assert.equal(await code("evil.example.com"), 404);
+  // a school's own address serves its pages and API (fetch cannot set Host, so plain http)
+  const http = await import("node:http");
+  const status = await new Promise((resolve) =>
+    http
+      .get(
+        {
+          host: "127.0.0.1",
+          port: srv.address().port,
+          path: "/api/branding",
+          headers: { host: "ms.magictouch.maqsusi.education" },
+          agent: false,
+        },
+        (res) => {
+          res.resume();
+          resolve(res.statusCode);
+        },
+      )
+      .end(),
+  );
+  assert.equal(status, 200);
+  srv.closeAllConnections();
+  srv.close();
+});
