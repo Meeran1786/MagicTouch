@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MagicTouch · First-day setup guide</title>
+    <!-- One self-contained file: it is also copied next to the installer as "First-day guide.html",
+         so it must open with no server and no internet. Print it from the browser (Ctrl+P). -->
+    <style>
+      :root {
+        --plum: #631654;
+        --plum-dark: #3d0e37;
+        --tint: #f7f1f5;
+        --line: #e7dbe3;
+        --ink: #242430;
+        --mute: #5d5464;
+        --magenta: #cc3054;
+        --amber: #f3a328;
+        --green: #2fa86a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--tint);
+        color: var(--ink);
+        font:
+          18px/1.55 Calibri,
+          Carlito,
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        background: var(--plum-dark);
+        color: #fff;
+        padding: 36px 6vw 30px;
+      }
+      header h1 {
+        margin: 0;
+        font:
+          700 40px/1.1 Cambria,
+          Caladea,
+          Georgia,
+          serif;
+      }
+      header p {
+        margin: 8px 0 0;
+        font-size: 20px;
+        opacity: 0.9;
+      }
+      main {
+        width: min(960px, 92vw);
+        margin: 28px auto 60px;
+      }
+      section {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px 30px 18px;
+        margin-bottom: 18px;
+        box-shadow: 0 10px 30px rgba(61, 14, 55, 0.06);
+        break-inside: avoid;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font:
+          700 26px/1.2 Cambria,
+          Caladea,
+          Georgia,
+          serif;
+        color: var(--plum-dark);
+      }
+      h2 .n {
+        display: inline-grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        margin-right: 10px;
+        border-radius: 50%;
+        background: var(--plum);
+        color: #fff;
+        font-size: 20px;
+        vertical-align: 2px;
+      }
+      h3 {
+        margin: 16px 0 4px;
+        font-size: 20px;
+        color: var(--plum);
+      }
+      ol,
+      ul {
+        padding-left: 26px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      b {
+        color: var(--plum-dark);
+      }
+      code,
+      kbd {
+        font:
+          700 17px Consolas,
+          "Courier New",
+          monospace;
+        background: var(--tint);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 1px 6px;
+        word-break: break-all;
+      }
+      .tip,
+      .warn {
+        border-left: 6px solid var(--green);
+        background: #e3f4ea;
+        border-radius: 10px;
+        padding: 10px 16px;
+        margin: 12px 0;
+      }
+      .warn {
+        border-color: var(--amber);
+        background: #fff5e0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0 6px;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--tint);
+        color: var(--plum-dark);
+      }
+      .toc {
+        columns: 2;
+        margin: 0;
+      }
+      footer {
+        text-align: center;
+        color: var(--mute);
+        font-size: 15px;
+      }
+      @media print {
+        body {
+          background: #fff;
+          font-size: 13pt;
+        }
+        header {
+          color: var(--plum-dark);
+          background: #fff;
+          border-bottom: 3px solid var(--plum);
+        }
+        section {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>MagicTouch wall: first-day setup</h1>
+      <p>For the school's IT person or office staff. About 45 minutes for the first wall, 15 for each one after.</p>
+    </header>
+    <main>
+      <section>
+        <h2>What's in this guide</h2>
+        <ol class="toc">
+          <li><a href="#need">What you need</a></li>
+          <li><a href="#install">Install MagicTouch</a></li>
+          <li><a href="#projector">Projector picture</a></li>
+          <li><a href="#pen">IR camera and pen</a></li>
+          <li><a href="#sound">Speakers</a></li>
+          <li><a href="#logins">Logins for the school and classrooms</a></li>
+          <li><a href="#logo">The school logo</a></li>
+          <li><a href="#phone">Phone remote</a></li>
+          <li><a href="#licence">The licence</a></li>
+          <li><a href="#online">Online features (optional)</a></li>
+          <li><a href="#ai">AI question writer (optional)</a></li>
+          <li><a href="#daily">Every day</a></li>
+          <li><a href="#backup">Backups and upgrades</a></li>
+          <li><a href="#help">If something goes wrong</a></li>
+        </ol>
+      </section>
+
+      <section id="need">
+        <h2><span class="n">1</span>What you need</h2>
+        <ul>
+          <li>
+            The classroom PC that drives the projector: <b>Windows 10 or 11, 64-bit</b>, 8 GB of memory, and
+            <b>5 GB</b> of free space on drive C. A school laptop or mini PC is fine.
+          </li>
+          <li>The <b>MagicTouch USB stick</b> (or the downloaded MagicTouch-Setup folder).</li>
+          <li>
+            The school's <b>licence file</b>, <code>licence.json</code>. It is usually already on the stick, next to
+            <b>Install MagicTouch</b>. Without it the wall runs as a demo.
+          </li>
+          <li>
+            The <b>projector</b>, the <b>IR camera</b> (USB) with its stand, the <b>IR pen</b> (charged), and speakers.
+          </li>
+          <li>
+            The PC's <b>administrator password</b>. Windows asks for it once while installing. No internet is needed.
+          </li>
+        </ul>
+      </section>
+
+      <section id="install">
+        <h2><span class="n">2</span>Install MagicTouch</h2>
+        <ol>
+          <li>Plug in the USB stick and open it in File Explorer.</li>
+          <li>
+            Double-click <b>Install MagicTouch</b>. When Windows asks "Do you want to allow this app to make changes?",
+            choose <b>Yes</b>.
+          </li>
+          <li>
+            A blue window shows each step. Copying takes a few minutes. Do not take the stick out until it says
+            <b>MagicTouch wall is installed</b>.
+          </li>
+          <li>The <b>Wall check</b> page opens. Keep it open: the next sections go through its list.</li>
+        </ol>
+        <div class="tip">
+          The installer puts the program in <code>C:\Program Files\MagicTouch</code> and the school's own things
+          (logins, class lists, licence, logo) in <code>C:\ProgramData\MagicTouch\data</code>. It adds a
+          <b>MagicTouch Wall</b> icon on the desktop and a MagicTouch folder in the Start menu, starts the wall when
+          Windows starts, lets phones on the school Wi-Fi reach it, and stops the screen from going to sleep while the
+          PC is plugged in.
+        </div>
+        <div class="warn">
+          If Windows shows "Windows protected your PC", choose <b>More info</b>, then <b>Run anyway</b>. This appears
+          because the installer came from a USB stick.
+        </div>
+      </section>
+
+      <section id="projector">
+        <h2><span class="n">3</span>Projector picture</h2>
+        <ol>
+          <li>
+            Connect the projector and switch it on. Press <kbd>Windows</kbd> + <kbd>P</kbd> and choose <b>Duplicate</b>.
+          </li>
+          <li>
+            In <b>Settings → System → Display</b>, set the resolution to <b>1920 × 1080</b> (or <b>1366 × 768</b> on an
+            older projector) and Scale to <b>100%</b>.
+          </li>
+          <li>
+            Square the picture with the projector's own keystone and zoom buttons, so it fills the wall without bending.
+          </li>
+          <li>
+            The Wall check shows <b>Projector picture</b> in green when the picture is wide (16:9) and large enough.
+          </li>
+        </ol>
+      </section>
+
+      <section id="pen">
+        <h2><span class="n">4</span>IR camera and pen</h2>
+        <ol>
+          <li>Plug the IR camera into a USB port on the PC itself (not a hub), on a stand facing the wall.</li>
+          <li>Press <b>Find cameras</b> on the Wall check and choose <b>Allow</b>. It shows each camera it finds.</li>
+          <li>
+            Press <b>Calibrate</b>. Nine dots appear one by one. Touch the pen tip to the middle of each dot and hold it
+            still for 2 seconds.
+          </li>
+          <li>Open the wall and tap a few cards with the pen to check that the tap lands where the pen is.</li>
+        </ol>
+        <h3>Tuning keys on the wall (keyboard)</h3>
+        <table>
+          <tr>
+            <th>Keys</th>
+            <th>What they do</th>
+          </tr>
+          <tr>
+            <td><kbd>Shift</kbd> + <kbd>D</kbd></td>
+            <td>Shows what the camera sees, with the pen dot</td>
+          </tr>
+          <tr>
+            <td><kbd>Shift</kbd> + <kbd>C</kbd></td>
+            <td>Tries the next camera, if the wrong one was picked</td>
+          </tr>
+          <tr>
+            <td><kbd>Shift</kbd> + <kbd>↓</kbd> / <kbd>↑</kbd></td>
+            <td>
+              Makes the camera more / less sensitive (lower it if the pen is not seen, raise it if lamps or windows are
+              picked up)
+            </td>
+          </tr>
+          <tr>
+            <td><kbd>R</kbd></td>
+            <td>Starts the calibration again</td>
+          </tr>
+        </table>
+        <div class="tip">
+          Calibrate again whenever the projector or the camera is moved. No IR pen? In the wall's ⚙ Settings choose
+          <b>Mouse or touch screen</b> (for an interactive panel or a laptop).
+        </div>
+      </section>
+
+      <section id="sound">
+        <h2><span class="n">5</span>Speakers</h2>
+        <p>
+          On the Wall check press <b>Play</b>. The room should hear a chime and then a voice say "Well done!". If not,
+          check the speaker cable and power, the Windows volume (bottom right of the taskbar) and that the right speaker
+          is chosen there. The wall's own speaker button turns all MagicTouch sound on or off.
+        </p>
+      </section>
+
+      <section id="logins">
+        <h2><span class="n">6</span>Logins for the school and classrooms</h2>
+        <ol>
+          <li>
+            Press <b>Open the wall</b>. The first time, it asks you to <b>set up the school's first login</b>, for
+            example <code>office</code>, with a password of 8 or more letters. Write the password down and keep it with
+            the principal. This login opens the <b>School view</b>.
+          </li>
+          <li>
+            Open the <b>School view</b> (Start menu → MagicTouch → School view, or on any laptop or phone, see section
+            8). Under <b>Logins</b>, add one login for each classroom wall, such as <code>room-6a</code>, and School
+            view logins for HODs or floor in-charges.
+          </li>
+          <li>On each classroom PC, sign the wall in with that room's login. It stays signed in for 30 days of use.</li>
+          <li>
+            Teachers use the classroom's login for <b>MagicTeacher</b> (lesson plans and the paper maker) on their phone
+            or laptop.
+          </li>
+          <li>
+            For student practice and the parent page, add classes and students under <b>Classes and students</b> in the
+            School view.
+          </li>
+        </ol>
+        <div class="tip">A one-room school needs only the first login: it also works as a wall.</div>
+      </section>
+
+      <section id="logo">
+        <h2><span class="n">7</span>The school logo</h2>
+        <p>
+          In the <b>School view</b>, open the school's settings and add the logo (a PNG or JPG, square works best). It
+          then shows on the login pages, MagicTutor and the parent page. The logo is kept in the school's data folder,
+          so upgrades keep it.
+        </p>
+      </section>
+
+      <section id="phone">
+        <h2><span class="n">8</span>Phone remote</h2>
+        <ol>
+          <li>Connect the PC and the teacher's phone to the <b>same Wi-Fi</b>.</li>
+          <li>
+            The Wall check shows the address under <b>Phone remote</b>, such as <code>http://192.168.1.20:8090/</code>.
+            Open it on the phone and sign in with the wall's login.
+          </li>
+          <li>
+            From the phone the teacher can open any activity on the wall, go back to the menu, lock the wall and start
+            the calibration.
+          </li>
+        </ol>
+        <div class="warn">
+          If the phone cannot open it: in Windows
+          <b>Settings → Network &amp; internet → Wi-Fi → (the school network)</b>, set <b>Network profile type</b> to
+          <b>Private</b>. Windows blocks phones on a network marked Public. On some guest Wi-Fi networks, phones cannot
+          reach each other at all; use the staff network.
+        </div>
+        <p>
+          Ask the school's network person to give the wall PC a fixed address (a "DHCP reservation"), so the address on
+          the phones never changes.
+        </p>
+      </section>
+
+      <section id="licence">
+        <h2><span class="n">9</span>The licence</h2>
+        <p>
+          The licence names the school, the classes it bought and the end date. The wall shows only those classes. To
+          add or renew it, copy the new <code>licence.json</code> into
+          <code>C:\ProgramData\MagicTouch\data</code> (replace the old one). It works at once; no restart needed. Or put
+          it next to <b>Install MagicTouch</b> on the stick and run the installer again. The Wall check warns 30 days
+          before the licence ends.
+        </p>
+      </section>
+
+      <section id="online">
+        <h2><span class="n">10</span>Online features (optional)</h2>
+        <p>
+          MagicTouch always works in school without the internet. Turn online features on only if students should
+          practise at home and parents should open their page from anywhere. In the <b>School view → Online</b>, enter
+          the cloud address, school id and school key that MagicTouch sends you, then press
+          <b>Turn online features on</b>. When the PC has internet, class lists, homework, marks and practice of
+          students whose parents agreed are kept in step every 2 minutes. Wall logins, papers and usage reports stay on
+          the PC. Turn it off there at any time.
+        </p>
+      </section>
+
+      <section id="ai">
+        <h2><span class="n">11</span>AI question writer (optional, paid add-on)</h2>
+        <p>
+          Schools that bought the AI question writer get two things from MagicTouch: a licence that lists it, and a
+          small key file named <code>ai-writer.env</code>. Put both next to <b>Install MagicTouch</b> and run the
+          installer, or copy the key file into <code>C:\ProgramData\MagicTouch\data</code> and rename it to
+          <code>.env</code>. The writer needs the internet when a teacher uses it; everything else keeps working
+          offline. Keep the key file private: it is the school's paid access.
+        </p>
+      </section>
+
+      <section id="daily">
+        <h2><span class="n">12</span>Every day</h2>
+        <ul>
+          <li>Switch on the projector, then the PC. The wall opens full screen by itself after Windows starts.</li>
+          <li>
+            To close it, press <kbd>Alt</kbd> + <kbd>F4</kbd>. To open it again, double-click <b>MagicTouch Wall</b> on
+            the desktop.
+          </li>
+          <li>Switch the PC off normally at the end of the day. Nothing is lost.</li>
+        </ul>
+      </section>
+
+      <section id="backup">
+        <h2><span class="n">13</span>Backups and upgrades</h2>
+        <ul>
+          <li>
+            <b>Back up once a month</b> (and before an upgrade): copy the folder
+            <code>C:\ProgramData\MagicTouch\data</code>
+            to a USB stick. It holds the logins, class lists, marks, licence and logo.
+          </li>
+          <li>
+            <b>Upgrade:</b> run <b>Install MagicTouch</b> from the new stick. It replaces the program and keeps the
+            school's data.
+          </li>
+          <li>
+            <b>Move to a new PC:</b> install MagicTouch on it, then copy the backed-up <code>data</code> folder into
+            <code>C:\ProgramData\MagicTouch</code>.
+          </li>
+          <li>
+            <b>Remove:</b> Start menu → MagicTouch → Uninstall MagicTouch (or Windows Settings → Apps). The school's
+            data stays unless you delete it.
+          </li>
+        </ul>
+      </section>
+
+      <section id="help">
+        <h2><span class="n">14</span>If something goes wrong</h2>
+        <p>Open <b>Start menu → MagicTouch → Wall check</b> first. A red or yellow row says what to do.</p>
+        <table>
+          <tr>
+            <th>What you see</th>
+            <th>What to do</th>
+          </tr>
+          <tr>
+            <td>"This site can't be reached" or a blank page</td>
+            <td>Double-click <b>MagicTouch Wall</b> on the desktop. If it still does not open, restart the PC.</td>
+          </tr>
+          <tr>
+            <td>The pen does nothing</td>
+            <td>
+              Check the pen is charged and the camera is plugged in. Press <kbd>Shift</kbd> + <kbd>D</kbd> to see the
+              camera; press <kbd>Shift</kbd> + <kbd>C</kbd> if it shows the wrong camera.
+            </td>
+          </tr>
+          <tr>
+            <td>Taps land in the wrong place</td>
+            <td>Calibrate again (<kbd>R</kbd> on the wall). The projector or camera has moved.</td>
+          </tr>
+          <tr>
+            <td>Some classes are missing</td>
+            <td>The licence covers only the classes the school bought. Check the Wall check's licence row.</td>
+          </tr>
+          <tr>
+            <td>"Too many wrong tries"</td>
+            <td>Wait 15 minutes. A school login can reset any wall's password in School view → Logins.</td>
+          </tr>
+          <tr>
+            <td>The phone cannot open the wall</td>
+            <td>Same Wi-Fi? Network set to Private (section 8)? Has the PC's address changed? See the Wall check.</td>
+          </tr>
+        </table>
+        <p>
+          When you contact MagicTouch support, send the files in <code>C:\ProgramData\MagicTouch\logs</code>. They
+          contain no student information.
+        </p>
+      </section>
+      <footer>MagicTouch by Maqsusi EduTech · Works offline · Print this guide with Ctrl+P</footer>
+    </main>
+  </body>
+</html>

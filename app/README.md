@@ -20,6 +20,25 @@ activity, early-years ones included, is JSON data on the shared templates in `pu
 | Activities (150: Nursery to Intermediate)              | `public/activities/<id>/activity.json` plus media            |
 | Studio look: tokens, emoji, music, card art, catalogue | `public/shared/studio/`, `public/shared/catalog.js`          |
 
+## Install it at a school (Windows)
+
+Build the install package once, on any PC with internet, and copy the folder to a USB stick:
+
+```
+node tools/make-installer.js --download-node --licence <school>.json --out <usb stick>
+```
+
+On the school PC, double-click **Install MagicTouch** in that folder. It installs the wall to
+`C:\Program Files\MagicTouch` (Node.js included, no internet needed), keeps the school's data in
+`C:\ProgramData\MagicTouch\data` (logins, class lists, licence, logo, `.env` for the AI writer; upgrades never
+touch it), adds desktop and Start menu icons, starts the wall full screen when Windows starts, opens the firewall
+for the phone remote on private networks and keeps the screen awake. Then the **Wall check** page
+(`/setup-check/`) opens: server, licence, first login, projector, browser, speakers, IR camera, calibration and
+the phone address, each green, yellow or red. The staff guide is `/setup-guide/` (also in the package as
+_First-day guide.html_). Running a newer package upgrades in place; Start menu → MagicTouch → Uninstall removes
+the program and keeps the data. The scripts are in `install/windows/`; `.github/workflows/windows-install.yml`
+installs, starts, upgrades and uninstalls on a real Windows machine.
+
 ## Run it on the classroom PC
 
 Needs [Node.js](https://nodejs.org/) 18 or newer and Chrome or Edge. Nothing else, and no internet.
@@ -48,6 +67,16 @@ Explain, Elaborate, Evaluate) with outcomes, key words, steps, questions to ask 
 phase that names a wall activity has _Open on the wall_. Plans are our own writing, one JSON pack per board, class
 and subject in `public/curriculum/<board>/<level>-<subject>.json`; `node tools/curriculum.js` checks them and
 writes `public/curriculum/index.json`.
+
+**Write with AI** (an add-on for schools whose wall server is online, `server/ai-writer.js`): on _Our own
+questions_ (`/teacher/questions.html`) a teacher picks a question type, how many (up to 10), a level, a skill and an
+optional focus, and Claude drafts new questions for the chapter from its syllabus in the bank's shape. Drafts are
+checked by the same rules as a teacher's own question; the teacher keeps, changes or drops each one, and kept ones
+become _Our own questions_. It is on only when the server has `ANTHROPIC_API_KEY` (in the git-ignored `app/.env`,
+see `.env.example`) **and** the licence has `"addons": ["ai-writer"]` (the demo licence has it); otherwise the page
+hides it and works as before. Only the chapter's syllabus words and the focus are sent, never student data. Limits:
+`MT_AI_PER_DAY` per login (40), `MT_AI_PER_MONTH` per server (1,500), counted in `data/ai-usage.json`; the model is
+`MT_AI_MODEL` (default `claude-opus-5-5`). Run `npm install` so the Anthropic SDK is there.
 
 _Show this lesson on the wall_ opens the lesson screen (`public/teacher/wall.html`, wall app id
 `lesson:<board>.<pack>.<chapter>.<period>[.<phase>]`): the current phase, step and questions in projector-size

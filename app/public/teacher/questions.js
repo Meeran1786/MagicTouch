@@ -125,6 +125,7 @@ async function start() {
   );
   $("oqBody").classList.remove("hidden");
   await drawPickers();
+  aiStart();
 }
 
 async function drawPickers() {
@@ -151,6 +152,7 @@ async function drawPickers() {
   $("oqObjective").innerHTML = objs.map((o) => `<option value="${o.key}">${esc(o.label)}</option>`).join("");
   if (objs.some((o) => o.key === keepObj)) $("oqObjective").value = keepObj;
   localStorage.setItem(PREF_KEY, JSON.stringify(st));
+  aiPickers();
   try {
     own = (await api(`/api/my-questions?pack=${encodeURIComponent(packKey(m))}`)).chapters || {};
   } catch (e) {
@@ -161,32 +163,37 @@ async function drawPickers() {
   drawList();
 }
 
+// A question's tags and text, as the list and the AI drafts show it.
+function qCard(q) {
+  const objs = Object.fromEntries(objectivesOf(st.board).map((o) => [o.key, o.label]));
+  const tags = `<div class="oq-tags"><span class="oq-tag">${esc(QTYPE[q.type].label)}</span><span class="oq-tag ${
+    q.level
+  }">${levelName(q.level)}</span><span class="oq-tag">${esc(objs[q.objective] || q.objective)}</span></div>`;
+  let body;
+  if (q.type === "match")
+    body = `<p class="oq-q">${esc(q.left)}</p><p class="oq-ans"><b>Match:</b> ${esc(q.right)}</p>`;
+  else if (q.type === "case")
+    body = `<p class="oq-case">${esc(q.q)}</p><ol class="oq-opts" type="i">${q.parts
+      .map((p) => `<li>${esc(p.q)}<br /><span class="right">${esc(p.answer)}</span></li>`)
+      .join("")}</ol>`;
+  else if (q.type === "mcq")
+    body = `<p class="oq-q">${esc(q.q)}</p><ol class="oq-opts" type="a">${q.options
+      .map((o, i) => `<li${i === q.answer ? ' class="right"' : ""}>${esc(o)}${i === q.answer ? " ✓" : ""}</li>`)
+      .join("")}</ol>`;
+  else body = `<p class="oq-q">${esc(q.q)}</p><p class="oq-ans"><b>Answer:</b> ${esc(q.answer)}</p>`;
+  return tags + body;
+}
+
 function drawList() {
   const list = own[st.chapter] || [];
   const total = Object.values(own).reduce((n, l) => n + l.length, 0);
   $("oqCount").textContent =
     `${list.length} of your own question${list.length === 1 ? "" : "s"} in this chapter` +
     (total > list.length ? `, ${total} in this subject.` : ".");
-  const objs = Object.fromEntries(objectivesOf(st.board).map((o) => [o.key, o.label]));
   $("oqList").innerHTML = list.length
     ? list
         .map((q) => {
-          const tags = `<div class="oq-tags"><span class="oq-tag">${esc(QTYPE[q.type].label)}</span><span class="oq-tag ${
-            q.level
-          }">${levelName(q.level)}</span><span class="oq-tag">${esc(objs[q.objective] || q.objective)}</span></div>`;
-          let body;
-          if (q.type === "match")
-            body = `<p class="oq-q">${esc(q.left)}</p><p class="oq-ans"><b>Match:</b> ${esc(q.right)}</p>`;
-          else if (q.type === "case")
-            body = `<p class="oq-case">${esc(q.q)}</p><ol class="oq-opts" type="i">${q.parts
-              .map((p) => `<li>${esc(p.q)}<br /><span class="right">${esc(p.answer)}</span></li>`)
-              .join("")}</ol>`;
-          else if (q.type === "mcq")
-            body = `<p class="oq-q">${esc(q.q)}</p><ol class="oq-opts" type="a">${q.options
-              .map((o, i) => `<li${i === q.answer ? ' class="right"' : ""}>${esc(o)}${i === q.answer ? " ✓" : ""}</li>`)
-              .join("")}</ol>`;
-          else body = `<p class="oq-q">${esc(q.q)}</p><p class="oq-ans"><b>Answer:</b> ${esc(q.answer)}</p>`;
-          return `<li class="oq-item${editing === q.id ? " editing" : ""}">${tags}${body}<div class="pp-card-actions">
+          return `<li class="oq-item${editing === q.id ? " editing" : ""}">${qCard(q)}<div class="pp-card-actions">
             <button type="button" class="btn btn-line" data-edit="${esc(q.id)}">Edit</button>
             <button type="button" class="link-btn pp-del" data-del="${esc(q.id)}">Delete</button></div></li>`;
         })
@@ -302,6 +309,37 @@ $("oqCancel").addEventListener("click", () => {
   say("");
 });
 $("oqType").addEventListener("change", showType);
+// Fills the form with a question: one of the teacher's own (id: edited in place) or an AI draft (a new one).
+function loadForm(q, id = null) {
+  resetForm();
+  editing = id;
+  $("oqType").value = q.type;
+  $("oqObjective").value = q.objective;
+  $("oqLevelQ").value = q.level;
+  if (q.type === "match") {
+    $("oqLeft").value = q.left;
+    $("oqRight").value = q.right;
+  } else {
+    $("oqQ").value = q.q;
+    if (q.type === "case")
+      q.parts.slice(0, ROMAN_PARTS.length).forEach((p, i) => {
+        $("oqPartQ" + i).value = p.q;
+        $("oqPartA" + i).value = p.answer;
+      });
+    else if (q.type === "mcq") {
+      q.options.forEach((o, i) => ($("oqOpt" + i).value = o));
+      document.querySelector(`input[name="oqRight"][value="${q.answer}"]`).checked = true;
+    } else $("oqAnswer").value = q.answer;
+  }
+  $("oqFormTitle").textContent = id ? "Edit your question" : "Check the AI draft, then save it";
+  $("oqSave").textContent = id ? "Save changes" : "Save question";
+  $("oqCancel").classList.remove("hidden");
+  showType();
+  drawList();
+  say("");
+  $("oqForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 $("oqList").addEventListener("click", async (e) => {
   const ed = e.target.closest("[data-edit]");
   const del = e.target.closest("[data-del]");
@@ -309,33 +347,7 @@ $("oqList").addEventListener("click", async (e) => {
   if (ed) {
     const q = list.find((x) => x.id === ed.dataset.edit);
     if (!q) return;
-    resetForm();
-    editing = q.id;
-    $("oqType").value = q.type;
-    $("oqObjective").value = q.objective;
-    $("oqLevelQ").value = q.level;
-    if (q.type === "match") {
-      $("oqLeft").value = q.left;
-      $("oqRight").value = q.right;
-    } else {
-      $("oqQ").value = q.q;
-      if (q.type === "case")
-        q.parts.forEach((p, i) => {
-          $("oqPartQ" + i).value = p.q;
-          $("oqPartA" + i).value = p.answer;
-        });
-      else if (q.type === "mcq") {
-        q.options.forEach((o, i) => ($("oqOpt" + i).value = o));
-        document.querySelector(`input[name="oqRight"][value="${q.answer}"]`).checked = true;
-      } else $("oqAnswer").value = q.answer;
-    }
-    $("oqFormTitle").textContent = "Edit your question";
-    $("oqSave").textContent = "Save changes";
-    $("oqCancel").classList.remove("hidden");
-    showType();
-    drawList();
-    say("");
-    $("oqForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    loadForm(q, q.id);
   }
   if (del) {
     const id = del.dataset.del;
@@ -371,5 +383,152 @@ for (const [id, key] of [
     say("");
     drawPickers();
   });
+
+// ---- Write with AI (a paid add-on: shown only when the wall server has it, server/ai-writer.js) ----
+let ai = null; // { limits, left } once the server says the writer is available
+let drafts = []; // AI drafts not yet kept or dropped, for the chapter in draftsFor
+let draftsFor = "";
+
+async function aiStart() {
+  try {
+    const s = await api("/api/ai/status");
+    if (!s.available) return;
+    ai = s;
+  } catch {
+    return; // an older server, or no network: the page works as before
+  }
+  $("oqAiType").innerHTML = QTYPES.map((t) => `<option value="${t.key}">${esc(t.label)}</option>`).join("");
+  $("oqAiCount").innerHTML = [1, 3, 5, 8, 10]
+    .filter((n) => n <= ai.limits.maxCount)
+    .map((n) => `<option value="${n}"${n === 5 ? " selected" : ""}>${n}</option>`)
+    .join("");
+  $("oqAiLevel").innerHTML = ["mix", ...LEVELS]
+    .map((l) => `<option value="${l}">${l === "mix" ? "A mix" : levelName(l)}</option>`)
+    .join("");
+  aiPickers();
+  aiLeft();
+  $("oqAi").classList.remove("hidden");
+}
+
+function aiPickers() {
+  if (!ai) return;
+  const keep = $("oqAiObjective").value;
+  const objs = objectivesOf(st.board);
+  $("oqAiObjective").innerHTML = [`<option value="mix">A mix</option>`]
+    .concat(objs.map((o) => `<option value="${o.key}">${esc(o.label)}</option>`))
+    .join("");
+  if (objs.some((o) => o.key === keep)) $("oqAiObjective").value = keep;
+  const key = `${st.board}|${st.level}|${st.subject}|${st.chapter}`;
+  if (draftsFor !== key) {
+    drafts = [];
+    draftsFor = key;
+    drawDrafts();
+  }
+}
+
+function aiLeft() {
+  $("oqAiGo").disabled = !ai || ai.left <= 0;
+  if (ai && ai.left <= 0) aiSay("No AI drafts are left for today.", true);
+}
+
+function aiSay(text, bad = false) {
+  $("oqAiMsg").textContent = text;
+  $("oqAiMsg").classList.toggle("bad", bad);
+}
+
+function drawDrafts() {
+  $("oqAiList").innerHTML = drafts
+    .map(
+      (q, i) => `<li class="oq-item oq-draft">${qCard(q)}<div class="pp-card-actions">
+        <button type="button" class="btn btn-primary" data-keep="${i}">Keep</button>
+        <button type="button" class="btn btn-line" data-change="${i}">Change first</button>
+        <button type="button" class="link-btn pp-del" data-drop="${i}">Drop</button></div></li>`,
+    )
+    .join("");
+  $("oqAiKeepAll").classList.toggle("hidden", drafts.length < 2);
+}
+
+async function keepDraft(q) {
+  const saved = (await api("/api/my-questions", { pack: packKey(meta()), chapter: st.chapter, question: q })).question;
+  (own[st.chapter] = own[st.chapter] || []).push(saved);
+}
+
+$("oqAiGo").addEventListener("click", async () => {
+  const m = meta();
+  if (!m || !st.chapter) return;
+  const btn = $("oqAiGo");
+  btn.disabled = true;
+  btn.textContent = "Writing…";
+  aiSay("The AI writer is drafting questions. This takes up to a minute.");
+  try {
+    const r = await api("/api/ai/write-questions", {
+      pack: packKey(m),
+      chapter: st.chapter,
+      type: $("oqAiType").value,
+      count: Number($("oqAiCount").value),
+      level: $("oqAiLevel").value,
+      objective: $("oqAiObjective").value,
+      focus: $("oqAiFocus").value.trim(),
+    });
+    ai.left = Math.max(0, ai.left - 1);
+    drafts = [...r.questions, ...drafts];
+    drawDrafts();
+    aiSay(
+      r.questions.length
+        ? `${r.questions.length} draft${r.questions.length === 1 ? "" : "s"} below. Check each one before you keep it.`
+        : "No usable drafts came back. Try again or change the focus.",
+      !r.questions.length,
+    );
+  } catch (e) {
+    aiSay(e.message, true);
+  } finally {
+    btn.textContent = "Write drafts";
+    aiLeft();
+    if (ai && ai.left > 0) btn.disabled = false;
+  }
+});
+
+$("oqAiList").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-keep],[data-change],[data-drop]");
+  if (!b) return;
+  const i = Number(b.dataset.keep ?? b.dataset.change ?? b.dataset.drop);
+  const q = drafts[i];
+  if (!q) return;
+  if (b.dataset.keep != null) {
+    try {
+      await keepDraft(q);
+      drafts.splice(i, 1);
+      aiSay("Kept. It is now one of your own questions.");
+      drawList();
+    } catch (err) {
+      return aiSay(err.message, true);
+    }
+  } else if (b.dataset.change != null) {
+    drafts.splice(i, 1);
+    loadForm(q);
+    say("Change what you like, then save it.");
+  } else {
+    drafts.splice(i, 1);
+    aiSay("Draft dropped.");
+  }
+  drawDrafts();
+});
+
+$("oqAiKeepAll").addEventListener("click", async () => {
+  let kept = 0;
+  while (drafts.length) {
+    try {
+      await keepDraft(drafts[0]);
+      drafts.shift();
+      kept++;
+    } catch (err) {
+      aiSay(err.message, true);
+      break;
+    }
+  }
+  if (!drafts.length) aiSay(`Kept ${kept} draft${kept === 1 ? "" : "s"} as your own questions.`);
+  drawDrafts();
+  drawList();
+});
 
 start();

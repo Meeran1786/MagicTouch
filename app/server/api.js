@@ -19,6 +19,7 @@ import { rosterRoutes } from "./roster-api.js";
 import { studentRoutes } from "./student-api.js";
 import { parentRoutes } from "./parent-api.js";
 import { onlineRoutes } from "./sync.js";
+import { aiRoutes } from "./ai-writer.js";
 
 export const LIMITS = {
   passwordMin: 8,
@@ -155,6 +156,8 @@ export function createApi({
   log = console,
   practiceWhere = "app", // "home" on the MagicTouch cloud copy
   sync = null, // the cloud sync of this school server (server/sync.js), when there is one
+  ai = null, // the AI question writer (server/ai-writer.js), when this server has one
+  about = null, // the classroom server only: { version, lan(), port, httpsPort } for GET /api/health
 } = {}) {
   const lastSeen = new Map(); // wall id -> last time that wall polled (memory only, never written)
   const loginFails = createLimiter(LIMITS.loginFailsPerWindow, LIMITS.loginWindowMs, now);
@@ -232,6 +235,33 @@ export function createApi({
   });
 
   const routes = {
+    // Is the wall up? Used by the Windows start script (it waits for this before opening the
+    // browser) and by the first-day check page (/setup-check/). Needs no login. On the classroom
+    // server it also says what the installer and the staff need on day one: the licence, whether the
+    // school's first login is made yet, and the address phones use. The cloud copy says only "ok".
+    "GET /api/health": async () => {
+      if (!about) return ok({ ok: true });
+      const l = typeof licence === "function" ? await licence() : licence;
+      const until = l.validUntil ? Date.parse(l.validUntil + "T23:59:59+05:30") : NaN;
+      const daysLeft = Number.isFinite(until) ? Math.ceil((until - now()) / DAY) : null;
+      return ok({
+        ok: true,
+        version: about.version || "",
+        firstLogin: (await store.countUsers()) === 0,
+        licence: {
+          school: l.school || "",
+          demo: !!l.demo,
+          classes: l.levels === "all" ? "all" : Array.isArray(l.levels) ? l.levels.length : 0,
+          validUntil: l.validUntil || null,
+          daysLeft,
+          expired: daysLeft !== null && daysLeft < 0,
+        },
+        port: about.port || null,
+        httpsPort: about.httpsPort || null,
+        lan: typeof about.lan === "function" ? about.lan() : [],
+      });
+    },
+
     "GET /api/auth/config": async () => ok({ signup: await signupAllowed(), passwordMin: LIMITS.passwordMin }),
 
     "POST /api/auth/signup": async ({ body, ip }) => {
@@ -654,6 +684,7 @@ export function createApi({
     studentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence, where: practiceWhere, teams }),
   );
   Object.assign(routes, onlineRoutes({ store, ok, err, sync, isSchool: school }));
+  Object.assign(routes, aiRoutes({ ai, licence, ok, err }));
   Object.assign(routes, parentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence, teams }));
 
   return {
