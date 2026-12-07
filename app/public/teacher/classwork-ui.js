@@ -185,7 +185,7 @@ export function mountClasswork(api) {
             return `<td>${st.done ? (st.late ? '<span class="cl-pill pending">late</span>' : '<span class="cl-pill given">done</span>') : st.overdue ? '<span class="cl-pill refused">not done</span>' : `${st.sets}/${st.need}`}</td>`;
           })
           .join("");
-        return `<tr><td>${esc(s.roll)}</td><th scope="row">${esc(s.name)}</th>${cells}<td>${s.week.sets} sets · ${mins} min${s.streak ? ` · 🔥${s.streak}` : ""}${s.points ? ` · ${s.points} pts` : ""}</td>${hwCells}</tr>`;
+        return `<tr><td>${esc(s.roll)}</td><th scope="row">${esc(s.name)}</th>${cells}<td class="cl-wk">${s.week.sets} ${s.week.sets === 1 ? "set" : "sets"} · ${mins} min${s.streak ? ` · 🔥${s.streak}` : ""}${s.points ? `<small>${s.points} pts</small>` : ""}</td>${hwCells}</tr>`;
       })
       .join("");
     $("clRep").innerHTML = head + `<tbody>${body}</tbody>`;

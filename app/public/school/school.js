@@ -64,7 +64,12 @@ let CAT = null,
   timer = null;
 let days = [1, 7, 30, 90].includes(+localStorage.getItem(DAYS_KEY)) ? +localStorage.getItem(DAYS_KEY) : 7;
 const wallName = (w) => (w ? w.label || w.username : "Removed login");
-const item = (id) => CAT && CAT.byId[id];
+// MagicTeacher lesson screens are "lesson:<board>.<level>-<subject>.<chapter>.<period>"
+const lessonOf = (id) => {
+  const m = /^lesson:[a-z0-9-]+\.(class-\d+|inter-[12])-([a-z]+)\.(\d+)\./.exec(id);
+  return m && { level: m[1], subject: m[2], chapter: +m[3] };
+};
+const item = (id) => (CAT && CAT.byId[id]) || lessonOf(id);
 const levelOf = (id) => (item(id) || {}).level || "other";
 const levelLabel = (k) => (k === "other" ? "Other" : (CAT.levels.find((l) => l.key === k) || { label: k }).label);
 const subjectOf = (id) => {
@@ -78,9 +83,17 @@ const SUBJECT = {
   science: "Science",
   social: "Social",
   evs: "EVS",
+  physics: "Physics",
+  chemistry: "Chemistry",
+  biology: "Biology",
+  economics: "Economics",
   other: "Other",
 };
-const actTitle = (id) => (item(id) || {}).title || id.replace(/^engine:/, ""); // old records: "engine:<id>"
+const actTitle = (id) => {
+  const l = lessonOf(id);
+  if (l) return `Lesson: ${levelLabel(l.level)} ${SUBJECT[l.subject] || l.subject}, chapter ${l.chapter}`;
+  return (item(id) || {}).title || id.replace(/^engine:/, ""); // old records: "engine:<id>"
+};
 
 // ══ sign in ══
 function showAuth(msg) {

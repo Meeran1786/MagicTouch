@@ -6,6 +6,7 @@
 // it lasts 90 days, and ends when the school prints a new letter (new code) or removes the child.
 // Until the parent agrees, the page shows only the letter's question and the child's class: nothing
 // about the child's practice is kept or shown.
+import { chapterId } from "./curriculum-index.js";
 import crypto from "node:crypto";
 import { normalCode, parentCodeOk, mayKeepData, ROSTER, cleanText } from "../public/shared/roster.js";
 import { assignmentStatus } from "../public/shared/classwork.js";
@@ -133,7 +134,7 @@ export function parentRoutes({ store, now, ok, err, dayKey, licence, teams = asy
       if (sec.wall) {
         const from = dayKey(now() - (PARENT.inClassDays - 1) * DAY);
         const rows = (await store.getUsage(from, today)).filter((r) => r.userId === sec.wall);
-        inClass = taughtInClass(rows, sec, from);
+        inClass = taughtInClass(rows, sec, from).map((x) => ({ ...x, chapter: chapterId(x.pack, x.chapter) }));
       }
       out.progress = {
         today,

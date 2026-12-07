@@ -10,7 +10,7 @@ import { classCodeOk, mayKeepData, byRoll } from "../public/shared/roster.js";
 import { mondayOf, weekDays } from "../public/shared/schedule.js";
 import { pinMatches } from "./roster-api.js";
 import { assignmentStatus } from "../public/shared/classwork.js";
-import { chapterExists } from "./curriculum-index.js";
+import { chapterExists, chapterId } from "./curriculum-index.js";
 import {
   weekStreak,
   weekPoints,
@@ -146,8 +146,9 @@ export function studentRoutes({
         const days = await store.getSchedule(me.sec.wall, week);
         for (const d of weekDays(week))
           for (const ref of days[d] || []) {
-            const [board, file, chapter] = String(ref).split(".");
+            const [board, file, num] = String(ref).split(".");
             const pack = `${board}.${file}`;
+            const chapter = chapterId(pack, num);
             if (packFits(pack, me.sec) && !planned.some((p) => p.pack === pack && p.chapter === chapter))
               planned.push({ pack, chapter, day: d });
           }
