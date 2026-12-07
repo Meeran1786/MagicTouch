@@ -18,6 +18,8 @@
 //                        camera only on https, which MagicBook AR (/magicbook/) needs. The wall makes
 //                        its own certificate in data/https/ with openssl the first time (the phone
 //                        warns once, "Advanced → Proceed"). HTTPS_PORT=0 turns it off.
+//   ANTHROPIC_API_KEY=…  turns on the AI question writer (a paid add-on, server/ai-writer.js) for a
+//                        school whose licence has "addons": ["ai-writer"]. Best kept in app/.env.
 import http from "node:http";
 import https from "node:https";
 import { execFileSync } from "node:child_process";
@@ -28,6 +30,7 @@ import { fileURLToPath } from "node:url";
 import { createApi, DEMO_LICENCE, USAGE, dayKey } from "./api.js";
 import { createFileStore } from "./store-file.js";
 import { createSync } from "./sync.js";
+import { createAiWriter, readEnvFiles } from "./ai-writer.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP_DIR = path.resolve(HERE, "..");
@@ -94,8 +97,10 @@ export function createServer({
   licence = DEMO_LICENCE,
   log = console,
   sync = null,
+  ai = null,
 } = {}) {
   const api = createApi({
+    ai,
     store,
     allowSignup: signup,
     licence,
@@ -327,9 +332,13 @@ async function main() {
   const tz = process.env.MT_TZ || "Asia/Kolkata";
   const sync = createSync({ store, dayKey: (ms) => dayKey(ms, tz) });
   sync.start();
+  // the AI question writer: only with a key (app/.env or the environment) and the licence add-on
+  readEnvFiles([path.join(APP_DIR, ".env"), path.join(APP_DIR, "..", ".env")]);
+  const ai = createAiWriter({ usageFile: path.join(dataDir, "ai-usage.json") });
   const server = createServer({
     store,
     sync,
+    ai,
     signup: process.env.MT_SIGNUP || "first",
     licence: licenceLoader(process.env.MT_LICENCE || path.join(dataDir, "licence.json")),
   });
