@@ -11,7 +11,7 @@
 // Settings: PORT=8095, HOST=0.0.0.0, MT_CLOUD_DIR=./cloud-data, MT_CLOUD_DOMAIN (such as
 // magictouch.maqsusi.education: each school with a short name is then served at
 // https://<short>.magictouch.maqsusi.education/tutor/ and /parent/ too; needs wildcard DNS and a
-// wildcard certificate). Put it behind https (a reverse proxy with a certificate) before schools use it.
+// wildcard certificate, or Caddy's on-demand certificates asking GET /tls-check?domain=…). Put it behind https (a reverse proxy with a certificate) before schools use it.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -76,6 +76,14 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, "http://cloud.local");
+    // Caddy's on-demand certificates ask here before getting one for a school's address, so only the
+    // main address and schools that exist get certificates (only asked from this machine)
+    if (url.pathname === "/tls-check") {
+      const local = /^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/.test(req.socket.remoteAddress || "");
+      const d = String(url.searchParams.get("domain") || "").toLowerCase();
+      const okHost = local && cloud.domain && (d === cloud.domain || !!cloud.schoolOfHost(d));
+      return send(res, okHost ? 200 : 404, { "Content-Type": "text/plain" }, okHost ? "ok" : "no");
+    }
     // ms.magictouch.maqsusi.education/… is the same as /s/<that school's id>/…
     const own = cloud.schoolOfHost && cloud.schoolOfHost(req.headers.host);
     if (own && url.pathname !== "/api/cloud/sync" && !url.pathname.startsWith("/s/")) {

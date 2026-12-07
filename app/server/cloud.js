@@ -104,6 +104,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
   }
 
   return {
+    domain: String(domain || "").toLowerCase(),
     /** Adds a school: → { id, key } (the key is shown once; only its hash is kept). */
     addSchool(name, slug) {
       if (slug) checkSlug(slug);
