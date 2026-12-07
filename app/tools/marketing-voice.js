@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Voice-over lines for the marketing videos, in the locked voices (CLAUDE.md §8).
 //
-//   node tools/marketing-voice.js tools/marketing/overview.json        → English and Hindi clips
-//   node tools/marketing-voice.js tools/marketing/overview.json --lang=hi
+//   node tools/marketing-voice.js tools/marketing/overview.json        → clips in every language
+//   node tools/marketing-voice.js tools/marketing/overview.json --lang=te
 //
-// Each script is { lines: [{ id, en, hi }] }. Clips go to marketing-voice/<script>/<lang>/NN-<id>.mp3
+// Each script is { lines: [{ id, en, hi, te, ur }] }. Clips go to marketing-voice/<script>/<lang>/NN-<id>.mp3
 // (git-ignored), with durations.json beside them. Needs GOOGLE_TTS_API_KEY in app/.env; a clip whose
 // text and voice have not changed is skipped, so re-running costs nothing.
 import fs from "node:fs";
@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { VOICES } from "../public/shared/voice-key.js";
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const LANGS = { en: "en-IN", hi: "hi-IN" };
+const LANGS = { en: "en-IN", hi: "hi-IN", te: "te-IN", ur: "ur-IN" };
 
 function readEnv(f) {
   if (!fs.existsSync(f)) return;
@@ -33,7 +33,7 @@ const seconds = (f) =>
 const args = process.argv.slice(2);
 const scriptFile = args.find((a) => !a.startsWith("--"));
 if (!scriptFile) {
-  console.error("Usage: node tools/marketing-voice.js <script.json> [--lang=en|hi]");
+  console.error("Usage: node tools/marketing-voice.js <script.json> [--lang=en|hi|te|ur]");
   process.exit(2);
 }
 const only = (args.find((a) => a.startsWith("--lang=")) || "").slice(7);
