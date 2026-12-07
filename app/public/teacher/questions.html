@@ -48,6 +48,33 @@
           <p class="pp-count" id="oqCount" role="status" aria-live="polite"></p>
         </section>
 
+        <section class="pp-card oq-ai hidden" id="oqAi" aria-labelledby="oqAiTitle">
+          <h2 id="oqAiTitle">Write with AI <span class="oq-ai-badge">Add-on</span></h2>
+          <p class="pp-help">
+            MagicTeacher drafts new questions for this chapter from its syllabus. Check every draft, change what you
+            like, and keep the good ones. Only the chapter and your focus are sent online, never a student's details.
+          </p>
+          <div class="pp-grid">
+            <label>Question type<select id="oqAiType"></select></label>
+            <label>How many<select id="oqAiCount"></select></label>
+            <label>Level<select id="oqAiLevel"></select></label>
+            <label>Skill tested<select id="oqAiObjective"></select></label>
+          </div>
+          <label class="oq-field"
+            >Focus (optional)<input
+              id="oqAiFocus"
+              type="text"
+              maxlength="300"
+              placeholder="For example: balancing equations with oxygen, or a market in a village"
+          /></label>
+          <div class="tc-actions">
+            <button type="button" class="btn btn-primary" id="oqAiGo">Write drafts</button>
+            <button type="button" class="btn btn-line hidden" id="oqAiKeepAll">Keep all drafts</button>
+            <span class="oq-msg" id="oqAiMsg" role="status" aria-live="polite"></span>
+          </div>
+          <ol class="oq-list oq-drafts" id="oqAiList" aria-label="AI drafts"></ol>
+        </section>
+
         <form class="pp-card oq-form" id="oqForm" autocomplete="off">
           <h2 id="oqFormTitle">Add a question</h2>
           <div class="pp-grid">
@@ -84,7 +111,10 @@
           <h2 class="oq-list-title" id="oqListTitle">Questions in this chapter</h2>
           <ol class="oq-list" id="oqList"></ol>
         </section>
-        <p class="tc-note">Your questions are kept on this wall's server with its login. Nothing goes online.</p>
+        <p class="tc-note">
+          Your questions are kept on this wall's server with its login. Nothing goes online, except the chapter and
+          focus you send to the AI writer when you use it.
+        </p>
       </div>
     </main>
 

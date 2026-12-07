@@ -19,6 +19,7 @@ import { rosterRoutes } from "./roster-api.js";
 import { studentRoutes } from "./student-api.js";
 import { parentRoutes } from "./parent-api.js";
 import { onlineRoutes } from "./sync.js";
+import { aiRoutes } from "./ai-writer.js";
 
 export const LIMITS = {
   passwordMin: 8,
@@ -138,6 +139,7 @@ export function createApi({
   log = console,
   practiceWhere = "app", // "home" on the MagicTouch cloud copy
   sync = null, // the cloud sync of this school server (server/sync.js), when there is one
+  ai = null, // the AI question writer (server/ai-writer.js), when this server has one
 } = {}) {
   const lastSeen = new Map(); // wall id -> last time that wall polled (memory only, never written)
   const loginFails = createLimiter(LIMITS.loginFailsPerWindow, LIMITS.loginWindowMs, now);
@@ -623,6 +625,7 @@ export function createApi({
     studentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence, where: practiceWhere, teams }),
   );
   Object.assign(routes, onlineRoutes({ store, ok, err, sync, isSchool: school }));
+  Object.assign(routes, aiRoutes({ ai, licence, ok, err }));
   Object.assign(routes, parentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence, teams }));
 
   return {

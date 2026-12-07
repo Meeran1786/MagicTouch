@@ -49,6 +49,16 @@ phase that names a wall activity has _Open on the wall_. Plans are our own writi
 and subject in `public/curriculum/<board>/<level>-<subject>.json`; `node tools/curriculum.js` checks them and
 writes `public/curriculum/index.json`.
 
+**Write with AI** (an add-on for schools whose wall server is online, `server/ai-writer.js`): on _Our own
+questions_ (`/teacher/questions.html`) a teacher picks a question type, how many (up to 10), a level, a skill and an
+optional focus, and Claude drafts new questions for the chapter from its syllabus in the bank's shape. Drafts are
+checked by the same rules as a teacher's own question; the teacher keeps, changes or drops each one, and kept ones
+become _Our own questions_. It is on only when the server has `ANTHROPIC_API_KEY` (in the git-ignored `app/.env`,
+see `.env.example`) **and** the licence has `"addons": ["ai-writer"]` (the demo licence has it); otherwise the page
+hides it and works as before. Only the chapter's syllabus words and the focus are sent, never student data. Limits:
+`MT_AI_PER_DAY` per login (40), `MT_AI_PER_MONTH` per server (1,500), counted in `data/ai-usage.json`; the model is
+`MT_AI_MODEL` (default `claude-opus-5-5`). Run `npm install` so the Anthropic SDK is there.
+
 _Show this lesson on the wall_ opens the lesson screen (`public/teacher/wall.html`, wall app id
 `lesson:<board>.<pack>.<chapter>.<period>[.<phase>]`): the current phase, step and questions in projector-size
 text, the five phases, a phase clock and the key words, with **Diagram** (the phase's wall activity, else the plan's
