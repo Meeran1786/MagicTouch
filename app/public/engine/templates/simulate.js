@@ -287,7 +287,16 @@ export default function simulate(area, d, ctx) {
   // The school picks the default (stored as mtSimLook); the switch on the picture changes it here.
   const REAL = d.scene3d ? null : simReal[d.model];
   const HAS3D = !!d.scene3d;
-  let look = REAL || HAS3D ? (localStorage.getItem("mtSimLook") === "diagram" ? "diagram" : "real") : "diagram";
+  // the wall lesson screen's 3D tab asks for the real look with ?look=real (whatever the default)
+  const asked = new URLSearchParams(location.search).get("look");
+  let look =
+    REAL || HAS3D
+      ? asked === "real" || asked === "diagram"
+        ? asked
+        : localStorage.getItem("mtSimLook") === "diagram"
+          ? "diagram"
+          : "real"
+      : "diagram";
   let lookBtn = null;
   const tools = document.createElement("div");
   tools.className = "st-toolbar";
