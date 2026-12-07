@@ -5,7 +5,16 @@
 import { loadCatalog } from "/shared/catalog.js";
 import { cardArt } from "/shared/studio/card-art.js";
 import { levelLabel, LEVEL_KEYS } from "/shared/levels.js";
-import { PHASES, BOARDS, planActivities, packCounts, lessonRef, parseLessonRef } from "/shared/curriculum-schema.js";
+import {
+  PHASES,
+  BOARDS,
+  planActivities,
+  packCounts,
+  lessonRef,
+  parseLessonRef,
+  BOARD_SHORT,
+  boardLevelName,
+} from "/shared/curriculum-schema.js";
 import { editOf, applyPlanEdit, linesOf } from "/shared/plan-edit.js";
 import { mondayOf, weekDays, DAY_NAMES, DAY_MAX } from "/shared/schedule.js";
 import { showBranding } from "/shared/branding.js";
@@ -16,10 +25,8 @@ showBranding({
   box: document.getElementById("brandBox"),
 });
 
-const BOARD_SHORT = { cbse: "CBSE", "bse-tg": "Telangana SSC" };
 // Inter 1st and 2nd year are Classes 11 and 12 on CBSE
-const levelName = (l) =>
-  (pick.board === "cbse" ? { "inter-1": "Class 11", "inter-2": "Class 12" }[l] : null) || levelLabel(l);
+const levelName = (l) => boardLevelName(pick.board, l) || levelLabel(l);
 
 const TOKEN_KEY = "wallAuthToken",
   USERNAME_KEY = "wallAuthUsername",

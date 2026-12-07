@@ -2,7 +2,7 @@
 // each parent's consent with its history, and printed parent letters with a one-time parent code.
 // Server: /api/roster… (server/roster-api.js); rules: shared/roster.js.
 import { levelLabel } from "/shared/levels.js";
-import { BOARDS } from "/shared/curriculum-schema.js";
+import { BOARDS, BOARD_SHORT, boardLevelName } from "/shared/curriculum-schema.js";
 import {
   ROSTER_LEVELS,
   CONSENT,
@@ -17,15 +17,13 @@ import {
 import { mountClasswork } from "./classwork-ui.js";
 
 const TOKEN_KEY = "wallAuthToken";
-const BOARD_SHORT = { cbse: "CBSE", "bse-tg": "Telangana SSC", "bse-ap": "Andhra Pradesh SSC" };
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
-const classLabel = (board, l) =>
-  (board === "cbse" ? { "inter-1": "Class 11", "inter-2": "Class 12" }[l] : null) || levelLabel(l);
+const classLabel = (board, l) => boardLevelName(board, l) || levelLabel(l);
 const when = (iso) =>
   iso ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "";
 

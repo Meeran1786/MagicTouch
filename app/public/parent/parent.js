@@ -3,7 +3,7 @@
 // teacher's note, in English, Hindi, Telugu or Urdu. They can answer the letter's question here too.
 // A phone can follow a few children (one sign-in each, kept on this phone only).
 import { levelLabel } from "/shared/levels.js";
-import { MASTERY_LEVELS } from "/shared/curriculum-schema.js";
+import { MASTERY_LEVELS, boardLevelName } from "/shared/curriculum-schema.js";
 import { normalCode, parentCodeOk, showCode } from "/shared/roster.js";
 import { PARENT } from "/shared/parent.js";
 import { weekDays } from "/shared/schedule.js";
@@ -29,8 +29,7 @@ const show = (id) => {
   $("paLoading").classList.add("hidden");
   window.scrollTo(0, 0);
 };
-const classLabel = (board, l) =>
-  (board === "cbse" ? { "inter-1": "Class 11", "inter-2": "Class 12" }[l] : null) || levelLabel(l);
+const classLabel = (board, l) => boardLevelName(board, l) || levelLabel(l);
 
 let kids = [];
 let current = 0;

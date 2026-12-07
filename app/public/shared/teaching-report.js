@@ -2,9 +2,7 @@
 // From the server's /api/school/teaching answer and the curriculum index it works out, per
 // classroom wall and curriculum pack: chapters and periods taught on the wall's lesson screen,
 // lessons shown and minutes, and the class's mastery. Everything is per wall, nothing per child.
-import { parseLessonRef, masterySummary, MASTERY_LEVELS } from "./curriculum-schema.js";
-
-const SHORT_BOARD = { cbse: "CBSE", "bse-tg": "Telangana SSC", "bse-ap": "AP SSC" };
+import { parseLessonRef, masterySummary, MASTERY_LEVELS, BOARD_SHORT } from "./curriculum-schema.js";
 
 /** "class-10" → "Class 10", "inter-1" → "Inter 1st year". */
 export function levelName(level) {
@@ -85,7 +83,7 @@ export function teachingRows(report, index) {
       wall: r.wall,
       pack: r.key,
       title: `${levelName(r.entry.level)} ${r.entry.subjectName}`,
-      board: SHORT_BOARD[r.entry.board] || r.entry.board,
+      board: BOARD_SHORT[r.entry.board] || r.entry.board,
       level: r.entry.level,
       chapters: per.length,
       chaptersTaught: [...r.taught.keys()].filter((c) => c <= per.length).length,
