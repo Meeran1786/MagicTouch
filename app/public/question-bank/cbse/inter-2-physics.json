@@ -146,6 +146,27 @@
           "level": "hard",
           "q": "Use Gauss's law to find the electric field due to an infinitely long straight wire with uniform charge λ per unit length.",
           "answer": "Take a cylindrical Gaussian surface of radius r and length l around the wire. By symmetry E is radial and the same on the curved surface; the flat ends give no flux. Flux = E × 2πrl = λl/ε₀. So E = λ/(2πε₀r), falling as 1/r."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "On a dry winter day, a girl combs her hair and the comb picks up small bits of paper. Two small charged spheres, each with charge 2 μC, are placed 0.3 m apart in air.",
+          "parts": [
+            {
+              "q": "Why does the comb attract paper?",
+              "answer": "The comb gets charged by friction and induces opposite charge on the paper."
+            },
+            {
+              "q": "Find the force between the spheres (k = 9 × 10⁹ N m²/C²).",
+              "answer": "0.4 N."
+            },
+            {
+              "q": "What happens to the force if the distance is doubled?",
+              "answer": "It becomes one-fourth (0.1 N)."
+            }
+          ]
         }
       ]
     },
@@ -291,6 +312,27 @@
           "level": "hard",
           "q": "Derive the expression for the energy stored in a capacitor.",
           "answer": "While charging, at charge q the voltage is q/C. Work to add dq is (q/C) dq. Total work W = ∫ from 0 to Q of q/C dq = Q²/2C. Using Q = CV, U = Q²/2C = ½CV² = ½QV. This energy is stored in the electric field between the plates."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A camera flash uses a 100 μF capacitor charged to 300 V, which then discharges through the flash bulb in a fraction of a second.",
+          "parts": [
+            {
+              "q": "What charge is stored?",
+              "answer": "0.03 C."
+            },
+            {
+              "q": "What energy is stored?",
+              "answer": "4.5 J."
+            },
+            {
+              "q": "Why is a capacitor used instead of the battery directly?",
+              "answer": "It can release stored energy very quickly as a large burst."
+            }
+          ]
         }
       ]
     },
@@ -436,6 +478,27 @@
           "level": "hard",
           "q": "Derive the condition for balance of a Wheatstone bridge using Kirchhoff's laws.",
           "answer": "Let resistors P, Q, R, S form the bridge with galvanometer G between B and D. At balance the galvanometer current is zero, so current I₁ flows through P and Q, and I₂ through R and S. Loop ABDA: I₁P − I₂R = 0. Loop BCDB: I₁Q − I₂S = 0. Dividing, P/Q = R/S."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A 12 V car battery with internal resistance 0.5 Ω is connected to a headlight of resistance 5.5 Ω.",
+          "parts": [
+            {
+              "q": "What current flows?",
+              "answer": "2 A."
+            },
+            {
+              "q": "What is the terminal voltage?",
+              "answer": "11 V."
+            },
+            {
+              "q": "What power does the headlight use?",
+              "answer": "22 W."
+            }
+          ]
         }
       ]
     },
@@ -581,6 +644,27 @@
           "level": "hard",
           "q": "Explain the working of a cyclotron and why the time for half a revolution does not depend on speed.",
           "answer": "Two hollow D-shaped electrodes sit in a uniform magnetic field with an alternating voltage between them. A charge is accelerated across the gap each time it crosses, and inside the Ds it moves in a semicircle. Radius r = mv/qB grows with speed, but time for half a circle = πm/qB, independent of speed, so a fixed-frequency voltage stays in step."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "In a lab, a beam of protons enters a uniform magnetic field at right angles and moves in a circle. A galvanometer coil also turns when current passes in a magnetic field.",
+          "parts": [
+            {
+              "q": "Why does the proton move in a circle?",
+              "answer": "The magnetic force qvB is perpendicular to its velocity and acts as centripetal force."
+            },
+            {
+              "q": "Does the magnetic force change the proton's speed?",
+              "answer": "No, it does no work, so speed stays the same."
+            },
+            {
+              "q": "Why does the galvanometer coil turn?",
+              "answer": "A current loop in a magnetic field feels a torque."
+            }
+          ]
         }
       ]
     },
@@ -726,6 +810,27 @@
           "level": "hard",
           "q": "Compare dia-, para- and ferromagnetic substances in four properties.",
           "answer": "Behaviour in a field: weakly repelled, weakly attracted, strongly attracted. Susceptibility: small negative, small positive, large positive. Relative permeability: slightly less than 1, slightly more than 1, much more than 1. Temperature: diamagnetism does not depend on it; paramagnetic χ falls as 1/T (Curie's law); ferromagnets become paramagnetic above the Curie temperature. Examples: bismuth, aluminium, iron."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A soft iron rod placed in a coil becomes a strong magnet when current flows and loses its magnetism when it stops. Steel keeps its magnetism.",
+          "parts": [
+            {
+              "q": "Why is soft iron used in electromagnets?",
+              "answer": "It is easily magnetised and demagnetised (low retentivity)."
+            },
+            {
+              "q": "Why is steel used for permanent magnets?",
+              "answer": "It has high retentivity and coercivity."
+            },
+            {
+              "q": "What kind of material is iron?",
+              "answer": "Ferromagnetic."
+            }
+          ]
         }
       ]
     },
@@ -871,6 +976,27 @@
           "level": "hard",
           "q": "Derive the EMF induced in a rod moving on rails in a magnetic field.",
           "answer": "A rod of length l moves with velocity v perpendicular to field B on rails forming a circuit. In time dt it sweeps area l v dt, so flux changes by dΦ = B l v dt. By Faraday's law E = dΦ/dt = Blv. Equivalently, the magnetic force qvB on charges in the rod pushes them along it, giving EMF Blv."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A bicycle dynamo has a magnet that spins inside a coil and lights the front lamp. The faster the cyclist pedals, the brighter the lamp.",
+          "parts": [
+            {
+              "q": "Which law explains the dynamo?",
+              "answer": "Faraday's law of electromagnetic induction."
+            },
+            {
+              "q": "Why is the lamp brighter at higher speed?",
+              "answer": "Flux changes faster, so a larger emf is induced."
+            },
+            {
+              "q": "Which law gives the direction of the induced current?",
+              "answer": "Lenz's law."
+            }
+          ]
         }
       ]
     },
@@ -1016,6 +1142,27 @@
           "level": "hard",
           "q": "Explain why electric power is transmitted at high voltage over long distances.",
           "answer": "Power P = VI. For the same power, a higher voltage means a smaller current. Heat loss in the lines is I²R, so a small current greatly reduces loss. Transformers step voltage up at the station and down near homes, which is possible only with AC."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A phone charger has a transformer that steps 220 V down to 11 V. The primary coil has 2,000 turns.",
+          "parts": [
+            {
+              "q": "How many turns are on the secondary?",
+              "answer": "100."
+            },
+            {
+              "q": "Is this a step-up or step-down transformer?",
+              "answer": "Step-down."
+            },
+            {
+              "q": "Why can a transformer not work on DC?",
+              "answer": "DC gives no changing flux, so no emf is induced."
+            }
+          ]
         }
       ]
     },
@@ -1166,6 +1313,27 @@
           "level": "hard",
           "q": "Explain how Maxwell's displacement current makes Ampere's law consistent for a charging capacitor.",
           "answer": "Ampere's law around a loop near a charging capacitor gives μ₀I for a surface cut by the wire but zero for a surface passing between the plates, a contradiction. Between the plates the electric field changes. Maxwell added I_d = ε₀ dΦ_E/dt, which equals the conduction current, so both surfaces give the same answer. A changing E field thus makes a B field, which leads to EM waves."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "In a hospital, X-rays photograph bones, a microwave oven heats food in the canteen and an infrared thermometer checks fever.",
+          "parts": [
+            {
+              "q": "Which of these waves has the shortest wavelength?",
+              "answer": "X-rays."
+            },
+            {
+              "q": "What is the speed of all these waves in vacuum?",
+              "answer": "3 × 10⁸ m/s."
+            },
+            {
+              "q": "Why does the infrared thermometer work?",
+              "answer": "Warm bodies give out infrared radiation."
+            }
+          ]
         }
       ]
     },
@@ -1311,6 +1479,27 @@
           "level": "hard",
           "q": "Explain how a compound microscope forms a magnified image and write its magnifying power.",
           "answer": "The objective (short focal length) forms a real, inverted, magnified image of a nearby object just inside the focus of the eyepiece. The eyepiece acts as a simple magnifier, giving a large virtual image at the near point. Magnifying power m = m_o × m_e ≈ (L/f_o)(1 + D/f_e), or (L/f_o)(D/f_e) for the final image at infinity."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "An object is placed 30 cm in front of a convex lens of focal length 20 cm in an optics practical.",
+          "parts": [
+            {
+              "q": "Find the image distance.",
+              "answer": "60 cm on the other side."
+            },
+            {
+              "q": "Find the magnification.",
+              "answer": "−2 (real, inverted, twice the size)."
+            },
+            {
+              "q": "What is the power of the lens?",
+              "answer": "+5 D."
+            }
+          ]
         }
       ]
     },
@@ -1456,6 +1645,27 @@
           "level": "hard",
           "q": "Compare interference and diffraction patterns in three points.",
           "answer": "Interference comes from two separate coherent wavefronts; diffraction from different parts of one wavefront. Interference fringes are of equal width; in diffraction the central maximum is twice as wide as the others. Interference bright fringes have equal intensity; diffraction maxima fall quickly in intensity away from the centre."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "In Young's double-slit experiment, the slits are 1 mm apart, the screen is 1 m away and light of wavelength 600 nm is used.",
+          "parts": [
+            {
+              "q": "Find the fringe width.",
+              "answer": "0.6 mm."
+            },
+            {
+              "q": "What happens to the fringe width if the screen is moved to 2 m?",
+              "answer": "It doubles to 1.2 mm."
+            },
+            {
+              "q": "What does this experiment show about light?",
+              "answer": "Light behaves as a wave (interference)."
+            }
+          ]
         }
       ]
     },
@@ -1601,6 +1811,27 @@
           "level": "hard",
           "q": "List the observations of the photoelectric effect that wave theory could not explain, and how photon theory explains them.",
           "answer": "Threshold frequency: no emission below it however bright the light; one photon must have energy at least φ₀. KE independent of intensity: each electron absorbs one photon of energy hν. Instant emission: one photon gives its energy at once, with no build-up time. KE rises with frequency: KE_max = hν − φ₀."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Light of energy 5 eV falls on a metal with work function 2 eV in a photocell.",
+          "parts": [
+            {
+              "q": "What is the maximum kinetic energy of the electrons?",
+              "answer": "3 eV."
+            },
+            {
+              "q": "What is the stopping potential?",
+              "answer": "3 V."
+            },
+            {
+              "q": "What happens if the intensity is doubled?",
+              "answer": "More electrons are emitted, but their maximum kinetic energy stays the same."
+            }
+          ]
         }
       ]
     },
@@ -1746,6 +1977,27 @@
           "level": "hard",
           "q": "Explain how the Bohr model explains the line spectrum of hydrogen.",
           "answer": "Electrons occupy orbits with fixed energies E_n = −13.6/n² eV. When an electron jumps from a higher level n_i to a lower n_f, it emits a photon of energy E_i − E_f = hν. Only certain energy differences exist, so only certain wavelengths appear as lines: 1/λ = R(1/n_f² − 1/n_i²). Jumps to n = 1 give Lyman, to 2 Balmer, to 3 Paschen lines."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "In a hydrogen lamp, an electron falls from the n = 3 level (−1.51 eV) to the n = 2 level (−3.4 eV).",
+          "parts": [
+            {
+              "q": "What energy is emitted?",
+              "answer": "About 1.89 eV."
+            },
+            {
+              "q": "Which series does this line belong to?",
+              "answer": "Balmer series."
+            },
+            {
+              "q": "What is the ionisation energy of hydrogen from the ground state?",
+              "answer": "13.6 eV."
+            }
+          ]
         }
       ]
     },
@@ -1891,6 +2143,27 @@
           "level": "hard",
           "q": "Explain the binding energy per nucleon curve and use it to show why fission and fusion release energy.",
           "answer": "The curve rises quickly for light nuclei, peaks around 8.8 MeV near A = 56 (iron) and falls slowly for heavy nuclei. Fission splits a heavy nucleus (about 7.6 MeV per nucleon) into middle-sized ones (about 8.5 MeV), so nucleons become more tightly bound and the difference is released. Fusion joins light nuclei into heavier, more tightly bound ones, also releasing energy."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A radioactive sample used in a hospital has a half-life of 6 hours. A patient receives 80 mg of it.",
+          "parts": [
+            {
+              "q": "How much remains after 18 hours?",
+              "answer": "10 mg."
+            },
+            {
+              "q": "How many half-lives is 24 hours?",
+              "answer": "4."
+            },
+            {
+              "q": "Why is a short half-life useful for medical tracers?",
+              "answer": "It gives a signal briefly and soon becomes harmless."
+            }
+          ]
         }
       ]
     },
@@ -2036,6 +2309,27 @@
           "level": "hard",
           "q": "Explain the working of a full-wave bridge rectifier.",
           "answer": "Four diodes form a bridge. In one half cycle, two opposite diodes are forward-biased and current flows through the load in one direction. In the next half cycle the other two diodes conduct, and current again flows through the load in the same direction. So both halves of the AC are used, giving pulsating DC at twice the input frequency, smoothed by a capacitor."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "medium",
+          "q": "A mobile charger converts AC to DC using diodes. An LED in it glows only when connected one way round.",
+          "parts": [
+            {
+              "q": "What is the circuit that converts AC to DC called?",
+              "answer": "A rectifier."
+            },
+            {
+              "q": "Why does the LED glow only one way?",
+              "answer": "A diode conducts only in forward bias."
+            },
+            {
+              "q": "What type of semiconductor is made by adding boron to silicon?",
+              "answer": "p-type."
+            }
+          ]
         }
       ]
     }

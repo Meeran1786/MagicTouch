@@ -146,6 +146,27 @@
           "level": "hard",
           "q": "Show that the relation R on integers given by a R b if a − b is divisible by 3 is an equivalence relation and write its classes.",
           "answer": "Reflexive: a − a = 0 is divisible by 3. Symmetric: if 3 divides a − b, it divides b − a = −(a − b). Transitive: if 3 divides a − b and b − c, it divides their sum a − c. So R is an equivalence relation. Classes: {…, −3, 0, 3, 6, …}, {…, −2, 1, 4, 7, …} and {…, −1, 2, 5, 8, …}."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "medium",
+          "q": "In a school, each student is given a unique roll number. Separately, the relation R on students is 'is in the same section as'.",
+          "parts": [
+            {
+              "q": "Is the map from students to roll numbers one-one? Why?",
+              "answer": "Yes, no two students share a roll number."
+            },
+            {
+              "q": "Is R reflexive, symmetric and transitive?",
+              "answer": "Yes, all three."
+            },
+            {
+              "q": "What kind of relation is R?",
+              "answer": "An equivalence relation."
+            }
+          ]
         }
       ]
     },
@@ -291,6 +312,27 @@
           "level": "hard",
           "q": "Find the value of cos⁻¹(cos 7π/6) and explain why it is not 7π/6.",
           "answer": "The range of cos⁻¹ is [0, π], and 7π/6 is outside it. cos 7π/6 = cos(2π − 7π/6) = cos 5π/6, and 5π/6 lies in [0, π]. So cos⁻¹(cos 7π/6) = 5π/6."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A ladder leans against a wall. Its foot is 5 m from the wall and its top is 5√3 m up the wall. An engineer wants the angle the ladder makes with the ground.",
+          "parts": [
+            {
+              "q": "Write the angle using an inverse function.",
+              "answer": "tan⁻¹(5√3/5) = tan⁻¹(√3)."
+            },
+            {
+              "q": "Find the angle.",
+              "answer": "π/3 (60°)."
+            },
+            {
+              "q": "What is the principal value range of tan⁻¹ x?",
+              "answer": "(−π/2, π/2)."
+            }
+          ]
         }
       ]
     },
@@ -436,6 +478,27 @@
           "level": "hard",
           "q": "If A = [[2, 3],[1, 2]], show that A² − 4A + I = 0 and use it to find A⁻¹.",
           "answer": "A² = [[7, 12],[4, 7]]. 4A = [[8, 12],[4, 8]]. A² − 4A + I = [[7 − 8 + 1, 0],[0, 7 − 8 + 1]] = 0. Multiplying A² − 4A + I = 0 by A⁻¹: A − 4I + A⁻¹ = 0, so A⁻¹ = 4I − A = [[2, −3],[−1, 2]]."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A shop sells pens at ₹10 and notebooks at ₹40. On Monday it sold 5 pens and 2 notebooks, and on Tuesday 8 pens and 3 notebooks.",
+          "parts": [
+            {
+              "q": "Write the sales as a 2 × 2 matrix (rows Monday, Tuesday).",
+              "answer": "[[5, 2], [8, 3]]."
+            },
+            {
+              "q": "Multiply by the price column [10, 40] to get daily income.",
+              "answer": "Monday ₹130, Tuesday ₹200."
+            },
+            {
+              "q": "What is the order of the product?",
+              "answer": "2 × 1."
+            }
+          ]
         }
       ]
     },
@@ -581,6 +644,27 @@
           "level": "hard",
           "q": "Solve x + y + z = 6, x − y + z = 2, 2x + y − z = 1 by the matrix method.",
           "answer": "A = [[1, 1, 1],[1, −1, 1],[2, 1, −1]], det A = 6, which is not zero, so a unique solution exists. Using X = A⁻¹B (or elimination): subtracting the first two equations gives 2y = 4, y = 2. Then x + z = 4 and 2x − z = −1, so 3x = 3, x = 1, z = 3. Solution x = 1, y = 2, z = 3."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Three villages are at points A(1, 1), B(4, 1) and C(4, 5) on a planning map. A field between them is to be fenced.",
+          "parts": [
+            {
+              "q": "Find the area of triangle ABC using determinants.",
+              "answer": "6 square units."
+            },
+            {
+              "q": "What would a zero area mean?",
+              "answer": "The three points are collinear."
+            },
+            {
+              "q": "Find the determinant of the matrix [[2, 3], [1, 4]].",
+              "answer": "5."
+            }
+          ]
         }
       ]
     },
@@ -726,6 +810,27 @@
           "level": "hard",
           "q": "Differentiate y = xˣ using logarithmic differentiation.",
           "answer": "Take log: log y = x log x. Differentiate: (1/y) dy/dx = log x + x × (1/x) = log x + 1. So dy/dx = xˣ(1 + log x)."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A taxi fare f(x) is ₹30 for the first 2 km and ₹10 per km after that, so f(x) = 30 for 0 < x ≤ 2 and f(x) = 30 + 10(x − 2) for x > 2.",
+          "parts": [
+            {
+              "q": "Is f continuous at x = 2?",
+              "answer": "Yes, both sides give 30."
+            },
+            {
+              "q": "Is f differentiable at x = 2? Why?",
+              "answer": "No, the left derivative is 0 and the right is 10."
+            },
+            {
+              "q": "Find the fare for 7 km.",
+              "answer": "₹80."
+            }
+          ]
         }
       ]
     },
@@ -871,6 +976,27 @@
           "level": "hard",
           "q": "Show that of all rectangles with a given perimeter, the square has the largest area.",
           "answer": "Let the perimeter be 2p, sides x and p − x. Area A = x(p − x) = px − x². dA/dx = p − 2x = 0 gives x = p/2. d²A/dx² = −2 < 0, so it is a maximum. Then both sides equal p/2: the rectangle is a square."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "A farmer has 200 m of fencing to make a rectangular pen. She wants the largest possible area.",
+          "parts": [
+            {
+              "q": "Write the area in terms of one side x.",
+              "answer": "A = x(100 − x)."
+            },
+            {
+              "q": "Find the side that gives maximum area.",
+              "answer": "50 m (a square)."
+            },
+            {
+              "q": "What is the maximum area?",
+              "answer": "2,500 sq m."
+            }
+          ]
         }
       ]
     },
@@ -1016,6 +1142,27 @@
           "level": "hard",
           "q": "Evaluate ∫ dx/((x + 1)(x + 2)) using partial fractions.",
           "answer": "1/((x + 1)(x + 2)) = A/(x + 1) + B/(x + 2). 1 = A(x + 2) + B(x + 1); x = −1 gives A = 1, x = −2 gives B = −1. So the integral is log(x + 1) − log(x + 2) + C = log((x + 1)/(x + 2)) + C (for x > −1)."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A car's velocity is v(t) = 3t² m/s. An engineer wants the distance it covers between t = 0 and t = 2 s.",
+          "parts": [
+            {
+              "q": "Write the integral for the distance.",
+              "answer": "∫₀² 3t² dt."
+            },
+            {
+              "q": "Find the distance.",
+              "answer": "8 m."
+            },
+            {
+              "q": "Find ∫ (2x + 1) dx.",
+              "answer": "x² + x + C."
+            }
+          ]
         }
       ]
     },
@@ -1161,6 +1308,27 @@
           "level": "hard",
           "q": "Find the area of the region enclosed by the parabola y² = 4x and its latus rectum x = 1.",
           "answer": "The region is symmetric about the x-axis. Area = 2 ∫ from 0 to 1 of 2√x dx = 4 × (2/3)x^(3/2) from 0 to 1 = 8/3 square units."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A garden bed is bounded by the curve y = x², the x-axis and the lines x = 0 and x = 3 (in metres).",
+          "parts": [
+            {
+              "q": "Write the area as an integral.",
+              "answer": "∫₀³ x² dx."
+            },
+            {
+              "q": "Find the area.",
+              "answer": "9 sq m."
+            },
+            {
+              "q": "Find the area under y = 2x from x = 0 to x = 3.",
+              "answer": "9 sq m."
+            }
+          ]
         }
       ]
     },
@@ -1306,6 +1474,27 @@
           "level": "hard",
           "q": "A population grows at a rate proportional to its size and doubles in 10 years. When will it be four times?",
           "answer": "dP/dt = kP gives P = P₀e^(kt). Doubling in 10 years: e^(10k) = 2. Four times means e^(kt) = 4 = 2², so kt = 2 × 10k and t = 20 years."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "A town's population grows at a rate proportional to its size: dP/dt = kP. It doubles in 10 years.",
+          "parts": [
+            {
+              "q": "Write the general solution.",
+              "answer": "P = P₀eᵏᵗ."
+            },
+            {
+              "q": "Find k.",
+              "answer": "k = (ln 2)/10."
+            },
+            {
+              "q": "How long to become four times as large?",
+              "answer": "20 years."
+            }
+          ]
         }
       ]
     },
@@ -1451,6 +1640,27 @@
           "level": "hard",
           "q": "Find the projection of a = 2i + 3j + 2k on b = i + 2j + k and the angle between them.",
           "answer": "a · b = 2 + 6 + 2 = 10. Length of b = √6, length of a = √17. Projection of a on b = 10/√6. cos θ = 10/(√17 × √6) = 10/√102, so θ = cos⁻¹(10/√102)."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A boat moves with velocity 3î + 4ĵ km/h relative to still water in a lake survey.",
+          "parts": [
+            {
+              "q": "Find its speed.",
+              "answer": "5 km/h."
+            },
+            {
+              "q": "Find the unit vector of its direction.",
+              "answer": "(3î + 4ĵ)/5."
+            },
+            {
+              "q": "Find (3î + 4ĵ) · (4î − 3ĵ) and say what it means.",
+              "answer": "0, so the two directions are perpendicular."
+            }
+          ]
         }
       ]
     },
@@ -1601,6 +1811,27 @@
           "level": "hard",
           "q": "Find the shortest distance between r = (i + j) + λ(2i − j + k) and r = (2i + j − k) + μ(3i − 5j + 2k).",
           "answer": "a₂ − a₁ = i − k. b₁ × b₂ = (2i − j + k) × (3i − 5j + 2k) = 3i − j − 7k, length √59. (a₂ − a₁) · (b₁ × b₂) = 3 + 0 + 7 = 10. Shortest distance = 10/√59."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A wire is stretched in a hall from point A(1, 2, 3) in the direction of the vector 2î + ĵ − 2k̂.",
+          "parts": [
+            {
+              "q": "Write the vector equation of the line.",
+              "answer": "r = (î + 2ĵ + 3k̂) + λ(2î + ĵ − 2k̂)."
+            },
+            {
+              "q": "Find its direction cosines.",
+              "answer": "2/3, 1/3, −2/3."
+            },
+            {
+              "q": "Write it in Cartesian form.",
+              "answer": "(x − 1)/2 = (y − 2)/1 = (z − 3)/(−2)."
+            }
+          ]
         }
       ]
     },
@@ -1746,6 +1977,27 @@
           "level": "hard",
           "q": "A dealer has ₹5,760 to buy fans (₹360 each) and sewing machines (₹240 each) and space for 20 items. Profit is ₹22 per fan and ₹18 per machine. Form and solve the LPP.",
           "answer": "Let x fans, y machines. Maximise Z = 22x + 18y subject to x + y ≤ 20, 360x + 240y ≤ 5760 (3x + 2y ≤ 48), x, y ≥ 0. Corners: (0, 0) Z = 0; (16, 0) Z = 352; (8, 12) Z = 392; (0, 20) Z = 360. Maximum profit ₹392 with 8 fans and 12 machines."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "A furniture maker makes chairs (profit ₹300) and tables (profit ₹500). Each chair takes 2 hours and each table 4 hours; 40 hours are available. At most 12 chairs can be sold.",
+          "parts": [
+            {
+              "q": "Write the constraints.",
+              "answer": "2x + 4y ≤ 40, x ≤ 12, x ≥ 0, y ≥ 0."
+            },
+            {
+              "q": "Find the corner points.",
+              "answer": "(0, 0), (12, 0), (12, 4), (0, 10)."
+            },
+            {
+              "q": "Find the maximum profit.",
+              "answer": "₹5,600 at 12 chairs and 4 tables."
+            }
+          ]
         }
       ]
     },
@@ -1891,6 +2143,27 @@
           "level": "hard",
           "q": "1% of people have a disease. A test detects it 99% of the time but gives a false positive 2% of the time. Find the probability a person who tests positive has the disease.",
           "answer": "P(D) = 0.01, P(+ given D) = 0.99, P(+ given not D) = 0.02. P(+) = 0.01 × 0.99 + 0.99 × 0.02 = 0.0099 + 0.0198 = 0.0297. By Bayes, P(D given +) = 0.0099/0.0297 = 1/3. So only one in three positives actually has the disease."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "A factory has two machines. Machine A makes 60% of the bulbs and 2% of them are faulty; machine B makes 40% and 5% are faulty. A bulb is picked at random.",
+          "parts": [
+            {
+              "q": "Find the probability that it is faulty.",
+              "answer": "0.032."
+            },
+            {
+              "q": "If it is faulty, find the probability it came from A.",
+              "answer": "3/8 (0.375)."
+            },
+            {
+              "q": "Which theorem is used for the second part?",
+              "answer": "Bayes' theorem."
+            }
+          ]
         }
       ]
     }

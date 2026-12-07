@@ -7,7 +7,9 @@ import { readFileSync } from "node:fs";
 const WITH_CASES = ["class-6", "class-7", "class-8", "class-9", "class-10"]
   .flatMap((l) => ["science", "maths", "social"].map((s) => `cbse/${l}-${s}`))
   .concat(
-    ["inter-1"].flatMap((l) => ["physics", "chemistry", "maths", "biology", "economics"].map((s) => `cbse/${l}-${s}`)),
+    ["inter-1", "inter-2"].flatMap((l) =>
+      ["physics", "chemistry", "maths", "biology", "economics"].map((s) => `cbse/${l}-${s}`),
+    ),
   );
 
 test("every chapter of the classes with cases has a complete case", () => {
