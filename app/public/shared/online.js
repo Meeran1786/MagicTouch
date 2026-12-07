@@ -38,10 +38,33 @@ export function onlineProblems(o) {
 }
 export const cleanUrl = (u) => String(u || "").replace(/\/+$/, "");
 
+// A school's own web address on the cloud copy: <slug>.<cloud domain>, such as
+// ms.magictouch.maqsusi.education. Lower-case letters, digits and dashes; a few names are kept back.
+export const SLUG_RE = /^[a-z][a-z0-9-]{0,28}[a-z0-9]$/;
+export const RESERVED_SLUGS = ["www", "api", "app", "admin", "cloud", "mail", "static", "status", "help", "demo"];
+export const slugProblem = (s) =>
+  !SLUG_RE.test(String(s || ""))
+    ? "use 2 to 30 lower-case letters, digits or dashes, starting with a letter"
+    : RESERVED_SLUGS.includes(s)
+      ? `"${s}" is kept for MagicTouch itself`
+      : "";
+/** The school id that a request's Host header names on the cloud copy, or null. */
+export function slugOfHost(host, domain) {
+  const h = String(host || "")
+    .toLowerCase()
+    .replace(/:\d+$/, "");
+  const d = String(domain || "").toLowerCase();
+  if (!d || !h.endsWith("." + d)) return null;
+  const slug = h.slice(0, -d.length - 1);
+  return SLUG_RE.test(slug) ? slug : null;
+}
+
 /** The home addresses students and parents use: { tutor, parent } (null when online is off). */
 export function homeAddress(o) {
   if (!o || !o.on || !o.url || !SCHOOL_ID_RE.test(String(o.school || ""))) return null;
-  const base = `${cleanUrl(o.url)}/s/${o.school}`;
+  // the cloud copy tells the school its own address (https://ms.magictouch.maqsusi.education) once it has one
+  const own = /^https:\/\/[a-z0-9.-]+$/.test(String(o.home || "")) ? o.home : "";
+  const base = own || `${cleanUrl(o.url)}/s/${o.school}`;
   return { tutor: base + "/tutor/", parent: base + "/parent/" };
 }
 

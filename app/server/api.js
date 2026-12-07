@@ -90,6 +90,23 @@ export const DEFAULT_TEAMS = [
 ];
 const IMAGE_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
 const IMAGE_MAX = 200 * 1024; // characters of base64, about 150 KB of picture
+// The school's own logo and name, shown on the wall sign-in, MagicTutor and the parent page.
+const LOGO_MAX = 300 * 1024; // characters of base64, about 220 KB of picture
+export function cleanBranding(b) {
+  if (!b || typeof b !== "object") return null;
+  const name = String(b.name || "")
+    .replace(/[<>]/g, "")
+    .replace(CONTROL, "")
+    .trim()
+    .slice(0, 80);
+  const out = {};
+  if (name) out.name = name;
+  if (b.logo) {
+    if (typeof b.logo !== "string" || b.logo.length > LOGO_MAX || !IMAGE_RE.test(b.logo)) return null;
+    out.logo = b.logo;
+  }
+  return out;
+}
 function cleanTeams(list) {
   if (!Array.isArray(list) || list.length !== 4) return null;
   const out = [];
@@ -262,6 +279,13 @@ export function createApi({
       const t = bearer(headers);
       if (t) await store.deleteSession(sha256(t));
       return ok({ ok: true });
+    },
+
+    // The school's logo and name for sign-in pages: no login needed, nothing private in it.
+    "GET /api/branding": async () => {
+      const b = ((await store.getSettings()) || {}).branding || {};
+      const l = typeof licence === "function" ? await licence() : licence;
+      return ok({ name: b.name || (l && !l.demo && l.school) || "", logo: b.logo || null });
     },
 
     "GET /api/auth/me": async ({ user }) =>
@@ -459,6 +483,7 @@ export function createApi({
         mascots: MASCOTS,
         defaults: DEFAULT_TEAMS,
         simLook: st.simLook || "real",
+        branding: st.branding || {},
       });
     },
     "POST /api/school/settings": async ({ user, body }) => {
@@ -479,8 +504,14 @@ export function createApi({
           );
         st.teams = teams;
       }
+      if (body.branding !== undefined) {
+        const b = cleanBranding(body.branding);
+        if (!b)
+          return err(400, "The logo must be a PNG, JPG or WebP picture under 220 KB, and the name up to 80 letters.");
+        st.branding = b;
+      }
       await store.setSettings(st);
-      return ok({ teams: st.teams || DEFAULT_TEAMS, simLook: st.simLook || "real" });
+      return ok({ teams: st.teams || DEFAULT_TEAMS, simLook: st.simLook || "real", branding: st.branding || {} });
     },
 
     // ── School view: principal, HODs, floor in-charges ──

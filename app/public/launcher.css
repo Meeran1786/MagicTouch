@@ -111,6 +111,26 @@ input:focus-visible {
   width: 40px;
   height: 40px;
 }
+/* the school's own logo and name (School view → Teams and looks) above the MagicTouch mark */
+.auth-school {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.auth-school[hidden] {
+  display: none;
+}
+.auth-logo {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  flex: none;
+}
+.auth-school-name {
+  font: 700 26px/1.2 var(--head);
+  color: var(--ink);
+}
 .auth h1 {
   font: 700 34px/1.1 var(--head);
   margin: 28px 0 8px;

@@ -125,6 +125,12 @@ export function createSync({ store, now = () => Date.now(), dayKey, log = consol
       if (hash !== lastHash) status.sent++;
       lastHash = hash;
       const n = await applyItems(store, out.items, { at: new Date(now()).toISOString(), home: true });
+      // the school's own address on the cloud copy (https://ms.magictouch.maqsusi.education), when it has one
+      const home = typeof out.home === "string" ? out.home : "";
+      if (home !== (o.home || "")) {
+        const st = (await store.getSettings()) || {};
+        if (st.online) await store.setSettings({ ...st, online: { ...st.online, home } });
+      }
       status.received += n;
       status.lastOk = new Date(now()).toISOString();
       status.error = "";

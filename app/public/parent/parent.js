@@ -10,11 +10,14 @@ import { weekDays } from "/shared/schedule.js";
 import { MagicAudio } from "/shared/audio-engine.js";
 import { ScreenText } from "/shared/screen-text.js";
 import { PARENT_TEXT } from "./parent-text.js";
+import { showBranding } from "/shared/branding.js";
 
 const KIDS = "mtParentKids";
 const $ = (id) => document.getElementById(id);
 // on the MagicTouch cloud copy (home), the page lives at /s/<school>/…, and so does its API
 const BASE = (/^\/s\/[a-z0-9]+(?=\/)/.exec(location.pathname) || [""])[0];
+// the school's own logo and name in the top bar
+showBranding({ base: BASE, logo: document.getElementById("brandLogo"), name: document.getElementById("brandName") });
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,

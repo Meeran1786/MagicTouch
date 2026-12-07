@@ -8,6 +8,13 @@ import { cardArt } from "/shared/studio/card-art.js";
 import { teams } from "./teams.js";
 import { MagicAudio } from "/shared/audio-engine.js";
 import { parseLessonRef } from "/shared/curriculum-schema.js";
+import { showBranding } from "/shared/branding.js";
+// the school's own logo and name on the sign-in page
+showBranding({
+  logo: document.getElementById("brandLogo"),
+  name: document.getElementById("brandName"),
+  box: document.getElementById("brandBox"),
+});
 const POLL_MS = 1500;
 const TOKEN_KEY = "wallAuthToken",
   USERNAME_KEY = "wallAuthUsername";

@@ -8,6 +8,13 @@ import { levelLabel, LEVEL_KEYS } from "/shared/levels.js";
 import { PHASES, BOARDS, planActivities, packCounts, lessonRef, parseLessonRef } from "/shared/curriculum-schema.js";
 import { editOf, applyPlanEdit, linesOf } from "/shared/plan-edit.js";
 import { mondayOf, weekDays, DAY_NAMES, DAY_MAX } from "/shared/schedule.js";
+import { showBranding } from "/shared/branding.js";
+// the school's own logo and name on the sign-in page
+showBranding({
+  logo: document.getElementById("brandLogo"),
+  name: document.getElementById("brandName"),
+  box: document.getElementById("brandBox"),
+});
 
 const BOARD_SHORT = { cbse: "CBSE", "bse-tg": "Telangana SSC" };
 // Inter 1st and 2nd year are Classes 11 and 12 on CBSE
