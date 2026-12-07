@@ -20,6 +20,25 @@ activity, early-years ones included, is JSON data on the shared templates in `pu
 | Activities (150: Nursery to Intermediate)              | `public/activities/<id>/activity.json` plus media            |
 | Studio look: tokens, emoji, music, card art, catalogue | `public/shared/studio/`, `public/shared/catalog.js`          |
 
+## Install it at a school (Windows)
+
+Build the install package once, on any PC with internet, and copy the folder to a USB stick:
+
+```
+node tools/make-installer.js --download-node --licence <school>.json --out <usb stick>
+```
+
+On the school PC, double-click **Install MagicTouch** in that folder. It installs the wall to
+`C:\Program Files\MagicTouch` (Node.js included, no internet needed), keeps the school's data in
+`C:\ProgramData\MagicTouch\data` (logins, class lists, licence, logo, `.env` for the AI writer; upgrades never
+touch it), adds desktop and Start menu icons, starts the wall full screen when Windows starts, opens the firewall
+for the phone remote on private networks and keeps the screen awake. Then the **Wall check** page
+(`/setup-check/`) opens: server, licence, first login, projector, browser, speakers, IR camera, calibration and
+the phone address, each green, yellow or red. The staff guide is `/setup-guide/` (also in the package as
+_First-day guide.html_). Running a newer package upgrades in place; Start menu → MagicTouch → Uninstall removes
+the program and keeps the data. The scripts are in `install/windows/`; `.github/workflows/windows-install.yml`
+installs, starts, upgrades and uninstalls on a real Windows machine.
+
 ## Run it on the classroom PC
 
 Needs [Node.js](https://nodejs.org/) 18 or newer and Chrome or Edge. Nothing else, and no internet.
