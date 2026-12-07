@@ -146,6 +146,27 @@
           "level": "hard",
           "q": "Prove that √3 is irrational.",
           "answer": "Suppose √3 = p/q with p, q co-prime integers, q ≠ 0. Then 3q² = p², so 3 divides p², hence 3 divides p. Write p = 3m: 3q² = 9m², q² = 3m², so 3 divides q. Then 3 divides both p and q, which contradicts that they are co-prime. So √3 is irrational."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Two buses leave a depot together. One returns every 36 minutes and the other every 48 minutes. The depot manager wants to know when they will be back together.",
+          "parts": [
+            {
+              "q": "Find the LCM of 36 and 48.",
+              "answer": "144."
+            },
+            {
+              "q": "After how long are they together again?",
+              "answer": "144 minutes (2 h 24 min)."
+            },
+            {
+              "q": "Find the HCF of 36 and 48.",
+              "answer": "12."
+            }
+          ]
         }
       ]
     },
@@ -291,6 +312,27 @@
           "level": "hard",
           "q": "In a group of 60 students, 35 play cricket, 30 play football and 15 play both. Draw a Venn diagram and find how many play neither game.",
           "answer": "Only cricket = 35 − 15 = 20, only football = 30 − 15 = 15, both = 15. n(C ∪ F) = 35 + 30 − 15 = 50. Neither = 60 − 50 = 10. In the Venn diagram the overlap holds 15, the cricket-only part 20, the football-only part 15 and 10 lie outside both circles."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "In a class of 40, 25 students like cricket, 20 like kabaddi and 10 like both. Let A and B be these sets.",
+          "parts": [
+            {
+              "q": "Find n(A ∪ B).",
+              "answer": "35."
+            },
+            {
+              "q": "How many like neither?",
+              "answer": "5."
+            },
+            {
+              "q": "Find n(A − B).",
+              "answer": "15."
+            }
+          ]
         }
       ]
     },
@@ -436,6 +478,27 @@
           "level": "hard",
           "q": "Divide x³ − 3x² + 5x − 3 by x² − 2 and verify the division algorithm.",
           "answer": "Quotient x − 3, since (x² − 2)(x − 3) = x³ − 3x² − 2x + 6. Remainder = (x³ − 3x² + 5x − 3) − (x³ − 3x² − 2x + 6) = 7x − 9. Check: (x² − 2)(x − 3) + (7x − 9) = x³ − 3x² + 5x − 3, so dividend = divisor × quotient + remainder."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A rectangular plot has area x² + 5x + 6 square metres. One side is (x + 2) metres.",
+          "parts": [
+            {
+              "q": "Find the other side.",
+              "answer": "(x + 3) m."
+            },
+            {
+              "q": "Find the zeroes of x² + 5x + 6.",
+              "answer": "−2 and −3."
+            },
+            {
+              "q": "Find the sum and product of the zeroes.",
+              "answer": "−5 and 6."
+            }
+          ]
         }
       ]
     },
@@ -581,6 +644,27 @@
           "level": "hard",
           "q": "The cost of 5 oranges and 3 apples is ₹35 and the cost of 2 oranges and 4 apples is ₹28. Find the cost of one orange and one apple.",
           "answer": "5x + 3y = 35 and 2x + 4y = 28 (x + 2y = 14). From the second, x = 14 − 2y. Then 5(14 − 2y) + 3y = 35, 70 − 7y = 35, y = 5, x = 4. An orange costs ₹4 and an apple ₹5."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "experiment",
+          "level": "medium",
+          "q": "At a fair, 2 adult tickets and 3 child tickets cost ₹180. 3 adult and 2 child tickets cost ₹220.",
+          "parts": [
+            {
+              "q": "Write the equations.",
+              "answer": "2x + 3y = 180, 3x + 2y = 220."
+            },
+            {
+              "q": "Find the cost of each ticket.",
+              "answer": "Adult ₹60, child ₹20."
+            },
+            {
+              "q": "What is the cost for a family of 2 adults and 2 children?",
+              "answer": "₹160."
+            }
+          ]
         }
       ]
     },
@@ -726,6 +810,27 @@
           "level": "hard",
           "q": "A train travels 360 km at a uniform speed. If the speed were 5 km/h more, it would take 1 hour less. Find the speed.",
           "answer": "Let the speed be x km/h. 360/x − 360/(x + 5) = 1, so 360 × 5 = x(x + 5), x² + 5x − 1800 = 0, (x + 45)(x − 40) = 0. Speed cannot be negative, so the speed is 40 km/h."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "question",
+          "level": "medium",
+          "q": "A rectangular hall's length is 6 m more than its breadth, and its area is 160 sq m.",
+          "parts": [
+            {
+              "q": "Write the quadratic equation.",
+              "answer": "x² + 6x − 160 = 0."
+            },
+            {
+              "q": "Find the breadth and length.",
+              "answer": "10 m and 16 m."
+            },
+            {
+              "q": "Why is the other root rejected?",
+              "answer": "It is −16, and a length cannot be negative."
+            }
+          ]
         }
       ]
     },
@@ -871,6 +976,27 @@
           "level": "hard",
           "q": "A man saves ₹100 in the first month, ₹120 in the second, ₹140 in the third and so on. How much does he save in 2 years?",
           "answer": "It is an AP with a = 100, d = 20, n = 24. S₂₄ = 24/2 [2 × 100 + 23 × 20] = 12 × [200 + 460] = 12 × 660 = ₹7,920."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A worker's salary starts at ₹15,000 a month and rises by ₹500 every year.",
+          "parts": [
+            {
+              "q": "What is the salary in the 10th year?",
+              "answer": "₹19,500."
+            },
+            {
+              "q": "Is this an AP or GP?",
+              "answer": "An AP with d = 500."
+            },
+            {
+              "q": "In which year does the salary reach ₹20,000?",
+              "answer": "The 11th year."
+            }
+          ]
         }
       ]
     },
@@ -1016,6 +1142,27 @@
           "level": "hard",
           "q": "Plot A(−1, −1), B(3, −1), C(3, 2) and find the area of triangle ABC both from the graph and by the formula.",
           "answer": "AB is horizontal with length 4 and BC is vertical with length 3, so the triangle is right-angled at B, area = ½ × 4 × 3 = 6. Formula: half the absolute value of −1(−1 − 2) + 3(2 + 1) + 3(−1 + 1) = ½ × 12 = 6 square units."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "On a village map, the school is at A(2, 3), the temple at B(8, 11) and a well is midway between them.",
+          "parts": [
+            {
+              "q": "Find the distance AB.",
+              "answer": "10 units."
+            },
+            {
+              "q": "Find the well's position.",
+              "answer": "(5, 7)."
+            },
+            {
+              "q": "Find the slope of AB.",
+              "answer": "4/3."
+            }
+          ]
         }
       ]
     },
@@ -1161,6 +1308,27 @@
           "level": "hard",
           "q": "Prove the Pythagoras theorem.",
           "answer": "In right triangle ABC with the right angle at B, draw BD perpendicular to AC. Triangles ADB and ABC are similar (common angle A, both right-angled), so AD/AB = AB/AC, giving AB² = AD × AC. Similarly triangles BDC and ABC are similar, so BC² = DC × AC. Adding: AB² + BC² = AC(AD + DC) = AC²."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "experiment",
+          "level": "medium",
+          "q": "A 1.5 m tall student casts a 2 m shadow. At the same time, a tree casts a 12 m shadow.",
+          "parts": [
+            {
+              "q": "Why are the triangles similar?",
+              "answer": "Sun's rays make equal angles (AA similarity)."
+            },
+            {
+              "q": "Find the height of the tree.",
+              "answer": "9 m."
+            },
+            {
+              "q": "State the criterion used.",
+              "answer": "AA (angle-angle)."
+            }
+          ]
         }
       ]
     },
@@ -1306,6 +1474,27 @@
           "level": "hard",
           "q": "Draw a circle of radius 3 cm, take a point P 8 cm from its centre, construct the two tangents and find their length by calculation.",
           "answer": "Bisect OP to get M, draw a circle with centre M and radius MO to cut the given circle at A and B; PA and PB are the tangents. Length = √(OP² − r²) = √(64 − 9) = √55 ≈ 7.4 cm."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "From a point P 13 cm from the centre O of a circular well of radius 5 cm (on a drawing), a tangent PT is drawn.",
+          "parts": [
+            {
+              "q": "What angle does OT make with PT?",
+              "answer": "90°."
+            },
+            {
+              "q": "Find the length of PT.",
+              "answer": "12 cm."
+            },
+            {
+              "q": "How many tangents can be drawn from P?",
+              "answer": "Two, of equal length."
+            }
+          ]
         }
       ]
     },
@@ -1451,6 +1640,27 @@
           "level": "hard",
           "q": "A cylindrical tank of radius 1 m and height 2 m is to be filled from a pipe delivering 10 litres a minute. How long will it take? (π = 3.14)",
           "answer": "Volume = πr²h = 3.14 × 1 × 1 × 2 = 6.28 m³ = 6,280 litres. Time = 6280/10 = 628 minutes, about 10 hours 28 minutes."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "info",
+          "level": "medium",
+          "q": "A water tank is a cylinder of radius 7 m and height 10 m. Take π = 22/7.",
+          "parts": [
+            {
+              "q": "Find its volume.",
+              "answer": "1,540 m³."
+            },
+            {
+              "q": "How many litres does it hold?",
+              "answer": "15,40,000 litres."
+            },
+            {
+              "q": "Find its curved surface area.",
+              "answer": "440 m²."
+            }
+          ]
         }
       ]
     },
@@ -1596,6 +1806,27 @@
           "level": "hard",
           "q": "If sec A + tan A = p, show that sin A = (p² − 1)/(p² + 1).",
           "answer": "sec A − tan A = 1/p, since (sec A + tan A)(sec A − tan A) = sec²A − tan²A = 1. Adding: 2 sec A = p + 1/p, so sec A = (p² + 1)/2p. Subtracting: tan A = (p² − 1)/2p. sin A = tan A/sec A = (p² − 1)/(p² + 1)."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "In right triangle ABC, angle B = 90°, AB = 3 cm and BC = 4 cm.",
+          "parts": [
+            {
+              "q": "Find AC.",
+              "answer": "5 cm."
+            },
+            {
+              "q": "Find sin C.",
+              "answer": "3/5."
+            },
+            {
+              "q": "Find tan A.",
+              "answer": "4/3."
+            }
+          ]
         }
       ]
     },
@@ -1741,6 +1972,27 @@
           "level": "hard",
           "q": "From the top of a 60 m building, the angles of depression of the top and foot of a tower are 30° and 60°. Draw the figure and find the tower's height.",
           "answer": "Let the distance between them be d. From the foot: tan 60° = 60/d, so d = 60/√3 = 20√3 m. From the top of the tower: tan 30° = (60 − h)/d, so 60 − h = 20√3 × 1/√3 = 20. h = 40 m."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "draw",
+          "level": "medium",
+          "q": "From a point 30 m from the foot of a tower, the angle of elevation of its top is 60°.",
+          "parts": [
+            {
+              "q": "Draw a rough figure and name the right angle.",
+              "answer": "At the foot of the tower."
+            },
+            {
+              "q": "Find the height of the tower.",
+              "answer": "30√3 m (about 52 m)."
+            },
+            {
+              "q": "What would the angle be at a point where the distance equals the height?",
+              "answer": "45°."
+            }
+          ]
         }
       ]
     },
@@ -1886,6 +2138,27 @@
           "level": "hard",
           "q": "Two dice are thrown together. Find the probability that (i) the sum is 7, (ii) the numbers are the same, (iii) the sum is more than 10.",
           "answer": "There are 36 outcomes. (i) Sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1), so 6/36 = 1/6. (ii) Doublets: 6/36 = 1/6. (iii) Sum 11 or 12: (5,6), (6,5), (6,6), so 3/36 = 1/12."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A box has 12 cards numbered 1 to 12. One card is drawn at random in a game.",
+          "parts": [
+            {
+              "q": "Find P(even number).",
+              "answer": "1/2."
+            },
+            {
+              "q": "Find P(prime number).",
+              "answer": "5/12."
+            },
+            {
+              "q": "Find P(number greater than 12).",
+              "answer": "0."
+            }
+          ]
         }
       ]
     },
@@ -2031,6 +2304,27 @@
           "level": "hard",
           "q": "For the data: classes 0–10, 10–20, 20–30, 30–40, 40–50 with frequencies 5, 8, 15, 12, 10, find the mean by the assumed mean method.",
           "answer": "Class marks 5, 15, 25, 35, 45; take a = 25, d = −20, −10, 0, 10, 20. fd = −100, −80, 0, 120, 200; Σfd = 140, Σf = 50. Mean = 25 + 140/50 = 25 + 2.8 = 27.8."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "info",
+          "level": "medium",
+          "q": "Daily wages (₹) of 5 workers at a site are 400, 450, 500, 450 and 700.",
+          "parts": [
+            {
+              "q": "Find the mean.",
+              "answer": "₹500."
+            },
+            {
+              "q": "Find the median.",
+              "answer": "₹450."
+            },
+            {
+              "q": "Find the mode.",
+              "answer": "₹450."
+            }
+          ]
         }
       ]
     }
