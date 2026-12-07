@@ -1,0 +1,1143 @@
+{
+  "board": "dge-tn",
+  "level": "class-10",
+  "subject": "maths",
+  "subjectName": "Mathematics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. Chapter names follow the Tamil Nadu State Board (Samacheer Kalvi) Class 10 Mathematics textbook for 2026-27. A few units that match other boards' books share their period plans; the rest are written for Tamil Nadu. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "relations-and-functions",
+      "title": "Relations and Functions",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Relations and functions: Cartesian product, relations, functions and their types",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the Cartesian product of two sets and count its elements.",
+              "Define a relation and identify domain, co-domain and range.",
+              "Decide whether a relation is a function and classify functions (one-one, onto, bijection, constant, identity).",
+              "Find the composition of functions and recognise linear, quadratic, cubic and reciprocal functions."
+            ],
+            "prerequisites": ["Sets and set notation (Class 9).", "Plotting points on a graph."],
+            "keywords": [
+              {
+                "term": "Cartesian product",
+                "meaning": "A × B is the set of all ordered pairs (a, b) with a in A and b in B."
+              },
+              {
+                "term": "Relation",
+                "meaning": "Any subset of A × B."
+              },
+              {
+                "term": "Function",
+                "meaning": "A relation in which every element of A has exactly one image in B."
+              },
+              {
+                "term": "Composition",
+                "meaning": "(f ∘ g)(x) = f(g(x)): apply g first, then f."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Shirts and trousers",
+                "steps": ["Show 3 shirts and 2 trousers."],
+                "ask": ["How many different outfits can you make? Can you list them as pairs?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Arrow diagrams",
+                "steps": [
+                  "Pairs draw arrow diagrams for: students to their roll numbers, students to their favourite fruit, numbers to their squares.",
+                  "They check which diagrams have exactly one arrow from each element.",
+                  "They test the vertical line test on three graphs."
+                ],
+                "ask": ["Which diagrams are functions, and why?"],
+                "materials": ["Chart paper", "Graph sheets"],
+                "activity": {
+                  "id": "p11-maths-functions"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A × B = {(a, b) : a ∈ A, b ∈ B}; if n(A) = p and n(B) = q then n(A × B) = pq, and A × B ≠ B × A in general.",
+                  "A relation R from A to B is a subset of A × B; there are 2^(pq) relations. Domain: first elements; range: second elements actually used; co-domain: B.",
+                  "A function f : A → B links every element of A to exactly one element of B. Vertical line test: a graph is a function if no vertical line cuts it more than once.",
+                  "Types: one-one (distinct elements have distinct images), onto (range = co-domain), bijection (both), constant (all go to one value), identity f(x) = x. Linear f(x) = mx + c, quadratic ax² + bx + c, cubic ax³ + …, reciprocal 1/x.",
+                  "Composition: (f ∘ g)(x) = f(g(x)); in general f ∘ g ≠ g ∘ f, but composition is associative."
+                ],
+                "ask": ["Is every function a relation? Is every relation a function?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Machine chain",
+                "steps": ["Pairs use f(x) = 2x + 1 and g(x) = x² to find f(g(3)) and g(f(3))."],
+                "ask": ["Why are the two answers different?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: If n(A) = 3 and n(B) = 4, find n(A × B)."
+                ]
+              }
+            ],
+            "recap": "The Cartesian product pairs every element of one set with every element of another. A relation is any subset of it, and a function is a relation with exactly one image for each input. Functions may be one-one, onto, both, constant or identity, and they can be combined by composition, which is not commutative.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "If n(A) = 2 and n(B) = 5, then n(A × B) is",
+                  "options": ["7", "10", "25", "32"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A relation from A to B is a subset of",
+                  "options": ["A", "B", "A × B", "B × A only"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "A function that is both one-one and onto is called",
+                  "options": ["constant", "identity only", "bijection", "relation"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "If f(x) = x + 2 and g(x) = 3x, then (f ∘ g)(2) is",
+                  "options": ["8", "12", "6", "10"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The number of relations from a set with 2 elements to a set with 3 elements is",
+                  "options": ["6", "8", "64", "9"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Define a function.",
+                  "answer": "A relation from A to B in which every element of A has exactly one image in B."
+                },
+                {
+                  "q": "What is the vertical line test?",
+                  "answer": "A curve is the graph of a function if no vertical line meets it at more than one point."
+                },
+                {
+                  "q": "If f(x) = 3x − 2, find f(4).",
+                  "answer": "f(4) = 12 − 2 = 10."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "numbers-and-sequences",
+      "title": "Numbers and Sequences",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Numbers and sequences: Euclid's lemma, modular arithmetic, AP, GP and series",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use Euclid's division lemma and algorithm to find HCF.",
+              "State the fundamental theorem of arithmetic and use prime factorisation.",
+              "Use modular arithmetic (congruence) in simple problems.",
+              "Find terms and sums of arithmetic and geometric progressions and special series."
+            ],
+            "prerequisites": ["Factors, multiples, HCF and LCM.", "Patterns and simple sequences."],
+            "keywords": [
+              {
+                "term": "Euclid's division lemma",
+                "meaning": "For positive integers a and b there are unique integers q and r with a = bq + r, 0 ≤ r < b."
+              },
+              {
+                "term": "Congruence modulo n",
+                "meaning": "a ≡ b (mod n) when n divides a − b, i.e. a and b leave the same remainder on division by n."
+              },
+              {
+                "term": "Arithmetic progression",
+                "meaning": "A sequence with a constant difference d: a, a + d, a + 2d, …"
+              },
+              {
+                "term": "Geometric progression",
+                "meaning": "A sequence with a constant ratio r: a, ar, ar², …"
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Clock puzzle",
+                "steps": ["Ask: it is 9 o'clock now. What time will the clock show after 100 hours?"],
+                "ask": ["How can you answer without counting every hour?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Patterns at work",
+                "steps": [
+                  "Pairs find the HCF of 420 and 130 by repeated division.",
+                  "They work out remainders of 3, 3², 3³, … on division by 5 and spot the cycle.",
+                  "They build a sequence by adding 4 and another by doubling, then find the 10th term of each."
+                ],
+                "ask": ["Which sequence grows faster, and why?"],
+                "materials": ["Worksheets"],
+                "activity": {
+                  "id": "p10-maths-arithmetic-progressions"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Euclid's lemma a = bq + r (0 ≤ r < b); Euclid's algorithm applies it repeatedly; the last non-zero remainder is the HCF.",
+                  "Fundamental theorem of arithmetic: every composite number is a product of primes in exactly one way, apart from order.",
+                  "Modular arithmetic: a ≡ b (mod n) if n | (a − b). Clock times work modulo 12; days of the week modulo 7. Congruences can be added and multiplied.",
+                  "AP: tₙ = a + (n − 1)d, Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l). GP: tₙ = arⁿ⁻¹, Sₙ = a(rⁿ − 1)/(r − 1) for r ≠ 1.",
+                  "Special series: 1 + 2 + … + n = n(n + 1)/2; 1² + 2² + … + n² = n(n + 1)(2n + 1)/6; 1³ + … + n³ = [n(n + 1)/2]²; sum of the first n odd numbers = n²."
+                ],
+                "ask": ["Why is the sum of the first n odd numbers a perfect square?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Savings plan",
+                "steps": [
+                  "Pairs compare saving ₹100 more each month (AP) with doubling ₹10 each month (GP) for 10 months."
+                ],
+                "ask": ["Which plan gives more by month 10, and which is realistic?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the HCF of 84 and 36 by Euclid's algorithm."
+                ]
+              }
+            ],
+            "recap": "Euclid's lemma and algorithm give HCFs; every composite number factorises uniquely into primes; modular arithmetic studies remainders, as in clocks and calendars. APs add a common difference and GPs multiply by a common ratio, each with formulas for the nth term and sum, and special series have neat closed forms.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The HCF of 84 and 36 is",
+                  "options": ["6", "12", "18", "4"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The common difference of 7, 11, 15, … is",
+                  "options": ["7", "4", "11", "3"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "25 ≡ ____ (mod 7)",
+                  "options": ["3", "4", "5", "6"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The 6th term of the GP 3, 6, 12, … is",
+                  "options": ["48", "96", "192", "36"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "1 + 2 + 3 + … + 50 equals",
+                  "options": ["1,250", "1,275", "2,500", "2,550"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Euclid's division lemma.",
+                  "answer": "For positive integers a and b there exist unique integers q and r such that a = bq + r, where 0 ≤ r < b."
+                },
+                {
+                  "q": "Find the 15th term of the AP 2, 5, 8, …",
+                  "answer": "t₁₅ = 2 + 14 × 3 = 44."
+                },
+                {
+                  "q": "What time is it 100 hours after 9 o'clock?",
+                  "answer": "100 ≡ 4 (mod 12), so 9 + 4 = 13 ≡ 1: it shows 1 o'clock."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "algebra",
+      "title": "Algebra",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Algebra: three-variable equations, polynomials, rational expressions, quadratics and matrices",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Solve simultaneous linear equations in three variables.",
+              "Find GCD and LCM of polynomials and simplify rational expressions.",
+              "Find square roots of polynomials and solve quadratic equations; relate roots and coefficients.",
+              "Understand matrices, their order and types, and add, subtract, multiply and transpose them."
+            ],
+            "prerequisites": ["Linear equations in two variables.", "Factorisation of polynomials."],
+            "keywords": [
+              {
+                "term": "Rational expression",
+                "meaning": "A quotient p(x)/q(x) of two polynomials with q(x) ≠ 0."
+              },
+              {
+                "term": "Discriminant",
+                "meaning": "Δ = b² − 4ac of ax² + bx + c = 0; it decides the nature of the roots."
+              },
+              {
+                "term": "Matrix",
+                "meaning": "A rectangular arrangement of numbers in rows and columns."
+              },
+              {
+                "term": "Transpose",
+                "meaning": "The matrix Aᵀ obtained by interchanging rows and columns of A."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Three unknowns",
+                "steps": ["Pose: 2 pens, 1 pencil and 1 eraser cost ₹27; other combinations are given."],
+                "ask": ["How many facts do we need to find three unknown prices?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Rows and columns",
+                "steps": [
+                  "Groups record the marks of 3 students in 2 subjects as a table, then as a matrix.",
+                  "They add two such matrices (two tests) and discuss the meaning.",
+                  "They solve x² − 5x + 6 = 0 by factorising and check α + β and αβ."
+                ],
+                "ask": ["What do α + β and αβ have to do with the coefficients?"],
+                "materials": ["Worksheets"],
+                "activity": {
+                  "id": "p10-maths-quadratic-equations"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Three equations in x, y, z: eliminate one variable from two pairs, solve the resulting pair, then substitute back. A system may have one, none or infinitely many solutions.",
+                  "GCD and LCM of polynomials by factorisation; f(x) × g(x) = GCD × LCM. Rational expressions are simplified by cancelling common factors, and added or multiplied like fractions.",
+                  "Square root of a polynomial by factorisation or long division. Quadratic equations: solve by factorising, completing the square or the formula x = [−b ± √(b² − 4ac)]/2a. Δ > 0: real and unequal roots; Δ = 0: equal; Δ < 0: no real roots. α + β = −b/a, αβ = c/a. The graph y = ax² + bx + c is a parabola.",
+                  "A matrix of order m × n has m rows and n columns. Types: row, column, square, diagonal, scalar, identity, zero, triangular.",
+                  "Addition needs equal orders; AB exists when columns of A = rows of B; AB ≠ BA in general; (Aᵀ)ᵀ = A, (AB)ᵀ = BᵀAᵀ."
+                ],
+                "ask": ["Why can we not always multiply two matrices?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Price list",
+                "steps": ["Pairs solve: x + y + z = 6, x − y + z = 2, 2x + y − z = 1."],
+                "ask": ["How did you check your answer?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the nature of the roots of x² − 4x + 4 = 0."
+                ]
+              }
+            ],
+            "recap": "Algebra extends to three-variable systems, GCD and LCM of polynomials, rational expressions and square roots. Quadratic equations are solved by factorising, completing the square or the formula, with the discriminant deciding the roots and simple relations linking roots and coefficients. Matrices organise data and follow their own rules for addition, multiplication and transpose.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The order of a matrix with 2 rows and 3 columns is",
+                  "options": ["3 × 2", "2 × 3", "6", "5"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "If Δ = 0, the roots of a quadratic are",
+                  "options": ["real and equal", "real and unequal", "not real", "zero"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "For x² − 7x + 10 = 0, the sum of the roots is",
+                  "options": ["−7", "7", "10", "−10"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The GCD of (x² − 1) and (x² − 2x + 1) is",
+                  "options": ["x + 1", "x − 1", "(x − 1)²", "x² − 1"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "If A is 2 × 3 and B is 3 × 4, then AB is of order",
+                  "options": ["3 × 3", "2 × 4", "4 × 2", "not defined"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Solve x² − 5x + 6 = 0.",
+                  "answer": "(x − 2)(x − 3) = 0, so x = 2 or 3."
+                },
+                {
+                  "q": "Write the condition for multiplying matrices A and B.",
+                  "answer": "The number of columns of A must equal the number of rows of B."
+                },
+                {
+                  "q": "Simplify (x² − 9)/(x + 3).",
+                  "answer": "(x − 3)(x + 3)/(x + 3) = x − 3, for x ≠ −3."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "geometry",
+      "title": "Geometry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Geometry: similar triangles, basic proportionality, Pythagoras, tangents and concurrency",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Identify similar triangles and use AA, SAS and SSS similarity.",
+              "Prove and use the basic proportionality (Thales) theorem and the angle bisector theorem.",
+              "Prove and use the Pythagoras theorem and its converse.",
+              "Use tangent properties (including the alternate segment theorem) and the concurrency theorems of Ceva and Menelaus."
+            ],
+            "prerequisites": ["Congruence of triangles; properties of circles (Class 9)."],
+            "keywords": [
+              {
+                "term": "Similar triangles",
+                "meaning": "Triangles with equal corresponding angles and proportional corresponding sides."
+              },
+              {
+                "term": "Basic proportionality theorem",
+                "meaning": "A line parallel to one side of a triangle divides the other two sides in the same ratio."
+              },
+              {
+                "term": "Alternate segment theorem",
+                "meaning": "The angle between a tangent and a chord equals the angle in the alternate segment."
+              },
+              {
+                "term": "Ceva's theorem",
+                "meaning": "Lines AD, BE, CF through the vertices are concurrent if and only if (BD/DC)(CE/EA)(AF/FB) = 1."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Shadow height",
+                "steps": ["At the same time of day, a 1 m stick casts a 0.8 m shadow and a tree casts a 12 m shadow."],
+                "ask": ["How tall is the tree, and why does this work?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Measure and compare",
+                "steps": [
+                  "Pairs draw a triangle, draw a line parallel to one side and measure the four segments it cuts.",
+                  "They draw a tangent to a circle and measure the angle with the radius.",
+                  "They test 3, 4, 5 and 5, 12, 13 with a set square."
+                ],
+                "ask": ["What ratio did every pair find?"],
+                "materials": ["Ruler", "Compass", "Protractor"],
+                "activity": {
+                  "id": "p10-maths-triangles"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Similar triangles: AA, SAS and SSS criteria; ratio of areas = square of the ratio of corresponding sides.",
+                  "Basic proportionality theorem: DE ∥ BC gives AD/DB = AE/EC; its converse also holds. Angle bisector theorem: the bisector of angle A meets BC at D with BD/DC = AB/AC.",
+                  "Pythagoras: in a right triangle, hypotenuse² = sum of squares of the other sides; converse: if a² + b² = c², the angle opposite c is 90°.",
+                  "Tangents: a tangent is perpendicular to the radius at the point of contact; two tangents from an external point are equal; alternate segment theorem; PA × PB = PT² for a secant PAB and tangent PT.",
+                  "Concurrency: Ceva's theorem (cevians concurrent) and Menelaus' theorem (points collinear when the product of ratios is 1, using signed lengths). Construction of triangles similar to a given triangle and of tangents."
+                ],
+                "ask": ["Why must the two tangents from a point be equal?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Tree problem",
+                "steps": ["Pairs solve the shadow problem with similar triangles and draw the figure."],
+                "ask": ["What assumption about the sun did we make?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the basic proportionality theorem."
+                ]
+              }
+            ],
+            "recap": "Similar triangles have equal angles and proportional sides, which lets us measure heights and distances. The basic proportionality and angle bisector theorems give ratios inside triangles, Pythagoras links the sides of right triangles, tangents meet radii at right angles, and Ceva's and Menelaus' theorems test concurrency and collinearity.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A tangent to a circle is ____ to the radius at the point of contact.",
+                  "options": ["parallel", "perpendicular", "equal", "opposite"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Which is a Pythagorean triple?",
+                  "options": ["3, 4, 6", "5, 12, 13", "2, 3, 4", "6, 8, 12"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If DE ∥ BC with AD = 2, DB = 3 and AE = 4, then EC is",
+                  "options": ["6", "5", "8", "1.5"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Two similar triangles have sides in the ratio 2 : 3. Their areas are in the ratio",
+                  "options": ["2 : 3", "4 : 9", "8 : 27", "3 : 2"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 1 m stick casts a 0.8 m shadow while a tree casts a 12 m shadow. The tree's height is",
+                  "options": ["9.6 m", "15 m", "12.8 m", "10 m"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the Pythagoras theorem.",
+                  "answer": "In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides."
+                },
+                {
+                  "q": "State the angle bisector theorem.",
+                  "answer": "The internal bisector of an angle of a triangle divides the opposite side in the ratio of the sides containing the angle."
+                },
+                {
+                  "q": "The tangent from a point 13 cm from the centre of a circle of radius 5 cm has length?",
+                  "answer": "√(169 − 25) = 12 cm."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "coordinate-geometry",
+      "title": "Coordinate Geometry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Coordinate geometry: areas, slope and equations of straight lines",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the area of a triangle and a quadrilateral from the coordinates of the vertices.",
+              "Use area to test collinearity of three points.",
+              "Find the slope of a line and use it for parallel and perpendicular lines.",
+              "Write the equation of a line in slope-intercept, point-slope, two-point, intercept and general forms."
+            ],
+            "prerequisites": ["Distance and section formulae (Class 9).", "Plotting points."],
+            "keywords": [
+              {
+                "term": "Slope",
+                "meaning": "The steepness of a line: m = (y₂ − y₁)/(x₂ − x₁) = tan θ."
+              },
+              {
+                "term": "Collinear points",
+                "meaning": "Points that lie on one straight line; the triangle they form has zero area."
+              },
+              {
+                "term": "Intercept",
+                "meaning": "The distance from the origin at which a line cuts an axis."
+              },
+              {
+                "term": "General form",
+                "meaning": "ax + by + c = 0, the general equation of a straight line."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Steep or gentle?",
+                "steps": ["Show photos of a wheelchair ramp and a steep hill road."],
+                "ask": ["How could we describe the steepness of each with one number?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Grid work",
+                "steps": [
+                  "Pairs plot A(1, 2), B(4, 6), C(7, 10) and see whether they line up.",
+                  "They find the area of a triangle on the grid by counting squares and by the formula.",
+                  "They find slopes of two lines and check if they are parallel or perpendicular."
+                ],
+                "ask": ["What is true of the slopes of perpendicular lines?"],
+                "materials": ["Graph sheets"],
+                "activity": {
+                  "id": "p10-maths-coordinate-geometry"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Area of triangle with vertices (x₁, y₁), (x₂, y₂), (x₃, y₃) = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|. Area of a quadrilateral: split into two triangles or use the cross-product method taking vertices in order.",
+                  "Three points are collinear if the area of the triangle they form is zero (or the slopes between pairs are equal).",
+                  "Slope m = tan θ = (y₂ − y₁)/(x₂ − x₁); horizontal line m = 0, vertical line slope undefined. Parallel lines: m₁ = m₂; perpendicular lines: m₁m₂ = −1.",
+                  "Forms: y = mx + c; y − y₁ = m(x − x₁); (y − y₁)/(y₂ − y₁) = (x − x₁)/(x₂ − x₁); x/a + y/b = 1; ax + by + c = 0 with slope −a/b and y-intercept −c/b.",
+                  "Uses: road gradients, roof slopes, linear cost and distance-time graphs."
+                ],
+                "ask": ["Why is the slope of a vertical line undefined?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Equation hunt",
+                "steps": ["Pairs find the equation of the line through (2, 3) and (4, 7) in all forms."],
+                "ask": ["Which form was easiest to find, and which to draw?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the slope of the line through (1, 2) and (3, 8)."
+                ]
+              }
+            ],
+            "recap": "Coordinates let us compute areas of triangles and quadrilaterals and test collinearity. The slope measures steepness, equal slopes mean parallel lines and slopes with product −1 mean perpendicular lines. A line can be written in several equivalent forms depending on what we know.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The slope of the line through (1, 2) and (3, 8) is",
+                  "options": ["2", "3", "6", "1/3"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The slope of a horizontal line is",
+                  "options": ["0", "1", "undefined", "−1"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Lines with slopes 2 and −1/2 are",
+                  "options": ["parallel", "perpendicular", "the same line", "neither"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The area of the triangle with vertices (0, 0), (4, 0) and (0, 3) is",
+                  "options": ["12", "6", "7", "3.5"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The slope and y-intercept of 3x − 2y + 6 = 0 are",
+                  "options": ["3/2 and 3", "−3/2 and 3", "3/2 and −3", "2/3 and 6"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "When are three points collinear?",
+                  "answer": "When the area of the triangle they form is zero (equal slopes between pairs)."
+                },
+                {
+                  "q": "Find the equation of the line with slope 2 and y-intercept −3.",
+                  "answer": "y = 2x − 3."
+                },
+                {
+                  "q": "Write the intercept form of a line cutting the axes at 4 and 5.",
+                  "answer": "x/4 + y/5 = 1, i.e. 5x + 4y = 20."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "trigonometry",
+      "title": "Trigonometry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Trigonometry: identities and heights and distances",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Prove and use the identities sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ and 1 + cot²θ = cosec²θ.",
+              "Simplify and prove trigonometric expressions using identities.",
+              "Use angles of elevation and depression to find heights and distances.",
+              "Solve two-observer and moving-object problems."
+            ],
+            "prerequisites": ["Trigonometric ratios and standard angles (Class 9).", "Pythagoras theorem."],
+            "keywords": [
+              {
+                "term": "Trigonometric identity",
+                "meaning": "An equation in trigonometric ratios true for all angles where defined."
+              },
+              {
+                "term": "Angle of elevation",
+                "meaning": "The angle between the horizontal and the line of sight to an object above."
+              },
+              {
+                "term": "Angle of depression",
+                "meaning": "The angle between the horizontal and the line of sight to an object below."
+              },
+              {
+                "term": "Line of sight",
+                "meaning": "The line from the observer's eye to the object."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Tall tower",
+                "steps": ["Show a photo of a temple gopuram or a lighthouse."],
+                "ask": ["Can we find its height without climbing it?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Make a clinometer",
+                "steps": [
+                  "Groups make a clinometer from a protractor, straw and thread.",
+                  "They measure the angle of elevation of the top of a flagpole from a measured distance.",
+                  "They compute the height with tan θ and add their eye height."
+                ],
+                "ask": ["Why did different groups get slightly different answers?"],
+                "materials": ["Protractor", "Straw", "Thread", "Weight", "Measuring tape"],
+                "activity": {
+                  "id": "p10-maths-heights-distances"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "From x² + y² = r² on a circle: sin²θ + cos²θ = 1; dividing by cos²θ: 1 + tan²θ = sec²θ; dividing by sin²θ: 1 + cot²θ = cosec²θ.",
+                  "To prove identities: work on the more complicated side, write in sin and cos, use the identities, rationalise or factorise.",
+                  "Heights and distances: tan θ = opposite/adjacent in the right triangle formed by the object, the ground and the line of sight. Angle of elevation from A to B equals the angle of depression from B to A (alternate angles).",
+                  "Standard values: tan 30° = 1/√3, tan 45° = 1, tan 60° = √3; √3 ≈ 1.732.",
+                  "Two-angle problems: write tan for each position, then eliminate the unknown height or distance."
+                ],
+                "ask": ["Why is the angle of depression from B equal to the angle of elevation from A?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Lighthouse",
+                "steps": [
+                  "Pairs solve: from the top of a 60 m lighthouse, the angle of depression of a boat is 30°. How far is the boat?"
+                ],
+                "ask": ["If the boat moves towards the lighthouse, what happens to the angle?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Prove that (1 − cos²θ) cosec²θ = 1."
+                ]
+              }
+            ],
+            "recap": "Three Pythagorean identities link the trigonometric ratios and help prove and simplify expressions. Angles of elevation and depression, with tan of standard angles, let us find heights and distances that cannot be measured directly.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "sin²θ + cos²θ equals",
+                  "options": ["0", "1", "2", "tan θ"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "1 + tan²θ equals",
+                  "options": ["sec²θ", "cosec²θ", "cos²θ", "cot²θ"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "A tower casts a shadow equal to its height. The sun's angle of elevation is",
+                  "options": ["30°", "45°", "60°", "90°"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The value of sec²θ − tan²θ is",
+                  "options": ["0", "1", "−1", "2"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "From a point 30 m from a tower's foot, the angle of elevation of the top is 60°. The height is",
+                  "options": ["30 m", "30√3 m", "10√3 m", "15 m"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Define angle of depression.",
+                  "answer": "The angle between the horizontal line through the eye and the line of sight to an object below."
+                },
+                {
+                  "q": "Prove (1 − cos²θ) cosec²θ = 1.",
+                  "answer": "1 − cos²θ = sin²θ, and sin²θ × cosec²θ = 1."
+                },
+                {
+                  "q": "A kite string is 100 m long and makes 30° with the ground. How high is the kite?",
+                  "answer": "h = 100 sin 30° = 50 m."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "mensuration",
+      "title": "Mensuration",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Mensuration: surface area and volume of solids, combined solids and conversion",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find curved and total surface areas of cylinders, cones, spheres, hemispheres and frustums.",
+              "Find volumes of these solids.",
+              "Find surface areas and volumes of combined solids.",
+              "Solve problems of converting one solid into another with volume unchanged."
+            ],
+            "prerequisites": ["Areas of circles and plane figures.", "Volume of cuboid and cube (Class 8-9)."],
+            "keywords": [
+              {
+                "term": "Curved surface area",
+                "meaning": "The area of the curved part of a solid only."
+              },
+              {
+                "term": "Total surface area",
+                "meaning": "Curved surface area plus the areas of the flat faces."
+              },
+              {
+                "term": "Frustum",
+                "meaning": "The part of a cone left when the top is cut off by a plane parallel to the base."
+              },
+              {
+                "term": "Slant height",
+                "meaning": "l = √(h² + r²) for a cone."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Melt and recast",
+                "steps": ["Show a ball of clay and mould it into a cylinder."],
+                "ask": ["The shape changed. What stayed the same?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Solids in hand",
+                "steps": [
+                  "Groups measure a tin can, an ice-cream cone and a ball and compute their volumes.",
+                  "They fill a cone with sand and pour it into a cylinder of the same radius and height, counting cones.",
+                  "They roll a paper sheet into a cylinder and compare its area with the curved surface formula."
+                ],
+                "ask": ["How many cones filled the cylinder?"],
+                "materials": ["Tin can", "Paper cone", "Ball", "Sand", "Ruler"],
+                "activity": {
+                  "id": "p10-maths-surface-volume"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Cylinder: CSA = 2πrh, TSA = 2πr(h + r), V = πr²h. Hollow cylinder V = π(R² − r²)h.",
+                  "Cone: l = √(r² + h²), CSA = πrl, TSA = πr(l + r), V = ⅓πr²h (one-third of a cylinder with the same base and height).",
+                  "Sphere: SA = 4πr², V = 4/3 πr³. Hemisphere: CSA = 2πr², TSA = 3πr², V = 2/3 πr³.",
+                  "Frustum (radii R, r, height h, slant l = √(h² + (R − r)²)): CSA = π(R + r)l, V = ⅓πh(R² + Rr + r²).",
+                  "Combined solids: add surface areas of exposed parts only; volumes simply add. Conversion: volume of the original = volume of the new solid(s)."
+                ],
+                "ask": ["Why don't we add the hidden circle when a cone sits on a hemisphere?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Recast problem",
+                "steps": ["Pairs find how many balls of radius 1 cm can be made by melting a sphere of radius 3 cm."],
+                "ask": ["Would the total surface area stay the same? Why not?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for the volume of a cone."
+                ]
+              }
+            ],
+            "recap": "Each solid has formulas for curved and total surface area and volume, linked to the cylinder, cone and sphere. A frustum is a cut cone. In combined solids we add only the exposed surfaces but all the volumes, and when a solid is melted and recast its volume is unchanged.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The volume of a cylinder is",
+                  "options": ["2πrh", "πr²h", "⅓πr²h", "4/3 πr³"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The surface area of a sphere is",
+                  "options": ["2πr²", "3πr²", "4πr²", "πr²"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "A cone and a cylinder have the same base and height. The cone's volume is",
+                  "options": ["equal", "half", "one-third", "double"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "The total surface area of a solid hemisphere is",
+                  "options": ["2πr²", "3πr²", "4πr²", "πr²"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A sphere of radius 3 cm is melted into balls of radius 1 cm. The number of balls is",
+                  "options": ["3", "9", "27", "81"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find the slant height of a cone with r = 6 cm and h = 8 cm.",
+                  "answer": "l = √(36 + 64) = 10 cm."
+                },
+                {
+                  "q": "What is a frustum?",
+                  "answer": "The part of a cone between its base and a plane cut parallel to the base."
+                },
+                {
+                  "q": "Find the volume of a cylinder with r = 7 cm and h = 10 cm (π = 22/7).",
+                  "answer": "22/7 × 49 × 10 = 1,540 cm³."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "statistics-and-probability",
+      "title": "Statistics and Probability",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Statistics and probability: dispersion, standard deviation, coefficient of variation and probability",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find range and coefficient of range.",
+              "Compute variance and standard deviation for ungrouped and grouped data.",
+              "Use the coefficient of variation to compare consistency.",
+              "Use sample spaces, events and the addition theorem of probability."
+            ],
+            "prerequisites": ["Mean, median and mode (Class 9).", "Simple probability."],
+            "keywords": [
+              {
+                "term": "Dispersion",
+                "meaning": "How spread out data values are around a central value."
+              },
+              {
+                "term": "Standard deviation",
+                "meaning": "σ = √(Σ(x − x̄)²/n), the root mean square deviation from the mean."
+              },
+              {
+                "term": "Coefficient of variation",
+                "meaning": "CV = (σ/x̄) × 100; a smaller CV means more consistent data."
+              },
+              {
+                "term": "Mutually exclusive events",
+                "meaning": "Events that cannot happen together."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Who is more consistent?",
+                "steps": ["Show two batters' scores: A 50, 50, 50, 50, 50 and B 0, 100, 20, 80, 50."],
+                "ask": ["Both average 50. Which one would you pick for the team, and why?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Spread and chance",
+                "steps": [
+                  "Groups compute the range and standard deviation of their own heights.",
+                  "They roll two dice 36 times, record sums, and compare with the sample space.",
+                  "They find P(sum 7) from the experiment and from theory."
+                ],
+                "ask": ["Why does the experiment not exactly match the theory?"],
+                "materials": ["Dice", "Tally sheets"],
+                "activity": {
+                  "id": "p10-maths-statistics"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Range R = L − S; coefficient of range = (L − S)/(L + S).",
+                  "Variance σ² = Σ(x − x̄)²/n = Σx²/n − (Σx/n)²; SD σ = √variance. For grouped data use Σfd² and the assumed mean method. Adding a constant to all values does not change σ; multiplying by k multiplies σ by k.",
+                  "Coefficient of variation CV = σ/x̄ × 100 compares consistency: the smaller the CV, the more consistent.",
+                  "Probability: random experiment, sample space S, event A; P(A) = n(A)/n(S), 0 ≤ P(A) ≤ 1, P(A') = 1 − P(A).",
+                  "Addition theorem: P(A ∪ B) = P(A) + P(B) − P(A ∩ B); for mutually exclusive events P(A ∪ B) = P(A) + P(B)."
+                ],
+                "ask": ["Why do we subtract P(A ∩ B) in the addition theorem?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Card game",
+                "steps": ["Pairs find the probability of drawing a king or a heart from a pack of 52 cards."],
+                "ask": ["Why is it not 4/52 + 13/52?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the range and coefficient of range of 12, 7, 20, 15, 9."
+                ]
+              }
+            ],
+            "recap": "Range, variance and standard deviation measure how spread out data are, and the coefficient of variation compares consistency. Probability measures chance using sample spaces and events, and the addition theorem combines events, subtracting the overlap.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The range of 4, 9, 2, 15, 7 is",
+                  "options": ["11", "13", "15", "2"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The probability of a sure event is",
+                  "options": ["0", "1/2", "1", "2"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "If every value is increased by 5, the standard deviation",
+                  "options": ["increases by 5", "is unchanged", "doubles", "becomes 0"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Two coins are tossed. The probability of at least one head is",
+                  "options": ["1/4", "1/2", "3/4", "1"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "A card is drawn from 52. P(king or heart) is",
+                  "options": ["17/52", "16/52", "4/13", "1/2"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find the coefficient of range of 12, 7, 20, 15, 9.",
+                  "answer": "L = 20, S = 7: (20 − 7)/(20 + 7) = 13/27 ≈ 0.48."
+                },
+                {
+                  "q": "What does a smaller coefficient of variation mean?",
+                  "answer": "The data are more consistent (less variable relative to the mean)."
+                },
+                {
+                  "q": "State the addition theorem of probability.",
+                  "answer": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    }
+  ]
+}
