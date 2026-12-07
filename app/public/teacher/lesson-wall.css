@@ -538,12 +538,12 @@ body.lw[data-tab="model3d"] .lw-copy {
 .lp-map.lp-two,
 .lp-map.lp-three {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px 12px;
   align-content: start;
 }
 .lp-map.lp-three {
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px 8px;
 }
 .lp-map.lp-three li {

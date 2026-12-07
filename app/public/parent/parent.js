@@ -104,7 +104,12 @@ async function loadIndex() {
   }
 }
 const packName = (k) => (packs.get(k) || {}).name || k.split(".").pop();
-const chapterTitle = (k, ch) => ((packs.get(k) || {}).chapters || new Map()).get(ch) || ch.replace(/-/g, " ");
+// a chapter id ("electricity"), or its number in the book ("12") as the wall's lesson screens record it
+const chapterTitle = (k, ch) => {
+  const p = packs.get(k) || {};
+  const id = /^\d+$/.test(ch) && p.order ? p.order[+ch - 1] || ch : ch;
+  return (p.chapters || new Map()).get(id) || String(id).replace(/-/g, " ");
+};
 
 // ── the parent code ──
 function askCode() {

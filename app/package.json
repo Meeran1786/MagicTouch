@@ -16,7 +16,9 @@
     "voices:audition": "node scripts/voice-audition.js",
     "voices:check": "node scripts/generate-voices.js --dry-run",
     "voices:audit": "node tools/voice-audit.js",
-    "curriculum": "node tools/curriculum.js"
+    "curriculum": "node tools/curriculum.js",
+    "demo": "node tools/demo-school.js --serve",
+    "demo:rebuild": "node tools/demo-school.js --force"
   },
   "engines": {
     "node": ">=18"

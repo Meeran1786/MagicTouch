@@ -29,3 +29,16 @@ export function chapterExists(pack, chapter) {
   const set = all.get(pack);
   return !!set && set.has(chapter);
 }
+
+/**
+ * The wall's lesson refs and week plans name a chapter by its number in the book
+ * ("cbse.class-10-science.12.1"); practice and levels use its id. "12" → "magnetic-effects-…";
+ * an id, or a number the index can't place, comes back as it was.
+ */
+export function chapterId(pack, chapter) {
+  const c = String(chapter);
+  if (!/^\d+$/.test(c)) return c;
+  const all = load();
+  const set = all && all.get(pack);
+  return (set && [...set][+c - 1]) || c;
+}
