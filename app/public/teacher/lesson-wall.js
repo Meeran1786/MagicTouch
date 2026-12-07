@@ -280,7 +280,14 @@ async function main() {
     const other = id === "diagram" ? views.model3d : views.diagram;
     other.replaceChildren();
     if (!a) return view.replaceChildren(el("p", "lw-none", "This phase has no wall activity."));
-    const src = `/engine/?a=${encodeURIComponent(a.id)}&wall=1` + (a.step ? "&step=" + encodeURIComponent(a.step) : "");
+    const src =
+      `/engine/?a=${encodeURIComponent(a.id)}&wall=1` +
+      (a.step ? "&step=" + encodeURIComponent(a.step) : "") +
+      (id === "model3d" ? "&look=real" : "") +
+      // the same simulation on both tabs: Diagram shows its drawing, 3D its model
+      (id === "diagram" && wall.model3d && wall.model3d.id === a.id && wall.model3d.step === a.step
+        ? "&look=diagram"
+        : "");
     const old = view.querySelector("iframe");
     if (old && old.dataset.src === src) return;
     const f = el("iframe", "lw-frame");

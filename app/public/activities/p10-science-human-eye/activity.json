@@ -154,6 +154,22 @@
           "P": "0 - 100 / F"
         },
         "picture": "<svg viewBox=\"0 0 680 260\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"mygl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"mymt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"mysh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"myds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><circle cx=\"560\" cy=\"130\" r=\"80\" fill=\"#FFFFFF\" stroke=\"#C98FA6\" stroke-width=\"5\" filter=\"url(#myds)\"/><path d=\"M560 50 A80 80 0 0 1 560 210\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"7\" opacity=\".7\"/><ellipse cx=\"500\" cy=\"130\" rx=\"12\" ry=\"32\" fill=\"url(#mygl)\" stroke=\"#5B9DB8\" stroke-width=\"3\"/><path d=\"M412 70 H428 Q418 130 428 190 H412 Q422 130 412 70 Z\" fill=\"url(#mygl)\" stroke=\"#5B9DB8\" stroke-width=\"3\"/><path d=\"M20 110 H420 L500 {116-1.2*min(-P,5)} L638 130 M20 150 H420 L500 {144+1.2*min(-P,5)} L638 130\" stroke=\"#E96E24\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"210\" y=\"60\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">P = {P:2} D</text><text x=\"210\" y=\"96\" font-size=\"20\" font-weight=\"700\" fill=\"#2E86AB\" text-anchor=\"middle\">f = −{F} cm (concave lens)</text><text x=\"210\" y=\"200\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Far point: {F} cm away</text></svg>",
+        "scene3d": {
+          "kind": "eye",
+          "bind": {
+            "power": "P"
+          },
+          "readouts": [
+            {
+              "show": "Lens power P = {P:2} D",
+              "color": "#631654"
+            },
+            {
+              "show": "Far point = {F} cm",
+              "color": "#E96E24"
+            }
+          ]
+        },
         "solution": {
           "title": "Working it out",
           "lines": [

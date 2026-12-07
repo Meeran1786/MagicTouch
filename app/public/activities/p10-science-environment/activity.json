@@ -74,6 +74,30 @@
           "L4": "E / 1000"
         },
         "picture": "<svg viewBox=\"0 0 680 300\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"pygl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"pymt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"pysh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"pyds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect x=\"40\" y=\"240\" width=\"600\" height=\"52\" rx=\"10\" fill=\"#2FA86A\" filter=\"url(#pyds)\"/><text x=\"56\" y=\"273\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\">Plants (producers)</text><text x=\"624\" y=\"273\" font-size=\"21\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"end\">{E} kJ</text><rect x=\"100\" y=\"180\" width=\"480\" height=\"52\" rx=\"10\" fill=\"#F3A328\" filter=\"url(#pyds)\"/><text x=\"116\" y=\"213\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\">Grasshoppers</text><text x=\"564\" y=\"213\" font-size=\"21\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"end\">{E/10} kJ</text><rect x=\"160\" y=\"120\" width=\"360\" height=\"52\" rx=\"10\" fill=\"#E96E24\" filter=\"url(#pyds)\"/><text x=\"176\" y=\"153\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\">Frogs</text><text x=\"504\" y=\"153\" font-size=\"21\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"end\">{E/100} kJ</text><rect x=\"220\" y=\"60\" width=\"240\" height=\"52\" rx=\"10\" fill=\"#CC3054\" filter=\"url(#pyds)\"/><text x=\"236\" y=\"93\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\">Snakes</text><text x=\"444\" y=\"93\" font-size=\"21\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"end\">{E/1000} kJ</text><text x=\"340\" y=\"30\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">About 10% passes up each level</text></svg>",
+        "scene3d": {
+          "kind": "pyramid",
+          "bind": {
+            "energy": "E"
+          },
+          "readouts": [
+            {
+              "show": "Plants: {E} kJ",
+              "color": "#2FA86A"
+            },
+            {
+              "show": "Grasshoppers: {L2} kJ",
+              "color": "#9A6A1E"
+            },
+            {
+              "show": "Frogs: {L3} kJ",
+              "color": "#E96E24"
+            },
+            {
+              "show": "Snakes: {L4} kJ",
+              "color": "#CC3054"
+            }
+          ]
+        },
         "solution": {
           "title": "Working it out",
           "lines": [

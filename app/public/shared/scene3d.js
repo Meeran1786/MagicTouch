@@ -263,6 +263,58 @@ function sdfBody(sdf, C, seg) {
 // ---------- kits: one per subject, each a code-built object with its own motion ----------
 // A kit returns { root, parts: {name: Vector3 anchor}, labels: [{text, part}], tick(t, dt, inputs),
 //                 flows: [{curve, dir, color}], fit: {y, scale} }
+// ---------- small helpers for the chapter kits ----------
+// a glossy Studio material
+const glossy = (color, o) =>
+  new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: 0.35, clearcoat: 0.8 }, o || {}));
+// a thin cylinder that can be stretched between two points every frame: rod(mat).between(a, b)
+function rod(mat, r = 0.03) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 10), mat),
+    up = V(0, 1, 0),
+    d = V(0, 0, 0);
+  m.between = (a, b) => {
+    d.subVectors(b, a);
+    const L = d.length();
+    m.visible = L > 1e-4;
+    if (!m.visible) return m;
+    m.position.copy(a).addScaledVector(d, 0.5);
+    m.scale.set(1, L, 1);
+    m.quaternion.setFromUnitVectors(up, d.divideScalar(L));
+    return m;
+  };
+  return m;
+}
+// a path of straight pieces whose points a kit may move every frame (light rays, lines of sight);
+// flow beads run along it at an even speed
+class Path3 extends THREE.Curve {
+  constructor(pts) {
+    super();
+    this.pts = pts || [V(0, 0, 0), V(0, 0, 0)];
+  }
+  getPoint(u, out = new THREE.Vector3()) {
+    const p = this.pts;
+    let L = 0;
+    for (let i = 1; i < p.length; i++) L += p[i].distanceTo(p[i - 1]);
+    let left = u * L;
+    for (let i = 1; i < p.length; i++) {
+      const s = p[i].distanceTo(p[i - 1]);
+      if (left <= s || i === p.length - 1) return out.copy(p[i - 1]).lerp(p[i], s ? Math.min(1, left / s) : 0);
+      left -= s;
+    }
+    return out.copy(p[0]);
+  }
+  getPointAt(u, out) {
+    return this.getPoint(u, out);
+  }
+}
+// an invisible box that fixes the space a kit's moving scene may use, so the camera fits it once
+function bounds(root, lo, hi) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z), new THREE.MeshBasicMaterial());
+  b.position.set((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, (lo.z + hi.z) / 2);
+  b.visible = false;
+  root.add(b);
+}
+
 const KITS = {
   heart(low) {
     const root = new THREE.Group(),
@@ -1192,6 +1244,1090 @@ const KITS = {
       },
     };
   },
+
+  // ---------- chapter kits (2026-12-07): Class 10 first, reused by Classes 9, 11 and 12 ----------
+
+  // Convex lens on an optical bench (Light; Ray optics). Inputs: object distance u and focal
+  // length f, in cm. The object is a candle; rays from its flame (parallel → through F, through
+  // the optical centre, through F → parallel) meet at the image, real and inverted beyond F,
+  // virtual and upright inside F. Light beads run along two rays.
+  lens(low) {
+    const root = new THREE.Group(),
+      S = 0.07; // world units per cm
+    bounds(root, V(-4.7, -2.35, -0.9), V(4.7, 2.0, 0.9));
+    const plum = glossy(0x3d0e37),
+      steel = glossy(0xc9c4ce, { metalness: 0.8, roughness: 0.3 });
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.14, 0.6), plum);
+    rail.position.y = -2.25;
+    const axis = rod(new THREE.MeshBasicMaterial({ color: 0x631654, transparent: true, opacity: 0.35 }), 0.012);
+    axis.between(V(-4.6, 0, 0), V(4.6, 0, 0));
+    const lensMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 48, 32),
+      new THREE.MeshPhysicalMaterial({
+        color: 0xbfe3f5,
+        transparent: true,
+        opacity: 0.5,
+        roughness: 0.05,
+        clearcoat: 1,
+        depthWrite: false,
+      }),
+    );
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.05, 12, 64), plum);
+    rim.rotation.y = Math.PI / 2;
+    const post = rod(steel, 0.05).between(V(0, -1.55, 0), V(0, -2.2, 0));
+    root.add(rail, axis, lensMesh, rim, post);
+    // the candle: wax, wick and a glowing flame; its top (y = 1) is the tip of the object
+    const candle = () => {
+      const g = new THREE.Group();
+      const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.78, 24), glossy(0xfff4e0));
+      wax.position.y = 0.39;
+      const flame = new THREE.Mesh(
+        new THREE.SphereGeometry(1, 20, 14),
+        new THREE.MeshStandardMaterial({ color: 0xffc04d, emissive: 0xf3a328, emissiveIntensity: 1.2 }),
+      );
+      flame.scale.set(0.07, 0.12, 0.07);
+      flame.position.y = 0.88;
+      g.add(wax, flame);
+      g.traverse((m) => m.isMesh && (m.castShadow = true));
+      return g;
+    };
+    const obj = candle(),
+      img = candle();
+    img.traverse((m) => {
+      if (m.isMesh) {
+        m.material = m.material.clone();
+        m.material.transparent = true;
+      }
+    });
+    const objPost = rod(steel, 0.04),
+      imgPost = rod(steel, 0.04);
+    root.add(obj, img, objPost, imgPost);
+    const dot = (c, r) =>
+      new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color: c }));
+    const F = [dot(0xe96e24, 0.07), dot(0xe96e24, 0.07)],
+      F2 = [dot(0x631654, 0.05), dot(0x631654, 0.05)];
+    root.add(...F, ...F2);
+    const rayMat = new THREE.MeshBasicMaterial({ color: 0xf3a328 }),
+      ghostMat = new THREE.MeshBasicMaterial({ color: 0xf3a328, transparent: true, opacity: 0.35 });
+    const rays = [0, 1, 2, 3, 4, 5, 6].map(() => rod(rayMat, 0.022)),
+      ghosts = [0, 1].map(() => rod(ghostMat, 0.014));
+    root.add(...rays, ...ghosts);
+    const p1 = new Path3(),
+      p2 = new Path3();
+    // from a through b, on until the edge of the bench's frame
+    const out = (a, b) => {
+      const d = V(0, 0, 0).subVectors(b, a);
+      let k = Infinity;
+      if (d.x > 1e-6) k = Math.min(k, (4.6 - a.x) / d.x);
+      if (d.y > 1e-6) k = Math.min(k, (1.9 - a.y) / d.y);
+      if (d.y < -1e-6) k = Math.min(k, (-2.1 - a.y) / d.y);
+      return a.clone().addScaledVector(d, Math.max(0, k));
+    };
+    let su = 30,
+      sf = 10;
+    const where = {};
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.12, 0, 0],
+      spin: "sway",
+      sway: 0.12,
+      parts: {
+        lens: V(0, 1.75, 0),
+        object: () => where.obj,
+        image: () => where.img,
+        focus: () => where.f,
+      },
+      labels: [
+        { text: "Object", part: "object", color: "#E96E24" },
+        { text: "Convex lens", part: "lens", color: "#631654" },
+        { text: "Principal focus", part: "focus", color: "#E96E24" },
+        { text: "Image", part: "image", color: "#CC3054" },
+      ],
+      flows: [
+        { curve: p1, color: 0xffc04d },
+        { curve: p2, color: 0xffc04d },
+      ],
+      tick(t, inp, dt) {
+        const k = Math.min(1, (dt || 0) * 5);
+        su += ((inp.u || 30) - su) * k;
+        sf += ((inp.f || 10) - sf) * k;
+        const u = su,
+          f = sf,
+          x0 = -u * S,
+          fx = f * S;
+        lensMesh.scale.set(0.08 + 1.6 / f, 1.48, 1.48);
+        F[0].position.set(-fx, 0, 0);
+        F[1].position.set(fx, 0, 0);
+        F2[0].position.set(-2 * fx, 0, 0);
+        F2[1].position.set(2 * fx, 0, 0);
+        F2.forEach((m) => (m.visible = 2 * fx < 4.6));
+        obj.position.set(x0, 0, 0);
+        objPost.between(V(x0, 0, 0), V(x0, -2.2, 0));
+        const tip = V(x0, 1, 0),
+          hit = V(0, 1, 0),
+          o = V(0, 0, 0);
+        rays.forEach((r) => (r.visible = false));
+        ghosts.forEach((r) => (r.visible = false));
+        let n = 0;
+        const seg = (a, b) => rays[n++].between(a, b);
+        const near = Math.abs(u - f) < 0.6,
+          v = near ? Infinity : (u * f) / (u - f),
+          m = near ? 0 : v / u; // v < 0: a virtual image on the object's side
+        // ray 1: parallel to the axis, then through F
+        const r1 = out(hit, V(fx, 0, 0));
+        seg(tip, hit);
+        seg(hit, r1);
+        p1.pts = [tip, hit, r1];
+        // ray 2: through the optical centre, straight on
+        const r2 = out(o, V(-x0, -1, 0));
+        seg(tip, r2);
+        p2.pts = [tip, r2];
+        img.visible = imgPost.visible = false;
+        where.img = null;
+        if (!near && v > 0) {
+          // ray 3: through F on the object's side, then parallel
+          const low3 = V(0, -m, 0);
+          if (m < 2.1) {
+            seg(tip, low3);
+            seg(low3, out(low3, V(1, -m, 0)));
+          }
+          const ix = v * S;
+          if (ix < 4.6 && m < 2.05) {
+            img.visible = imgPost.visible = true;
+            img.position.set(ix, 0, 0);
+            img.rotation.z = Math.PI;
+            img.scale.setScalar(m);
+            img.traverse((q) => q.isMesh && (q.material.opacity = 0.92));
+            imgPost.between(V(ix, -m, 0), V(ix, -2.2, 0));
+            where.img = V(ix + 0.75, -m * 0.55, 1.2);
+          }
+        } else if (!near && v < 0) {
+          // a virtual image: the rays spread out, their dashed backward lines meet behind the object
+          const ix = v * S,
+            vt = V(ix, -m, 0);
+          if (ix > -4.6 && -m < 1.95) {
+            img.visible = true;
+            img.position.set(ix, 0, 0);
+            img.rotation.z = 0;
+            img.scale.setScalar(-m);
+            img.traverse((q) => q.isMesh && (q.material.opacity = 0.38));
+            ghosts[0].between(hit, vt);
+            ghosts[1].between(tip, vt);
+            where.img = V(ix - 0.7, -m * 0.6, 1.2);
+          }
+        }
+        where.obj = V(x0 + 0.1, 1.45, 1.2); // forward, so the pill is never taken for a far side
+        where.f = fx < 4.2 ? V(fx, -0.4, 0.3) : null;
+        return { pulse: 0.4, speed: 1 };
+      },
+    };
+  },
+
+  // A short-sighted eye corrected by a concave lens (Human eye). Input: P, the power of the lens in
+  // dioptres (negative). A cut-away eyeball (cornea, iris, eye lens, retina, optic nerve) with
+  // parallel light that the concave lens spreads just enough to focus on the retina.
+  eye(low) {
+    const root = new THREE.Group();
+    bounds(root, V(-3.7, -1.4, -1.4), V(2.9, 1.4, 1.4));
+    const C = V(0.6, 0, 0),
+      R = 1.3;
+    // sclera with a wedge cut away towards the class, lined with the pink retina
+    const wedge = [Math.PI * 0.8, Math.PI * 1.4];
+    const sclera = new THREE.Mesh(
+      new THREE.SphereGeometry(R, 64, 40, wedge[0], wedge[1]),
+      new THREE.MeshPhysicalMaterial({ color: 0xfbf7f2, roughness: 0.45, clearcoat: 0.6 }),
+    );
+    const retina = new THREE.Mesh(
+      new THREE.SphereGeometry(R * 0.96, 64, 40, wedge[0], wedge[1]),
+      new THREE.MeshStandardMaterial({ color: 0xd9667a, roughness: 0.7, side: THREE.BackSide }),
+    );
+    sclera.position.copy(C);
+    retina.position.copy(C);
+    sclera.castShadow = true;
+    const cornea = new THREE.Mesh(
+      new THREE.SphereGeometry(0.62, 40, 20, 0, Math.PI * 2, 0, 0.95),
+      new THREE.MeshPhysicalMaterial({
+        color: 0xd6eef9,
+        transparent: true,
+        opacity: 0.45,
+        clearcoat: 1,
+        roughness: 0.05,
+        depthWrite: false,
+      }),
+    );
+    cornea.rotation.z = Math.PI / 2;
+    cornea.position.set(-0.22, 0, 0);
+    const iris = new THREE.Mesh(
+      new THREE.RingGeometry(0.2, 0.55, 48),
+      new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.6, side: THREE.DoubleSide }),
+    );
+    iris.rotation.y = Math.PI / 2;
+    iris.position.set(-0.5, 0, 0);
+    const eyeLens = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 40, 24),
+      new THREE.MeshPhysicalMaterial({ color: 0xf4ecd0, transparent: true, opacity: 0.75, clearcoat: 1 }),
+    );
+    eyeLens.scale.set(0.22, 0.48, 0.48);
+    eyeLens.position.set(-0.3, 0, 0);
+    const nerve = rod(glossy(0xf1cf8a), 0.17).between(V(1.85, -0.05, 0), V(2.8, -0.35, 0));
+    root.add(sclera, retina, cornea, iris, eyeLens, nerve);
+    // the spectacle lens: thin in the middle, thick at the rim (rebuilt as its power changes)
+    const glass = new THREE.MeshPhysicalMaterial({
+      color: 0xbfe3f5,
+      transparent: true,
+      opacity: 0.55,
+      roughness: 0.05,
+      clearcoat: 1,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const spec = new THREE.Mesh(new THREE.BufferGeometry(), glass);
+    spec.rotation.z = Math.PI / 2;
+    spec.position.x = -2.0;
+    const frameRing = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.045, 10, 64), glossy(0x3d0e37));
+    frameRing.rotation.y = Math.PI / 2;
+    frameRing.position.x = -2.0;
+    root.add(spec, frameRing);
+    let builtP = null;
+    const buildSpec = (p) => {
+      const c = 0.035,
+        e = c + 0.07 * Math.abs(p);
+      spec.geometry.dispose();
+      spec.geometry = new THREE.LatheGeometry(
+        [
+          V(0.001, -c, 0),
+          V(0.5, -(c + (e - c) * 0.3), 0),
+          V(0.92, -e, 0),
+          V(0.92, e, 0),
+          V(0.5, c + (e - c) * 0.3, 0),
+          V(0.001, c, 0),
+        ],
+        48,
+      );
+      builtP = p;
+    };
+    const rayMat = new THREE.MeshBasicMaterial({ color: 0xf3a328 });
+    const ys = [0.42, 0, -0.42];
+    const rays = ys.map(() => [0, 1, 2].map(() => rod(rayMat, 0.02)));
+    rays.flat().forEach((r) => root.add(r));
+    const paths = ys.map(() => new Path3());
+    const focus = new THREE.Mesh(
+      new THREE.SphereGeometry(0.08, 16, 12),
+      new THREE.MeshBasicMaterial({ color: 0x2fa86a }),
+    );
+    focus.position.set(C.x + R * 0.94, 0, 0);
+    root.add(focus);
+    let sp = -1;
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.1, 0.3, 0],
+      spin: "sway",
+      sway: 0.3,
+      parts: {
+        cornea: V(-0.75, 0.75, 0.2),
+        lens: V(-0.3, -0.75, 0.3),
+        retina: V(1.5, 1.05, 0.7),
+        nerve: V(2.45, -0.75, 0.4),
+        glasses: V(-2.0, 1.2, 0),
+      },
+      labels: [
+        { text: "Concave lens", part: "glasses", color: "#631654" },
+        { text: "Cornea", part: "cornea", color: "#4D6FD0" },
+        { text: "Eye lens", part: "lens", color: "#E96E24" },
+        { text: "Retina", part: "retina", color: "#CC3054" },
+        { text: "Optic nerve", part: "nerve", color: "#9A6A1E" },
+      ],
+      flows: paths.map((c) => ({ curve: c, color: 0xffc04d })),
+      tick(t, inp, dt) {
+        sp += ((inp.power == null ? -1 : inp.power) - sp) * Math.min(1, (dt || 0) * 5);
+        if (builtP === null || Math.abs(sp - builtP) > 0.02) buildSpec(sp);
+        const spread = 1 + 0.18 * Math.abs(sp);
+        ys.forEach((y, i) => {
+          const a = V(-3.6, y, 0),
+            b = V(-2.0, y, 0),
+            c = V(-0.3, Math.max(-0.46, Math.min(0.46, y * spread)), 0),
+            d = focus.position.clone();
+          rays[i][0].between(a, b);
+          rays[i][1].between(b, c);
+          rays[i][2].between(c, d);
+          paths[i].pts = [a, b, c, d];
+        });
+        return { pulse: 0.4, speed: 1 };
+      },
+    };
+  },
+
+  // The magnetic field of a straight wire carrying a current (Magnetic effects of current).
+  // Inputs: current I (A) and the compass's distance r (cm). Field lines are circles round the
+  // wire, brighter where the field is strong; magenta beads run round them (anticlockwise seen
+  // from above, for a current going up: the right-hand thumb rule) faster for a bigger current.
+  fieldwire(low) {
+    const root = new THREE.Group();
+    bounds(root, V(-2.4, -1.35, -1.75), V(2.4, 1.75, 1.75));
+    const card = new THREE.Mesh(
+      new THREE.BoxGeometry(4.6, 0.06, 3.4),
+      new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.6, clearcoat: 0.3 }),
+    );
+    card.receiveShadow = true;
+    const copper = new THREE.MeshPhysicalMaterial({ color: 0xd08a4a, metalness: 0.9, roughness: 0.25, clearcoat: 0.6 });
+    const wire = rod(copper, 0.07).between(V(0, -1.3, 0), V(0, 1.45, 0));
+    wire.castShadow = true;
+    const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.36, 24), glossy(0xf3a328));
+    arrow.position.y = 1.55;
+    root.add(card, wire, arrow);
+    const RAD = [0.45, 0.85, 1.3, 1.8];
+    const ringMats = RAD.map(() => new THREE.MeshBasicMaterial({ color: 0xcc3054, transparent: true, opacity: 0.5 }));
+    RAD.forEach((r, i) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.018, 8, 96), ringMats[i]);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.04;
+      root.add(ring);
+    });
+    // anticlockwise from above: angle a goes from +x towards −z
+    const circle = (r) =>
+      new THREE.CatmullRomCurve3(
+        Array.from({ length: 32 }, (_, i) => {
+          const a = (i / 32) * Math.PI * 2;
+          return V(r * Math.cos(a), 0.06, -r * Math.sin(a));
+        }),
+        true,
+      );
+    // the compass on the card, and a bright ring through it
+    const compass = new THREE.Group();
+    const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.07, 32), glossy(0xffffff));
+    const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.03, 8, 40), glossy(0x3d0e37));
+    bezel.rotation.x = Math.PI / 2;
+    bezel.position.y = 0.035;
+    const needle = new THREE.Group();
+    const north = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.19, 12), glossy(0xcc3054));
+    north.rotation.z = -Math.PI / 2;
+    north.position.x = 0.095;
+    const south = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.19, 12), glossy(0xe8e0e6));
+    south.rotation.z = Math.PI / 2;
+    south.position.x = -0.095;
+    needle.add(north, south);
+    needle.position.y = 0.07;
+    compass.add(dial, bezel, needle);
+    compass.position.y = 0.06;
+    compass.traverse((m) => m.isMesh && (m.castShadow = true));
+    const hi = new THREE.Mesh(
+      new THREE.TorusGeometry(1, 0.03, 8, 96),
+      new THREE.MeshBasicMaterial({ color: 0xf3a328, transparent: true, opacity: 0.85 }),
+    );
+    hi.rotation.x = Math.PI / 2;
+    hi.position.y = 0.05;
+    root.add(compass, hi);
+    const A = (-40 * Math.PI) / 180; // the compass sits towards the class
+    let sr = 1,
+      si = 2,
+      hiR = 0;
+    const where = {};
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.5, 0, 0],
+      spin: "sway",
+      parts: {
+        current: V(0.45, 1.2, 0),
+        field: () => where.field,
+        compass: () => where.compass,
+      },
+      labels: [
+        { text: "Current", part: "current", color: "#E96E24" },
+        { text: "Magnetic field line", part: "field", color: "#CC3054" },
+        { text: "Compass", part: "compass", color: "#631654" },
+      ],
+      flows: [{ curve: new THREE.LineCurve3(V(0, -1.25, 0.08), V(0, 1.4, 0.08)), color: 0xffc04d }].concat(
+        RAD.slice(0, 3).map((r) => ({ curve: circle(r), color: 0xff5a6e })),
+      ),
+      tick(t, inp, dt) {
+        const k = Math.min(1, (dt || 0) * 5);
+        si += ((inp.current == null ? 2 : inp.current) - si) * k;
+        sr += ((inp.distance == null ? 3 : inp.distance) - sr) * k;
+        // r from 1 to 10 cm is drawn from 0.35 to 1.95 on the card (not to scale)
+        const R = 0.35 + ((Math.max(1, Math.min(10, sr)) - 1) / 9) * 1.6;
+        if (Math.abs(R - hiR) > 0.01) {
+          hi.scale.set(R, R, 1);
+          hiR = R;
+        }
+        RAD.forEach((r, i) => {
+          const cm = 1 + ((r - 0.35) / 1.6) * 9;
+          ringMats[i].opacity = Math.min(0.95, 0.12 + (0.22 * si) / cm);
+        });
+        compass.position.set(R * Math.cos(A), 0.06, -R * Math.sin(A));
+        // the needle's north end follows the field line (tangent, anticlockwise), with a small wobble
+        needle.rotation.y = A + Math.PI / 2 + (0.06 * Math.sin(t * 3)) / Math.max(1, si);
+        where.compass = V(R * Math.cos(A) + 0.3, -0.45, -R * Math.sin(A) + 0.2);
+        where.field = V(-RAD[2] * 0.9, 0.35, -0.6);
+        return { pulse: 0.2, speed: 0.25 + si / 6 };
+      },
+    };
+  },
+
+  // A capsule: a cylinder with a hemisphere at each end (Surface areas and volumes). Inputs:
+  // radius r and cylinder length h, in cm. The parts are two colours so the class sees what the
+  // solid is made of; the radius and the total length are drawn on it. Scaled to fit, true in shape.
+  capsule(low) {
+    const root = new THREE.Group();
+    bounds(root, V(-2.4, -1.6, -1.0), V(2.4, 1.1, 1.0));
+    const body = new THREE.Group();
+    root.add(body);
+    const cyl = new THREE.Mesh(
+      new THREE.CylinderGeometry(1, 1, 1, 64, 1, true),
+      glossy(0xcc3054, { side: THREE.DoubleSide }),
+    );
+    cyl.rotation.z = Math.PI / 2;
+    const hemi = () => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2), glossy(0xe96e24));
+      m.castShadow = true;
+      return m;
+    };
+    const left = hemi(),
+      right = hemi();
+    left.rotation.z = Math.PI / 2;
+    right.rotation.z = -Math.PI / 2;
+    cyl.castShadow = true;
+    const seamMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const seams = [0, 1].map(() => {
+      const s = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 8, 80), seamMat);
+      s.rotation.y = Math.PI / 2;
+      return s;
+    });
+    body.add(cyl, left, right, ...seams);
+    const radius = rod(new THREE.MeshBasicMaterial({ color: 0x2fa86a }), 0.025);
+    const dimMat = new THREE.MeshBasicMaterial({ color: 0x631654 });
+    const dim = rod(dimMat, 0.02),
+      ticks = [rod(dimMat, 0.02), rod(dimMat, 0.02)];
+    root.add(radius, dim, ...ticks);
+    let sr = 3,
+      sh = 8,
+      S = 0.25;
+    const where = {};
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.25, 0, 0],
+      spin: "sway",
+      parts: {
+        hemi: () => where.hemi,
+        cyl: () => where.cyl,
+        radius: () => where.radius,
+        length: () => where.length,
+      },
+      labels: [
+        { text: "Hemisphere", part: "hemi", color: "#E96E24" },
+        { text: "Cylinder", part: "cyl", color: "#CC3054" },
+        { text: "Radius", part: "radius", color: "#2FA86A" },
+        { text: "Total length", part: "length", color: "#631654" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        const k = Math.min(1, (dt || 0) * 5);
+        sr += ((inp.r == null ? 3 : inp.r) - sr) * k;
+        sh += ((inp.h == null ? 8 : inp.h) - sh) * k;
+        // drawn as large as fits (world units per cm), so a small capsule is as clear as a big one
+        S += (Math.min(0.3, 4.4 / (Math.max(0, sh) + 2 * sr), 1.25 / sr) - S) * k;
+        const r = sr * S,
+          h = Math.max(0, sh) * S,
+          y = -1.45 + r;
+        body.position.y = y;
+        cyl.visible = h > 0.01;
+        cyl.scale.set(r, Math.max(h, 0.001), r);
+        left.scale.setScalar(r);
+        right.scale.setScalar(r);
+        left.position.x = -h / 2;
+        right.position.x = h / 2;
+        seams.forEach((s, i) => {
+          s.scale.set(r, r, r);
+          s.position.x = i ? h / 2 : -h / 2;
+          s.visible = h > 0.01;
+        });
+        radius.between(V(h / 2, y, 0), V(h / 2, y + r, 0));
+        const L = h / 2 + r,
+          dy = -1.52;
+        dim.between(V(-L, dy, 0.9), V(L, dy, 0.9));
+        ticks[0].between(V(-L, dy - 0.08, 0.9), V(-L, dy + 0.08, 0.9));
+        ticks[1].between(V(L, dy - 0.08, 0.9), V(L, dy + 0.08, 0.9));
+        where.hemi = V(-h / 2 - r * 0.5, y + r + 0.3, 0.3);
+        where.cyl = h > 0.5 ? V(0, y + r + 0.3, 0) : null;
+        where.radius = V(h / 2 + 0.75, y + r * 0.5, 0.3);
+        where.length = V(0, dy - 0.28, 0.9);
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
+
+  // Heights and distances: an observer's instrument on level ground looks up at the top of a
+  // tower (Applications of trigonometry). Inputs: distance d (m) and angle of elevation θ (°).
+  // h = d tan θ; the whole scene is scaled to fit, so the shape of the triangle is always true.
+  tower(low) {
+    const root = new THREE.Group(),
+      G = -1.75; // the ground
+    bounds(root, V(-2.7, -1.95, -1.1), V(2.7, 1.8, 1.1));
+    const ground = new THREE.Mesh(
+      new THREE.BoxGeometry(5.6, 0.16, 2.2),
+      new THREE.MeshPhysicalMaterial({ color: 0x9fd6a8, roughness: 0.8 }),
+    );
+    ground.position.y = G - 0.08;
+    ground.receiveShadow = true;
+    const towerGeo = new THREE.BoxGeometry(0.5, 1, 0.5);
+    towerGeo.translate(0, 0.5, 0);
+    const tower = new THREE.Mesh(towerGeo, glossy(0x631654));
+    tower.castShadow = true;
+    const XT = 2.2;
+    tower.position.set(XT, G, 0);
+    const beacon = new THREE.Mesh(
+      new THREE.SphereGeometry(0.1, 16, 12),
+      new THREE.MeshStandardMaterial({ color: 0xf3a328, emissive: 0xe96e24, emissiveIntensity: 0.9 }),
+    );
+    root.add(ground, tower, beacon);
+    // the observer and the instrument (a small telescope on a tripod) at ground level
+    const person = new THREE.Group();
+    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.32, 6, 16), glossy(0x2fa86a));
+    torso.position.y = 0.38;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), glossy(0xc98d62));
+    head.position.y = 0.72;
+    person.add(torso, head);
+    person.traverse((m) => m.isMesh && (m.castShadow = true));
+    const scope = rod(glossy(0x3d0e37), 0.045);
+    const legs = [0, 1, 2].map(() => rod(glossy(0xc9c4ce, { metalness: 0.7 }), 0.015));
+    root.add(person, scope, ...legs);
+    const sight = rod(new THREE.MeshBasicMaterial({ color: 0xf3a328 }), 0.022),
+      level = rod(new THREE.MeshBasicMaterial({ color: 0x631654, transparent: true, opacity: 0.5 }), 0.014),
+      height = rod(new THREE.MeshBasicMaterial({ color: 0xcc3054 }), 0.018);
+    root.add(sight, level, height);
+    const arc = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xe96e24 }));
+    root.add(arc);
+    let sd = 30,
+      st = 45,
+      sk = 0.05,
+      arcT = null;
+    const sightPath = new Path3();
+    const where = {};
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.12, 0, 0],
+      spin: "sway",
+      parts: {
+        tower: () => where.tower,
+        observer: () => where.observer,
+        sight: () => where.sight,
+        angle: () => where.angle,
+      },
+      labels: [
+        { text: "Tower", part: "tower", color: "#631654" },
+        { text: "Line of sight", part: "sight", color: "#E96E24" },
+        { text: "Angle of elevation", part: "angle", color: "#E96E24" },
+        { text: "Observer", part: "observer", color: "#2FA86A" },
+      ],
+      flows: [{ curve: sightPath, color: 0xffc04d }],
+      tick(t, inp, dt) {
+        const k = Math.min(1, (dt || 0) * 5);
+        sd += ((inp.d == null ? 30 : inp.d) - sd) * k;
+        st += ((inp.angle == null ? 45 : inp.angle) - st) * k;
+        const th = (Math.max(1, Math.min(85, st)) * Math.PI) / 180,
+          h = sd * Math.tan(th);
+        sk += (Math.min(4.3 / sd, 3.35 / h) - sk) * k;
+        const H = h * sk,
+          xo = XT - sd * sk,
+          top = V(XT, G + H, 0),
+          eye = V(xo, G, 0);
+        tower.scale.y = H;
+        beacon.position.set(XT, G + H + 0.06, 0);
+        person.position.set(xo - 0.3, G, -0.25);
+        const dir = V(Math.cos(th), Math.sin(th), 0);
+        scope.between(eye.clone().addScaledVector(dir, -0.15), eye.clone().addScaledVector(dir, 0.3));
+        legs.forEach((l, i) => {
+          const a = (i * Math.PI * 2) / 3;
+          l.between(eye, V(xo + 0.16 * Math.cos(a), G - 0.02, 0.16 * Math.sin(a)));
+        });
+        sight.between(eye, top);
+        sightPath.pts = [eye, top];
+        level.between(eye, V(XT, G + 0.01, 0));
+        height.between(V(XT - 0.3, G, 0.3), V(XT - 0.3, G + H, 0.3));
+        if (arcT === null || Math.abs(th - arcT) > 0.005) {
+          arc.geometry.dispose();
+          arc.geometry = new THREE.TorusGeometry(0.55, 0.025, 8, 40, th);
+          arcT = th;
+        }
+        arc.position.copy(eye);
+        where.tower = V(XT, G + H + 0.4, 1.0);
+        where.observer = V(xo - 0.3, G + 1.1, 1.0);
+        where.sight = V(xo + (XT - xo) * 0.45 - 0.5, G + H * 0.45 + 0.3, 0);
+        where.angle = V(xo + 0.85, G + 0.25, 0.4);
+        return { pulse: 0.3, speed: 1 };
+      },
+    };
+  },
+
+  // Mendel's cross with pea plants (Heredity). Inputs: how many "tall" (T) factors each parent
+  // has, 0 (tt), 1 (Tt) or 2 (TT). Two parent plants stand behind; the four offspring in front are
+  // the four boxes of the cross, each tall when it gets at least one T. Heights glide as they change.
+  peas(low) {
+    const root = new THREE.Group(),
+      BASE = -1.6;
+    bounds(root, V(-2.6, -1.65, -1.4), V(2.6, 1.45, 1.2));
+    const pot = glossy(0xc4683a, { roughness: 0.6, clearcoat: 0.2 }),
+      soil = new THREE.MeshStandardMaterial({ color: 0x5a3a24, roughness: 1 }),
+      stemMat = glossy(0x2fa86a, { roughness: 0.5 }),
+      leafMat = glossy(0x48b973, { roughness: 0.45, side: THREE.DoubleSide }),
+      petal = glossy(0x9b4fb5),
+      podMat = glossy(0x7cc46b);
+    const plant = (x, z, s) => {
+      const g = new THREE.Group();
+      g.position.set(x, BASE, z);
+      g.scale.setScalar(s);
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.4, 28), pot);
+      p.position.y = 0.2;
+      const d = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.03, 28), soil);
+      d.position.y = 0.39;
+      const stemGeo = new THREE.CylinderGeometry(0.035, 0.045, 1, 10);
+      stemGeo.translate(0, 0.5, 0);
+      const stem = new THREE.Mesh(stemGeo, stemMat);
+      stem.position.y = 0.4;
+      const top = new THREE.Group();
+      [0, 1, 2, 3, 4].forEach((i) => {
+        const pe = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), petal);
+        pe.position.set(0.07 * Math.cos(i * 1.26), 0.03, 0.07 * Math.sin(i * 1.26));
+        pe.scale.set(1, 0.6, 1);
+        top.add(pe);
+      });
+      const pod = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.16, 4, 10), podMat);
+      pod.rotation.z = 0.9;
+      pod.position.set(0.1, -0.12, 0);
+      top.add(pod);
+      const leaves = [0, 1, 2, 3, 4, 5].map((i) => {
+        const l = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 8), leafMat);
+        l.scale.set(1, 0.18, 0.55);
+        l.rotation.y = i % 2 ? Math.PI : 0;
+        return l;
+      });
+      g.add(p, d, stem, top, ...leaves);
+      g.traverse((m) => m.isMesh && (m.castShadow = true));
+      root.add(g);
+      return { g, stem, top, leaves, H: 1.6 };
+    };
+    const parents = [plant(-0.95, -0.95, 0.82), plant(0.95, -0.95, 0.82)];
+    const kids = [-1.95, -0.65, 0.65, 1.95].map((x) => plant(x, 0.55, 1));
+    const cross = new THREE.Mesh(
+      new THREE.TorusGeometry(0.13, 0.03, 8, 24),
+      new THREE.MeshBasicMaterial({ color: 0x631654 }),
+    );
+    const bar = rod(new THREE.MeshBasicMaterial({ color: 0x631654 }), 0.03).between(V(-0.12, 0, 0), V(0.12, 0, 0));
+    const bar2 = rod(new THREE.MeshBasicMaterial({ color: 0x631654 }), 0.03).between(V(0, -0.12, 0), V(0, 0.12, 0));
+    const mark = new THREE.Group();
+    mark.add(bar, bar2);
+    mark.rotation.z = Math.PI / 4;
+    mark.position.set(0, BASE + 0.9, -0.95);
+    cross.visible = false;
+    root.add(mark, cross);
+    const TALL = 1.75,
+      SHORT = 0.55;
+    const grow = (p, want, k) => {
+      p.H += (want - p.H) * k;
+      p.stem.scale.y = p.H;
+      p.top.position.y = 0.4 + p.H + 0.02;
+      p.leaves.forEach((l, i) => {
+        const f = 0.25 + 0.68 * (Math.floor(i / 2) / 2);
+        l.position.set(i % 2 ? -0.13 : 0.13, 0.4 + p.H * f, 0);
+      });
+    };
+    let lastTall = null,
+      lastShort = null;
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.18, 0, 0],
+      spin: "sway",
+      parts: {
+        parents: () => V(-0.95, BASE + 0.82 * (0.45 + parents[0].H) + 0.45, 0.2),
+        offspring: () => V(0, BASE - 0.05, 1.25),
+        tall: () => lastTall,
+        short: () => lastShort,
+      },
+      labels: [
+        { text: "Parents", part: "parents", color: "#631654" },
+        { text: "Tall plant", part: "tall", color: "#2FA86A" },
+        { text: "Short plant", part: "short", color: "#E96E24" },
+        { text: "Offspring", part: "offspring", color: "#CC3054" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        const k = Math.min(1, (dt || 0) * 3);
+        const a = Math.round(inp.a == null ? 2 : inp.a),
+          b = Math.round(inp.b == null ? 0 : inp.b);
+        const g1 = [a >= 1, a >= 2],
+          g2 = [b >= 1, b >= 2];
+        grow(parents[0], a >= 1 ? TALL : SHORT, k);
+        grow(parents[1], b >= 1 ? TALL : SHORT, k);
+        lastTall = lastShort = null;
+        kids.forEach((p, i) => {
+          const tall = g1[i >> 1] || g2[i & 1];
+          grow(p, tall ? TALL : SHORT, k);
+          p.g.rotation.z = Math.sin(t * 1.3 + i) * 0.025;
+          const at = V(p.g.position.x, BASE + 0.4 + p.H + 0.35, 0.55);
+          if (tall && !lastTall) lastTall = at;
+          if (!tall && !lastShort) lastShort = at;
+        });
+        parents.forEach((p, i) => (p.g.rotation.z = Math.sin(t * 1.1 + 5 + i) * 0.02));
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
+
+  // A pyramid of energy (Our environment). Input: E, the energy the producers capture (kJ). The
+  // Sun feeds the producers; at each step up only about a tenth goes on (amber beads, fewer and
+  // fewer), the rest is lost as heat (red beads drifting off). Not to scale.
+  pyramid(low) {
+    const root = new THREE.Group(),
+      B = -1.6,
+      HT = 0.6;
+    bounds(root, V(-3.1, -1.7, -2.3), V(2.6, 1.95, 2.3));
+    const W = [4.4, 3.2, 2.1, 1.1],
+      COL = [0x2fa86a, 0xf3a328, 0xe96e24, 0xcc3054];
+    const slabs = W.map((w, i) => {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(w, HT * 0.96, w * 0.9),
+        glossy(COL[i], { emissive: COL[i], emissiveIntensity: 0.05 }),
+      );
+      m.position.y = B + HT * (i + 0.5);
+      m.castShadow = true;
+      root.add(m);
+      return m;
+    });
+    // grass on the producers
+    const grass = glossy(0x1f8a52);
+    for (let i = 0; i < (low ? 8 : 16); i++) {
+      const c = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.22, 6), grass);
+      const a = (i / 16) * Math.PI * 2;
+      c.position.set(1.85 * Math.cos(a) * (i % 2 ? 1 : 0.92), B + HT + 0.1, 1.7 * Math.sin(a) * (i % 2 ? 1 : 0.92));
+      root.add(c);
+    }
+    const sun = new THREE.Mesh(
+      new THREE.SphereGeometry(0.38, 32, 20),
+      new THREE.MeshStandardMaterial({ color: 0xffd36b, emissive: 0xf3a328, emissiveIntensity: 1 }),
+    );
+    sun.position.set(-2.6, 1.5, 0);
+    root.add(sun);
+    // own beads: sun → producers, then up each level (10 : 3 : 1), and heat lost at each level
+    const top = (i) => V(0, B + HT * (i + 1), 0);
+    const lanes = [
+      { a: sun.position.clone(), b: V(-1.2, B + HT + 0.05, 0.2), n: 10, c: 0xffc04d },
+      { a: V(-0.9, B + HT * 0.6, 0.6), b: top(1).add(V(-0.3, 0.05, 0.3)), n: 7, c: 0xffc04d },
+      { a: V(-0.6, B + HT * 1.6, 0.5), b: top(2).add(V(-0.2, 0.05, 0.2)), n: 3, c: 0xffc04d },
+      { a: V(-0.3, B + HT * 2.6, 0.3), b: top(3).add(V(0, 0.05, 0.1)), n: 1, c: 0xffc04d },
+    ];
+    [0, 1, 2, 3].forEach((i) =>
+      lanes.push({
+        a: V(W[i] * 0.45, B + HT * (i + 0.5), 0),
+        b: V(W[i] * 0.45 + 0.9, B + HT * (i + 0.5) + 0.7, 0.2),
+        n: low ? 1 : 3,
+        c: 0xff6a4d,
+        heat: true,
+      }),
+    );
+    const geo = new THREE.SphereGeometry(0.07, 10, 8);
+    const beads = [];
+    lanes.forEach((l, li) => {
+      const n = low ? Math.min(l.n, li === 0 ? 4 : 2) : l.n;
+      for (let j = 0; j < n; j++) {
+        const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: l.c, transparent: true }));
+        m.userData = { l, u: j / n };
+        root.add(m);
+        beads.push(m);
+      }
+    });
+    let se = 10000;
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.32, 0.5, 0],
+      spin: "sway",
+      parts: {
+        sun: V(-2.6, 2.05, 0),
+        p0: V(0, B + HT * 0.5, W[0] * 0.45 + 0.1),
+        p1: V(0, B + HT * 1.5, W[1] * 0.45 + 0.1),
+        p2: V(0, B + HT * 2.5, W[2] * 0.45 + 0.1),
+        p3: V(0, B + HT * 3.5, W[3] * 0.45 + 0.1),
+        heat: V(W[1] * 0.45 + 1.1, B + HT * 1.5 + 0.9, 0.2),
+      },
+      labels: [
+        { text: "Sun", part: "sun", color: "#E96E24" },
+        { text: "Top carnivores", part: "p3", color: "#CC3054" },
+        { text: "Carnivores", part: "p2", color: "#E96E24" },
+        { text: "Herbivores", part: "p1", color: "#9A6A1E" },
+        { text: "Producers", part: "p0", color: "#2FA86A" },
+        { text: "Heat lost", part: "heat", color: "#CC3054" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        se += ((inp.energy == null ? 10000 : inp.energy) - se) * Math.min(1, (dt || 0) * 4);
+        const f = Math.max(0, Math.min(1, (Math.log10(Math.max(1000, se)) - 3) / 1.3)); // 1 000 → 20 000 kJ
+        slabs.forEach((s, i) => (s.material.emissiveIntensity = 0.04 + 0.22 * f * Math.pow(0.55, i)));
+        sun.scale.setScalar(0.85 + 0.3 * f);
+        const sp = 0.18 + 0.25 * f;
+        beads.forEach((m) => {
+          const d = m.userData;
+          d.u = (d.u + (dt || 0) * sp) % 1;
+          m.position.lerpVectors(d.l.a, d.l.b, d.u);
+          if (!d.l.heat) m.position.y += Math.sin(d.u * Math.PI) * 0.25;
+          m.material.opacity = d.l.heat ? 1 - d.u : Math.min(1, Math.sin(d.u * Math.PI) * 2.2);
+        });
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
+
+  // An alkane chain, ball and stick (Carbon and its compounds; Hydrocarbons). Input: n, the
+  // number of carbon atoms (1–8): CH₄, C₂H₆ … C₈H₁₈. Carbons zig-zag at the tetrahedral angle,
+  // each with its hydrogens, so the class sees the real shape of the chain.
+  alkane(low) {
+    const root = new THREE.Group();
+    bounds(root, V(-2.5, -1.25, -1.1), V(2.5, 1.25, 1.1));
+    const chain = new THREE.Group();
+    root.add(chain);
+    const cMat = glossy(0x3a3a44, { roughness: 0.3, clearcoat: 1 }),
+      hMat = glossy(0xf4f1f4, { roughness: 0.3, clearcoat: 1 }),
+      bMat = glossy(0xc9bfc6, { roughness: 0.4 });
+    const cGeo = new THREE.SphereGeometry(0.26, 32, 20),
+      hGeo = new THREE.SphereGeometry(0.16, 24, 16);
+    let built = 0,
+      scale = 1;
+    const where = {};
+    const build = (n) => {
+      chain.children.slice().forEach((c) => {
+        chain.remove(c);
+        if (c.geometry !== cGeo && c.geometry !== hGeo) c.geometry.dispose();
+      });
+      const half = Math.acos(-1 / 3) / 2; // half the tetrahedral angle, 54.7°
+      const C = [];
+      for (let i = 0; i < n; i++) C.push(V(i * 0.95 * Math.sin(half), (i % 2) * 0.95 * Math.cos(half), 0));
+      const mid = C.reduce((s, p) => s.add(p), V(0, 0, 0)).multiplyScalar(1 / n);
+      C.forEach((p) => p.sub(mid));
+      const H = [];
+      const ch = 0.72;
+      C.forEach((p, i) => {
+        const nb = [C[i - 1], C[i + 1]].filter(Boolean).map((q) => q.clone().sub(p).normalize());
+        let dirs = [];
+        if (nb.length === 0) {
+          const s = 1 / Math.sqrt(3);
+          dirs = [V(s, s, s), V(s, -s, -s), V(-s, s, -s), V(-s, -s, s)];
+        } else if (nb.length === 2) {
+          const m = nb[0].clone().add(nb[1]).negate().normalize(),
+            q = V(0, 0, 1);
+          dirs = [1, -1].map((sg) =>
+            m
+              .clone()
+              .multiplyScalar(Math.cos(half))
+              .addScaledVector(q, sg * Math.sin(half)),
+          );
+        } else {
+          const a = nb[0],
+            back = a.clone().negate(),
+            up = V(0, (i % 2 ? 1 : -1) * 1, 0),
+            u = up
+              .sub(a.clone().multiplyScalar(up.dot(a)))
+              .normalize()
+              .negate(),
+            w = V(0, 0, 0).crossVectors(a, u).normalize(),
+            ang = Math.PI - Math.acos(-1 / 3);
+          dirs = [0, 1, 2].map((j) => {
+            const ph = (j * Math.PI * 2) / 3;
+            return back
+              .clone()
+              .multiplyScalar(Math.cos(ang))
+              .addScaledVector(u, Math.sin(ang) * Math.cos(ph))
+              .addScaledVector(w, Math.sin(ang) * Math.sin(ph));
+          });
+        }
+        dirs.forEach((d) => H.push([p, p.clone().addScaledVector(d, ch)]));
+      });
+      C.forEach((p, i) => {
+        const m = new THREE.Mesh(cGeo, cMat);
+        m.position.copy(p);
+        m.castShadow = true;
+        chain.add(m);
+        if (i) chain.add(rod(bMat, 0.07).between(C[i - 1], p));
+      });
+      H.forEach(([c, h]) => {
+        const m = new THREE.Mesh(hGeo, hMat);
+        m.position.copy(h);
+        m.castShadow = true;
+        chain.add(m, rod(bMat, 0.05).between(c, h));
+      });
+      const box = new THREE.Box3().setFromObject(chain),
+        size = box.getSize(V(0, 0, 0));
+      scale = Math.min(1.7, 4.6 / Math.max(size.x, 0.1), 2.3 / Math.max(size.y, 0.1));
+      where.c = C[0].clone();
+      where.h = H[0][1].clone();
+      where.bond = n > 1 ? C[0].clone().lerp(C[1], 0.5) : H[1][0].clone().lerp(H[1][1], 0.5);
+      built = n;
+    };
+    const at = (p, dx, dy) =>
+      p
+        ? p
+            .clone()
+            .multiplyScalar(chain.scale.x)
+            .add(V(dx, dy, 0.3))
+        : null;
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.15, 0, 0],
+      spin: 36,
+      parts: {
+        carbon: () => at(where.c, 0, 0.55),
+        hydrogen: () => at(where.h, -0.2, -0.45),
+        bond: () => at(where.bond, 0.1, 0.5),
+      },
+      labels: [
+        { text: "Carbon atom", part: "carbon", color: "#3D0E37" },
+        { text: "Single bond", part: "bond", color: "#631654" },
+        { text: "Hydrogen atom", part: "hydrogen", color: "#6E6170" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        const n = Math.max(1, Math.min(8, Math.round(inp.n == null ? 3 : inp.n)));
+        if (n !== built) build(n);
+        chain.scale.setScalar(chain.scale.x + (scale - chain.scale.x) * Math.min(1, (dt || 0) * 5));
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
+
+  // A beaker of universal indicator (Acids, bases and salts; Equilibrium). Input: pH (0–14). The
+  // liquid takes the indicator's colour; hydrogen ions (red) crowd an acid, hydroxide ions (blue)
+  // a base, and a pH colour chart in front shows where the solution sits.
+  beaker(low) {
+    const root = new THREE.Group(),
+      B = -1.45;
+    bounds(root, V(-2.4, -1.75, -1.3), V(2.4, 1.3, 1.6));
+    const glass = new THREE.MeshPhysicalMaterial({
+      color: 0xeef6fa,
+      transparent: true,
+      opacity: 0.28,
+      roughness: 0.05,
+      clearcoat: 1,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const cup = new THREE.Mesh(
+      new THREE.LatheGeometry([V(0.001, 0, 0), V(1.05, 0, 0), V(1.1, 0.05, 0), V(1.1, 2.4, 0), V(1.17, 2.48, 0)], 64),
+      glass,
+    );
+    cup.position.y = B;
+    const liquid = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.06, 1.06, 1.5, 64),
+      new THREE.MeshPhysicalMaterial({
+        color: 0x3fbf5f,
+        transparent: true,
+        opacity: 0.82,
+        roughness: 0.15,
+        clearcoat: 1,
+      }),
+    );
+    liquid.position.y = B + 0.06 + 0.75;
+    liquid.castShadow = true;
+    root.add(liquid, cup);
+    // the indicator's colours, pH 0 → 14
+    const STOPS = [
+      [0, 0xd7191c],
+      [3, 0xf46d43],
+      [5, 0xf6d02f],
+      [7, 0x3fbf5f],
+      [9, 0x2c7bb6],
+      [11, 0x3f3fa6],
+      [14, 0x6a1b9a],
+    ];
+    const colourAt = (p) => {
+      const c = new THREE.Color();
+      for (let i = 1; i < STOPS.length; i++)
+        if (p <= STOPS[i][0]) {
+          const [p0, c0] = STOPS[i - 1],
+            [p1, c1] = STOPS[i];
+          return c.set(c0).lerp(new THREE.Color(c1), (p - p0) / (p1 - p0));
+        }
+      return c.set(STOPS[STOPS.length - 1][1]);
+    };
+    // the colour chart: fifteen tiles in front, with a ring round the current pH
+    for (let p = 0; p <= 14; p++) {
+      const tile = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.06, 0.3), glossy(colourAt(p).getHex()));
+      tile.position.set(-2.03 + p * 0.29, B - 0.2, 1.35);
+      root.add(tile);
+    }
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.2, 0.03, 8, 32),
+      new THREE.MeshBasicMaterial({ color: 0x3d0e37 }),
+    );
+    ring.rotation.x = Math.PI / 2;
+    root.add(ring);
+    // ions: up to 14 of each (7 on low-spec hardware)
+    const N = low ? 7 : 14;
+    const ion = (c) => {
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.09, 16, 12),
+        glossy(c, { emissive: c, emissiveIntensity: 0.25 }),
+      );
+      m.userData = {
+        a: Math.random() * 6.28,
+        r: 0.25 + Math.random() * 0.65,
+        y: Math.random(),
+        s: 0.3 + Math.random() * 0.5,
+      };
+      root.add(m);
+      return m;
+    };
+    const hIons = Array.from({ length: N }, () => ion(0xe0313e)),
+      ohIons = Array.from({ length: N }, () => ion(0x2c6fd6));
+    let sp = 7;
+    const firstOf = (list) => {
+      const m = list.find((q) => q.visible);
+      return m ? m.position.clone().add(V(0.25, 0.32, 0.4)) : null;
+    };
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.28, 0, 0],
+      spin: "sway",
+      parts: {
+        liquid: V(-0.95, B + 1.85, 0.6),
+        hions: () => firstOf(hIons),
+        ohions: () => firstOf(ohIons),
+        chart: V(1.6, B - 0.5, 1.35),
+      },
+      labels: [
+        { text: "Universal indicator", part: "liquid", color: "#631654" },
+        { text: "Hydrogen ions", part: "hions", color: "#CC3054" },
+        { text: "Hydroxide ions", part: "ohions", color: "#4D6FD0" },
+        { text: "Colour chart", part: "chart", color: "#631654" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        sp += ((inp.pH == null ? 7 : inp.pH) - sp) * Math.min(1, (dt || 0) * 4);
+        liquid.material.color.copy(colourAt(Math.max(0, Math.min(14, sp))));
+        ring.position.set(-2.03 + sp * 0.29, B - 0.15, 1.35);
+        const nh = Math.round((Math.max(0, 7 - sp) / 7) * N),
+          no = Math.round((Math.max(0, sp - 7) / 7) * N);
+        const move = (list, n) =>
+          list.forEach((m, i) => {
+            m.visible = i < n;
+            const u = m.userData;
+            u.a += (dt || 0) * u.s;
+            m.position.set(
+              u.r * Math.cos(u.a),
+              B + 0.25 + 1.1 * (0.5 + 0.45 * Math.sin(u.a * 0.7 + u.y * 6)),
+              u.r * Math.sin(u.a),
+            );
+          });
+        move(hIons, nh);
+        move(ohIons, no);
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
 };
 
 // ---------- the stage ----------
@@ -1410,7 +2546,7 @@ function mount(holder, spec, opts) {
       // a slow, full turn every 40 s (or the kit's own pace); "sway" keeps the front in view
       if (!still && kit.spin === "sway") {
         swayT += dt;
-        yaw += (Math.sin(swayT * 0.3) * 0.45 - yaw) * Math.min(1, dt * 0.8);
+        yaw += (Math.sin(swayT * 0.3) * (kit.sway || 0.45) - yaw) * Math.min(1, dt * 0.8);
       } else if (!still) yaw += dt * ((Math.PI * 2) / (kit.spin || 40));
       pitch += (0 - pitch) * Math.min(1, dt * 1.5);
     }
@@ -1452,6 +2588,9 @@ function mount(holder, spec, opts) {
         for (const q of placed)
           if (Math.abs(p.x - q.x) < (l.w + q.l.w) / 2 + 6 && Math.abs(p.y - q.y) < (l.h + q.l.h) / 2 + 4)
             p.y = q.y + (l.h + q.l.h) / 2 + 4;
+        // never cut off by the edge of the stage (§10)
+        p.x = Math.max(l.w / 2 + 8, Math.min(W - l.w / 2 - 8, p.x));
+        p.y = Math.max(l.h / 2 + 8, Math.min(H - l.h / 2 - 8, p.y));
         placed.push(p);
         l.el.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -50%)`;
         l.el.style.opacity = p.facing > -0.25 ? 1 : 0;
