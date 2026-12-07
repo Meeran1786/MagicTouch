@@ -1,0 +1,1995 @@
+{
+  "board": "bseb",
+  "level": "inter-2",
+  "subject": "physics",
+  "subjectName": "Physics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. Bihar School Examination Board (BSEB) Class 12 Physics follows NCERT textbooks for 2026-27, so this pack uses the same period plans and questions as CBSE. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "electric-charges-and-fields",
+      "title": "Electric Charges and Fields",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "coulomb-field-gauss",
+          "title": "Coulomb's law, electric field and Gauss's law",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe properties of charge: quantisation, conservation, additivity.",
+              "Apply Coulomb's law and superposition.",
+              "Draw field lines and find fields of point charges and dipoles.",
+              "Use Gauss's law for a line, plane and shell of charge."
+            ],
+            "prerequisites": ["Forces and vectors.", "Static electricity from Class 8."],
+            "keywords": [
+              {
+                "term": "Quantisation",
+                "meaning": "Charge comes only in whole multiples of e = 1.6 × 10⁻¹⁹ C."
+              },
+              {
+                "term": "Electric field",
+                "meaning": "Force per unit positive test charge, E = F/q₀."
+              },
+              {
+                "term": "Electric dipole",
+                "meaning": "Two equal and opposite charges a small distance apart; p = q × 2a."
+              },
+              {
+                "term": "Electric flux",
+                "meaning": "Φ = E·A, the number of field lines through an area."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Comb and paper",
+                "steps": ["Rub a plastic comb on dry hair and bring it near small bits of paper."],
+                "ask": ["Why are uncharged bits attracted?"],
+                "materials": ["Comb, paper bits"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Field lab",
+                "steps": [
+                  "Open the electric charges and fields activity on the wall. Place charges and watch field lines and forces.",
+                  "Groups sketch field lines for a single charge, two like charges and a dipole."
+                ],
+                "ask": ["Can field lines ever cross?"],
+                "activity": {
+                  "id": "p12-science-electric-charges"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Charge is quantised, conserved and additive; induction charges a body without touching.",
+                  "Coulomb: F = kq₁q₂/r², k = 9 × 10⁹ N m² C⁻²; superposition adds forces as vectors.",
+                  "E = kq/r²; field lines start on + and end on −, never cross. Dipole: on axis E = 2kp/r³, on the equator kp/r³; torque in a uniform field τ = pE sin θ.",
+                  "Gauss: Φ = q_enclosed/ε₀. Line charge E = λ/2πε₀r; plane sheet σ/2ε₀; shell: kq/r² outside, zero inside."
+                ],
+                "ask": ["Why is the field inside a charged shell zero?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Force problem",
+                "steps": [
+                  "Two charges of +2 μC and +8 μC are 30 cm apart. Find the force and the point between them where the field is zero."
+                ],
+                "ask": ["Why is the zero point nearer the smaller charge?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State Coulomb's law and write its formula."
+                ]
+              }
+            ],
+            "recap": "Electric charge is quantised, conserved and additive. Coulomb's law gives the force between point charges, and forces from many charges add as vectors. The electric field describes the force per unit charge and is pictured with field lines. Gauss's law, flux equals enclosed charge over ε₀, quickly gives fields of symmetric charge distributions.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of charge is the",
+                  "options": ["ampere", "coulomb", "volt", "farad"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Electric field lines start on",
+                  "options": ["negative charges", "positive charges", "neutral bodies", "magnets"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If the distance between two charges is halved, the force becomes",
+                  "options": ["half", "double", "four times", "one-fourth"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "The field inside a charged conducting shell is",
+                  "options": ["maximum", "zero", "kq/r²", "infinite"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Charges 2 μC and 8 μC are 30 cm apart. The field is zero at a distance from the 2 μC charge of",
+                  "options": ["10 cm", "15 cm", "20 cm", "6 cm"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is quantisation of charge?",
+                  "answer": "Charge exists only as whole-number multiples of the electronic charge e."
+                },
+                {
+                  "q": "State Gauss's law.",
+                  "answer": "Total electric flux through a closed surface equals the enclosed charge divided by ε₀."
+                },
+                {
+                  "q": "Write the torque on a dipole in a uniform field.",
+                  "answer": "τ = pE sin θ."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "electrostatic-potential-and-capacitance",
+      "title": "Electrostatic Potential and Capacitance",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "potential-and-capacitors",
+          "title": "Electric potential and capacitors",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define electric potential and potential difference.",
+              "Find potential due to a point charge and dipole and draw equipotential surfaces.",
+              "Explain capacitance and the parallel-plate capacitor with a dielectric.",
+              "Combine capacitors and find stored energy."
+            ],
+            "prerequisites": ["Electric field.", "Work and energy."],
+            "keywords": [
+              {
+                "term": "Electric potential",
+                "meaning": "Work done per unit charge to bring a test charge from infinity, V = kq/r."
+              },
+              {
+                "term": "Equipotential surface",
+                "meaning": "A surface where potential is the same everywhere."
+              },
+              {
+                "term": "Capacitance",
+                "meaning": "C = Q/V, charge stored per volt."
+              },
+              {
+                "term": "Dielectric",
+                "meaning": "An insulator that raises capacitance by factor K."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Hill analogy",
+                "steps": [
+                  "Compare potential to height on a hill: water flows downhill, positive charge flows from high to low potential."
+                ],
+                "ask": ["What plays the role of gravity here?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Capacitor lab",
+                "steps": [
+                  "Open the electrostatic potential activity on the wall. Change plate area, gap and dielectric and watch capacitance and stored energy.",
+                  "Groups predict what happens to C when the gap doubles."
+                ],
+                "ask": ["Which change raises C the most?"],
+                "activity": {
+                  "id": "p12-science-electrostatic-potential"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "V = W/q; V = kq/r for a point charge; dipole V = kp cos θ/r²; E = −dV/dr.",
+                  "Equipotentials are perpendicular to field lines; no work is done moving along them. Potential energy of two charges U = kq₁q₂/r.",
+                  "Conductors: field inside zero, charge on surface; electrostatic shielding. Parallel plates C = ε₀A/d; with dielectric C = Kε₀A/d.",
+                  "Series 1/C = 1/C₁ + 1/C₂; parallel C = C₁ + C₂; energy U = ½CV² = Q²/2C."
+                ],
+                "ask": ["Why does a car protect you from lightning?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Combine",
+                "steps": [
+                  "Three 6 μF capacitors: find the total in series, in parallel, and two in series with one in parallel."
+                ],
+                "ask": ["Which combination stores most energy at 10 V?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the capacitance of a parallel-plate capacitor and say how a dielectric changes it."
+                ]
+              }
+            ],
+            "recap": "Electric potential is work per unit charge; for a point charge V = kq/r, and equipotential surfaces are perpendicular to field lines. A capacitor stores charge, C = Q/V; a parallel-plate capacitor has C = ε₀A/d, raised K times by a dielectric. Capacitors add directly in parallel and by reciprocals in series, and they store energy ½CV².",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of capacitance is the",
+                  "options": ["volt", "farad", "ohm", "henry"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Work done moving a charge along an equipotential surface is",
+                  "options": ["maximum", "zero", "negative", "infinite"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Two 6 μF capacitors in series give",
+                  "options": ["12 μF", "3 μF", "6 μF", "36 μF"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Inserting a dielectric of K = 5 makes capacitance",
+                  "options": ["5 times", "one-fifth", "unchanged", "25 times"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "A 10 μF capacitor charged to 100 V stores",
+                  "options": ["0.05 J", "0.5 J", "5 J", "1 J"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is electrostatic shielding?",
+                  "answer": "The field inside a hollow conductor is zero, so it protects what is inside from outside fields."
+                },
+                {
+                  "q": "Relate electric field and potential.",
+                  "answer": "E = −dV/dr; the field points towards decreasing potential."
+                },
+                {
+                  "q": "Write the energy stored in a capacitor.",
+                  "answer": "U = ½CV²."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "current-electricity",
+      "title": "Current Electricity",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "ohm-kirchhoff-bridges",
+          "title": "Current, resistivity, Kirchhoff's laws and bridges",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain drift velocity and relate it to current.",
+              "Use Ohm's law, resistivity and its temperature dependence.",
+              "Find EMF, internal resistance and combinations of cells and resistors.",
+              "Apply Kirchhoff's laws and the Wheatstone bridge and meter bridge."
+            ],
+            "prerequisites": ["Ohm's law from Class 10.", "Series and parallel circuits."],
+            "keywords": [
+              {
+                "term": "Drift velocity",
+                "meaning": "Average velocity of electrons in a conductor under an electric field."
+              },
+              {
+                "term": "Resistivity",
+                "meaning": "ρ = RA/L, a property of the material."
+              },
+              {
+                "term": "EMF",
+                "meaning": "Energy given per unit charge by a cell when no current flows."
+              },
+              {
+                "term": "Kirchhoff's junction rule",
+                "meaning": "Total current into a junction equals total current out."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Slow electrons",
+                "steps": [
+                  "Tell the class electrons drift at only about a millimetre per second. Ask why the bulb lights at once."
+                ],
+                "ask": ["What travels fast if not the electrons?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Circuit lab",
+                "steps": [
+                  "Open the current electricity activity on the wall. Change voltage, resistance and internal resistance and watch current and terminal voltage.",
+                  "Groups solve a two-loop circuit on paper with Kirchhoff's laws."
+                ],
+                "ask": ["What happens to terminal voltage as current rises?"],
+                "activity": {
+                  "id": "p12-science-current-electricity"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "I = neAv_d; mobility. Ohm's law V = IR; R = ρL/A; ρ rises with temperature for metals, falls for semiconductors.",
+                  "Cell: V = E − Ir; cells in series and parallel. Power P = VI = I²R.",
+                  "Kirchhoff: junction rule (charge conservation), loop rule (ΣE = ΣIR, energy conservation).",
+                  "Wheatstone bridge balanced when P/Q = R/S; meter bridge finds unknown resistance; potentiometer compares EMFs."
+                ],
+                "ask": ["Why do metal wires get more resistive when hot?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Stretch the wire",
+                "steps": ["A wire of 10 Ω is stretched to twice its length. Find its new resistance."],
+                "ask": ["Why does area change too?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the relation between EMF, terminal voltage and internal resistance."
+                ]
+              }
+            ],
+            "recap": "Current is the drift of charges, I = neAv_d. Ohm's law and resistivity describe how conductors resist current, and resistivity changes with temperature. A cell's terminal voltage is its EMF minus the drop across its internal resistance. Kirchhoff's junction and loop rules solve any circuit, and balanced bridges measure unknown resistances.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of resistivity is",
+                  "options": ["ohm", "ohm metre", "ohm per metre", "siemens"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Kirchhoff's junction rule is based on conservation of",
+                  "options": ["energy", "charge", "momentum", "mass"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A cell of EMF 2 V and internal resistance 1 Ω sends 0.5 A. Its terminal voltage is",
+                  "options": ["2 V", "1.5 V", "2.5 V", "1 V"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Resistance of a metal wire with rising temperature",
+                  "options": ["decreases", "increases", "stays the same", "becomes zero"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 10 Ω wire is stretched to double its length. New resistance is",
+                  "options": ["20 Ω", "40 Ω", "5 Ω", "10 Ω"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is drift velocity?",
+                  "answer": "The small average velocity of free electrons along a conductor under an electric field."
+                },
+                {
+                  "q": "State the condition for a balanced Wheatstone bridge.",
+                  "answer": "P/Q = R/S, with no current through the galvanometer."
+                },
+                {
+                  "q": "Why is a potentiometer better than a voltmeter for EMF?",
+                  "answer": "At balance it draws no current from the cell, so it measures the true EMF."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "moving-charges-and-magnetism",
+      "title": "Moving Charges and Magnetism",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "magnetic-force-and-fields",
+          "title": "Magnetic force, Biot-Savart and Ampere's law",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the force on a moving charge and on a current-carrying wire.",
+              "Use the Biot-Savart law for a circular loop.",
+              "Use Ampere's circuital law for a long wire and a solenoid.",
+              "Explain the moving coil galvanometer and its conversion to ammeter and voltmeter."
+            ],
+            "prerequisites": ["Electric current.", "Magnets and field lines."],
+            "keywords": [
+              {
+                "term": "Lorentz force",
+                "meaning": "F = q(E + v × B), force on a moving charge."
+              },
+              {
+                "term": "Biot-Savart law",
+                "meaning": "Gives the field dB from a small current element."
+              },
+              {
+                "term": "Solenoid",
+                "meaning": "A long coil whose inside field is B = μ₀nI."
+              },
+              {
+                "term": "Galvanometer",
+                "meaning": "A device that detects small currents using a coil in a magnetic field."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Oersted's surprise",
+                "steps": ["Place a compass under a wire and switch on a current."],
+                "ask": ["Why does the needle turn?"],
+                "materials": ["Compass, wire, cell"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Field lab",
+                "steps": [
+                  "Open the moving charges activity on the wall. Fire charges into a magnetic field and see circular paths; change current in loops and solenoids.",
+                  "Groups use the right-hand rule for three wire directions."
+                ],
+                "ask": ["What decides the radius of the circle?"],
+                "activity": {
+                  "id": "p12-science-moving-charges"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "F = qvB sin θ; a charge moving perpendicular to B goes in a circle, r = mv/qB; cyclotron.",
+                  "Force on wire F = BIL sin θ; parallel currents attract, opposite repel (defines the ampere).",
+                  "Biot-Savart: field at the centre of a loop B = μ₀I/2R. Ampere's law: long wire B = μ₀I/2πr; solenoid B = μ₀nI.",
+                  "Torque on a loop τ = NIAB sin θ; galvanometer; ammeter = galvanometer + small shunt in parallel; voltmeter = galvanometer + large resistance in series."
+                ],
+                "ask": ["Does a magnetic force do work on a moving charge?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Convert it",
+                "steps": [
+                  "A galvanometer of 50 Ω gives full deflection at 1 mA. Find the shunt to make it a 1 A ammeter."
+                ],
+                "ask": ["Why must the shunt be so small?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the radius of the circular path of a charge in a magnetic field."
+                ]
+              }
+            ],
+            "wall": {
+              "model3d": {
+                "id": "p10-science-magnetic-effects",
+                "step": "Field of a wire"
+              }
+            },
+            "recap": "A magnetic field pushes a moving charge sideways, F = qvB sin θ, bending it into a circle without changing its speed. Current-carrying wires feel forces, and parallel currents attract. The Biot-Savart law and Ampere's law give fields of loops, long wires and solenoids. The torque on a coil is the basis of the galvanometer, which becomes an ammeter with a shunt or a voltmeter with a series resistance.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The magnetic field inside a long solenoid is",
+                  "options": ["zero", "uniform", "maximum at the ends", "circular"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Two parallel wires carrying currents in the same direction",
+                  "options": ["repel", "attract", "do not interact", "rotate"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The magnetic force on a charge moving parallel to B is",
+                  "options": ["maximum", "zero", "qvB", "negative"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "To convert a galvanometer to a voltmeter we add a",
+                  "options": ["small shunt in parallel", "large resistance in series", "capacitor", "battery"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 50 Ω galvanometer (full scale 1 mA) needs a shunt for 1 A of about",
+                  "options": ["0.05 Ω", "0.5 Ω", "5 Ω", "50 Ω"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why does a magnetic force do no work?",
+                  "answer": "It is always perpendicular to velocity, so it changes direction, not speed."
+                },
+                {
+                  "q": "Write the field at the centre of a circular loop.",
+                  "answer": "B = μ₀I/2R."
+                },
+                {
+                  "q": "State Ampere's circuital law.",
+                  "answer": "The line integral of B around a closed loop equals μ₀ times the current enclosed."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "magnetism-and-matter",
+      "title": "Magnetism and Matter",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "earth-magnetism-and-materials",
+          "title": "Bar magnets, Earth's magnetism and magnetic materials",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe a bar magnet as a magnetic dipole and its field lines.",
+              "Explain the Earth's magnetic field and its elements.",
+              "Define magnetisation, intensity and susceptibility.",
+              "Compare dia-, para- and ferromagnetic materials and hysteresis."
+            ],
+            "prerequisites": ["Moving charges and magnetism.", "Magnets from earlier classes."],
+            "keywords": [
+              {
+                "term": "Magnetic dipole moment",
+                "meaning": "m = pole strength × length, a vector from S to N."
+              },
+              {
+                "term": "Declination",
+                "meaning": "Angle between geographic and magnetic meridians."
+              },
+              {
+                "term": "Susceptibility",
+                "meaning": "χ = M/H, how easily a material is magnetised."
+              },
+              {
+                "term": "Hysteresis",
+                "meaning": "Lag of magnetisation behind the applied field."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Iron filings",
+                "steps": ["Sprinkle iron filings on paper over a bar magnet and tap gently."],
+                "ask": ["Where are the lines closest?"],
+                "materials": ["Bar magnet, iron filings, paper"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Materials lab",
+                "steps": [
+                  "Open the magnetism and matter activity on the wall. Place materials in a field and watch field lines bend in or out.",
+                  "Groups compare a bar magnet's field with a solenoid's."
+                ],
+                "ask": ["Why does a superconductor push field lines out?"],
+                "activity": {
+                  "id": "p12-science-magnetism"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A bar magnet behaves like a solenoid: magnetic dipole m; torque τ = m × B; potential energy −m·B. Magnetic field lines form closed loops (no monopoles: Gauss's law for magnetism).",
+                  "Earth's field: like a giant dipole; declination, dip (inclination) and horizontal component.",
+                  "Magnetisation M, intensity H, B = μ₀(H + M), χ and relative permeability μ_r = 1 + χ.",
+                  "Diamagnetic (weakly repelled, χ < 0, bismuth), paramagnetic (weakly attracted, aluminium, Curie's law), ferromagnetic (strongly attracted, iron; domains; Curie temperature). Hysteresis: soft iron for electromagnets, steel for permanent magnets."
+                ],
+                "ask": ["Why are field lines closed loops?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Choose the material",
+                "steps": [
+                  "Groups pick soft iron or steel for: a transformer core, a fridge magnet, an electric bell, a speaker magnet."
+                ],
+                "ask": ["Which property guided your choice?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name one diamagnetic, one paramagnetic and one ferromagnetic substance."
+                ]
+              }
+            ],
+            "recap": "A bar magnet is a magnetic dipole whose closed field lines resemble a solenoid's. The Earth acts like a giant magnet described by declination, dip and horizontal field. Materials respond to magnetic fields differently: diamagnets are weakly repelled, paramagnets weakly attracted and ferromagnets strongly attracted. Hysteresis guides the choice of soft iron or steel.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Magnetic field lines are",
+                  "options": ["open curves", "closed loops", "straight always", "crossing each other"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Iron is",
+                  "options": ["diamagnetic", "paramagnetic", "ferromagnetic", "non-magnetic"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Diamagnetic materials have susceptibility",
+                  "options": ["large positive", "small positive", "small negative", "zero"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "The angle between the Earth's field and the horizontal is the",
+                  "options": ["declination", "dip", "meridian", "variation"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Above the Curie temperature, a ferromagnet becomes",
+                  "options": ["diamagnetic", "paramagnetic", "a superconductor", "more ferromagnetic"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why is soft iron used in electromagnets?",
+                  "answer": "It is easily magnetised and demagnetised, with a narrow hysteresis loop and low loss."
+                },
+                {
+                  "q": "State Curie's law.",
+                  "answer": "The susceptibility of a paramagnetic material is inversely proportional to absolute temperature."
+                },
+                {
+                  "q": "What is magnetic declination?",
+                  "answer": "The angle between the geographic and magnetic meridians at a place."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "electromagnetic-induction",
+      "title": "Electromagnetic Induction",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "faraday-lenz-inductance",
+          "title": "Faraday's law, Lenz's law and inductance",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State Faraday's laws and Lenz's law.",
+              "Find motional EMF and explain eddy currents.",
+              "Explain self- and mutual inductance.",
+              "Explain the AC generator."
+            ],
+            "prerequisites": ["Magnetic field and flux.", "Current electricity."],
+            "keywords": [
+              {
+                "term": "Magnetic flux",
+                "meaning": "Φ = BA cos θ, the field passing through an area."
+              },
+              {
+                "term": "Faraday's law",
+                "meaning": "Induced EMF = −dΦ/dt."
+              },
+              {
+                "term": "Lenz's law",
+                "meaning": "The induced current opposes the change that causes it."
+              },
+              {
+                "term": "Self-inductance",
+                "meaning": "L, the property of a coil that opposes change in its own current."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Magnet in a coil",
+                "steps": ["Push a magnet into a coil joined to a galvanometer, hold it still, then pull it out."],
+                "ask": ["When does the needle move?"],
+                "materials": ["Magnet, coil, galvanometer"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Induction lab",
+                "steps": [
+                  "Open the electromagnetic induction activity on the wall. Move a magnet and a rod, change speed and turns and watch the induced EMF.",
+                  "Groups predict the direction of the induced current with Lenz's law."
+                ],
+                "ask": ["What happens if the magnet moves twice as fast?"],
+                "activity": {
+                  "id": "p12-science-emi"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Flux Φ = BA cos θ; Faraday: E = −N dΦ/dt; Lenz's law follows energy conservation.",
+                  "Motional EMF E = Blv; eddy currents (brakes, induction cooking) and how laminated cores reduce them.",
+                  "Self-inductance: E = −L dI/dt; solenoid L = μ₀n²Al; energy ½LI². Mutual inductance between coils.",
+                  "AC generator: a coil rotating in a field gives E = NBAω sin ωt."
+                ],
+                "ask": ["Why does Lenz's law agree with energy conservation?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Rod on rails",
+                "steps": [
+                  "A 0.5 m rod moves at 4 m s⁻¹ in a field of 0.2 T. Find the EMF and the current through a 2 Ω resistor."
+                ],
+                "ask": ["Which way does the force on the rod act?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State Lenz's law and give one example."
+                ]
+              }
+            ],
+            "recap": "Changing magnetic flux induces an EMF, E = −N dΦ/dt, and by Lenz's law the induced current opposes the change. A moving rod gives a motional EMF Blv, and changing flux in metal sets up eddy currents. Coils have self- and mutual inductance, which store energy and couple circuits. A coil rotating in a field generates alternating EMF.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of magnetic flux is the",
+                  "options": ["tesla", "weber", "henry", "gauss"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The SI unit of inductance is the",
+                  "options": ["farad", "henry", "ohm", "weber"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Lenz's law is a consequence of conservation of",
+                  "options": ["charge", "energy", "momentum", "mass"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Eddy currents are reduced by using",
+                  "options": ["thick solid cores", "laminated cores", "copper cores", "no core"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 0.5 m rod moving at 4 m s⁻¹ in 0.2 T gives an EMF of",
+                  "options": ["0.4 V", "4 V", "0.04 V", "2 V"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Faraday's law.",
+                  "answer": "The induced EMF equals the rate of change of magnetic flux linkage."
+                },
+                {
+                  "q": "Give two uses of eddy currents.",
+                  "answer": "Electromagnetic brakes in trains and induction cooktops (also speedometers)."
+                },
+                {
+                  "q": "Write the energy stored in an inductor.",
+                  "answer": "U = ½LI²."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "alternating-current",
+      "title": "Alternating Current",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "ac-circuits-and-transformers",
+          "title": "AC circuits, resonance and transformers",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe AC voltage and current and their rms values.",
+              "Find reactance and impedance in R, L, C and LCR circuits.",
+              "Explain resonance, power factor and quality factor.",
+              "Explain the working of a transformer and its losses."
+            ],
+            "prerequisites": ["Electromagnetic induction.", "Trigonometric functions."],
+            "keywords": [
+              {
+                "term": "rms value",
+                "meaning": "The steady value with the same heating effect: I_rms = I₀/√2."
+              },
+              {
+                "term": "Reactance",
+                "meaning": "Opposition of an inductor (ωL) or capacitor (1/ωC) to AC."
+              },
+              {
+                "term": "Impedance",
+                "meaning": "Total opposition in an AC circuit, Z = √(R² + (X_L − X_C)²)."
+              },
+              {
+                "term": "Power factor",
+                "meaning": "cos φ = R/Z."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "220 V?",
+                "steps": ["Ask: our supply is called 220 V, but the peak voltage is about 311 V. Why?"],
+                "ask": ["What does 220 V really mean?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "AC lab",
+                "steps": [
+                  "Open the alternating current activity on the wall. Change frequency in an LCR circuit and watch current peak at resonance.",
+                  "Groups plot current against frequency from the readings."
+                ],
+                "ask": ["What happens to X_L and X_C at resonance?"],
+                "activity": {
+                  "id": "p12-science-alternating-current"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "v = v₀ sin ωt; V_rms = V₀/√2. In R: in phase; L: current lags by 90°, X_L = ωL; C: current leads by 90°, X_C = 1/ωC.",
+                  "Series LCR: phasors, Z = √(R² + (X_L − X_C)²), tan φ = (X_L − X_C)/R.",
+                  "Resonance when X_L = X_C, ω₀ = 1/√(LC), current maximum; quality factor Q = ω₀L/R (tuning a radio).",
+                  "Average power P = V_rms I_rms cos φ; wattless current. Transformer: V_s/V_p = N_s/N_p; step-up and step-down; losses: copper, eddy, hysteresis, flux leakage."
+                ],
+                "ask": ["Why is power sent over long distances at high voltage?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Transformer",
+                "steps": [
+                  "A transformer steps 220 V down to 11 V with 2000 primary turns. Find the secondary turns and the primary current if the secondary gives 2 A (ideal)."
+                ],
+                "ask": ["Where does the lost energy go in a real transformer?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the condition for resonance in a series LCR circuit."
+                ]
+              }
+            ],
+            "recap": "Alternating current varies sinusoidally; its rms value gives the same heating as a steady current. Resistors, inductors and capacitors oppose AC differently, and an LCR circuit has impedance Z. At resonance the reactances cancel and current is greatest. Power depends on the power factor, and transformers change voltages for efficient transmission.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The rms value of AC with peak 311 V is about",
+                  "options": ["311 V", "220 V", "155 V", "440 V"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A transformer works only with",
+                  "options": ["DC", "AC", "both equally", "batteries"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "In a pure inductor, current",
+                  "options": ["leads voltage by 90°", "lags voltage by 90°", "is in phase", "is zero"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "At resonance in a series LCR circuit, impedance equals",
+                  "options": ["X_L", "R", "X_C", "zero"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "220 V to 11 V with 2000 primary turns needs secondary turns of",
+                  "options": ["100", "200", "40", "1000"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is wattless current?",
+                  "answer": "Current in a purely inductive or capacitive circuit where power factor is zero, so no average power is used."
+                },
+                {
+                  "q": "Give two energy losses in a transformer.",
+                  "answer": "Eddy current loss and hysteresis loss (also copper loss and flux leakage)."
+                },
+                {
+                  "q": "Write the resonant frequency of an LC circuit.",
+                  "answer": "f₀ = 1/(2π√(LC))."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "electromagnetic-waves",
+      "title": "Electromagnetic Waves",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "displacement-current-and-spectrum",
+          "title": "Displacement current and the electromagnetic spectrum",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain displacement current and why Maxwell needed it.",
+              "Describe the nature of electromagnetic waves.",
+              "Relate their speed to ε₀ and μ₀.",
+              "Order the electromagnetic spectrum and give uses of each band."
+            ],
+            "prerequisites": ["Electromagnetic induction.", "Waves."],
+            "keywords": [
+              {
+                "term": "Displacement current",
+                "meaning": "I_d = ε₀ dΦ_E/dt, a changing electric field acting like a current."
+              },
+              {
+                "term": "Electromagnetic wave",
+                "meaning": "Oscillating electric and magnetic fields at right angles, moving through space."
+              },
+              {
+                "term": "Speed of light",
+                "meaning": "c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m s⁻¹."
+              },
+              {
+                "term": "Spectrum",
+                "meaning": "The full range of electromagnetic waves by wavelength."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "One family",
+                "steps": [
+                  "Show pictures of a radio, microwave oven, TV remote, rainbow, sunburn, X-ray and a nuclear symbol."
+                ],
+                "ask": ["What do they all have in common?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Spectrum lab",
+                "steps": [
+                  "Open the electromagnetic waves activity on the wall. Move along the spectrum and see wavelength, frequency and uses.",
+                  "Groups make a spectrum strip in order with one use each."
+                ],
+                "ask": ["Which band has the shortest wavelength?"],
+                "materials": ["Strip of paper"],
+                "activity": {
+                  "id": "p12-science-em-waves"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A charging capacitor: no conduction current between the plates, yet a magnetic field; Maxwell's displacement current fixes Ampere's law.",
+                  "Accelerated charges radiate EM waves; E and B are perpendicular to each other and to the direction of travel (transverse); E₀/B₀ = c.",
+                  "c = 1/√(μ₀ε₀); waves carry energy and momentum; need no medium.",
+                  "Spectrum: radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays, with uses in communication, radar, heating, sight, sterilisation, medicine."
+                ],
+                "ask": ["Why don't EM waves need a medium?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Match",
+                "steps": [
+                  "Groups match bands with sources: klystron, hot bodies, the Sun's UV, X-ray tubes, radioactive nuclei."
+                ],
+                "ask": ["Which band does the ozone layer block?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: List the electromagnetic spectrum in order of increasing frequency."
+                ]
+              }
+            ],
+            "recap": "Maxwell showed that a changing electric field acts like a current, the displacement current, completing the laws of electromagnetism. Accelerated charges then send out transverse electromagnetic waves of electric and magnetic fields, travelling at c = 1/√(μ₀ε₀) without any medium. The electromagnetic spectrum runs from radio waves to gamma rays, each band with its own uses.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "EM waves are",
+                  "options": ["longitudinal", "transverse", "mechanical", "sound waves"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The waves used in TV remotes are",
+                  "options": ["ultraviolet", "infrared", "X-rays", "gamma rays"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The speed of EM waves in vacuum is",
+                  "options": ["1/√(μ₀ε₀)", "√(μ₀ε₀)", "μ₀ε₀", "μ₀/ε₀"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The band with the highest frequency is",
+                  "options": ["X-rays", "gamma rays", "UV", "microwaves"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Displacement current exists between capacitor plates because",
+                  "options": [
+                    "electrons cross the gap",
+                    "the electric field there is changing",
+                    "the plates are magnetised",
+                    "of resistance"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Who predicted electromagnetic waves?",
+                  "answer": "James Clerk Maxwell."
+                },
+                {
+                  "q": "Give one use of microwaves.",
+                  "answer": "Radar or cooking in microwave ovens."
+                },
+                {
+                  "q": "Why is UV harmful in large amounts?",
+                  "answer": "It can damage skin cells and eyes, causing sunburn and skin cancer."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ray-optics-and-optical-instruments",
+      "title": "Ray Optics and Optical Instruments",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "reflection-refraction-instruments",
+          "title": "Mirrors, lenses, prisms and optical instruments",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use the mirror and lens formulas and magnification.",
+              "Explain refraction, total internal reflection and optical fibres.",
+              "Find lens power and combinations; explain dispersion by a prism.",
+              "Explain the microscope and telescope."
+            ],
+            "prerequisites": ["Light from Class 10.", "Sign convention."],
+            "keywords": [
+              {
+                "term": "Critical angle",
+                "meaning": "Angle of incidence in a denser medium for which the refracted angle is 90°."
+              },
+              {
+                "term": "Lensmaker's formula",
+                "meaning": "1/f = (n − 1)(1/R₁ − 1/R₂)."
+              },
+              {
+                "term": "Power of a lens",
+                "meaning": "P = 1/f in metres, measured in dioptres."
+              },
+              {
+                "term": "Angle of minimum deviation",
+                "meaning": "Least deviation of light by a prism, used to find n."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Sparkling diamond",
+                "steps": ["Ask why a diamond sparkles more than glass of the same shape."],
+                "ask": ["What happens to light inside it?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Optics lab",
+                "steps": [
+                  "Open the ray optics activity on the wall. Move objects before lenses and mirrors and trace rays; bend light through a prism.",
+                  "Groups find the focal length of a convex lens using a distant window."
+                ],
+                "ask": ["How did you find f quickly?"],
+                "materials": ["Convex lens, screen"],
+                "activity": {
+                  "id": "p12-science-ray-optics"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Mirror 1/v + 1/u = 1/f, f = R/2; lens 1/v − 1/u = 1/f; m = h′/h.",
+                  "Snell's law; apparent depth; total internal reflection (sin C = 1/n): diamonds, mirages, optical fibres.",
+                  "Lensmaker's formula; P = 1/f; lenses in contact P = P₁ + P₂. Prism: n = sin((A + D_m)/2)/sin(A/2); dispersion; scattering (blue sky, red sunset).",
+                  "Simple and compound microscope (m ≈ (L/f_o)(D/f_e)); astronomical telescope (m = f_o/f_e), reflecting telescope advantages."
+                ],
+                "ask": ["Why are big telescopes reflecting, not refracting?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Lens combo",
+                "steps": ["Lenses of +10 D and −5 D are in contact. Find the power and focal length."],
+                "ask": ["Is the combination converging?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the lens formula and the formula for power."
+                ]
+              }
+            ],
+            "wall": {
+              "model3d": {
+                "id": "p12-science-ray-optics",
+                "step": "A convex lens"
+              }
+            },
+            "recap": "Mirrors and lenses form images given by 1/v + 1/u = 1/f and 1/v − 1/u = 1/f. Refraction follows Snell's law, and light trapped by total internal reflection makes diamonds sparkle and fibres carry signals. Lens power adds for lenses in contact, prisms disperse light, and microscopes and telescopes combine lenses to magnify.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The unit of lens power is the",
+                  "options": ["metre", "dioptre", "watt", "lux"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Optical fibres work by",
+                  "options": ["dispersion", "total internal reflection", "scattering", "diffraction"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A concave mirror with R = 30 cm has focal length",
+                  "options": ["30 cm", "15 cm", "60 cm", "10 cm"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The sky looks blue because of",
+                  "options": ["reflection", "scattering", "refraction", "dispersion only"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Lenses of +10 D and −5 D in contact have focal length",
+                  "options": ["+20 cm", "−20 cm", "+10 cm", "+5 cm"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the condition for total internal reflection.",
+                  "answer": "Light goes from denser to rarer medium and the angle of incidence exceeds the critical angle."
+                },
+                {
+                  "q": "Write the magnification of an astronomical telescope in normal adjustment.",
+                  "answer": "m = f_o/f_e."
+                },
+                {
+                  "q": "Why does the Sun look red at sunrise?",
+                  "answer": "Light travels a long path through air, so blue is scattered away and red reaches us."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave-optics",
+      "title": "Wave Optics",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "huygens-interference-diffraction",
+          "title": "Huygens' principle, interference, diffraction and polarisation",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain Huygens' principle and derive reflection and refraction.",
+              "Explain coherent sources and Young's double-slit experiment.",
+              "Explain single-slit diffraction and resolving power.",
+              "Explain polarisation, Malus's law and Brewster's law."
+            ],
+            "prerequisites": ["Waves.", "Ray optics."],
+            "keywords": [
+              {
+                "term": "Wavefront",
+                "meaning": "A surface of points vibrating in the same phase."
+              },
+              {
+                "term": "Coherent sources",
+                "meaning": "Sources with a constant phase difference."
+              },
+              {
+                "term": "Fringe width",
+                "meaning": "β = λD/d, spacing of bright fringes in Young's experiment."
+              },
+              {
+                "term": "Polarisation",
+                "meaning": "Restricting light's vibrations to one plane."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Soap film colours",
+                "steps": ["Show a soap bubble or oil film on water and the colours on it."],
+                "ask": ["Where do colours come from without a prism?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Interference lab",
+                "steps": [
+                  "Open the wave optics activity on the wall. Change slit gap, screen distance and wavelength and watch the fringes.",
+                  "Groups view a light through two polaroid sheets (or sunglasses) and rotate one."
+                ],
+                "ask": ["What happens to fringes when d is halved?"],
+                "materials": ["Polaroids (optional)"],
+                "activity": {
+                  "id": "p12-science-wave-optics"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Huygens: each point on a wavefront is a source of secondary wavelets; this explains reflection and refraction and shows light is slower in a denser medium.",
+                  "Interference of coherent waves; YDSE: bright at path difference nλ, dark at (n + ½)λ; β = λD/d.",
+                  "Single-slit diffraction: central maximum width 2λD/a; resolving power of microscopes and telescopes.",
+                  "Polarisation shows light is transverse; Malus's law I = I₀ cos²θ; Brewster's law tan i_p = n; uses in sunglasses and LCDs."
+                ],
+                "ask": ["Why can't two separate bulbs give interference?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Fringe problem",
+                "steps": ["In YDSE, d = 0.5 mm, D = 1 m, λ = 600 nm. Find the fringe width."],
+                "ask": ["What if the whole set-up is put in water?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for fringe width in Young's experiment."
+                ]
+              }
+            ],
+            "recap": "Huygens' principle treats each point of a wavefront as a source of wavelets, explaining reflection and refraction. Coherent waves interfere, giving bright and dark fringes with width λD/d. Light bends round small slits (diffraction), which limits resolution. Polarisation shows light is a transverse wave, following Malus's and Brewster's laws.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Interference needs",
+                  "options": ["any two sources", "coherent sources", "white light only", "a prism"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Polarisation shows that light is",
+                  "options": ["longitudinal", "transverse", "a particle only", "sound"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If the slit separation in YDSE is doubled, fringe width",
+                  "options": ["doubles", "halves", "stays the same", "becomes zero"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Malus's law is",
+                  "options": ["I = I₀ cos θ", "I = I₀ cos²θ", "I = I₀ sin θ", "I = I₀ tan θ"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "With d = 0.5 mm, D = 1 m and λ = 600 nm, fringe width is",
+                  "options": ["1.2 mm", "0.12 mm", "12 mm", "0.6 mm"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Brewster's law.",
+                  "answer": "At the polarising angle, tan i_p = n, and the reflected and refracted rays are perpendicular."
+                },
+                {
+                  "q": "What is a coherent source?",
+                  "answer": "A source whose waves keep a constant phase difference with another, e.g. two slits lit by one source."
+                },
+                {
+                  "q": "What decides the width of the central maximum in single-slit diffraction?",
+                  "answer": "Wavelength, slit width and screen distance: 2λD/a."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dual-nature-of-radiation-and-matter",
+      "title": "Dual Nature of Radiation and Matter",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "photoelectric-effect-de-broglie",
+          "title": "Photoelectric effect and matter waves",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe electron emission and the photoelectric effect experiments.",
+              "Explain Einstein's photoelectric equation.",
+              "Explain the particle nature of light (photons).",
+              "Use de Broglie's relation for matter waves."
+            ],
+            "prerequisites": ["Atoms and energy.", "Waves and frequency."],
+            "keywords": [
+              {
+                "term": "Work function",
+                "meaning": "Least energy needed to remove an electron from a metal surface."
+              },
+              {
+                "term": "Threshold frequency",
+                "meaning": "Least frequency of light that can eject electrons."
+              },
+              {
+                "term": "Stopping potential",
+                "meaning": "Negative potential that just stops the fastest photoelectrons."
+              },
+              {
+                "term": "de Broglie wavelength",
+                "meaning": "λ = h/p of a moving particle."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Bright red vs dim blue",
+                "steps": [
+                  "Tell the class: bright red light cannot eject electrons from a metal, but dim blue light can."
+                ],
+                "ask": ["Why does brightness not help?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Photoelectric lab",
+                "steps": [
+                  "Open the dual nature activity on the wall. Change frequency and intensity of light on a metal and watch the current and stopping potential.",
+                  "Groups plot stopping potential against frequency."
+                ],
+                "ask": ["What does the slope tell us?"],
+                "activity": {
+                  "id": "p12-science-dual-nature"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Electron emission: thermionic, field, photoelectric. Hertz, Hallwachs, Lenard experiments.",
+                  "Results: instant emission; a threshold frequency; KE_max rises with frequency, not intensity; current rises with intensity.",
+                  "Einstein: hν = φ₀ + KE_max = φ₀ + eV₀; light is made of photons of energy hν and momentum h/λ.",
+                  "de Broglie: λ = h/mv = h/√(2mK); for an electron accelerated by V, λ ≈ 1.227/√V nm; Davisson-Germer confirmed it; electron microscopes."
+                ],
+                "ask": ["Why couldn't wave theory explain the threshold frequency?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Problem",
+                "steps": [
+                  "Light of energy 5 eV falls on a metal of work function 2 eV. Find the maximum KE and the stopping potential."
+                ],
+                "ask": ["What if the light is made brighter?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write Einstein's photoelectric equation."
+                ]
+              }
+            ],
+            "recap": "Light ejects electrons from metals only above a threshold frequency; their energy rises with frequency, while intensity only raises their number. Einstein explained this with photons: hν = φ₀ + KE_max. Light thus behaves as particles, and moving matter behaves as waves with de Broglie wavelength h/p, confirmed by electron diffraction.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The energy of a photon is",
+                  "options": ["h/ν", "hν", "ν/h", "hλ"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Increasing light intensity increases the",
+                  "options": ["KE of electrons", "number of photoelectrons", "threshold frequency", "work function"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The de Broglie wavelength is",
+                  "options": ["h/p", "p/h", "hp", "h/E"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Photoelectric emission does not occur if frequency is",
+                  "options": ["above threshold", "below threshold", "equal to threshold", "very large"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "5 eV photons on a 2 eV work-function metal give a stopping potential of",
+                  "options": ["5 V", "3 V", "2 V", "7 V"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the work function?",
+                  "answer": "The least energy needed to free an electron from a metal surface."
+                },
+                {
+                  "q": "Which experiment confirmed matter waves?",
+                  "answer": "The Davisson-Germer electron diffraction experiment."
+                },
+                {
+                  "q": "Why does KE not depend on intensity?",
+                  "answer": "Each electron absorbs one photon; brighter light gives more photons, not more energetic ones."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "atoms",
+      "title": "Atoms",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "rutherford-bohr-spectra",
+          "title": "Rutherford's model, Bohr's model and hydrogen spectrum",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe the alpha-scattering experiment and its conclusions.",
+              "State Bohr's postulates.",
+              "Find radius and energy of orbits in hydrogen.",
+              "Explain the line spectra of hydrogen."
+            ],
+            "prerequisites": ["Atomic structure.", "Photons and energy."],
+            "keywords": [
+              {
+                "term": "Impact parameter",
+                "meaning": "Perpendicular distance of the alpha particle's path from the nucleus."
+              },
+              {
+                "term": "Stationary orbit",
+                "meaning": "An orbit where an electron does not radiate energy."
+              },
+              {
+                "term": "Ionisation energy",
+                "meaning": "13.6 eV for hydrogen in the ground state."
+              },
+              {
+                "term": "Spectral series",
+                "meaning": "Lines from jumps to one level: Lyman, Balmer, Paschen…"
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Fire at tissue",
+                "steps": [
+                  "Tell Rutherford's surprise: some alpha particles bounced back from gold foil, like a shell bouncing off tissue paper."
+                ],
+                "ask": ["What must be inside the atom?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Atom lab",
+                "steps": [
+                  "Open the atoms activity on the wall. Fire alpha particles at a nucleus, then make an electron jump between Bohr orbits and see the line it gives.",
+                  "Groups find which jumps give visible lines."
+                ],
+                "ask": ["Which series is visible?"],
+                "activity": {
+                  "id": "p12-science-atoms"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Most alphas pass straight; a few deflect widely: a tiny, dense, positive nucleus. Distance of closest approach.",
+                  "Bohr: stationary orbits, angular momentum mvr = nh/2π, radiation only when jumping: hν = E_i − E_f.",
+                  "r_n = 0.53 n² Å; E_n = −13.6/n² eV; ground and excited states.",
+                  "Series: Lyman (to n = 1, UV), Balmer (n = 2, visible), Paschen (n = 3, IR); 1/λ = R(1/n_f² − 1/n_i²). Limits of Bohr's model; de Broglie explanation of orbits."
+                ],
+                "ask": ["Why does Rutherford's model need Bohr's fix?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find the line",
+                "steps": ["Find the wavelength of the first Balmer line (n = 3 to 2), with R = 1.1 × 10⁷ m⁻¹."],
+                "ask": ["What colour is it?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the energy of the nth orbit of hydrogen."
+                ]
+              }
+            ],
+            "recap": "Alpha scattering showed that the atom has a tiny, dense, positive nucleus. Bohr added stationary orbits with quantised angular momentum, where electrons radiate only when jumping between levels. For hydrogen, r_n = 0.53n² Å and E_n = −13.6/n² eV, which explains the Lyman, Balmer and Paschen series.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The ground state energy of hydrogen is",
+                  "options": ["13.6 eV", "−13.6 eV", "−3.4 eV", "0"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The Balmer series lies in the",
+                  "options": ["UV", "visible", "infrared", "X-ray"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The radius of the n = 2 orbit of hydrogen is",
+                  "options": ["0.53 Å", "1.06 Å", "2.12 Å", "4.77 Å"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Most alpha particles passed straight through gold foil because",
+                  "options": ["gold is thin", "the atom is mostly empty", "alphas are tiny", "nuclei are negative"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The first Balmer line (n = 3 → 2) has wavelength about",
+                  "options": ["656 nm", "486 nm", "122 nm", "1875 nm"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Bohr's quantisation condition.",
+                  "answer": "mvr = nh/2π: angular momentum is a whole-number multiple of h/2π."
+                },
+                {
+                  "q": "Why was Rutherford's model unstable?",
+                  "answer": "An orbiting electron should radiate energy and spiral into the nucleus."
+                },
+                {
+                  "q": "Find the energy needed to ionise hydrogen from n = 2.",
+                  "answer": "3.4 eV."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nuclei",
+      "title": "Nuclei",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "nuclear-binding-fission-fusion",
+          "title": "Nuclei, binding energy, fission and fusion",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe nuclear size, composition and isotopes.",
+              "Explain mass defect and binding energy per nucleon.",
+              "Describe nuclear forces.",
+              "Explain fission and fusion and their energy."
+            ],
+            "prerequisites": ["Atoms.", "E = mc²."],
+            "keywords": [
+              {
+                "term": "Mass defect",
+                "meaning": "The difference between the mass of nucleons and the mass of the nucleus."
+              },
+              {
+                "term": "Binding energy",
+                "meaning": "Energy equivalent of the mass defect, Δm c²."
+              },
+              {
+                "term": "Nuclear fission",
+                "meaning": "Splitting a heavy nucleus into lighter ones."
+              },
+              {
+                "term": "Nuclear fusion",
+                "meaning": "Joining light nuclei into a heavier one."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Sun's fuel",
+                "steps": ["Ask: the Sun has shone for about 4.6 billion years. What fuel could last so long?"],
+                "ask": ["Could it be burning like coal?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Nuclei lab",
+                "steps": [
+                  "Open the nuclei activity on the wall. Build nuclei, see binding energy per nucleon and split or fuse them.",
+                  "Groups read the binding-energy curve and find the most stable region."
+                ],
+                "ask": ["Why do both fission and fusion release energy?"],
+                "activity": {
+                  "id": "p12-science-nuclei"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Nucleus: protons and neutrons; R = R₀A^(1/3), so nuclear density is nearly the same for all. Isotopes, isobars, isotones; 1 u = 931.5 MeV.",
+                  "Mass defect Δm; binding energy BE = Δm c²; BE per nucleon peaks near iron (A ≈ 56).",
+                  "Nuclear force: strong, short-range, charge-independent.",
+                  "Fission of U-235 by slow neutrons, ~200 MeV per fission, chain reaction, reactors. Fusion of hydrogen in stars, needs very high temperature."
+                ],
+                "ask": ["Why does fusion need millions of degrees?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Binding energy",
+                "steps": ["Helium-4 has a mass defect of 0.0304 u. Find its binding energy and BE per nucleon."],
+                "ask": ["Is helium tightly bound?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Define mass defect and binding energy."
+                ]
+              }
+            ],
+            "recap": "A nucleus holds protons and neutrons bound by the strong, short-range nuclear force. Its mass is less than the sum of its parts; this mass defect, times c², is the binding energy. Binding energy per nucleon peaks near iron, so splitting heavy nuclei (fission) and joining light ones (fusion) both release energy, powering reactors and stars.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The nucleus contains",
+                  "options": ["electrons and protons", "protons and neutrons", "only neutrons", "electrons only"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The Sun's energy comes from",
+                  "options": ["fission", "fusion", "burning", "chemical reactions"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "1 u of mass is equivalent to about",
+                  "options": ["9.31 MeV", "931.5 MeV", "13.6 eV", "1 J"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Binding energy per nucleon is greatest for nuclei near",
+                  "options": ["hydrogen", "iron", "uranium", "helium"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A mass defect of 0.0304 u gives a binding energy of about",
+                  "options": ["28.3 MeV", "2.83 MeV", "283 MeV", "7 MeV"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why is nuclear density nearly constant?",
+                  "answer": "R ∝ A^(1/3), so volume ∝ A and mass ∝ A, making density independent of A."
+                },
+                {
+                  "q": "What is a chain reaction?",
+                  "answer": "Neutrons from one fission cause further fissions, releasing energy rapidly."
+                },
+                {
+                  "q": "Give two features of nuclear force.",
+                  "answer": "It is very strong and short-range (also charge-independent)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "semiconductor-electronics-materials-devices-and-simple-circu",
+      "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "semiconductors-diodes",
+          "title": "Semiconductors, p-n junction and rectifiers",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Classify conductors, semiconductors and insulators by energy bands.",
+              "Explain intrinsic and extrinsic (n-type, p-type) semiconductors.",
+              "Explain the p-n junction diode in forward and reverse bias.",
+              "Explain half-wave and full-wave rectifiers."
+            ],
+            "prerequisites": ["Current electricity.", "Atomic structure."],
+            "keywords": [
+              {
+                "term": "Energy band",
+                "meaning": "A range of allowed electron energies in a solid."
+              },
+              {
+                "term": "Doping",
+                "meaning": "Adding tiny amounts of impurity to a semiconductor."
+              },
+              {
+                "term": "Depletion layer",
+                "meaning": "Region near a p-n junction with no free carriers."
+              },
+              {
+                "term": "Rectifier",
+                "meaning": "A circuit that changes AC to DC."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Phone charger",
+                "steps": ["Ask: the wall gives AC but a phone battery needs DC. What inside the charger fixes this?"],
+                "ask": ["Can current be made to flow one way?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Diode lab",
+                "steps": [
+                  "Open the semiconductors activity on the wall. Dope silicon, bias a diode and watch current; run a rectifier.",
+                  "Groups sketch the output of half-wave and full-wave rectifiers."
+                ],
+                "ask": ["Why is full-wave smoother?"],
+                "activity": {
+                  "id": "p12-science-semiconductors"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Bands: valence and conduction; band gap large for insulators, small (~1 eV) for semiconductors, overlapping for metals.",
+                  "Intrinsic Si and Ge: electrons and holes equal. n-type (doped with P or As, pentavalent), p-type (B or Al, trivalent).",
+                  "p-n junction: diffusion, depletion layer, barrier potential. Forward bias: current flows after ~0.7 V for Si; reverse bias: tiny current until breakdown. I-V graph.",
+                  "Half-wave rectifier (one diode) and full-wave (two diodes or bridge); filters with a capacitor smooth the output."
+                ],
+                "ask": ["Why does doping greatly increase conductivity?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Spot the type",
+                "steps": [
+                  "Groups say whether silicon doped with arsenic, boron, phosphorus and gallium is n-type or p-type."
+                ],
+                "ask": ["What carrier is in the majority in each?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Explain the difference between n-type and p-type semiconductors."
+                ]
+              }
+            ],
+            "recap": "Solids are classed by energy bands: semiconductors have a small band gap. Doping makes n-type (extra electrons) or p-type (extra holes) material. A p-n junction forms a depletion layer and conducts easily in forward bias but hardly in reverse bias, so diodes make rectifiers that turn AC into DC.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Silicon is a",
+                  "options": ["conductor", "semiconductor", "insulator", "superconductor"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A device that converts AC to DC is a",
+                  "options": ["transformer", "rectifier", "amplifier", "capacitor"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Doping silicon with phosphorus makes it",
+                  "options": ["p-type", "n-type", "intrinsic", "an insulator"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "In forward bias, the depletion layer",
+                  "options": ["widens", "narrows", "stays the same", "disappears always"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A full-wave rectifier on 50 Hz AC gives output ripple frequency of",
+                  "options": ["50 Hz", "100 Hz", "25 Hz", "0 Hz"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the depletion layer?",
+                  "answer": "A region at the p-n junction empty of free carriers, holding fixed ions."
+                },
+                {
+                  "q": "Why does reverse current stay small?",
+                  "answer": "Only minority carriers cross the junction, and they are few."
+                },
+                {
+                  "q": "What is the role of a capacitor filter?",
+                  "answer": "It charges at peaks and discharges between them, smoothing the DC output."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
