@@ -1,0 +1,2009 @@
+{
+  "board": "mpbse",
+  "level": "inter-1",
+  "subject": "physics",
+  "subjectName": "Physics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. MP Board (MPBSE) Class 11 Physics follows NCERT textbooks for 2026-27, so this pack uses the same period plans and questions as CBSE. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "units-and-measurements",
+      "title": "Units and Measurements",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "si-units-and-dimensions",
+          "title": "SI units, errors and dimensions",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State the seven SI base units and form derived units.",
+              "Use significant figures correctly in measured and calculated values.",
+              "Estimate absolute, relative and percentage errors, and combine errors.",
+              "Check equations and derive relations using dimensional analysis."
+            ],
+            "prerequisites": ["Basic units of length, mass and time.", "Powers of ten and scientific notation."],
+            "keywords": [
+              {
+                "term": "SI base unit",
+                "meaning": "One of seven agreed units (m, kg, s, A, K, mol, cd) from which all others are made."
+              },
+              {
+                "term": "Significant figures",
+                "meaning": "The reliable digits of a measurement plus the first uncertain digit."
+              },
+              {
+                "term": "Relative error",
+                "meaning": "Mean absolute error divided by the mean value."
+              },
+              {
+                "term": "Dimensions",
+                "meaning": "The powers of base quantities (M, L, T…) in a physical quantity."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Whose hand span?",
+                "steps": [
+                  "Three students measure the bench in hand spans and get different answers. Ask why the world needs agreed units."
+                ],
+                "ask": ["What makes a unit a good standard?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Measure and repeat",
+                "steps": [
+                  "Groups measure a pencil's length five times with a scale and the thickness of a coin stack with a vernier, if available. Find the mean, absolute errors and percentage error.",
+                  "Open the units activity on the wall to compare prefixes and orders of magnitude."
+                ],
+                "ask": ["Why is the mean better than one reading?"],
+                "materials": ["Scale, coins, vernier calipers"],
+                "activity": {
+                  "id": "p11-science-units"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Units, errors, dimensions",
+                "steps": [
+                  "Seven base units; derived units like N = kg m s⁻²; prefixes milli to giga.",
+                  "Significant figures: zeros between digits count, leading zeros do not; in multiplication keep the fewest significant figures, in addition the fewest decimal places.",
+                  "Errors: in a sum or difference, absolute errors add; in a product or quotient, relative errors add; for Aⁿ the relative error is multiplied by n.",
+                  "Dimensions: [F] = [M L T⁻²]. A correct equation must be dimensionally consistent, but consistency does not prove it is right and cannot give pure-number constants."
+                ],
+                "ask": ["Can a dimensionally correct equation still be wrong?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Derive the pendulum",
+                "steps": [
+                  "Assume the period T depends on length l, mass m and g. Use dimensions to show T ∝ √(l/g) and that mass does not appear."
+                ],
+                "ask": ["What does dimensional analysis not tell us here?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the dimensions of pressure and say how many significant figures 0.05020 has."
+                ]
+              }
+            ],
+            "recap": "Physics rests on agreed SI units: seven base units and the derived units built from them. Every measurement has error; we report it with significant figures and combine absolute or relative errors by simple rules. Dimensional analysis checks equations and can suggest relations, but cannot find pure-number constants.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of luminous intensity is the",
+                  "options": ["lumen", "candela", "lux", "watt"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The number of significant figures in 0.05020 is",
+                  "options": ["5", "4", "3", "2"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The dimensions of work are",
+                  "options": ["[M L T⁻²]", "[M L² T⁻²]", "[M L² T⁻³]", "[M L⁻¹ T⁻²]"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If length is measured with 1% error, the percentage error in area of a square is",
+                  "options": ["1%", "2%", "0.5%", "4%"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Using dimensions, the period of a pendulum T is proportional to",
+                  "options": ["√(g/l)", "√(l/g)", "l/g", "√(m l/g)"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Name the seven SI base quantities.",
+                  "answer": "Length, mass, time, electric current, temperature, amount of substance and luminous intensity."
+                },
+                {
+                  "q": "State one limitation of dimensional analysis.",
+                  "answer": "It cannot find dimensionless constants such as 2π, and cannot handle relations with sums of different kinds or trig/exponential functions."
+                },
+                {
+                  "q": "Round 2.746 to three significant figures.",
+                  "answer": "2.75"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "motion-in-a-straight-line",
+      "title": "Motion in a Straight Line",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "kinematics-in-one-dimension",
+          "title": "Motion in a straight line",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Distinguish distance and displacement, speed and velocity.",
+              "Read position-time and velocity-time graphs, using slope and area.",
+              "Apply the three equations of uniformly accelerated motion.",
+              "Solve free-fall and relative velocity problems in one dimension."
+            ],
+            "prerequisites": ["Speed = distance ÷ time.", "Plotting straight-line graphs."],
+            "keywords": [
+              {
+                "term": "Displacement",
+                "meaning": "Change in position, with direction."
+              },
+              {
+                "term": "Instantaneous velocity",
+                "meaning": "dx/dt, the slope of the position-time graph at an instant."
+              },
+              {
+                "term": "Acceleration",
+                "meaning": "Rate of change of velocity, dv/dt."
+              },
+              {
+                "term": "Relative velocity",
+                "meaning": "Velocity of one body as seen from another: v_AB = v_A − v_B."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Walk the graph",
+                "steps": [
+                  "A student walks along a line in front of the class while others call out position every 2 s. Plot it live on the board."
+                ],
+                "ask": ["What did the walk look like when the line was flat?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Graph lab",
+                "steps": [
+                  "Open the motion in a straight line activity on the wall. Change velocity and acceleration and watch x-t and v-t graphs together.",
+                  "Groups sketch x-t and v-t for: rest, uniform motion, speeding up, slowing down."
+                ],
+                "ask": ["What does the area under v-t give?"],
+                "activity": {
+                  "id": "p11-science-straight-line"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Equations of motion",
+                "steps": [
+                  "Slope of x-t = velocity; slope of v-t = acceleration; area under v-t = displacement.",
+                  "For constant a: v = u + at, s = ut + ½at², v² = u² + 2as. Derive them from the v-t graph.",
+                  "Free fall: a = g ≈ 9.8 m s⁻² downward, taking a sign convention and keeping it.",
+                  "Relative velocity: two trains in opposite directions close at v_A + v_B."
+                ],
+                "ask": ["Can velocity be zero while acceleration is not?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Ball thrown up",
+                "steps": [
+                  "A ball is thrown up at 20 m s⁻¹. Find the time to the top, the maximum height and the total time back to the hand (g = 10 m s⁻²)."
+                ],
+                "ask": ["Why is the time up equal to the time down?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Draw the v-t graph of a ball thrown upward until it returns, and mark where velocity is zero."
+                ]
+              }
+            ],
+            "recap": "Displacement and velocity carry direction; distance and speed do not. Slopes and areas of x-t and v-t graphs give velocity, acceleration and displacement. For constant acceleration, v = u + at, s = ut + ½at² and v² = u² + 2as, which also describe free fall with a = g. Relative velocity compares motion between two bodies.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The slope of a velocity-time graph gives",
+                  "options": ["displacement", "acceleration", "speed", "distance"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A body returns to its starting point. Its displacement is",
+                  "options": ["maximum", "zero", "equal to distance", "negative always"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A car goes from 0 to 20 m s⁻¹ in 5 s. Its acceleration is",
+                  "options": ["2 m s⁻²", "4 m s⁻²", "5 m s⁻²", "100 m s⁻²"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A ball thrown up at 20 m s⁻¹ (g = 10 m s⁻²) rises to",
+                  "options": ["10 m", "20 m", "40 m", "2 m"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "At the top of its flight, a ball thrown vertically up has",
+                  "options": [
+                    "zero velocity and zero acceleration",
+                    "zero velocity and acceleration g downward",
+                    "maximum velocity",
+                    "acceleration g upward"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does the area under a v-t graph represent?",
+                  "answer": "The displacement in that time."
+                },
+                {
+                  "q": "Write the three equations of uniformly accelerated motion.",
+                  "answer": "v = u + at, s = ut + ½at², v² = u² + 2as."
+                },
+                {
+                  "q": "Two cars move towards each other at 40 and 60 km/h. What is their relative speed?",
+                  "answer": "100 km/h."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "motion-in-a-plane",
+      "title": "Motion in a Plane",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "vectors-and-projectiles",
+          "title": "Vectors, projectiles and circular motion",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Add and resolve vectors graphically and by components.",
+              "Analyse projectile motion as two independent motions.",
+              "Find time of flight, maximum height and range of a projectile.",
+              "Explain uniform circular motion and centripetal acceleration."
+            ],
+            "prerequisites": ["Motion in a straight line.", "Basic trigonometry: sin, cos, tan."],
+            "keywords": [
+              {
+                "term": "Vector",
+                "meaning": "A quantity with magnitude and direction that adds by the triangle law."
+              },
+              {
+                "term": "Resolution",
+                "meaning": "Splitting a vector into perpendicular components, like A cos θ and A sin θ."
+              },
+              {
+                "term": "Projectile",
+                "meaning": "A body thrown into the air that moves only under gravity."
+              },
+              {
+                "term": "Centripetal acceleration",
+                "meaning": "v²/r directed towards the centre of the circular path."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Drop and throw",
+                "steps": [
+                  "Hold two coins at the edge of a table: flick one off sideways while the other drops straight. Listen: they land together."
+                ],
+                "ask": ["Why do they land at the same time?"],
+                "materials": ["Two coins, ruler"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Projectile lab",
+                "steps": [
+                  "Open the motion in a plane activity on the wall. Change launch angle and speed and note range and height.",
+                  "Groups find the angle that gives the greatest range and pairs of angles that give equal range."
+                ],
+                "ask": ["Which pairs give the same range?"],
+                "activity": {
+                  "id": "p11-science-motion-plane"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Components and formulas",
+                "steps": [
+                  "Vectors add head to tail; components A_x = A cos θ, A_y = A sin θ; |A| = √(A_x² + A_y²).",
+                  "Projectile: horizontal velocity u cos θ is constant; vertical motion has acceleration g.",
+                  "T = 2u sin θ / g, H = u² sin²θ / 2g, R = u² sin 2θ / g; R is greatest at 45°, and θ and 90° − θ give the same range.",
+                  "Uniform circular motion: speed constant but velocity changes direction; a_c = v²/r = ω²r towards the centre."
+                ],
+                "ask": ["Is uniform circular motion accelerated motion?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "River crossing",
+                "steps": [
+                  "A swimmer swims at 4 m s⁻¹ across a river flowing at 3 m s⁻¹. Find the resultant speed and the direction using vectors."
+                ],
+                "ask": ["How should she head to land straight across?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for range and say which angle gives the greatest range."
+                ]
+              }
+            ],
+            "recap": "Vectors add by the triangle law and can be split into components. A projectile moves with constant horizontal velocity and constant downward acceleration g, giving T = 2u sin θ/g, H = u² sin²θ/2g and R = u² sin 2θ/g. In uniform circular motion speed is constant but velocity turns, so there is a centripetal acceleration v²/r.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which of these is a vector?",
+                  "options": ["Mass", "Speed", "Displacement", "Time"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "The horizontal velocity of a projectile (no air resistance)",
+                  "options": ["increases", "stays constant", "decreases", "becomes zero at the top"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "For the same launch speed, the range is greatest at",
+                  "options": ["30°", "45°", "60°", "90°"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The resultant of 3 N and 4 N at right angles is",
+                  "options": ["7 N", "5 N", "1 N", "12 N"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A stone on a 0.5 m string moves at 2 m s⁻¹ in a circle. Its centripetal acceleration is",
+                  "options": ["4 m s⁻²", "8 m s⁻²", "1 m s⁻²", "2 m s⁻²"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Which two launch angles give the same range?",
+                  "answer": "Complementary angles, θ and 90° − θ, for example 30° and 60°."
+                },
+                {
+                  "q": "Why is uniform circular motion accelerated?",
+                  "answer": "The direction of velocity keeps changing, so velocity changes."
+                },
+                {
+                  "q": "Resolve 10 N at 30° to the horizontal.",
+                  "answer": "Horizontal 10 cos 30° ≈ 8.66 N, vertical 10 sin 30° = 5 N."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "laws-of-motion",
+      "title": "Laws of Motion",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "newtons-laws-and-friction",
+          "title": "Newton's laws, momentum and friction",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State Newton's three laws and the idea of inertia.",
+              "Use F = dp/dt and impulse to explain everyday events.",
+              "Apply conservation of momentum to recoil and collisions.",
+              "Draw free-body diagrams and solve problems with friction and circular motion."
+            ],
+            "prerequisites": ["Force, mass and acceleration from Class 9.", "Vectors and components."],
+            "keywords": [
+              {
+                "term": "Inertia",
+                "meaning": "The tendency of a body to keep its state of rest or uniform motion."
+              },
+              {
+                "term": "Momentum",
+                "meaning": "p = mv, a vector."
+              },
+              {
+                "term": "Impulse",
+                "meaning": "Force × time = change in momentum."
+              },
+              {
+                "term": "Limiting friction",
+                "meaning": "The greatest static friction, μ_s N, just before sliding starts."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Coin on card",
+                "steps": [
+                  "Place a card on a glass and a coin on the card; flick the card away. The coin drops into the glass."
+                ],
+                "ask": ["Why did the coin not fly off with the card?"],
+                "materials": ["Glass, card, coin"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Forces lab",
+                "steps": [
+                  "Open the laws of motion activity on the wall. Change mass, force and friction and watch acceleration.",
+                  "Groups draw free-body diagrams for: a book on a table, a box pulled by a rope at an angle, a lift going up."
+                ],
+                "ask": ["Which forces act on the box?"],
+                "activity": {
+                  "id": "p11-science-laws-motion"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Three laws",
+                "steps": [
+                  "First law: no net force, no change in velocity. Second law: F = dp/dt = ma for constant mass. Third law: forces come in equal and opposite pairs on different bodies.",
+                  "Impulse: a cricketer moves hands back to increase time and reduce force.",
+                  "Momentum is conserved when no external force acts: gun recoil m₁v₁ = −m₂v₂.",
+                  "Friction: static up to μ_s N, kinetic μ_k N; on a banked road friction and the normal force give the centripetal force."
+                ],
+                "ask": ["Why don't action and reaction cancel?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Lift problem",
+                "steps": [
+                  "A 50 kg student stands on a scale in a lift accelerating up at 2 m s⁻². Find the reading (g = 10 m s⁻²). Then find it when the lift falls freely."
+                ],
+                "ask": ["Why do we feel weightless in free fall?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Draw a free-body diagram of a box being pushed along a rough floor."
+                ]
+              }
+            ],
+            "recap": "Newton's first law describes inertia, the second law F = dp/dt links force to change of momentum, and the third law gives equal and opposite pairs acting on different bodies. With no external force, momentum is conserved. Friction opposes relative motion, up to μ_s N before sliding and μ_k N during it, and free-body diagrams help solve every problem.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The tendency of a body to resist change in motion is",
+                  "options": ["momentum", "inertia", "impulse", "friction"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The SI unit of impulse is the same as that of",
+                  "options": ["force", "momentum", "energy", "power"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A 2 kg body accelerates at 3 m s⁻². The net force is",
+                  "options": ["5 N", "6 N", "1.5 N", "9 N"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A gun recoils when fired because of",
+                  "options": ["the first law", "conservation of momentum", "friction", "gravity"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 50 kg person in a lift accelerating up at 2 m s⁻² (g = 10) has apparent weight",
+                  "options": ["400 N", "600 N", "500 N", "100 N"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Newton's third law.",
+                  "answer": "To every action there is an equal and opposite reaction, acting on a different body."
+                },
+                {
+                  "q": "Why does a fielder pull hands back when catching?",
+                  "answer": "It increases the time of stopping, so the force for the same change in momentum is smaller."
+                },
+                {
+                  "q": "What is the angle of friction?",
+                  "answer": "The angle whose tangent equals μ_s, the angle between the resultant reaction and the normal at limiting friction."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "work-energy-and-power",
+      "title": "Work, Energy and Power",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "work-energy-theorem",
+          "title": "Work, energy, power and collisions",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Calculate work done by a constant force using W = F·d = Fd cos θ.",
+              "Apply the work-energy theorem.",
+              "Use conservation of mechanical energy, including spring potential energy.",
+              "Compare elastic and inelastic collisions and calculate power."
+            ],
+            "prerequisites": ["Laws of motion.", "Kinetic and potential energy from Class 9."],
+            "keywords": [
+              {
+                "term": "Work",
+                "meaning": "W = Fd cos θ, the dot product of force and displacement."
+              },
+              {
+                "term": "Kinetic energy",
+                "meaning": "½mv², energy of motion."
+              },
+              {
+                "term": "Conservative force",
+                "meaning": "A force whose work does not depend on the path, like gravity or a spring."
+              },
+              {
+                "term": "Power",
+                "meaning": "Rate of doing work, P = W/t = Fv."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Is it work?",
+                "steps": [
+                  "Ask: is a coolie walking on level ground with a load on his head doing work against gravity? Is pushing a wall doing work?"
+                ],
+                "ask": ["When is work zero even with a force?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Energy lab",
+                "steps": [
+                  "Open the work, energy and power activity on the wall. Drop and slide masses and watch kinetic and potential energy bars trade places.",
+                  "Groups record total energy at three points."
+                ],
+                "ask": ["Did the total stay the same?"],
+                "activity": {
+                  "id": "p11-science-work-energy"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Theorem and conservation",
+                "steps": [
+                  "W = Fd cos θ: positive, negative or zero.",
+                  "Work-energy theorem: net work = change in kinetic energy.",
+                  "Gravity PE = mgh; spring PE = ½kx². Only conservative forces acting: KE + PE is constant.",
+                  "Collisions: momentum is always conserved; kinetic energy only in elastic ones. In a perfectly inelastic collision bodies stick together. Power P = Fv; 1 hp ≈ 746 W."
+                ],
+                "ask": ["Where does kinetic energy go in an inelastic collision?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Roller coaster",
+                "steps": [
+                  "A 2 kg cart starts from rest 5 m high on a smooth track. Find its speed at the bottom and at 1.8 m height (g = 10 m s⁻²)."
+                ],
+                "ask": ["What changes if the track has friction?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the work-energy theorem and one example where work done is negative."
+                ]
+              }
+            ],
+            "recap": "Work is the dot product of force and displacement, and the net work equals the change in kinetic energy. Gravity and springs are conservative, so mechanical energy is conserved when only they act. In all collisions momentum is conserved; in elastic collisions kinetic energy is also conserved. Power is the rate of doing work, P = Fv.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of power is the",
+                  "options": ["joule", "watt", "newton", "pascal"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Work done by a force perpendicular to displacement is",
+                  "options": ["maximum", "zero", "negative", "infinite"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A 2 kg body moving at 3 m s⁻¹ has kinetic energy",
+                  "options": ["6 J", "9 J", "18 J", "3 J"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A spring (k = 200 N m⁻¹) stretched 0.1 m stores",
+                  "options": ["1 J", "2 J", "10 J", "20 J"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "In a perfectly inelastic collision",
+                  "options": [
+                    "KE and momentum are conserved",
+                    "momentum is conserved but KE is not",
+                    "KE is conserved but momentum is not",
+                    "neither is conserved"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the work-energy theorem.",
+                  "answer": "The net work done on a body equals the change in its kinetic energy."
+                },
+                {
+                  "q": "Give one example of negative work.",
+                  "answer": "Friction on a sliding block, or gravity on a ball thrown upward."
+                },
+                {
+                  "q": "A motor lifts 100 kg through 10 m in 20 s. Find its power (g = 10).",
+                  "answer": "P = mgh/t = 100 × 10 × 10 / 20 = 500 W."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "system-of-particles-and-rotational-motion",
+      "title": "System of Particles and Rotational Motion",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "torque-and-angular-momentum",
+          "title": "Centre of mass, torque and rotation",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Locate the centre of mass of simple systems.",
+              "Define torque and angular momentum and the conditions of equilibrium.",
+              "Use moment of inertia and the theorems of parallel and perpendicular axes.",
+              "Apply conservation of angular momentum and rolling motion."
+            ],
+            "prerequisites": ["Laws of motion, momentum.", "Vector cross product idea."],
+            "keywords": [
+              {
+                "term": "Centre of mass",
+                "meaning": "The point where the whole mass may be taken to act for translation."
+              },
+              {
+                "term": "Torque",
+                "meaning": "τ = r × F, the turning effect of a force."
+              },
+              {
+                "term": "Moment of inertia",
+                "meaning": "I = Σmr², resistance to change in rotation."
+              },
+              {
+                "term": "Angular momentum",
+                "meaning": "L = Iω, conserved when net external torque is zero."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Spin with arms",
+                "steps": [
+                  "A student sits on a swivel chair with arms out, is given a gentle spin, then pulls arms in."
+                ],
+                "ask": ["Why does the spin get faster?"],
+                "materials": ["Swivel chair"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Rotation lab",
+                "steps": [
+                  "Open the rotational motion activity on the wall. Change mass distribution and see moment of inertia and spin rate.",
+                  "Groups balance a metre scale on a pencil with coins at different distances and check the principle of moments."
+                ],
+                "ask": ["Where must coins go to balance?"],
+                "materials": ["Metre scale, coins, pencil"],
+                "activity": {
+                  "id": "p11-science-rotation"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Rotation ideas",
+                "steps": [
+                  "Centre of mass of two particles: x = (m₁x₁ + m₂x₂)/(m₁ + m₂); it moves as if all external force acts there.",
+                  "τ = rF sin θ; equilibrium: net force zero and net torque zero.",
+                  "I depends on mass and how far it lies from the axis; parallel axes: I = I_cm + Md²; perpendicular axes for flat bodies: I_z = I_x + I_y.",
+                  "τ = Iα and L = Iω, the rotational forms of F = ma and p = mv. Rolling without slipping: v = ωR, KE = ½mv² + ½Iω²."
+                ],
+                "ask": ["Why is a door handle far from the hinges?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Rolling race",
+                "steps": [
+                  "Predict which reaches the bottom of a slope first: a ring or a solid disc of the same mass and radius. Explain using moment of inertia."
+                ],
+                "ask": ["Does mass matter?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Explain why a spinning skater speeds up when she pulls in her arms."
+                ]
+              }
+            ],
+            "recap": "A system's centre of mass moves as if all its mass were there. Torque is the turning effect of a force; equilibrium needs zero net force and torque. Moment of inertia depends on how mass is spread about the axis. Rotational motion follows τ = Iα, and angular momentum Iω is conserved when there is no external torque.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The rotational analogue of mass is",
+                  "options": ["torque", "moment of inertia", "angular velocity", "angular momentum"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Torque is the product of force and",
+                  "options": ["time", "perpendicular distance from the axis", "velocity", "mass"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "When a skater pulls in her arms, her angular velocity",
+                  "options": ["decreases", "increases", "stays the same", "becomes zero"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Masses 2 kg at x = 0 and 3 kg at x = 5 m have centre of mass at",
+                  "options": ["2 m", "3 m", "2.5 m", "5 m"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A ring and a disc of equal mass and radius roll down a slope. The one that reaches first is the",
+                  "options": ["ring", "disc", "both together", "depends on mass"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the conditions for equilibrium of a rigid body.",
+                  "answer": "Net external force is zero and net external torque is zero."
+                },
+                {
+                  "q": "State the theorem of parallel axes.",
+                  "answer": "I = I_cm + Md², where d is the distance between the parallel axes."
+                },
+                {
+                  "q": "Why is it easier to open a door by pushing far from the hinges?",
+                  "answer": "A larger perpendicular distance gives a larger torque for the same force."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gravitation",
+      "title": "Gravitation",
+      "book": "Physics, Part 1",
+      "topics": [
+        {
+          "id": "universal-gravitation-and-orbits",
+          "title": "Gravitation and satellites",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State Newton's law of gravitation and Kepler's laws.",
+              "Explain how g varies with height and depth.",
+              "Calculate gravitational potential energy and escape speed.",
+              "Find orbital speed and period of satellites."
+            ],
+            "prerequisites": ["Circular motion and centripetal force.", "Laws of motion."],
+            "keywords": [
+              {
+                "term": "Gravitational constant G",
+                "meaning": "6.67 × 10⁻¹¹ N m² kg⁻², the same everywhere."
+              },
+              {
+                "term": "Escape speed",
+                "meaning": "Least speed to leave the Earth's pull: √(2gR) ≈ 11.2 km s⁻¹."
+              },
+              {
+                "term": "Orbital speed",
+                "meaning": "√(GM/r) for a satellite in a circular orbit."
+              },
+              {
+                "term": "Geostationary orbit",
+                "meaning": "An orbit with a 24-hour period above the equator, so the satellite seems fixed."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Why doesn't the Moon fall?",
+                "steps": ["Ask the class: the Moon is pulled by Earth, so why doesn't it fall? Take ideas."],
+                "ask": ["Is the Moon actually falling?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Orbit lab",
+                "steps": [
+                  "Open the gravitation activity on the wall. Change launch speed and height to get a fall, an orbit and escape.",
+                  "Groups note orbital period at two heights."
+                ],
+                "ask": ["Does a higher satellite go round faster or slower?"],
+                "activity": {
+                  "id": "p11-science-gravitation"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Laws and orbits",
+                "steps": [
+                  "F = Gm₁m₂/r². Kepler: elliptical orbits, equal areas in equal times, T² ∝ r³.",
+                  "g = GM/R²; above the surface g falls as (R/(R+h))², below as (1 − d/R).",
+                  "U = −GMm/r; escape speed v_e = √(2GM/R) ≈ 11.2 km s⁻¹ for Earth.",
+                  "Orbital speed v₀ = √(GM/r), about 7.9 km s⁻¹ near the surface; astronauts feel weightless because they and the craft fall together."
+                ],
+                "ask": ["Why is potential energy negative?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Kepler check",
+                "steps": ["Mars is about 1.52 times as far from the Sun as Earth. Use T² ∝ r³ to estimate its year."],
+                "ask": ["Answer in Earth years?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for escape speed and its value for the Earth."
+                ]
+              }
+            ],
+            "recap": "Every two masses attract with F = Gm₁m₂/r². Planets obey Kepler's three laws. The value of g falls with height and depth. Gravitational potential energy is −GMm/r, and a body needs about 11.2 km s⁻¹ to escape the Earth. Satellites orbit at √(GM/r), and geostationary ones have a 24-hour period.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The value of G is",
+                  "options": ["9.8 m s⁻²", "6.67 × 10⁻¹¹ N m² kg⁻²", "3 × 10⁸ m s⁻¹", "1.6 × 10⁻¹⁹ C"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The escape speed from Earth is about",
+                  "options": ["7.9 km s⁻¹", "11.2 km s⁻¹", "3 km s⁻¹", "30 km s⁻¹"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If the distance between two masses doubles, the force becomes",
+                  "options": ["half", "one-fourth", "double", "four times"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Kepler's third law says T² is proportional to",
+                  "options": ["r", "r²", "r³", "1/r"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "Mars is 1.52 times Earth's distance from the Sun. Its year is about",
+                  "options": ["1.52 years", "1.9 years", "2.3 years", "3.5 years"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why do astronauts in orbit feel weightless?",
+                  "answer": "They and the spacecraft are both in free fall with the same acceleration, so no normal force acts."
+                },
+                {
+                  "q": "How does g change with depth?",
+                  "answer": "It decreases as g(1 − d/R) and becomes zero at the centre."
+                },
+                {
+                  "q": "What is a geostationary satellite?",
+                  "answer": "A satellite above the equator with a 24-hour period, moving with the Earth's rotation."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical-properties-of-solids",
+      "title": "Mechanical Properties of Solids",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "stress-strain-elasticity",
+          "title": "Stress, strain and elastic moduli",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define stress and strain and their types.",
+              "State Hooke's law and read the stress-strain curve.",
+              "Use Young's, bulk and shear moduli in calculations.",
+              "Relate elastic behaviour to engineering design."
+            ],
+            "prerequisites": ["Force and pressure.", "Area and volume."],
+            "keywords": [
+              {
+                "term": "Stress",
+                "meaning": "Restoring force per unit area, in pascal."
+              },
+              {
+                "term": "Strain",
+                "meaning": "Fractional change in size or shape, with no unit."
+              },
+              {
+                "term": "Young's modulus",
+                "meaning": "Y = tensile stress / tensile strain."
+              },
+              {
+                "term": "Elastic limit",
+                "meaning": "Largest stress after which the body still returns to its shape."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Rubber or steel?",
+                "steps": ["Ask: which is more elastic, rubber or steel? Most say rubber. Keep the answers for later."],
+                "ask": ["What does elastic really mean?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Stretch test",
+                "steps": [
+                  "Hang increasing masses from a spring or rubber band and record extension. Plot load against extension.",
+                  "Open the mechanical properties of solids activity on the wall to see the stress-strain curve."
+                ],
+                "ask": ["Where does the graph stop being straight?"],
+                "materials": ["Spring, slotted masses, scale"],
+                "activity": {
+                  "id": "p11-science-solids"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Moduli",
+                "steps": [
+                  "Stress = F/A; longitudinal strain = ΔL/L; volume strain = ΔV/V; shear strain = angle θ.",
+                  "Hooke's law: stress ∝ strain up to the proportional limit. Curve: elastic limit, yield point, ultimate stress, fracture.",
+                  "Y = FL/(AΔL); bulk modulus B = −p/(ΔV/V); shear modulus G = shear stress / θ.",
+                  "Steel has a larger Y than rubber, so steel is more elastic. Bridges and cranes use these values; beams are I-shaped to resist bending."
+                ],
+                "ask": ["Now, rubber or steel?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Wire problem",
+                "steps": ["A 2 m steel wire of area 1 mm² carries 100 N. Find the extension (Y = 2 × 10¹¹ Pa)."],
+                "ask": ["How would doubling the area change it?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Define Young's modulus and give its SI unit."
+                ]
+              }
+            ],
+            "recap": "Stress is restoring force per unit area and strain is the fractional change in size or shape. Up to the proportional limit, stress is proportional to strain (Hooke's law). Young's, bulk and shear moduli measure stiffness; steel's large modulus makes it more elastic than rubber. Engineers use these values to design safe structures.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of stress is",
+                  "options": ["newton", "pascal", "joule", "no unit"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Strain has",
+                  "options": ["unit N", "unit m", "no unit", "unit Pa"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Which is more elastic?",
+                  "options": ["Rubber", "Steel", "Clay", "Putty"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The modulus related to change in volume is the",
+                  "options": ["Young's modulus", "bulk modulus", "shear modulus", "Poisson ratio"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 2 m wire of area 1 mm² under 100 N with Y = 2 × 10¹¹ Pa extends by",
+                  "options": ["1 mm", "0.1 mm", "1 cm", "0.01 mm"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Hooke's law.",
+                  "answer": "Within the elastic limit, stress is proportional to strain."
+                },
+                {
+                  "q": "What is the yield point?",
+                  "answer": "The stress beyond which the material deforms plastically and does not regain its shape."
+                },
+                {
+                  "q": "Why are beams I-shaped?",
+                  "answer": "Most material is placed away from the middle, giving high resistance to bending for less weight."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical-properties-of-fluids",
+      "title": "Mechanical Properties of Fluids",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "pressure-viscosity-surface-tension",
+          "title": "Fluid pressure, flow, viscosity and surface tension",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain pressure in fluids and Pascal's law.",
+              "Use the equation of continuity and Bernoulli's principle.",
+              "Explain viscosity, Stokes' law and terminal velocity.",
+              "Explain surface tension, excess pressure and capillary rise."
+            ],
+            "prerequisites": ["Pressure = force/area.", "Density and buoyancy."],
+            "keywords": [
+              {
+                "term": "Pascal's law",
+                "meaning": "Pressure applied to an enclosed fluid is passed equally in all directions."
+              },
+              {
+                "term": "Bernoulli's principle",
+                "meaning": "Along a streamline p + ½ρv² + ρgh is constant."
+              },
+              {
+                "term": "Viscosity",
+                "meaning": "Internal friction between fluid layers."
+              },
+              {
+                "term": "Surface tension",
+                "meaning": "Force per unit length on a liquid surface, making it act like a stretched skin."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Blow between papers",
+                "steps": ["Hold two sheets of paper close and blow between them. They come together."],
+                "ask": ["Why do they move closer, not apart?"],
+                "materials": ["Two sheets of paper"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Fluids lab",
+                "steps": [
+                  "Open the mechanical properties of fluids activity on the wall. Narrow a pipe and watch speed and pressure.",
+                  "Groups put a thin glass tube in water and see capillary rise; float a pin on water."
+                ],
+                "ask": ["Why does water rise in a narrow tube?"],
+                "materials": ["Glass capillary, water, pin"],
+                "activity": {
+                  "id": "p11-science-fluids"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Fluid laws",
+                "steps": [
+                  "p = p₀ + ρgh; Pascal's law runs hydraulic lifts and brakes.",
+                  "Continuity: A₁v₁ = A₂v₂. Bernoulli: faster flow means lower pressure (aeroplane lift, atomiser).",
+                  "Viscous force; Stokes' law F = 6πηrv; terminal velocity reached when weight = buoyancy + drag. Streamline flow below a critical Reynolds number.",
+                  "Surface tension S; excess pressure inside a drop 2S/r, a bubble 4S/r; capillary rise h = 2S cos θ/(ρgr)."
+                ],
+                "ask": ["Why are raindrops round?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Hydraulic lift",
+                "steps": [
+                  "A hydraulic lift has pistons of area 0.01 m² and 1 m². What force on the small one lifts a 1000 kg car (g = 10)?"
+                ],
+                "ask": ["What is the catch?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State Bernoulli's principle and give one everyday example."
+                ]
+              }
+            ],
+            "recap": "Fluid pressure grows with depth and is passed on equally in all directions (Pascal's law). Flowing fluids obey continuity, A₁v₁ = A₂v₂, and Bernoulli's principle, so faster flow means lower pressure. Viscosity opposes flow, giving terminal velocity. Surface tension makes drops round and makes water rise in thin tubes.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A hydraulic lift works on",
+                  "options": ["Archimedes' principle", "Pascal's law", "Hooke's law", "Bernoulli's principle"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Water rising in a thin glass tube is called",
+                  "options": ["viscosity", "capillary action", "buoyancy", "diffusion"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Water flows from a wide pipe into a narrow one. Its speed",
+                  "options": ["decreases", "increases", "stays the same", "becomes zero"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Raindrops are spherical because of",
+                  "options": ["gravity", "surface tension", "viscosity", "air pressure"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Pistons of 0.01 m² and 1 m² lift a 1000 kg car (g = 10). Force on the small piston is",
+                  "options": ["10 N", "100 N", "1000 N", "10000 N"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is terminal velocity?",
+                  "answer": "The constant speed reached when the drag and buoyancy balance the weight of a falling body."
+                },
+                {
+                  "q": "Why does a fast-moving train pull nearby people towards it?",
+                  "answer": "Air moving fast near the train has lower pressure, so higher pressure behind pushes them towards it."
+                },
+                {
+                  "q": "Write the excess pressure inside a soap bubble.",
+                  "answer": "4S/r, because a bubble has two surfaces."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "thermal-properties-of-matter",
+      "title": "Thermal Properties of Matter",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "expansion-heat-and-transfer",
+          "title": "Expansion, calorimetry and heat transfer",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain linear, area and volume expansion and anomalous expansion of water.",
+              "Use specific heat, latent heat and the principle of calorimetry.",
+              "Describe conduction, convection and radiation.",
+              "Apply Newton's law of cooling and the black-body ideas of Stefan and Wien."
+            ],
+            "prerequisites": ["Temperature scales.", "Heat as energy."],
+            "keywords": [
+              {
+                "term": "Coefficient of linear expansion",
+                "meaning": "α = ΔL / (L ΔT)."
+              },
+              {
+                "term": "Specific heat capacity",
+                "meaning": "Heat to raise 1 kg of a substance by 1 K."
+              },
+              {
+                "term": "Latent heat",
+                "meaning": "Heat per kg to change state at constant temperature."
+              },
+              {
+                "term": "Newton's law of cooling",
+                "meaning": "Rate of cooling is proportional to the temperature difference with the surroundings."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Why gaps?",
+                "steps": ["Show a photo or sketch of gaps in railway tracks and bridges."],
+                "ask": ["What would happen in summer without gaps?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Heat lab",
+                "steps": [
+                  "Open the thermal properties activity on the wall. Heat ice to steam and watch the flat parts of the graph.",
+                  "Groups record the temperature of hot water every minute as it cools and plot the curve."
+                ],
+                "ask": ["Why does temperature stop rising while ice melts?"],
+                "materials": ["Hot water, thermometer, clock"],
+                "activity": {
+                  "id": "p11-science-thermal"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Heat ideas",
+                "steps": [
+                  "ΔL = αLΔT; β ≈ 2α, γ ≈ 3α. Water is densest at 4 °C, so lakes freeze from the top.",
+                  "Q = mcΔT; Q = mL during change of state; in a mixture heat lost = heat gained.",
+                  "Conduction: rate = KAΔT/L; convection: sea breeze, land breeze; radiation needs no medium.",
+                  "Stefan: E = σT⁴; Wien: λ_max T = constant; Newton's law of cooling for small differences."
+                ],
+                "ask": ["Why do fish survive in frozen lakes?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Mixing problem",
+                "steps": ["Mix 200 g of water at 80 °C with 300 g at 20 °C. Find the final temperature."],
+                "ask": ["Which assumption did we make?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Explain why railway tracks have small gaps."
+                ]
+              }
+            ],
+            "recap": "Solids, liquids and gases expand on heating; water is unusual, densest at 4 °C. Heat raises temperature by Q = mcΔT or changes state by Q = mL, and in a mixture heat lost equals heat gained. Heat moves by conduction, convection and radiation. Hot bodies cool at a rate proportional to the temperature difference.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Water has its greatest density at",
+                  "options": ["0 °C", "4 °C", "100 °C", "−4 °C"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Heat from the Sun reaches the Earth by",
+                  "options": ["conduction", "convection", "radiation", "all three"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Temperature stays constant while ice melts because the heat goes into",
+                  "options": ["raising kinetic energy", "latent heat to change state", "expansion", "radiation"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Sea breeze blows during the day because",
+                  "options": [
+                    "sea heats faster",
+                    "land heats faster",
+                    "sea is colder at night",
+                    "wind comes from mountains"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "200 g water at 80 °C mixed with 300 g at 20 °C reaches",
+                  "options": ["50 °C", "44 °C", "40 °C", "60 °C"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the principle of calorimetry.",
+                  "answer": "In an isolated system, heat lost by hot bodies equals heat gained by cold bodies."
+                },
+                {
+                  "q": "State Wien's displacement law.",
+                  "answer": "The wavelength of maximum emission is inversely proportional to absolute temperature: λ_max T = constant."
+                },
+                {
+                  "q": "Why do lakes freeze from the top?",
+                  "answer": "Water at 4 °C is densest and sinks; colder water stays on top and freezes, insulating the water below."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "thermodynamics",
+      "title": "Thermodynamics",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "laws-of-thermodynamics",
+          "title": "Laws of thermodynamics and heat engines",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State the zeroth and first laws of thermodynamics.",
+              "Find work done in isothermal, adiabatic, isobaric and isochoric processes.",
+              "State the second law and explain reversible processes.",
+              "Explain heat engines, refrigerators and the Carnot efficiency."
+            ],
+            "prerequisites": ["Heat and temperature.", "Gas laws."],
+            "keywords": [
+              {
+                "term": "Internal energy",
+                "meaning": "Total energy of the molecules of a system; depends only on its state."
+              },
+              {
+                "term": "First law",
+                "meaning": "ΔQ = ΔU + ΔW, energy conservation for heat and work."
+              },
+              {
+                "term": "Adiabatic process",
+                "meaning": "A change with no heat exchange."
+              },
+              {
+                "term": "Efficiency",
+                "meaning": "η = W/Q₁, the fraction of heat input turned into work."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Bicycle pump",
+                "steps": ["Pump a tyre quickly and feel the pump get warm."],
+                "ask": ["Where did the heat come from?"],
+                "materials": ["Bicycle pump"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Engine lab",
+                "steps": [
+                  "Open the thermodynamics activity on the wall. Run a gas through isothermal and adiabatic steps on a p-V graph and read the work as area.",
+                  "Groups label each process on four sketched p-V graphs."
+                ],
+                "ask": ["What does the area under the curve show?"],
+                "activity": {
+                  "id": "p11-science-thermodynamics"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "The laws",
+                "steps": [
+                  "Zeroth law: bodies in equilibrium with a third are in equilibrium with each other, which defines temperature.",
+                  "First law ΔQ = ΔU + ΔW. Isothermal: ΔU = 0, W = nRT ln(V₂/V₁). Adiabatic: ΔQ = 0, pV^γ = constant. Isochoric: W = 0. Isobaric: W = pΔV.",
+                  "Second law: no engine turns all heat into work (Kelvin-Planck); heat does not flow by itself from cold to hot (Clausius).",
+                  "Heat engine η = 1 − Q₂/Q₁; Carnot η = 1 − T₂/T₁, the highest possible between two temperatures. Refrigerator COP = Q₂/W."
+                ],
+                "ask": ["Can any engine be 100% efficient?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Carnot problem",
+                "steps": [
+                  "An engine works between 500 K and 300 K. Find its Carnot efficiency. If it takes 1000 J, what is the most work it can do?"
+                ],
+                "ask": ["How could efficiency be raised?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the first law of thermodynamics and explain each term."
+                ]
+              }
+            ],
+            "recap": "Temperature is defined by the zeroth law. The first law, ΔQ = ΔU + ΔW, is energy conservation; it gives the work and heat in isothermal, adiabatic, isobaric and isochoric changes. The second law says no engine is perfect. The Carnot engine sets the upper limit of efficiency, 1 − T₂/T₁.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "In an isothermal process the change in internal energy of an ideal gas is",
+                  "options": ["maximum", "zero", "negative", "equal to the work"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A process with no heat exchange is",
+                  "options": ["isothermal", "adiabatic", "isobaric", "isochoric"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "In an isochoric process the work done is",
+                  "options": ["pΔV", "zero", "nRT", "infinite"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A pump gets hot when air is compressed quickly because the compression is nearly",
+                  "options": ["isothermal", "adiabatic", "isobaric", "cyclic"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The Carnot efficiency between 500 K and 300 K is",
+                  "options": ["60%", "40%", "30%", "100%"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the second law (Kelvin-Planck form).",
+                  "answer": "No process can turn heat completely into work with no other effect."
+                },
+                {
+                  "q": "Write the work done in an isobaric process.",
+                  "answer": "W = pΔV = p(V₂ − V₁)."
+                },
+                {
+                  "q": "What is the coefficient of performance of a refrigerator?",
+                  "answer": "Heat removed from the cold body divided by work done: Q₂/W."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kinetic-theory",
+      "title": "Kinetic Theory",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "kinetic-theory-of-gases",
+          "title": "Kinetic theory of gases",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State the assumptions of the kinetic theory of an ideal gas.",
+              "Derive p = ⅓ρv²_rms and relate kinetic energy to temperature.",
+              "State the law of equipartition of energy and find specific heats.",
+              "Explain mean free path."
+            ],
+            "prerequisites": ["Gas laws and the ideal gas equation.", "Momentum and collisions."],
+            "keywords": [
+              {
+                "term": "Ideal gas",
+                "meaning": "A gas of point molecules with no forces between them except during elastic collisions."
+              },
+              {
+                "term": "rms speed",
+                "meaning": "√(3RT/M), the square root of the mean of squared speeds."
+              },
+              {
+                "term": "Degrees of freedom",
+                "meaning": "Independent ways a molecule can store energy."
+              },
+              {
+                "term": "Mean free path",
+                "meaning": "Average distance a molecule travels between collisions."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Scent spreads",
+                "steps": ["Open a perfume bottle at the front. Students raise hands when they smell it."],
+                "ask": ["Why did it take time if molecules move at hundreds of m/s?"],
+                "materials": ["Perfume"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Gas lab",
+                "steps": [
+                  "Open the kinetic theory activity on the wall. Change temperature and number of molecules and watch pressure and speeds.",
+                  "Groups note how pressure changes when temperature doubles at fixed volume."
+                ],
+                "ask": ["What happens to molecular speed when temperature rises?"],
+                "activity": {
+                  "id": "p11-science-kinetic-theory"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Molecules and pressure",
+                "steps": [
+                  "pV = nRT = Nk_BT. Assumptions: tiny molecules, random motion, elastic collisions, no forces between collisions.",
+                  "Pressure comes from momentum change on the walls: p = ⅓ρv²_rms.",
+                  "Average KE per molecule = (3/2)k_BT, so temperature measures molecular kinetic energy; v_rms = √(3RT/M).",
+                  "Equipartition: ½k_BT per degree of freedom. Monatomic C_v = (3/2)R, diatomic (5/2)R, γ = 5/3 and 7/5. Mean free path λ = 1/(√2 nπd²)."
+                ],
+                "ask": ["Why is γ different for helium and oxygen?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "rms speed",
+                "steps": ["Compare the rms speed of hydrogen and oxygen molecules at the same temperature."],
+                "ask": ["Which escapes the atmosphere more easily?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write how the average kinetic energy of a gas molecule depends on temperature."
+                ]
+              }
+            ],
+            "recap": "The kinetic theory explains gas pressure as molecules hitting the walls: p = ⅓ρv²_rms. The average kinetic energy of a molecule is (3/2)k_BT, so temperature measures molecular motion. Equipartition gives ½k_BT for each degree of freedom, which gives specific heats and γ. Molecules travel a short mean free path between collisions.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The average kinetic energy of a gas molecule depends on",
+                  "options": ["volume only", "temperature only", "pressure only", "shape of container"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "For a monatomic gas, γ is",
+                  "options": ["7/5", "5/3", "4/3", "1"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If absolute temperature is doubled, rms speed becomes",
+                  "options": ["double", "√2 times", "half", "four times"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Each degree of freedom has average energy",
+                  "options": ["k_BT", "½k_BT", "(3/2)k_BT", "2k_BT"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "At the same temperature, the rms speed of hydrogen compared to oxygen is",
+                  "options": ["the same", "4 times", "16 times", "one-fourth"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Give two assumptions of the kinetic theory.",
+                  "answer": "Molecules are point-like and in random motion; collisions are perfectly elastic and there are no forces between collisions."
+                },
+                {
+                  "q": "Why does perfume spread slowly though molecules are fast?",
+                  "answer": "Molecules collide very often and travel only a short mean free path, so their path is zig-zag."
+                },
+                {
+                  "q": "Write C_v for a diatomic gas.",
+                  "answer": "(5/2)R."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "oscillations",
+      "title": "Oscillations",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "simple-harmonic-motion",
+          "title": "Simple harmonic motion",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define periodic and oscillatory motion and SHM.",
+              "Write displacement, velocity and acceleration in SHM.",
+              "Find the period of a spring-mass system and a simple pendulum.",
+              "Describe energy in SHM, damping and resonance."
+            ],
+            "prerequisites": ["Circular motion.", "Hooke's law."],
+            "keywords": [
+              {
+                "term": "SHM",
+                "meaning": "Motion where acceleration is proportional to displacement and opposite to it: a = −ω²x."
+              },
+              {
+                "term": "Amplitude",
+                "meaning": "The greatest displacement from the mean position."
+              },
+              {
+                "term": "Period",
+                "meaning": "Time for one complete oscillation, T = 2π/ω."
+              },
+              {
+                "term": "Resonance",
+                "meaning": "Large oscillation when the driving frequency equals the natural frequency."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Swing and spring",
+                "steps": ["Show a pendulum and a mass on a spring swinging side by side."],
+                "ask": ["What is the same about these two motions?"],
+                "materials": ["Pendulum, spring, mass"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "SHM lab",
+                "steps": [
+                  "Open the oscillations activity on the wall. Change mass, spring constant and length and watch the period and the x-t graph.",
+                  "Groups time 20 swings of a pendulum for three lengths and find T² against l."
+                ],
+                "ask": ["What shape is the T²-l graph?"],
+                "materials": ["String, bob, stopwatch"],
+                "activity": {
+                  "id": "p11-science-oscillations"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "SHM equations",
+                "steps": [
+                  "x = A cos(ωt + φ); v = −Aω sin(ωt + φ); a = −ω²x. SHM is the shadow of uniform circular motion.",
+                  "Spring: T = 2π√(m/k). Pendulum (small angles): T = 2π√(l/g), independent of mass.",
+                  "Energy: KE = ½k(A² − x²), PE = ½kx², total ½kA² constant.",
+                  "Damping lowers amplitude; forced oscillation; resonance (soldiers break step on bridges)."
+                ],
+                "ask": ["Where is speed greatest in SHM?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find g",
+                "steps": ["A 1 m pendulum makes 20 swings in 40.1 s. Find g."],
+                "ask": ["How could we make the answer more accurate?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the period of a simple pendulum and say what it does not depend on."
+                ]
+              }
+            ],
+            "wall": {
+              "model3d": {
+                "id": "p11-science-oscillations",
+                "step": "Simple pendulum"
+              }
+            },
+            "recap": "In simple harmonic motion acceleration is proportional to displacement and opposite to it: a = −ω²x. A spring-mass system has T = 2π√(m/k) and a simple pendulum T = 2π√(l/g). Energy swaps between kinetic and potential with the total ½kA² constant. Damping reduces amplitude, and resonance gives large oscillations at the natural frequency.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "In SHM acceleration is proportional to",
+                  "options": ["velocity", "displacement", "time", "mass"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The period of a simple pendulum does not depend on",
+                  "options": ["length", "g", "mass of bob", "location"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "In SHM the speed is greatest at",
+                  "options": ["the extreme position", "the mean position", "half the amplitude", "nowhere"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If the mass on a spring is made 4 times, the period becomes",
+                  "options": ["4 times", "2 times", "half", "same"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 1 m pendulum makes 20 swings in 40.1 s. g is about",
+                  "options": ["9.6 m s⁻²", "9.8 m s⁻²", "10.2 m s⁻²", "8.9 m s⁻²"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Define SHM.",
+                  "answer": "Periodic motion where the restoring acceleration is proportional to displacement from the mean position and directed towards it."
+                },
+                {
+                  "q": "Why do soldiers break step on a bridge?",
+                  "answer": "To avoid resonance, which could cause dangerously large oscillations."
+                },
+                {
+                  "q": "Write the total energy in SHM.",
+                  "answer": "½kA², or ½mω²A², which stays constant."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "waves",
+      "title": "Waves",
+      "book": "Physics, Part 2",
+      "topics": [
+        {
+          "id": "progressive-and-standing-waves",
+          "title": "Progressive waves, standing waves and beats",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Distinguish transverse and longitudinal waves.",
+              "Use the wave equation y = a sin(kx − ωt) and v = fλ.",
+              "Find the speed of waves on strings and of sound in gases.",
+              "Explain standing waves in strings and pipes, and beats."
+            ],
+            "prerequisites": ["Oscillations.", "Sound from Class 9."],
+            "keywords": [
+              {
+                "term": "Wavelength",
+                "meaning": "Distance between two nearest points in the same phase."
+              },
+              {
+                "term": "Wave speed",
+                "meaning": "v = fλ; on a string v = √(T/μ)."
+              },
+              {
+                "term": "Standing wave",
+                "meaning": "A pattern of nodes and antinodes from two equal waves moving opposite ways."
+              },
+              {
+                "term": "Beats",
+                "meaning": "Regular rise and fall of loudness when two close frequencies sound together."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Slinky waves",
+                "steps": ["Stretch a slinky or long rope: send a sideways pulse, then a push-pull pulse."],
+                "ask": ["How are the two pulses different?"],
+                "materials": ["Slinky or rope"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Wave lab",
+                "steps": [
+                  "Open the waves activity on the wall. Change tension and frequency on a string and find the harmonics.",
+                  "Groups pluck a stretched rubber band at different tensions and listen."
+                ],
+                "ask": ["What happens to pitch when tension rises?"],
+                "materials": ["Rubber bands"],
+                "activity": {
+                  "id": "p11-science-waves"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Wave equations",
+                "steps": [
+                  "Transverse (string) and longitudinal (sound). y = a sin(kx − ωt), k = 2π/λ, ω = 2πf, v = ω/k = fλ.",
+                  "String: v = √(T/μ). Sound: v = √(γp/ρ) (Laplace correction to Newton's √(p/ρ)); speed rises with temperature, not with pressure.",
+                  "Standing waves: string fixed at both ends f_n = nv/2L; closed pipe odd harmonics only f = (2n−1)v/4L; open pipe all harmonics.",
+                  "Beats: beat frequency = |f₁ − f₂|; used to tune instruments."
+                ],
+                "ask": ["Why does a closed pipe give only odd harmonics?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Tuning",
+                "steps": [
+                  "A tuning fork of 256 Hz and a string give 4 beats per second. When the string is tightened slightly the beats drop. What was the string's frequency?"
+                ],
+                "ask": ["How did tightening help?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the fundamental frequency of a string fixed at both ends."
+                ]
+              }
+            ],
+            "recap": "Waves carry energy without carrying matter: transverse on strings, longitudinal in sound. A wave is described by y = a sin(kx − ωt) with v = fλ. Wave speed on a string is √(T/μ) and sound speed in a gas is √(γp/ρ). Reflected waves form standing waves with nodes and antinodes, and two close frequencies give beats.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Sound in air is a",
+                  "options": ["transverse wave", "longitudinal wave", "electromagnetic wave", "standing wave only"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The relation between speed, frequency and wavelength is",
+                  "options": ["v = f/λ", "v = fλ", "v = λ/f", "v = f + λ"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If tension in a string is made 4 times, wave speed becomes",
+                  "options": ["4 times", "2 times", "half", "16 times"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A pipe closed at one end produces",
+                  "options": ["all harmonics", "only odd harmonics", "only even harmonics", "no harmonics"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 256 Hz fork and a string give 4 beats/s; tightening the string lowers the beats. The string was at",
+                  "options": ["260 Hz", "252 Hz", "256 Hz", "264 Hz"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the Laplace correction?",
+                  "answer": "Sound compressions are adiabatic, not isothermal, so speed is √(γp/ρ) instead of Newton's √(p/ρ)."
+                },
+                {
+                  "q": "Define node and antinode.",
+                  "answer": "A node is a point of zero amplitude; an antinode is a point of greatest amplitude in a standing wave."
+                },
+                {
+                  "q": "What are beats used for?",
+                  "answer": "To tune musical instruments and compare frequencies."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
