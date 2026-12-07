@@ -354,7 +354,7 @@ function startWall() {
         <div>
           ${early.length ? `<p class="grp">Early years</p><div class="levels-early">${early.map((l) => levelBtn(l, `${svg(l.art)}${esc(l.label)}<small>${n(l.key)}</small>`)).join("")}</div>` : ""}
           ${classes.length ? `<p class="grp">Classes</p><div class="levels-classes">${classes.map((l) => levelBtn(l, esc(l.short), count(l.key) ? "has" : "soon")).join("")}</div>` : ""}
-          ${inter.length ? `<p class="grp">Intermediate</p><div class="levels-inter">${inter.map((l) => levelBtn(l, `${svg(l.art)}${esc(l.label)} <small>${count(l.key) ? n(l.key) : "coming soon"}</small>`)).join("")}</div>` : ""}
+          ${inter.length ? `<p class="grp">Intermediate</p><div class="levels-inter">${inter.map((l) => levelBtn(l, `${svg(l.art)}${esc(l.label)} <small>${count(l.key) ? n(l.key) : ""}</small>`)).join("")}</div>` : ""}
           ${shown.length ? "" : '<p class="empty-note">This school\'s licence does not include any classes yet. Ask Maqsusi EduTech for the licence file.</p>'}
         </div></div>`;
   }
