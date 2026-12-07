@@ -5,6 +5,13 @@ import { loadCatalog } from "/shared/catalog.js";
 import { cardArt } from "/shared/studio/card-art.js";
 import { teachingRows, teachingTotals } from "/shared/teaching-report.js";
 import { MASTERY_LEVELS } from "/shared/curriculum-schema.js";
+import { showBranding } from "/shared/branding.js";
+// the school's own logo and name on the sign-in page
+showBranding({
+  logo: document.getElementById("brandLogo"),
+  name: document.getElementById("brandName"),
+  box: document.getElementById("brandBox"),
+});
 const TOKEN_KEY = "wallAuthToken",
   USERNAME_KEY = "wallAuthUsername",
   DAYS_KEY = "mtSchoolDays";
@@ -651,6 +658,8 @@ async function loadTeams() {
     mascots = d.mascots;
     drawTeams();
     drawLook(d.simLook || "real");
+    brand = { ...(d.branding || {}) };
+    drawBrand();
   } catch (e) {
     tmsg("Could not load teams: " + e.message, true);
   }
@@ -727,6 +736,61 @@ $("teamReset").addEventListener("click", async () => {
   } catch (e) {
     tmsg(e.message, true);
   }
+});
+
+// ══ School logo ══
+let brand = {};
+const bmsg = (t, e) => {
+  $("brandMsg").textContent = t;
+  $("brandMsg").classList.toggle("err", !!e);
+};
+function drawBrand() {
+  $("brandPreview").innerHTML = brand.logo
+    ? `<img src="${esc(brand.logo)}" alt="School logo">`
+    : "<span>No logo yet</span>";
+  $("brandNameIn").value = brand.name || "";
+  $("brandClear").hidden = !brand.logo;
+}
+// The logo is shrunk to 320 px in the browser; WebP keeps a clear background.
+$("brandFile").addEventListener("change", async (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  try {
+    const bmp = await createImageBitmap(f);
+    const k = Math.min(1, 320 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k);
+    c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    let url = c.toDataURL("image/webp", 0.9);
+    if (!url.startsWith("data:image/webp")) url = c.toDataURL("image/png");
+    if (url.length > 300 * 1024) url = c.toDataURL("image/jpeg", 0.85);
+    if (url.length > 300 * 1024) throw new Error("That picture is too big. Try a smaller one.");
+    brand.logo = url;
+    drawBrand();
+    bmsg("Logo added. Save to show it on the sign-in pages.");
+  } catch (err) {
+    bmsg(err.message || "Could not read that picture.", true);
+  } finally {
+    e.target.value = "";
+  }
+});
+async function saveBrand(msg) {
+  try {
+    const d = await api("POST", "/api/school/settings", { branding: { ...brand, name: $("brandNameIn").value } });
+    brand = { ...(d.branding || {}) };
+    drawBrand();
+    bmsg(msg);
+  } catch (err) {
+    bmsg(err.message, true);
+  }
+}
+$("brandSave").addEventListener("click", () =>
+  saveBrand("Saved. Sign-in pages show it now; phones at home get it with the next sync."),
+);
+$("brandClear").addEventListener("click", () => {
+  delete brand.logo;
+  saveBrand("Logo removed.");
 });
 
 function drawLook(v) {

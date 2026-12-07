@@ -14,13 +14,15 @@ import path from "node:path";
 import { createApi } from "./api.js";
 import { createFileStore } from "./store-file.js";
 import { applyItems } from "./sync.js";
-import { SCHOOL_ID_RE, homeItems, snapshotIndex } from "../public/shared/online.js";
+import { SCHOOL_ID_RE, homeItems, snapshotIndex, slugProblem, slugOfHost } from "../public/shared/online.js";
 
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
 // what a phone may call on the cloud copy
-const PHONE_API = /^\/api\/(student|parent)\//;
+const PHONE_API = /^\/api\/((student|parent)\/|branding$)/;
 
-export function createCloud({ dir, now = () => Date.now(), log = console, timeZone = "Asia/Kolkata" }) {
+// domain: with "magictouch.maqsusi.education", a school with the short name "ms" is also served at
+// https://ms.magictouch.maqsusi.education/tutor/ and /parent/ (wildcard DNS and certificate).
+export function createCloud({ dir, domain = "", now = () => Date.now(), log = console, timeZone = "Asia/Kolkata" }) {
   fs.mkdirSync(path.join(dir, "schools"), { recursive: true });
   const regFile = path.join(dir, "schools.json");
   const readReg = () => {
@@ -87,23 +89,58 @@ export function createCloud({ dir, now = () => Date.now(), log = console, timeZo
       fs.renameSync(s.indexFile + ".tmp", s.indexFile);
     } else if (!index.hash || index.hash !== body.hash) return ok({ need: true });
     reg.schools[id].lastSync = new Date(now()).toISOString();
-    return ok({ items, at: reg.schools[id].lastSync });
+    return ok({ items, at: reg.schools[id].lastSync, home: homeOf(id) });
+  }
+
+  // the school's own address, when it has a short name and the cloud copy has a domain
+  const homeOf = (id) =>
+    domain && reg.schools[id] && reg.schools[id].slug ? `https://${reg.schools[id].slug}.${domain}` : null;
+  const idOfSlug = (slug) => Object.keys(reg.schools).find((id) => reg.schools[id].slug === slug) || null;
+  function checkSlug(slug, id) {
+    const p = slugProblem(slug);
+    if (p) throw new Error(`Short name: ${p}.`);
+    const other = idOfSlug(slug);
+    if (other && other !== id) throw new Error(`Short name "${slug}" is already used by ${reg.schools[other].name}.`);
   }
 
   return {
     /** Adds a school: → { id, key } (the key is shown once; only its hash is kept). */
-    addSchool(name) {
+    addSchool(name, slug) {
+      if (slug) checkSlug(slug);
       const id = crypto.randomBytes(8).toString("hex");
       const key = crypto.randomBytes(24).toString("base64url");
       reg.schools[id] = {
         name: String(name || "").slice(0, 80),
         keyHash: sha256(key),
         created: new Date(now()).toISOString(),
+        ...(slug ? { slug } : {}),
       };
       writeReg();
-      return { id, key };
+      return { id, key, home: homeOf(id) };
     },
-    schools: () => Object.entries(reg.schools).map(([id, s]) => ({ id, name: s.name, lastSync: s.lastSync || null })),
+    /** Gives a school its short name (ms → ms.<domain>); "" takes it away. */
+    setSlug(id, slug) {
+      if (!reg.schools[id]) throw new Error("No such school.");
+      if (slug) checkSlug(slug, id);
+      if (slug) reg.schools[id].slug = slug;
+      else delete reg.schools[id].slug;
+      writeReg();
+      return homeOf(id);
+    },
+    /** The school id a request's Host names (ms.magictouch.maqsusi.education → its id), or null. */
+    schoolOfHost(host) {
+      const slug = slugOfHost(host, domain);
+      const id = slug && idOfSlug(slug);
+      return id && !reg.schools[id].off ? id : null;
+    },
+    schools: () =>
+      Object.entries(reg.schools).map(([id, s]) => ({
+        id,
+        name: s.name,
+        slug: s.slug || null,
+        home: homeOf(id),
+        lastSync: s.lastSync || null,
+      })),
     async handle({ method, path: p, headers = {}, body = {}, query = {}, ip = "?" }) {
       try {
         if (p === "/api/cloud/sync") {

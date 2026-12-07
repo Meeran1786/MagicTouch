@@ -49,6 +49,27 @@ body {
   font: 400 14px var(--body);
   opacity: 0.85;
 }
+.pa-brand .pa-school {
+  display: block;
+  white-space: normal;
+}
+.pa-brand .pa-school[hidden] {
+  display: none;
+}
+/* the school's own logo (School view → Teams and looks), on a white chip so any logo reads on plum */
+.bar-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 10px;
+  padding: 3px;
+  flex: none;
+}
+.bar-logo[hidden] {
+  display: none;
+}
+
 .pa-langs {
   display: flex;
   gap: 4px;

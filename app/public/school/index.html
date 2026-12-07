@@ -38,6 +38,14 @@
     <!-- sign in -->
     <div id="svAuth" class="view hidden">
       <main class="auth">
+        <div class="auth-school" id="brandBox" hidden>
+          <img id="brandLogo" class="auth-logo" alt="" hidden /><span
+            id="brandName"
+            class="auth-school-name"
+            data-no-translate
+            hidden
+          ></span>
+        </div>
         <div class="auth-brand">
           <svg aria-hidden="true"><use href="#i-mark" /></svg><span>MagicTouch</span>
         </div>
@@ -215,6 +223,28 @@
       </main>
 
       <main class="sv-body hidden" id="tabTeams">
+        <section class="panel">
+          <h2>School logo</h2>
+          <p class="sv-help">
+            Your school's logo and name appear on the wall sign-in, MagicTeacher, MagicTutor and the parent page, also
+            at home when online features are on. Upload your logo as PNG, JPG or WebP; a square picture with a clear or
+            white background looks best.
+          </p>
+          <div class="sv-brand">
+            <div class="sv-brand-pic" id="brandPreview"><span>No logo yet</span></div>
+            <div class="sv-brand-form">
+              <label>School name as it should appear<input id="brandNameIn" maxlength="80" /></label>
+              <label class="te-up"
+                >Upload the logo<input id="brandFile" type="file" accept="image/png,image/jpeg,image/webp"
+              /></label>
+              <div class="team-actions">
+                <button type="button" class="btn btn-primary" id="brandSave">Save logo and name</button
+                ><button type="button" class="link-btn" id="brandClear">Remove the logo</button>
+              </div>
+            </div>
+          </div>
+          <p id="brandMsg" class="sv-msg" role="status"></p>
+        </section>
         <section class="panel">
           <h2>Team names and mascots</h2>
           <p class="sv-help">

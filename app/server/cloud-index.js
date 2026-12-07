@@ -4,11 +4,14 @@
 // and the sync address their school servers call. See server/cloud.js.
 //
 //   node server/cloud-index.js                     → http://localhost:8095/
-//   node server/cloud-index.js add-school "Name"   → prints the school id and key (shown once)
-//   node server/cloud-index.js schools             → lists the schools and when each last synced
+//   node server/cloud-index.js add-school "Name" [short]  → prints the school id and key (shown once)
+//   node server/cloud-index.js short-name <id> <short>    → gives a school its own address (short.<domain>)
+//   node server/cloud-index.js schools                    → lists the schools and when each last synced
 //
-// Settings: PORT=8095, HOST=0.0.0.0, MT_CLOUD_DIR=./cloud-data. Put it behind https (a reverse proxy
-// with a certificate) before schools use it.
+// Settings: PORT=8095, HOST=0.0.0.0, MT_CLOUD_DIR=./cloud-data, MT_CLOUD_DOMAIN (such as
+// magictouch.maqsusi.education: each school with a short name is then served at
+// https://<short>.magictouch.maqsusi.education/tutor/ and /parent/ too; needs wildcard DNS and a
+// wildcard certificate). Put it behind https (a reverse proxy with a certificate) before schools use it.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -73,6 +76,12 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, "http://cloud.local");
+    // ms.magictouch.maqsusi.education/… is the same as /s/<that school's id>/…
+    const own = cloud.schoolOfHost && cloud.schoolOfHost(req.headers.host);
+    if (own && url.pathname !== "/api/cloud/sync" && !url.pathname.startsWith("/s/")) {
+      if (url.pathname === "/") return send(res, 302, { Location: "/tutor/" }, "");
+      if (/^\/(tutor|parent|api)(\/|$)/.test(url.pathname)) url.pathname = `/s/${own}${url.pathname}`;
+    }
     if (url.pathname.startsWith("/api/") || /^\/s\/[a-z0-9]+\/api\//.test(url.pathname)) {
       const limit = url.pathname === "/api/cloud/sync" ? ONLINE.snapshotMax : 16 * 1024;
       const body = req.method === "POST" ? await readJson(req, limit) : {};
@@ -112,18 +121,31 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
 
 function main() {
   const dir = path.resolve(process.env.MT_CLOUD_DIR || path.join(HERE, "..", "cloud-data"));
-  const cloud = createCloud({ dir });
-  const [cmd, arg] = process.argv.slice(2);
-  if (cmd === "add-school") {
-    const { id, key } = cloud.addSchool(arg || "School");
-    console.log(
-      `School added: ${arg || "School"}\n  School id:  ${id}\n  School key: ${key}\n` +
-        "Type both into the school's School view → Online. The key is shown only now.",
-    );
+  const cloud = createCloud({ dir, domain: process.env.MT_CLOUD_DOMAIN || "" });
+  const [cmd, arg, arg2] = process.argv.slice(2);
+  try {
+    if (cmd === "add-school") {
+      const { id, key, home } = cloud.addSchool(arg || "School", arg2);
+      console.log(
+        `School added: ${arg || "School"}\n  School id:  ${id}\n  School key: ${key}\n` +
+          (home ? `  Address:    ${home}/tutor/ and ${home}/parent/\n` : "") +
+          "Type both into the school's School view → Online. The key is shown only now.",
+      );
+      return;
+    }
+    if (cmd === "short-name") {
+      const home = cloud.setSlug(arg, arg2 || "");
+      console.log(home ? `Done: ${home}/tutor/ and ${home}/parent/` : "Done. Set MT_CLOUD_DOMAIN to use it.");
+      return;
+    }
+  } catch (e) {
+    console.error(e.message);
+    process.exitCode = 1;
     return;
   }
   if (cmd === "schools") {
-    for (const s of cloud.schools()) console.log(`${s.id}  ${s.name}  last sync: ${s.lastSync || "never"}`);
+    for (const s of cloud.schools())
+      console.log(`${s.id}  ${s.name}  ${s.home || "(no short name)"}  last sync: ${s.lastSync || "never"}`);
     return;
   }
   const port = +(process.env.PORT || 8095);

@@ -604,3 +604,51 @@ table.t {
   margin: 4px 0;
   word-break: break-all;
 }
+
+/* School logo */
+.sv-brand {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.sv-brand-pic {
+  width: 140px;
+  height: 140px;
+  border: 2px dashed var(--line, #e3d6df);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  font-size: 14px;
+  flex: none;
+}
+.sv-brand-pic img {
+  max-width: 124px;
+  max-height: 124px;
+  object-fit: contain;
+}
+.sv-brand-form {
+  flex: 1;
+  min-width: 260px;
+  display: grid;
+  gap: 14px;
+}
+.sv-brand-form label {
+  display: grid;
+  gap: 6px;
+}
+.sv-brand-form .te-up {
+  grid-column: auto;
+}
+.sv-brand-form input:not([type="file"]) {
+  font: inherit;
+  font-size: 17px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #e3d6df);
+  border-radius: 10px;
+  max-width: 520px;
+}
+.sv-brand-form .team-actions {
+  margin-top: 4px;
+}

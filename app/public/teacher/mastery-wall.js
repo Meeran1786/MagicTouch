@@ -117,7 +117,10 @@ export function mountMastery(view, ctx) {
   });
   let students = [];
   let houses = []; // this week's house points of the class (phase 7)
-  prac.append(el("div", "st-info-tag", "Practice a chapter"), pracCh, pracLv, pracGo, turnGo);
+  // the two buttons share one row, so the card fits a 768-px-high wall
+  const pracActs = el("div", "lp-acts");
+  pracActs.append(pracGo, turnGo);
+  prac.append(el("div", "st-info-tag", "Practice a chapter"), pracCh, pracLv, pracActs);
   s.panel.append(now, prac, key);
 
   const levelOf = (k) => masteryLevel(periods[k] || []);

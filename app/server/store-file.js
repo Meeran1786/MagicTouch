@@ -478,6 +478,8 @@ export function createFileStore(file) {
         studentWork: data.studentWork,
         schedules,
         usage,
+        // the school's logo and name, so MagicTutor and the parent page at home show them too
+        branding: (data.settings && data.settings.branding) || {},
       });
     },
     // The cloud copy takes the school's snapshot as it is (sign-ins made at home are kept).
@@ -487,6 +489,7 @@ export function createFileStore(file) {
       data.studentWork = structuredClone(snap.studentWork || {});
       data.schedules = structuredClone(snap.schedules || {});
       data.usage = structuredClone(snap.usage || {});
+      data.settings = { ...(data.settings || {}), branding: structuredClone(snap.branding || {}) };
       const ids = new Set(Object.keys(r.students));
       data.studentSessions = data.studentSessions.filter((x) => ids.has(x.studentId));
       data.parentSessions = data.parentSessions.filter((x) => ids.has(x.studentId));
