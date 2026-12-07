@@ -2,21 +2,19 @@
 // they are saved with this wall's login (/api/my-questions) and join the MagicTouch bank in papers,
 // worksheets, exit tickets and Learning Path practice (shared/own-questions.js).
 import { levelLabel, LEVEL_KEYS } from "/shared/levels.js";
-import { BOARDS } from "/shared/curriculum-schema.js";
+import { BOARDS, BOARD_SHORT, boardLevelName } from "/shared/curriculum-schema.js";
 import { QTYPES, QTYPE, objectivesOf, LEVELS } from "/shared/question-bank.js";
 import { ownQuestionProblems, levelName } from "/shared/own-questions.js";
 
 const TOKEN_KEY = "wallAuthToken";
 const PREF_KEY = "mtOwnQPrefs";
-const BOARD_SHORT = { cbse: "CBSE", "bse-tg": "Telangana SSC" };
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
-const classLabel = (board, l) =>
-  (board === "cbse" ? { "inter-1": "Class 11", "inter-2": "Class 12" }[l] : null) || levelLabel(l);
+const classLabel = (board, l) => boardLevelName(board, l) || levelLabel(l);
 const HINTS = {
   mcq: "Write the question and four options, and tick the right one.",
   blank: "Write ____ (four underscores) where the missing word goes.",

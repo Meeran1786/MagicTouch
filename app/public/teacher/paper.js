@@ -2,7 +2,7 @@
 // paper), saves it, and prints or downloads the paper, the blueprint, or the paper with its answer
 // key. Questions come from the offline question bank and the period plans (shared/paper-maker.js).
 import { levelLabel, LEVEL_KEYS } from "/shared/levels.js";
-import { BOARDS } from "/shared/curriculum-schema.js";
+import { BOARDS, BOARD_SHORT, boardLevelName } from "/shared/curriculum-schema.js";
 import {
   PRESETS,
   QTYPES,
@@ -24,7 +24,6 @@ import { withOwnQuestions } from "/shared/own-questions.js";
 
 const TOKEN_KEY = "wallAuthToken";
 const PREF_KEY = "mtPaperPrefs";
-const BOARD_SHORT = { cbse: "CBSE", "bse-tg": "Telangana SSC" };
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
@@ -32,8 +31,7 @@ const esc = (s) =>
     /[&<>"']/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
-const levelName = (board, l) =>
-  (board === "cbse" ? { "inter-1": "Class 11", "inter-2": "Class 12" }[l] : null) || levelLabel(l);
+const levelName = (board, l) => boardLevelName(board, l) || levelLabel(l);
 const letter = (i) => String.fromCharCode(97 + i);
 
 let packs = []; // index entries that have questions (plans or a bank)

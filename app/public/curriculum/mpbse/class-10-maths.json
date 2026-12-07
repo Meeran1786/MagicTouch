@@ -1,0 +1,2535 @@
+{
+  "board": "mpbse",
+  "level": "class-10",
+  "subject": "maths",
+  "subjectName": "Mathematics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. Chapter names follow the MP Board (MPBSE) Class 10 syllabus for 2026-27, which uses NCERT-based textbooks; the shared chapters use the same period plans and questions as CBSE. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "real-numbers",
+      "title": "Real Numbers",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "prime-factorisation-hcf-lcm",
+          "title": "Prime factorisation, HCF and LCM",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State the Fundamental Theorem of Arithmetic and write any composite number as a product of primes.",
+              "Find the HCF and LCM of two or three numbers by prime factorisation.",
+              "Use HCF × LCM = product of the two numbers to find a missing value.",
+              "Explain in words why √2 cannot be written as p/q."
+            ],
+            "prerequisites": [
+              "Prime and composite numbers, and divisibility tests (Class 6).",
+              "Rational numbers p/q with q ≠ 0 (Class 8 and 9)."
+            ],
+            "keywords": [
+              {
+                "term": "Prime number",
+                "meaning": "A number greater than 1 with exactly two factors, 1 and itself."
+              },
+              {
+                "term": "Prime factorisation",
+                "meaning": "Writing a number as a product of primes, such as 60 = 2² × 3 × 5."
+              },
+              {
+                "term": "Fundamental Theorem of Arithmetic",
+                "meaning": "Every composite number can be written as a product of primes in exactly one way, apart from the order."
+              },
+              {
+                "term": "HCF",
+                "meaning": "Highest common factor: product of the smallest power of each common prime factor."
+              },
+              {
+                "term": "LCM",
+                "meaning": "Lowest common multiple: product of the greatest power of each prime factor involved."
+              },
+              {
+                "term": "Irrational number",
+                "meaning": "A number that cannot be written as p/q with integers p and q, q ≠ 0, such as √2."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Bells that ring together",
+                "steps": [
+                  "Story: two temple bells ring every 6 minutes and every 8 minutes. They ring together at 7:00 a.m. When will they next ring together?",
+                  "Let students guess, then open the 'Factor tree' step on the wall."
+                ],
+                "ask": [
+                  "Is the answer 14 minutes, 24 minutes or 48 minutes? Why?",
+                  "What kind of number are we looking for: a factor or a multiple?"
+                ],
+                "activity": {
+                  "id": "p10-maths-real-numbers",
+                  "step": "Factor tree"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Grow factor trees",
+                "steps": [
+                  "Pairs draw factor trees for 72, 96 and 140 in two different ways (for 72, start with 8 × 9 or with 2 × 36).",
+                  "Pairs compare the primes at the bottom of both trees.",
+                  "Ask two pairs to write their results on the board in index form."
+                ],
+                "ask": [
+                  "Did both trees for 72 end with the same primes?",
+                  "Could any number have two different sets of prime factors?"
+                ],
+                "materials": ["Notebooks", "Board and chalk"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "One factorisation, and how to use it",
+                "steps": [
+                  "Fundamental Theorem of Arithmetic: every composite number is a product of primes in exactly one way, ignoring order. 72 = 2³ × 3² however you start.",
+                  "HCF: take each common prime with its smallest power. 72 = 2³ × 3² and 96 = 2⁵ × 3, so HCF = 2³ × 3 = 24.",
+                  "LCM: take every prime with its greatest power. LCM(72, 96) = 2⁵ × 3² = 288.",
+                  "Check: 24 × 288 = 6912 = 72 × 96. For two numbers, HCF × LCM = product of the numbers. (This is not true for three numbers.)",
+                  "The bells: LCM(6, 8) = 24, so they ring together again at 7:24 a.m.",
+                  "Open the 'HCF and LCM' step on the wall and let three students solve one each."
+                ],
+                "activity": {
+                  "id": "p10-maths-real-numbers",
+                  "step": "HCF and LCM"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Why √2 is irrational",
+                "steps": [
+                  "Suppose √2 = p/q in lowest terms. Then p² = 2q², so p² is even, so p is even: write p = 2k.",
+                  "Then 4k² = 2q², so q² = 2k², so q is even too.",
+                  "Both p and q are even, which contradicts 'lowest terms'. So √2 is irrational.",
+                  "Pairs then find the HCF and LCM of 12, 15 and 21 (HCF 3, LCM 420).",
+                  "Open the 'Rational?' step on the wall and sort numbers into rational and irrational."
+                ],
+                "ask": [
+                  "What was the 'impossible' thing we reached in the proof?",
+                  "Is 3 + √2 rational or irrational? How could you argue it?"
+                ],
+                "activity": {
+                  "id": "p10-maths-real-numbers",
+                  "step": "Rational?"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: HCF of two numbers is 9 and their LCM is 360. One number is 45. Find the other (72)."
+                ],
+                "activity": {
+                  "id": "p10-maths-real-numbers",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-real-numbers",
+                "step": "Prime factors"
+              }
+            },
+            "recap": "Every composite number has exactly one prime factorisation, apart from order. The HCF uses the smallest power of each common prime and the LCM the greatest power of every prime; for two numbers, HCF × LCM equals their product. Assuming √2 = p/q in lowest terms leads to both p and q being even, a contradiction, so √2 is irrational.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "What is the prime factorisation of 60?",
+                  "options": ["2 × 30", "2² × 3 × 5", "4 × 15", "2 × 3 × 10"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "What is the HCF of 12 and 18?",
+                  "options": ["2", "3", "6", "36"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "What is the LCM of 12 and 18?",
+                  "options": ["6", "36", "72", "216"],
+                  "answer": 1,
+                  "why": "12 = 2² × 3 and 18 = 2 × 3². LCM = 2² × 3² = 36."
+                },
+                {
+                  "level": "medium",
+                  "q": "Which of these is irrational?",
+                  "options": ["0.25", "√9", "√3", "7/11"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "The HCF of two numbers is 6 and their LCM is 180. One number is 30. What is the other?",
+                  "options": ["36", "30", "54", "60"],
+                  "answer": 0,
+                  "why": "HCF × LCM = product: 6 × 180 = 1080 = 30 × other, so the other is 36."
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find the HCF and LCM of 26 and 91 by prime factorisation and check that HCF × LCM = 26 × 91.",
+                  "answer": "26 = 2 × 13 and 91 = 7 × 13. HCF = 13, LCM = 2 × 7 × 13 = 182. 13 × 182 = 2366 = 26 × 91."
+                },
+                {
+                  "q": "State the Fundamental Theorem of Arithmetic.",
+                  "answer": "Every composite number can be expressed as a product of primes, and this factorisation is unique apart from the order in which the prime factors occur."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "polynomials",
+      "title": "Polynomials",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "zeros-and-coefficients",
+          "title": "Zeros of a polynomial and their link to coefficients",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Read the zeros of a polynomial from where its graph meets the x-axis.",
+              "Say how many zeros a linear or quadratic polynomial can have.",
+              "Use α + β = −b/a and αβ = c/a for a quadratic ax² + bx + c.",
+              "Write a quadratic polynomial when the sum and product of its zeros are given."
+            ],
+            "prerequisites": [
+              "Polynomials, degree and the value of a polynomial at a point (Class 9).",
+              "Factorising quadratics by splitting the middle term (Class 9)."
+            ],
+            "keywords": [
+              {
+                "term": "Degree",
+                "meaning": "The highest power of x in a polynomial: 1 for linear, 2 for quadratic, 3 for cubic."
+              },
+              {
+                "term": "Zero of a polynomial",
+                "meaning": "A value of x that makes the polynomial equal to 0."
+              },
+              {
+                "term": "Parabola",
+                "meaning": "The U-shaped graph of a quadratic polynomial."
+              },
+              {
+                "term": "Sum of zeros",
+                "meaning": "For ax² + bx + c, α + β = −b/a."
+              },
+              {
+                "term": "Product of zeros",
+                "meaning": "For ax² + bx + c, αβ = c/a."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Where does the ball land?",
+                "steps": [
+                  "Sketch the path of a ball thrown in the air: it rises and falls in a curve. Say: this curve is the graph of a quadratic polynomial.",
+                  "Open the 'Zeros on a graph' step on the wall and move the curve."
+                ],
+                "ask": [
+                  "Where on the graph is the height zero?",
+                  "Can a curve like this cross the ground more than twice?"
+                ],
+                "activity": {
+                  "id": "p10-maths-polynomials",
+                  "step": "Zeros on a graph"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Plot x² − 3x − 4",
+                "steps": [
+                  "Groups make a table of p(x) = x² − 3x − 4 for x = −2, −1, 0, 1, 2, 3, 4, 5.",
+                  "Groups plot the points on graph paper and join them with a smooth curve.",
+                  "Groups mark where the curve meets the x-axis and check those values in the table.",
+                  "Groups factorise x² − 3x − 4 and compare."
+                ],
+                "ask": [
+                  "Which values of x gave p(x) = 0?",
+                  "What do you get when you add those two zeros? Multiply them?"
+                ],
+                "materials": ["Graph paper", "Pencil and ruler"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Zeros and the coefficients",
+                "steps": [
+                  "Zeros of a polynomial are the x-coordinates where its graph meets the x-axis. x² − 3x − 4 = (x − 4)(x + 1), so the zeros are 4 and −1.",
+                  "A linear polynomial has exactly one zero. A quadratic has at most two: the parabola may cut the axis twice, touch it once, or miss it. A cubic has at most three.",
+                  "For ax² + bx + c with zeros α and β: α + β = −b/a and αβ = c/a.",
+                  "Check with x² − 3x − 4 (a = 1, b = −3, c = −4): sum 4 + (−1) = 3 = −(−3)/1, product 4 × (−1) = −4 = −4/1.",
+                  "Second example: 6x² − 7x − 3 = (3x + 1)(2x − 3), zeros −1/3 and 3/2. Sum 7/6 = −(−7)/6 and product −1/2 = −3/6.",
+                  "Open the 'Key facts' step on the wall."
+                ],
+                "activity": {
+                  "id": "p10-maths-polynomials",
+                  "step": "Key facts"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Build the polynomial backwards",
+                "steps": [
+                  "If the sum of zeros is S and the product is P, a quadratic is x² − Sx + P (or any non-zero multiple of it).",
+                  "Pairs find a quadratic with sum −3 and product 2 (x² + 3x + 2), then factorise it to check the zeros (−1 and −2).",
+                  "Challenge: zeros are 1/4 and −1. Find a quadratic with whole-number coefficients (4x² + 3x − 1)."
+                ],
+                "ask": [
+                  "Why is x² − Sx + P not the only answer?",
+                  "What does the graph of a quadratic with no zeros look like?"
+                ]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: find the zeros of x² − 2x − 8 and check the sum and product."
+                ],
+                "activity": {
+                  "id": "p10-maths-polynomials",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-polynomials",
+                "step": "Zeros on a graph"
+              }
+            },
+            "recap": "The zeros of a polynomial are where its graph meets the x-axis. A linear polynomial has one zero and a quadratic has at most two, since a parabola can cut, touch or miss the axis. For ax² + bx + c, the sum of zeros is −b/a and the product is c/a, and a quadratic with sum S and product P is x² − Sx + P.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "What are the zeros of x² − 9?",
+                  "options": ["3 only", "−3 only", "3 and −3", "9 and −9"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "At most how many zeros can a quadratic polynomial have?",
+                  "options": ["1", "2", "3", "4"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "What is the sum of the zeros of 2x² − 8x + 6?",
+                  "options": ["−4", "4", "3", "8"],
+                  "answer": 1,
+                  "why": "Sum = −b/a = −(−8)/2 = 4."
+                },
+                {
+                  "level": "medium",
+                  "q": "What is the product of the zeros of x² + 5x − 6?",
+                  "options": ["6", "−6", "5", "−5"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Which quadratic has zeros whose sum is 5 and product is 6?",
+                  "options": ["x² + 5x + 6", "x² − 5x + 6", "x² − 6x + 5", "x² + 5x − 6"],
+                  "answer": 1,
+                  "why": "x² − (sum)x + product = x² − 5x + 6, whose zeros are 2 and 3."
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find the zeros of x² − 2x − 8 and verify the relationship between the zeros and the coefficients.",
+                  "answer": "x² − 2x − 8 = (x − 4)(x + 2), so the zeros are 4 and −2. Sum = 2 = −(−2)/1 and product = −8 = −8/1."
+                },
+                {
+                  "q": "The graph of a polynomial meets the x-axis at exactly three points. What can you say about the number of zeros?",
+                  "answer": "It has three zeros, the x-coordinates of those three points (so it is at least a cubic)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair-of-linear-equations-in-two-variables",
+      "title": "Pair of Linear Equations in Two Variables",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "graphs-and-substitution",
+          "title": "Two lines: graphing and solving by substitution and elimination",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Turn a word problem into a pair of linear equations in two variables.",
+              "Solve a pair graphically and say whether the lines intersect, are parallel or coincide.",
+              "Decide consistency from the ratios a₁/a₂, b₁/b₂ and c₁/c₂.",
+              "Solve a pair by substitution and by elimination."
+            ],
+            "prerequisites": [
+              "Linear equations in two variables and their straight-line graphs (Class 9).",
+              "Plotting points on the Cartesian plane."
+            ],
+            "keywords": [
+              {
+                "term": "Pair of linear equations",
+                "meaning": "Two equations such as a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0 in the same two variables."
+              },
+              {
+                "term": "Consistent",
+                "meaning": "Having at least one solution: the lines intersect or coincide."
+              },
+              {
+                "term": "Inconsistent",
+                "meaning": "Having no solution: the lines are parallel."
+              },
+              {
+                "term": "Substitution",
+                "meaning": "Writing one variable in terms of the other from one equation and putting it into the other equation."
+              },
+              {
+                "term": "Elimination",
+                "meaning": "Making the coefficients of one variable equal, then adding or subtracting the equations to remove it."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Pens and notebooks",
+                "steps": [
+                  "Story: Ravi buys 2 pens and 3 notebooks for ₹46. Sara buys 3 pens and 1 notebook for ₹34 at the same shop. What does one pen cost?",
+                  "Let the class guess and check a few guesses. Then open the 'Two lines' step on the wall."
+                ],
+                "ask": [
+                  "Why can't we find the pen's price from Ravi's bill alone?",
+                  "How many unknowns are there, and how many facts?"
+                ],
+                "activity": {
+                  "id": "p10-maths-linear-equations",
+                  "step": "Two lines"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Draw both bills",
+                "steps": [
+                  "Let a pen cost ₹x and a notebook ₹y. Ravi: 2x + 3y = 46. Sara: 3x + y = 34.",
+                  "Groups find three points for each equation (for example, for 3x + y = 34: (10, 4), (8, 10), (12, −2)).",
+                  "Groups plot both lines on graph paper and read where they cross.",
+                  "Groups check that point in both bills."
+                ],
+                "ask": ["Where did the two lines meet?", "What would it mean if the two lines never met?"],
+                "materials": ["Graph paper", "Ruler"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Three cases and two methods",
+                "steps": [
+                  "The lines meet at (8, 10): a pen costs ₹8 and a notebook ₹10.",
+                  "Two lines can intersect (one solution), be parallel (no solution) or coincide (infinitely many solutions). Open 'How many solutions?' on the wall.",
+                  "Ratio test: a₁/a₂ ≠ b₁/b₂ means one solution; a₁/a₂ = b₁/b₂ ≠ c₁/c₂ means parallel lines; all three equal means the same line.",
+                  "Substitution: from 3x + y = 34, y = 34 − 3x. Put it into 2x + 3y = 46: 2x + 102 − 9x = 46, so −7x = −56 and x = 8, y = 10.",
+                  "Elimination: multiply 3x + y = 34 by 3 to get 9x + 3y = 102. Subtract 2x + 3y = 46: 7x = 56, x = 8.",
+                  "Open the 'Substitution' step on the wall."
+                ],
+                "activity": {
+                  "id": "p10-maths-linear-equations",
+                  "step": "Substitution"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Solve and classify",
+                "steps": [
+                  "Pairs solve: the sum of two numbers is 27 and their difference is 7 (answer 17 and 10).",
+                  "Pairs check, without solving, whether 2x + 3y = 9 and 4x + 6y = 18 have one, none or many solutions (ratios all 1/2: same line, infinitely many).",
+                  "Pairs check 2x + 3y = 9 and 4x + 6y = 20 (1/2 = 1/2 ≠ 9/20: parallel, no solution)."
+                ],
+                "ask": [
+                  "Which method would you choose when one variable already has coefficient 1?",
+                  "What does an inconsistent pair mean in a real shop problem?"
+                ]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: solve x + y = 14 and x − y = 4 by elimination."
+                ],
+                "activity": {
+                  "id": "p10-maths-linear-equations",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-linear-equations",
+                "step": "Two lines"
+              }
+            },
+            "recap": "A pair of linear equations in two variables is two straight lines. They can intersect at one point (one solution), be parallel (no solution) or coincide (infinitely many solutions), and comparing a₁/a₂, b₁/b₂ and c₁/c₂ tells which. Substitution puts one variable in terms of the other; elimination makes one variable's coefficients equal and removes it.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "If two lines intersect at exactly one point, the pair of equations has",
+                  "options": ["no solution", "exactly one solution", "two solutions", "infinitely many solutions"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Solve x + y = 10 and x − y = 2.",
+                  "options": ["x = 6, y = 4", "x = 4, y = 6", "x = 5, y = 5", "x = 8, y = 2"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The lines x + 2y = 4 and 2x + 4y = 12 are",
+                  "options": ["intersecting", "parallel", "coincident", "perpendicular"],
+                  "answer": 1,
+                  "why": "a₁/a₂ = 1/2 and b₁/b₂ = 2/4 = 1/2, but c₁/c₂ = 4/12 = 1/3, so the lines are parallel."
+                },
+                {
+                  "level": "medium",
+                  "q": "From 3x + y = 34, which expression for y is correct?",
+                  "options": ["y = 34 + 3x", "y = 3x − 34", "y = 34 − 3x", "y = 34/3x"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "For what value of k do kx + 2y = 5 and 3x + y = 1 have no solution?",
+                  "options": ["k = 3", "k = 6", "k = 2", "k = 1"],
+                  "answer": 1,
+                  "why": "No solution needs k/3 = 2/1 ≠ 5/1. So k = 6."
+                }
+              ],
+              "short": [
+                {
+                  "q": "Five years ago, Nuri was three times as old as Sonu. Ten years later, Nuri will be twice as old as Sonu. Write the equations and find their ages now.",
+                  "answer": "Let Nuri be x and Sonu y. x − 5 = 3(y − 5) gives x − 3y = −10; x + 10 = 2(y + 10) gives x − 2y = 10. Subtracting: y = 20, then x = 50. Nuri is 50 and Sonu is 20."
+                },
+                {
+                  "q": "Without solving, say whether 3x − 5y = 20 and 6x − 10y = 40 are consistent.",
+                  "answer": "3/6 = −5/−10 = 20/40 = 1/2, so the lines coincide: the pair is consistent with infinitely many solutions."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "quadratic-equations",
+      "title": "Quadratic Equations",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "factorising-and-the-formula",
+          "title": "Solving quadratic equations: factorising, the formula and the discriminant",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Write a word problem as a quadratic equation ax² + bx + c = 0.",
+              "Solve a quadratic equation by splitting the middle term.",
+              "Use the quadratic formula x = (−b ± √(b² − 4ac)) / 2a.",
+              "Use the discriminant b² − 4ac to say whether the roots are two distinct real, two equal or no real roots."
+            ],
+            "prerequisites": [
+              "Factorising quadratic polynomials and zeros of a polynomial (previous chapter).",
+              "Square roots and simplifying surds."
+            ],
+            "keywords": [
+              {
+                "term": "Quadratic equation",
+                "meaning": "An equation ax² + bx + c = 0 with a ≠ 0."
+              },
+              {
+                "term": "Root",
+                "meaning": "A value of x that satisfies the equation."
+              },
+              {
+                "term": "Splitting the middle term",
+                "meaning": "Writing bx as two terms whose coefficients add to b and multiply to ac, then factorising in pairs."
+              },
+              {
+                "term": "Quadratic formula",
+                "meaning": "x = (−b ± √(b² − 4ac)) / 2a."
+              },
+              {
+                "term": "Discriminant",
+                "meaning": "D = b² − 4ac. It decides the nature of the roots."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "The prayer hall",
+                "steps": [
+                  "Story: a rectangular prayer hall is to have an area of 300 m², and its length is 5 m more than its breadth. What is its breadth?",
+                  "Open 'The park' step on the wall: a rectangle whose area changes as you drag."
+                ],
+                "ask": ["If the breadth is x, what is the length?", "Why will x² appear in the equation?"],
+                "activity": {
+                  "id": "p10-maths-quadratic-equations",
+                  "step": "The park"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Guess, check, then factorise",
+                "steps": [
+                  "Groups write the equation: x(x + 5) = 300, so x² + 5x − 300 = 0.",
+                  "Groups try x = 12, 13, 14, 15, 16 in a table of x and x(x + 5) and find the right breadth.",
+                  "Groups then look for two numbers that multiply to −300 and add to 5."
+                ],
+                "ask": [
+                  "Which breadth gave exactly 300 m²?",
+                  "Did you find a second root? Does it make sense for a hall?"
+                ],
+                "materials": ["Notebooks", "Optional: calculators for checking"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Two methods and the discriminant",
+                "steps": [
+                  "Split the middle term: 20 × (−15) = −300 and 20 + (−15) = 5. So x² + 20x − 15x − 300 = x(x + 20) − 15(x + 20) = (x + 20)(x − 15) = 0.",
+                  "Roots: x = 15 or x = −20. A breadth cannot be negative, so the hall is 15 m by 20 m. Check: 15 × 20 = 300.",
+                  "Quadratic formula: x = (−b ± √(b² − 4ac)) / 2a. For x² + 5x − 300 = 0: D = 25 + 1200 = 1225 = 35², so x = (−5 ± 35)/2, giving 15 or −20. Same answer.",
+                  "Factorising works only when friendly numbers exist; the formula always works. For example, x² + 4x − 1 = 0 gives x = −2 ± √5.",
+                  "Discriminant D = b² − 4ac: D > 0 two distinct real roots, D = 0 two equal real roots, D < 0 no real roots. Open 'Nature of roots' on the wall."
+                ],
+                "activity": {
+                  "id": "p10-maths-quadratic-equations",
+                  "step": "Nature of roots"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Use the formula",
+                "steps": [
+                  "Pairs solve x² − 5x + 6 = 0 by factorising (2 and 3) and check with the formula.",
+                  "Pairs find the nature of the roots of 2x² − 4x + 3 = 0 (D = 16 − 24 = −8 < 0, no real roots).",
+                  "Pairs find k so that 2x² + kx + 3 = 0 has equal roots (k² = 24, k = ±2√6).",
+                  "Open 'The formula' step on the wall."
+                ],
+                "ask": [
+                  "Why must we reject a negative root when x is a length?",
+                  "What does D = 0 mean for the graph of the parabola?"
+                ],
+                "activity": {
+                  "id": "p10-maths-quadratic-equations",
+                  "step": "The formula"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: solve x² + 7x + 10 = 0 by splitting the middle term."
+                ],
+                "activity": {
+                  "id": "p10-maths-quadratic-equations",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-quadratic-equations",
+                "step": "Nature of roots"
+              }
+            },
+            "recap": "A quadratic equation ax² + bx + c = 0 can be solved by splitting the middle term when friendly factors exist, and always by the formula x = (−b ± √(b² − 4ac)) / 2a. The discriminant D = b² − 4ac tells the nature of the roots: two distinct real roots when D > 0, two equal roots when D = 0 and no real roots when D < 0. In word problems, reject roots that make no sense, such as negative lengths.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "What are the roots of x² − 5x + 6 = 0?",
+                  "options": ["2 and 3", "−2 and −3", "1 and 6", "−1 and 6"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "What is the discriminant of ax² + bx + c = 0?",
+                  "options": ["b² + 4ac", "b² − 4ac", "4ac − b²", "−b/2a"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "What is the nature of the roots of x² − 4x + 4 = 0?",
+                  "options": [
+                    "Two distinct real roots",
+                    "Two equal real roots",
+                    "No real roots",
+                    "Infinitely many roots"
+                  ],
+                  "answer": 1,
+                  "why": "D = 16 − 16 = 0, so the two roots are equal (both 2)."
+                },
+                {
+                  "level": "medium",
+                  "q": "Which equation has no real roots?",
+                  "options": ["x² − 1 = 0", "x² + 2x + 1 = 0", "x² + x + 1 = 0", "x² − 3x = 0"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "For which value of k does x² + kx + 9 = 0 have two equal roots (k > 0)?",
+                  "options": ["3", "6", "9", "18"],
+                  "answer": 1,
+                  "why": "Equal roots need D = k² − 36 = 0, so k = 6."
+                }
+              ],
+              "short": [
+                {
+                  "q": "Solve 2x² − 7x + 3 = 0 by splitting the middle term.",
+                  "answer": "2x² − 6x − x + 3 = 2x(x − 3) − 1(x − 3) = (2x − 1)(x − 3) = 0, so x = 1/2 or x = 3."
+                },
+                {
+                  "q": "The product of two consecutive positive integers is 306. Find them.",
+                  "answer": "x(x + 1) = 306, so x² + x − 306 = 0, which is (x + 18)(x − 17) = 0. The positive answer is x = 17, so the integers are 17 and 18."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "arithmetic-progressions",
+      "title": "Arithmetic Progressions",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "nth-term-and-sum",
+          "title": "Arithmetic progressions: the nth term and the sum",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Recognise an AP by its common difference.",
+              "Find the nth term with aₙ = a + (n − 1)d.",
+              "Find the sum of the first n terms with Sₙ = n/2 [2a + (n − 1)d] or Sₙ = n/2 (a + l).",
+              "Solve everyday problems about savings, seats and instalments with APs."
+            ],
+            "prerequisites": [
+              "Number patterns and simple algebraic expressions (Class 6 to 8).",
+              "Solving linear equations."
+            ],
+            "keywords": [
+              {
+                "term": "Arithmetic progression (AP)",
+                "meaning": "A list of numbers where each term is the previous term plus a fixed number."
+              },
+              {
+                "term": "Common difference",
+                "meaning": "d = a₂ − a₁, the fixed number added each time. It can be negative or zero."
+              },
+              {
+                "term": "First term",
+                "meaning": "a, the starting number of the AP."
+              },
+              {
+                "term": "nth term",
+                "meaning": "aₙ = a + (n − 1)d, the term in position n."
+              },
+              {
+                "term": "Sum of n terms",
+                "meaning": "Sₙ = n/2 [2a + (n − 1)d], or n/2 (a + l) where l is the last term."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "The piggy bank",
+                "steps": [
+                  "Story: Meena saves ₹10 in week 1, ₹15 in week 2, ₹20 in week 3, and so on. How much will she save in week 30? How much in all after 30 weeks?",
+                  "Open the 'Build an AP' step on the wall."
+                ],
+                "ask": ["What is added each week?", "Would you add 30 numbers one by one, or look for a shortcut?"],
+                "activity": {
+                  "id": "p10-maths-arithmetic-progressions",
+                  "step": "Build an AP"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Patterns in a table",
+                "steps": [
+                  "Groups write the savings for weeks 1 to 8 in a table.",
+                  "Groups write each week's amount as 10 + (something) × 5 and spot the rule for week n.",
+                  "Gauss's trick: groups write 1 + 2 + … + 10 forwards and backwards, add the two rows, and find the total quickly."
+                ],
+                "ask": ["What is the 'something' in week n?", "Why does every column add to 11 in Gauss's trick?"],
+                "materials": ["Notebooks"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Two formulas",
+                "steps": [
+                  "An AP has a first term a and a common difference d. 10, 15, 20, … has a = 10 and d = 5. Open 'AP or not?' on the wall and test some lists.",
+                  "nth term: aₙ = a + (n − 1)d. Week 30: a₃₀ = 10 + 29 × 5 = ₹155.",
+                  "Sum: writing the series forwards and backwards gives 2Sₙ = n(2a + (n − 1)d), so Sₙ = n/2 [2a + (n − 1)d].",
+                  "Meena's total: S₃₀ = 30/2 × (20 + 29 × 5) = 15 × 165 = ₹2475. Or S₃₀ = 30/2 × (10 + 155) = 15 × 165, the same.",
+                  "Which term is 100? 10 + (n − 1)5 = 100 gives n = 19: week 19.",
+                  "Open the 'Formulas' step on the wall."
+                ],
+                "activity": {
+                  "id": "p10-maths-arithmetic-progressions",
+                  "step": "Formulas"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Solve real problems",
+                "steps": [
+                  "An auditorium has 20 seats in the first row, 22 in the second and so on, for 25 rows. How many seats in the last row (68) and in all (S₂₅ = 25/2 × (20 + 68) = 1100)?",
+                  "Is 301 a term of 5, 11, 17, 23, …? (5 + 6(n − 1) = 301 gives n = 50.33…, not a whole number, so no.)",
+                  "Find the sum of the first 40 positive integers divisible by 6 (S₄₀ = 40/2 × (6 + 240) = 4920)."
+                ],
+                "ask": [
+                  "How do we know when a number is NOT a term of an AP?",
+                  "Can an AP have a negative common difference? Give an example."
+                ]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: find the 20th term of 3, 8, 13, … (98)."
+                ],
+                "activity": {
+                  "id": "p10-maths-arithmetic-progressions",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-arithmetic-progressions",
+                "step": "Build an AP"
+              }
+            },
+            "recap": "An arithmetic progression adds the same common difference d each time, starting from a. The nth term is aₙ = a + (n − 1)d, and the sum of the first n terms is Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l). A number is a term of an AP only if solving for n gives a positive whole number.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "What is the common difference of 7, 11, 15, 19, …?",
+                  "options": ["3", "4", "7", "11"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Which list is an AP?",
+                  "options": ["2, 4, 8, 16", "1, 4, 9, 16", "10, 7, 4, 1", "1, 2, 4, 7"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "What is the 10th term of 2, 5, 8, …?",
+                  "options": ["27", "29", "30", "32"],
+                  "answer": 1,
+                  "why": "a₁₀ = 2 + 9 × 3 = 29."
+                },
+                {
+                  "level": "medium",
+                  "q": "What is the sum of the first 20 natural numbers?",
+                  "options": ["200", "210", "220", "400"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Which term of the AP 3, 8, 13, … is 248?",
+                  "options": ["48th", "49th", "50th", "51st"],
+                  "answer": 2,
+                  "why": "3 + (n − 1)5 = 248 gives n − 1 = 49, so n = 50."
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find the sum of the first 15 terms of the AP 4, 9, 14, …",
+                  "answer": "a = 4, d = 5, n = 15. S₁₅ = 15/2 × (8 + 14 × 5) = 15/2 × 78 = 585."
+                },
+                {
+                  "q": "How many two-digit numbers are divisible by 3?",
+                  "answer": "They are 12, 15, …, 99. 12 + (n − 1)3 = 99 gives n = 30."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "triangles",
+      "title": "Triangles",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "bpt-and-similarity",
+          "title": "Basic Proportionality Theorem and similar triangles",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Tell similar figures from congruent ones.",
+              "State and use the Basic Proportionality Theorem (Thales theorem) and its converse.",
+              "Use the AAA, SSS and SAS criteria to decide whether two triangles are similar.",
+              "Use similar triangles to find an unknown length, such as the height of a pole from its shadow."
+            ],
+            "prerequisites": [
+              "Congruence of triangles: SSS, SAS, ASA, RHS (Class 9).",
+              "Ratio and proportion; angles made by parallel lines and a transversal."
+            ],
+            "keywords": [
+              {
+                "term": "Similar figures",
+                "meaning": "Figures with the same shape but not necessarily the same size."
+              },
+              {
+                "term": "Basic Proportionality Theorem",
+                "meaning": "A line drawn parallel to one side of a triangle cuts the other two sides in the same ratio."
+              },
+              {
+                "term": "AAA similarity",
+                "meaning": "If the corresponding angles of two triangles are equal, the triangles are similar."
+              },
+              {
+                "term": "SSS similarity",
+                "meaning": "If the corresponding sides of two triangles are in the same ratio, the triangles are similar."
+              },
+              {
+                "term": "SAS similarity",
+                "meaning": "If one angle is equal and the sides including it are in the same ratio, the triangles are similar."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Photo and poster",
+                "steps": [
+                  "Hold up a small photo and a large poster of the same picture (or a map and a smaller copy). Ask: what is the same and what is different?",
+                  "Open the 'Parallel line' step on the wall."
+                ],
+                "ask": [
+                  "Are all circles similar? Are all triangles similar?",
+                  "How is 'similar' different from 'congruent'?"
+                ],
+                "activity": {
+                  "id": "p10-maths-triangles",
+                  "step": "Parallel line"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Draw, slide and measure",
+                "steps": [
+                  "Each student draws a triangle ABC with AB about 10 cm and AC about 8 cm.",
+                  "Using a set square and ruler, draw a line parallel to BC cutting AB at D and AC at E.",
+                  "Measure AD, DB, AE and EC and work out AD/DB and AE/EC.",
+                  "Collect a few pairs of ratios on the board."
+                ],
+                "ask": [
+                  "What do you notice about AD/DB and AE/EC?",
+                  "Does it matter where you draw the parallel line?"
+                ],
+                "materials": ["Ruler and set square", "Pencil"],
+                "activity": {
+                  "id": "p10-maths-triangles",
+                  "step": "Slide the line"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "The theorem and the criteria",
+                "steps": [
+                  "Basic Proportionality Theorem: if DE ∥ BC in triangle ABC, then AD/DB = AE/EC. Its converse: if a line divides two sides in the same ratio, it is parallel to the third side.",
+                  "Proof idea (areas): triangles ADE and BDE share the height from E, so their areas are in the ratio AD : DB. Triangles ADE and CED share the height from D, so their areas are in the ratio AE : EC. Triangles BDE and CED have equal areas (same base DE, between the same parallels). So AD/DB = AE/EC.",
+                  "Two triangles are similar if their corresponding angles are equal and their corresponding sides are in the same ratio.",
+                  "Criteria: AAA (or AA), SSS and SAS similarity. Open 'Similar?' on the wall and decide for each pair.",
+                  "Worked example: in triangle ABC, DE ∥ BC, AD = 3 cm, DB = 6 cm and AE = 2 cm. Then 3/6 = 2/EC, so EC = 4 cm."
+                ],
+                "activity": {
+                  "id": "p10-maths-triangles",
+                  "step": "Similar?"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Measure a pole with a shadow",
+                "steps": [
+                  "At the same time of day, the sun's rays make the same angle with the ground everywhere nearby, so a stick and its shadow make a triangle similar to a pole and its shadow.",
+                  "Example: a 1.5 m stick casts a 2 m shadow; the pole casts a 12 m shadow. 1.5/2 = h/12, so h = 9 m.",
+                  "Pairs solve: a 6 m tree casts a 4 m shadow; a tower casts a 28 m shadow at the same time. Find the tower's height (42 m)."
+                ],
+                "ask": [
+                  "Which similarity criterion did we use for the shadows?",
+                  "Why must the shadows be measured at the same time?"
+                ]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: in triangle PQR, ST ∥ QR with PS = 4 cm, SQ = 2 cm and PT = 6 cm. Find TR (3 cm)."
+                ],
+                "activity": {
+                  "id": "p10-maths-triangles",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-triangles",
+                "step": "Slide the line"
+              }
+            },
+            "recap": "Similar figures have the same shape; similar triangles have equal corresponding angles and proportional corresponding sides. The Basic Proportionality Theorem says a line parallel to one side of a triangle divides the other two sides in the same ratio, and its converse also holds. Triangles are similar by AAA, SSS or SAS similarity, which lets us find heights from shadows and lengths we cannot measure directly.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which figures are always similar?",
+                  "options": ["Any two triangles", "Any two rectangles", "Any two circles", "Any two rhombuses"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "In triangle ABC, DE ∥ BC. By the Basic Proportionality Theorem,",
+                  "options": ["AD/DB = AE/EC", "AD/AB = DE/AC", "AD = AE", "DB = EC"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "In triangle ABC, DE ∥ BC, AD = 2 cm, DB = 4 cm and AE = 3 cm. What is EC?",
+                  "options": ["1.5 cm", "4 cm", "6 cm", "8 cm"],
+                  "answer": 2,
+                  "why": "2/4 = 3/EC, so EC = 6 cm."
+                },
+                {
+                  "level": "medium",
+                  "q": "Two triangles have angles 50°, 60°, 70° and 70°, 50°, 60°. They are",
+                  "options": ["congruent", "similar by AAA", "not similar", "similar by SSS only"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 2 m stick casts a 3 m shadow. At the same time a building casts a 45 m shadow. How tall is the building?",
+                  "options": ["30 m", "67.5 m", "20 m", "90 m"],
+                  "answer": 0,
+                  "why": "The triangles are similar: 2/3 = h/45, so h = 30 m."
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the Basic Proportionality Theorem.",
+                  "answer": "If a line is drawn parallel to one side of a triangle to intersect the other two sides at distinct points, it divides those two sides in the same ratio."
+                },
+                {
+                  "q": "The sides of two triangles are 3, 4, 5 cm and 6, 8, 10 cm. Are they similar? Give the criterion.",
+                  "answer": "Yes. 3/6 = 4/8 = 5/10 = 1/2, so the corresponding sides are in the same ratio: similar by SSS."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "coordinate-geometry",
+      "title": "Coordinate Geometry",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "distance-and-section-formula",
+          "title": "The distance formula and the section formula",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the distance between two points with √((x₂ − x₁)² + (y₂ − y₁)²).",
+              "Use distances to check whether three points are collinear or form a particular triangle.",
+              "Find the point dividing a segment in a given ratio with the section formula.",
+              "Find the midpoint of a segment."
+            ],
+            "prerequisites": [
+              "Plotting points on the Cartesian plane (Class 9).",
+              "Pythagoras theorem and square roots."
+            ],
+            "keywords": [
+              {
+                "term": "Distance formula",
+                "meaning": "The distance between (x₁, y₁) and (x₂, y₂) is √((x₂ − x₁)² + (y₂ − y₁)²)."
+              },
+              {
+                "term": "Section formula",
+                "meaning": "The point dividing the join of (x₁, y₁) and (x₂, y₂) in the ratio m : n is ((mx₂ + nx₁)/(m + n), (my₂ + ny₁)/(m + n))."
+              },
+              {
+                "term": "Midpoint",
+                "meaning": "The point halfway along a segment: ((x₁ + x₂)/2, (y₁ + y₂)/2)."
+              },
+              {
+                "term": "Collinear",
+                "meaning": "Lying on the same straight line."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Plan the school garden",
+                "steps": [
+                  "Draw a grid on the board as a map of the school. The gate is at (0, 0), the tap at (6, 0) and the neem tree at (6, 8). Ask: how far is it from the gate straight to the tree?",
+                  "Open the 'Distance' step on the wall."
+                ],
+                "ask": ["Can we count squares diagonally? Why not?", "Which theorem helps with a slanting distance?"],
+                "activity": {
+                  "id": "p10-maths-coordinate-geometry",
+                  "step": "Distance"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Right triangles on the grid",
+                "steps": [
+                  "Pairs plot A(1, 2) and B(7, 10) on graph paper and draw a right triangle with AB as the hypotenuse.",
+                  "Pairs find the two short sides by counting (6 and 8) and use Pythagoras for AB (10).",
+                  "Pairs mark the point exactly halfway from A to B and read its coordinates."
+                ],
+                "ask": [
+                  "How did you get 6 and 8 from the coordinates without counting?",
+                  "How are the midpoint's coordinates linked to those of A and B?"
+                ],
+                "materials": ["Graph paper", "Ruler"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Two formulas from one picture",
+                "steps": [
+                  "The horizontal side is x₂ − x₁ and the vertical side is y₂ − y₁. By Pythagoras, AB = √((x₂ − x₁)² + (y₂ − y₁)²).",
+                  "Gate to tree: √(6² + 8²) = √100 = 10 units.",
+                  "Collinear check: points are collinear if the two shorter distances add up to the longest.",
+                  "Section formula: the point P dividing AB in the ratio m : n is ((mx₂ + nx₁)/(m + n), (my₂ + ny₁)/(m + n)). It comes from similar triangles.",
+                  "Example: divide A(1, 2) to B(7, 10) in the ratio 1 : 3: P = ((7 + 3)/4, (10 + 6)/4) = (2.5, 4).",
+                  "Midpoint (ratio 1 : 1): ((1 + 7)/2, (2 + 10)/2) = (4, 6). Open the 'Section formula' step on the wall."
+                ],
+                "activity": {
+                  "id": "p10-maths-coordinate-geometry",
+                  "step": "Section formula"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Use both formulas",
+                "steps": [
+                  "Pairs show that A(1, 7), B(4, 2), C(−1, −1) and D(−4, 4) form a square (all sides √34, both diagonals √68).",
+                  "Pairs find the point on the x-axis equidistant from (2, −5) and (−2, 9) (answer (−7, 0)).",
+                  "Pairs find the points that divide the segment from (−1, 7) to (4, −3) into three equal parts ((2/3, 11/3) and (7/3, 1/3))."
+                ],
+                "ask": [
+                  "Is having four equal sides enough to call a shape a square?",
+                  "Why does a point on the x-axis have y = 0?"
+                ]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: find the distance between (2, 3) and (5, 7) (5 units)."
+                ],
+                "activity": {
+                  "id": "p10-maths-coordinate-geometry",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-coordinate-geometry",
+                "step": "Distance"
+              }
+            },
+            "recap": "The distance between two points comes from Pythagoras: √((x₂ − x₁)² + (y₂ − y₁)²). The section formula gives the point dividing a segment in the ratio m : n, and with m = n = 1 it gives the midpoint ((x₁ + x₂)/2, (y₁ + y₂)/2). Distances let us test whether points are collinear or form special shapes.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "What is the distance of the point (3, 4) from the origin?",
+                  "options": ["5", "7", "25", "√7"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "What is the midpoint of (2, 6) and (8, 4)?",
+                  "options": ["(5, 5)", "(10, 10)", "(6, 2)", "(3, 1)"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "What is the distance between (−1, 2) and (5, 10)?",
+                  "options": ["8", "10", "14", "√20"],
+                  "answer": 1,
+                  "why": "√(6² + 8²) = √100 = 10."
+                },
+                {
+                  "level": "medium",
+                  "q": "Which point divides the join of (0, 0) and (8, 12) in the ratio 1 : 3?",
+                  "options": ["(2, 3)", "(4, 6)", "(6, 9)", "(3, 2)"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "If the distance between (x, 0) and (0, 3) is 5, what can x be?",
+                  "options": ["4 only", "−4 only", "4 or −4", "2 or −2"],
+                  "answer": 2,
+                  "why": "x² + 9 = 25, so x² = 16 and x = ±4."
+                }
+              ],
+              "short": [
+                {
+                  "q": "Check whether (1, 5), (2, 3) and (−2, −11) are collinear.",
+                  "answer": "Distances are √5, √212 and √265 (about 2.24, 14.56 and 16.28). √5 + √212 ≈ 16.80, which is not equal to √265, so the points are not collinear."
+                },
+                {
+                  "q": "Find the point that divides the join of (4, −3) and (8, 5) internally in the ratio 3 : 1.",
+                  "answer": "((3 × 8 + 1 × 4)/4, (3 × 5 + 1 × (−3))/4) = (28/4, 12/4) = (7, 3)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "introduction-to-trigonometry",
+      "title": "Introduction to Trigonometry",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "ratios-and-special-angles",
+          "title": "Trigonometric ratios, special angles and sin²A + cos²A = 1",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define sin, cos and tan (and cosec, sec, cot) of an acute angle in a right triangle.",
+              "Find all the ratios when one ratio is given.",
+              "Recall the values for 0°, 30°, 45°, 60° and 90°.",
+              "Prove and use the identity sin²A + cos²A = 1."
+            ],
+            "prerequisites": [
+              "Pythagoras theorem and right triangles.",
+              "Similar triangles: equal angles give sides in the same ratio (Triangles chapter)."
+            ],
+            "keywords": [
+              {
+                "term": "Hypotenuse",
+                "meaning": "The longest side of a right triangle, opposite the right angle."
+              },
+              {
+                "term": "Opposite side",
+                "meaning": "The side across from the angle we are looking at."
+              },
+              {
+                "term": "Adjacent side",
+                "meaning": "The side next to the angle that is not the hypotenuse."
+              },
+              {
+                "term": "sin A",
+                "meaning": "Opposite ÷ hypotenuse."
+              },
+              {
+                "term": "cos A",
+                "meaning": "Adjacent ÷ hypotenuse."
+              },
+              {
+                "term": "tan A",
+                "meaning": "Opposite ÷ adjacent, which also equals sin A ÷ cos A."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "The ramp",
+                "steps": [
+                  "Show a picture of a wheelchair ramp. Ask: if we make the ramp longer but keep the same slope, what stays the same?",
+                  "Open the 'Ratios' step on the wall and change the triangle's size while the angle stays fixed."
+                ],
+                "ask": [
+                  "When the triangle grew, did height ÷ ramp length change?",
+                  "Why might a ramp have a rule for its steepest angle?"
+                ],
+                "activity": {
+                  "id": "p10-maths-trigonometry",
+                  "step": "Ratios"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Same angle, same ratio",
+                "steps": [
+                  "Groups draw three right triangles of different sizes, each with a 30° angle at A (use a protractor).",
+                  "Groups measure the side opposite A and the hypotenuse, and divide.",
+                  "Groups compare their answers with the class and with 0.5."
+                ],
+                "ask": [
+                  "Why did every group get close to 0.5?",
+                  "Which theorem from the Triangles chapter explains this?"
+                ],
+                "materials": ["Protractor, ruler, set square"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Six ratios and the special angles",
+                "steps": [
+                  "For acute angle A in right triangle ABC (right angle at B): sin A = BC/AC, cos A = AB/AC, tan A = BC/AB. cosec, sec and cot are their reciprocals.",
+                  "The ratios depend only on the angle, because triangles with the same angles are similar.",
+                  "Given sin A = 3/5: opposite 3k, hypotenuse 5k, so adjacent is 4k (Pythagoras). cos A = 4/5 and tan A = 3/4.",
+                  "Special angles from two triangles: half of an equilateral triangle gives 30° and 60° (sides 1, √3, 2); a right isosceles triangle gives 45° (sides 1, 1, √2). sin 30° = 1/2, sin 45° = 1/√2, sin 60° = √3/2, tan 45° = 1.",
+                  "Open the 'Special angles' step on the wall.",
+                  "Identity: (BC/AC)² + (AB/AC)² = (BC² + AB²)/AC² = 1, so sin²A + cos²A = 1. Dividing by cos²A gives 1 + tan²A = sec²A."
+                ],
+                "activity": {
+                  "id": "p10-maths-trigonometry",
+                  "step": "Special angles"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Evaluate and prove",
+                "steps": [
+                  "Pairs evaluate 2 tan²45° + cos²30° − sin²60° (= 2).",
+                  "Pairs find A if tan A = √3 (60°) and if 2 sin A = 1 (30°).",
+                  "Pairs prove (1 − sin²A) sec²A = 1.",
+                  "Open the 'Identities' step on the wall."
+                ],
+                "ask": ["Can sin A ever be more than 1? Why not?", "What happens to tan A as A gets close to 90°?"],
+                "activity": {
+                  "id": "p10-maths-trigonometry",
+                  "step": "Identities"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: if cos A = 12/13, find sin A and tan A (5/13 and 5/12)."
+                ],
+                "activity": {
+                  "id": "p10-maths-trigonometry",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-trigonometry",
+                "step": "Ratios"
+              }
+            },
+            "recap": "In a right triangle, sin A = opposite/hypotenuse, cos A = adjacent/hypotenuse and tan A = opposite/adjacent, with cosec, sec and cot as their reciprocals. The ratios depend only on the angle because similar triangles have sides in the same ratio. Half an equilateral triangle and a right isosceles triangle give the values for 30°, 45° and 60°, and Pythagoras gives sin²A + cos²A = 1.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "What is the value of sin 30°?",
+                  "options": ["1", "1/2", "√3/2", "1/√2"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "tan A equals",
+                  "options": ["cos A / sin A", "sin A / cos A", "1 / sin A", "sin A × cos A"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If sin A = 3/5, what is cos A?",
+                  "options": ["4/5", "3/4", "5/4", "5/3"],
+                  "answer": 0,
+                  "why": "Opposite 3, hypotenuse 5, so adjacent = √(25 − 9) = 4. cos A = 4/5."
+                },
+                {
+                  "level": "medium",
+                  "q": "What is sin²60° + cos²60°?",
+                  "options": ["0", "1/2", "1", "√3"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "What is 2 tan²45° + cos²30° − sin²60°?",
+                  "options": ["1", "2", "3/2", "5/2"],
+                  "answer": 1,
+                  "why": "2 × 1 + 3/4 − 3/4 = 2."
+                }
+              ],
+              "short": [
+                {
+                  "q": "If tan A = 4/3, find sin A and cos A.",
+                  "answer": "Opposite 4k, adjacent 3k, so hypotenuse 5k. sin A = 4/5 and cos A = 3/5."
+                },
+                {
+                  "q": "Prove that sin²A + cos²A = 1 for an acute angle A.",
+                  "answer": "In right triangle ABC with the right angle at B, AB² + BC² = AC². Dividing by AC² gives (BC/AC)² + (AB/AC)² = 1, which is sin²A + cos²A = 1."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "some-applications-of-trigonometry",
+      "title": "Some Applications of Trigonometry",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "heights-and-distances",
+          "title": "Heights and distances with angles of elevation and depression",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Identify the line of sight, the angle of elevation and the angle of depression in a picture or story.",
+              "Draw a clear right-triangle diagram for a heights-and-distances problem.",
+              "Use tan, sin or cos of 30°, 45° and 60° to find an unknown height or distance."
+            ],
+            "prerequisites": [
+              "Trigonometric ratios and the values for 30°, 45° and 60° (previous chapter).",
+              "Alternate angles between parallel lines."
+            ],
+            "keywords": [
+              {
+                "term": "Line of sight",
+                "meaning": "The line from the observer's eye to the object being looked at."
+              },
+              {
+                "term": "Angle of elevation",
+                "meaning": "The angle between the horizontal and the line of sight when we look UP at an object."
+              },
+              {
+                "term": "Angle of depression",
+                "meaning": "The angle between the horizontal and the line of sight when we look DOWN at an object."
+              },
+              {
+                "term": "Horizontal level",
+                "meaning": "The flat line through the observer's eye, from which both angles are measured."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "How tall is the water tank?",
+                "steps": [
+                  "Point to (or picture) a tall water tank or a tree near the school. Ask: how could we find its height without climbing it?",
+                  "Open the 'Look up, look down' step on the wall."
+                ],
+                "ask": [
+                  "What could we measure while standing on the ground?",
+                  "Which ratio links a height and a distance along the ground?"
+                ],
+                "activity": {
+                  "id": "p10-maths-heights-distances",
+                  "step": "Look up, look down"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "A home-made clinometer",
+                "steps": [
+                  "Groups tape a straw along the straight edge of a protractor and hang a thread with a small weight from its centre.",
+                  "One student looks at the top of a pole or wall through the straw; another reads where the thread crosses the protractor. The angle of elevation is 90° minus that reading.",
+                  "Measure the distance from the observer to the foot of the pole with a measuring tape, and the observer's eye height.",
+                  "Groups record the angle, the distance and the eye height."
+                ],
+                "ask": ["Why do we add the eye height at the end?", "What happens to the angle when you walk closer?"],
+                "materials": ["Protractor, straw, thread and a small weight (an eraser) per group", "Measuring tape"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Draw, label, choose a ratio",
+                "steps": [
+                  "Angle of elevation: look up from the horizontal. Angle of depression: look down from the horizontal. The angle of depression from A to B equals the angle of elevation from B to A (alternate angles).",
+                  "Method: draw the right triangle, mark the known side and the angle, choose the ratio that links them, then solve.",
+                  "Example 1: from a point 30 m from the foot of a tower, the angle of elevation of the top is 60°. tan 60° = h/30, so h = 30√3 ≈ 51.96 m.",
+                  "Example 2: from the top of a 75 m lighthouse, the angle of depression of a boat is 45°. tan 45° = 75/d, so the boat is 75 m from the foot.",
+                  "Open the 'Measure a tower' step on the wall and use the groups' own readings."
+                ],
+                "activity": {
+                  "id": "p10-maths-heights-distances",
+                  "step": "Measure a tower"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Two-angle problems",
+                "steps": [
+                  "A tower stands on level ground. From a point, the angle of elevation of the top is 30°; walking 20 m closer, it becomes 60°. Find the height.",
+                  "Let the height be h and the closer distance x. tan 60° = h/x gives h = x√3; tan 30° = h/(x + 20) gives x + 20 = h√3 = 3x, so x = 10 and h = 10√3 ≈ 17.32 m.",
+                  "Pairs solve: a kite string is 60 m long and makes 60° with the ground. How high is the kite? (sin 60° = h/60, h = 30√3 ≈ 51.96 m.)",
+                  "Open the 'Solve it' step on the wall."
+                ],
+                "ask": [
+                  "Which ratio did you use for the kite, and why not tan?",
+                  "Why does walking closer make the angle bigger?"
+                ],
+                "activity": {
+                  "id": "p10-maths-heights-distances",
+                  "step": "Solve it"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: the angle of elevation of the top of a 10 m pole is 45°. How far away is the observer? (10 m)"
+                ],
+                "activity": {
+                  "id": "p10-maths-heights-distances",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-heights-distances",
+                "step": "Measure a tower"
+              },
+              "model3d": {
+                "id": "p10-maths-heights-distances",
+                "step": "Measure a tower"
+              }
+            },
+            "recap": "The angle of elevation is measured up from the horizontal to the line of sight, and the angle of depression down from it; one equals the other by alternate angles. To solve a heights-and-distances problem, draw the right triangle, mark what is known, pick the ratio that links the known side and the unknown, and use the values for 30°, 45° and 60°.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "When we look up at the top of a tree, the angle between the horizontal and the line of sight is the",
+                  "options": ["angle of depression", "angle of elevation", "right angle", "reflex angle"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The angle of elevation of the top of a 20 m tower is 45°. How far away is the observer?",
+                  "options": ["10 m", "20 m", "20√3 m", "40 m"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "From 30 m away, the angle of elevation of the top of a tower is 30°. What is its height?",
+                  "options": ["10√3 m", "30√3 m", "15 m", "30 m"],
+                  "answer": 0,
+                  "why": "tan 30° = h/30, so h = 30/√3 = 10√3 m."
+                },
+                {
+                  "level": "medium",
+                  "q": "The angle of depression of a car from the top of a building equals",
+                  "options": [
+                    "the angle of elevation of the top of the building from the car",
+                    "90° minus the angle of elevation",
+                    "always 45°",
+                    "the angle at the foot of the building"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "A 60 m kite string makes an angle of 60° with the level ground. How high is the kite?",
+                  "options": ["30 m", "30√3 m", "60√3 m", "20√3 m"],
+                  "answer": 1,
+                  "why": "sin 60° = h/60, so h = 60 × √3/2 = 30√3 m."
+                }
+              ],
+              "short": [
+                {
+                  "q": "A ladder leans against a wall making 60° with the ground. Its foot is 2.5 m from the wall. Find the length of the ladder.",
+                  "answer": "cos 60° = 2.5/L, so L = 2.5 ÷ 1/2 = 5 m."
+                },
+                {
+                  "q": "From the top of a 7 m building, the angle of elevation of the top of a tower is 60° and the angle of depression of its foot is 45°. Find the height of the tower.",
+                  "answer": "Depression 45° means the distance between them is 7 m. Above the building's top, tan 60° = h′/7, so h′ = 7√3. The tower is 7 + 7√3 = 7(1 + √3) ≈ 19.12 m."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "circles",
+      "title": "Circles",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "tangents-to-a-circle",
+          "title": "Tangents to a circle",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Tell a tangent from a secant and a non-intersecting line.",
+              "Prove that a tangent is perpendicular to the radius at the point of contact.",
+              "Say how many tangents can be drawn from a point inside, on and outside a circle.",
+              "Prove and use: the two tangents from an external point are equal in length."
+            ],
+            "prerequisites": [
+              "Parts of a circle: centre, radius, chord (Class 9).",
+              "Pythagoras theorem and congruence of triangles (RHS)."
+            ],
+            "keywords": [
+              {
+                "term": "Secant",
+                "meaning": "A line that cuts a circle at two points."
+              },
+              {
+                "term": "Tangent",
+                "meaning": "A line that touches a circle at exactly one point."
+              },
+              {
+                "term": "Point of contact",
+                "meaning": "The single point where a tangent touches the circle."
+              },
+              {
+                "term": "Length of a tangent",
+                "meaning": "The distance from an external point to the point of contact."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "A wheel on the road",
+                "steps": [
+                  "Roll a bangle or a coin along a ruler. Ask: how many points of the bangle touch the ruler at any moment?",
+                  "Open the 'Lines & circles' step on the wall and slide a line across a circle."
+                ],
+                "ask": [
+                  "Can a straight line meet a circle at three points?",
+                  "What changes as the line moves from cutting the circle to just touching it?"
+                ],
+                "activity": {
+                  "id": "p10-maths-circles",
+                  "step": "Lines & circles"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Draw and measure",
+                "steps": [
+                  "Students draw a circle of radius 4 cm, mark a point P on it, and draw the radius OP.",
+                  "Using a ruler, they draw the line through P that touches the circle only at P, then measure the angle between OP and that line.",
+                  "Next they mark a point T 8 cm from O, draw the two tangents from T with a ruler (touching at A and B), and measure TA and TB."
+                ],
+                "ask": [
+                  "What angle did everyone get between the radius and the tangent?",
+                  "How did TA compare with TB?"
+                ],
+                "materials": ["Compasses, ruler, protractor"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Two theorems",
+                "steps": [
+                  "Theorem 1: a tangent at any point of a circle is perpendicular to the radius through the point of contact.",
+                  "Proof idea: every point Q of the tangent other than P lies outside the circle, so OQ > OP. OP is the shortest distance from O to the line, and the shortest segment from a point to a line is the perpendicular. So OP ⊥ the tangent.",
+                  "Number of tangents: from a point inside, none; on the circle, exactly one; outside, exactly two. Open 'How many?' on the wall.",
+                  "Theorem 2: the lengths of the tangents from an external point are equal. In triangles OAT and OBT: OA = OB (radii), OT is common, and ∠OAT = ∠OBT = 90°. By RHS they are congruent, so TA = TB.",
+                  "Open the 'Tangent journey' step on the wall, then 'Prove it'."
+                ],
+                "activity": {
+                  "id": "p10-maths-circles",
+                  "step": "Prove it"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Use the theorems",
+                "steps": [
+                  "Tangent length: a point Q is 25 cm from the centre and the tangent from Q is 24 cm. Radius = √(25² − 24²) = √49 = 7 cm.",
+                  "Pairs: from a point 13 cm from the centre of a circle of radius 5 cm, find the tangent length (12 cm).",
+                  "Challenge: a quadrilateral ABCD is drawn so that all four sides touch a circle. Show that AB + CD = AD + BC (use equal tangents from each corner).",
+                  "Open the 'Tangent length' step on the wall."
+                ],
+                "ask": [
+                  "Which right angle made Pythagoras usable here?",
+                  "Why do the four tangent pieces pair up in the challenge?"
+                ],
+                "activity": {
+                  "id": "p10-maths-circles",
+                  "step": "Tangent length"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: two tangents TA and TB are drawn from T to a circle with centre O, and ∠ATB = 70°. Find ∠AOB (110°)."
+                ],
+                "activity": {
+                  "id": "p10-maths-circles",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "c10-maths-tangents-journey"
+              }
+            },
+            "recap": "A tangent touches a circle at exactly one point, and it is perpendicular to the radius at that point. No tangent can be drawn from a point inside a circle, one from a point on it and two from a point outside. The two tangents from an external point are equal in length (RHS congruence), and the right angle at the point of contact lets us use Pythagoras to find lengths.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "How many tangents can be drawn to a circle from a point outside it?",
+                  "options": ["0", "1", "2", "Infinitely many"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "The angle between a tangent and the radius at the point of contact is",
+                  "options": ["45°", "60°", "90°", "180°"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "From a point 13 cm from the centre of a circle of radius 5 cm, what is the length of the tangent?",
+                  "options": ["8 cm", "12 cm", "13 cm", "18 cm"],
+                  "answer": 1,
+                  "why": "√(13² − 5²) = √144 = 12 cm."
+                },
+                {
+                  "level": "medium",
+                  "q": "A line that meets a circle at two points is a",
+                  "options": ["tangent", "secant", "radius", "diameter"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "TA and TB are tangents from T to a circle with centre O. If ∠AOB = 120°, what is ∠ATB?",
+                  "options": ["30°", "60°", "90°", "120°"],
+                  "answer": 1,
+                  "why": "In quadrilateral OATB, ∠OAT = ∠OBT = 90°, so ∠ATB = 360° − 180° − 120° = 60°."
+                }
+              ],
+              "short": [
+                {
+                  "q": "Prove that the lengths of the two tangents drawn from an external point to a circle are equal.",
+                  "answer": "Let TA and TB be tangents from T to a circle with centre O. In triangles OAT and OBT, OA = OB (radii), OT is common and ∠OAT = ∠OBT = 90° (tangent ⊥ radius). So the triangles are congruent by RHS, and TA = TB."
+                },
+                {
+                  "q": "The tangent from a point Q is 24 cm long and Q is 25 cm from the centre. Find the radius.",
+                  "answer": "The radius is perpendicular to the tangent, so r = √(25² − 24²) = √49 = 7 cm."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "areas-related-to-circles",
+      "title": "Areas Related to Circles",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "sectors-and-segments",
+          "title": "Arc length, area of a sector and area of a segment",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the length of an arc with (θ/360°) × 2πr.",
+              "Find the area of a sector with (θ/360°) × πr².",
+              "Find the area of a segment as the area of the sector minus the area of the triangle.",
+              "Solve problems about clock hands, wipers and fans with these formulas."
+            ],
+            "prerequisites": [
+              "Circumference 2πr and area πr² of a circle (Class 7).",
+              "Area of a triangle, including an equilateral triangle (√3/4 × a²)."
+            ],
+            "keywords": [
+              {
+                "term": "Arc",
+                "meaning": "A part of the circumference of a circle."
+              },
+              {
+                "term": "Sector",
+                "meaning": "The region between two radii and the arc joining them, like a slice of pizza."
+              },
+              {
+                "term": "Segment",
+                "meaning": "The region between a chord and its arc."
+              },
+              {
+                "term": "Central angle",
+                "meaning": "θ, the angle made at the centre by the two radii of a sector."
+              },
+              {
+                "term": "Minor and major",
+                "meaning": "The smaller and the larger of the two sectors (or segments) made by the same radii (or chord)."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "The roti cut into slices",
+                "steps": [
+                  "Draw a round roti cut into 6 equal slices. Ask: what fraction of the whole is one slice? What angle does it make at the centre?",
+                  "Open the 'Parts of a circle' step on the wall."
+                ],
+                "ask": [
+                  "If the whole roti has area 154 cm², what is the area of one slice?",
+                  "How would you find a slice that is not a simple fraction, like 50°?"
+                ],
+                "activity": {
+                  "id": "p10-maths-circle-areas",
+                  "step": "Parts of a circle"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Fraction of a circle",
+                "steps": [
+                  "Groups draw a circle of radius 7 cm and cut out sectors of 90°, 60° and 45° (or shade them).",
+                  "Groups fill a table: angle, fraction of 360°, fraction of the full area (use π = 22/7, so the full area is 154 cm²), and the area of the sector.",
+                  "Groups spot the rule and write it in words."
+                ],
+                "ask": [
+                  "What fraction of the circle is a 60° sector?",
+                  "What would the rule be for the arc length instead of the area?"
+                ],
+                "materials": ["Compasses, protractor, scissors or colour pencils"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Three formulas",
+                "steps": [
+                  "A sector with central angle θ is θ/360 of the whole circle.",
+                  "Arc length = (θ/360) × 2πr. Area of sector = (θ/360) × πr².",
+                  "Example: r = 21 cm, θ = 60°. Arc = (60/360) × 2 × 22/7 × 21 = 22 cm. Sector = (60/360) × 22/7 × 441 = 231 cm².",
+                  "Area of the minor segment = area of the sector − area of the triangle formed by the two radii and the chord.",
+                  "With θ = 60° the triangle is equilateral, so its area is (√3/4) × 21² ≈ 190.95 cm². Segment ≈ 231 − 190.95 = 40.05 cm².",
+                  "Open the 'Sector' step on the wall and change θ."
+                ],
+                "activity": {
+                  "id": "p10-maths-circle-areas",
+                  "step": "Sector"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Clocks and wipers",
+                "steps": [
+                  "The minute hand of a clock is 14 cm long. Area swept in 5 minutes: the hand turns 30°, so the area is (30/360) × 22/7 × 196 = 154/3 ≈ 51.33 cm².",
+                  "A car wiper of length 25 cm sweeps an angle of 115°. Find the area it cleans (θ/360 × πr², about 627 cm² with π = 3.14).",
+                  "Pairs find the area of the major sector when r = 7 cm and the minor sector's angle is 90° (major angle 270°: 115.5 cm²).",
+                  "Open the 'Formulas' step on the wall."
+                ],
+                "ask": [
+                  "How many degrees does the minute hand turn in one minute?",
+                  "How can you find a major sector without a new formula?"
+                ],
+                "activity": {
+                  "id": "p10-maths-circle-areas",
+                  "step": "Formulas"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: find the area of a 90° sector of a circle of radius 14 cm (154 cm²)."
+                ],
+                "activity": {
+                  "id": "p10-maths-circle-areas",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-circle-areas",
+                "step": "Sector"
+              }
+            },
+            "recap": "A sector with central angle θ is θ/360 of the circle, so its arc is (θ/360) × 2πr and its area is (θ/360) × πr². A segment is a sector minus the triangle made by the two radii and the chord. A major sector or segment is the whole circle minus the minor one.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A sector has a central angle of 90°. What fraction of the circle is it?",
+                  "options": ["1/2", "1/3", "1/4", "1/6"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "Which formula gives the area of a sector of angle θ?",
+                  "options": ["(θ/360) × 2πr", "(θ/360) × πr²", "θ × πr²", "(θ/180) × πr"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "What is the length of the arc of a 60° sector of a circle of radius 21 cm? (π = 22/7)",
+                  "options": ["11 cm", "22 cm", "44 cm", "66 cm"],
+                  "answer": 1,
+                  "why": "(60/360) × 2 × 22/7 × 21 = 22 cm."
+                },
+                {
+                  "level": "medium",
+                  "q": "How many degrees does the minute hand of a clock turn in 15 minutes?",
+                  "options": ["15°", "45°", "60°", "90°"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "A circle has radius 7 cm. What is the area of the major sector when the minor sector's angle is 90°? (π = 22/7)",
+                  "options": ["38.5 cm²", "77 cm²", "115.5 cm²", "154 cm²"],
+                  "answer": 2,
+                  "why": "The major sector has angle 270°: (270/360) × 22/7 × 49 = 115.5 cm²."
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find the area of a sector of a circle of radius 6 cm with angle 60°. (π = 3.14)",
+                  "answer": "(60/360) × 3.14 × 36 = 18.84 cm²."
+                },
+                {
+                  "q": "How do you find the area of a minor segment?",
+                  "answer": "Subtract the area of the triangle formed by the two radii and the chord from the area of the corresponding sector."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "surface-areas-and-volumes",
+      "title": "Surface Areas and Volumes",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "combinations-of-solids",
+          "title": "Surface area and volume of combined solids",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Break an everyday object into cubes, cuboids, cylinders, cones, spheres and hemispheres.",
+              "Find the surface area of a combined solid by adding only the visible curved and flat surfaces.",
+              "Find the volume of a combined solid by adding the volumes of its parts."
+            ],
+            "prerequisites": [
+              "Surface area and volume formulas of a cuboid, cylinder, cone and sphere (Class 9).",
+              "Working with π = 22/7."
+            ],
+            "keywords": [
+              {
+                "term": "Curved surface area (CSA)",
+                "meaning": "The area of only the curved part: 2πrh for a cylinder, πrl for a cone, 2πr² for a hemisphere."
+              },
+              {
+                "term": "Total surface area (TSA)",
+                "meaning": "All the outside surfaces of a solid, curved and flat."
+              },
+              {
+                "term": "Slant height",
+                "meaning": "l = √(r² + h²), the length along the side of a cone."
+              },
+              {
+                "term": "Volume",
+                "meaning": "The space inside a solid: πr²h for a cylinder, (1/3)πr²h for a cone, (2/3)πr³ for a hemisphere."
+              },
+              {
+                "term": "Combined solid",
+                "meaning": "An object made by joining two or more basic solids, such as a capsule or a tent."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "What shape is a medicine capsule?",
+                "steps": [
+                  "Show a capsule, a toy top or an ice-cream cone (or pictures). Ask what simple shapes each is made of.",
+                  "Open the 'A capsule' step on the wall."
+                ],
+                "ask": [
+                  "Which parts of a capsule would you paint if you coloured its outside?",
+                  "Is the outside of the capsule equal to two hemispheres plus a full cylinder's total surface?"
+                ],
+                "activity": {
+                  "id": "p10-maths-surface-volume",
+                  "step": "A capsule"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Take objects apart",
+                "steps": [
+                  "Groups get cards with pictures: a tent (cylinder with a cone on top), a capsule, a gulab jamun bowl (hemisphere), a pencil sharpened at one end, a toy rocket.",
+                  "For each, groups name the solids and list which surfaces can be seen from outside and which are hidden where two parts join.",
+                  "Open the 'What is it made of?' step on the wall and check the answers."
+                ],
+                "ask": [
+                  "Why should we not count the circle where the cone sits on the cylinder of a tent?",
+                  "For volume, do the hidden joins matter?"
+                ],
+                "materials": ["Picture cards", "Optional: clay to build a capsule"],
+                "activity": {
+                  "id": "p10-maths-surface-volume",
+                  "step": "What is it made of?"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Add what you can see; add all the space",
+                "steps": [
+                  "Surface area: add only the surfaces you can touch from outside. Volume: add the volumes of all parts.",
+                  "Capsule: a cylinder of length 14 mm with a hemisphere of radius 3.5 mm on each end. Surface = 2πrh + 2 × 2πr² = 2πr(h + 2r) = 2 × 22/7 × 3.5 × (14 + 7) = 462 mm².",
+                  "Volume of the capsule = πr²h + 2 × (2/3)πr³ = πr²(h + 4r/3) = 22/7 × 12.25 × (14 + 14/3) ≈ 718.7 mm³.",
+                  "Tent: cylinder of radius 7 m and height 3 m with a cone of slant height 10 m. Canvas = 2πrh + πrl = 22/7 × 7 × (6 + 10) = 352 m² (no floor).",
+                  "Open the 'Volume or surface?' step on the wall: decide which one each question asks for."
+                ],
+                "activity": {
+                  "id": "p10-maths-surface-volume",
+                  "step": "Volume or surface?"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Solve a toy",
+                "steps": [
+                  "A toy is a cone of radius 3.5 cm mounted on a hemisphere of the same radius. The total height is 15.5 cm. Find the total surface area.",
+                  "Cone height = 15.5 − 3.5 = 12 cm, slant height l = √(12² + 3.5²) = 12.5 cm.",
+                  "TSA = πrl + 2πr² = 22/7 × 3.5 × (12.5 + 7) = 214.5 cm².",
+                  "Pairs then find the toy's volume: (1/3)πr²h + (2/3)πr³ = 154 + 89.83 ≈ 243.83 cm³."
+                ],
+                "ask": [
+                  "Why did we subtract the radius from the total height?",
+                  "Which formula did you need Pythagoras for?"
+                ]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: write the surface-area expression for a cylinder of radius r and height h with a hemisphere on ONE end only (2πrh + 2πr² + πr²)."
+                ],
+                "activity": {
+                  "id": "p10-maths-surface-volume",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-surface-volume",
+                "step": "A capsule"
+              },
+              "model3d": {
+                "id": "p10-maths-surface-volume",
+                "step": "A capsule"
+              }
+            },
+            "recap": "To work with a combined solid, first break it into basic solids. For surface area, add only the surfaces that can be seen from outside and leave out the hidden joins. For volume, add the volumes of all the parts. Keep the formulas handy: CSA of a cylinder 2πrh, of a cone πrl, of a hemisphere 2πr²; volumes πr²h, (1/3)πr²h and (2/3)πr³.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A medicine capsule is made of",
+                  "options": [
+                    "a cylinder and two cones",
+                    "a cylinder and two hemispheres",
+                    "a cuboid and two spheres",
+                    "two cones"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "What is the curved surface area of a hemisphere of radius r?",
+                  "options": ["πr²", "2πr²", "3πr²", "4πr²"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A cone has radius 6 cm and height 8 cm. What is its slant height?",
+                  "options": ["10 cm", "14 cm", "7 cm", "√28 cm"],
+                  "answer": 0,
+                  "why": "l = √(6² + 8²) = √100 = 10 cm."
+                },
+                {
+                  "level": "medium",
+                  "q": "To find how much tin is needed to make a closed cylindrical tank, we need its",
+                  "options": ["volume", "curved surface area only", "total surface area", "slant height"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "A solid is a cylinder of radius 7 cm and height 10 cm with a hemisphere of radius 7 cm on top. What is its volume? (π = 22/7)",
+                  "options": ["1540 cm³", "about 718.7 cm³", "about 2258.7 cm³", "2156 cm³"],
+                  "answer": 2,
+                  "why": "πr²h + (2/3)πr³ = 1540 + 718.67 ≈ 2258.67 cm³."
+                }
+              ],
+              "short": [
+                {
+                  "q": "A tent is a cylinder of radius 7 m and height 3 m with a cone of slant height 10 m on top. Find the area of canvas needed (no floor).",
+                  "answer": "2πrh + πrl = πr(2h + l) = 22/7 × 7 × (6 + 10) = 352 m²."
+                },
+                {
+                  "q": "Why is the surface area of a combined solid not the sum of the total surface areas of its parts?",
+                  "answer": "Where two parts are joined, their touching faces are hidden inside and are not on the outside, so those faces must not be counted."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "statistics",
+      "title": "Statistics",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "mean-median-mode-grouped",
+          "title": "Mean, median and mode of grouped data",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the class mark of a class interval and the mean of grouped data with Σfx ÷ Σf.",
+              "Find the median of grouped data with a cumulative frequency column and l + ((n/2 − cf) ÷ f) × h.",
+              "Find the mode of grouped data with l + ((f₁ − f₀) ÷ (2f₁ − f₀ − f₂)) × h.",
+              "Choose the average that best describes a set of data."
+            ],
+            "prerequisites": [
+              "Mean, median and mode of ungrouped data (Class 9).",
+              "Frequency tables and class intervals."
+            ],
+            "keywords": [
+              {
+                "term": "Class mark",
+                "meaning": "The middle value of a class: (lower limit + upper limit) ÷ 2."
+              },
+              {
+                "term": "Cumulative frequency",
+                "meaning": "A running total of the frequencies down the table."
+              },
+              {
+                "term": "Median class",
+                "meaning": "The first class whose cumulative frequency is more than n/2."
+              },
+              {
+                "term": "Modal class",
+                "meaning": "The class with the highest frequency."
+              },
+              {
+                "term": "Class size (h)",
+                "meaning": "The width of each class, such as 10 for 20–30."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "What was the class average?",
+                "steps": [
+                  "Write on the board: the school notice says only how many students scored 0–10, 10–20, 20–30, 30–40 and 40–50 in a test, not each mark.",
+                  "Ask: can we still find the class average? What single number could stand for every student in 20–30?",
+                  "Open the 'Mean of grouped data' step on the wall."
+                ],
+                "ask": [
+                  "Which one number would you use for everyone who scored between 20 and 30?",
+                  "Will the average we find be exact or an estimate? Why?"
+                ],
+                "activity": {
+                  "id": "p10-maths-statistics",
+                  "step": "Mean of grouped data"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Class marks and the mean",
+                "steps": [
+                  "Groups copy the table: 0–10: 4, 10–20: 6, 20–30: 10, 30–40: 8, 40–50: 5 students.",
+                  "Groups add a class mark column (5, 15, 25, 35, 45) and an fx column (20, 90, 250, 280, 225).",
+                  "Groups find Σf = 33 and Σfx = 865, so the mean is 865 ÷ 33 ≈ 26.2.",
+                  "On the wall, a student moves the '20–30' slider up and down. The class says which way the mean moves before it changes."
+                ],
+                "ask": [
+                  "If more students score 40–50, does the mean go up or down?",
+                  "Why do we multiply each class mark by its frequency?"
+                ],
+                "materials": ["Notebooks, a ruled table on the board"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Median and mode of grouped data",
+                "steps": [
+                  "Mean = Σfx ÷ Σf, using class marks for x.",
+                  "Median: add a cumulative frequency column (4, 10, 20, 28, 33). n/2 = 16.5. The first cumulative frequency above 16.5 is 20, so the median class is 20–30.",
+                  "Median = l + ((n/2 − cf) ÷ f) × h = 20 + ((16.5 − 10) ÷ 10) × 10 = 26.5. Here cf is the cumulative frequency of the class before.",
+                  "Mode: the modal class is 20–30 (f₁ = 10). The class before has f₀ = 6, the class after has f₂ = 8.",
+                  "Mode = l + ((f₁ − f₀) ÷ (2f₁ − f₀ − f₂)) × h = 20 + (4 ÷ 6) × 10 ≈ 26.7.",
+                  "Open the 'Median steps' step on the wall and put the steps in order together."
+                ],
+                "activity": {
+                  "id": "p10-maths-statistics",
+                  "step": "Median steps"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Which average tells the story?",
+                "steps": [
+                  "Pairs find the mode for: 10–20: 3, 20–30: 8, 30–40: 12, 40–50: 7 (30 + (4 ÷ 9) × 10 ≈ 34.4).",
+                  "Discuss: a shopkeeper ordering shoe sizes wants the mode; a teacher comparing two sections uses the mean; for family incomes with a few very rich families the median is fairer.",
+                  "Open the 'Key ideas' step on the wall and match each idea to its meaning."
+                ],
+                "ask": [
+                  "Why can a few very large values make the mean misleading?",
+                  "Which average would a shoe shop care about most?"
+                ],
+                "activity": {
+                  "id": "p10-maths-statistics",
+                  "step": "Key ideas"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: what is the class mark of 30–40, and how do you find the median class? (35; the first class whose cumulative frequency is more than n/2.)"
+                ],
+                "activity": {
+                  "id": "p10-maths-statistics",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-statistics",
+                "step": "Mean of grouped data"
+              }
+            },
+            "recap": "For grouped data, each class stands for its class mark. Mean = Σfx ÷ Σf. For the median, make a cumulative frequency column, find the class where n/2 falls, then use l + ((n/2 − cf) ÷ f) × h. For the mode, take the class with the highest frequency and use l + ((f₁ − f₀) ÷ (2f₁ − f₀ − f₂)) × h. Grouped averages are good estimates, not exact values.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "What is the class mark of the class 30–40?",
+                  "options": ["30", "35", "40", "70"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Which class is the modal class?",
+                  "options": [
+                    "The class with the highest frequency",
+                    "The middle class of the table",
+                    "The class where n/2 falls",
+                    "The last class of the table"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If Σfx = 1,250 and Σf = 50, what is the mean?",
+                  "options": ["20", "25", "50", "62.5"],
+                  "answer": 1,
+                  "why": "1,250 ÷ 50 = 25."
+                },
+                {
+                  "level": "medium",
+                  "q": "Frequencies of 0–10, 10–20, 20–30, 30–40 are 5, 7, 10, 8 (n = 30). Which is the median class?",
+                  "options": ["0–10", "10–20", "20–30", "30–40"],
+                  "answer": 2,
+                  "why": "n/2 = 15. Cumulative frequencies are 5, 12, 22, 30; the first above 15 is 22, so the class is 20–30."
+                },
+                {
+                  "level": "hard",
+                  "q": "The modal class is 40–50 with f₁ = 12, f₀ = 8 and f₂ = 6. What is the mode?",
+                  "options": ["42", "44", "45", "48"],
+                  "answer": 1,
+                  "why": "40 + ((12 − 8) ÷ (24 − 8 − 6)) × 10 = 40 + (4 ÷ 10) × 10 = 44."
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find the mean: 0–10: 2, 10–20: 3, 20–30: 5.",
+                  "answer": "Class marks 5, 15, 25. Σfx = 10 + 45 + 125 = 180, Σf = 10, mean = 18."
+                },
+                {
+                  "q": "Why is the mean of grouped data only an estimate?",
+                  "answer": "We assume every value in a class is at its class mark, but the real values are spread across the class."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "title": "Probability",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "theoretical-probability",
+          "title": "Theoretical probability of an event",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find P(E) = number of outcomes favourable to E ÷ number of all equally likely outcomes.",
+              "Know that 0 ≤ P(E) ≤ 1, that an impossible event has P = 0 and a sure event has P = 1.",
+              "Use P(E) + P(not E) = 1.",
+              "Find probabilities for coins, dice, cards and bags of counters."
+            ],
+            "prerequisites": ["Fractions and decimals.", "Listing outcomes, such as the faces of a die."],
+            "keywords": [
+              {
+                "term": "Experiment",
+                "meaning": "An action with outcomes we cannot predict for sure, like tossing a coin."
+              },
+              {
+                "term": "Outcome",
+                "meaning": "One possible result of an experiment."
+              },
+              {
+                "term": "Equally likely",
+                "meaning": "Outcomes that each have the same chance of happening."
+              },
+              {
+                "term": "Event",
+                "meaning": "A set of outcomes we are interested in, such as 'an even number'."
+              },
+              {
+                "term": "Complementary event",
+                "meaning": "'Not E': every outcome that is not in E."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Who bats first?",
+                "steps": [
+                  "Ask: before a cricket match, why do captains toss a coin? Is it fair to both teams?",
+                  "Show a bag with some red, blue and green counters. Ask which colour is most likely to come out if one is picked without looking.",
+                  "Open the 'Counters in a bag' step on the wall."
+                ],
+                "ask": [
+                  "Why is a coin toss called fair?",
+                  "If the bag has more red counters, does red always come out?"
+                ],
+                "activity": {
+                  "id": "p10-maths-probability",
+                  "step": "Counters in a bag"
+                }
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Counting the chances",
+                "steps": [
+                  "On the wall, set 3 red and 5 blue counters (with the 2 green ones, 10 in all). The class predicts P(red) before the read-out shows it: 3/10.",
+                  "A student changes the sliders; groups write the new P(red) and P(blue) each time and check them against the wall.",
+                  "Groups notice that P(red) + P(blue) + P(green) always adds up to 1."
+                ],
+                "ask": ["What happens to P(red) when we add more blue counters?", "How can P(red) become 0?"],
+                "materials": ["A bag with coloured counters or paper slips"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "The rule and its limits",
+                "steps": [
+                  "P(E) = (number of outcomes favourable to E) ÷ (number of all possible equally likely outcomes).",
+                  "One die: P(an even number) = 3/6 = 1/2. P(a number less than 7) = 6/6 = 1, a sure event. P(8) = 0/6 = 0, an impossible event.",
+                  "So 0 ≤ P(E) ≤ 1 for every event.",
+                  "P(E) + P(not E) = 1. If P(rain) = 0.3, then P(no rain) = 0.7.",
+                  "Open the 'How likely?' step on the wall and sort the events."
+                ],
+                "activity": {
+                  "id": "p10-maths-probability",
+                  "step": "How likely?"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Coins, dice and cards",
+                "steps": [
+                  "Two coins: list HH, HT, TH, TT. P(exactly one head) = 2/4 = 1/2.",
+                  "Two dice: draw the 6 × 6 grid of 36 outcomes. The total 7 comes from (1,6), (2,5), (3,4), (4,3), (5,2), (6,1), so P(7) = 6/36 = 1/6.",
+                  "A pack of 52 cards has 4 suits of 13. P(a king) = 4/52 = 1/13; P(a red card) = 26/52 = 1/2.",
+                  "Open the 'Find the chance' step on the wall and match each event to its probability."
+                ],
+                "ask": [
+                  "Why are HT and TH counted as two different outcomes?",
+                  "Which total of two dice is the most likely?"
+                ],
+                "activity": {
+                  "id": "p10-maths-probability",
+                  "step": "Find the chance"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: a die is thrown once. What is P(a prime number)? (2, 3, 5: 3/6 = 1/2.)"
+                ],
+                "activity": {
+                  "id": "p10-maths-probability",
+                  "step": "Quiz"
+                }
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "p10-maths-probability",
+                "step": "Counters in a bag"
+              }
+            },
+            "recap": "Probability measures how likely an event is: P(E) = favourable outcomes ÷ all equally likely outcomes. It is always between 0 (impossible) and 1 (certain). An event and its complement add up to 1, so P(not E) = 1 − P(E). List the outcomes carefully: two coins give 4 outcomes, two dice give 36, and a pack of cards has 52.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A coin is tossed once. What is the probability of getting a head?",
+                  "options": ["0", "1/4", "1/2", "1"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "Which of these cannot be a probability?",
+                  "options": ["0", "0.7", "1", "1.2"],
+                  "answer": 3,
+                  "why": "A probability is never more than 1."
+                },
+                {
+                  "level": "medium",
+                  "q": "A bag has 4 red and 6 green balls. One ball is drawn at random. What is P(green)?",
+                  "options": ["2/5", "3/5", "2/3", "1/6"],
+                  "answer": 1,
+                  "why": "6 green out of 10 balls: 6/10 = 3/5."
+                },
+                {
+                  "level": "medium",
+                  "q": "If P(E) = 0.35, what is P(not E)?",
+                  "options": ["0.35", "0.55", "0.65", "1.35"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "Two dice are thrown together. What is the probability that the total is 10?",
+                  "options": ["1/12", "1/9", "1/6", "5/36"],
+                  "answer": 0,
+                  "why": "(4,6), (5,5), (6,4): 3 outcomes out of 36, so 3/36 = 1/12."
+                }
+              ],
+              "short": [
+                {
+                  "q": "One card is drawn from a well-shuffled pack of 52 cards. Find P(a red face card).",
+                  "answer": "There are 6 red face cards (J, Q, K of hearts and diamonds), so P = 6/52 = 3/26."
+                },
+                {
+                  "q": "Why is P(E) never negative?",
+                  "answer": "The number of favourable outcomes can be 0 at least, never less, so the fraction is at least 0."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

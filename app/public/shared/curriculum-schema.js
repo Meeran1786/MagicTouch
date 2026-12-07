@@ -32,7 +32,39 @@ export const BOARDS = {
   cbse: "Central Board of Secondary Education (CBSE)",
   "bse-tg": "Board of Secondary Education, Telangana",
   "bse-ap": "Board of Secondary Education, Andhra Pradesh",
+  kseab: "Karnataka School Examination and Assessment Board",
+  "dge-tn": "Tamil Nadu State Board (Directorate of Government Examinations)",
+  msbshse: "Maharashtra State Board of Secondary and Higher Secondary Education",
+  mpbse: "Board of Secondary Education, Madhya Pradesh",
+  bseb: "Bihar School Examination Board",
 };
+/** Short board names for pickers, lists and paper headers. */
+export const BOARD_SHORT = {
+  cbse: "CBSE",
+  "bse-tg": "Telangana SSC",
+  "bse-ap": "Andhra Pradesh SSC",
+  kseab: "Karnataka SSLC",
+  "dge-tn": "Tamil Nadu SSLC",
+  msbshse: "Maharashtra SSC",
+  mpbse: "MP Board",
+  bseb: "Bihar Board",
+};
+export const boardShort = (b) => BOARD_SHORT[b] || b;
+// What each board calls the two years after Class 10 (the inter-1 / inter-2 levels); Telangana and
+// Andhra Pradesh say "Inter 1st / 2nd year", the default level label.
+const SENIOR_NAMES = {
+  cbse: ["Class 11", "Class 12"],
+  "dge-tn": ["Class 11", "Class 12"],
+  msbshse: ["Class 11", "Class 12"],
+  mpbse: ["Class 11", "Class 12"],
+  kseab: ["1st PUC", "2nd PUC"],
+  bseb: ["Class 11", "Class 12"],
+};
+/** The board's own name for a level ("Class 11", "1st PUC"), or null to use the default label. */
+export function boardLevelName(board, level) {
+  const i = { "inter-1": 0, "inter-2": 1 }[level];
+  return i == null || !SENIOR_NAMES[board] ? null : SENIOR_NAMES[board][i];
+}
 
 const str = (v) => typeof v === "string" && v.trim().length > 0;
 const strList = (v) => Array.isArray(v) && v.length > 0 && v.every(str);

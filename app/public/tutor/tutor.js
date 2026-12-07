@@ -2,7 +2,7 @@
 // Sign in with the class code, your name and your PIN; pick a subject; practise a chapter in sets of 5
 // with hints, Check and Skip; your level per chapter uses the same five levels as Class mastery.
 import { levelLabel } from "/shared/levels.js";
-import { MASTERY_LEVELS } from "/shared/curriculum-schema.js";
+import { MASTERY_LEVELS, boardLevelName } from "/shared/curriculum-schema.js";
 import { chapterPool, practiceSet, practiceResult } from "/shared/practice.js";
 import { sameAnswer, upNext, levelKey, levelText, PIN_LEN } from "/shared/tutor.js";
 import { REWARDS } from "/shared/rewards.js";
@@ -34,8 +34,7 @@ const sfx = (name) => {
     /* sound is optional */
   }
 };
-const classLabel = (board, l) =>
-  (board === "cbse" ? { "inter-1": "Class 11", "inter-2": "Class 12" }[l] : null) || levelLabel(l);
+const classLabel = (board, l) => boardLevelName(board, l) || levelLabel(l);
 
 let token = sessionStorage.getItem(KEY) || localStorage.getItem(KEY);
 let signin = { code: "", section: null, students: [], student: null, pin: "" };

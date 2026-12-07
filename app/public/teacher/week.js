@@ -1,7 +1,7 @@
 // MagicTeacher · My week: the wall's teaching schedule, Monday to Saturday. Fill a week with the
 // next period plans of a subject, reorder or remove them, open a plan or send it to the wall.
 // Kept per wall login on the server (/api/schedule); pure helpers in shared/schedule.js.
-import { parseLessonRef } from "/shared/curriculum-schema.js";
+import { parseLessonRef, BOARD_SHORT, boardLevelName } from "/shared/curriculum-schema.js";
 import { levelLabel, LEVEL_KEYS } from "/shared/levels.js";
 import {
   mondayOf,
@@ -37,9 +37,7 @@ async function api(method, path, body) {
   return data;
 }
 const getJson = (p) => fetch(p, { cache: "no-cache" }).then((r) => r.json());
-const BOARD_SHORT = { cbse: "CBSE", "bse-tg": "Telangana SSC" };
-const levelName = (board, l) =>
-  (board === "cbse" ? { "inter-1": "Class 11", "inter-2": "Class 12" }[l] : null) || levelLabel(l);
+const levelName = (board, l) => boardLevelName(board, l) || levelLabel(l);
 const DATE = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
 const fmt = (d) => DATE.format(new Date(d + "T00:00:00Z"));
 const todayKey = () => {

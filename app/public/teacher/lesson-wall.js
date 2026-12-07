@@ -14,7 +14,7 @@ import { ME } from "/shared/motion-engine.js";
 import { Backdrops } from "/shared/scene-backdrops.js";
 import { startInput } from "/shared/input/pointer.js";
 import { levelLabel } from "/shared/levels.js";
-import { PHASES, parseLessonRef } from "/shared/curriculum-schema.js";
+import { PHASES, parseLessonRef, boardLevelName } from "/shared/curriculum-schema.js";
 import { applyPlanEdit } from "/shared/plan-edit.js";
 import { mountMastery } from "./mastery-wall.js";
 
@@ -27,8 +27,7 @@ const el = (tag, cls, text) => {
 };
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const PHASE = Object.fromEntries(PHASES.map((p) => [p.key, p]));
-const levelName = (board, l) =>
-  (board === "cbse" ? { "inter-1": "Class 11", "inter-2": "Class 12" }[l] : null) || levelLabel(l);
+const levelName = (board, l) => boardLevelName(board, l) || levelLabel(l);
 
 const ref = parseLessonRef(new URLSearchParams(location.search).get("l"));
 startInput();

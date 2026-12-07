@@ -21,6 +21,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { QTYPE, objectivesOf, LEVELS, CASE_PARTS } from "../public/shared/question-bank.js";
+import { BOARDS } from "../public/shared/curriculum-schema.js";
 import { ownQuestionProblems, cleanOwn, OWN_TEXT_MAX } from "../public/shared/own-questions.js";
 
 const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
@@ -35,7 +36,6 @@ export const AI = {
   avoid: 80, // existing question lines listed so the drafts don't repeat them
 };
 const PACK_RE = /^([a-z0-9-]{1,20})\.([a-z0-9-]{1,40})$/;
-const BOARD_NAME = { cbse: "CBSE", "bse-tg": "Telangana State Board (SSC)" };
 const CLASS_NAME = { "inter-1": "Class 11 (Intermediate 1st year)", "inter-2": "Class 12 (Intermediate 2nd year)" };
 const classOf = (level) => CLASS_NAME[level] || String(level).replace(/^class-/, "Class ");
 
@@ -141,7 +141,7 @@ export function aiPrompt(ctx, req) {
       .join("; ")}.`,
   ].join("\n");
   const lines = [
-    `Board: ${BOARD_NAME[ctx.board] || ctx.board}. ${classOf(ctx.level)}, ${ctx.subject}.`,
+    `Board: ${BOARDS[ctx.board] || ctx.board}. ${classOf(ctx.level)}, ${ctx.subject}.`,
     `Chapter ${ctx.number}: ${ctx.title}.`,
   ];
   if (ctx.topics.length) {
