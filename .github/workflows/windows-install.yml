@@ -1,0 +1,93 @@
+# Builds the MagicTouch Windows install package and runs the real installer on a Windows PC:
+# install, start the wall, check it answers, then uninstall. Runs only when the installer, the
+# package builder or the server change (or by hand from the Actions tab).
+name: Windows install
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "app/install/**"
+      - "app/tools/make-installer.js"
+      - "app/server/index.js"
+      - "app/package.json"
+      - ".github/workflows/windows-install.yml"
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # the server and installer only: the activities' media (about 1 GB) are not needed to test the install
+          sparse-checkout: |
+            app/server
+            app/install
+            app/tools/make-installer.js
+            app/public/shared
+            app/public/curriculum
+            app/public/setup-check
+            app/public/setup-guide
+            app/public/school
+            app/package.json
+            app/package-lock.json
+            app/licence.example.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the package
+        run: node app/tools/make-installer.js --download-node --licence app/licence.example.json --out dist
+      - name: Install
+        shell: powershell
+        run: |
+          $pkg = (Get-ChildItem dist -Directory | Select-Object -First 1).FullName
+          & "$pkg\app\install\windows\install.ps1" -Package $pkg -NoStart -Quiet
+          if ($LASTEXITCODE -ne 0) { throw "installer exit code $LASTEXITCODE" }
+      - name: Check the installed wall
+        shell: powershell
+        run: |
+          . "$env:ProgramFiles\MagicTouch\app\install\windows\common.ps1"
+          foreach ($p in @($MT.NodeExe, "$($MT.AppDir)\server\index.js", "$($MT.AppDir)\node_modules\@anthropic-ai",
+                           "$($MT.DataDir)\licence.json", $MT.Settings, $MT.StartupLink,
+                           "$($MT.DesktopDir)\MagicTouch Wall.lnk", "$($MT.ShortcutDir)\Wall check.lnk")) {
+            if (-not (Test-Path $p)) { throw "missing: $p" }
+          }
+          if (-not (Get-NetFirewallRule -DisplayName $MT.FirewallRule -ErrorAction SilentlyContinue)) { throw 'no firewall rule' }
+          if (-not (Test-Path $MT.UninstallKey)) { throw 'no Programs and Features entry' }
+          & "$($MT.ScriptDir)\start-wall.ps1" -ServerOnly
+          if ($LASTEXITCODE -ne 0) { Get-Content "$($MT.LogDir)\server*.log"; throw 'the wall did not start' }
+          $h = Invoke-RestMethod http://127.0.0.1:8090/api/health
+          $h | ConvertTo-Json -Depth 4
+          if (-not $h.ok -or $h.licence.school -ne 'Sunrise Public School, Hyderabad') { throw 'unexpected health answer' }
+          $page = Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8090/setup-check/
+          if ($page.StatusCode -ne 200) { throw 'Wall check page missing' }
+      - name: Upgrade over the top keeps the data
+        shell: powershell
+        run: |
+          . "$env:ProgramFiles\MagicTouch\app\install\windows\common.ps1"
+          & "$($MT.ScriptDir)\start-wall.ps1" -ServerOnly
+          Invoke-RestMethod -Method Post -ContentType 'application/json' -Uri http://127.0.0.1:8090/api/auth/signup `
+            -Body '{"username":"office","password":"classroom1"}' | Out-Null
+          Start-Sleep -Seconds 2
+          $pkg = (Get-ChildItem dist -Directory | Select-Object -First 1).FullName
+          & "$pkg\app\install\windows\install.ps1" -Package $pkg -NoStart -Quiet
+          & "$($MT.ScriptDir)\start-wall.ps1" -ServerOnly
+          $h = Invoke-RestMethod http://127.0.0.1:8090/api/health
+          if ($h.firstLogin) { throw 'the upgrade lost the school login' }
+      - name: Uninstall
+        shell: powershell
+        run: |
+          . "$env:ProgramFiles\MagicTouch\app\install\windows\common.ps1"
+          $home_ = $MT.HomeDir
+          $installDir = $MT.InstallDir
+          & "$($MT.ScriptDir)\uninstall.ps1" -Yes
+          Start-Sleep -Seconds 2
+          if (Test-Path $installDir) { throw 'program folder still there' }
+          if (-not (Test-Path "$home_\data\store.json")) { throw 'uninstall removed the school data' }
+          if (Get-NetFirewallRule -DisplayName 'MagicTouch Wall' -ErrorAction SilentlyContinue) { throw 'firewall rule left' }
+      - name: Logs
+        if: failure()
+        shell: powershell
+        run: Get-ChildItem "$env:ProgramData\MagicTouch\logs" -ErrorAction SilentlyContinue | ForEach-Object { "== $($_.Name)"; Get-Content $_.FullName -Tail 60 }

@@ -19,7 +19,8 @@
 //                        its own certificate in data/https/ with openssl the first time (the phone
 //                        warns once, "Advanced → Proceed"). HTTPS_PORT=0 turns it off.
 //   ANTHROPIC_API_KEY=…  turns on the AI question writer (a paid add-on, server/ai-writer.js) for a
-//                        school whose licence has "addons": ["ai-writer"]. Best kept in app/.env.
+//                        school whose licence has "addons": ["ai-writer"]. Best kept in a .env file in the
+//                        data folder (MT_DATA_DIR/.env, which upgrades keep), or app/.env.
 import http from "node:http";
 import https from "node:https";
 import { execFileSync } from "node:child_process";
@@ -98,9 +99,11 @@ export function createServer({
   log = console,
   sync = null,
   ai = null,
+  about = null,
 } = {}) {
   const api = createApi({
     ai,
+    about,
     store,
     allowSignup: signup,
     licence,
@@ -316,6 +319,15 @@ function localCertificate(dir) {
   }
 }
 
+// The wall's version (package.json), shown by /api/health and the first-day check page.
+export function appVersion() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(APP_DIR, "package.json"), "utf8")).version || "";
+  } catch {
+    return "";
+  }
+}
+
 function lanAddresses() {
   return Object.values(os.networkInterfaces())
     .flat()
@@ -333,14 +345,26 @@ async function main() {
   const sync = createSync({ store, dayKey: (ms) => dayKey(ms, tz) });
   sync.start();
   // the AI question writer: only with a key (app/.env or the environment) and the licence add-on
-  readEnvFiles([path.join(APP_DIR, ".env"), path.join(APP_DIR, "..", ".env")]);
+  // (an installed wall keeps its .env in the school's data folder, which upgrades never replace)
+  readEnvFiles([path.join(dataDir, ".env"), path.join(APP_DIR, ".env"), path.join(APP_DIR, "..", ".env")]);
   const ai = createAiWriter({ usageFile: path.join(dataDir, "ai-usage.json") });
+  const httpsPort = +(process.env.HTTPS_PORT ?? 8443);
+  const about = { version: appVersion(), port, httpsPort: 0, lan: host === "0.0.0.0" ? lanAddresses : () => [] };
   const server = createServer({
     store,
     sync,
     ai,
+    about,
     signup: process.env.MT_SIGNUP || "first",
     licence: licenceLoader(process.env.MT_LICENCE || path.join(dataDir, "licence.json")),
+  });
+  server.on("error", (e) => {
+    console.error(
+      e.code === "EADDRINUSE"
+        ? `Port ${port} is already in use: the MagicTouch wall is probably running already. Open http://localhost:${port}/`
+        : `The wall could not start: ${e.message}`,
+    );
+    process.exit(1);
   });
   server.listen(port, host, () => {
     console.log(`MagicTouch wall is running.\n  On this PC:   http://localhost:${port}/`);
@@ -349,13 +373,13 @@ async function main() {
     console.log(`  Logins kept in: ${dataDir}\n  Press Ctrl+C to stop.`);
   });
   // the same app on https, for phone pages that use the camera (MagicBook AR)
-  const httpsPort = +(process.env.HTTPS_PORT ?? 8443);
   const tls = httpsPort ? localCertificate(path.join(dataDir, "https")) : null;
   let secure = null;
   if (tls) {
     secure = https.createServer(tls, server.listeners("request")[0]);
     secure.on("error", (e) => console.log(`  (no https address: ${e.message})`));
     secure.listen(httpsPort, host, () => {
+      about.httpsPort = httpsPort;
       if (host === "0.0.0.0")
         lanAddresses().forEach((a) =>
           console.log(`  MagicBook AR: https://${a}:${httpsPort}/magicbook/  (phone camera, same Wi-Fi)`),

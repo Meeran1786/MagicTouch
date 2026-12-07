@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3D0E37" />
+    <title>MagicTouch · Wall check</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="setup-check.css" />
+  </head>
+  <body class="sc">
+    <header class="sc-bar">
+      <svg class="sc-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#631654" />
+        <circle cx="20" cy="20" r="11" fill="none" stroke="#F3A328" stroke-width="2.4" opacity=".7" />
+        <circle cx="20" cy="20" r="5" fill="#FBD064" />
+      </svg>
+      <div>
+        <h1>Wall check</h1>
+        <p class="sc-sub">Go down the list on the first day, and any time the wall does not behave.</p>
+      </div>
+      <span class="sc-score" id="scScore" aria-live="polite"></span>
+    </header>
+
+    <main class="sc-main">
+      <ol class="sc-list" id="scList">
+        <li class="sc-item" data-check="server">
+          <span class="sc-dot" aria-hidden="true"></span>
+          <div class="sc-text">
+            <h2>Wall program</h2>
+            <p class="sc-note">Checking…</p>
+          </div>
+        </li>
+        <li class="sc-item" data-check="licence">
+          <span class="sc-dot" aria-hidden="true"></span>
+          <div class="sc-text">
+            <h2>School licence</h2>
+            <p class="sc-note">Checking…</p>
+          </div>
+        </li>
+        <li class="sc-item" data-check="login">
+          <span class="sc-dot" aria-hidden="true"></span>
+          <div class="sc-text">
+            <h2>School's first login</h2>
+            <p class="sc-note">Checking…</p>
+          </div>
+          <a class="btn btn-line sc-act hidden" id="scOpenWall" href="/">Make it now</a>
+        </li>
+        <li class="sc-item" data-check="screen">
+          <span class="sc-dot" aria-hidden="true"></span>
+          <div class="sc-text">
+            <h2>Projector picture</h2>
+            <p class="sc-note">Checking…</p>
+          </div>
+        </li>
+        <li class="sc-item" data-check="browser">
+          <span class="sc-dot" aria-hidden="true"></span>
+          <div class="sc-text">
+            <h2>Browser</h2>
+            <p class="sc-note">Checking…</p>
+          </div>
+        </li>
+        <li class="sc-item" data-check="sound">
+          <span class="sc-dot" aria-hidden="true"></span>
+          <div class="sc-text">
+            <h2>Speakers</h2>
+            <p class="sc-note">Press Play, then answer: did the room hear a chime and a voice?</p>
+          </div>
+          <div class="sc-acts">
+            <button type="button" class="btn btn-primary sc-act" id="scPlay">Play</button>
+            <button type="button" class="btn btn-line sc-act hidden" id="scHeard">Yes, heard it</button>
+            <button type="button" class="btn btn-line sc-act hidden" id="scNotHeard">No sound</button>
+          </div>
+        </li>
+        <li class="sc-item" data-check="camera">
+          <span class="sc-dot" aria-hidden="true"></span>
+          <div class="sc-text">
+            <h2>IR pen camera</h2>
+            <p class="sc-note">Plug the IR camera in, then press Find cameras and allow the camera.</p>
+          </div>
+          <button type="button" class="btn btn-primary sc-act" id="scCams">Find cameras</button>
+        </li>
+        <li class="sc-item" data-check="pen">
+          <span class="sc-dot" aria-hidden="true"></span>
+          <div class="sc-text">
+            <h2>Pen calibration</h2>
+            <p class="sc-note">
+              Point the camera at the whole picture, then touch the pen to each dot. Do it again if the projector or
+              camera is moved.
+            </p>
+          </div>
+          <a class="btn btn-line sc-act" href="/calibrate/">Calibrate</a>
+        </li>
+        <li class="sc-item" data-check="phone">
+          <span class="sc-dot" aria-hidden="true"></span>
+          <div class="sc-text">
+            <h2>Phone remote</h2>
+            <p class="sc-note">Checking…</p>
+          </div>
+        </li>
+      </ol>
+
+      <nav class="sc-go">
+        <a class="btn btn-primary" href="/">Open the wall</a>
+        <a class="btn btn-line" href="/school/" target="_blank" rel="noopener">School view</a>
+        <a class="btn btn-line" href="/setup-guide/" target="_blank" rel="noopener">First-day guide</a>
+      </nav>
+      <p class="sc-foot" id="scFoot"></p>
+    </main>
+    <script type="module" src="setup-check.js"></script>
+  </body>
+</html>
