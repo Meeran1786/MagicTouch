@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3D0E37" />
+    <meta name="robots" content="noindex" />
+    <title>MagicTouch · Set up your school</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/shared/app-bar.css" />
+    <link rel="stylesheet" href="activate.css" />
+  </head>
+  <body class="ac">
+    <header class="mt-appbar" data-app="home"></header>
+
+    <main class="ac-main">
+      <section class="ac-card" id="acSetup" hidden>
+        <p class="ac-kicker">Welcome to MagicTouch</p>
+        <h1 id="acTitle">Set up your school</h1>
+        <p class="ac-lead">
+          Make the school admin login. It opens the School view, where you add a login for every teacher and every
+          classroom wall. This link works once.
+        </p>
+        <form id="acForm" novalidate>
+          <label
+            >Admin login name
+            <input
+              id="acUser"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="for example office"
+              required
+          /></label>
+          <label
+            >Password <span class="ac-hint" id="acMinHint">at least 8 characters</span>
+            <input id="acPass" type="password" autocomplete="new-password" required
+          /></label>
+          <label>Password again <input id="acPass2" type="password" autocomplete="new-password" required /></label>
+          <button class="ac-btn ac-primary" type="submit" id="acSubmit">Set up the school</button>
+        </form>
+        <p class="ac-msg" id="acMsg" role="alert"></p>
+      </section>
+
+      <section class="ac-card" id="acDone" hidden>
+        <p class="ac-kicker">All set</p>
+        <h1>Your school is ready</h1>
+        <p class="ac-lead">
+          Save this address: it is your school's home on MagicTouch. Teachers, students and parents open it too, and
+          each picks their own sign-in.
+        </p>
+        <p class="ac-home"><a id="acHome" href="/"></a></p>
+        <a class="ac-btn ac-primary" href="/school/">Open the School view</a>
+      </section>
+
+      <section class="ac-card" id="acUsed" hidden>
+        <p class="ac-kicker">Set up already</p>
+        <h1>This school is set up</h1>
+        <p class="ac-lead" id="acUsedText">
+          This setup link has been used. Sign in with the school admin login. If you lost it, ask MagicTouch for help.
+        </p>
+        <a class="ac-btn ac-primary" href="/">Go to the school home</a>
+      </section>
+    </main>
+
+    <script type="module" src="/shared/app-bar.js"></script>
+    <script type="module" src="activate.js"></script>
+  </body>
+</html>

@@ -1,7 +1,8 @@
 // The owner console (MagicTouch cloud, /owner/): Maqsusi EduTech signs in once and sees every school:
 // when it last synced, how many students and minutes, its address, the languages MagicTouch turned on
 // for it (they reach the school at its next sync), plan, validity and a note; it can add a school
-// (the key is shown once), rotate a key, change a short name, or turn a school off.
+// (the key is shown once), rotate a key, change a short name, or turn a school off. A school MagicTouch
+// hosts online gets a one-time setup link to send instead of an id and key.
 const TOKEN = "mtOwnerToken";
 const LANGS = [
   ["hi-IN", "हिंदी", "Hindi"],
@@ -48,6 +49,10 @@ function signedOut() {
 
 const state = (s) => {
   if (s.off) return ["off", "Turned off"];
+  if (s.hosting === "online") {
+    if (!s.activated) return ["never", "Waiting for setup"];
+    return s.activeDays7 > 0 ? ["active", "Active"] : ["quiet", "Quiet"];
+  }
   if (!s.lastSync) return ["never", "Not synced yet"];
   return Date.now() - Date.parse(s.lastSync) < 3 * DAY ? ["active", "Active"] : ["quiet", "Quiet"];
 };
@@ -84,7 +89,7 @@ function schoolHtml(s) {
       <span class="ow-name"><b>${esc(s.name)}</b>${s.home ? `<a href="${esc(s.home)}" target="_blank" rel="noopener">${esc(s.home.replace(/^https:\/\//, ""))}</a>` : `<span class="ow-hint">No short name yet</span>`}</span>
       <span class="ow-stat"><b>${s.students}</b><span>students</span></span>
       <span class="ow-stat"><b>${s.minutes7}</b><span>min, 7 days</span></span>
-      <span class="ow-stat"><b>${ago(s.lastSync)}</b><span>last sync</span></span>
+      ${s.hosting === "online" ? `<span class="ow-stat"><b>Online</b><span>${s.activated ? "set up " + new Date(s.activated).toLocaleDateString("en-IN") : "not set up yet"}</span></span>` : `<span class="ow-stat"><b>${ago(s.lastSync)}</b><span>last sync</span></span>`}
       <span class="ow-stat"><b>${s.languages.length ? s.languages.map((l) => LANGS.find((x) => x[0] === l)[2]).join(", ") : "English"}</b><span>languages</span></span>
       <span class="ow-pill ${k}">${label}</span>
       ${CHEV}
@@ -94,11 +99,23 @@ function schoolHtml(s) {
       <label>Short name <span class="ow-hint">${domain ? `gives the address short.${esc(domain)}` : "needs a domain on the cloud"}</span><input data-f="slug" value="${esc(s.slug || "")}" maxlength="30" /></label>
       <label>Plan <select data-f="plan">${["", "Lite", "Standard", "Trial"].map((p) => `<option${p === s.plan ? " selected" : ""} value="${p}">${p || "Not set"}</option>`).join("")}</select></label>
       <label>Valid until <input data-f="validUntil" type="date" value="${esc(s.validUntil)}" /></label>
+      <label>Runs <select data-f="hosting">${[
+        ["online", "Online, hosted by MagicTouch"],
+        ["school", "On the school's own computer (offline)"],
+      ]
+        .map(([v, t]) => `<option value="${v}"${v === s.hosting ? " selected" : ""}>${t}</option>`)
+        .join("")}</select></label>
       <label style="grid-column:1/-1">Note <input data-f="note" value="${esc(s.note)}" maxlength="300" placeholder="Contact person, phone, what was promised …" /></label>
       <div style="grid-column:1/-1"><label>Second languages <span class="ow-hint">English is always on. A language turned on here reaches the school at its next sync (within minutes when it is online).</span></label><div class="ow-langs">${langs}</div></div>
       <div class="ow-actions">
         <button class="ow-btn ow-primary" type="button" data-act="save">Save changes</button>
-        <button class="ow-btn" type="button" data-act="key">New school key</button>
+        ${
+          s.hosting === "online"
+            ? s.activated
+              ? ""
+              : `<button class="ow-btn" type="button" data-act="setup">${s.setupWaiting ? "New setup link" : "Make the setup link"}</button>`
+            : `<button class="ow-btn" type="button" data-act="key">New school key</button>`
+        }
         <button class="ow-btn ow-danger" type="button" data-act="off">${s.off ? "Turn the school on" : "Turn the school off"}</button>
         <span class="ow-hint">Id ${esc(s.id)} · added ${s.created ? new Date(s.created).toLocaleDateString("en-IN") : "?"}</span>
         <p class="ow-msg" role="status"></p>
@@ -203,15 +220,43 @@ function showKey(id, key) {
   $("owKey").hidden = false;
   $("owKey").scrollIntoView({ behavior: "smooth", block: "center" });
 }
+let linkSchool = "";
+function showLink(name, home, link) {
+  linkSchool = name;
+  $("owLinkHome").textContent = home;
+  $("owLinkVal").textContent = link;
+  $("owLink").hidden = false;
+  $("owLink").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("owLinkCopy").addEventListener("click", () => {
+  const text =
+    `Welcome to MagicTouch, ${linkSchool}!\n\n` +
+    `1. Open this setup link once and make your school admin login:\n${$("owLinkVal").textContent}\n\n` +
+    `2. After that, your school's address is:\n${$("owLinkHome").textContent}\n` +
+    `Principal and office, teachers, students and parents all open it and pick their own sign-in. ` +
+    `In the School view you add a login for every teacher and classroom wall.`;
+  navigator.clipboard?.writeText(text).then(() => ($("owLinkCopy").textContent = "Copied"));
+});
+$("owLinkDone").addEventListener("click", () => {
+  $("owLink").hidden = true;
+  $("owLinkVal").textContent = "";
+  $("owLinkCopy").textContent = "Copy the message";
+});
 $("owAddForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("owAddMsg").textContent = "";
   try {
-    const r = await api("/api/owner/schools", { name: $("owAddName").value.trim(), slug: $("owAddSlug").value.trim() });
+    const name = $("owAddName").value.trim();
+    const r = await api("/api/owner/schools", {
+      name,
+      slug: $("owAddSlug").value.trim(),
+      hosting: $("owAddHosting").value,
+    });
     $("owAddForm").reset();
     $("owAdd").hidden = true;
     await load();
-    showKey(r.id, r.key);
+    if (r.link) showLink(name, r.home, r.link);
+    else showKey(r.id, r.key);
   } catch (err) {
     $("owAddMsg").textContent = err.message;
   }
@@ -265,6 +310,13 @@ $("owList").addEventListener("click", async (e) => {
         return;
       const r = await api("/api/owner/school/key", { id });
       showKey(r.id, r.key);
+      return;
+    }
+    if (b.dataset.act === "setup") {
+      if (s.setupWaiting && !confirm(`Make a new setup link for ${s.name}? The link you sent before stops working.`))
+        return;
+      const r = await api("/api/owner/school/setup", { id });
+      showLink(s.name, s.home, r.link);
       return;
     }
     const body = { id };

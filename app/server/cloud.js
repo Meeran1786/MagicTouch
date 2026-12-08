@@ -13,6 +13,15 @@
 // school with what its last sync showed, adds schools, gives short names, turns a school off and
 // turns languages on for a school (they reach the school server with its next sync).
 // Each school's copy is a file store of its own (cloud dir/schools/<id>/store.json).
+//
+// Two ways a school runs (Meeran, 8 Dec 2026: an online version of everything, offline on request):
+//   "online"  MagicTouch hosts the whole school here: https://<short>.<domain>/ is its school home
+//             (School admin, Teacher, Student, Parent, Wall), with its own store in
+//             cloud dir/hosted/<id>/store.json. The owner console gives a one-time setup link
+//             (/activate/?code=…) that lets the school make its admin login; no id or key to type.
+//   "school"  the school runs MagicTouch on its own computer (offline) and turns online features on
+//             with the school id and key; its address here serves only MagicTutor and the parent page.
+// A school added before this (no "hosting" in schools.json) is a "school" one.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -43,6 +52,13 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
     fs.renameSync(regFile + ".tmp", regFile);
   };
   const open = new Map(); // id → { store, api, indexFile }
+  const hostedOpen = new Map(); // id → the hosted school's own store
+  const HOSTINGS = ["online", "school"];
+  const hostingOf = (id) => (reg.schools[id] && reg.schools[id].hosting === "online" ? "online" : "school");
+  function hostedStore(id) {
+    if (!hostedOpen.has(id)) hostedOpen.set(id, createFileStore(path.join(dir, "hosted", id, "store.json")));
+    return hostedOpen.get(id);
+  }
   const ok = (body) => ({ status: 200, body });
   const err = (status, error) => ({ status, body: { error } });
 
@@ -103,6 +119,13 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
   const homeOf = (id) =>
     domain && reg.schools[id] && reg.schools[id].slug ? `https://${reg.schools[id].slug}.${domain}` : null;
   const idOfSlug = (slug) => Object.keys(reg.schools).find((id) => reg.schools[id].slug === slug) || null;
+  // a one-time setup link: only its hash is kept; a new one replaces the old
+  function makeSetup(id) {
+    const code = crypto.randomBytes(18).toString("base64url");
+    reg.schools[id].setupHash = sha256(code);
+    writeReg();
+    return `${homeOf(id)}/activate/?code=${code}`;
+  }
   function checkSlug(slug, id) {
     const p = slugProblem(slug);
     if (p) throw new Error(`Short name: ${p}.`);
@@ -135,7 +158,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
     return true;
   };
   async function schoolFacts(id) {
-    const s = school(id);
+    const s = hostingOf(id) === "online" ? { store: hostedStore(id) } : school(id);
     if (!s) return { students: 0, sections: 0, minutes7: 0, activeDays7: 0 };
     const roster = await s.store.getRoster();
     const to = dayKey(now(), timeZone);
@@ -164,6 +187,11 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
         plan: s.plan || "",
         validUntil: s.validUntil || "",
         note: s.note || "",
+        hosting: hostingOf(id),
+        // an online school: is its admin login made yet, and is a setup link waiting
+        ...(hostingOf(id) === "online"
+          ? { activated: s.activated || null, setupWaiting: !!s.setupHash && !s.activated }
+          : {}),
         ...(s.off ? { students: 0, sections: 0, minutes7: 0, activeDays7: 0 } : await schoolFacts(id)),
       });
     }
@@ -214,7 +242,11 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       const name = String(body.name || "").trim();
       if (!name) return err(400, "Give the school's name.");
       try {
-        const r = cloudApi.addSchool(name, String(body.slug || "").trim() || undefined);
+        const r = cloudApi.addSchool(
+          name,
+          String(body.slug || "").trim() || undefined,
+          body.hosting === "school" ? "school" : "online",
+        );
         return ok(r);
       } catch (e) {
         return err(400, e.message);
@@ -226,6 +258,9 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       if (!s) return err(404, "No such school.");
       try {
         if (body.slug !== undefined) cloudApi.setSlug(id, String(body.slug || "").trim());
+        if (body.hosting !== undefined) {
+          cloudApi.setHosting(id, body.hosting);
+        }
       } catch (e) {
         return err(400, e.message);
       }
@@ -248,6 +283,15 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       }
       writeReg();
       return ok({ school: (await ownerList()).find((x) => x.id === id) });
+    }
+    if (p === "/api/owner/school/setup" && method === "POST") {
+      const id = String(body.id || "");
+      if (!reg.schools[id]) return err(404, "No such school.");
+      try {
+        return ok({ id, link: await cloudApi.newSetupLink(id) });
+      } catch (e) {
+        return err(400, e.message);
+      }
     }
     if (p === "/api/owner/school/key" && method === "POST") {
       const id = String(body.id || "");
@@ -276,9 +320,15 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       ownerSessions.clear();
       return u;
     },
-    /** Adds a school: → { id, key } (the key is shown once; only its hash is kept). */
-    addSchool(name, slug) {
+    /**
+     * Adds a school. hosting "school" (its own computer) → { id, key, home } (the key is shown once;
+     * only its hash is kept). hosting "online" (MagicTouch hosts it; needs a short name and the
+     * domain) → { id, home, link, hosting }: link is the one-time setup link for the school admin.
+     */
+    addSchool(name, slug, hosting = "school") {
       if (slug) checkSlug(slug);
+      if (hosting === "online" && !slug) throw new Error("Give the school a short name: it becomes its web address.");
+      if (hosting === "online" && !domain) throw new Error("Online schools need the cloud's domain (MT_CLOUD_DOMAIN).");
       const id = crypto.randomBytes(8).toString("hex");
       const key = crypto.randomBytes(24).toString("base64url");
       reg.schools[id] = {
@@ -286,9 +336,70 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
         keyHash: sha256(key),
         created: new Date(now()).toISOString(),
         ...(slug ? { slug } : {}),
+        ...(hosting === "online" ? { hosting } : {}),
       };
       writeReg();
+      if (hosting === "online") {
+        const link = makeSetup(id);
+        return { id, home: homeOf(id), link, hosting };
+      }
       return { id, key, home: homeOf(id) };
+    },
+    /** A new one-time setup link for an online school whose admin login is not made yet. */
+    async newSetupLink(id) {
+      const s = reg.schools[id];
+      if (!s) throw new Error("No such school.");
+      if (hostingOf(id) !== "online") throw new Error("Setup links are for schools MagicTouch hosts online.");
+      if (!homeOf(id)) throw new Error("Give the school a short name first.");
+      if ((await hostedStore(id).countUsers()) > 0)
+        throw new Error("This school's admin login is made already. The admin adds the other logins in School view.");
+      return makeSetup(id);
+    },
+    /** An online school MagicTouch hosts: what its full school server needs, or null. */
+    hosted(id) {
+      const s = reg.schools[id];
+      if (!s || s.off || hostingOf(id) !== "online") return null;
+      return {
+        store: hostedStore(id),
+        // the licence comes from the owner console: name, valid until, languages turned on
+        licence: () => {
+          const x = reg.schools[id] || {};
+          return {
+            school: x.name || "School",
+            levels: "all",
+            ...(x.validUntil ? { validUntil: x.validUntil } : {}),
+            languages: x.languages || [],
+            ...(x.plan ? { plan: x.plan } : {}),
+          };
+        },
+        activation: {
+          pending: () => !!(reg.schools[id] && reg.schools[id].setupHash),
+          check: (code) => {
+            const h = reg.schools[id] && reg.schools[id].setupHash;
+            if (!h || !/^[A-Za-z0-9_-]{20,80}$/.test(code)) return false;
+            return crypto.timingSafeEqual(Buffer.from(sha256(code), "hex"), Buffer.from(h, "hex"));
+          },
+          used: () => {
+            const x = reg.schools[id];
+            if (!x) return;
+            delete x.setupHash;
+            x.activated = new Date(now()).toISOString();
+            writeReg();
+          },
+        },
+      };
+    },
+    hostingOf,
+    /** online: MagicTouch hosts the school here; school: it runs on the school's own computer. */
+    setHosting(id, hosting) {
+      const s = reg.schools[id];
+      if (!s) throw new Error("No such school.");
+      if (!HOSTINGS.includes(hosting)) throw new Error("Choose online or the school's own computer.");
+      if (hosting === "online" && !homeOf(id)) throw new Error("An online school needs a short name first.");
+      if (hosting === "online") s.hosting = "online";
+      else delete s.hosting;
+      writeReg();
+      return homeOf(id);
     },
     /** Gives a school its short name (ms → ms.<domain>); "" takes it away. */
     setSlug(id, slug) {
@@ -312,6 +423,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
         slug: s.slug || null,
         home: homeOf(id),
         lastSync: s.lastSync || null,
+        hosting: hostingOf(id),
       })),
     async handle({ method, path: p, headers = {}, body = {}, query = {}, ip = "?" }) {
       try {

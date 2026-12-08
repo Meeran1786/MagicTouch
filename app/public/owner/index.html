@@ -54,12 +54,39 @@
         <form id="owAddForm" class="ow-row">
           <label class="ow-grow">School name <input id="owAddName" required maxlength="80" /></label>
           <label
-            >Short name (optional) <input id="owAddSlug" maxlength="30" pattern="[a-z0-9-]*" placeholder="e.g. ms"
+            >Short name (its web address)
+            <input id="owAddSlug" maxlength="30" pattern="[a-z0-9-]*" placeholder="e.g. ms"
           /></label>
+          <label
+            >Runs
+            <select id="owAddHosting">
+              <option value="online" selected>Online, hosted by MagicTouch</option>
+              <option value="school">On the school's own computer (offline)</option>
+            </select></label
+          >
           <button class="ow-btn ow-primary" type="submit">Add</button>
           <button class="ow-btn" type="button" id="owAddCancel">Cancel</button>
         </form>
         <p id="owAddMsg" class="ow-msg" role="alert"></p>
+      </section>
+
+      <section id="owLink" class="ow-card ow-key" hidden>
+        <h2>Send this to the school</h2>
+        <p>
+          The school's address is its home on MagicTouch for every role. The setup link works <b>once</b>: the school
+          admin opens it, makes the admin login and is taken to the School view. Make a new link from the school's row
+          if it is lost.
+        </p>
+        <dl>
+          <dt>School address</dt>
+          <dd><code id="owLinkHome"></code></dd>
+          <dt>Setup link</dt>
+          <dd><code id="owLinkVal"></code></dd>
+        </dl>
+        <div class="ow-row">
+          <button class="ow-btn" type="button" id="owLinkCopy">Copy the message</button>
+          <button class="ow-btn ow-primary" type="button" id="owLinkDone">Done, I sent it</button>
+        </div>
       </section>
 
       <section id="owKey" class="ow-card ow-key" hidden>

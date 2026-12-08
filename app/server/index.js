@@ -100,10 +100,13 @@ export function createServer({
   sync = null,
   ai = null,
   about = null,
+  activation = null, // a school MagicTouch hosts online: its setup link (server/cloud.js)
+  behindProxy = false, // the client's address comes from X-Forwarded-For (the cloud's reverse proxy)
 } = {}) {
   const api = createApi({
     ai,
     about,
+    activation,
     store,
     allowSignup: signup,
     licence,
@@ -183,7 +186,13 @@ export function createServer({
         query: Object.fromEntries(url.searchParams),
         headers: req.headers,
         body,
-        ip: req.socket.remoteAddress || "?",
+        ip:
+          (behindProxy &&
+            String(req.headers["x-forwarded-for"] || "")
+              .split(",")[0]
+              .trim()) ||
+          req.socket.remoteAddress ||
+          "?",
       });
       return send(
         res,
