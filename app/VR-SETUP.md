@@ -8,9 +8,9 @@ browser through WebXR, so there is no app to install and no store approval.
 1. Put the headset on the same Wi-Fi as the MagicTouch server (or use the online school address).
 2. Open the **Browser** on the headset and go to the **https** address:
    - school server: `https://<server-ip>:8443/vr/` (the server prints this address when it starts;
-     the first time, choose *Advanced → Proceed*, because the school server uses its own certificate);
+     the first time, choose _Advanced → Proceed_, because the school server uses its own certificate);
    - online: `https://<your school address>/vr/`.
-   VR needs https. The plain http address shows the previews but cannot start VR.
+     VR needs https. The plain http address shows the previews but cannot start VR.
 3. Pick a scene, then press **View in VR** and allow VR when the headset asks.
 
 ## In VR
