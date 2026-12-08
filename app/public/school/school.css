@@ -9,6 +9,13 @@ body.sv {
 body.sv .view {
   position: static;
 }
+/* the sign-in card sits in the middle of the page, on the soft plum ground */
+body.sv #svAuth {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  background: linear-gradient(180deg, #fff 0, var(--surface) 100%);
+}
 .sv a {
   color: var(--plum);
 }
