@@ -7,18 +7,14 @@
     <title>Classes and students · MagicTeacher · MagicTouch</title>
     <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
     <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="/shared/app-bar.css" />
     <link rel="stylesheet" href="teacher.css" />
     <link rel="stylesheet" href="paper.css" />
     <link rel="stylesheet" href="classes.css" />
   </head>
   <body class="tc pp cl">
-    <header class="tc-bar">
-      <a class="brand" href="/teacher/">MagicTeacher</a>
-      <span class="tc-title">Classes and students</span>
-      <span class="tc-wall" id="clWall"></span>
-      <span class="sp"></span>
-      <a class="link-btn" href="/teacher/">Lesson plans</a>
-      <a class="link-btn" href="/teacher/paper.html">Question papers</a>
+    <header class="mt-appbar" data-app="teacher" data-active="classes">
+      <span data-slot="who" id="clWall"></span>
     </header>
 
     <main class="pp-main" id="clMain">
@@ -217,5 +213,6 @@
     <div id="clPrint" class="cl-print" aria-hidden="true"></div>
 
     <script type="module" src="classes.js"></script>
+    <script type="module" src="/shared/app-bar.js"></script>
   </body>
 </html>

@@ -7,6 +7,7 @@
     <title>MagicTeacher · MagicTouch</title>
     <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
     <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="/shared/app-bar.css" />
     <link rel="stylesheet" href="/shared/studio/card-art.css" />
     <link rel="stylesheet" href="teacher.css" />
   </head>
@@ -65,24 +66,16 @@
         </form>
         <p id="tcError" class="auth-error" role="alert"></p>
         <p class="auth-foot">
-          No login yet? Set up the school's first login on the <a href="/">classroom wall page</a>, then come back here.
+          No login yet? Set up the school's first login on the <a href="/wall/">classroom wall page</a>, then come back
+          here.
         </p>
       </main>
     </div>
 
     <div id="tcMain" class="hidden">
-      <header class="tc-bar">
-        <a class="brand" href="/" aria-label="MagicTouch wall"
-          ><svg aria-hidden="true"><use href="#i-mark" /></svg>MagicTouch</a
-        >
-        <span class="tc-title">MagicTeacher</span>
-        <span class="tc-wall" id="tcWall"></span>
-        <span class="sp"></span>
-        <a class="link-btn" href="/teacher/week.html">My week</a>
-        <a class="link-btn" href="/teacher/paper.html">Question papers</a>
-        <a class="link-btn" href="/teacher/questions.html">Our own questions</a>
-        <a class="link-btn" href="/teacher/classes.html">Classes and students</a>
-        <button type="button" class="link-btn" id="tcLogout">Sign out</button>
+      <header class="mt-appbar" data-app="teacher" data-active="plans">
+        <span data-slot="who" id="tcWall"></span>
+        <button type="button" data-slot="out" id="tcLogout">Sign out</button>
       </header>
 
       <main class="tc-body">
@@ -100,5 +93,6 @@
     </div>
 
     <script type="module" src="teacher.js"></script>
+    <script type="module" src="/shared/app-bar.js"></script>
   </body>
 </html>

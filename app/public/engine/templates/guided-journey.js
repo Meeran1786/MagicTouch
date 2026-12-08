@@ -116,7 +116,9 @@ export default function guidedJourney(area, d, ctx) {
     if (!t || typeof t !== "object") return "";
     // in Hindi or Telugu the title itself is shown in that language, so the line under it is English
     if (lang !== "en") return t.en || "";
+    const on = MagicAudio.languages(); // only the languages the school has turned on
     return ["hi", "te", "ur"]
+      .filter((k) => on.includes(k + "-IN"))
       .map((k) => t[k])
       .filter(Boolean)
       .join("  ·  ");

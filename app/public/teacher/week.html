@@ -7,6 +7,7 @@
     <title>My week · MagicTeacher</title>
     <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
     <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="/shared/app-bar.css" />
     <link rel="stylesheet" href="teacher.css" />
     <link rel="stylesheet" href="week.css" />
   </head>
@@ -22,17 +23,8 @@
         <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></symbol>
       </defs>
     </svg>
-    <header class="tc-bar">
-      <a class="brand" href="/" aria-label="MagicTouch wall"
-        ><svg aria-hidden="true"><use href="#i-mark" /></svg>MagicTouch</a
-      >
-      <span class="tc-title">My week</span>
-      <span class="tc-wall" id="wkWall"></span>
-      <span class="sp"></span>
-      <a class="link-btn" href="/teacher/">Lesson plans</a>
-      <a class="link-btn" href="/teacher/paper.html">Question papers</a>
-      <a class="link-btn" href="/teacher/questions.html">Our own questions</a>
-      <a class="link-btn" href="/teacher/classes.html">Classes and students</a>
+    <header class="mt-appbar" data-app="teacher" data-active="week">
+      <span data-slot="who" id="wkWall"></span>
     </header>
 
     <main class="tc-body wk-body">
@@ -69,5 +61,6 @@
     </main>
 
     <script type="module" src="week.js"></script>
+    <script type="module" src="/shared/app-bar.js"></script>
   </body>
 </html>

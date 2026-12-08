@@ -6,15 +6,14 @@
     <meta name="theme-color" content="#631654" />
     <title>MagicTutor · MagicTouch</title>
     <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/shared/app-bar.css" />
     <link rel="stylesheet" href="tutor.css" />
   </head>
   <body>
-    <header class="tu-bar">
-      <img id="brandLogo" class="bar-logo" alt="" hidden /><span class="tu-brand"
-        >MagicTutor <small id="brandName" data-no-translate hidden></small
-      ></span>
-      <span class="tu-who" id="tuWho"></span>
-      <button type="button" class="tu-link hidden" id="tuOut">Sign out</button>
+    <header class="mt-appbar" data-app="tutor">
+      <span data-slot="who" id="tuWho"></span>
+      <button type="button" data-slot="out" class="hidden" id="tuOut">Sign out</button>
+      <span data-slot="keep"><img id="brandLogo" alt="" hidden /><small id="brandName" hidden></small></span>
     </header>
 
     <main class="tu-main">
@@ -112,5 +111,6 @@
     </footer>
 
     <script type="module" src="tutor.js"></script>
+    <script type="module" src="/shared/app-bar.js"></script>
   </body>
 </html>

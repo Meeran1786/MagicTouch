@@ -367,9 +367,11 @@ async function main() {
     process.exit(1);
   });
   server.listen(port, host, () => {
-    console.log(`MagicTouch wall is running.\n  On this PC:   http://localhost:${port}/`);
+    console.log(
+      `MagicTouch is running.\n  School home:  http://localhost:${port}/\n  Wall:         http://localhost:${port}/wall/`,
+    );
     if (host === "0.0.0.0")
-      lanAddresses().forEach((a) => console.log(`  Phone remote: http://${a}:${port}/  (same Wi-Fi)`));
+      lanAddresses().forEach((a) => console.log(`  Phone remote: http://${a}:${port}/wall/  (same Wi-Fi)`));
     console.log(`  Logins kept in: ${dataDir}\n  Press Ctrl+C to stop.`);
   });
   // the same app on https, for phone pages that use the camera (MagicBook AR)

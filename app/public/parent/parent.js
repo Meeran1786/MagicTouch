@@ -46,9 +46,12 @@ const saveKids = () => localStorage.setItem(KIDS, JSON.stringify(kids.slice(0, P
 MagicAudio.setTranslations(PARENT_TEXT);
 const lang = () => MagicAudio.voiceLang();
 function drawLangs() {
-  document
-    .querySelectorAll("#paLangs button")
-    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang())));
+  const on = MagicAudio.languages(); // only the languages the school has turned on
+  document.querySelectorAll("#paLangs button").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang()));
+    b.style.display = on.includes(b.dataset.lang) ? "" : "none";
+  });
+  $("paLangs").style.display = on.length < 2 ? "none" : "";
   document.documentElement.lang = lang().slice(0, 2);
 }
 $("paLangs").addEventListener("click", (e) => {
@@ -56,6 +59,7 @@ $("paLangs").addEventListener("click", (e) => {
   if (!b) return;
   MagicAudio.setVoiceLang(b.dataset.lang);
 });
+MagicAudio.onLanguages(drawLangs);
 MagicAudio.onVoiceLang(() => {
   drawLangs();
   if (data) drawChild(); // dates are written in the chosen language

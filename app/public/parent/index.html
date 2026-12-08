@@ -7,19 +7,18 @@
     <meta name="robots" content="noindex" />
     <title>MagicTouch for parents</title>
     <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/shared/app-bar.css" />
     <link rel="stylesheet" href="parent.css" />
   </head>
   <body>
-    <header class="pa-bar">
-      <img id="brandLogo" class="bar-logo" alt="" hidden /><span class="pa-brand"
-        >MagicTouch <small>for parents</small> <small id="brandName" class="pa-school" data-no-translate hidden></small
-      ></span>
-      <nav class="pa-langs st-langs" id="paLangs" aria-label="Language">
+    <header class="mt-appbar" data-app="parent">
+      <nav data-slot="extra" class="pa-langs st-langs" id="paLangs" aria-label="Language">
         <button type="button" data-lang="en-IN">English</button>
         <button type="button" data-lang="hi-IN" lang="hi">हिंदी</button>
         <button type="button" data-lang="te-IN" lang="te">తెలుగు</button>
         <button type="button" data-lang="ur-IN" lang="ur">اردو</button>
       </nav>
+      <span data-slot="keep"><img id="brandLogo" alt="" hidden /><small id="brandName" hidden></small></span>
     </header>
 
     <main class="pa-main">
@@ -162,5 +161,6 @@
     </main>
     <footer class="pa-copy" data-no-translate>MagicTouch © Maqsusi EduTech</footer>
     <script type="module" src="parent.js"></script>
+    <script type="module" src="/shared/app-bar.js"></script>
   </body>
 </html>

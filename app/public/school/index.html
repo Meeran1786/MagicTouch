@@ -7,6 +7,7 @@
     <title>MagicTouch · School view</title>
     <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
     <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="/shared/app-bar.css" />
     <link rel="stylesheet" href="/shared/studio/card-art.css" />
     <link rel="stylesheet" href="school.css" />
   </head>
@@ -68,28 +69,24 @@
           <button type="submit" class="btn btn-primary" id="svSubmit">Sign in</button>
         </form>
         <p id="svError" class="auth-error" role="alert"></p>
-        <p class="auth-foot"><a href="/">Open the classroom wall</a> · Usage is counted per wall, never per child.</p>
+        <p class="auth-foot">
+          <a href="/wall/">Open the classroom wall</a> · Usage is counted per wall, never per child.
+        </p>
       </main>
     </div>
 
     <!-- school view -->
     <div id="svMain" class="hidden">
-      <header class="sv-bar">
-        <a class="brand" href="/" aria-label="MagicTouch wall"
-          ><svg aria-hidden="true"><use href="#i-mark" /></svg>MagicTouch</a
-        >
-        <span class="sv-title">School view</span>
-        <span class="sv-school" id="svSchool"></span>
-        <span class="sp"></span>
-        <nav class="sv-tabs" role="tablist">
+      <header class="mt-appbar" data-app="admin" data-active="school">
+        <span data-slot="who" id="svSchool"></span>
+        <button type="button" data-slot="out" id="svLogout">Sign out</button>
+        <nav class="sv-tabs" role="tablist" data-slot="tabs">
           <button type="button" role="tab" data-tab="usage" aria-selected="true">Usage</button>
           <button type="button" role="tab" data-tab="teaching" aria-selected="false">Teaching</button>
           <button type="button" role="tab" data-tab="logins" aria-selected="false">Logins</button>
           <button type="button" role="tab" data-tab="teams" aria-selected="false">Teams and looks</button>
           <button type="button" role="tab" data-tab="online" aria-selected="false">Online</button>
         </nav>
-        <a class="link-btn" href="/teacher/classes.html">Classes and students</a>
-        <button type="button" class="link-btn" id="svLogout">Sign out</button>
       </header>
 
       <main class="sv-body" id="tabUsage">
@@ -274,6 +271,27 @@
           </div>
           <p id="lookMsg" class="sv-msg" role="status"></p>
         </section>
+        <section class="panel">
+          <h2>Languages</h2>
+          <p class="sv-help">
+            Every wall, MagicTeacher page, MagicTutor and the parent page are in English. A second language is turned on
+            by MagicTouch on request: ask us, and a language switch appears on every page, changing the words on screen
+            and the voice together.
+          </p>
+          <div class="sv-langs" id="langsOn" role="group" aria-label="Languages turned on">
+            <label class="sv-lang"><input type="checkbox" checked disabled /> English <small>always on</small></label>
+            <label class="sv-lang"
+              ><input type="checkbox" data-lang="hi-IN" disabled /> <span lang="hi">हिंदी</span> Hindi</label
+            >
+            <label class="sv-lang"
+              ><input type="checkbox" data-lang="te-IN" disabled /> <span lang="te">తెలుగు</span> Telugu</label
+            >
+            <label class="sv-lang"
+              ><input type="checkbox" data-lang="ur-IN" disabled /> <span lang="ur">اردو</span> Urdu</label
+            >
+          </div>
+          <p id="langMsg" class="sv-msg" role="status"></p>
+        </section>
       </main>
 
       <main class="sv-body hidden" id="tabOnline">
@@ -312,5 +330,6 @@
     <div id="tip" class="tip hidden" role="tooltip"></div>
 
     <script type="module" src="school.js"></script>
+    <script type="module" src="/shared/app-bar.js"></script>
   </body>
 </html>

@@ -49,7 +49,7 @@ if (-not (Test-MtHealth $port)) {
 if ($ServerOnly) { exit 0 }
 
 $browser = Find-MtBrowser $settings.browser
-$url = "http://localhost:$port/"
+$url = "http://localhost:$port/wall/"
 if ($Page -eq 'setup-check') { $url += 'setup-check/' }
 elseif ($Page -eq 'school') { $url += 'school/' }
 elseif ($Page -eq 'guide') { $url += 'setup-guide/' }

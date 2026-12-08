@@ -6,6 +6,7 @@ import { parseLessonRef } from "/shared/curriculum-schema.js";
 import { buildWorksheet, buildExitTicket } from "/shared/worksheet.js";
 import { loadBankWithOwn } from "/shared/own-questions.js";
 import { WS_LANGS, wsText } from "/shared/worksheet-text.js";
+import { MagicAudio } from "/shared/audio-engine.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -59,7 +60,10 @@ async function main() {
   bank = await loadBankWithOwn(pack, `${ref.board}.${ref.pack}`, localStorage.getItem("wallAuthToken"));
   st.seed = (Date.now() % 100000) + 1;
   $("wsSchool").value = st.school;
+  const langsOn = MagicAudio.languages(); // only the languages the school has turned on
+  if (!langsOn.includes(st.lang)) st.lang = "en-IN";
   $("wsLang").innerHTML = Object.entries(WS_LANGS)
+    .filter(([k]) => langsOn.includes(k))
     .map(
       ([k, v]) =>
         `<option value="${k}"${k === st.lang ? " selected" : ""}>${k === "en-IN" ? esc(v) : "English + " + esc(v)}</option>`,

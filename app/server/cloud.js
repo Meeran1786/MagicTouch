@@ -7,11 +7,16 @@
 //   POST /api/cloud/sync                    the school server ("Authorization: School <id>:<key>")
 //
 // Wall logins, the School view, papers and everything else stay on the school server only.
+//
+// The owner console (Maqsusi EduTech) lives here too, on the main address only: /owner/ and
+// /api/owner/… (sign in with the owner login made by `cloud-index.js set-owner`). It lists every
+// school with what its last sync showed, adds schools, gives short names, turns a school off and
+// turns languages on for a school (they reach the school server with its next sync).
 // Each school's copy is a file store of its own (cloud dir/schools/<id>/store.json).
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { createApi } from "./api.js";
+import { createApi, hashPassword, verifyPassword, dayKey } from "./api.js";
 import { createFileStore } from "./store-file.js";
 import { applyItems } from "./sync.js";
 import { SCHOOL_ID_RE, homeItems, snapshotIndex, slugProblem, slugOfHost } from "../public/shared/online.js";
@@ -49,7 +54,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       const api = createApi({
         store,
         allowSignup: "never",
-        licence: () => ({ school: reg.schools[id].name }),
+        licence: () => ({ school: reg.schools[id].name, languages: reg.schools[id].languages || [] }),
         now,
         timeZone,
         log,
@@ -89,7 +94,9 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       fs.renameSync(s.indexFile + ".tmp", s.indexFile);
     } else if (!index.hash || index.hash !== body.hash) return ok({ need: true });
     reg.schools[id].lastSync = new Date(now()).toISOString();
-    return ok({ items, at: reg.schools[id].lastSync, home: homeOf(id) });
+    writeReg();
+    // the languages the owner turned on for this school: the school server adds them to its own
+    return ok({ items, at: reg.schools[id].lastSync, home: homeOf(id), languages: reg.schools[id].languages || [] });
   }
 
   // the school's own address, when it has a short name and the cloud copy has a domain
@@ -103,8 +110,158 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
     if (other && other !== id) throw new Error(`Short name "${slug}" is already used by ${reg.schools[other].name}.`);
   }
 
-  return {
+  // ── the owner console (Maqsusi EduTech) ──
+  const ownerFile = path.join(dir, "owner.json");
+  const readOwner = () => {
+    try {
+      return JSON.parse(fs.readFileSync(ownerFile, "utf8"));
+    } catch {
+      return null;
+    }
+  };
+  const OWNER_SESSION_MS = 12 * 60 * 60 * 1000;
+  const ownerSessions = new Map(); // token hash → expiry
+  const ownerFails = new Map(); // ip → { n, until }
+  const LANGS = ["hi-IN", "te-IN", "ur-IN"];
+  const ownerOk = (headers) => {
+    const m = /^Bearer\s+([A-Za-z0-9_-]+)$/.exec(headers.authorization || "");
+    if (!m) return false;
+    const h = sha256(m[1]);
+    const exp = ownerSessions.get(h);
+    if (!exp || exp < now()) {
+      ownerSessions.delete(h);
+      return false;
+    }
+    return true;
+  };
+  async function schoolFacts(id) {
+    const s = school(id);
+    if (!s) return { students: 0, sections: 0, minutes7: 0, activeDays7: 0 };
+    const roster = await s.store.getRoster();
+    const to = dayKey(now(), timeZone);
+    const from = dayKey(now() - 6 * 24 * 60 * 60 * 1000, timeZone);
+    const use = await s.store.getUsage(from, to);
+    const days = new Set(use.filter((u) => u.seconds > 0).map((u) => u.day));
+    return {
+      students: roster.students.length,
+      sections: roster.sections.length,
+      minutes7: Math.round(use.reduce((a, u) => a + (u.seconds || 0), 0) / 60),
+      activeDays7: days.size,
+    };
+  }
+  async function ownerList() {
+    const out = [];
+    for (const [id, s] of Object.entries(reg.schools)) {
+      out.push({
+        id,
+        name: s.name,
+        slug: s.slug || null,
+        home: homeOf(id),
+        created: s.created || null,
+        lastSync: s.lastSync || null,
+        off: !!s.off,
+        languages: s.languages || [],
+        plan: s.plan || "",
+        validUntil: s.validUntil || "",
+        note: s.note || "",
+        ...(s.off ? { students: 0, sections: 0, minutes7: 0, activeDays7: 0 } : await schoolFacts(id)),
+      });
+    }
+    return out.sort((a, b) => a.name.localeCompare(b.name));
+  }
+  async function ownerHandle({ method, p, headers, body, ip }) {
+    if (p === "/api/owner/login" && method === "POST") {
+      const o = readOwner();
+      if (!o) return err(503, "No owner login yet. On the server run: node server/cloud-index.js set-owner <name>");
+      const f = ownerFails.get(ip);
+      if (f && f.until > now()) return err(429, "Too many wrong tries. Wait 15 minutes.");
+      const good =
+        String(body.username || "").toLowerCase() === o.username &&
+        verifyPassword(String(body.password || ""), o.salt, o.hash);
+      if (!good) {
+        const n = ((f && f.n) || 0) + 1;
+        ownerFails.set(ip, { n, until: n >= 8 ? now() + 15 * 60 * 1000 : 0 });
+        return err(401, "Wrong owner name or password.");
+      }
+      ownerFails.delete(ip);
+      const token = crypto.randomBytes(32).toString("base64url");
+      ownerSessions.set(sha256(token), now() + OWNER_SESSION_MS);
+      return ok({ token, username: o.username });
+    }
+    if (!ownerOk(headers)) return err(401, "Sign in as the owner.");
+    if (p === "/api/owner/logout" && method === "POST") {
+      const m = /^Bearer\s+(\S+)$/.exec(headers.authorization || "");
+      if (m) ownerSessions.delete(sha256(m[1]));
+      return ok({ ok: true });
+    }
+    if (p === "/api/owner/me") return ok({ username: (readOwner() || {}).username || "owner" });
+    if (p === "/api/owner/schools" && method === "GET") return ok({ schools: await ownerList(), domain });
+    if (p === "/api/owner/schools" && method === "POST") {
+      const name = String(body.name || "").trim();
+      if (!name) return err(400, "Give the school's name.");
+      try {
+        const r = cloudApi.addSchool(name, String(body.slug || "").trim() || undefined);
+        return ok(r);
+      } catch (e) {
+        return err(400, e.message);
+      }
+    }
+    if (p === "/api/owner/school" && method === "POST") {
+      const id = String(body.id || "");
+      const s = reg.schools[id];
+      if (!s) return err(404, "No such school.");
+      try {
+        if (body.slug !== undefined) cloudApi.setSlug(id, String(body.slug || "").trim());
+      } catch (e) {
+        return err(400, e.message);
+      }
+      if (body.name !== undefined && String(body.name).trim()) s.name = String(body.name).trim().slice(0, 80);
+      if (body.off !== undefined) {
+        if (body.off) s.off = true;
+        else delete s.off;
+        open.delete(id);
+      }
+      if (body.languages !== undefined) {
+        if (!Array.isArray(body.languages)) return err(400, "Unknown languages.");
+        s.languages = LANGS.filter((l) => body.languages.includes(l));
+      }
+      for (const k of ["plan", "note"])
+        if (body[k] !== undefined) s[k] = String(body[k] || "").slice(0, k === "note" ? 300 : 40);
+      if (body.validUntil !== undefined) {
+        const v = String(body.validUntil || "");
+        if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return err(400, "Give the date as YYYY-MM-DD.");
+        s.validUntil = v;
+      }
+      writeReg();
+      return ok({ school: (await ownerList()).find((x) => x.id === id) });
+    }
+    if (p === "/api/owner/school/key" && method === "POST") {
+      const id = String(body.id || "");
+      if (!reg.schools[id]) return err(404, "No such school.");
+      const key = crypto.randomBytes(24).toString("base64url");
+      reg.schools[id].keyHash = sha256(key);
+      writeReg();
+      return ok({ id, key });
+    }
+    return err(404, "Not found.");
+  }
+
+  const cloudApi = {
     domain: String(domain || "").toLowerCase(),
+    /** Makes (or changes) the owner login of the console. */
+    setOwner(username, password) {
+      const u = String(username || "")
+        .trim()
+        .toLowerCase();
+      if (!/^[a-z0-9._-]{3,32}$/.test(u)) throw new Error("Owner name: 3 to 32 letters, digits, dots or dashes.");
+      if (String(password || "").length < 10) throw new Error("The owner password needs at least 10 characters.");
+      fs.writeFileSync(ownerFile + ".tmp", JSON.stringify({ username: u, ...hashPassword(String(password)) }), {
+        mode: 0o600,
+      });
+      fs.renameSync(ownerFile + ".tmp", ownerFile);
+      ownerSessions.clear();
+      return u;
+    },
     /** Adds a school: → { id, key } (the key is shown once; only its hash is kept). */
     addSchool(name, slug) {
       if (slug) checkSlug(slug);
@@ -153,6 +310,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
           if (!good) return err(401, "Unknown school or wrong school key.");
           return await syncSchool(m[1], body || {});
         }
+        if (p.startsWith("/api/owner/")) return await ownerHandle({ method, p, headers, body, ip });
         const m = /^\/s\/([a-z0-9]+)(\/api\/.*)$/.exec(p);
         if (!m) return err(404, "Not found.");
         const s = school(m[1]);
@@ -168,4 +326,5 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       reg = readReg();
     },
   };
+  return cloudApi;
 }

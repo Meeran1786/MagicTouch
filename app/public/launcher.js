@@ -247,7 +247,7 @@ function startWall() {
   // input device + calibration (shared with every activity through localStorage)
   const inputMode = () => {
     const m = localStorage.getItem("wallInputMode");
-    return m === "hand" || m === "mouse" ? m : "irpen";
+    return m === "hand" || m === "irpen" ? m : "mouse";
   };
   const calKey = () =>
     ({ hand: "wallSharedCalibration", mouse: "wallSharedCalibrationMouse", irpen: "wallSharedCalibrationIR" })[
@@ -486,7 +486,7 @@ function startWall() {
       if (!e.newValue && !calibrating && currentApp !== "menu") startCalibration();
     }
   });
-  // Activities with a "back to hub" link (href="/") would load a launcher inside the frame: show the menu instead.
+  // Activities with a "back to hub" link (href="/") would load the school home or a launcher inside the frame: show the menu instead.
   frame.addEventListener("load", () => {
     let p = "";
     try {
@@ -494,7 +494,7 @@ function startWall() {
     } catch (e) {
       return;
     }
-    if ((p === "/" || p === "/index.html") && !locked) home.click();
+    if ((p === "/" || p === "/index.html" || p === "/wall/" || p === "/wall/index.html") && !locked) home.click();
   });
 
   // ── settings ──

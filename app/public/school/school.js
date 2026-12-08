@@ -6,6 +6,7 @@ import { cardArt } from "/shared/studio/card-art.js";
 import { teachingRows, teachingTotals } from "/shared/teaching-report.js";
 import { MASTERY_LEVELS } from "/shared/curriculum-schema.js";
 import { showBranding } from "/shared/branding.js";
+import { MagicAudio } from "/shared/audio-engine.js";
 // the school's own logo and name on the sign-in page
 showBranding({
   logo: document.getElementById("brandLogo"),
@@ -658,6 +659,7 @@ async function loadTeams() {
     mascots = d.mascots;
     drawTeams();
     drawLook(d.simLook || "real");
+    drawLangs(d);
     brand = { ...(d.branding || {}) };
     drawBrand();
   } catch (e) {
@@ -811,6 +813,19 @@ $("simLook").addEventListener("click", async (e) => {
     $("lookMsg").classList.add("err");
   }
 });
+
+// languages: English always; Hindi, Telugu and Urdu once MagicTouch turns them on for the school
+// (owner console or licence). The school admin sees them here but cannot change them.
+function drawLangs(d) {
+  const on = d.languages || ["en-IN"];
+  $("langsOn")
+    .querySelectorAll("input[data-lang]")
+    .forEach((i) => {
+      i.checked = on.includes(i.dataset.lang);
+      i.disabled = true;
+    });
+  MagicAudio.setLanguages(on);
+}
 
 // ══ boot ══
 async function start() {

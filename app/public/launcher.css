@@ -31,6 +31,21 @@ body {
   color: var(--ink);
   font: 16px/1.4 var(--body);
 }
+/* Pages read on a laptop, tablet or phone (MagicTeacher, School view, setup check) scroll as one
+   normal document; only the projector wall keeps the locked, full-screen page. */
+html:has(> body.tc),
+html:has(> body.sv),
+html:has(> body.sc) {
+  height: auto;
+  overflow-y: auto;
+}
+html:has(> body.tc) > body,
+html:has(> body.sv) > body,
+html:has(> body.sc) > body {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}
 button {
   font: inherit;
   color: inherit;

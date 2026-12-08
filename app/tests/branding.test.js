@@ -39,10 +39,14 @@ test("the school logo: set by a school login, read without one, sent to the clou
     api.handle({ method, path: p, body, headers: token ? { authorization: "Bearer " + token } : {} });
   const su = await call("POST", "/api/auth/signup", { username: "office", password: "secret-pass-1" });
   const token = su.body.token;
-  assert.deepEqual((await call("GET", "/api/branding")).body, { name: "", logo: null });
+  assert.deepEqual((await call("GET", "/api/branding")).body, { name: "", logo: null, languages: ["en-IN"] });
   let r = await call("POST", "/api/school/settings", { branding: { name: "Model School <b>", logo: LOGO } }, token);
   assert.equal(r.status, 200, JSON.stringify(r.body));
-  assert.deepEqual((await call("GET", "/api/branding")).body, { name: "Model School b", logo: LOGO });
+  assert.deepEqual((await call("GET", "/api/branding")).body, {
+    name: "Model School b",
+    logo: LOGO,
+    languages: ["en-IN"],
+  });
   r = await call(
     "POST",
     "/api/school/settings",
@@ -50,6 +54,10 @@ test("the school logo: set by a school login, read without one, sent to the clou
     token,
   );
   assert.equal(r.status, 400, "no SVG (it can carry script)");
+  // languages: English only; the school login cannot turn one on (MagicTouch does, on request)
+  r = await call("POST", "/api/school/settings", { languages: ["te-IN"] }, token);
+  assert.equal(r.status, 403);
+  assert.deepEqual((await call("GET", "/api/branding")).body.languages, ["en-IN"]);
   const snap = await store.exportSnapshot([], "2026-01-01");
   assert.equal(snap.branding.logo, LOGO);
 
@@ -68,6 +76,7 @@ test("the school logo: set by a school login, read without one, sent to the clou
   assert.equal(sync.body.home, home);
   const b = await cloud.handle({ method: "GET", path: `/s/${id}/api/branding` });
   assert.equal(b.body.logo, LOGO);
+  assert.deepEqual(b.body.languages, ["en-IN"], "only the owner turns languages on");
   assert.equal(cloud.schoolOfHost("ms.magictouch.maqsusi.education"), id);
   assert.equal(cloud.schoolOfHost("xx.magictouch.maqsusi.education"), null);
   assert.equal(cloud.setSlug(id, "model-school"), "https://model-school.magictouch.maqsusi.education");

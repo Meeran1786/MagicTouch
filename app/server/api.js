@@ -79,6 +79,16 @@ function createLimiter(max, windowMs, now) {
 export const DEMO_LICENCE = { school: "Demo school", levels: "all", demo: true };
 const COMMANDS = new Set(["calibrate"]);
 const LANGUAGES = ["en-IN", "hi-IN", "te-IN", "ur-IN"];
+// The second languages a page may offer. Only MagicTouch turns them on, when a school asks (Meeran,
+// 8 Dec 2026): in the owner console (they come with the cloud sync: ownerLanguages) or in the
+// school's licence ("languages": [...], or its morning "language"). The school admin only sees them.
+const cleanLanguages = (a) => LANGUAGES.slice(1).filter((l) => Array.isArray(a) && a.includes(l));
+function languagesOn(settings, lic) {
+  const l = lic || {};
+  const s = settings || {};
+  const want = [...(s.ownerLanguages || []), ...(l.languages || []), l.language];
+  return ["en-IN", ...cleanLanguages(want)];
+}
 
 // Team play: default teams every school gets, which the school can rename and give its own mascot.
 // Mascot = one of our gallery pictures (emoji key) or a small picture the school uploads.
@@ -312,10 +322,17 @@ export function createApi({
     },
 
     // The school's logo and name for sign-in pages: no login needed, nothing private in it.
+    // Also which languages MagicTouch turned on for the school, so every page shows only those
+    // (English alone until the owner adds one).
     "GET /api/branding": async () => {
-      const b = ((await store.getSettings()) || {}).branding || {};
+      const st = (await store.getSettings()) || {};
+      const b = st.branding || {};
       const l = typeof licence === "function" ? await licence() : licence;
-      return ok({ name: b.name || (l && !l.demo && l.school) || "", logo: b.logo || null });
+      return ok({
+        name: b.name || (l && !l.demo && l.school) || "",
+        logo: b.logo || null,
+        languages: languagesOn(st, l),
+      });
     },
 
     "GET /api/auth/me": async ({ user }) =>
@@ -514,6 +531,7 @@ export function createApi({
         defaults: DEFAULT_TEAMS,
         simLook: st.simLook || "real",
         branding: st.branding || {},
+        languages: languagesOn(st, typeof licence === "function" ? await licence() : licence),
       });
     },
     "POST /api/school/settings": async ({ user, body }) => {
@@ -540,8 +558,16 @@ export function createApi({
           return err(400, "The logo must be a PNG, JPG or WebP picture under 220 KB, and the name up to 80 letters.");
         st.branding = b;
       }
+      // Hindi, Telugu, Urdu: only MagicTouch turns them on (owner console or licence)
+      if (body.languages !== undefined)
+        return err(403, "Languages are turned on by MagicTouch. Ask us and we will turn one on for your school.");
       await store.setSettings(st);
-      return ok({ teams: st.teams || DEFAULT_TEAMS, simLook: st.simLook || "real", branding: st.branding || {} });
+      return ok({
+        teams: st.teams || DEFAULT_TEAMS,
+        simLook: st.simLook || "real",
+        branding: st.branding || {},
+        languages: languagesOn(st, typeof licence === "function" ? await licence() : licence),
+      });
     },
 
     // ── School view: principal, HODs, floor in-charges ──

@@ -489,7 +489,10 @@ export function createFileStore(file) {
       data.studentWork = structuredClone(snap.studentWork || {});
       data.schedules = structuredClone(snap.schedules || {});
       data.usage = structuredClone(snap.usage || {});
-      data.settings = { ...(data.settings || {}), branding: structuredClone(snap.branding || {}) };
+      data.settings = {
+        ...(data.settings || {}),
+        branding: structuredClone(snap.branding || {}),
+      };
       const ids = new Set(Object.keys(r.students));
       data.studentSessions = data.studentSessions.filter((x) => ids.has(x.studentId));
       data.parentSessions = data.parentSessions.filter((x) => ids.has(x.studentId));
