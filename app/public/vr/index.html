@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MagicTouch VR</title>
+    <!-- MagicTouch VR library: open this page in the Meta Quest 3S / Quest 3 browser (from the
+         school's MagicTouch server, https), pick a scene, then "View in VR". Scenes are data in
+         scenes.json; the VR room, controls and panel are the shared layer /shared/vr.js. -->
+    <script type="importmap">
+      {
+        "imports": { "three": "/vendor/three/build/three.module.min.js", "three/addons/": "/vendor/three/jsm/" }
+      }
+    </script>
+    <link rel="stylesheet" href="/shared/studio/tokens.css" />
+    <link rel="stylesheet" href="/shared/studio-base.css" />
+    <link rel="stylesheet" href="vr.css" />
+  </head>
+  <body>
+    <header class="vr-top">
+      <div class="vr-brand">Magic<b>Touch</b> <span>VR</span></div>
+      <div class="vr-tools" id="tools"></div>
+    </header>
+    <main class="vr-home" id="home">
+      <section class="vr-intro st-card">
+        <h1>Step inside the lesson</h1>
+        <p id="age"></p>
+        <p class="vr-status" id="status"></p>
+      </section>
+      <div id="groups"></div>
+    </main>
+    <main class="vr-view" id="view" hidden>
+      <div class="vr-stage-wrap">
+        <div class="vr-stage" id="stage"></div>
+      </div>
+      <aside class="vr-panel st-panel">
+        <button class="vr-back" id="back" type="button">‹ All scenes</button>
+        <h2 id="title"></h2>
+        <p class="vr-classes" id="classes"></p>
+        <p class="vr-about" id="about"></p>
+        <div class="vr-step" id="step" hidden>
+          <div class="vr-step-label" id="stepLabel"></div>
+          <div class="vr-step-row">
+            <button class="vr-step-b" id="down" type="button" aria-label="Less">−</button>
+            <div class="vr-step-val st-read" id="stepVal"></div>
+            <button class="vr-step-b" id="up" type="button" aria-label="More">+</button>
+          </div>
+        </div>
+        <div class="vr-go" id="go"></div>
+        <p class="vr-help" id="help"></p>
+      </aside>
+    </main>
+    <script type="module" src="vr-page.js"></script>
+  </body>
+</html>

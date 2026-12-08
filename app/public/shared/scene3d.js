@@ -2970,9 +2970,8 @@ function mount(holder, spec, opts) {
     stopLoop = null;
   const tmp = V(0, 0, 0),
     toCam = V(0, 0, 0);
-  function frame(dt) {
-    size();
-    if (!W) return;
+  // the kit's own motion (beat, breath, orbits, beads, slow turn): the stage and VR share it
+  function motion(dt) {
     t += still ? 0 : dt;
     const m = kit.tick(t, inputs, still ? 0 : dt) || { pulse: 0, speed: 1 };
     // a monitor beep as each R wave is written (the global mute silences it)
@@ -2997,6 +2996,12 @@ function mount(holder, spec, opts) {
       b.position.copy(u.f.curve.getPointAt(u.t));
       b.material.opacity = Math.min(1, Math.sin(u.t * Math.PI) * 2.2);
     });
+    return m;
+  }
+  function frame(dt) {
+    size();
+    if (!W) return;
+    const m = motion(dt);
     R.render(S, cam);
     S.updateMatrixWorld();
     // labels follow their anchors; anchors on the far side fade; a pill that would touch one
@@ -3111,10 +3116,65 @@ function mount(holder, spec, opts) {
     g.arc(head, py, 3.6 * pr, 0, 7);
     g.fill();
   }
+  let inVR = false;
   function start() {
-    if (!stopLoop) stopLoop = ME.loop(holder, frame);
+    if (!stopLoop && !inVR) stopLoop = ME.loop(holder, frame);
   }
   start();
+
+  // VR (Meta Quest browser, shared/vr.js): the same object, labels and read-outs, life-size in
+  // front of the student. The button only shows where the browser can start VR, never on the wall.
+  const label3d = labels.map((l) => {
+    const src = (spec.labels || kit.labels).find((x) => (x.name || x.text) === l.el.textContent) || {};
+    return {
+      text: l.el.textContent,
+      color: src.color || "#631654",
+      at: () => {
+        const at = typeof l.at === "function" ? l.at() : l.at;
+        return at ? kit.root.localToWorld(at.clone()) : null;
+      },
+    };
+  });
+  async function enterVR(extra) {
+    if (inVR) return false;
+    const { MagicVR } = await import("/shared/vr.js");
+    inVR = true;
+    if (stopLoop) stopLoop();
+    stopLoop = null;
+    const ok = await MagicVR.enter(R, {
+      scene: S,
+      camera: cam,
+      content: turn,
+      fit: { height: (extra && extra.height) || 0.62 },
+      hide: [floor],
+      tick: (dt) => motion(dt),
+      labels: label3d,
+      panel: {
+        title: (extra && extra.title) || spec.title || "",
+        lines: () =>
+          (extra && extra.lines ? extra.lines(inputs) : []).concat(
+            readEl ? [...readEl.children].map((d) => ({ text: d.textContent, color: d.style.color })) : [],
+          ),
+      },
+      step: extra && extra.step,
+      onEnd() {
+        inVR = false;
+        W = 0; // refit the stage
+        if (shown) start();
+        if (extra && extra.onEnd) extra.onEnd();
+      },
+    });
+    if (!ok) {
+      inVR = false;
+      if (shown) start();
+    }
+    return ok;
+  }
+  if (spec.vr !== false && !opts.noVrButton)
+    import("/shared/vr.js").then(({ MagicVR }) => {
+      const b = MagicVR.button(holder, () => enterVR(), { className: "s3d-vr" });
+      if (ecg) b.classList.add("s3d-vr--ecg");
+    });
 
   return {
     update(values) {
@@ -3148,6 +3208,14 @@ function mount(holder, spec, opts) {
     },
     get shown() {
       return shown;
+    },
+    enterVR,
+    // a kit input set from outside (the VR library steps it with the A/B buttons)
+    set(name, v) {
+      inputs[name] = v;
+    },
+    get inputs() {
+      return inputs;
     },
   };
 }

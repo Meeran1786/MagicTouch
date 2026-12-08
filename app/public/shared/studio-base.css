@@ -2089,3 +2089,42 @@ html.st-low .jr-pick {
   border-radius: 14px;
   pointer-events: none;
 }
+
+/* VR (shared/vr.js): the "View in VR" pill. Only shown in a headset browser that can start
+   WebXR VR (Meta Quest 3S / Quest 3), so the wall never shows it. IR-pen size: ≥ 56 px tall. */
+.st-vr {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 26px 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--mt-plum, #631654), var(--mt-magenta, #cc3054));
+  color: #fff;
+  font:
+    700 22px Carlito,
+    Calibri,
+    "Noto Sans Devanagari",
+    "Noto Sans Telugu",
+    "Noto Nastaliq Urdu",
+    sans-serif;
+  box-shadow: 0 10px 24px rgba(99, 22, 84, 0.28);
+  cursor: pointer;
+  transition: transform 0.2s var(--mt-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+.st-vr:hover {
+  transform: translateY(-2px);
+}
+.st-vr[hidden] {
+  display: none;
+}
+.s3d-vr {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  z-index: 2;
+}
+.s3d-vr--ecg {
+  bottom: 92px;
+}
