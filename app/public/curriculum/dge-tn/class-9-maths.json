@@ -1,0 +1,1257 @@
+{
+  "board": "dge-tn",
+  "level": "class-9",
+  "subject": "maths",
+  "subjectName": "Mathematics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. Chapter names follow the Tamil Nadu (Samacheer Kalvi) Class 9 Mathematics textbook for 2026-27. A few chapters that match other boards' books share their period plans; the rest are written for Tamil Nadu. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "set-language",
+      "title": "Set Language",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Sets",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Write sets in roster and set-builder form.",
+              "Identify finite, infinite, empty and singleton sets.",
+              "Find subsets, union, intersection and complement.",
+              "Use Venn diagrams and n(A union B) = n(A) + n(B) - n(A intersection B)."
+            ],
+            "prerequisites": ["Natural numbers, even and odd numbers."],
+            "keywords": [
+              {
+                "term": "Set",
+                "meaning": "A well-defined collection of objects, called elements."
+              },
+              {
+                "term": "Subset",
+                "meaning": "A is a subset of B if every element of A is in B."
+              },
+              {
+                "term": "Union",
+                "meaning": "A union B: all elements in A or B or both."
+              },
+              {
+                "term": "Intersection",
+                "meaning": "A intersection B: elements common to A and B."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Class lists",
+                "steps": ["Ask who likes cricket and who likes kabaddi; write both lists."],
+                "ask": ["Who is in both lists?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Venn ropes",
+                "steps": [
+                  "Groups place two hoops on the floor labelled Cricket and Kabaddi.",
+                  "Name cards go inside one hoop, the overlap or outside."
+                ],
+                "ask": ["What does the overlap show?"],
+                "materials": ["Two hoops", "Name cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A set is a well-defined collection, written with capital letters and braces: A = {1, 3, 5, 7}. 'a belongs to A' is written a in A.",
+                  "Roster form lists elements; set-builder form gives a rule: B = {x : x is a natural number less than 6}.",
+                  "Types: empty set (no elements), singleton (one element), finite and infinite sets; equal sets have exactly the same elements. Every set is a subset of itself and the empty set is a subset of every set; U is the universal set.",
+                  "A union B contains elements in either set; A intersection B contains common elements; the complement A' contains elements of U not in A. Venn diagrams show these as regions.",
+                  "For finite sets n(A union B) = n(A) + n(B) - n(A intersection B). Example: 25 like tea, 20 like coffee, 10 like both, so 35 like at least one."
+                ],
+                "ask": ["Why do we subtract the common part once?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Survey",
+                "steps": ["Pairs survey 10 classmates on two fruits and draw a Venn diagram."],
+                "ask": ["How many like neither?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the set of vowels of English in roster form."
+                ]
+              }
+            ],
+            "recap": "A set is a well-defined collection. We write it in roster or set-builder form. Sets can be empty, singleton, finite or infinite. Union, intersection and complement are shown in Venn diagrams, and n(A union B) = n(A) + n(B) - n(A intersection B).",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The set of even natural numbers less than 10 is",
+                  "options": ["{2, 4, 6, 8}", "{0, 2, 4, 6, 8, 10}", "{1, 3, 5, 7, 9}", "{2, 4, 6, 8, 10}"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A set with no elements is called",
+                  "options": ["singleton", "empty set", "universal set", "infinite set"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If A = {1, 2, 3} and B = {2, 3, 4}, A intersection B is",
+                  "options": ["{2, 3}", "{1, 2, 3, 4}", "{1, 4}", "{ }"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If n(A) = 15, n(B) = 12 and n(A intersection B) = 5, n(A union B) is",
+                  "options": ["27", "22", "32", "17"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The number of subsets of {a, b, c} is",
+                  "options": ["3", "6", "8", "9"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write {x : x is a prime less than 12} in roster form.",
+                  "answer": "{2, 3, 5, 7, 11}."
+                },
+                {
+                  "q": "What is a singleton set? Give an example.",
+                  "answer": "A set with exactly one element, e.g. {0}."
+                },
+                {
+                  "q": "If U = {1, 2, 3, 4, 5} and A = {1, 3}, find A'.",
+                  "answer": "{2, 4, 5}."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "real-numbers",
+      "title": "Real Numbers",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Real Numbers",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Classify numbers as rational or irrational.",
+              "Write decimal expansions and convert recurring decimals to fractions.",
+              "Simplify surds and rationalise denominators.",
+              "Use properties and absolute value of real numbers."
+            ],
+            "prerequisites": ["Fractions and decimals, square roots."],
+            "keywords": [
+              {
+                "term": "Rational number",
+                "meaning": "A number of the form p/q where p, q are integers and q is not 0."
+              },
+              {
+                "term": "Irrational number",
+                "meaning": "A number whose decimal expansion is non-terminating and non-recurring, like root 2."
+              },
+              {
+                "term": "Surd",
+                "meaning": "An irrational root such as root 3 or cube root of 5."
+              },
+              {
+                "term": "Rationalising",
+                "meaning": "Removing a surd from the denominator by multiplying with a suitable factor."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Square of side 1",
+                "steps": ["Draw a square of side 1 cm and its diagonal."],
+                "ask": ["Can the diagonal's length be written as a fraction?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Number line spiral",
+                "steps": [
+                  "Pairs build the square-root spiral: root 2, root 3, root 4 using right triangles of side 1.",
+                  "They mark root 2 on a number line with a compass."
+                ],
+                "ask": ["Is root 4 rational?"],
+                "materials": ["Compass", "Ruler"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Natural, whole, integers and rational numbers together with irrational numbers form real numbers. Every real number is a point on the number line.",
+                  "A rational number has a terminating or non-terminating recurring decimal: 3/8 = 0.375, 1/3 = 0.333... Example: 0.272727... = 27/99 = 3/11.",
+                  "Irrational numbers like root 2, root 3 and pi have non-terminating, non-recurring decimals. The sum of a rational and an irrational is irrational.",
+                  "Surds: root a times root b = root (ab); simplify root 50 = 5 root 2. Like surds can be added: 2 root 3 + 5 root 3 = 7 root 3. To rationalise 1/(root 5 + root 2), multiply by (root 5 - root 2) to get (root 5 - root 2)/3.",
+                  "Absolute value: abs(x) = x if x is at least 0, and -x if x is negative. So abs(-7) = 7."
+                ],
+                "ask": ["Is 0.101001000100001... rational?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Sort it",
+                "steps": [
+                  "Pairs sort cards: 22/7, pi, root 16, 0.6 recurring, root 7, -3 into rational and irrational."
+                ],
+                "ask": ["Which card caused debate?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Is root 9 rational or irrational?"
+                ]
+              }
+            ],
+            "recap": "Real numbers include rational and irrational numbers. Rational decimals terminate or recur; irrational ones neither. Surds are simplified and denominators rationalised using conjugates. abs(x) is the distance of x from 0.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which is irrational?",
+                  "options": ["root 25", "0.5", "root 3", "22/7"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "The absolute value of -12 is",
+                  "options": ["-12", "12", "0", "1/12"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "0.444... as a fraction is",
+                  "options": ["4/10", "4/9", "44/100", "2/5"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "root 50 simplified is",
+                  "options": ["5 root 2", "2 root 5", "25 root 2", "10 root 5"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The rationalising factor of root 7 + root 3 is",
+                  "options": ["root 7 + root 3", "root 7 - root 3", "root 21", "7 - 3"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write 5/8 as a decimal.",
+                  "answer": "0.625, a terminating decimal."
+                },
+                {
+                  "q": "Simplify 3 root 2 + 5 root 2.",
+                  "answer": "8 root 2."
+                },
+                {
+                  "q": "Rationalise 1/root 3.",
+                  "answer": "root 3/3."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "algebra",
+      "title": "Algebra",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Algebra",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Classify polynomials and find their zeros.",
+              "Use the remainder and factor theorems and synthetic division.",
+              "Expand and factorise using algebraic identities.",
+              "Solve pairs of linear equations in two variables."
+            ],
+            "prerequisites": ["Algebraic expressions; simple equations."],
+            "keywords": [
+              {
+                "term": "Polynomial",
+                "meaning": "An expression with whole-number powers of a variable, such as 2x cubed - x + 5."
+              },
+              {
+                "term": "Zero of a polynomial",
+                "meaning": "A value of x that makes the polynomial equal to 0."
+              },
+              {
+                "term": "Factor theorem",
+                "meaning": "x - a is a factor of p(x) exactly when p(a) = 0."
+              },
+              {
+                "term": "Simultaneous equations",
+                "meaning": "Two equations that share the same unknowns and are solved together."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Two pens and a notebook",
+                "steps": ["Two pens and one notebook cost 50 rupees; one pen and two notebooks cost 55 rupees."],
+                "ask": ["Can we find each price?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Divide without long division",
+                "steps": [
+                  "Groups divide x cubed - 6x squared + 11x - 6 by x - 1 using synthetic division.",
+                  "They check the remainder by finding p(1)."
+                ],
+                "ask": ["Why do the two answers match?"],
+                "materials": ["Worksheets", "Chalk"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A polynomial's degree is its highest power: linear (1), quadratic (2), cubic (3). Zeros are values where p(x) = 0; a linear polynomial ax + b has zero -b/a.",
+                  "Remainder theorem: dividing p(x) by x - a leaves remainder p(a). Factor theorem: x - a is a factor exactly when p(a) = 0. Synthetic division is a quick way to divide by x - a.",
+                  "Identities: (x + y + z) squared = x squared + y squared + z squared + 2xy + 2yz + 2zx; (x + y) cubed = x cubed + y cubed + 3xy(x + y); x cubed + y cubed + z cubed - 3xyz = (x + y + z)(x squared + y squared + z squared - xy - yz - zx).",
+                  "Factorise ax squared + bx + c by splitting the middle term: find two numbers with product ac and sum b. Example: x squared + 5x + 6 = (x + 2)(x + 3). Cubics: find one zero by trial, then divide.",
+                  "Pairs of linear equations: solve by graphing (meeting point), substitution, elimination or cross multiplication. Lines that meet once give one solution; parallel lines give none; the same line gives infinitely many."
+                ],
+                "ask": ["Why does p(a) = 0 mean x - a divides p(x) exactly?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Price puzzle",
+                "steps": ["Pairs solve the pens-and-notebook puzzle by elimination and check by substitution."],
+                "ask": ["Which method was quicker?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the remainder when x cubed + 2x - 1 is divided by x - 1."
+                ]
+              }
+            ],
+            "recap": "Polynomials are classified by degree and have zeros. The remainder and factor theorems and synthetic division speed up division and factorising. Identities expand squares and cubes, and pairs of linear equations are solved by graph, substitution, elimination or cross multiplication.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The degree of 4x cubed - x + 7 is",
+                  "options": ["3", "4", "1", "7"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The zero of 2x - 6 is",
+                  "options": ["-3", "3", "6", "2"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The remainder when x squared + 1 is divided by x - 2 is",
+                  "options": ["1", "3", "4", "5"],
+                  "answer": 3
+                },
+                {
+                  "level": "medium",
+                  "q": "x squared + 7x + 12 factorises as",
+                  "options": ["(x + 3)(x + 4)", "(x + 2)(x + 6)", "(x - 3)(x - 4)", "(x + 1)(x + 12)"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "If x + y + z = 0, then x cubed + y cubed + z cubed equals",
+                  "options": ["0", "3xyz", "xyz", "x + y + z"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the factor theorem.",
+                  "answer": "x - a is a factor of p(x) if and only if p(a) = 0."
+                },
+                {
+                  "q": "Expand (a + b) cubed.",
+                  "answer": "a cubed + b cubed + 3ab(a + b)."
+                },
+                {
+                  "q": "Solve x + y = 7, x - y = 1.",
+                  "answer": "x = 4, y = 3."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "geometry",
+      "title": "Geometry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Geometry",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Recall properties of quadrilaterals and parallelograms.",
+              "Apply the mid-point theorem.",
+              "Use chord and angle properties of circles and cyclic quadrilaterals.",
+              "Construct the centroid, orthocentre, circumcentre and incentre of a triangle."
+            ],
+            "prerequisites": ["Lines and angles; congruence of triangles."],
+            "keywords": [
+              {
+                "term": "Parallelogram",
+                "meaning": "A quadrilateral with both pairs of opposite sides parallel."
+              },
+              {
+                "term": "Mid-point theorem",
+                "meaning": "The segment joining mid-points of two sides of a triangle is parallel to the third side and half of it."
+              },
+              {
+                "term": "Cyclic quadrilateral",
+                "meaning": "A quadrilateral whose four vertices lie on a circle; opposite angles add to 180 degrees."
+              },
+              {
+                "term": "Centroid",
+                "meaning": "The point where the three medians of a triangle meet."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Folding a paper triangle",
+                "steps": ["Fold a paper triangle so each vertex meets the opposite side's mid-point."],
+                "ask": ["Where do the fold lines meet?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Circle angles",
+                "steps": [
+                  "Groups draw a circle, a chord and angles at the centre and on the circle on the same arc.",
+                  "They measure and compare."
+                ],
+                "ask": ["What link do you see between the two angles?"],
+                "materials": ["Compass", "Protractor", "Paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Quadrilaterals: trapezium, parallelogram, rectangle, rhombus, square, kite. In a parallelogram opposite sides and opposite angles are equal and diagonals bisect each other; a diagonal splits it into two congruent triangles.",
+                  "Mid-point theorem: the line joining mid-points of two sides is parallel to the third side and half its length. Its converse: a line through one mid-point parallel to another side bisects the third side.",
+                  "Circles: the perpendicular from the centre to a chord bisects it; equal chords are equidistant from the centre and subtend equal angles at the centre. The angle at the centre is twice the angle on the circle on the same arc; the angle in a semicircle is 90 degrees.",
+                  "Cyclic quadrilateral: opposite angles add to 180 degrees, and an exterior angle equals the interior opposite angle.",
+                  "Triangle centres: medians meet at the centroid (divides each median 2 : 1); altitudes at the orthocentre; perpendicular bisectors at the circumcentre (centre of the circle through the vertices); angle bisectors at the incentre (centre of the inscribed circle)."
+                ],
+                "ask": ["Why is the angle in a semicircle always a right angle?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Construct the centres",
+                "steps": [
+                  "Pairs construct the circumcentre and incentre of a triangle with sides 6 cm, 7 cm and 8 cm and draw both circles."
+                ],
+                "ask": ["Which centre lies inside every triangle?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: In a cyclic quadrilateral one angle is 70 degrees. Find the opposite angle."
+                ]
+              }
+            ],
+            "recap": "Parallelograms have equal opposite sides and angles and bisecting diagonals. The mid-point theorem links mid-points to a parallel half-length side. Circle theorems relate chords and angles, and cyclic quadrilaterals have supplementary opposite angles. Four triangle centres come from medians, altitudes, perpendicular bisectors and angle bisectors.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Diagonals of a parallelogram",
+                  "options": ["bisect each other", "are always equal", "are perpendicular", "never meet"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The angle in a semicircle is",
+                  "options": ["45 degrees", "90 degrees", "180 degrees", "60 degrees"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The centroid divides a median in the ratio",
+                  "options": ["1 : 1", "1 : 3", "3 : 1", "2 : 1"],
+                  "answer": 3
+                },
+                {
+                  "level": "medium",
+                  "q": "Perpendicular bisectors of the sides meet at the",
+                  "options": ["circumcentre", "incentre", "centroid", "orthocentre"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "An arc subtends 100 degrees at the centre. The angle on the remaining part of the circle is",
+                  "options": ["100 degrees", "50 degrees", "200 degrees", "80 degrees"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the mid-point theorem.",
+                  "answer": "The segment joining mid-points of two sides is parallel to the third side and half of it."
+                },
+                {
+                  "q": "What is the sum of opposite angles of a cyclic quadrilateral?",
+                  "answer": "180 degrees."
+                },
+                {
+                  "q": "Which lines meet at the incentre?",
+                  "answer": "The angle bisectors."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "coordinate-geometry",
+      "title": "Coordinate Geometry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Coordinate geometry",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the need to locate points with two numbers.",
+              "Describe the Cartesian plane: axes, origin, quadrants.",
+              "Write and plot coordinates of points.",
+              "Identify the quadrant or axis of a point from the signs of its coordinates."
+            ],
+            "prerequisites": ["Number line."],
+            "keywords": [
+              {
+                "term": "Cartesian plane",
+                "meaning": "A plane with two perpendicular number lines (axes) used to locate points."
+              },
+              {
+                "term": "Origin",
+                "meaning": "The point where the x-axis and y-axis meet, (0, 0)."
+              },
+              {
+                "term": "Abscissa",
+                "meaning": "The x-coordinate of a point."
+              },
+              {
+                "term": "Ordinate",
+                "meaning": "The y-coordinate of a point."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Where is my seat?",
+                "steps": ["Ask a student to describe exactly where a friend sits in the class."],
+                "ask": ["Why do you need two numbers?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Classroom grid",
+                "steps": [
+                  "Mark rows and columns on the floor with chalk.",
+                  "Students stand at points like (2, 3) and (−1, 2) called out by the teacher."
+                ],
+                "ask": ["Where would (0, 0) be?"],
+                "materials": ["Chalk", "Number cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "René Descartes developed the idea of locating a point using two perpendicular lines. The horizontal line is the x-axis, the vertical line is the y-axis, and they meet at the origin O.",
+                  "A point is written (x, y): x is its distance from the y-axis (abscissa) and y its distance from the x-axis (ordinate). The order matters: (2, 5) and (5, 2) are different points.",
+                  "The axes divide the plane into four quadrants: I (+, +), II (−, +), III (−, −), IV (+, −), numbered anticlockwise from the top right.",
+                  "Points on the x-axis have y = 0, like (4, 0); points on the y-axis have x = 0, like (0, −3).",
+                  "Plotting: move along the x-axis by x, then parallel to the y-axis by y. Coordinates are used in maps, GPS, graphs and computer screens."
+                ],
+                "ask": ["In which quadrant is (−3, −7)?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Plot a picture",
+                "steps": ["Pairs plot given points and join them to reveal a shape."],
+                "ask": ["What shape did you get?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the quadrant of (4, −2)."
+                ]
+              }
+            ],
+            "recap": "The Cartesian plane has an x-axis and a y-axis meeting at the origin. Every point has coordinates (x, y), and the signs of x and y tell its quadrant. Points on the axes have one coordinate equal to zero.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The coordinates of the origin are",
+                  "options": ["(1, 1)", "(0, 0)", "(0, 1)", "(1, 0)"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The point (−2, 5) lies in quadrant",
+                  "options": ["I", "II", "III", "IV"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A point on the y-axis has",
+                  "options": ["y = 0", "x = 0", "x = y", "x = 1"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The abscissa of (6, −4) is",
+                  "options": ["6", "−4", "2", "10"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "If (a, b) is in quadrant IV, then (−a, −b) is in quadrant",
+                  "options": ["I", "II", "III", "IV"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the ordinate of (3, −7)?",
+                  "answer": "−7."
+                },
+                {
+                  "q": "Where does (0, −5) lie?",
+                  "answer": "On the negative y-axis."
+                },
+                {
+                  "q": "Are (2, 3) and (3, 2) the same point?",
+                  "answer": "No, the order of coordinates matters."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "trigonometry",
+      "title": "Trigonometry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Trigonometry",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define sine, cosine and tangent of an acute angle in a right triangle.",
+              "Find trigonometric ratios from given sides.",
+              "Use the relation sin squared + cos squared = 1 and tan = sin/cos.",
+              "Use values for 0, 30, 45, 60 and 90 degrees."
+            ],
+            "prerequisites": ["Right triangles, Pythagoras theorem, 30-60-90 property."],
+            "keywords": [
+              {
+                "term": "Sine",
+                "meaning": "sin A = opposite side / hypotenuse."
+              },
+              {
+                "term": "Cosine",
+                "meaning": "cos A = adjacent side / hypotenuse."
+              },
+              {
+                "term": "Tangent",
+                "meaning": "tan A = opposite side / adjacent side."
+              },
+              {
+                "term": "Hypotenuse",
+                "meaning": "The side opposite the right angle, the longest side."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Tree shadow",
+                "steps": ["A tree's shadow is as long as the tree."],
+                "ask": ["What is the sun's angle of elevation?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Ratio lab",
+                "steps": [
+                  "Groups draw three right triangles with the same 30 degree angle but different sizes.",
+                  "They measure sides and compute opposite/hypotenuse."
+                ],
+                "ask": ["Did the ratio change with size?"],
+                "materials": ["Protractor", "Ruler"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "In right triangle ABC with angle B = 90 degrees, for angle A: sin A = BC/AC, cos A = AB/AC, tan A = BC/AB. The ratios depend only on the angle, not on the size of the triangle.",
+                  "Relations: tan A = sin A / cos A, and sin squared A + cos squared A = 1. Also sin A = cos (90 - A).",
+                  "Values: sin 30 = 1/2, sin 45 = 1/root 2, sin 60 = root 3/2; cos 30 = root 3/2, cos 45 = 1/root 2, cos 60 = 1/2; tan 30 = 1/root 3, tan 45 = 1, tan 60 = root 3. sin 0 = 0, cos 0 = 1, sin 90 = 1, cos 90 = 0.",
+                  "Example: if sin A = 3/5, take opposite 3 and hypotenuse 5, so adjacent = 4: cos A = 4/5 and tan A = 3/4.",
+                  "Trigonometry helps find heights and distances without climbing, using an angle and one length."
+                ],
+                "ask": ["Why is sin A never more than 1?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Table memory",
+                "steps": [
+                  "Pairs build the value table using the pattern root 0/2, root 1/2, root 2/2, root 3/2, root 4/2 for sine."
+                ],
+                "ask": ["How does cosine relate to this?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: Find tan 45 degrees."]
+              }
+            ],
+            "recap": "sin, cos and tan are ratios of sides in a right triangle and depend only on the angle. sin squared + cos squared = 1 and tan = sin/cos. Standard values for 30, 45 and 60 degrees help solve problems.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "sin 30 degrees equals",
+                  "options": ["1/2", "root 3/2", "1", "0"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "tan A equals",
+                  "options": ["opposite/adjacent", "adjacent/hypotenuse", "opposite/hypotenuse", "hypotenuse/opposite"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If sin A = 3/5, cos A is",
+                  "options": ["4/5", "3/4", "5/4", "5/3"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "cos 60 + sin 30 equals",
+                  "options": ["1", "1/2", "root 3", "0"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "sin squared 25 + cos squared 25 equals",
+                  "options": ["1", "0", "25", "1/2"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write cos A in terms of sides.",
+                  "answer": "Adjacent side / hypotenuse."
+                },
+                {
+                  "q": "Find sin 60 times cos 30.",
+                  "answer": "(root 3/2)(root 3/2) = 3/4."
+                },
+                {
+                  "q": "If tan A = 1, find A.",
+                  "answer": "45 degrees."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "mensuration",
+      "title": "Mensuration",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Mensuration",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the area of a triangle using Heron's formula.",
+              "Find areas of quadrilaterals by splitting into triangles.",
+              "Find the surface area of cuboids and cubes.",
+              "Find the volume of cuboids and cubes."
+            ],
+            "prerequisites": ["Perimeter and area of plane figures."],
+            "keywords": [
+              {
+                "term": "Semi-perimeter",
+                "meaning": "Half the perimeter of a triangle: s = (a + b + c)/2."
+              },
+              {
+                "term": "Heron's formula",
+                "meaning": "Area of a triangle = root(s(s - a)(s - b)(s - c))."
+              },
+              {
+                "term": "Lateral surface area",
+                "meaning": "Area of the side faces only, leaving out the top and bottom."
+              },
+              {
+                "term": "Volume",
+                "meaning": "The space a solid occupies, in cubic units."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Triangular plot",
+                "steps": ["A farmer's triangular field has sides 13 m, 14 m and 15 m, but no height is known."],
+                "ask": ["Can we still find its area?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Box nets",
+                "steps": [
+                  "Groups unfold an empty sweet box into its net.",
+                  "They measure each face and add the areas."
+                ],
+                "ask": ["How does this compare with 2(lb + bh + lh)?"],
+                "materials": ["Empty boxes", "Rulers", "Scissors"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Heron's formula: area = root(s(s - a)(s - b)(s - c)), s = (a + b + c)/2. Example: sides 13, 14, 15 give s = 21 and area = root(21 x 8 x 7 x 6) = 84 square units.",
+                  "A quadrilateral is split by a diagonal into two triangles; add their Heron areas.",
+                  "Cuboid of length l, breadth b, height h: total surface area = 2(lb + bh + lh); lateral surface area = 2h(l + b). Cube of side a: TSA = 6a squared, LSA = 4a squared.",
+                  "Volume of a cuboid = lbh, of a cube = a cubed. 1 litre = 1000 cubic cm and 1 cubic m = 1000 litres.",
+                  "Real uses: painting walls (LSA of a room), wrapping boxes (TSA), tank capacity (volume)."
+                ],
+                "ask": ["Why does painting a room use the lateral surface area plus the ceiling?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Paint the classroom",
+                "steps": [
+                  "Pairs measure the classroom and find the area to paint (walls and ceiling, minus doors and windows)."
+                ],
+                "ask": ["How many litres if 1 litre covers 10 square metres?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the volume of a cube of side 5 cm."
+                ]
+              }
+            ],
+            "recap": "Heron's formula finds triangle areas from three sides, and quadrilaterals split into triangles. Cuboids and cubes have total and lateral surface areas and volumes; litres link volume to capacity.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The volume of a cube of side 3 cm is",
+                  "options": ["27 cubic cm", "9 cubic cm", "18 cubic cm", "54 cubic cm"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The semi-perimeter of a triangle with sides 5, 6, 7 is",
+                  "options": ["18", "9", "6", "36"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "TSA of a cube of side 4 cm is",
+                  "options": ["64 sq cm", "16 sq cm", "48 sq cm", "96 sq cm"],
+                  "answer": 3
+                },
+                {
+                  "level": "medium",
+                  "q": "Area of a triangle with sides 3, 4, 5 is",
+                  "options": ["6", "12", "10", "7.5"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "A tank 2 m x 1.5 m x 1 m holds",
+                  "options": ["300 litres", "3000 litres", "30 litres", "30,000 litres"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write Heron's formula.",
+                  "answer": "Area = root(s(s - a)(s - b)(s - c)), s = half the perimeter."
+                },
+                {
+                  "q": "Write the LSA of a cuboid.",
+                  "answer": "2h(l + b)."
+                },
+                {
+                  "q": "How many litres make 1 cubic metre?",
+                  "answer": "1000."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "statistics",
+      "title": "Statistics",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Statistics",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Collect and organise data in frequency tables.",
+              "Draw bar graphs, histograms and frequency polygons.",
+              "Read and interpret graphs.",
+              "Choose suitable graphs for data."
+            ],
+            "prerequisites": ["Tally marks and bar graphs."],
+            "keywords": [
+              {
+                "term": "Frequency",
+                "meaning": "The number of times a value or class occurs."
+              },
+              {
+                "term": "Class interval",
+                "meaning": "A group of values, such as 10-20, in a grouped frequency table."
+              },
+              {
+                "term": "Histogram",
+                "meaning": "A graph of rectangles touching each other showing grouped data."
+              },
+              {
+                "term": "Frequency polygon",
+                "meaning": "A line graph joining the mid-points of the tops of histogram bars."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Class heights",
+                "steps": ["Ask five students their heights and write them on the board."],
+                "ask": ["How can we show the heights of the whole class clearly?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Data project",
+                "steps": [
+                  "Groups collect data on the number of family members of each classmate.",
+                  "They make a frequency table and bar graph."
+                ],
+                "ask": ["What is the most common family size?"],
+                "materials": ["Graph paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Data can be primary (collected by you) or secondary (from other sources). Raw data are organised into frequency tables; large data are grouped into class intervals of equal width, using the upper limit not included.",
+                  "Bar graphs: bars of equal width with gaps, heights show values; used for categories.",
+                  "Histograms: for continuous grouped data; bars touch; with unequal class widths, heights are adjusted so area shows frequency (adjusted frequency = frequency × minimum width ÷ class width).",
+                  "Frequency polygon: join the mid-points (class marks) of histogram tops, extending to zero at both ends; it can also be drawn without the histogram.",
+                  "Class mark = (lower limit + upper limit)/2. Graphs help compare data at a glance."
+                ],
+                "ask": ["Why do histogram bars touch but bar graph bars do not?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Graph match",
+                "steps": ["Pairs match four data sets to the best graph type."],
+                "ask": ["Why did you choose each graph?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: What is a class mark?"]
+              }
+            ],
+            "recap": "Data are organised into frequency tables, grouped into class intervals for large sets. Bar graphs show categories, histograms show continuous grouped data with touching bars, and frequency polygons join class marks. Graphs make data easy to read and compare.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Data you collect yourself are",
+                  "options": ["secondary", "primary", "grouped", "raw only"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The class mark of 20-30 is",
+                  "options": ["20", "25", "30", "10"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "In a histogram, bars",
+                  "options": ["have gaps", "touch each other", "are circles", "are lines"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A frequency polygon joins",
+                  "options": ["upper limits", "class marks", "lower limits", "frequencies only"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "With unequal class widths, a histogram must use",
+                  "options": ["raw frequency", "adjusted frequency", "class marks only", "cumulative frequency"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is frequency?",
+                  "answer": "How many times a value or class occurs."
+                },
+                {
+                  "q": "Find the class width of 10-20.",
+                  "answer": "10."
+                },
+                {
+                  "q": "Name two kinds of graphs for grouped data.",
+                  "answer": "Histogram and frequency polygon."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "probability",
+      "title": "Probability",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "experimental-probability",
+          "title": "The mathematics of maybe: probability from experiments",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe events as impossible, unlikely, even, likely or certain.",
+              "Find the experimental probability of an event as (number of times it happened) ÷ (number of trials).",
+              "Compare experimental results with theoretical probability for coins and dice.",
+              "Explain why results get closer to the expected value as the number of trials grows."
+            ],
+            "prerequisites": ["Fractions and decimals between 0 and 1.", "Tally marks and frequency tables."],
+            "keywords": [
+              {
+                "term": "Trial",
+                "meaning": "One performance of an experiment, such as one toss of a coin."
+              },
+              {
+                "term": "Outcome",
+                "meaning": "A possible result of a trial."
+              },
+              {
+                "term": "Event",
+                "meaning": "A set of outcomes, such as getting an even number on a die."
+              },
+              {
+                "term": "Probability",
+                "meaning": "A number from 0 to 1 that measures how likely an event is."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Will it rain tomorrow?",
+                "steps": [
+                  "Read out: the weather report says 70 % chance of rain. Ask what that means.",
+                  "Students place cards on a line from 'impossible' to 'certain': the sun rises tomorrow, a coin shows heads, you meet a dinosaur, it rains in July."
+                ],
+                "ask": ["Can we ever be sure about a single coin toss?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Toss and roll",
+                "steps": [
+                  "Each pair tosses a coin 20 times and records heads and tails with tally marks. Then they roll a die 30 times and record each face.",
+                  "The class adds all pairs' results on the board."
+                ],
+                "ask": [
+                  "Did every pair get exactly 10 heads?",
+                  "What happened when we added the whole class's tosses?"
+                ],
+                "materials": ["Coins, dice, tally sheets"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Measuring chance",
+                "steps": [
+                  "Experimental probability P(E) = number of trials in which E happened ÷ total number of trials. If 52 heads come in 100 tosses, P(head) = 0.52.",
+                  "Probability is between 0 (impossible) and 1 (certain). P(E) + P(not E) = 1.",
+                  "For a fair coin the expected value is ½; for a die each face is ⅙. With more trials, experimental results come closer to these values.",
+                  "Real data also gives probabilities: if 45 of 300 bulbs were faulty, P(faulty) = 0.15."
+                ],
+                "ask": ["Why did the class total come closer to ½ than one pair's result?"],
+                "activity": {
+                  "id": "p10-maths-probability"
+                }
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Data problems",
+                "steps": [
+                  "Pairs solve: in 60 days of records it rained on 15 days; find P(rain) and P(no rain).",
+                  "Pairs find P(a six) from the class die data and compare with ⅙."
+                ],
+                "ask": ["Can a probability be 1.2?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: A die is rolled 50 times and shows 4 on 11 rolls. Find the experimental probability of a 4."
+                ]
+              }
+            ],
+            "recap": "Probability measures chance from 0 (impossible) to 1 (certain). Experimental probability is the number of times an event happens divided by the number of trials. P(E) + P(not E) = 1. As trials increase, results settle near the expected values, such as ½ for heads.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The probability of an impossible event is",
+                  "options": ["1", "0", "½", "−1"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A coin is tossed 40 times and shows heads 22 times. The experimental probability of heads is",
+                  "options": ["22/40", "18/40", "1/2", "22/18"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If P(E) = 0.35, then P(not E) is",
+                  "options": ["0.35", "0.65", "1.35", "0.5"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Which cannot be a probability?",
+                  "options": ["0.7", "3/4", "1.3", "0"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "In 200 trials a spinner lands on red 46 times. In about how many of the next 1000 spins would you expect red?",
+                  "options": ["46", "230", "460", "200"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the difference between a trial and an event?",
+                  "answer": "A trial is one performance of an experiment, like one toss; an event is a set of outcomes we are interested in, like getting a head."
+                },
+                {
+                  "q": "Out of 500 eggs, 15 were broken. Find the probability that an egg picked at random is not broken.",
+                  "answer": "P(broken) = 15/500 = 0.03, so P(not broken) = 0.97."
+                },
+                {
+                  "q": "Why do more trials give a better estimate of probability?",
+                  "answer": "Chance effects even out over many trials, so the fraction of successes comes closer to the true probability."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
