@@ -1,0 +1,2255 @@
+{
+  "board": "msbshse",
+  "level": "inter-2",
+  "subject": "chemistry",
+  "subjectName": "Chemistry",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. Chapter names follow the Maharashtra State Board (MSBSHSE) Std XII Chemistry textbook for 2026-27. Chapters that match the CBSE Class 11 or 12 syllabus share those period plans; the rest are written for Maharashtra. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "solid-state",
+      "title": "Solid State",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Solid State",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Distinguish crystalline and amorphous solids.",
+              "Describe unit cells and packing efficiency.",
+              "Calculate density from unit cell data.",
+              "Describe crystal defects and electrical and magnetic properties."
+            ],
+            "prerequisites": ["States of matter; chemical bonding."],
+            "keywords": [
+              {
+                "term": "Unit cell",
+                "meaning": "The smallest repeating unit of a crystal lattice."
+              },
+              {
+                "term": "Coordination number",
+                "meaning": "Number of nearest neighbours of a particle in a crystal."
+              },
+              {
+                "term": "Packing efficiency",
+                "meaning": "Percentage of unit cell volume occupied by particles."
+              },
+              {
+                "term": "Schottky defect",
+                "meaning": "Missing equal numbers of cations and anions from their sites."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Salt crystal",
+                "steps": ["Show common salt crystals under a hand lens."],
+                "ask": ["Why are they all shaped like cubes?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Sphere packing",
+                "steps": [
+                  "Groups stack marbles or balls in square and hexagonal layers.",
+                  "They count neighbours of one ball in each arrangement."
+                ],
+                "ask": ["Which arrangement packs tighter?"],
+                "materials": ["Marbles", "Trays"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Crystalline solids have long-range order, sharp melting points and are anisotropic; amorphous solids (glass, rubber) have short-range order, melt over a range and are isotropic.",
+                  "Cubic unit cells: simple cubic (1 atom per cell, coordination 6, packing 52.4 per cent), body-centred (2 atoms, CN 8, 68 per cent), face-centred (4 atoms, CN 12, 74 per cent).",
+                  "Density d = zM / (a cubed N_A), where z is atoms per cell, M molar mass, a edge length and N_A Avogadro's number.",
+                  "Defects: Schottky (NaCl, lowers density), Frenkel (ion moves to interstitial site, AgBr, ZnS; density unchanged), impurity and non-stoichiometric defects.",
+                  "Electrical: conductors, insulators and semiconductors explained by band theory; doping gives n and p types. Magnetic: diamagnetic, paramagnetic and ferromagnetic substances."
+                ],
+                "ask": ["Why does a Schottky defect lower density but a Frenkel defect does not?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Density problem",
+                "steps": ["Pairs find the density of copper (fcc, a = 361 pm, M = 63.5)."],
+                "ask": ["Is the answer close to the real value?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Give the number of atoms per unit cell in sc, bcc and fcc."
+                ]
+              }
+            ],
+            "recap": "Crystalline solids are ordered; unit cells sc, bcc and fcc have 1, 2 and 4 atoms with packing 52, 68 and 74 per cent. Density = zM/(a cubed N_A). Defects and band theory explain properties.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Glass is an",
+                  "options": ["amorphous solid", "crystalline solid", "ionic crystal", "metal"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Atoms per fcc unit cell are",
+                  "options": ["1", "4", "2", "6"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Coordination number in bcc is",
+                  "options": ["6", "12", "8", "4"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Packing efficiency of fcc is",
+                  "options": ["52.4 per cent", "68 per cent", "100 per cent", "74 per cent"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "A Frenkel defect",
+                  "options": ["does not change density", "lowers density", "raises density", "removes ion pairs"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a unit cell?",
+                  "answer": "The smallest repeating unit of a crystal lattice."
+                },
+                {
+                  "q": "Write the density formula for a cubic crystal.",
+                  "answer": "d = zM / (a cubed N_A)."
+                },
+                {
+                  "q": "Give an example of a ferromagnetic substance.",
+                  "answer": "Iron (or cobalt, nickel)."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Chemistry"
+    },
+    {
+      "id": "solutions",
+      "title": "Solutions",
+      "book": "Chemistry",
+      "topics": [
+        {
+          "id": "concentration-and-colligative-properties",
+          "title": "Solutions, Raoult's law and colligative properties",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Express concentration in different ways.",
+              "Explain Henry's law and Raoult's law and ideal and non-ideal solutions.",
+              "Explain the four colligative properties.",
+              "Find molar mass using colligative properties and the van't Hoff factor."
+            ],
+            "prerequisites": ["Mole concept, molarity and molality.", "Vapour pressure."],
+            "keywords": [
+              {
+                "term": "Henry's law",
+                "meaning": "The solubility of a gas is proportional to its partial pressure."
+              },
+              {
+                "term": "Raoult's law",
+                "meaning": "Partial vapour pressure of a component = its mole fraction × pure vapour pressure."
+              },
+              {
+                "term": "Colligative property",
+                "meaning": "A property that depends only on the number of solute particles."
+              },
+              {
+                "term": "van't Hoff factor",
+                "meaning": "i, the ratio of actual to expected number of particles."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Salt on icy roads",
+                "steps": [
+                  "Ask why salt is spread on icy roads in cold countries and why sugar syrup boils above 100 °C."
+                ],
+                "ask": ["What do these two have in common?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Solutions lab",
+                "steps": [
+                  "Open the solutions activity on the wall. Add solute and watch vapour pressure fall, boiling point rise and freezing point drop.",
+                  "Groups put a raisin in water and another in strong salt water overnight (or discuss)."
+                ],
+                "ask": ["Which raisin swells? Why?"],
+                "materials": ["Raisins, salt, water"],
+                "activity": {
+                  "id": "p12-science-solutions"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Concentration: mass %, ppm, mole fraction, molarity, molality.",
+                  "Henry's law (soda bottles, divers' bends). Raoult's law; ideal solutions; positive deviation (ethanol + water) and negative deviation (acetone + chloroform); azeotropes.",
+                  "Colligative: relative lowering of vapour pressure, ΔT_b = K_b m, ΔT_f = K_f m, osmotic pressure π = CRT; reverse osmosis for drinking water.",
+                  "Abnormal molar masses: association and dissociation, i; for NaCl i ≈ 2."
+                ],
+                "ask": ["Why is osmotic pressure best for finding the molar mass of proteins?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Antifreeze",
+                "steps": [
+                  "Find the freezing point of a solution of 31 g ethylene glycol (M = 62) in 500 g water (K_f = 1.86 K kg mol⁻¹)."
+                ],
+                "ask": ["Why add it to car radiators?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the four colligative properties."
+                ]
+              }
+            ],
+            "recap": "Solutions are described by concentration terms such as molality and mole fraction. Henry's law governs gas solubility and Raoult's law vapour pressure; real solutions deviate positively or negatively. Colligative properties, lowering of vapour pressure, boiling point elevation, freezing point depression and osmotic pressure, depend on the number of particles and give molar masses, corrected by the van't Hoff factor.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Colligative properties depend on",
+                  "options": ["nature of solute", "number of solute particles", "colour", "density"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Soda water releases gas on opening because of",
+                  "options": ["Raoult's law", "Henry's law", "Boyle's law", "osmosis"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The van't Hoff factor for NaCl (complete dissociation) is",
+                  "options": ["1", "2", "3", "0.5"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Reverse osmosis is used to",
+                  "options": ["make salt", "purify sea water", "make sugar", "freeze water"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "31 g ethylene glycol (M = 62) in 500 g water (K_f = 1.86) freezes at",
+                  "options": ["−1.86 °C", "−0.93 °C", "−3.72 °C", "0 °C"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Raoult's law.",
+                  "answer": "The partial vapour pressure of a volatile component equals its mole fraction times its pure vapour pressure."
+                },
+                {
+                  "q": "What is an azeotrope?",
+                  "answer": "A mixture that boils at constant temperature with the same composition in liquid and vapour."
+                },
+                {
+                  "q": "Why does a raisin swell in water?",
+                  "answer": "Water enters by osmosis through its skin into the more concentrated inside."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ionic-equilibria",
+      "title": "Ionic Equilibria",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Ionic Equilibria",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe concepts of acids and bases.",
+              "Apply Ostwald's dilution law.",
+              "Calculate pH and pOH.",
+              "Explain hydrolysis, buffers and solubility product."
+            ],
+            "prerequisites": ["Chemical equilibrium."],
+            "keywords": [
+              {
+                "term": "Bronsted-Lowry acid",
+                "meaning": "A proton donor."
+              },
+              {
+                "term": "pH",
+                "meaning": "Negative logarithm of hydrogen ion concentration: pH = -log[H+]."
+              },
+              {
+                "term": "Buffer solution",
+                "meaning": "A solution that resists change in pH on adding a little acid or base."
+              },
+              {
+                "term": "Solubility product (Ksp)",
+                "meaning": "Product of ion concentrations in a saturated solution of a sparingly soluble salt."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Antacid",
+                "steps": ["Show an antacid tablet and lemon juice."],
+                "ask": ["How does the tablet change the stomach's acidity?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "pH strips",
+                "steps": [
+                  "Groups test lemon juice, soap solution, tap water, vinegar and baking soda solution with pH paper.",
+                  "They arrange them on a pH scale."
+                ],
+                "ask": ["Which is the strongest acid tested?"],
+                "materials": ["pH paper", "Samples"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Arrhenius: acids give H+ in water, bases give OH-. Bronsted-Lowry: acids donate protons, bases accept them (conjugate pairs). Lewis: acids accept electron pairs.",
+                  "Weak electrolytes partly ionise. Ostwald's dilution law: degree of dissociation alpha = root(Ka/c); dilution increases alpha.",
+                  "Water: Kw = [H+][OH-] = 1.0 x 10 to the -14 at 298 K, so pH + pOH = 14. Neutral pH 7; acidic below, basic above.",
+                  "Salts of weak acid and strong base (CH3COONa) give basic solutions by hydrolysis; strong acid and weak base (NH4Cl) give acidic ones.",
+                  "Buffers: acetic acid with sodium acetate, pH = pKa + log([salt]/[acid]). Blood is buffered near pH 7.4. Solubility product Ksp; common ion effect lowers solubility; precipitation occurs when ionic product exceeds Ksp."
+                ],
+                "ask": ["Why does blood need a buffer?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "pH calculations",
+                "steps": ["Pairs find pH of 0.001 M HCl and 0.01 M NaOH."],
+                "ask": ["Why do they add up to 14 with pOH?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State Ostwald's dilution law."
+                ]
+              }
+            ],
+            "recap": "Acids and bases are defined by Arrhenius, Bronsted-Lowry and Lewis. Weak electrolytes obey Ostwald's dilution law. pH = -log[H+], with pH + pOH = 14. Hydrolysis, buffers and Ksp explain many solution properties.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "pH of a neutral solution at 298 K is",
+                  "options": ["7", "0", "14", "1"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A Bronsted-Lowry acid is a",
+                  "options": ["proton acceptor", "proton donor", "electron donor", "neutral molecule"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "pH of 0.001 M HCl is",
+                  "options": ["1", "11", "3", "2"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "A solution of NH4Cl is",
+                  "options": ["neutral", "basic", "a buffer", "acidic"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "For a weak acid, alpha =",
+                  "options": ["root(Ka/c)", "Ka x c", "c/Ka", "Ka squared"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a buffer?",
+                  "answer": "A solution that resists pH change on adding a little acid or base."
+                },
+                {
+                  "q": "What is the common ion effect?",
+                  "answer": "Suppression of ionisation or solubility by adding a common ion."
+                },
+                {
+                  "q": "Give the value of Kw at 298 K.",
+                  "answer": "1.0 x 10 to the -14."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Chemistry"
+    },
+    {
+      "id": "chemical-thermodynamics",
+      "title": "Chemical Thermodynamics",
+      "book": "Chemistry",
+      "topics": [
+        {
+          "id": "enthalpy-entropy-gibbs",
+          "title": "Enthalpy, Hess's law, entropy and Gibbs energy",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define system, surroundings and state functions.",
+              "Apply the first law and relate ΔH and ΔU.",
+              "Use Hess's law and standard enthalpies to find reaction enthalpies.",
+              "Predict spontaneity using entropy and Gibbs energy ΔG = ΔH − TΔS."
+            ],
+            "prerequisites": ["Heat and energy.", "Balanced equations and moles."],
+            "keywords": [
+              {
+                "term": "Enthalpy",
+                "meaning": "H = U + pV; ΔH is heat change at constant pressure."
+              },
+              {
+                "term": "Hess's law",
+                "meaning": "The total enthalpy change is the same whatever the route of the reaction."
+              },
+              {
+                "term": "Entropy",
+                "meaning": "A measure of disorder or the spread of energy."
+              },
+              {
+                "term": "Gibbs energy",
+                "meaning": "G = H − TS; a reaction is spontaneous when ΔG is negative."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Hot and cold packs",
+                "steps": [
+                  "Dissolve ammonium nitrate in water (cold) and calcium chloride in water (warm). Students feel the tubes."
+                ],
+                "ask": ["Why does one get cold and still happen by itself?"],
+                "materials": ["Ammonium nitrate, calcium chloride, water, test tubes"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Energy lab",
+                "steps": [
+                  "Open the chemical thermodynamics activity on the wall. Change ΔH, ΔS and temperature and watch the sign of ΔG.",
+                  "Groups fill a table for the four sign cases of ΔH and ΔS."
+                ],
+                "ask": ["When does temperature decide?"],
+                "activity": {
+                  "id": "p11-science-chem-thermodynamics"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "State functions and laws",
+                "steps": [
+                  "System types: open, closed, isolated. State functions: U, H, S, G. First law ΔU = q + w.",
+                  "ΔH = ΔU + Δn_g RT. Standard enthalpies of formation, combustion, atomisation; bond enthalpies.",
+                  "Hess's law: add equations like algebra; ΔH_r = Σ ΔH_f(products) − Σ ΔH_f(reactants).",
+                  "Spontaneity: ΔS_total > 0. ΔG = ΔH − TΔS; ΔG° = −RT ln K links energy to equilibrium."
+                ],
+                "ask": ["Why can an endothermic change be spontaneous?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Hess's law problem",
+                "steps": ["Given C + O₂ → CO₂ (−393.5 kJ) and CO + ½O₂ → CO₂ (−283 kJ), find ΔH for C + ½O₂ → CO."],
+                "ask": ["Why can't we measure this one directly?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write ΔG = ΔH − TΔS and say when a reaction is spontaneous."
+                ]
+              }
+            ],
+            "recap": "Thermodynamics tracks energy between a system and its surroundings. Enthalpy change is heat at constant pressure, and Hess's law lets us add reactions to find unknown enthalpies. Spontaneity depends on total entropy, or more usefully on Gibbs energy: a change is spontaneous when ΔG = ΔH − TΔS is negative, and ΔG° = −RT ln K links it to equilibrium.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A reaction that gives out heat is",
+                  "options": ["endothermic", "exothermic", "isothermal", "adiabatic"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Which is a state function?",
+                  "options": ["Heat", "Work", "Enthalpy", "Path"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "A reaction is spontaneous when ΔG is",
+                  "options": ["positive", "negative", "zero", "infinite"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Melting of ice at room temperature has",
+                  "options": ["ΔS < 0", "ΔS > 0", "ΔS = 0", "ΔH < 0"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "From C → CO₂ (−393.5 kJ) and CO → CO₂ (−283 kJ), ΔH for C → CO is",
+                  "options": ["−676.5 kJ", "−110.5 kJ", "+110.5 kJ", "−283 kJ"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Hess's law.",
+                  "answer": "The enthalpy change of a reaction is the same whether it occurs in one step or several."
+                },
+                {
+                  "q": "When is ΔH equal to ΔU?",
+                  "answer": "When Δn_g = 0, i.e. no change in moles of gas."
+                },
+                {
+                  "q": "What is the relation between ΔG° and K?",
+                  "answer": "ΔG° = −RT ln K."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry",
+      "title": "Electrochemistry",
+      "book": "Chemistry",
+      "topics": [
+        {
+          "id": "cells-nernst-conductance",
+          "title": "Galvanic cells, Nernst equation and conductance",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe galvanic cells and standard electrode potentials.",
+              "Use the Nernst equation and relate E_cell to ΔG and K.",
+              "Explain conductivity and molar conductivity and Kohlrausch's law.",
+              "Explain electrolysis, Faraday's laws, batteries, fuel cells and corrosion."
+            ],
+            "prerequisites": ["Redox reactions.", "Thermodynamics and equilibrium."],
+            "keywords": [
+              {
+                "term": "Electrode potential",
+                "meaning": "Tendency of an electrode to lose or gain electrons, measured against the hydrogen electrode."
+              },
+              {
+                "term": "Nernst equation",
+                "meaning": "E = E° − (0.059/n) log Q at 298 K."
+              },
+              {
+                "term": "Molar conductivity",
+                "meaning": "Conductivity divided by molar concentration, Λm = κ/c."
+              },
+              {
+                "term": "Faraday constant",
+                "meaning": "Charge on one mole of electrons, 96,500 C."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Lemon battery",
+                "steps": ["Push a copper coin and a zinc-coated nail into a lemon and connect an LED or meter."],
+                "ask": ["Where does the electricity come from?"],
+                "materials": ["Lemon, copper, zinc nail, LED"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Cell lab",
+                "steps": [
+                  "Open the electrochemistry activity on the wall. Build a Daniell cell, change concentrations and watch E_cell; run electrolysis.",
+                  "Groups write the half-reactions at each electrode."
+                ],
+                "ask": ["Which electrode is the anode?"],
+                "activity": {
+                  "id": "p12-science-electrochemistry"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Galvanic cell: anode (oxidation, −), cathode (reduction, +), salt bridge. SHE = 0 V; E°cell = E°cathode − E°anode; electrochemical series.",
+                  "Nernst equation; at equilibrium E = 0 so E° = (0.059/n) log K; ΔG° = −nFE°.",
+                  "Conductivity κ, molar conductivity rises on dilution; Kohlrausch's law of independent migration gives Λ°m of weak electrolytes.",
+                  "Electrolysis and Faraday's laws (m = ZIt); products depend on potentials. Dry cell, lead storage battery, H₂-O₂ fuel cell; corrosion of iron is electrochemical, prevented by painting and galvanising."
+                ],
+                "ask": ["Why does galvanising protect iron even if scratched?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Daniell cell",
+                "steps": ["E° Zn²⁺/Zn = −0.76 V, Cu²⁺/Cu = +0.34 V. Find E°cell and ΔG° for the Daniell cell."],
+                "ask": ["Is the reaction spontaneous?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the Nernst equation for a cell at 298 K."
+                ]
+              }
+            ],
+            "recap": "A galvanic cell turns a spontaneous redox reaction into electricity, with E°cell = E°cathode − E°anode. The Nernst equation adjusts E for concentration, and E° links to ΔG° and K. Conductivity of electrolytes depends on concentration, and Kohlrausch's law finds limiting values. Electrolysis follows Faraday's laws, and batteries, fuel cells and corrosion are all electrochemistry.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "In a galvanic cell oxidation occurs at the",
+                  "options": ["cathode", "anode", "salt bridge", "both"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The potential of the standard hydrogen electrode is",
+                  "options": ["1 V", "0 V", "−1 V", "0.059 V"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Molar conductivity on dilution",
+                  "options": ["decreases", "increases", "stays the same", "becomes zero"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The charge on one mole of electrons is about",
+                  "options": ["9650 C", "96,500 C", "6.02 × 10²³ C", "1.6 × 10⁻¹⁹ C"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "With E° Zn = −0.76 V and E° Cu = +0.34 V, E° of the Daniell cell is",
+                  "options": ["0.42 V", "1.10 V", "−1.10 V", "0.34 V"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the role of a salt bridge?",
+                  "answer": "It completes the circuit and keeps both half-cells electrically neutral."
+                },
+                {
+                  "q": "State Faraday's first law.",
+                  "answer": "The mass deposited is proportional to the charge passed: m = ZIt."
+                },
+                {
+                  "q": "Why is a fuel cell efficient?",
+                  "answer": "It turns chemical energy directly into electricity without burning, with water as the product."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chemical-kinetics",
+      "title": "Chemical Kinetics",
+      "book": "Chemistry",
+      "topics": [
+        {
+          "id": "rate-laws-and-arrhenius",
+          "title": "Rate of reaction, rate laws and Arrhenius equation",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define average and instantaneous rate.",
+              "Write rate laws and find order and molecularity.",
+              "Use integrated rate equations and half-life for zero and first order.",
+              "Explain the effect of temperature and catalysts using the Arrhenius equation and collision theory."
+            ],
+            "prerequisites": ["Equilibrium.", "Logarithms and graphs."],
+            "keywords": [
+              {
+                "term": "Rate of reaction",
+                "meaning": "Change in concentration per unit time."
+              },
+              {
+                "term": "Order",
+                "meaning": "Sum of the powers of concentrations in the rate law."
+              },
+              {
+                "term": "Half-life",
+                "meaning": "Time for half the reactant to react; for first order t½ = 0.693/k."
+              },
+              {
+                "term": "Activation energy",
+                "meaning": "Least extra energy colliding molecules need to react."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Fast and slow",
+                "steps": ["Compare: firecracker, rusting, ripening of a banana, milk turning sour."],
+                "ask": ["What makes some reactions faster?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Kinetics lab",
+                "steps": [
+                  "Open the chemical kinetics activity on the wall. Change concentration, temperature and add a catalyst and watch the rate and energy diagram.",
+                  "Groups drop a tablet in cold and warm water and time the fizz."
+                ],
+                "ask": ["How much faster in warm water?"],
+                "materials": ["Effervescent tablets, cold and warm water"],
+                "activity": {
+                  "id": "p12-science-kinetics"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Average and instantaneous rate; rate in terms of each species. Factors: concentration, temperature, catalyst, surface area.",
+                  "Rate law r = k[A]^x[B]^y; order is experimental; molecularity is for elementary steps; units of k.",
+                  "Zero order: [A] = [A]₀ − kt, t½ = [A]₀/2k. First order: k = (2.303/t) log([A]₀/[A]), t½ = 0.693/k (radioactive decay). Pseudo-first order (hydrolysis of ester).",
+                  "Arrhenius: k = A e^(−Ea/RT); log(k₂/k₁) = (Ea/2.303R)(1/T₁ − 1/T₂); rate often doubles every 10 °C. Catalysts lower Ea. Collision theory: energy and orientation."
+                ],
+                "ask": ["Why doesn't every collision lead to reaction?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Half-life",
+                "steps": ["A first-order reaction has k = 0.0693 min⁻¹. Find t½ and the time for 75% completion."],
+                "ask": ["How many half-lives is 75%?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the half-life of a first-order reaction."
+                ]
+              }
+            ],
+            "recap": "Reaction rate measures how fast concentrations change. The rate law gives order, found by experiment, while molecularity describes elementary steps. Zero- and first-order integrated equations give concentrations and half-lives; first-order half-life is constant. The Arrhenius equation and collision theory explain why heat and catalysts speed reactions by helping molecules overcome activation energy.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The half-life of a first-order reaction",
+                  "options": ["depends on initial concentration", "is constant", "doubles each time", "is zero"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A catalyst works by",
+                  "options": ["raising Ea", "lowering Ea", "changing ΔH", "changing K"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The unit of k for a first-order reaction is",
+                  "options": ["mol L⁻¹ s⁻¹", "s⁻¹", "L mol⁻¹ s⁻¹", "no unit"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Order of a reaction is found by",
+                  "options": ["the balanced equation", "experiment", "molecularity", "guessing"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "With k = 0.0693 min⁻¹, 75% of a first-order reactant reacts in",
+                  "options": ["10 min", "20 min", "30 min", "40 min"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Distinguish order and molecularity.",
+                  "answer": "Order is experimental and can be fractional or zero; molecularity is the number of molecules in an elementary step and is a whole number."
+                },
+                {
+                  "q": "Write the Arrhenius equation.",
+                  "answer": "k = A e^(−Ea/RT)."
+                },
+                {
+                  "q": "What is a pseudo-first-order reaction?",
+                  "answer": "A reaction of higher order that behaves as first order because one reactant is in large excess, e.g. acid hydrolysis of ethyl acetate."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "elements-of-groups-16-17-and-18",
+      "title": "Elements of Groups 16, 17 and 18",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Elements of Groups 16, 17 and 18",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Write configurations and trends of groups 16, 17 and 18.",
+              "Describe oxygen, ozone and sulphuric acid.",
+              "Describe halogens, hydrogen halides and interhalogens.",
+              "Describe noble gases and their compounds."
+            ],
+            "prerequisites": ["Modern periodic table; chemical bonding."],
+            "keywords": [
+              {
+                "term": "Chalcogens",
+                "meaning": "Group 16 elements: O, S, Se, Te, Po."
+              },
+              {
+                "term": "Halogens",
+                "meaning": "Group 17 elements: F, Cl, Br, I, At; 'salt formers'."
+              },
+              {
+                "term": "Interhalogen",
+                "meaning": "A compound of two different halogens, like ClF3."
+              },
+              {
+                "term": "Noble gases",
+                "meaning": "Group 18 elements with full outer shells: He, Ne, Ar, Kr, Xe, Rn."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Ozone layer",
+                "steps": ["Show an image of the ozone hole over Antarctica."],
+                "ask": ["What is ozone and why does it matter?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Trend table",
+                "steps": [
+                  "Groups complete a table of atomic size, electronegativity and oxidising power for halogens.",
+                  "They predict whether Cl2 can displace Br2 from KBr."
+                ],
+                "ask": ["Why is fluorine the strongest oxidiser?"],
+                "materials": ["Trend table"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Group 16: ns2np4; oxidation states -2, +2, +4, +6 (O mostly -2). Oxygen is diatomic; sulphur forms S8 rings. Ozone O3 absorbs UV in the stratosphere; it is a strong oxidant.",
+                  "Sulphuric acid is made by the Contact process: S to SO2, then 2SO2 + O2 gives 2SO3 over V2O5, absorbed in H2SO4 to oleum, then diluted. Uses: fertilisers, detergents, batteries.",
+                  "Group 17: ns2np5; highly reactive, oxidising power F2 > Cl2 > Br2 > I2. Fluorine shows only -1. Acidic strength HF < HCl < HBr < HI. Chlorine is used to disinfect water and to make bleaching powder.",
+                  "Interhalogens like ClF, ClF3, BrF5 and IF7 are more reactive than halogens (except F2).",
+                  "Group 18: ns2np6 (He 1s2). Largely inert; Neil Bartlett made the first xenon compound in 1962. XeF2, XeF4 and XeF6 are known. Uses: He in balloons and diving gas, Ne in signs, Ar in bulbs and welding."
+                ],
+                "ask": ["Why do noble gases form so few compounds?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Displacement test",
+                "steps": ["Teacher shows chlorine water added to KBr and KI solutions."],
+                "ask": ["What colour changes show displacement?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the outer configurations of groups 16, 17 and 18."
+                ]
+              }
+            ],
+            "recap": "Groups 16, 17 and 18 have ns2np4, ns2np5 and ns2np6 configurations. Ozone and sulphuric acid are key group 16 substances; halogens are strong oxidisers forming interhalogens; noble gases are inert but xenon forms fluorides.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Halogens have outer configuration",
+                  "options": ["ns2np5", "ns2np4", "ns2np6", "ns1"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The strongest oxidising halogen is",
+                  "options": ["iodine", "fluorine", "chlorine", "bromine"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "In the Contact process the catalyst is",
+                  "options": ["iron", "platinum only", "V2O5", "nickel"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "The first noble gas compound was made by",
+                  "options": ["Ramsay", "Rutherford", "Haber", "Neil Bartlett"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "The strongest acid among hydrogen halides is",
+                  "options": ["HI", "HF", "HCl", "HBr"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why does fluorine show only -1 oxidation state?",
+                  "answer": "It is the most electronegative element with no d orbitals."
+                },
+                {
+                  "q": "Give one use of ozone in nature.",
+                  "answer": "It absorbs harmful UV radiation."
+                },
+                {
+                  "q": "Give two xenon fluorides.",
+                  "answer": "XeF2 and XeF4 (also XeF6)."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Chemistry"
+    },
+    {
+      "id": "transition-and-inner-transition-elements",
+      "title": "Transition and Inner Transition Elements",
+      "book": "Chemistry",
+      "topics": [
+        {
+          "id": "transition-metals-lanthanoids",
+          "title": "Transition elements, lanthanoids and actinoids",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Write configurations and position of d- and f-block elements.",
+              "Explain trends: variable oxidation states, colour, magnetism, catalysis and alloys.",
+              "Describe preparation and properties of K₂Cr₂O₇ and KMnO₄.",
+              "Explain lanthanoid contraction and compare actinoids."
+            ],
+            "prerequisites": ["Periodic table and electron configuration.", "Redox reactions."],
+            "keywords": [
+              {
+                "term": "Transition element",
+                "meaning": "An element with partly filled d orbitals in the atom or a common ion."
+              },
+              {
+                "term": "Paramagnetism",
+                "meaning": "Attraction to a magnet due to unpaired electrons."
+              },
+              {
+                "term": "Lanthanoid contraction",
+                "meaning": "Steady decrease in size from La to Lu."
+              },
+              {
+                "term": "Interstitial compound",
+                "meaning": "A compound with small atoms (H, C, N) trapped in metal lattices."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Coloured salts",
+                "steps": [
+                  "Show blue copper sulfate, green nickel salt, purple potassium permanganate and colourless zinc sulfate."
+                ],
+                "ask": ["Why is zinc's salt colourless?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "d-block lab",
+                "steps": [
+                  "Open the d- and f-block activity on the wall. Compare oxidation states, colours and magnetic moments across the 3d series.",
+                  "Groups calculate μ = √(n(n + 2)) for Mn²⁺, Fe³⁺, Cu²⁺ and Zn²⁺."
+                ],
+                "ask": ["Which ion is most paramagnetic?"],
+                "activity": {
+                  "id": "p12-science-d-f-block"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "General configuration (n−1)d¹⁻¹⁰ ns¹⁻²; Zn, Cd, Hg are not typical transition metals.",
+                  "Trends: high melting points, variable oxidation states (Mn up to +7), coloured ions from d-d transitions, paramagnetism, catalysis (Fe in Haber, V₂O₅), complexes, interstitial compounds, alloys.",
+                  "K₂Cr₂O₇ from chromite ore; chromate-dichromate equilibrium with pH; oxidising agent. KMnO₄ from pyrolusite; purple oxidant in acid, neutral and alkaline media.",
+                  "Lanthanoids: +3 state, lanthanoid contraction (Zr and Hf similar). Actinoids: radioactive, more oxidation states, larger contraction."
+                ],
+                "ask": ["Why are transition metals good catalysts?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Magnetic moment",
+                "steps": ["Find the spin-only magnetic moment of Fe²⁺ (Z = 26)."],
+                "ask": ["How many unpaired electrons are there?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name two properties of transition elements and explain one."
+                ]
+              }
+            ],
+            "recap": "Transition elements fill d orbitals and show high melting points, variable oxidation states, coloured paramagnetic ions, catalytic activity and alloy formation. Potassium dichromate and permanganate are important oxidising agents. Lanthanoids show a steady size decrease, the lanthanoid contraction, while actinoids are radioactive and show more oxidation states.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Transition elements are in the",
+                  "options": ["s-block", "d-block", "p-block", "f-block"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The colour of KMnO₄ is",
+                  "options": ["green", "purple", "orange", "blue"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Zn²⁺ salts are colourless because Zn²⁺ has",
+                  "options": ["no d electrons", "a full d¹⁰ shell", "half-filled d", "f electrons"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The highest oxidation state of Mn is",
+                  "options": ["+4", "+7", "+6", "+2"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The spin-only magnetic moment of Fe²⁺ (4 unpaired) is about",
+                  "options": ["4.90 BM", "5.92 BM", "2.83 BM", "3.87 BM"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is lanthanoid contraction and one effect?",
+                  "answer": "Gradual decrease in size from La to Lu; it makes Zr and Hf almost the same size and hard to separate."
+                },
+                {
+                  "q": "Why does dichromate turn into chromate in alkali?",
+                  "answer": "The equilibrium Cr₂O₇²⁻ + 2OH⁻ ⇌ 2CrO₄²⁻ + H₂O shifts to chromate at high pH."
+                },
+                {
+                  "q": "Name one transition metal catalyst and its use.",
+                  "answer": "Iron in the Haber process (or V₂O₅ in the contact process)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "coordination-compounds",
+      "title": "Coordination Compounds",
+      "book": "Chemistry",
+      "topics": [
+        {
+          "id": "werner-nomenclature-bonding",
+          "title": "Coordination compounds: naming, isomerism and bonding",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain Werner's theory and terms: ligand, coordination number, denticity.",
+              "Name coordination compounds by IUPAC rules.",
+              "Identify structural and stereo isomerism.",
+              "Explain bonding by valence bond theory and crystal field theory, and uses."
+            ],
+            "prerequisites": ["d-block elements.", "Chemical bonding."],
+            "keywords": [
+              {
+                "term": "Ligand",
+                "meaning": "An ion or molecule that donates an electron pair to a central metal."
+              },
+              {
+                "term": "Coordination number",
+                "meaning": "Number of donor atoms bonded to the central metal."
+              },
+              {
+                "term": "Chelate",
+                "meaning": "A ring complex formed by a polydentate ligand."
+              },
+              {
+                "term": "Crystal field splitting",
+                "meaning": "Splitting of d orbitals into groups of different energy by ligands."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Blue to deep blue",
+                "steps": ["Add ammonia solution drop by drop to copper sulfate solution."],
+                "ask": ["Why does the colour deepen?"],
+                "materials": ["Copper sulfate, ammonia solution"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Complex lab",
+                "steps": [
+                  "Open the coordination compounds activity on the wall. Attach ligands to a metal, see the shape and the d-orbital splitting and colour.",
+                  "Groups name five complexes from formulas."
+                ],
+                "ask": ["How does the ligand change the colour?"],
+                "activity": {
+                  "id": "p12-science-coordination"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Werner: primary (ionisable) and secondary (coordination) valence. Ligands: mono-, bi- (en, ox²⁻), polydentate (EDTA); ambidentate (NO₂⁻/ONO⁻).",
+                  "Naming: ligands alphabetically before metal; oxidation state in Roman numerals; anionic complexes end in -ate (ferrate).",
+                  "Isomerism: ionisation, linkage, coordination, hydrate; geometrical (cis-trans in square planar and octahedral) and optical.",
+                  "VBT: hybridisation (d²sp³ inner orbital, sp³d² outer), magnetic behaviour. CFT: Δo, spectrochemical series, high-spin and low-spin, colour. Uses: haemoglobin, chlorophyll, cisplatin, EDTA in hardness tests."
+                ],
+                "ask": ["Why is [Fe(CN)₆]⁴⁻ diamagnetic but [FeF₆]³⁻ paramagnetic?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Name it",
+                "steps": ["Name K₄[Fe(CN)₆], [Co(NH₃)₅Cl]Cl₂ and [Pt(NH₃)₂Cl₂]."],
+                "ask": ["Which one shows cis-trans isomerism?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Define coordination number with an example."
+                ]
+              }
+            ],
+            "recap": "Coordination compounds have a central metal bonded to ligands, as Werner explained with primary and secondary valences. They are named by IUPAC rules and show structural and stereo isomerism. Valence bond theory explains shape and magnetism through hybridisation, and crystal field theory explains colour and high- and low-spin complexes. They matter in biology, medicine and analysis.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The coordination number in [Co(NH₃)₆]³⁺ is",
+                  "options": ["3", "6", "4", "2"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "EDTA is a",
+                  "options": ["monodentate ligand", "hexadentate ligand", "bidentate ligand", "metal"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The oxidation state of Fe in K₄[Fe(CN)₆] is",
+                  "options": ["+3", "+2", "+4", "0"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "NO₂⁻ binding through N or O shows",
+                  "options": ["ionisation isomerism", "linkage isomerism", "optical isomerism", "hydrate isomerism"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The cancer drug cisplatin is",
+                  "options": ["trans-[Pt(NH₃)₂Cl₂]", "cis-[Pt(NH₃)₂Cl₂]", "[Pt(NH₃)₄]Cl₂", "K₂[PtCl₄]"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a chelate?",
+                  "answer": "A ring complex formed when a polydentate ligand binds a metal through two or more donor atoms."
+                },
+                {
+                  "q": "Name [Co(NH₃)₅Cl]Cl₂.",
+                  "answer": "Pentaamminechloridocobalt(III) chloride."
+                },
+                {
+                  "q": "Why are many complexes coloured?",
+                  "answer": "Light excites electrons between split d orbitals; the complementary colour is seen."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "halogen-derivatives",
+      "title": "Halogen Derivatives",
+      "book": "Chemistry",
+      "topics": [
+        {
+          "id": "sn1-sn2-and-haloarenes",
+          "title": "Haloalkanes and haloarenes: SN1, SN2 and uses",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Name and classify haloalkanes and haloarenes.",
+              "Prepare them from alcohols, hydrocarbons and by halogen exchange.",
+              "Explain SN1 and SN2 mechanisms, stereochemistry and elimination.",
+              "Explain reactions of haloarenes and environmental effects of polyhalogen compounds."
+            ],
+            "prerequisites": ["Organic basics, carbocations.", "Hydrocarbons."],
+            "keywords": [
+              {
+                "term": "Nucleophilic substitution",
+                "meaning": "Replacement of a halogen by a nucleophile."
+              },
+              {
+                "term": "SN2",
+                "meaning": "One-step substitution with inversion of configuration."
+              },
+              {
+                "term": "SN1",
+                "meaning": "Two-step substitution through a carbocation, with racemisation."
+              },
+              {
+                "term": "Chiral",
+                "meaning": "A molecule not superimposable on its mirror image."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Ozone hole",
+                "steps": ["Show a picture of the ozone hole. Tell that CFCs from old fridges caused it."],
+                "ask": ["How can a fridge gas harm the sky?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Mechanism lab",
+                "steps": [
+                  "Open the haloalkanes activity on the wall. Run SN1 and SN2 with different substrates and watch inversion or racemisation.",
+                  "Groups decide SN1 or SN2 for methyl, primary, secondary and tertiary bromides."
+                ],
+                "ask": ["Why does tertiary prefer SN1?"],
+                "activity": {
+                  "id": "p12-science-haloalkanes"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Classification and IUPAC names; C-X bond is polar.",
+                  "Preparation: alcohols with HX, PCl₅, SOCl₂; Finkelstein and Swarts reactions; Sandmeyer for haloarenes.",
+                  "SN2: rate = k[RX][Nu⁻], backside attack, inversion; fastest for methyl. SN1: rate = k[RX], carbocation, racemisation; fastest for tertiary. Elimination (Saytzeff); Wurtz and Grignard reagents.",
+                  "Haloarenes resist substitution (resonance, sp² C); electrophilic substitution ortho/para. Uses and harm: CHCl₃, CCl₄, iodoform, freons, DDT."
+                ],
+                "ask": ["Why are haloarenes less reactive than haloalkanes towards nucleophiles?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Predict",
+                "steps": ["Predict the major product of 2-bromobutane with alcoholic KOH and name the rule."],
+                "ask": ["What does aqueous KOH give instead?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Compare SN1 and SN2 in two points."
+                ]
+              }
+            ],
+            "recap": "Haloalkanes and haloarenes contain a carbon-halogen bond. Haloalkanes undergo nucleophilic substitution by SN2 (one step, inversion, favoured for primary) or SN1 (carbocation, racemisation, favoured for tertiary), and elimination by Saytzeff's rule. Haloarenes resist nucleophilic substitution because of resonance. Many polyhalogen compounds are useful but harm the environment.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "SN2 reactions occur with",
+                  "options": ["retention", "inversion of configuration", "racemisation", "no change"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "CFCs damage the",
+                  "options": ["soil", "ozone layer", "oceans", "forests"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The most reactive towards SN1 is",
+                  "options": ["CH₃Br", "primary bromide", "secondary bromide", "tertiary bromide"],
+                  "answer": 3
+                },
+                {
+                  "level": "medium",
+                  "q": "Alcoholic KOH with a haloalkane mainly gives",
+                  "options": ["alcohol", "alkene", "ether", "alkane"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The reaction R-Cl + NaI in acetone → R-I + NaCl is",
+                  "options": ["Swarts", "Finkelstein", "Wurtz", "Sandmeyer"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why is chlorobenzene less reactive to nucleophiles?",
+                  "answer": "The C-Cl bond has partial double-bond character from resonance and the carbon is sp²."
+                },
+                {
+                  "q": "State Saytzeff's rule.",
+                  "answer": "In elimination, the more substituted alkene is the main product."
+                },
+                {
+                  "q": "Give one harmful effect of DDT.",
+                  "answer": "It is not biodegradable and builds up in food chains, harming birds and fish."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "alcohols-phenols-and-ethers",
+      "title": "Alcohols, Phenols and Ethers",
+      "book": "Chemistry",
+      "topics": [
+        {
+          "id": "alcohols-phenols-ethers",
+          "title": "Alcohols, phenols and ethers",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Name and classify alcohols, phenols and ethers.",
+              "Prepare alcohols and phenols.",
+              "Compare the acidity of alcohols and phenols and explain their reactions.",
+              "Prepare ethers by Williamson synthesis and explain their reactions."
+            ],
+            "prerequisites": ["Haloalkanes and hydrocarbons.", "Hydrogen bonding and resonance."],
+            "keywords": [
+              {
+                "term": "Phenol",
+                "meaning": "A compound with −OH directly on a benzene ring."
+              },
+              {
+                "term": "Lucas test",
+                "meaning": "Uses ZnCl₂/HCl to tell primary, secondary and tertiary alcohols apart."
+              },
+              {
+                "term": "Williamson synthesis",
+                "meaning": "Making ethers from an alkoxide and a primary alkyl halide."
+              },
+              {
+                "term": "Denatured alcohol",
+                "meaning": "Ethanol made unfit to drink by adding poisons like methanol."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Sanitiser",
+                "steps": [
+                  "Show a hand sanitiser label (ethanol or isopropanol) and an antiseptic with phenol derivatives."
+                ],
+                "ask": ["Why do alcohols kill germs?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Reaction lab",
+                "steps": [
+                  "Open the alcohols, phenols and ethers activity on the wall. Run oxidation, dehydration and electrophilic substitution on phenol.",
+                  "Groups predict products of oxidising a primary, a secondary and a tertiary alcohol."
+                ],
+                "ask": ["Which one does not oxidise easily?"],
+                "activity": {
+                  "id": "p12-science-alcohols"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Preparation: hydration of alkenes, hydroboration, reduction of aldehydes and ketones, Grignard reagents; phenol from cumene, haloarenes, diazonium salts.",
+                  "Higher boiling points due to hydrogen bonds. Phenol is more acidic than alcohols because the phenoxide ion is resonance-stabilised; −NO₂ increases acidity.",
+                  "Alcohol reactions: esterification, dehydration (alkenes or ethers), oxidation (aldehyde → acid; ketone), Lucas test. Phenol: bromination (white precipitate), nitration, Kolbe's and Reimer-Tiemann reactions.",
+                  "Ethers: Williamson synthesis; cleavage by HI; anisole undergoes ortho/para substitution. Commercial methanol and ethanol."
+                ],
+                "ask": ["Why is phenol more acidic than ethanol?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Lucas test",
+                "steps": [
+                  "Three unlabelled alcohols with Lucas reagent: one turns cloudy at once, one in 5 minutes, one not at room temperature. Identify each."
+                ],
+                "ask": ["Why does tertiary react fastest?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Explain why phenol is more acidic than ethanol."
+                ]
+              }
+            ],
+            "recap": "Alcohols and phenols carry −OH groups, and ethers have C-O-C links. Alcohols are made by hydration, reduction and Grignard reactions, and they oxidise, dehydrate and form esters. Phenol is more acidic due to resonance and readily undergoes electrophilic substitution. Ethers are made by Williamson synthesis and split by HI.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The functional group of phenol is −OH attached to",
+                  "options": ["an alkyl group", "a benzene ring", "a carbonyl", "nitrogen"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Wood spirit is",
+                  "options": ["ethanol", "methanol", "propanol", "phenol"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Oxidation of a secondary alcohol gives a",
+                  "options": ["carboxylic acid", "ketone", "aldehyde", "ether"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Phenol with bromine water gives",
+                  "options": [
+                    "no reaction",
+                    "a white precipitate of 2,4,6-tribromophenol",
+                    "a colourless gas",
+                    "bromobenzene"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The best way to make tert-butyl methyl ether by Williamson synthesis is",
+                  "options": [
+                    "tert-butyl bromide + sodium methoxide",
+                    "methyl bromide + sodium tert-butoxide",
+                    "both work equally",
+                    "neither"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the Reimer-Tiemann reaction?",
+                  "answer": "Phenol with chloroform and NaOH gives salicylaldehyde (an −CHO at the ortho position)."
+                },
+                {
+                  "q": "Why do alcohols have higher boiling points than ethers of similar mass?",
+                  "answer": "Alcohol molecules hydrogen bond with each other; ethers cannot."
+                },
+                {
+                  "q": "What does HI do to an ether?",
+                  "answer": "It splits the ether into an alcohol and an alkyl iodide."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "aldehydes-ketones-and-carboxylic-acids",
+      "title": "Aldehydes, Ketones and Carboxylic Acids",
+      "book": "Chemistry",
+      "topics": [
+        {
+          "id": "carbonyl-compounds",
+          "title": "Aldehydes, ketones and carboxylic acids",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Name and prepare aldehydes and ketones.",
+              "Explain nucleophilic addition and the reactivity of carbonyls.",
+              "Distinguish aldehydes and ketones by tests and explain aldol and Cannizzaro reactions.",
+              "Prepare carboxylic acids and explain their acidity and reactions."
+            ],
+            "prerequisites": ["Alcohols.", "Inductive and resonance effects."],
+            "keywords": [
+              {
+                "term": "Carbonyl group",
+                "meaning": "C=O, found in aldehydes and ketones."
+              },
+              {
+                "term": "Nucleophilic addition",
+                "meaning": "A nucleophile adds to the carbonyl carbon."
+              },
+              {
+                "term": "Tollens' test",
+                "meaning": "Aldehydes give a silver mirror with ammoniacal silver nitrate."
+              },
+              {
+                "term": "Aldol condensation",
+                "meaning": "Aldehydes or ketones with α-H join in dilute alkali."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Smells and tastes",
+                "steps": [
+                  "Mention vanilla (vanillin), cinnamon (cinnamaldehyde), nail polish remover (acetone) and vinegar (acetic acid)."
+                ],
+                "ask": ["What group do these share?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Carbonyl lab",
+                "steps": [
+                  "Open the aldehydes, ketones and carboxylic acids activity on the wall. Add nucleophiles to carbonyls and run Tollens' and Fehling's tests.",
+                  "Groups list which tests are positive for ethanal, propanone and benzaldehyde."
+                ],
+                "ask": ["Which test tells an aldehyde from a ketone?"],
+                "activity": {
+                  "id": "p12-science-carbonyls"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Preparation: oxidation of alcohols, ozonolysis, Rosenmund, Stephen, Etard, Friedel-Crafts acylation.",
+                  "Carbonyl carbon is electrophilic; aldehydes are more reactive than ketones (less hindrance, fewer +I groups). Addition of HCN, NaHSO₃, Grignard; derivatives with NH₂ compounds.",
+                  "Tests: Tollens', Fehling's (aliphatic aldehydes), iodoform (CH₃CO−). Aldol condensation (α-H), Cannizzaro (no α-H), Clemmensen and Wolff-Kishner reductions.",
+                  "Carboxylic acids: from oxidation, nitriles, Grignard + CO₂. Acidity from carboxylate resonance; electron-withdrawing groups raise it. Reactions: esters, anhydrides, decarboxylation, HVZ reaction."
+                ],
+                "ask": ["Why is formaldehyde more reactive than acetone?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Identify",
+                "steps": [
+                  "A compound C₃H₆O gives a yellow precipitate with iodine and NaOH but no silver mirror. Name it."
+                ],
+                "ask": ["What would propanal give?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name one test to distinguish an aldehyde from a ketone."
+                ]
+              }
+            ],
+            "recap": "Aldehydes and ketones share the carbonyl group, whose electrophilic carbon undergoes nucleophilic addition; aldehydes react faster. Tollens', Fehling's and iodoform tests distinguish them, and aldol and Cannizzaro reactions depend on α-hydrogens. Carboxylic acids are acidic because their anion is resonance-stabilised, and they form esters, anhydrides and other derivatives.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Tollens' reagent gives a silver mirror with",
+                  "options": ["ketones", "aldehydes", "alcohols", "ethers"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Vinegar contains",
+                  "options": ["formic acid", "acetic acid", "citric acid", "benzoic acid"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Benzaldehyde, with no α-H, undergoes",
+                  "options": ["aldol condensation", "Cannizzaro reaction", "iodoform reaction", "Fehling's test"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The strongest acid is",
+                  "options": ["CH₃COOH", "ClCH₂COOH", "Cl₃CCOOH", "CH₃CH₂COOH"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "C₃H₆O giving an iodoform test but not Tollens' test is",
+                  "options": ["propanal", "propanone", "propan-1-ol", "propene"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the iodoform test for?",
+                  "answer": "Compounds with a CH₃CO− group (or CH₃CH(OH)−) give yellow iodoform with I₂ and NaOH."
+                },
+                {
+                  "q": "Why are carboxylic acids more acidic than phenols?",
+                  "answer": "The carboxylate ion is stabilised by two equivalent resonance forms with charge on oxygen atoms."
+                },
+                {
+                  "q": "Name a reaction to reduce C=O to CH₂.",
+                  "answer": "Clemmensen (Zn-Hg, HCl) or Wolff-Kishner reduction."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "amines",
+      "title": "Amines",
+      "book": "Chemistry",
+      "topics": [
+        {
+          "id": "amines-basicity-diazonium",
+          "title": "Amines: basicity, reactions and diazonium salts",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Classify and name amines.",
+              "Prepare amines by reduction, Gabriel synthesis and Hoffmann bromamide reaction.",
+              "Compare the basic strength of amines.",
+              "Explain tests for amines and reactions of diazonium salts."
+            ],
+            "prerequisites": ["Carbonyls and nitro compounds.", "Lewis bases."],
+            "keywords": [
+              {
+                "term": "Amine",
+                "meaning": "A derivative of ammonia with H replaced by alkyl or aryl groups."
+              },
+              {
+                "term": "Basicity",
+                "meaning": "Ability to accept a proton, measured by pK_b."
+              },
+              {
+                "term": "Diazonium salt",
+                "meaning": "ArN₂⁺X⁻, made from aniline and nitrous acid at 0–5 °C."
+              },
+              {
+                "term": "Coupling reaction",
+                "meaning": "Diazonium salts joining phenols or amines to make azo dyes."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Fishy smell",
+                "steps": ["Mention that the smell of fish comes from amines and that lemon juice removes it."],
+                "ask": ["Why does acid remove the smell?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Amine lab",
+                "steps": [
+                  "Open the amines activity on the wall. Compare basicity of amines and make an azo dye by coupling.",
+                  "Groups order methylamine, ammonia and aniline by basic strength."
+                ],
+                "ask": ["Why is aniline the weakest?"],
+                "activity": {
+                  "id": "p12-science-amines"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Primary, secondary, tertiary amines; IUPAC names.",
+                  "Preparation: reduction of nitro compounds and nitriles, ammonolysis, Gabriel phthalimide (primary only), Hoffmann bromamide (one carbon less).",
+                  "Basicity: aliphatic amines stronger than NH₃ (+I effect, solvation); aniline weaker (lone pair in resonance). Hinsberg's test and carbylamine test (primary amines).",
+                  "Diazotisation of aniline at 0–5 °C; Sandmeyer (CuCl, CuBr, CuCN), replacement by I, F, OH, H; coupling to azo dyes. Protecting −NH₂ by acetylation before nitration."
+                ],
+                "ask": ["Why must diazotisation be done at 0–5 °C?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Synthesis",
+                "steps": ["Plan the steps from benzene to chlorobenzene through a diazonium salt."],
+                "ask": ["Why not chlorinate benzene directly to get a pure product?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Arrange ammonia, methylamine and aniline in order of basic strength."
+                ]
+              }
+            ],
+            "recap": "Amines are derivatives of ammonia, made by reducing nitro compounds and nitriles, by Gabriel synthesis or by the Hoffmann bromamide reaction. Aliphatic amines are stronger bases than ammonia, while aniline is weaker because its lone pair is shared with the ring. Hinsberg's and carbylamine tests identify amines, and diazonium salts are versatile intermediates for dyes and substituted benzenes.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Aniline is a",
+                  "options": ["primary aromatic amine", "secondary amine", "tertiary amine", "amide"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Diazotisation is carried out at",
+                  "options": ["100 °C", "0–5 °C", "room temperature", "−50 °C"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The weakest base is",
+                  "options": ["CH₃NH₂", "NH₃", "C₆H₅NH₂", "(CH₃)₂NH"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "The carbylamine test is given by",
+                  "options": ["tertiary amines", "primary amines", "secondary amines", "amides"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The Hoffmann bromamide reaction converts acetamide into",
+                  "options": ["ethylamine", "methylamine", "acetic acid", "acetonitrile"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why is aniline a weaker base than ammonia?",
+                  "answer": "Its nitrogen lone pair is delocalised into the benzene ring, so it is less available for a proton."
+                },
+                {
+                  "q": "What is the Sandmeyer reaction?",
+                  "answer": "Replacing −N₂⁺ in a diazonium salt by Cl, Br or CN using copper(I) salts."
+                },
+                {
+                  "q": "Why can't Gabriel synthesis make aniline?",
+                  "answer": "Aryl halides do not undergo nucleophilic substitution with phthalimide anion."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "biomolecules",
+      "title": "Biomolecules",
+      "book": "Chemistry",
+      "topics": [
+        {
+          "id": "carbohydrates-proteins-vitamins-nucleic-acids",
+          "title": "Carbohydrates, proteins, vitamins and nucleic acids",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Classify carbohydrates and describe glucose, sucrose, starch and cellulose.",
+              "Describe amino acids, peptide bonds, protein structure and denaturation.",
+              "Name vitamins and deficiency diseases.",
+              "Describe nucleic acids, DNA and RNA, and hormones briefly."
+            ],
+            "prerequisites": ["Organic functional groups.", "Biology of biomolecules."],
+            "keywords": [
+              {
+                "term": "Monosaccharide",
+                "meaning": "A simple sugar that cannot be hydrolysed further, like glucose."
+              },
+              {
+                "term": "Glycosidic linkage",
+                "meaning": "The bond joining sugar units."
+              },
+              {
+                "term": "Zwitter ion",
+                "meaning": "An amino acid form with both + and − charges."
+              },
+              {
+                "term": "Nucleotide",
+                "meaning": "Sugar + phosphate + base, the unit of nucleic acids."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Food label",
+                "steps": ["Show a food label listing carbohydrates, proteins, fats and vitamins."],
+                "ask": ["What does each do in our body?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Biomolecule lab",
+                "steps": [
+                  "Open the biomolecules activity on the wall. Build glucose rings, join amino acids and pair DNA bases.",
+                  "Groups test glucose and sucrose with Fehling's solution (or discuss)."
+                ],
+                "ask": ["Why is sucrose non-reducing?"],
+                "activity": {
+                  "id": "p12-science-biomolecules"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Carbohydrates: mono-, oligo-, polysaccharides; reducing and non-reducing sugars. Glucose: open chain and cyclic (α and β), evidence from reactions. Sucrose, maltose, lactose; starch (amylose, amylopectin), cellulose, glycogen.",
+                  "Amino acids: essential and non-essential; zwitter ions. Peptide bond; primary to quaternary structure; fibrous and globular proteins; denaturation (boiling egg, curdling milk). Enzymes.",
+                  "Vitamins: fat-soluble (A, D, E, K) and water-soluble (B, C); deficiency: night blindness, rickets, scurvy, beriberi.",
+                  "Nucleic acids: DNA (deoxyribose, A, G, C, T, double helix) and RNA (ribose, U); functions in heredity and protein synthesis. Hormones briefly."
+                ],
+                "ask": ["Why can't humans digest cellulose?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Match diseases",
+                "steps": ["Groups match vitamins to deficiency diseases and food sources."],
+                "ask": ["Which vitamins can be stored in the body?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the sugar in DNA and the base found only in RNA."
+                ]
+              }
+            ],
+            "recap": "Biomolecules include carbohydrates (sugars, starch, cellulose), proteins built from amino acids by peptide bonds and folded into levels of structure, vitamins needed in small amounts to prevent deficiency diseases, and nucleic acids, DNA and RNA, made of nucleotides that store and use genetic information.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Glucose is a",
+                  "options": ["disaccharide", "monosaccharide", "polysaccharide", "protein"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Scurvy is caused by lack of vitamin",
+                  "options": ["A", "C", "D", "K"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Sucrose is a non-reducing sugar because",
+                  "options": [
+                    "it has no carbon",
+                    "the reducing groups of both units are in the glycosidic bond",
+                    "it is a protein",
+                    "it is a polysaccharide"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The base found in RNA but not DNA is",
+                  "options": ["thymine", "uracil", "adenine", "cytosine"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Boiling an egg changes its protein by",
+                  "options": [
+                    "hydrolysing peptide bonds",
+                    "denaturation of secondary and tertiary structure",
+                    "adding sugar",
+                    "forming DNA"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a peptide bond?",
+                  "answer": "An amide bond −CO−NH− formed between the carboxyl group of one amino acid and the amino group of another."
+                },
+                {
+                  "q": "Name two fat-soluble vitamins.",
+                  "answer": "Vitamins A and D (also E and K)."
+                },
+                {
+                  "q": "What are the products of hydrolysis of sucrose?",
+                  "answer": "Glucose and fructose."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "introduction-to-polymer-chemistry",
+      "title": "Introduction to Polymer Chemistry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Introduction to Polymer Chemistry",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define polymers and polymerisation.",
+              "Classify polymers by source, structure, forces and method.",
+              "Describe important polymers and their monomers.",
+              "Explain rubber, vulcanisation and biodegradable polymers."
+            ],
+            "prerequisites": ["Hydrocarbons; carbonyl compounds."],
+            "keywords": [
+              {
+                "term": "Polymer",
+                "meaning": "A large molecule made of many repeating units (monomers)."
+              },
+              {
+                "term": "Addition polymerisation",
+                "meaning": "Joining unsaturated monomers without loss of any molecule."
+              },
+              {
+                "term": "Condensation polymerisation",
+                "meaning": "Joining monomers with loss of small molecules like water."
+              },
+              {
+                "term": "Vulcanisation",
+                "meaning": "Heating rubber with sulphur to form cross-links and make it tougher."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Things around us",
+                "steps": ["Show a plastic bucket, nylon rope, rubber band and cotton cloth."],
+                "ask": ["What do they have in common?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Polymer cards",
+                "steps": [
+                  "Groups match polymers to monomers and uses: polythene, PVC, Teflon, nylon-6,6, terylene, bakelite, natural rubber.",
+                  "They classify each as addition or condensation."
+                ],
+                "ask": ["Which polymers can be remoulded?"],
+                "materials": ["Polymer cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Polymers are macromolecules of repeating monomer units. Natural (cellulose, proteins, rubber), semi-synthetic (rayon) and synthetic (nylon, polythene).",
+                  "Structure: linear (HDPE), branched (LDPE), cross-linked (bakelite). Forces: elastomers (rubber), fibres (nylon), thermoplastics (polythene, PVC, softened on heating) and thermosets (bakelite, set permanently).",
+                  "Addition polymers: polythene (ethene), PVC (vinyl chloride), Teflon (tetrafluoroethene), polystyrene. Condensation polymers: nylon-6,6 (hexamethylenediamine + adipic acid), terylene (ethylene glycol + terephthalic acid), bakelite (phenol + formaldehyde).",
+                  "Natural rubber is cis-polyisoprene. Vulcanisation with sulphur makes it harder and less sticky. Synthetic rubbers: Buna-S, neoprene.",
+                  "Biodegradable polymers like PHBV and nylon-2-nylon-6 reduce plastic waste. Recycling codes help sort plastics."
+                ],
+                "ask": ["Why can PVC pipes be bent with heat but a bakelite switch cannot?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Plastic audit",
+                "steps": ["Groups list plastics at home and suggest alternatives or recycling."],
+                "ask": ["Which item could be replaced first?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the monomers of nylon-6,6."
+                ]
+              }
+            ],
+            "recap": "Polymers are long chains of monomers made by addition or condensation. They are classified by source, structure and forces. Polythene, PVC, nylon, terylene, bakelite and rubber are common; vulcanisation and biodegradable polymers improve use and sustainability.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Polythene is made from",
+                  "options": ["ethene", "styrene", "propene", "phenol"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Bakelite is a",
+                  "options": ["thermoplastic", "thermosetting polymer", "elastomer", "fibre"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Teflon is made from",
+                  "options": ["vinyl chloride", "ethylene glycol", "tetrafluoroethene", "isoprene"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Natural rubber is a polymer of",
+                  "options": ["styrene", "ethene", "adipic acid", "isoprene"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "Vulcanisation introduces",
+                  "options": ["sulphur cross-links", "nitrogen atoms", "water molecules", "chlorine atoms"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Distinguish addition and condensation polymerisation.",
+                  "answer": "Addition joins monomers without loss; condensation loses small molecules like water."
+                },
+                {
+                  "q": "Give one biodegradable polymer.",
+                  "answer": "PHBV (or nylon-2-nylon-6)."
+                },
+                {
+                  "q": "Give one use of Teflon.",
+                  "answer": "Non-stick cookware coating."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Chemistry"
+    },
+    {
+      "id": "green-chemistry-and-nanochemistry",
+      "title": "Green Chemistry and Nanochemistry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Green Chemistry and Nanochemistry",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the need for green chemistry and its principles.",
+              "Calculate atom economy.",
+              "Describe nanoscale and nanomaterials.",
+              "Describe applications and risks of nanotechnology."
+            ],
+            "prerequisites": ["Chemistry in everyday life; solid state."],
+            "keywords": [
+              {
+                "term": "Green chemistry",
+                "meaning": "Designing chemical products and processes that reduce or eliminate hazardous substances."
+              },
+              {
+                "term": "Atom economy",
+                "meaning": "Percentage of reactant atoms that end up in the desired product."
+              },
+              {
+                "term": "Nanoscale",
+                "meaning": "Sizes from about 1 to 100 nanometres."
+              },
+              {
+                "term": "Nanomaterial",
+                "meaning": "A material with at least one dimension in the nanoscale."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Clean factory",
+                "steps": ["Show photos of a polluting chimney and a solar-powered plant."],
+                "ask": ["Can chemistry be both useful and clean?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Atom economy",
+                "steps": [
+                  "Groups compute atom economy of two routes to the same product from given equations.",
+                  "They compare waste formed."
+                ],
+                "ask": ["Which route is greener and why?"],
+                "materials": ["Worksheet", "Calculator"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Green chemistry aims to prevent waste rather than treat it. Paul Anastas and John Warner gave 12 principles, such as prevention of waste, atom economy, less hazardous synthesis, safer solvents, energy efficiency, renewable feedstocks, catalysis and design for degradation.",
+                  "Atom economy = (molar mass of desired product / total molar mass of reactants) x 100. Addition reactions have 100 per cent atom economy.",
+                  "Examples: using water or supercritical CO2 as solvent, enzymes as catalysts, and dry-cleaning without harmful solvents.",
+                  "Nanoscale is 1 to 100 nm (1 nm = 10 to the -9 m). Nanoparticles have a huge surface area to volume ratio and new optical, electrical and catalytic properties.",
+                  "Synthesis: top-down (breaking bulk) or bottom-up (building from atoms). Uses: TiO2 and ZnO in sunscreens, silver nanoparticles as antibacterials, carbon nanotubes in strong light materials, drug delivery and water purification. Risks: toxicity and environmental effects need study."
+                ],
+                "ask": ["Why do nanoparticles behave differently from bulk material?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Nano in daily life",
+                "steps": ["Groups list products that may contain nanomaterials."],
+                "ask": ["Which needs more safety testing?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for atom economy."
+                ]
+              }
+            ],
+            "recap": "Green chemistry designs safer, low-waste processes guided by 12 principles and measured by atom economy. Nanochemistry uses 1-100 nm materials with special properties in medicine, sunscreens and materials, with care for risks.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Nanoscale ranges from about",
+                  "options": ["1 to 100 nm", "1 to 100 mm", "1 to 100 m", "1 to 100 pm only"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The 12 principles of green chemistry were given by",
+                  "options": ["Haber and Bosch", "Anastas and Warner", "Bohr and Rutherford", "Mendeleev"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "An addition reaction has atom economy of",
+                  "options": ["50 per cent", "0 per cent", "100 per cent", "25 per cent"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Nanoparticles have a high",
+                  "options": ["density only", "boiling point", "mass", "surface area to volume ratio"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "Silver nanoparticles are used mainly as",
+                  "options": ["antibacterial agents", "fuels", "fertilisers", "sweeteners"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is green chemistry?",
+                  "answer": "Designing products and processes that reduce hazardous substances."
+                },
+                {
+                  "q": "Give two principles of green chemistry.",
+                  "answer": "Prevention of waste and use of safer solvents."
+                },
+                {
+                  "q": "Give one use of nanomaterials.",
+                  "answer": "TiO2 nanoparticles in sunscreens."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Chemistry"
+    }
+  ]
+}

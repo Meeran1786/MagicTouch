@@ -1,0 +1,2083 @@
+{
+  "board": "msbshse",
+  "level": "inter-2",
+  "subject": "maths",
+  "subjectName": "Mathematics and Statistics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. Chapter names follow the Maharashtra State Board (MSBSHSE) Std XII Mathematics and Statistics Part I and Part II textbooks for 2026-27. Chapters that match the CBSE Class 11 or 12 syllabus share those period plans; the rest are written for Maharashtra. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "mathematical-logic",
+      "title": "Mathematical Logic",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Mathematical Logic",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Identify statements and their truth values.",
+              "Use connectives and build truth tables.",
+              "Recognise tautology, contradiction and contingency.",
+              "Apply logic to quantifiers, negations and switching circuits."
+            ],
+            "prerequisites": ["Sets; simple reasoning."],
+            "keywords": [
+              {
+                "term": "Statement",
+                "meaning": "A sentence that is either true or false, but not both."
+              },
+              {
+                "term": "Tautology",
+                "meaning": "A compound statement that is true for every truth value of its parts."
+              },
+              {
+                "term": "Contrapositive",
+                "meaning": "For p implies q, the statement not q implies not p."
+              },
+              {
+                "term": "Quantifier",
+                "meaning": "A phrase such as 'for all' or 'there exists' that tells how many cases a statement covers."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Is it a statement?",
+                "steps": ["Read out: 'Mumbai is in Maharashtra', 'Close the door', 'x + 2 = 5'."],
+                "ask": ["Which of these can be called true or false?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Truth table race",
+                "steps": [
+                  "Groups build truth tables for p and q, p or q, p implies q, and p iff q.",
+                  "They compare p implies q with not q implies not p."
+                ],
+                "ask": ["Which two columns always match?"],
+                "materials": ["Chart paper", "Markers"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A statement has one truth value, T or F. Commands, questions, exclamations and open sentences with unknowns are not statements.",
+                  "Connectives: negation (not p), conjunction (p and q, true only when both are true), disjunction (p or q, false only when both are false), conditional (p implies q, false only when p is T and q is F) and biconditional (p iff q, true when both have the same value).",
+                  "Tautology: always true (p or not p). Contradiction: always false (p and not p). Contingency: neither. Logically equivalent statements have identical truth table columns.",
+                  "Converse q implies p, inverse not p implies not q, contrapositive not q implies not p; a conditional is equivalent to its contrapositive. De Morgan: not (p and q) = not p or not q; not (p or q) = not p and not q. Duality swaps and with or, and T with F.",
+                  "Quantifiers: the negation of 'for all x, P(x)' is 'there exists x such that not P(x)'. Switching circuits: switches in series act as 'and', in parallel act as 'or'."
+                ],
+                "ask": ["Why is a conditional equivalent to its contrapositive but not its converse?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Circuit to logic",
+                "steps": [
+                  "Pairs draw a lamp circuit with switches S1 and S2 in parallel, then in series with S3, and write it as (p or q) and r."
+                ],
+                "ask": ["When does the lamp glow?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the negation of: 'All students passed.'"
+                ]
+              }
+            ],
+            "recap": "Statements carry one truth value. Connectives build compound statements tested by truth tables. Tautologies are always true, contradictions always false. A conditional equals its contrapositive. De Morgan's laws negate and/or, and switching circuits model and/or.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which of these is a statement?",
+                  "options": ["Shut the window.", "How are you?", "2 + 3 = 6", "x + 1 = 4"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "p and q is true only when",
+                  "options": ["p is true", "both p and q are true", "q is true", "either is true"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "p implies q is false when",
+                  "options": ["p is F, q is T", "both are F", "both are T", "p is T, q is F"],
+                  "answer": 3
+                },
+                {
+                  "level": "medium",
+                  "q": "The contrapositive of p implies q is",
+                  "options": ["not q implies not p", "q implies p", "not p implies not q", "p implies not q"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "p or not p is a",
+                  "options": ["contradiction", "tautology", "contingency", "open sentence"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a tautology?",
+                  "answer": "A statement that is true for all truth values of its components."
+                },
+                {
+                  "q": "Write the negation of p and q.",
+                  "answer": "not p or not q (De Morgan's law)."
+                },
+                {
+                  "q": "Switches in series correspond to which connective?",
+                  "answer": "Conjunction (and)."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics and Statistics Part I"
+    },
+    {
+      "id": "matrices",
+      "title": "Matrices",
+      "book": "Mathematics and Statistics Part I",
+      "topics": [
+        {
+          "id": "matrix-algebra",
+          "title": "Matrices: types, operations and transpose",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Write the order and types of matrices.",
+              "Add, subtract and multiply matrices.",
+              "Find the transpose and identify symmetric and skew-symmetric matrices.",
+              "Know when a matrix is invertible."
+            ],
+            "prerequisites": ["Systems of linear equations.", "Tables of numbers."],
+            "keywords": [
+              {
+                "term": "Matrix",
+                "meaning": "A rectangular array of numbers in rows and columns."
+              },
+              {
+                "term": "Order",
+                "meaning": "m × n, the number of rows and columns."
+              },
+              {
+                "term": "Symmetric matrix",
+                "meaning": "A matrix equal to its transpose, A′ = A."
+              },
+              {
+                "term": "Identity matrix",
+                "meaning": "A square matrix with 1s on the diagonal and 0s elsewhere."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Shop table",
+                "steps": [
+                  "Two shops sell pens, pencils and erasers in different numbers on two days. Put the data in rows and columns."
+                ],
+                "ask": ["How can we add the two days quickly?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Matrix practice",
+                "steps": [
+                  "Groups multiply a 2 × 3 matrix of quantities by a 3 × 1 matrix of prices to get each shop's takings."
+                ],
+                "ask": ["Why must the inner orders match?"],
+                "materials": ["Worksheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Types: row, column, square, diagonal, scalar, identity, zero. Equality.",
+                  "Addition and scalar multiplication (same order). Multiplication: (m × n)(n × p); AB ≠ BA in general; AB = 0 does not mean A or B is 0.",
+                  "Transpose (A′)′ = A, (AB)′ = B′A′. Any square matrix = symmetric part + skew-symmetric part.",
+                  "Invertible matrix: AB = BA = I; found by elementary operations (later by determinants)."
+                ],
+                "ask": ["Why isn't matrix multiplication commutative?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Split it",
+                "steps": ["Write A = [[1, 5],[−1, 2]] as the sum of a symmetric and a skew-symmetric matrix."],
+                "ask": ["Check your answer by adding."]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the condition for multiplying two matrices."
+                ]
+              }
+            ],
+            "recap": "Matrices arrange numbers in rows and columns and come in many types. They add when orders match and multiply when the columns of the first equal the rows of the second; multiplication is not commutative. The transpose swaps rows and columns, and every square matrix splits into symmetric and skew-symmetric parts. Some square matrices have inverses.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A matrix with 2 rows and 3 columns has order",
+                  "options": ["3 × 2", "2 × 3", "6", "5"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The transpose of a row matrix is a",
+                  "options": ["row matrix", "column matrix", "square matrix", "zero matrix"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If A is 2 × 3 and B is 3 × 4, AB has order",
+                  "options": ["3 × 3", "2 × 4", "4 × 2", "not defined"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A skew-symmetric matrix has diagonal elements",
+                  "options": ["1", "0", "any", "−1"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "(AB)′ equals",
+                  "options": ["A′B′", "B′A′", "AB", "BA"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Is AB = BA always?",
+                  "answer": "No, matrix multiplication is generally not commutative."
+                },
+                {
+                  "q": "What is a symmetric matrix?",
+                  "answer": "A square matrix with A′ = A, i.e. aᵢⱼ = aⱼᵢ."
+                },
+                {
+                  "q": "Write the 3 × 3 identity matrix.",
+                  "answer": "1s on the main diagonal and 0s elsewhere."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigonometric-functions",
+      "title": "Trigonometric Functions",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Trigonometric Functions",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find principal and general solutions of trigonometric equations.",
+              "Apply the sine, cosine and projection rules.",
+              "Solve triangles and find their area.",
+              "Use inverse trigonometric functions and their principal values."
+            ],
+            "prerequisites": ["Trigonometric ratios and identities from Std XI."],
+            "keywords": [
+              {
+                "term": "Principal solution",
+                "meaning": "A solution of a trigonometric equation lying in 0 to 2 pi."
+              },
+              {
+                "term": "General solution",
+                "meaning": "An expression with an integer n that gives every solution."
+              },
+              {
+                "term": "Sine rule",
+                "meaning": "a/sin A = b/sin B = c/sin C = 2R in any triangle."
+              },
+              {
+                "term": "Principal value",
+                "meaning": "The value of an inverse trigonometric function in its chosen main range."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Ladder problem",
+                "steps": ["A ladder leans on a wall; we know two sides and an angle of a triangle."],
+                "ask": ["Can we find the third side without a right angle?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Solutions on a circle",
+                "steps": [
+                  "Groups mark all angles from 0 to 4 pi where sin x = 1/2 on a unit circle drawing.",
+                  "They spot the repeating pattern."
+                ],
+                "ask": ["How do we write all of them in one formula?"],
+                "materials": ["Unit circle sheets", "Protractor"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "General solutions: sin x = 0 gives x = n pi; cos x = 0 gives x = (2n + 1) pi/2; tan x = 0 gives x = n pi, where n is an integer.",
+                  "sin x = sin a gives x = n pi + (-1) to the n times a; cos x = cos a gives x = 2n pi plus or minus a; tan x = tan a gives x = n pi + a. sin squared x = sin squared a gives x = n pi plus or minus a.",
+                  "Sine rule a/sin A = b/sin B = c/sin C. Cosine rule a squared = b squared + c squared - 2bc cos A. Projection rule a = b cos C + c cos B.",
+                  "Area of a triangle = (1/2) bc sin A. Half-angle formulas use s = (a + b + c)/2.",
+                  "Inverse functions: principal value ranges are sin inverse in [-pi/2, pi/2], cos inverse in [0, pi], tan inverse in (-pi/2, pi/2). Example: sin inverse (1/2) = pi/6, cos inverse (-1/2) = 2 pi/3; tan inverse x + tan inverse y = tan inverse ((x + y)/(1 - xy)) when xy < 1."
+                ],
+                "ask": ["Why does sin x = 1/2 have infinitely many solutions?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Survey problem",
+                "steps": [
+                  "Pairs find the distance across a lake using two sides 80 m and 60 m with an included angle of 60 degrees."
+                ],
+                "ask": ["Which rule do you use?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the general solution of tan x = 1."
+                ]
+              }
+            ],
+            "recap": "Trigonometric equations have principal and general solutions. The sine, cosine and projection rules solve any triangle, and area = (1/2) bc sin A. Inverse functions take principal values in fixed ranges.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The general solution of sin x = 0 is",
+                  "options": ["x = n pi", "x = 2n pi", "x = n pi/2", "x = (2n+1) pi"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The principal value of cos inverse (1/2) is",
+                  "options": ["pi/6", "pi/3", "2pi/3", "pi/2"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "In a triangle a/sin A equals",
+                  "options": ["R", "R/2", "a + b", "2R"],
+                  "answer": 3
+                },
+                {
+                  "level": "medium",
+                  "q": "Area of a triangle with b = 6, c = 8, A = 30 degrees is",
+                  "options": ["12", "24", "48", "6"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The principal solutions of tan x = -1 are",
+                  "options": ["pi/4, 5pi/4", "3pi/4, 7pi/4", "pi/4, 3pi/4", "pi/2, 3pi/2"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the cosine rule.",
+                  "answer": "a squared = b squared + c squared - 2bc cos A."
+                },
+                {
+                  "q": "Write the general solution of cos x = cos a.",
+                  "answer": "x = 2n pi plus or minus a."
+                },
+                {
+                  "q": "Find sin inverse (-1/2).",
+                  "answer": "-pi/6."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics and Statistics Part I"
+    },
+    {
+      "id": "pair-of-straight-lines",
+      "title": "Pair of Straight Lines",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Pair of Straight Lines",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the combined equation of two lines.",
+              "Identify a homogeneous second-degree equation as a pair of lines through the origin.",
+              "Find the angle between the lines and the conditions for perpendicular and coincident lines.",
+              "Test whether a general second-degree equation is a pair of lines."
+            ],
+            "prerequisites": ["Straight lines: slope, angle between lines."],
+            "keywords": [
+              {
+                "term": "Combined equation",
+                "meaning": "The product of the equations of two lines, set equal to zero."
+              },
+              {
+                "term": "Homogeneous equation",
+                "meaning": "An equation in which every term has the same degree, such as ax squared + 2hxy + by squared = 0."
+              },
+              {
+                "term": "Perpendicular pair",
+                "meaning": "A pair of lines meeting at 90 degrees: a + b = 0."
+              },
+              {
+                "term": "Coincident lines",
+                "meaning": "Two lines that are the same: h squared = ab."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Two roads",
+                "steps": ["Two roads cross at a junction at the origin of a map grid."],
+                "ask": ["Can one equation describe both roads?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Multiply and see",
+                "steps": [
+                  "Groups multiply (y - 2x)(y + 3x) = 0 and expand.",
+                  "They read off a, h and b and check m1 + m2 and m1 m2."
+                ],
+                "ask": ["What links the slopes to the coefficients?"],
+                "materials": ["Graph paper", "Worksheets"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "If u = 0 and v = 0 are two lines, uv = 0 is their combined equation. ax squared + 2hxy + by squared = 0 is a pair of lines through the origin, real and distinct when h squared > ab.",
+                  "Slopes: m1 + m2 = -2h/b and m1 m2 = a/b (b not zero).",
+                  "Acute angle between them: tan theta equals 2 root(h squared - ab)/(a + b), taken in absolute value. Lines are perpendicular when a + b = 0 and coincident when h squared = ab.",
+                  "The general equation ax squared + 2hxy + by squared + 2gx + 2fy + c = 0 is a pair of lines if abc + 2fgh - af squared - bg squared - ch squared = 0 (and h squared is at least ab).",
+                  "Example: x squared - 5xy + 6y squared = 0 factors as (x - 2y)(x - 3y) = 0, giving lines x = 2y and x = 3y."
+                ],
+                "ask": ["Why must every term have degree 2 for lines through the origin?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find the angle",
+                "steps": ["Pairs find the angle between the lines of 3x squared + 10xy + 3y squared = 0."],
+                "ask": ["Are they perpendicular?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the condition for ax squared + 2hxy + by squared = 0 to be perpendicular lines."
+                ]
+              }
+            ],
+            "recap": "A homogeneous second-degree equation gives two lines through the origin with m1 + m2 = -2h/b and m1 m2 = a/b. The angle formula gives perpendicular (a + b = 0) and coincident (h squared = ab) cases. A determinant condition tests a general equation.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "x squared - y squared = 0 represents",
+                  "options": ["a circle", "lines y = x and y = -x", "a parabola", "a point"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Lines of ax squared + 2hxy + by squared = 0 are perpendicular if",
+                  "options": ["a + b = 0", "h = 0", "a = b", "h squared = ab"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "For x squared + 4xy + 3y squared = 0, m1 + m2 equals",
+                  "options": ["4/3", "-3", "-4/3", "1/3"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Lines are coincident when",
+                  "options": ["a + b = 0", "h = 0", "a = 0", "h squared = ab"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "The combined equation of y = 2x and y = -x is",
+                  "options": [
+                    "y squared - xy - 2x squared = 0",
+                    "y squared + xy + 2x squared = 0",
+                    "y squared - 2x squared = 0",
+                    "y squared + xy - 2x squared = 0"
+                  ],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write the combined equation of the coordinate axes.",
+                  "answer": "xy = 0."
+                },
+                {
+                  "q": "What is m1 m2 for ax squared + 2hxy + by squared = 0?",
+                  "answer": "a/b."
+                },
+                {
+                  "q": "When is the pair real and distinct?",
+                  "answer": "When h squared > ab."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics and Statistics Part I"
+    },
+    {
+      "id": "vectors",
+      "title": "Vectors",
+      "book": "Mathematics and Statistics Part I",
+      "topics": [
+        {
+          "id": "vectors-dot-cross",
+          "title": "Vectors: addition, dot product and cross product",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Represent vectors and their types and components.",
+              "Add vectors and use the section formula.",
+              "Find the scalar (dot) product and projection.",
+              "Find the vector (cross) product and area of triangles and parallelograms."
+            ],
+            "prerequisites": ["Coordinate geometry.", "Trigonometry."],
+            "keywords": [
+              {
+                "term": "Unit vector",
+                "meaning": "A vector of length 1, the vector divided by its length."
+              },
+              {
+                "term": "Position vector",
+                "meaning": "Vector from the origin to a point."
+              },
+              {
+                "term": "Dot product",
+                "meaning": "a·b = ab cos θ, a scalar, where a and b are the lengths."
+              },
+              {
+                "term": "Cross product",
+                "meaning": "a × b, a vector of size ab sin θ perpendicular to both a and b."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Pulling a cart",
+                "steps": ["Two students pull a cart with ropes at different angles. Ask how to find the total pull."],
+                "ask": ["Does direction matter?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Vector practice",
+                "steps": ["Groups find a + b, a·b and a × b for a = i + 2j + 3k and b = 2i − j + k."],
+                "ask": ["Are a and b perpendicular?"],
+                "materials": ["Worksheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Vectors: magnitude and direction; zero, unit, equal, collinear vectors; components xi + yj + zk; direction cosines.",
+                  "Triangle and parallelogram laws; section formula (ma + nb)/(m + n).",
+                  "Dot product: a·b = a₁b₁ + a₂b₂ + a₃b₃; perpendicular if zero; projection of a on b = a·b/|b|; work = F·d.",
+                  "Cross product by determinant; a × b = −b × a; area of parallelogram |a × b|, triangle ½|a × b|; torque."
+                ],
+                "ask": ["Why is the dot product a scalar but the cross product a vector?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Area",
+                "steps": ["Find the area of the triangle with vertices (1, 1, 1), (1, 2, 3), (2, 3, 1)."],
+                "ask": ["Which vectors did you cross?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the condition for two vectors to be perpendicular."
+                ]
+              }
+            ],
+            "recap": "Vectors have size and direction and are written in components along i, j and k. They add by the triangle law and divide segments by the section formula. The dot product gives angles, projections and work, and is zero for perpendicular vectors. The cross product gives a perpendicular vector whose size is the area of a parallelogram.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The magnitude of 3i + 4j is",
+                  "options": ["7", "5", "12", "25"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "i · i equals",
+                  "options": ["0", "1", "i", "−1"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Vectors a and b are perpendicular if",
+                  "options": ["a × b = 0", "a · b = 0", "a = b", "a + b = 0"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "i × j equals",
+                  "options": ["k", "−k", "0", "1"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "For a = i + 2j + 3k and b = 2i − j + k, a · b equals",
+                  "options": ["3", "5", "0", "7"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find a unit vector along 3i + 4j.",
+                  "answer": "(3i + 4j)/5."
+                },
+                {
+                  "q": "Write the area of a triangle with sides a and b as vectors.",
+                  "answer": "Half the magnitude of a × b."
+                },
+                {
+                  "q": "What is the projection of a on b?",
+                  "answer": "a · b divided by the length of b."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "line-and-plane",
+      "title": "Line and Plane",
+      "book": "Mathematics and Statistics Part I",
+      "topics": [
+        {
+          "id": "lines-in-space",
+          "title": "Lines in space: direction cosines, angles and shortest distance",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find direction cosines and ratios of a line.",
+              "Write the equation of a line in vector and Cartesian forms.",
+              "Find the angle between two lines.",
+              "Find the shortest distance between two skew lines and between parallel lines."
+            ],
+            "prerequisites": ["Vectors.", "3D coordinates from Class 11."],
+            "keywords": [
+              {
+                "term": "Direction cosines",
+                "meaning": "Cosines l, m, n of the angles a line makes with the axes; l² + m² + n² = 1."
+              },
+              {
+                "term": "Direction ratios",
+                "meaning": "Numbers proportional to direction cosines."
+              },
+              {
+                "term": "Skew lines",
+                "meaning": "Lines that are neither parallel nor intersecting."
+              },
+              {
+                "term": "Shortest distance",
+                "meaning": "Length of the common perpendicular between two lines."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Room edges",
+                "steps": [
+                  "Point to the edge between the ceiling and front wall and the edge between the floor and side wall."
+                ],
+                "ask": ["Do they meet? Are they parallel?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Line lab",
+                "steps": [
+                  "Open the three-dimensional geometry activity on the wall. Draw lines through points and see skew lines and their common perpendicular.",
+                  "Groups write the line through (1, 2, 3) parallel to 2i + j − k."
+                ],
+                "ask": ["How many forms can you write it in?"],
+                "activity": {
+                  "id": "p11-maths-three-d"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Direction cosines l, m, n; direction ratios; DCs of the line through two points.",
+                  "Line: r = a + λb (vector); (x − x₁)/a = (y − y₁)/b = (z − z₁)/c (Cartesian).",
+                  "Angle: cos θ = |b₁ · b₂|/(|b₁||b₂|); perpendicular if b₁ · b₂ = 0.",
+                  "Shortest distance between skew lines = |(a₂ − a₁) · (b₁ × b₂)|/|b₁ × b₂|; parallel lines |b × (a₂ − a₁)|/|b|."
+                ],
+                "ask": ["Why is the common perpendicular the shortest path?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Angle",
+                "steps": ["Find the angle between the lines with direction ratios (1, 1, 2) and (√3 − 1, −√3 − 1, 4)."],
+                "ask": ["Are they perpendicular?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the vector equation of a line through a point a parallel to b."
+                ]
+              }
+            ],
+            "recap": "A line in space has direction cosines and direction ratios and can be written in vector form r = a + λb or Cartesian form. The angle between lines comes from the dot product of their directions. Skew lines never meet, and the shortest distance between them is along their common perpendicular, found with the cross product.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "l² + m² + n² equals",
+                  "options": ["0", "1", "3", "2"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Lines that are neither parallel nor intersecting are",
+                  "options": ["coplanar", "skew", "perpendicular", "concurrent"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The direction cosines of the x-axis are",
+                  "options": ["(0, 1, 0)", "(1, 0, 0)", "(0, 0, 1)", "(1, 1, 1)"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Two lines with direction ratios (1, 2, 3) and (3, 0, −1) are",
+                  "options": ["parallel", "perpendicular", "the same", "skew always"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The line through (1, 2, 3) parallel to 2i + j − k is",
+                  "options": [
+                    "(x − 1)/2 = (y − 2)/1 = (z − 3)/(−1)",
+                    "(x − 2)/1 = (y − 1)/2 = (z + 1)/3",
+                    "x/2 = y = −z",
+                    "(x + 1)/2 = (y + 2) = (z + 3)/(−1)"
+                  ],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What are direction ratios?",
+                  "answer": "Any three numbers proportional to the direction cosines of a line."
+                },
+                {
+                  "q": "When are two lines perpendicular?",
+                  "answer": "When the dot product of their direction vectors is zero."
+                },
+                {
+                  "q": "What are skew lines? Give an example in a room.",
+                  "answer": "Non-parallel lines that never meet, like a ceiling edge and a non-adjacent floor edge."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "linear-programming",
+      "title": "Linear Programming",
+      "book": "Mathematics and Statistics Part I",
+      "topics": [
+        {
+          "id": "lpp-graphical-method",
+          "title": "Linear programming: graphical method",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain an LPP: objective function, decision variables and constraints.",
+              "Form LPPs from word problems.",
+              "Find the feasible region graphically.",
+              "Use the corner point method to find the optimum."
+            ],
+            "prerequisites": ["Linear inequalities.", "Straight-line graphs."],
+            "keywords": [
+              {
+                "term": "Objective function",
+                "meaning": "The linear function Z = ax + by to maximise or minimise."
+              },
+              {
+                "term": "Constraints",
+                "meaning": "Linear inequalities that limit the variables."
+              },
+              {
+                "term": "Feasible region",
+                "meaning": "The common region satisfying all constraints."
+              },
+              {
+                "term": "Corner point",
+                "meaning": "A vertex of the feasible region, where the optimum lies."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Bakery choice",
+                "steps": [
+                  "A bakery makes cakes and biscuits with limited flour and oven time. Ask how many of each give the most profit."
+                ],
+                "ask": ["Why can't they make unlimited cakes?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Feasible region",
+                "steps": [
+                  "Open the linear inequalities activity on the wall to shade half-planes.",
+                  "Groups shade x + y ≤ 4, x + 3y ≤ 6, x, y ≥ 0 and list the corners."
+                ],
+                "ask": ["How many corners did you find?"],
+                "activity": {
+                  "id": "p11-maths-inequalities"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "LPP: decision variables x, y ≥ 0; objective Z = ax + by; linear constraints.",
+                  "Forming from word problems: diet, manufacturing, transportation.",
+                  "Graph constraints, shade the feasible region (bounded or unbounded).",
+                  "Corner point theorem: optimum is at a corner. Evaluate Z at each; for unbounded regions check with an extra inequality."
+                ],
+                "ask": ["Why does the optimum lie at a corner?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Solve",
+                "steps": ["Maximise Z = 3x + 2y subject to x + y ≤ 4, x + 3y ≤ 6, x, y ≥ 0."],
+                "ask": ["Which corner wins?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the three parts of a linear programming problem."
+                ]
+              }
+            ],
+            "recap": "A linear programming problem maximises or minimises a linear objective under linear constraints. We graph the constraints to find the feasible region, then evaluate the objective at each corner point; the best value lies at a corner. LPPs solve real problems of diet, production and transport.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The function to be optimised is the",
+                  "options": ["constraint", "objective function", "feasible region", "corner"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The optimum of an LPP occurs at a",
+                  "options": ["centre", "corner point", "midpoint", "random point"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Non-negative constraints are",
+                  "options": ["x, y ≤ 0", "x, y ≥ 0", "x + y = 0", "x = y"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The corner points of x + y ≤ 4, x, y ≥ 0 are",
+                  "options": ["(0,0), (4,0), (0,4)", "(4,4) only", "(0,0) only", "(2,2), (4,0)"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Max Z = 3x + 2y with x + y ≤ 4, x + 3y ≤ 6, x, y ≥ 0 is",
+                  "options": ["10", "12", "8", "9"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a feasible region?",
+                  "answer": "The set of points satisfying all constraints of an LPP."
+                },
+                {
+                  "q": "State the corner point theorem.",
+                  "answer": "If an optimum exists for a bounded feasible region, it occurs at a corner point."
+                },
+                {
+                  "q": "Give one real use of LPP.",
+                  "answer": "Planning a diet at least cost, or production for most profit."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "differentiation",
+      "title": "Differentiation",
+      "book": "Mathematics and Statistics Part II",
+      "topics": [
+        {
+          "id": "continuity-chain-rule",
+          "title": "Continuity, differentiability and the chain rule",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Test functions for continuity at a point.",
+              "Relate differentiability and continuity.",
+              "Differentiate composite, implicit, inverse trigonometric, exponential and logarithmic functions.",
+              "Use logarithmic and parametric differentiation and second derivatives; state Rolle's and Mean Value theorems."
+            ],
+            "prerequisites": ["Limits and derivatives.", "Functions."],
+            "keywords": [
+              {
+                "term": "Continuous function",
+                "meaning": "f is continuous at a if the limit equals f(a)."
+              },
+              {
+                "term": "Chain rule",
+                "meaning": "d/dx f(g(x)) = f′(g(x)) g′(x)."
+              },
+              {
+                "term": "Implicit differentiation",
+                "meaning": "Differentiating both sides of an equation that is not solved for y."
+              },
+              {
+                "term": "Mean Value Theorem",
+                "meaning": "Somewhere the tangent slope equals the average slope over an interval."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Draw without lifting",
+                "steps": [
+                  "Ask students to draw y = x², y = 1/x and the greatest integer function without lifting the pen."
+                ],
+                "ask": ["Where did you have to lift the pen?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Continuity lab",
+                "steps": [
+                  "Open the limits activity on the wall. Check left and right limits at jumps and corners.",
+                  "Groups decide if f(x) = |x| (modulus) is continuous and differentiable at 0."
+                ],
+                "ask": ["Why does the corner matter?"],
+                "activity": {
+                  "id": "p11-maths-limits"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Continuity: left limit = right limit = f(a). Sums, products and quotients of continuous functions are continuous.",
+                  "Differentiable ⇒ continuous, but not conversely (modulus at 0).",
+                  "Chain rule; implicit; d/dx sin⁻¹ x = 1/√(1 − x²), d/dx tan⁻¹ x = 1/(1 + x²); d/dx eˣ = eˣ, d/dx log x = 1/x.",
+                  "Logarithmic differentiation for xˣ; parametric dy/dx = (dy/dt)/(dx/dt); second derivative. Rolle's theorem and the Mean Value Theorem."
+                ],
+                "ask": ["Can a function be continuous but not differentiable?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Differentiate",
+                "steps": ["Differentiate y = sin(x²), x² + y² = 25 and y = xˣ."],
+                "ask": ["Which method did each need?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Give an example of a function continuous but not differentiable at a point."
+                ]
+              }
+            ],
+            "recap": "A function is continuous where its limit equals its value. Differentiable functions are continuous, but corners like the modulus function at 0 are continuous without a derivative. The chain rule, implicit, logarithmic and parametric differentiation handle complex functions, and Rolle's and the Mean Value theorems link average and instant rates.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The derivative of eˣ is",
+                  "options": ["x eˣ⁻¹", "eˣ", "log x", "1/x"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The derivative of log x is",
+                  "options": ["x", "1/x", "eˣ", "log x"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The modulus function at x = 0 is",
+                  "options": ["not continuous", "continuous but not differentiable", "differentiable", "undefined"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "d/dx sin(x²) is",
+                  "options": ["cos(x²)", "2x cos(x²)", "2 sin x", "x² cos x"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "For x² + y² = 25, dy/dx is",
+                  "options": ["x/y", "−x/y", "y/x", "−y/x"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the chain rule.",
+                  "answer": "If y = f(u) and u = g(x), then dy/dx = (dy/du)(du/dx)."
+                },
+                {
+                  "q": "Find dy/dx if x = t², y = 2t.",
+                  "answer": "dy/dx = 2/(2t) = 1/t."
+                },
+                {
+                  "q": "State Rolle's theorem.",
+                  "answer": "If f is continuous on [a, b], differentiable on (a, b) and f(a) = f(b), then f′(c) = 0 for some c in (a, b)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "applications-of-derivatives",
+      "title": "Applications of Derivatives",
+      "book": "Mathematics and Statistics Part II",
+      "topics": [
+        {
+          "id": "rates-extrema",
+          "title": "Rates of change, increasing functions and maxima and minima",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use derivatives as rates of change.",
+              "Find intervals where functions increase or decrease.",
+              "Find local maxima and minima with first and second derivative tests.",
+              "Solve real-life optimisation problems."
+            ],
+            "prerequisites": ["Differentiation.", "Graphs of functions."],
+            "keywords": [
+              {
+                "term": "Rate of change",
+                "meaning": "dy/dx, how fast y changes with x."
+              },
+              {
+                "term": "Increasing function",
+                "meaning": "f′(x) > 0 on an interval."
+              },
+              {
+                "term": "Critical point",
+                "meaning": "Where f′(x) = 0 or does not exist."
+              },
+              {
+                "term": "Local maximum",
+                "meaning": "A point higher than all nearby points."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Best box",
+                "steps": ["Give a square card of side 18 cm. Cut equal squares from corners and fold a box."],
+                "ask": ["What cut size gives the biggest box?"],
+                "materials": ["Square cards, scissors"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Optimise on the wall",
+                "steps": [
+                  "Open the application of derivatives activity on the wall. Change the corner cut and watch the volume graph peak.",
+                  "Groups write V(x) = x(18 − 2x)² and find where V′ = 0."
+                ],
+                "ask": ["Does the wall agree with your answer?"],
+                "activity": {
+                  "id": "p12-maths-derivatives"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Rate of change: area of a circle grows at dA/dt = 2πr dr/dt.",
+                  "Increasing when f′ > 0, decreasing when f′ < 0; find intervals from critical points.",
+                  "First derivative test (sign change) and second derivative test (f″ < 0 maximum, f″ > 0 minimum); absolute extrema on closed intervals.",
+                  "Optimisation: write the quantity as a function of one variable, differentiate, check."
+                ],
+                "ask": ["Why check the second derivative?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Fencing",
+                "steps": ["A farmer has 100 m of fence for a rectangle. Find the dimensions for the largest area."],
+                "ask": ["What shape is best?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the second derivative test for a local maximum."
+                ]
+              }
+            ],
+            "recap": "Derivatives measure rates of change. A function increases where f′ > 0 and decreases where f′ < 0. Critical points, found from f′ = 0, are tested by sign change or by f″ to find maxima and minima. These tools solve real problems like the largest box or the cheapest design.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A function is increasing where its derivative is",
+                  "options": ["negative", "positive", "zero", "undefined"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "At a local maximum, f′(x) is",
+                  "options": ["positive", "zero", "negative", "infinite"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "f(x) = x² − 4x has a minimum at x =",
+                  "options": ["4", "2", "0", "−2"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If r increases at 2 cm/s, the area of a circle at r = 5 cm increases at",
+                  "options": ["10π cm²/s", "20π cm²/s", "25π cm²/s", "5π cm²/s"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "From an 18 cm square, the corner cut for the largest open box is",
+                  "options": ["2 cm", "3 cm", "4 cm", "6 cm"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a critical point?",
+                  "answer": "A point where f′(x) = 0 or f′ does not exist."
+                },
+                {
+                  "q": "Find the maximum area of a rectangle with perimeter 100 m.",
+                  "answer": "A 25 m by 25 m square, area 625 m²."
+                },
+                {
+                  "q": "When is f″(c) < 0 at a critical point?",
+                  "answer": "Then c is a local maximum."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "indefinite-integration",
+      "title": "Indefinite Integration",
+      "book": "Mathematics and Statistics Part II",
+      "topics": [
+        {
+          "id": "indefinite-and-definite-integrals",
+          "title": "Integration: methods and definite integrals",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain integration as anti-differentiation.",
+              "Use standard integrals and integration by substitution.",
+              "Use partial fractions and integration by parts.",
+              "Evaluate definite integrals using the fundamental theorem and properties."
+            ],
+            "prerequisites": ["Derivatives.", "Algebra of fractions."],
+            "keywords": [
+              {
+                "term": "Antiderivative",
+                "meaning": "A function whose derivative is the given function."
+              },
+              {
+                "term": "Substitution",
+                "meaning": "Changing the variable to simplify an integral."
+              },
+              {
+                "term": "Integration by parts",
+                "meaning": "∫u v dx = u∫v dx − ∫(u′∫v dx) dx."
+              },
+              {
+                "term": "Definite integral",
+                "meaning": "∫ from a to b f(x) dx = F(b) − F(a)."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Reverse gear",
+                "steps": [
+                  "Ask: if the speed of a car at each moment is known, how can we find the distance travelled?"
+                ],
+                "ask": ["What is the opposite of differentiating?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Method sort",
+                "steps": ["Groups sort ten integrals into substitution, parts, partial fractions or standard form."],
+                "ask": ["What clue tells you which method?"],
+                "materials": ["Integral cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "∫xⁿ dx = xⁿ⁺¹/(n + 1) + C; standard integrals of sin, cos, sec², eˣ, 1/x.",
+                  "Substitution (∫2x cos(x²) dx); trig identities; special forms like ∫dx/(x² + a²).",
+                  "Partial fractions for rational functions; by parts (ILATE order), ∫x eˣ dx.",
+                  "Definite integral as limit of a sum; fundamental theorem; properties such as ∫₀^a f(x) dx = ∫₀^a f(a − x) dx and odd/even functions on [−a, a]."
+                ],
+                "ask": ["Why do we add a constant C?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Property trick",
+                "steps": ["Evaluate ∫ from 0 to π/2 of sin x/(sin x + cos x) dx using a property."],
+                "ask": ["Why does adding the two forms help?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: Find ∫(3x² + 2x) dx."]
+              }
+            ],
+            "recap": "Integration reverses differentiation. Standard forms, substitution, partial fractions and integration by parts handle most integrals. A definite integral is F(b) − F(a) by the fundamental theorem, and properties of definite integrals often give quick answers.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "∫ cos x dx equals",
+                  "options": ["−sin x + C", "sin x + C", "cos x + C", "tan x + C"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "∫ 1/x dx equals",
+                  "options": ["x² + C", "log x + C (x > 0)", "1/x² + C", "eˣ + C"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "∫ 2x cos(x²) dx equals",
+                  "options": ["sin(x²) + C", "cos(x²) + C", "2 sin x + C", "x² sin x + C"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "∫ from 0 to 1 of 2x dx is",
+                  "options": ["2", "1", "0.5", "0"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "∫ from 0 to π/2 of sin x/(sin x + cos x) dx equals",
+                  "options": ["π/2", "π/4", "1", "0"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find ∫ x eˣ dx.",
+                  "answer": "x eˣ − eˣ + C."
+                },
+                {
+                  "q": "What is ∫ from −a to a of an odd function?",
+                  "answer": "0."
+                },
+                {
+                  "q": "State the fundamental theorem of calculus.",
+                  "answer": "If F′ = f, then ∫ from a to b of f(x) dx = F(b) − F(a)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "definite-integration",
+      "title": "Definite Integration",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Definite Integration",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Interpret a definite integral as a limit of a sum.",
+              "Apply the fundamental theorem of calculus.",
+              "Use the properties of definite integrals.",
+              "Evaluate integrals using substitution and symmetry."
+            ],
+            "prerequisites": ["Indefinite integration."],
+            "keywords": [
+              {
+                "term": "Definite integral",
+                "meaning": "The value of the integral of f from a to b: F(b) - F(a), where F is an antiderivative."
+              },
+              {
+                "term": "Limits of integration",
+                "meaning": "The lower and upper values a and b."
+              },
+              {
+                "term": "Even function",
+                "meaning": "f(-x) = f(x); its integral from -a to a is twice that from 0 to a."
+              },
+              {
+                "term": "Odd function",
+                "meaning": "f(-x) = -f(x); its integral from -a to a is zero."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Area under a speed graph",
+                "steps": ["A car moves at 20 m/s for 5 s: the area under the graph is 100 m."],
+                "ask": ["What if speed changes every moment?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Strips under a curve",
+                "steps": [
+                  "Groups split the area under y = x squared from 0 to 1 into 4 and then 10 strips and add them.",
+                  "They watch the sum approach a value."
+                ],
+                "ask": ["What number does the sum approach?"],
+                "materials": ["Graph paper", "Calculator"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "The definite integral from a to b of f(x) dx is the limit of sums of f times small widths. Fundamental theorem: it equals F(b) - F(a) where F' = f.",
+                  "Examples: integral from 0 to 1 of x squared dx = 1/3; integral from 0 to pi/2 of sin x dx = 1; integral from 1 to e of (1/x) dx = 1.",
+                  "Properties: swapping limits changes the sign; the integral from a to b splits at any c; the integral from 0 to a of f(x) equals the integral from 0 to a of f(a - x).",
+                  "Symmetry: over -a to a, an even function gives 2 times the integral from 0 to a and an odd function gives 0. The integral from 0 to 2a of f(x) is 2 times the integral from 0 to a if f(2a - x) = f(x), else 0 if f(2a - x) = -f(x).",
+                  "With substitution, change the limits too. Classic: the integral from 0 to pi/2 of sin to the n over (sin to the n + cos to the n) dx = pi/4, by the f(a - x) property."
+                ],
+                "ask": ["Why does an odd function integrate to zero over -a to a?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Property hunt",
+                "steps": ["Pairs evaluate the integral from -1 to 1 of x cubed cos x dx in one line."],
+                "ask": ["Which property saves all the work?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Evaluate the integral from 0 to 2 of 3x squared dx."
+                ]
+              }
+            ],
+            "recap": "A definite integral is a limit of sums and equals F(b) - F(a). Properties such as f(a - x), splitting, and even/odd symmetry make hard integrals easy. Change limits when you substitute.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The integral from 0 to 1 of x dx is",
+                  "options": ["1/2", "1", "2", "0"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The integral from -2 to 2 of x cubed dx is",
+                  "options": ["8", "0", "16", "4"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The integral from 0 to pi of sin x dx is",
+                  "options": ["0", "1", "pi", "2"],
+                  "answer": 3
+                },
+                {
+                  "level": "medium",
+                  "q": "Swapping the limits of a definite integral",
+                  "options": ["changes its sign", "doubles it", "leaves it the same", "makes it zero"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The integral from 0 to pi/2 of root(sin x)/(root(sin x) + root(cos x)) dx is",
+                  "options": ["pi/2", "pi/4", "1", "0"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the fundamental theorem of calculus (second form).",
+                  "answer": "The integral from a to b of f(x) dx = F(b) - F(a), where F' = f."
+                },
+                {
+                  "q": "Evaluate the integral from 0 to 1 of e to the x dx.",
+                  "answer": "e - 1."
+                },
+                {
+                  "q": "What is the integral from -a to a of an odd function?",
+                  "answer": "0."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics and Statistics Part II"
+    },
+    {
+      "id": "application-of-definite-integration",
+      "title": "Application of Definite Integration",
+      "book": "Mathematics and Statistics Part II",
+      "topics": [
+        {
+          "id": "area-under-curves",
+          "title": "Area under curves",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the area between a curve and the x-axis or y-axis.",
+              "Find areas bounded by simple curves such as circles, parabolas and ellipses.",
+              "Find the area between a curve and a line.",
+              "Interpret areas in real situations."
+            ],
+            "prerequisites": ["Definite integrals.", "Conic sections."],
+            "keywords": [
+              {
+                "term": "Area under a curve",
+                "meaning": "∫ from a to b of y dx when y ≥ 0."
+              },
+              {
+                "term": "Strip method",
+                "meaning": "Adding thin vertical or horizontal strips to find area."
+              },
+              {
+                "term": "Bounded region",
+                "meaning": "A region enclosed by curves and lines."
+              },
+              {
+                "term": "Symmetry",
+                "meaning": "Using equal parts of a figure to simplify area work."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Odd-shaped field",
+                "steps": ["Show a field with one curved edge. Ask how a farmer could find its area."],
+                "ask": ["Can we use rectangles?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Strips",
+                "steps": [
+                  "Groups estimate the area under y = x² from 0 to 2 using four rectangles, then compare with ∫ x² dx."
+                ],
+                "ask": ["How close was the estimate?"],
+                "materials": ["Graph paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Area = ∫ from a to b of y dx (vertical strips) or ∫ x dy (horizontal strips); take the size when the curve is below the axis.",
+                  "Circle x² + y² = a²: area πa²; ellipse πab, using symmetry.",
+                  "Parabola y² = 4ax and its latus rectum; area between y = x and y = x².",
+                  "Draw a sketch first, find intersection points, set limits."
+                ],
+                "ask": ["Why sketch before integrating?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Between curves",
+                "steps": ["Find the area between y = x² and y = x."],
+                "ask": ["Where do they meet?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the integral for the area under y = f(x) from x = a to x = b."
+                ]
+              }
+            ],
+            "recap": "Definite integrals give areas under curves using thin strips. With sketches, intersection points and symmetry, we find areas of circles, ellipses, parabolic regions and regions between curves and lines.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The area under y = 2 from x = 0 to 3 is",
+                  "options": ["2", "6", "3", "5"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The area of the circle x² + y² = 4 is",
+                  "options": ["2π", "4π", "16π", "π"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The area under y = x² from 0 to 3 is",
+                  "options": ["9", "27", "3", "6"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The area of the ellipse x²/9 + y²/4 = 1 is",
+                  "options": ["6π", "36π", "13π", "5π"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The area between y = x² and y = x is",
+                  "options": ["1/2", "1/6", "1/3", "1"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why take the size of the integral for a curve below the x-axis?",
+                  "answer": "The integral is negative there, but area is positive."
+                },
+                {
+                  "q": "Find the area under y = x from 0 to 4.",
+                  "answer": "8 square units."
+                },
+                {
+                  "q": "What is the first step in an area problem?",
+                  "answer": "Sketch the region and find the points of intersection."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "differential-equations",
+      "title": "Differential Equations",
+      "book": "Mathematics and Statistics Part II",
+      "topics": [
+        {
+          "id": "solving-first-order-des",
+          "title": "Differential equations: order, degree and solutions",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find order and degree of differential equations.",
+              "Form a differential equation from a family of curves.",
+              "Solve variables-separable and homogeneous equations.",
+              "Solve linear first-order equations with an integrating factor."
+            ],
+            "prerequisites": ["Integration.", "Derivatives."],
+            "keywords": [
+              {
+                "term": "Differential equation",
+                "meaning": "An equation with derivatives of an unknown function."
+              },
+              {
+                "term": "Order",
+                "meaning": "The highest derivative in the equation."
+              },
+              {
+                "term": "General solution",
+                "meaning": "A solution with arbitrary constants."
+              },
+              {
+                "term": "Integrating factor",
+                "meaning": "e^(∫P dx) for dy/dx + Py = Q."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Growing money",
+                "steps": ["Ask: if money grows at a rate proportional to the amount, how does it grow over time?"],
+                "ask": ["Can you write the rate as an equation?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Classify",
+                "steps": [
+                  "Groups classify given equations as separable, homogeneous or linear, and write their order and degree."
+                ],
+                "ask": ["Which clue tells you the type?"],
+                "materials": ["Equation cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Order and degree (degree defined when the equation is a polynomial in derivatives).",
+                  "Forming equations by eliminating constants (y = Ae^(2x) gives y′ = 2y).",
+                  "Separable: dy/dx = g(x)h(y). Homogeneous: dy/dx = F(y/x), put y = vx.",
+                  "Linear: dy/dx + Py = Q; IF = e^(∫P dx); y × IF = ∫Q × IF dx + C. Uses: growth, decay, cooling."
+                ],
+                "ask": ["Why do general solutions have constants?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Solve",
+                "steps": ["Solve dy/dx + y/x = x² and the growth equation dP/dt = kP."],
+                "ask": ["Which method did each need?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the integrating factor for dy/dx + Py = Q."
+                ]
+              }
+            ],
+            "recap": "Differential equations link a function to its derivatives; their order is the highest derivative. We form them from families of curves and solve first-order ones by separating variables, by y = vx for homogeneous equations or by an integrating factor for linear ones. They model growth, decay and cooling.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The order of d²y/dx² + 3dy/dx = 0 is",
+                  "options": ["1", "2", "3", "0"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The number of constants in the general solution of a 2nd-order equation is",
+                  "options": ["1", "2", "0", "3"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The integrating factor of dy/dx + y/x = x² is",
+                  "options": ["x", "eˣ", "1/x", "log x"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "dy/dx = y has the general solution",
+                  "options": ["y = x + C", "y = Ceˣ", "y = Cx", "y = eˣ + C"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The solution of dy/dx + y/x = x² is",
+                  "options": ["xy = x⁴/4 + C", "y = x³ + C", "xy = x³ + C", "y = x⁴/4 + C"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Form the differential equation of y = Ae^(2x).",
+                  "answer": "dy/dx = 2y."
+                },
+                {
+                  "q": "What substitution solves a homogeneous equation?",
+                  "answer": "y = vx."
+                },
+                {
+                  "q": "Solve dy/dx = x/y.",
+                  "answer": "y² − x² = C."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "probability-distributions",
+      "title": "Probability Distributions",
+      "book": "Mathematics and Statistics Part II",
+      "topics": [
+        {
+          "id": "conditional-bayes-distributions",
+          "title": "Conditional probability, Bayes' theorem and random variables",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find conditional probability and use the multiplication rule.",
+              "Identify independent events.",
+              "Use the theorem of total probability and Bayes' theorem.",
+              "Find the probability distribution and mean of a random variable."
+            ],
+            "prerequisites": ["Probability from Class 11.", "Sets."],
+            "keywords": [
+              {
+                "term": "Conditional probability",
+                "meaning": "P(A given B) = P(A ∩ B)/P(B)."
+              },
+              {
+                "term": "Independent events",
+                "meaning": "P(A ∩ B) = P(A)P(B)."
+              },
+              {
+                "term": "Bayes' theorem",
+                "meaning": "Finds the probability of a cause given the result."
+              },
+              {
+                "term": "Random variable",
+                "meaning": "A number assigned to each outcome of an experiment."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Medical test",
+                "steps": [
+                  "A test is 99% accurate for a rare disease. Ask: if a person tests positive, are they almost surely ill?"
+                ],
+                "ask": ["What else should we know?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Probability lab",
+                "steps": [
+                  "Open the probability activity on the wall. Draw from two bags and track conditional probabilities on a tree.",
+                  "Groups draw a tree for picking a bag then a ball."
+                ],
+                "ask": ["How does the first pick change the second?"],
+                "activity": {
+                  "id": "p11-maths-probability"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "P(A|B) = P(A ∩ B)/P(B); multiplication rule P(A ∩ B) = P(A)P(B|A).",
+                  "Independent events: P(A ∩ B) = P(A)P(B); not the same as mutually exclusive.",
+                  "Total probability: P(A) = Σ P(Eᵢ)P(A|Eᵢ). Bayes: P(Eᵢ|A) = P(Eᵢ)P(A|Eᵢ)/Σ P(Eⱼ)P(A|Eⱼ).",
+                  "Random variable X, probability distribution (sum 1), mean E(X) = Σ xᵢpᵢ."
+                ],
+                "ask": ["Can two events be both independent and mutually exclusive?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Bags",
+                "steps": [
+                  "Bag I has 3 red, 4 black; bag II has 5 red, 6 black. A bag is chosen at random and a red ball drawn. Find the probability it came from bag II."
+                ],
+                "ask": ["Did the result surprise you?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for conditional probability."
+                ]
+              }
+            ],
+            "recap": "Conditional probability updates chances when we know something has happened. Independent events multiply their probabilities. The theorem of total probability combines cases, and Bayes' theorem works backwards from a result to its likely cause. A random variable's distribution lists values with probabilities, and its mean is the expected value.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "If A and B are independent, P(A ∩ B) equals",
+                  "options": ["P(A) + P(B)", "P(A)P(B)", "0", "1"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The probabilities of a distribution add to",
+                  "options": ["0", "1", "100", "any value"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If P(A ∩ B) = 0.2 and P(B) = 0.5, then P(A given B) is",
+                  "options": ["0.1", "0.4", "0.7", "0.25"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The mean of X taking 0, 1, 2 with probabilities 0.25, 0.5, 0.25 is",
+                  "options": ["0.5", "1", "1.5", "2"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Bag I: 3 red, 4 black; bag II: 5 red, 6 black. A red ball came from bag II with probability",
+                  "options": ["33/68", "35/68", "1/2", "5/11"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Bayes' theorem in words.",
+                  "answer": "The probability of a cause given an outcome equals the probability of the cause times the outcome given it, divided by the total probability of the outcome."
+                },
+                {
+                  "q": "Are mutually exclusive events independent?",
+                  "answer": "No (unless one has probability 0); if one happens the other cannot."
+                },
+                {
+                  "q": "Find the expected number of heads in two coin tosses.",
+                  "answer": "1."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "binomial-distribution",
+      "title": "Binomial Distribution",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Binomial Distribution",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Identify Bernoulli trials.",
+              "Use the binomial probability formula.",
+              "Find the mean and variance of a binomial distribution.",
+              "Solve real problems with binomial probabilities."
+            ],
+            "prerequisites": ["Probability; combinations; random variables."],
+            "keywords": [
+              {
+                "term": "Bernoulli trial",
+                "meaning": "A trial with only two outcomes, success and failure, with fixed probability."
+              },
+              {
+                "term": "Binomial distribution",
+                "meaning": "The number of successes in n independent Bernoulli trials: P(X = r) = nCr p to the r q to the n - r."
+              },
+              {
+                "term": "Mean",
+                "meaning": "np for a binomial distribution."
+              },
+              {
+                "term": "Variance",
+                "meaning": "npq, where q = 1 - p."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Coin tosses",
+                "steps": ["Toss a coin 4 times and count heads; collect class results."],
+                "ask": ["How often do we get exactly 2 heads?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Pascal and probability",
+                "steps": [
+                  "Groups list all 16 outcomes of 4 tosses and count those with 0, 1, 2, 3, 4 heads.",
+                  "They compare counts with 4C0 to 4C4."
+                ],
+                "ask": ["Why do combinations appear?"],
+                "materials": ["Coins", "Tally sheets"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Bernoulli trials: independent, finite number n, two outcomes, constant success probability p (failure q = 1 - p).",
+                  "X ~ B(n, p): P(X = r) = nCr p to the r q to the (n - r), r = 0, 1, ..., n. These are the terms of (q + p) to the n, so they add to 1.",
+                  "Mean = np, variance = npq, standard deviation = root(npq). Variance is always less than the mean since q < 1.",
+                  "Example: 4 fair coin tosses, P(exactly 2 heads) = 4C2 (1/2) to the 4 = 6/16 = 3/8. P(at least one head) = 1 - (1/2) to the 4 = 15/16.",
+                  "Use 'at least' via the complement. Example: if 10% of bulbs are faulty, P(none faulty in 5) = 0.9 to the 5, about 0.59."
+                ],
+                "ask": ["Why do the probabilities add up to 1?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Check the claim",
+                "steps": ["Pairs test: 'mean 4 and variance 5' for a binomial. Is it possible?"],
+                "ask": ["What does npq < np tell you?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the mean of B(20, 0.3)."
+                ]
+              }
+            ],
+            "recap": "Binomial distributions count successes in n independent two-outcome trials: P(X = r) = nCr p to the r q to the n - r, mean np, variance npq. Use complements for 'at least' questions.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "For B(n, p) the mean is",
+                  "options": ["np", "npq", "n/p", "pq"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The probability of exactly 2 heads in 4 fair tosses is",
+                  "options": ["1/4", "3/8", "1/2", "1/16"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "For B(10, 0.4), the variance is",
+                  "options": ["4", "6", "0.24", "2.4"],
+                  "answer": 3
+                },
+                {
+                  "level": "medium",
+                  "q": "Which cannot be a binomial with mean 6?",
+                  "options": ["variance 8", "variance 3", "variance 2", "variance 4.2"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "If mean = 4 and variance = 2, then n is",
+                  "options": ["4", "8", "16", "2"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the conditions for Bernoulli trials.",
+                  "answer": "Finite independent trials, two outcomes each, constant probability of success."
+                },
+                {
+                  "q": "Write P(X = 0) for B(n, p).",
+                  "answer": "q to the n."
+                },
+                {
+                  "q": "Find the variance of B(16, 1/2).",
+                  "answer": "16 x 1/2 x 1/2 = 4."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics and Statistics Part II"
+    }
+  ]
+}
