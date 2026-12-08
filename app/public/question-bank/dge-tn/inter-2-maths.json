@@ -1,0 +1,2133 @@
+{
+  "board": "dge-tn",
+  "level": "inter-2",
+  "subject": "maths",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Questions are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "applications-of-matrices-and-determinants",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Determinants, adjoint, inverse and linear equations"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The determinant of [[2, 3],[1, 4]] is",
+          "options": ["5", "11", "8", "−5"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "A matrix with determinant zero is",
+          "options": ["identity", "singular", "symmetric", "invertible"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If det A = 3 for a 2 × 2 matrix, then det(2A) is",
+          "options": ["6", "12", "3", "9"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A(adj A) equals",
+          "options": ["A", "(det A) I", "I", "adj A"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "The area of the triangle with vertices (0, 0), (4, 0), (0, 3) is",
+          "options": ["12", "6", "7", "3.5"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "When does AX = B have a unique solution?",
+          "answer": "When det A ≠ 0."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Define a cofactor.",
+          "answer": "Aᵢⱼ = (−1)^(i+j) times the minor Mᵢⱼ."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does zero area of a triangle show?",
+          "answer": "The three points are collinear."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Determinant",
+          "right": "A number from a square matrix; zero means no inverse."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Cofactor",
+          "right": "Aᵢⱼ = (−1)^(i+j) Mᵢⱼ."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Adjoint",
+          "right": "Transpose of the cofactor matrix."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Singular matrix",
+          "right": "A square matrix with determinant zero."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "A square matrix with zero determinant is ____.",
+          "answer": "singular"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Interchanging two rows changes the sign of the ____.",
+          "answer": "determinant"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "The determinant of [[1, 2, 3],[0, 1, 4],[0, 0, 5]] is",
+          "options": ["6", "5", "0", "15"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Solve x + y + z = 6, x − y + z = 2, 2x + y − z = 1 by the matrix method.",
+          "answer": "A = [[1, 1, 1],[1, −1, 1],[2, 1, −1]], det A = 6, which is not zero, so a unique solution exists. Using X = A⁻¹B (or elimination): subtracting the first two equations gives 2y = 4, y = 2. Then x + z = 4 and 2x − z = −1, so 3x = 3, x = 1, z = 3. Solution x = 1, y = 2, z = 3."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Three villages are at points A(1, 1), B(4, 1) and C(4, 5) on a planning map. A field between them is to be fenced.",
+          "parts": [
+            {
+              "q": "Find the area of triangle ABC using determinants.",
+              "answer": "6 square units."
+            },
+            {
+              "q": "What would a zero area mean?",
+              "answer": "The three points are collinear."
+            },
+            {
+              "q": "Find the determinant of the matrix [[2, 3], [1, 4]].",
+              "answer": "5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "complex-numbers",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Complex numbers and quadratic equations"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "i² equals",
+          "options": ["1", "−1", "i", "0"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The conjugate of 2 − 5i is",
+          "options": ["2 + 5i", "−2 + 5i", "−2 − 5i", "5 − 2i"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The modulus of 3 + 4i is",
+          "options": ["7", "5", "1", "25"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "i³⁷ equals",
+          "options": ["1", "i", "−1", "−i"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "The roots of x² + x + 1 = 0 are",
+          "options": ["(−1 ± i√3)/2", "(1 ± i√3)/2", "−1 ± i", "(−1 ± √3)/2"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Find (2 + 3i)(1 − i).",
+          "answer": "2 − 2i + 3i − 3i² = 5 + i."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Write 1/i in the form a + ib.",
+          "answer": "−i, i.e. 0 − 1i."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does multiplying by i do on the Argand plane?",
+          "answer": "It rotates the point by 90° anticlockwise about the origin."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Imaginary unit",
+          "right": "i = √−1, so i² = −1."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Complex number",
+          "right": "z = a + ib with real part a and imaginary part b."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Conjugate",
+          "right": "z̄ = a − ib."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Modulus",
+          "right": "The distance of z from the origin, √(a² + b²)."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The real part of 4 − 7i is ____.",
+          "answer": "4"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "i⁴ equals ____.",
+          "answer": "1"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "(1 + i)² equals",
+          "options": ["2", "2i", "0", "1 + 2i"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Express (3 + 2i)/(1 − i) in the form a + ib and find its modulus.",
+          "answer": "Multiply by the conjugate: (3 + 2i)(1 + i)/((1 − i)(1 + i)) = (3 + 3i + 2i + 2i²)/2 = (1 + 5i)/2 = 1/2 + (5/2)i. Modulus = √(1/4 + 25/4) = √26/2."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "A student solves x² + 2x + 5 = 0 and finds the discriminant is negative.",
+          "parts": [
+            {
+              "q": "What is the discriminant?",
+              "answer": "−16."
+            },
+            {
+              "q": "Find the roots.",
+              "answer": "x = −1 ± 2i."
+            },
+            {
+              "q": "What is the product of the roots?",
+              "answer": "5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theory-of-equations",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Theory of Equations"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A cubic equation has how many roots?",
+          "options": ["1", "2", "3", "4"],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Sum of roots of x cubed - 6x squared + 11x - 6 = 0 is",
+          "options": ["6", "-6", "11", "-11"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If 2 + 3i is a root of a real cubic, another root is",
+          "options": ["3 + 2i", "2 - 3i", "-2 + 3i", "-2 - 3i"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The cubic with roots 1, 2, 3 is",
+          "options": [
+            "x cubed - 6x squared + 11x - 6 = 0",
+            "x cubed + 6x squared + 11x + 6 = 0",
+            "x cubed - 11x + 6 = 0",
+            "x cubed - 6 = 0"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "x cubed + 2x squared + 3x + 4 = 0 has how many positive real roots?",
+          "options": ["0", "1", "2", "3"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State Vieta's formula for product of roots of a cubic.",
+          "answer": "pqr = -d/a."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a reciprocal equation?",
+          "answer": "One unchanged when x is replaced by 1/x."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If root 3 is a root of a rational quadratic, what is the other root?",
+          "answer": "-root 3."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Vieta's formulae",
+          "right": "Relations between roots and coefficients of a polynomial."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Conjugate roots",
+          "right": "For real coefficients, complex roots occur in pairs a + ib and a - ib."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Reciprocal equation",
+          "right": "An equation unchanged when x is replaced by 1/x."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Descartes' rule of signs",
+          "right": "A rule bounding the number of positive and negative real roots."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Complex roots of real polynomials occur in ____ pairs.",
+          "answer": "conjugate"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Product of roots of 2x cubed - 3x squared + x - 5 = 0 is ____.",
+          "answer": "5/2"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "easy",
+          "q": "Form the quadratic with roots 4 and -1.",
+          "answer": "x squared - 3x - 4 = 0."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "How many sign changes in x cubed - 2x squared - x + 2?",
+          "answer": "Two."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "An nth degree equation has",
+          "options": ["n roots", "n + 1 roots", "n - 1 roots", "1 root"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "If roots of x cubed - 3x squared + kx - 1 = 0 are equal, they are each",
+          "options": ["3", "1", "-1", "0"],
+          "answer": 1
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Solve x cubed - 7x + 6 = 0 given 1 is a root.",
+          "answer": "Factor (x - 1)(x squared + x - 6); roots 1, 2, -3."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Find a quadratic with roots 1 + i and 1 - i.",
+          "answer": "x squared - 2x + 2 = 0."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Solve x cubed - 9x squared + 23x - 15 = 0 given its roots are in arithmetic progression.",
+          "answer": "Roots a - d, a, a + d; 3a = 9 so a = 3; product gives d = 2; roots 1, 3, 5."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "An engineer models the volume of a box as x cubed - 6x squared + 11x - 6 = 0 for certain lengths x in metres and knows x = 1 works.",
+          "parts": [
+            {
+              "q": "Factorise using x = 1.",
+              "answer": "(x - 1)(x squared - 5x + 6)."
+            },
+            {
+              "q": "Find the other roots.",
+              "answer": "2 and 3."
+            },
+            {
+              "q": "Check the sum of roots with Vieta.",
+              "answer": "1 + 2 + 3 = 6, which equals 6."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inverse-trigonometric-functions",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Inverse trigonometric functions"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The principal value of sin⁻¹(1) is",
+          "options": ["0", "π/2", "π", "−π/2"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The domain of cos⁻¹ x is",
+          "options": ["all reals", "[−1, 1]", "[0, π]", "(−1, 1)"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "cos⁻¹(−1/2) equals",
+          "options": ["−π/3", "2π/3", "π/3", "4π/3"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "sin⁻¹ x + cos⁻¹ x equals",
+          "options": ["π", "π/2", "0", "π/4"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "sin⁻¹(sin 2π/3) equals",
+          "options": ["2π/3", "π/3", "−π/3", "π/6"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Find tan⁻¹(−√3).",
+          "answer": "−π/3."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why do we need principal values?",
+          "answer": "A trig function takes each value at many angles; the principal branch picks one so the inverse is a function."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is the range of tan⁻¹ x?",
+          "answer": "(−π/2, π/2)."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Principal value",
+          "right": "The value of an inverse trig function within its chosen range."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "sin⁻¹ x",
+          "right": "The angle in [−π/2, π/2] whose sine is x."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "cos⁻¹ x",
+          "right": "The angle in [0, π] whose cosine is x."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "tan⁻¹ x",
+          "right": "The angle in (−π/2, π/2) whose tangent is x."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The principal value range of tan⁻¹ x is ____.",
+          "answer": "(−π/2, π/2)"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "sin⁻¹(1/2) equals ____.",
+          "answer": "π/6"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "tan⁻¹(1) + cot⁻¹(1) equals",
+          "options": ["π/4", "π/2", "π", "0"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Find the value of cos⁻¹(cos 7π/6) and explain why it is not 7π/6.",
+          "answer": "The range of cos⁻¹ is [0, π], and 7π/6 is outside it. cos 7π/6 = cos(2π − 7π/6) = cos 5π/6, and 5π/6 lies in [0, π]. So cos⁻¹(cos 7π/6) = 5π/6."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A ladder leans against a wall. Its foot is 5 m from the wall and its top is 5√3 m up the wall. An engineer wants the angle the ladder makes with the ground.",
+          "parts": [
+            {
+              "q": "Write the angle using an inverse function.",
+              "answer": "tan⁻¹(5√3/5) = tan⁻¹(√3)."
+            },
+            {
+              "q": "Find the angle.",
+              "answer": "π/3 (60°)."
+            },
+            {
+              "q": "What is the principal value range of tan⁻¹ x?",
+              "answer": "(−π/2, π/2)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-dimensional-analytical-geometry-ii",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Circle, parabola, ellipse and hyperbola"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The eccentricity of a parabola is",
+          "options": ["0", "1", "less than 1", "more than 1"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The centre of x² + y² = 16 is",
+          "options": ["(4, 4)", "(0, 0)", "(16, 0)", "(0, 4)"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The focus of y² = 12x is",
+          "options": ["(12, 0)", "(3, 0)", "(0, 3)", "(4, 0)"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "For an ellipse, e is",
+          "options": ["0", "1", "between 0 and 1", "more than 1"],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "The foci of x²/25 + y²/9 = 1 are",
+          "options": ["(±3, 0)", "(±4, 0)", "(±5, 0)", "(0, ±4)"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Find the centre and radius of x² + y² − 4x + 6y − 3 = 0.",
+          "answer": "Centre (2, −3), radius √(4 + 9 + 3) = 4."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is the latus rectum of y² = 4ax?",
+          "answer": "4a."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "For a hyperbola, how are a, b and c related?",
+          "answer": "c² = a² + b²."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Conic section",
+          "right": "A curve cut from a double cone by a plane."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Focus",
+          "right": "A fixed point used to define a conic."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Directrix",
+          "right": "A fixed line; a parabola's points are as far from the focus as from the directrix."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Eccentricity",
+          "right": "e = c/a: 0 for a circle, below 1 for an ellipse, 1 for a parabola, above 1 for a hyperbola."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "A circle is a conic with eccentricity ____.",
+          "answer": "0"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The directrix of y² = 8x is ____.",
+          "answer": "x = −2"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "The radius of x² + y² − 6x − 8y = 0 is",
+          "options": ["10", "5", "25", "7"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Find the equation of the ellipse with foci (±3, 0) and vertices (±5, 0), and its eccentricity and latus rectum.",
+          "answer": "a = 5, c = 3, b² = a² − c² = 16. Equation x²/25 + y²/16 = 1. e = c/a = 3/5. Latus rectum = 2b²/a = 32/5."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A satellite dish has a parabolic shape y² = 8x. Its receiver is placed at the focus.",
+          "parts": [
+            {
+              "q": "Where is the focus?",
+              "answer": "(2, 0)."
+            },
+            {
+              "q": "What is the equation of the directrix?",
+              "answer": "x = −2."
+            },
+            {
+              "q": "Why is the receiver kept at the focus?",
+              "answer": "Rays parallel to the axis reflect through the focus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "applications-of-vector-algebra",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Lines in space: direction cosines, angles and shortest distance"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "l² + m² + n² equals",
+          "options": ["0", "1", "3", "2"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Lines that are neither parallel nor intersecting are",
+          "options": ["coplanar", "skew", "perpendicular", "concurrent"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The direction cosines of the x-axis are",
+          "options": ["(0, 1, 0)", "(1, 0, 0)", "(0, 0, 1)", "(1, 1, 1)"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Two lines with direction ratios (1, 2, 3) and (3, 0, −1) are",
+          "options": ["parallel", "perpendicular", "the same", "skew always"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "The line through (1, 2, 3) parallel to 2i + j − k is",
+          "options": [
+            "(x − 1)/2 = (y − 2)/1 = (z − 3)/(−1)",
+            "(x − 2)/1 = (y − 1)/2 = (z + 1)/3",
+            "x/2 = y = −z",
+            "(x + 1)/2 = (y + 2) = (z + 3)/(−1)"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What are direction ratios?",
+          "answer": "Any three numbers proportional to the direction cosines of a line."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "When are two lines perpendicular?",
+          "answer": "When the dot product of their direction vectors is zero."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What are skew lines? Give an example in a room.",
+          "answer": "Non-parallel lines that never meet, like a ceiling edge and a non-adjacent floor edge."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Direction cosines",
+          "right": "Cosines l, m, n of the angles a line makes with the axes; l² + m² + n² = 1."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Direction ratios",
+          "right": "Numbers proportional to direction cosines."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Skew lines",
+          "right": "Lines that are neither parallel nor intersecting."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Shortest distance",
+          "right": "Length of the common perpendicular between two lines."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The direction cosines of the y-axis are ____.",
+          "answer": "(0, 1, 0)"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Parallel lines have proportional ____ ratios.",
+          "answer": "direction"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Direction ratios of the line through (1, 2, 3) and (4, 6, 3) are",
+          "options": ["(1, 2, 3)", "(3, 4, 0)", "(5, 8, 6)", "(4, 6, 3)"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Find the shortest distance between r = (i + j) + λ(2i − j + k) and r = (2i + j − k) + μ(3i − 5j + 2k).",
+          "answer": "a₂ − a₁ = i − k. b₁ × b₂ = (2i − j + k) × (3i − 5j + 2k) = 3i − j − 7k, length √59. (a₂ − a₁) · (b₁ × b₂) = 3 + 0 + 7 = 10. Shortest distance = 10/√59."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A wire is stretched in a hall from point A(1, 2, 3) in the direction of the vector 2î + ĵ − 2k̂.",
+          "parts": [
+            {
+              "q": "Write the vector equation of the line.",
+              "answer": "r = (î + 2ĵ + 3k̂) + λ(2î + ĵ − 2k̂)."
+            },
+            {
+              "q": "Find its direction cosines.",
+              "answer": "2/3, 1/3, −2/3."
+            },
+            {
+              "q": "Write it in Cartesian form.",
+              "answer": "(x − 1)/2 = (y − 2)/1 = (z − 3)/(−2)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "applications-of-differential-calculus",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Rates of change, increasing functions and maxima and minima"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "A function is increasing where its derivative is",
+          "options": ["negative", "positive", "zero", "undefined"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "At a local maximum, f′(x) is",
+          "options": ["positive", "zero", "negative", "infinite"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "f(x) = x² − 4x has a minimum at x =",
+          "options": ["4", "2", "0", "−2"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If r increases at 2 cm/s, the area of a circle at r = 5 cm increases at",
+          "options": ["10π cm²/s", "20π cm²/s", "25π cm²/s", "5π cm²/s"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "From an 18 cm square, the corner cut for the largest open box is",
+          "options": ["2 cm", "3 cm", "4 cm", "6 cm"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a critical point?",
+          "answer": "A point where f′(x) = 0 or f′ does not exist."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Find the maximum area of a rectangle with perimeter 100 m.",
+          "answer": "A 25 m by 25 m square, area 625 m²."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "When is f″(c) < 0 at a critical point?",
+          "answer": "Then c is a local maximum."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Rate of change",
+          "right": "dy/dx, how fast y changes with x."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Increasing function",
+          "right": "f′(x) > 0 on an interval."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Critical point",
+          "right": "Where f′(x) = 0 or does not exist."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Local maximum",
+          "right": "A point higher than all nearby points."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Where f′(x) < 0 the function is ____.",
+          "answer": "decreasing"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If f′(c) = 0 and f″(c) > 0, then c is a local ____.",
+          "answer": "minimum"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "f(x) = x³ − 3x has a local maximum at x =",
+          "options": ["1", "−1", "0", "3"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Show that of all rectangles with a given perimeter, the square has the largest area.",
+          "answer": "Let the perimeter be 2p, sides x and p − x. Area A = x(p − x) = px − x². dA/dx = p − 2x = 0 gives x = p/2. d²A/dx² = −2 < 0, so it is a maximum. Then both sides equal p/2: the rectangle is a square."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "A farmer has 200 m of fencing to make a rectangular pen. She wants the largest possible area.",
+          "parts": [
+            {
+              "q": "Write the area in terms of one side x.",
+              "answer": "A = x(100 − x)."
+            },
+            {
+              "q": "Find the side that gives maximum area.",
+              "answer": "50 m (a square)."
+            },
+            {
+              "q": "What is the maximum area?",
+              "answer": "2,500 sq m."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "differentials-and-partial-derivatives",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Differentials and Partial Derivatives"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "If y = x squared, dy equals",
+          "options": ["2x dx", "x dx", "x squared dx", "2 dx"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Linear approximation of root 25.1 is about",
+          "options": ["5.01", "5.1", "5.5", "5.001"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If f = x squared y, fx is",
+          "options": ["2xy", "x squared", "2x", "y"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If side has 1 % error, volume of a cube has about",
+          "options": ["1 %", "2 %", "3 %", "6 %"],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "For f = x cubed + y cubed, x fx + y fy equals",
+          "options": ["f", "2f", "3f", "0"],
+          "answer": 2
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State Euler's theorem.",
+          "answer": "For f homogeneous of degree n, x fx + y fy = n f."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is relative error?",
+          "answer": "dy divided by y."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Find fy for f = x squared + 3xy.",
+          "answer": "3x."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Differential",
+          "right": "dy = f'(x) dx, the approximate change in y."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Linear approximation",
+          "right": "f(x + h) is about f(x) + h f'(x) for small h."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Partial derivative",
+          "right": "Derivative with respect to one variable, others held fixed."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Homogeneous function",
+          "right": "f(tx, ty) = t to the power n times f(x, y)."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "dy = f'(x) ____.",
+          "answer": "dx"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "If f = x y squared, then fy = ____.",
+          "answer": "2xy"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "easy",
+          "q": "Find dy if y = 3x squared and x changes from 2 to 2.01.",
+          "answer": "dy = 6x dx = 12 x 0.01 = 0.12."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is the degree of the homogeneous function x squared + xy?",
+          "answer": "2."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Partial derivative treats other variables as",
+          "options": ["constants", "zero", "infinity", "variables"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Approximate value of root 49.2 is",
+          "options": ["7.2", "7.014", "7.02", "7.1"],
+          "answer": 1
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "The radius of a sphere is 10 cm with error 0.02 cm. Find the approximate error in volume.",
+          "answer": "dV = 4 pi r squared dr = 4 pi x 100 x 0.02 = 8 pi cubic cm."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Verify Euler's theorem for f = x squared + y squared.",
+          "answer": "x(2x) + y(2y) = 2f."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Find fx, fy, fxx, fyy and fxy for f = x cubed y + e to the power xy and show fxy = fyx.",
+          "answer": "fx = 3x squared y + y e to the xy; fy = x cubed + x e to the xy; fxy = fyx = 3x squared + e to the xy (1 + xy)."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A metal plate is a square of side 20 cm. On heating, the side increases by 0.1 cm.",
+          "parts": [
+            {
+              "q": "Write the area function.",
+              "answer": "A = x squared."
+            },
+            {
+              "q": "Find the approximate change in area.",
+              "answer": "dA = 2x dx = 4 sq cm."
+            },
+            {
+              "q": "Find the percentage change in area.",
+              "answer": "1 %."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "applications-of-integration",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Area under curves"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The area under y = 2 from x = 0 to 3 is",
+          "options": ["2", "6", "3", "5"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The area of the circle x² + y² = 4 is",
+          "options": ["2π", "4π", "16π", "π"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The area under y = x² from 0 to 3 is",
+          "options": ["9", "27", "3", "6"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The area of the ellipse x²/9 + y²/4 = 1 is",
+          "options": ["6π", "36π", "13π", "5π"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "The area between y = x² and y = x is",
+          "options": ["1/2", "1/6", "1/3", "1"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why take the size of the integral for a curve below the x-axis?",
+          "answer": "The integral is negative there, but area is positive."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Find the area under y = x from 0 to 4.",
+          "answer": "8 square units."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is the first step in an area problem?",
+          "answer": "Sketch the region and find the points of intersection."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Area under a curve",
+          "right": "∫ from a to b of y dx when y ≥ 0."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Strip method",
+          "right": "Adding thin vertical or horizontal strips to find area."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Bounded region",
+          "right": "A region enclosed by curves and lines."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Symmetry",
+          "right": "Using equal parts of a figure to simplify area work."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Area under a curve is found using ____ integrals.",
+          "answer": "definite"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The area of an ellipse with semi-axes a and b is ____.",
+          "answer": "πab"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "The area bounded by y = x, the x-axis and x = 2 is",
+          "options": ["4", "2", "1", "8"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Find the area of the region enclosed by the parabola y² = 4x and its latus rectum x = 1.",
+          "answer": "The region is symmetric about the x-axis. Area = 2 ∫ from 0 to 1 of 2√x dx = 4 × (2/3)x^(3/2) from 0 to 1 = 8/3 square units."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A garden bed is bounded by the curve y = x², the x-axis and the lines x = 0 and x = 3 (in metres).",
+          "parts": [
+            {
+              "q": "Write the area as an integral.",
+              "answer": "∫₀³ x² dx."
+            },
+            {
+              "q": "Find the area.",
+              "answer": "9 sq m."
+            },
+            {
+              "q": "Find the area under y = 2x from x = 0 to x = 3.",
+              "answer": "9 sq m."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordinary-differential-equations",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Differential equations: order, degree and solutions"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The order of d²y/dx² + 3dy/dx = 0 is",
+          "options": ["1", "2", "3", "0"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The number of constants in the general solution of a 2nd-order equation is",
+          "options": ["1", "2", "0", "3"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The integrating factor of dy/dx + y/x = x² is",
+          "options": ["x", "eˣ", "1/x", "log x"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "dy/dx = y has the general solution",
+          "options": ["y = x + C", "y = Ceˣ", "y = Cx", "y = eˣ + C"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "The solution of dy/dx + y/x = x² is",
+          "options": ["xy = x⁴/4 + C", "y = x³ + C", "xy = x³ + C", "y = x⁴/4 + C"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Form the differential equation of y = Ae^(2x).",
+          "answer": "dy/dx = 2y."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What substitution solves a homogeneous equation?",
+          "answer": "y = vx."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Solve dy/dx = x/y.",
+          "answer": "y² − x² = C."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Differential equation",
+          "right": "An equation with derivatives of an unknown function."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Order",
+          "right": "The highest derivative in the equation."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "General solution",
+          "right": "A solution with arbitrary constants."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Integrating factor",
+          "right": "e^(∫P dx) for dy/dx + Py = Q."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The highest derivative in a differential equation gives its ____.",
+          "answer": "order"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "dy/dx = g(x)h(y) is solved by ____ the variables.",
+          "answer": "separating"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "The degree of (d²y/dx²)³ + dy/dx = 0 is",
+          "options": ["1", "2", "3", "0"],
+          "answer": 2
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A population grows at a rate proportional to its size and doubles in 10 years. When will it be four times?",
+          "answer": "dP/dt = kP gives P = P₀e^(kt). Doubling in 10 years: e^(10k) = 2. Four times means e^(kt) = 4 = 2², so kt = 2 × 10k and t = 20 years."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "A town's population grows at a rate proportional to its size: dP/dt = kP. It doubles in 10 years.",
+          "parts": [
+            {
+              "q": "Write the general solution.",
+              "answer": "P = P₀eᵏᵗ."
+            },
+            {
+              "q": "Find k.",
+              "answer": "k = (ln 2)/10."
+            },
+            {
+              "q": "How long to become four times as large?",
+              "answer": "20 years."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "probability-distributions",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Conditional probability, Bayes' theorem and random variables"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "If A and B are independent, P(A ∩ B) equals",
+          "options": ["P(A) + P(B)", "P(A)P(B)", "0", "1"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The probabilities of a distribution add to",
+          "options": ["0", "1", "100", "any value"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If P(A ∩ B) = 0.2 and P(B) = 0.5, then P(A given B) is",
+          "options": ["0.1", "0.4", "0.7", "0.25"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The mean of X taking 0, 1, 2 with probabilities 0.25, 0.5, 0.25 is",
+          "options": ["0.5", "1", "1.5", "2"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Bag I: 3 red, 4 black; bag II: 5 red, 6 black. A red ball came from bag II with probability",
+          "options": ["33/68", "35/68", "1/2", "5/11"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State Bayes' theorem in words.",
+          "answer": "The probability of a cause given an outcome equals the probability of the cause times the outcome given it, divided by the total probability of the outcome."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Are mutually exclusive events independent?",
+          "answer": "No (unless one has probability 0); if one happens the other cannot."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Find the expected number of heads in two coin tosses.",
+          "answer": "1."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Conditional probability",
+          "right": "P(A given B) = P(A ∩ B)/P(B)."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Independent events",
+          "right": "P(A ∩ B) = P(A)P(B)."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Bayes' theorem",
+          "right": "Finds the probability of a cause given the result."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Random variable",
+          "right": "A number assigned to each outcome of an experiment."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "P(A given B) is called ____ probability.",
+          "answer": "conditional"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If A and B are independent, P(A given B) equals ____.",
+          "answer": "P(A)"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A die is thrown. Given the number is even, the probability it is 4 is",
+          "options": ["1/6", "1/3", "1/2", "2/3"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "1% of people have a disease. A test detects it 99% of the time but gives a false positive 2% of the time. Find the probability a person who tests positive has the disease.",
+          "answer": "P(D) = 0.01, P(+ given D) = 0.99, P(+ given not D) = 0.02. P(+) = 0.01 × 0.99 + 0.99 × 0.02 = 0.0099 + 0.0198 = 0.0297. By Bayes, P(D given +) = 0.0099/0.0297 = 1/3. So only one in three positives actually has the disease."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "A factory has two machines. Machine A makes 60% of the bulbs and 2% of them are faulty; machine B makes 40% and 5% are faulty. A bulb is picked at random.",
+          "parts": [
+            {
+              "q": "Find the probability that it is faulty.",
+              "answer": "0.032."
+            },
+            {
+              "q": "If it is faulty, find the probability it came from A.",
+              "answer": "3/8 (0.375)."
+            },
+            {
+              "q": "Which theorem is used for the second part?",
+              "answer": "Bayes' theorem."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discrete-mathematics",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Discrete Mathematics"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A statement that is always true is a",
+          "options": ["contradiction", "tautology", "contingency", "question"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Which is a proposition?",
+          "options": ["Shut the window", "5 is an odd number", "How are you?", "Wow!"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "p implies q is false when",
+          "options": ["p true, q true", "p true, q false", "p false, q true", "p false, q false"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Subtraction on natural numbers is",
+          "options": ["a binary operation", "not a binary operation", "commutative", "associative"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "The identity element for multiplication mod 5 on 1 to 4 is",
+          "options": ["0", "1", "4", "5"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a binary operation?",
+          "answer": "A rule combining two elements of a set into an element of the same set."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State one De Morgan's law.",
+          "answer": "not (p and q) is equivalent to not p or not q."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a contradiction?",
+          "answer": "A statement that is always false."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Binary operation",
+          "right": "A rule that combines two elements of a set to give an element of the same set."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Proposition",
+          "right": "A statement that is either true or false."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Tautology",
+          "right": "A compound statement that is always true."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Logical equivalence",
+          "right": "Two statements with identical truth tables."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The negation of a true statement is ____.",
+          "answer": "false"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "In addition mod 6, 4 + 5 = ____.",
+          "answer": "3"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Name two logical connectives.",
+          "answer": "And, or."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Is p or not p a tautology?",
+          "answer": "Yes."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "p and q is true only when",
+          "options": ["both are true", "one is true", "both are false", "p is false"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The contrapositive of p implies q is",
+          "options": ["q implies p", "not q implies not p", "not p implies not q", "p and q"],
+          "answer": 1
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Show that addition is commutative and associative on integers.",
+          "answer": "a + b = b + a and (a + b) + c = a + (b + c) for all integers."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Find the inverse of 3 under addition mod 7.",
+          "answer": "4, since 3 + 4 = 0 mod 7."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Using a truth table, show that p implies q is equivalent to not p or q.",
+          "answer": "Both columns are T, F, T, T for TT, TF, FT, FF."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A school rule says: if it rains, the assembly is held indoors. On one day it did not rain, and the assembly was still held indoors.",
+          "parts": [
+            {
+              "q": "Write the rule as p implies q.",
+              "answer": "p: it rains; q: assembly indoors."
+            },
+            {
+              "q": "Was the rule broken?",
+              "answer": "No; p false makes p implies q true."
+            },
+            {
+              "q": "Write its contrapositive.",
+              "answer": "If the assembly is not indoors, it did not rain."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
