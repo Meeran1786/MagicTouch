@@ -2693,6 +2693,81 @@ const KITS = {
       },
     };
   },
+  // Cone, cylinder and sphere of the same radius (Surface areas and volumes). Inputs: radius r and
+  // height h (cm) of the cone and the cylinder; the sphere has radius r. The cylinder is glass, and
+  // water rises in it to show how many cones (and how much sphere) it holds. Scaled to fit, true in shape.
+  solids(low) {
+    const root = new THREE.Group();
+    bounds(root, V(-3.4, -1.5, -1.0), V(3.4, 1.3, 1.0));
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 64), glossy(0xf3a328));
+    const glass = new THREE.Mesh(
+      new THREE.CylinderGeometry(1, 1, 1, 64, 1, true),
+      new THREE.MeshPhysicalMaterial({
+        color: 0xd8eef7,
+        transparent: true,
+        opacity: 0.35,
+        roughness: 0.05,
+        side: THREE.DoubleSide,
+      }),
+    );
+    const rim = new THREE.Mesh(
+      new THREE.TorusGeometry(1, 0.015, 8, 80),
+      new THREE.MeshBasicMaterial({ color: 0x8e8a99 }),
+    );
+    rim.rotation.x = Math.PI / 2;
+    const water = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.97, 0.97, 1, 64),
+      glossy(0x4d9cc8, { transparent: true, opacity: 0.8 }),
+    );
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 32), glossy(0x2fa86a));
+    [cone, ball, water].forEach((m) => (m.castShadow = !low));
+    root.add(cone, glass, rim, water, ball);
+    let sr = 3,
+      sh = 6,
+      S = 0.2,
+      fill = 0;
+    const where = {};
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.22, 0, 0],
+      spin: "sway",
+      parts: { cone: () => where.cone, cyl: () => where.cyl, ball: () => where.ball },
+      labels: [
+        { text: "Cone", part: "cone", color: "#E96E24" },
+        { text: "Cylinder", part: "cyl", color: "#4D9CC8" },
+        { text: "Sphere", part: "ball", color: "#2FA86A" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        const k = Math.min(1, (dt || 0) * 5);
+        sr += ((inp.r == null ? 3 : inp.r) - sr) * k;
+        sh += ((inp.h == null ? 6 : inp.h) - sh) * k;
+        S += (Math.min(0.32, 2.5 / Math.max(sh, 2 * sr), 0.9 / sr) - S) * k;
+        const r = sr * S,
+          h = sh * S,
+          base = -1.4,
+          gap = 2 * r + 0.45;
+        cone.scale.set(r, h, r);
+        cone.position.set(-gap, base + h / 2, 0);
+        glass.scale.set(r, h, r);
+        glass.position.set(0, base + h / 2, 0);
+        rim.scale.setScalar(r);
+        rim.position.set(0, base + h, 0);
+        // the water slowly fills a third (one cone), then back: the cone is a third of the cylinder
+        fill = (t * 0.12) % 1;
+        const lv = Math.max(0.001, Math.min(1, fill * 3) / 3) * h;
+        water.scale.set(r, lv, r);
+        water.position.set(0, base + lv / 2, 0);
+        ball.scale.setScalar(r);
+        ball.position.set(gap, base + r, 0);
+        where.cone = V(-gap, base + h + 0.3, 0.2);
+        where.cyl = V(0, base + h + 0.3, 0.2);
+        where.ball = V(gap, base + 2 * r + 0.3, 0.2);
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
 };
 
 // ---------- the stage ----------

@@ -1,0 +1,195 @@
+{
+  "id": "c09-maths-proofs",
+  "level": "class-9",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Propositions and their converses",
+  "icon": "🧠",
+  "topic": "True and false statements, converses, counterexamples and step-by-step proof",
+  "concept": "maths.reasoning.proofs",
+  "sfx": "",
+  "doneText": "Chapter complete! You can test a statement, its converse and prove it.",
+  "steps": [
+    {
+      "label": "Is it a proposition?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each sentence into the right group.",
+        "intro": "A proposition is a sentence that is either true or false, never both. Questions, orders and opinions are not propositions.",
+        "bins": [
+          {
+            "id": "t",
+            "label": "✅ True proposition"
+          },
+          {
+            "id": "f",
+            "label": "❌ False proposition"
+          },
+          {
+            "id": "n",
+            "label": "💬 Not a proposition"
+          }
+        ],
+        "items": [
+          {
+            "text": "The sum of the angles of a triangle is 180 degrees.",
+            "bin": "t",
+            "say": "Always true, and it can be proved."
+          },
+          {
+            "text": "Every even number greater than 2 is the sum of two odd numbers.",
+            "bin": "t",
+            "say": "Take 1 and the number minus 1, which is odd."
+          },
+          {
+            "text": "7 is an even number.",
+            "bin": "f",
+            "say": "It is a proposition, but a false one."
+          },
+          {
+            "text": "Every prime number is odd.",
+            "bin": "f",
+            "say": "2 is prime and even: one counterexample is enough."
+          },
+          {
+            "text": "Close the door.",
+            "bin": "n",
+            "say": "An order is neither true nor false."
+          },
+          {
+            "text": "Is 9 a square number?",
+            "bin": "n",
+            "say": "A question is not a proposition."
+          },
+          {
+            "text": "Maths is the most beautiful subject.",
+            "bin": "n",
+            "say": "An opinion: people can disagree."
+          }
+        ],
+        "doneText": "Propositions sorted!"
+      }
+    },
+    {
+      "label": "Is the converse true?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Each statement is true. Swap the if part and the then part, and decide if the converse is still true.",
+        "intro": "The converse of if P then Q is if Q then P. A true statement can have a false converse.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "✅ Converse true"
+          },
+          {
+            "id": "x",
+            "label": "❌ Converse false"
+          }
+        ],
+        "items": [
+          {
+            "text": "If two angles are vertically opposite, they are equal.",
+            "bin": "x",
+            "say": "Two equal angles need not be vertically opposite."
+          },
+          {
+            "text": "If a number ends in 0, it is divisible by 5.",
+            "bin": "x",
+            "say": "25 is divisible by 5 but ends in 5."
+          },
+          {
+            "text": "If a quadrilateral is a square, its sides are equal.",
+            "bin": "x",
+            "say": "A rhombus has equal sides but need not be a square."
+          },
+          {
+            "text": "If a triangle has two equal sides, the angles opposite them are equal.",
+            "bin": "y",
+            "say": "Equal angles also give equal opposite sides."
+          },
+          {
+            "text": "If a triangle has a right angle, the square of its longest side equals the sum of the squares of the others.",
+            "bin": "y",
+            "say": "The converse of Pythagoras is also true."
+          }
+        ],
+        "doneText": "Converses checked!"
+      }
+    },
+    {
+      "label": "Prove it: angles of a triangle",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps of the proof in order.",
+        "intro": "We prove that the angles of triangle ABC add up to 180 degrees.",
+        "items": [
+          {
+            "icon": "✏️",
+            "text": "Draw a line through A parallel to BC",
+            "say": "First, the construction."
+          },
+          {
+            "icon": "🔁",
+            "text": "Alternate angles: the two outer angles at A equal ∠B and ∠C",
+            "say": "Parallel lines give equal alternate angles."
+          },
+          {
+            "icon": "📏",
+            "text": "The three angles at A lie on a straight line",
+            "say": "Angles on a straight line add to 180 degrees."
+          },
+          {
+            "icon": "✅",
+            "text": "So ∠A + ∠B + ∠C = 180°",
+            "say": "Replace the outer angles by B and C: proved."
+          }
+        ],
+        "hintWrong": "A proof starts with what we draw.",
+        "doneText": "Proved, step by step!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is the converse of: if it rains, the ground gets wet?",
+            "options": [
+              "If the ground is wet, it rained",
+              "If it does not rain, the ground is dry",
+              "It always rains",
+              "The ground is never wet"
+            ],
+            "answer": 0,
+            "explain": "Swap the two parts. It is false: a garden hose also wets the ground."
+          },
+          {
+            "q": "Which shows that not every multiple of 4 is a multiple of 8?",
+            "options": ["12", "16", "24", "32"],
+            "answer": 0,
+            "explain": "12 is a multiple of 4 but not of 8: a counterexample."
+          },
+          {
+            "q": "Checking a rule for many examples…",
+            "options": ["does not prove it", "proves it", "disproves it", "makes it an axiom"],
+            "answer": 0,
+            "explain": "Examples build belief; only a proof covers every case."
+          },
+          {
+            "type": "truefalse",
+            "q": "One counterexample is enough to show a statement is false.",
+            "answer": true,
+            "explain": "If it fails even once, it is not always true."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "id": "c09-maths-coordinates",
+  "level": "class-9",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Orienting yourself: coordinates",
+  "icon": "📍",
+  "topic": "Axes, origin, quadrants, plotting points and distance along a line",
+  "concept": "maths.geometry.coordinates",
+  "sfx": "",
+  "doneText": "Chapter complete! You can find and name any point on a plane.",
+  "steps": [
+    {
+      "label": "Plot a point",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move the point with x and y. Read its coordinates and its quadrant.",
+        "intro": "Two number lines cross at the origin. The first number says how far to go along, the second how far to go up or down.",
+        "sliders": [
+          {
+            "id": "x",
+            "label": "Along, x",
+            "min": -6,
+            "max": 6,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "y",
+            "label": "Up or down, y",
+            "min": -4,
+            "max": 4,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "r": "sqrt(x*x + y*y)"
+        },
+        "picture": "<svg viewBox=\"0 0 700 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"cod\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"cob\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"90\" y=\"50\" width=\"480\" height=\"320\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#cod)\"/><line x1=\"90\" y1=\"50\" x2=\"90\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"50\" x2=\"130\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"50\" x2=\"170\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"210\" y1=\"50\" x2=\"210\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"250\" y1=\"50\" x2=\"250\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"290\" y1=\"50\" x2=\"290\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"330\" y1=\"50\" x2=\"330\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"370\" y1=\"50\" x2=\"370\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"410\" y1=\"50\" x2=\"410\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"450\" y1=\"50\" x2=\"450\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"490\" y1=\"50\" x2=\"490\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"530\" y1=\"50\" x2=\"530\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"570\" y1=\"50\" x2=\"570\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"370\" x2=\"570\" y2=\"370\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"330\" x2=\"570\" y2=\"330\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"290\" x2=\"570\" y2=\"290\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"250\" x2=\"570\" y2=\"250\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"210\" x2=\"570\" y2=\"210\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"170\" x2=\"570\" y2=\"170\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"130\" x2=\"570\" y2=\"130\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"90\" x2=\"570\" y2=\"90\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"50\" x2=\"570\" y2=\"50\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"210\" x2=\"570\" y2=\"210\" stroke=\"#631654\" stroke-width=\"3\"/><line x1=\"330\" y1=\"50\" x2=\"330\" y2=\"370\" stroke=\"#631654\" stroke-width=\"3\"/><text x=\"90\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">-6</text><text x=\"130\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">-5</text><text x=\"170\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">-4</text><text x=\"210\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">-3</text><text x=\"250\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">-2</text><text x=\"290\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">-1</text><text x=\"370\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">1</text><text x=\"410\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2</text><text x=\"450\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">3</text><text x=\"490\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">4</text><text x=\"530\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">5</text><text x=\"570\" y=\"232\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">6</text><text x=\"320\" y=\"376\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">-4</text><text x=\"320\" y=\"336\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">-3</text><text x=\"320\" y=\"296\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">-2</text><text x=\"320\" y=\"256\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">-1</text><text x=\"320\" y=\"176\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">1</text><text x=\"320\" y=\"136\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">2</text><text x=\"320\" y=\"96\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">3</text><text x=\"320\" y=\"56\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">4</text><line x1=\"{330 + 40*x}\" y1=\"{210 - 40*y}\" x2=\"{330 + 40*x}\" y2=\"210\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><line x1=\"{330 + 40*x}\" y1=\"{210 - 40*y}\" x2=\"330\" y2=\"{210 - 40*y}\" stroke=\"#2FA86A\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><circle cx=\"{330 + 40*x}\" cy=\"{210 - 40*y}\" r=\"13\" fill=\"url(#cob)\" stroke=\"#FFFFFF\" stroke-width=\"3\" filter=\"url(#cod)\"/><text x=\"{330 + 40*x + 18}\" y=\"{210 - 40*y - 16}\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">P({x}, {y})</text><text x=\"590\" y=\"200\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">x</text><text x=\"340\" y=\"42\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">y</text><g font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\" opacity=\".55\"><text x=\"470\" y=\"90\">I</text><text x=\"170\" y=\"90\">II</text><text x=\"170\" y=\"340\">III</text><text x=\"470\" y=\"340\">IV</text></g></svg>",
+        "solution": {
+          "title": "Reading the point",
+          "lines": ["P = ({x}, {y}): abscissa {x}, ordinate {y}", "OP = √(x² + y²) = {r:2}"]
+        },
+        "goals": [
+          {
+            "text": "Plot the point minus 3, 2.",
+            "inputs": [
+              {
+                "id": "x",
+                "equals": -3,
+                "tol": 0.001
+              },
+              {
+                "id": "y",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "Three to the left, two up: the second quadrant."
+          },
+          {
+            "text": "Put P on the x-axis, 4 units left of the origin.",
+            "inputs": [
+              {
+                "id": "x",
+                "equals": -4,
+                "tol": 0.001
+              },
+              {
+                "id": "y",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "On the x-axis the y-coordinate is always zero."
+          },
+          {
+            "text": "Find a point with x equal to 3 that is 5 units from the origin.",
+            "inputs": [
+              {
+                "id": "x",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "r",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "say": "3, 4, 5 is a right triangle, so the point is 3, 4 or 3, minus 4."
+          }
+        ],
+        "doneText": "You can find any point on the plane!"
+      }
+    },
+    {
+      "label": "Which quadrant?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each point into its quadrant.",
+        "intro": "Look only at the signs: plus plus, minus plus, minus minus, plus minus.",
+        "bins": [
+          {
+            "id": "q1",
+            "label": "I (+, +)"
+          },
+          {
+            "id": "q2",
+            "label": "II (−, +)"
+          },
+          {
+            "id": "q3",
+            "label": "III (−, −)"
+          },
+          {
+            "id": "q4",
+            "label": "IV (+, −)"
+          }
+        ],
+        "items": [
+          {
+            "text": "(4, 7)",
+            "bin": "q1",
+            "say": "Both positive: first quadrant."
+          },
+          {
+            "text": "(0.5, 2)",
+            "bin": "q1",
+            "say": "Both positive, even with a decimal."
+          },
+          {
+            "text": "(−3, 5)",
+            "bin": "q2",
+            "say": "Left and up: second quadrant."
+          },
+          {
+            "text": "(−1, 8)",
+            "bin": "q2",
+            "say": "Negative x, positive y."
+          },
+          {
+            "text": "(−2, −6)",
+            "bin": "q3",
+            "say": "Both negative: third quadrant."
+          },
+          {
+            "text": "(−7, −1)",
+            "bin": "q3",
+            "say": "Left and down."
+          },
+          {
+            "text": "(5, −4)",
+            "bin": "q4",
+            "say": "Right and down: fourth quadrant."
+          },
+          {
+            "text": "(2, −0.5)",
+            "bin": "q4",
+            "say": "Positive x, negative y."
+          }
+        ],
+        "doneText": "Every point is in its quadrant!"
+      }
+    },
+    {
+      "label": "Coordinate words",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "These words help us talk about any point on a map or a graph.",
+        "pairs": [
+          [
+            {
+              "text": "Origin"
+            },
+            {
+              "text": "The point (0, 0)"
+            },
+            "Both axes meet at the origin."
+          ],
+          [
+            {
+              "text": "Abscissa"
+            },
+            {
+              "text": "The x-coordinate"
+            },
+            "The abscissa is the distance along the x-axis."
+          ],
+          [
+            {
+              "text": "Ordinate"
+            },
+            {
+              "text": "The y-coordinate"
+            },
+            "The ordinate is the distance up or down."
+          ],
+          [
+            {
+              "text": "Quadrant"
+            },
+            {
+              "text": "One of four parts of the plane"
+            },
+            "The two axes cut the plane into four quadrants."
+          ],
+          [
+            {
+              "text": "A point on the y-axis"
+            },
+            {
+              "text": "Its x-coordinate is 0"
+            },
+            "It has not moved left or right at all."
+          ]
+        ],
+        "doneText": "All the words matched!"
+      }
+    },
+    {
+      "label": "How far apart?",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move point B. The dashed lines make a right triangle, so Pythagoras gives AB.",
+        "intro": "A stays at (−3, −2). The green dot is the midpoint of AB.",
+        "sliders": [
+          {
+            "id": "x",
+            "label": "x of B",
+            "min": -6,
+            "max": 6,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "y",
+            "label": "y of B",
+            "min": -6,
+            "max": 6,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "D": "sqrt((x + 3) ^ 2 + (y + 2) ^ 2)",
+          "Mx": "(x - 3) / 2",
+          "My": "(y - 2) / 2"
+        },
+        "picture": "<svg viewBox=\"0 0 620 330\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"cggl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"cgmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"cgsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"cgds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><clipPath id=\"cgclip\"><rect x=\"40\" y=\"15\" width=\"300\" height=\"300\"/></clipPath><rect x=\"40\" y=\"15\" width=\"300\" height=\"300\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\"/><line x1=\"40\" y1=\"15\" x2=\"40\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"15\" x2=\"65\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"15\" x2=\"90\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"115\" y1=\"15\" x2=\"115\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"140\" y1=\"15\" x2=\"140\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"165\" y1=\"15\" x2=\"165\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"190\" y1=\"15\" x2=\"190\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"215\" y1=\"15\" x2=\"215\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"240\" y1=\"15\" x2=\"240\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"265\" y1=\"15\" x2=\"265\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"290\" y1=\"15\" x2=\"290\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"315\" y1=\"15\" x2=\"315\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"340\" y1=\"15\" x2=\"340\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"315\" x2=\"340\" y2=\"315\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"290\" x2=\"340\" y2=\"290\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"265\" x2=\"340\" y2=\"265\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"240\" x2=\"340\" y2=\"240\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"215\" x2=\"340\" y2=\"215\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"190\" x2=\"340\" y2=\"190\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"165\" x2=\"340\" y2=\"165\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"140\" x2=\"340\" y2=\"140\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"115\" x2=\"340\" y2=\"115\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"90\" x2=\"340\" y2=\"90\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"65\" x2=\"340\" y2=\"65\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"40\" x2=\"340\" y2=\"40\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"15\" x2=\"340\" y2=\"15\" stroke=\"#F3E8EF\" stroke-width=\"1.5\"/><line x1=\"190\" y1=\"15\" x2=\"190\" y2=\"315\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"165\" x2=\"340\" y2=\"165\" stroke=\"#9A8A96\" stroke-width=\"2.5\"/><g font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\"><text x=\"90\" y=\"187\">-4</text><text x=\"140\" y=\"187\">-2</text><text x=\"240\" y=\"187\">2</text><text x=\"290\" y=\"187\">4</text><text x=\"174\" y=\"271\">-4</text><text x=\"174\" y=\"221\">-2</text><text x=\"174\" y=\"121\">2</text><text x=\"174\" y=\"71\">4</text></g><path d=\"M115 215 L{40 + ((x) - (-6))*25.0000} 215 L{40 + ((x) - (-6))*25.0000} {315 - ((y) - (-6))*25.0000}\" fill=\"none\" stroke=\"#C9B6C4\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><line x1=\"115\" y1=\"215\" x2=\"{40 + ((x) - (-6))*25.0000}\" y2=\"{315 - ((y) - (-6))*25.0000}\" stroke=\"#631654\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"115\" cy=\"215\" r=\"10\" fill=\"#2E86AB\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"{40 + ((x) - (-6))*25.0000}\" cy=\"{315 - ((y) - (-6))*25.0000}\" r=\"10\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"{40 + (((x-3)/2) - (-6))*25.0000}\" cy=\"{315 - (((y-2)/2) - (-6))*25.0000}\" r=\"8\" fill=\"#2FA86A\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"370\" y=\"50\" font-size=\"24\" font-weight=\"800\" fill=\"#2E86AB\">A(−3, −2)</text><text x=\"370\" y=\"90\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">B({x}, {y})</text><text x=\"370\" y=\"130\" font-size=\"30\" font-weight=\"800\" fill=\"#631654\">AB = {D:2}</text><text x=\"370\" y=\"170\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">Midpoint M({Mx:1}, {My:1})</text><text x=\"370\" y=\"230\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\">across {x+3}, up {y+2}</text></svg>",
+        "solution": {
+          "title": "Distance and midpoint",
+          "lines": [
+            "AB = √((x₂ − x₁)² + (y₂ − y₁)²)",
+            "AB = √({x+3}² + {y+2}²) = √{(x+3)^2+(y+2)^2} = {D:2}",
+            "M = ((−3 + {x})/2, (−2 + {y})/2) = ({Mx:1}, {My:1})"
+          ],
+          "note": "The distance of a point (x, y) from the origin is √(x² + y²)."
+        },
+        "predict": [
+          {
+            "text": "B moves from (3, 4) to (0, 2). The distance AB will be…",
+            "set": {
+              "x": 3,
+              "y": 4
+            },
+            "then": {
+              "x": 0,
+              "y": 2
+            },
+            "options": ["exactly 5", "about 4", "exactly 7"],
+            "answer": 0,
+            "explain": "Across 3, up 4: √(9 + 16) = √25 = 5, a 3-4-5 right triangle."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Put B where AB = 10.",
+            "outputs": [
+              {
+                "id": "D",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "say": "6 across and 8 up (or 8 and 6): √(36 + 64) = 10."
+          },
+          {
+            "text": "Put B so that the midpoint of AB is the origin.",
+            "outputs": [
+              {
+                "id": "Mx",
+                "equals": 0
+              },
+              {
+                "id": "My",
+                "equals": 0
+              }
+            ],
+            "say": "B = (3, 2): the origin is halfway between (−3, −2) and (3, 2)."
+          },
+          {
+            "text": "Put B on the y-axis, 5 units from A.",
+            "inputs": [
+              {
+                "id": "x",
+                "equals": 0
+              }
+            ],
+            "outputs": [
+              {
+                "id": "D",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "say": "B = (0, 2): across 3, up 4, distance 5. A point on the y-axis has x = 0."
+          }
+        ],
+        "doneText": "Pythagoras on a grid!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "In which quadrant is the point (−4, −9)?",
+            "options": ["Third", "First", "Second", "Fourth"],
+            "answer": 0,
+            "explain": "Both coordinates are negative, so the point is in the third quadrant."
+          },
+          {
+            "q": "Which point lies on the x-axis?",
+            "options": ["(6, 0)", "(0, 6)", "(6, 6)", "(1, −6)"],
+            "answer": 0,
+            "explain": "A point on the x-axis has y-coordinate zero."
+          },
+          {
+            "q": "How far apart are (2, 3) and (2, 8)?",
+            "options": ["5 units", "11 units", "4 units", "2 units"],
+            "answer": 0,
+            "explain": "Both points have x equal to 2, so the distance is 8 minus 3, which is 5."
+          },
+          {
+            "type": "truefalse",
+            "q": "The points (3, 5) and (5, 3) are the same point.",
+            "answer": false,
+            "explain": "Order matters: x comes first, then y."
+          }
+        ]
+      }
+    }
+  ]
+}

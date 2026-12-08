@@ -1,0 +1,317 @@
+{
+  "id": "c09-maths-surface-volume",
+  "level": "class-9",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Surface area and volume",
+  "icon": "🧊",
+  "topic": "Cylinders, cones, spheres and hemispheres: their surfaces and the space they hold",
+  "concept": "maths.mensuration.surface-volume",
+  "sfx": "",
+  "doneText": "Chapter complete! You can find the surface and volume of everyday solids.",
+  "steps": [
+    {
+      "label": "Cone, cylinder and sphere",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the radius and the height. Compare the three volumes.",
+        "intro": "A cone holds exactly one third of the cylinder with the same base and height. Watch the water: three cones fill it.",
+        "sliders": [
+          {
+            "id": "r",
+            "label": "Radius, r",
+            "min": 1,
+            "max": 7,
+            "step": 1,
+            "value": 3,
+            "unit": "cm"
+          },
+          {
+            "id": "h",
+            "label": "Height, h",
+            "min": 2,
+            "max": 14,
+            "step": 1,
+            "value": 8,
+            "unit": "cm"
+          }
+        ],
+        "formulas": {
+          "Vy": "22 / 7 * r * r * h",
+          "Vc": "Vy / 3",
+          "Vs": "4 / 3 * 22 / 7 * r * r * r",
+          "gap": "h - 2 * r"
+        },
+        "picture": "<svg viewBox=\"0 0 800 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"sod\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"sob\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><line x1=\"30\" y1=\"330\" x2=\"560\" y2=\"330\" stroke=\"#9A8A96\" stroke-width=\"3\"/><path d=\"M{130 - 14*r} 330 L130 {330 - 14*h} L{130 + 14*r} 330 Z\" fill=\"#F3A328\" stroke=\"#3D0E37\" stroke-width=\"3\" filter=\"url(#sod)\"/><rect x=\"{290 - 14*r}\" y=\"{330 - 14*h}\" width=\"{2*14*r}\" height=\"{14*h}\" fill=\"#D8EEF7\" stroke=\"#4D9CC8\" stroke-width=\"3\" filter=\"url(#sod)\"/><rect x=\"{290 - 14*r}\" y=\"{330 - 14*h/3}\" width=\"{2*14*r}\" height=\"{14*h/3}\" fill=\"#4D9CC8\" opacity=\".75\"/><circle cx=\"{450 + 14*(r - 3)}\" cy=\"{330 - 14*r}\" r=\"{14*r}\" fill=\"#2FA86A\" stroke=\"#3D0E37\" stroke-width=\"3\" filter=\"url(#sod)\"/><g font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\"><text x=\"130\" y=\"356\">cone</text><text x=\"290\" y=\"356\">cylinder</text><text x=\"{450 + 14*(r - 3)}\" y=\"356\">sphere</text></g><g transform=\"translate(680 150)\"><rect x=\"-110\" y=\"-100\" width=\"220\" height=\"200\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#sod)\"/><g font-size=\"21\" font-weight=\"800\" text-anchor=\"middle\"><text y=\"-50\" fill=\"#E96E24\">Cone {Vc:0}</text><text y=\"-6\" fill=\"#4D9CC8\">Cylinder {Vy:0}</text><text y=\"38\" fill=\"#2FA86A\">Sphere {Vs:0}</text><text y=\"78\" font-size=\"17\" fill=\"#631654\">cubic cm, π = 22/7</text></g></g></svg>",
+        "solution": {
+          "title": "Volumes",
+          "lines": ["Cylinder πr²h = {Vy:1}; cone ⅓πr²h = {Vc:1}", "Sphere ⁴⁄₃πr³ = {Vs:1}"]
+        },
+        "goals": [
+          {
+            "text": "Make the sphere fit exactly inside the cylinder.",
+            "outputs": [
+              {
+                "id": "gap",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Height equals the diameter. Now cone, sphere and cylinder are in the ratio 1 to 2 to 3, as Archimedes found."
+          },
+          {
+            "text": "Make a cylinder that holds 1232 cubic centimetres.",
+            "outputs": [
+              {
+                "id": "Vy",
+                "equals": 1232,
+                "tol": 0.001
+              }
+            ],
+            "say": "22 over 7, times 7 times 7, times 8 is 1232."
+          },
+          {
+            "text": "Make a cone of 308 cubic centimetres.",
+            "outputs": [
+              {
+                "id": "Vc",
+                "equals": 308,
+                "tol": 0.001
+              }
+            ],
+            "say": "Radius 7 and height 6: one third of 924."
+          }
+        ],
+        "doneText": "One cone, three cones, one cylinder!",
+        "scene3d": {
+          "kind": "solids",
+          "bind": {
+            "r": "r",
+            "h": "h"
+          },
+          "readouts": [
+            {
+              "show": "Cone = ⅓ × cylinder = {Vc:0} cm³",
+              "color": "#E96E24"
+            },
+            {
+              "show": "Sphere = {Vs:0} cm³",
+              "color": "#2FA86A"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "A capsule",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "A capsule is a cylinder with a hemisphere at each end. Change the radius and the cylinder's length.",
+        "intro": "Add the volumes of the parts. For the surface, add only the outside surfaces you can touch.",
+        "sliders": [
+          {
+            "id": "r",
+            "label": "Radius r (cm)",
+            "min": 1,
+            "max": 7,
+            "step": 0.5,
+            "value": 3,
+            "unit": " cm"
+          },
+          {
+            "id": "h",
+            "label": "Length of the cylinder h (cm)",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 8,
+            "unit": " cm"
+          }
+        ],
+        "formulas": {
+          "k": "min(24, 230 / (h / 2 + r), 105 / r)",
+          "V": "pi * r ^ 2 * h + 4 / 3 * pi * r ^ 3",
+          "S": "2 * pi * r * h + 4 * pi * r ^ 2",
+          "Lt": "h + 2 * r",
+          "q": "h - 2 * r"
+        },
+        "picture": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"svgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"svmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"svsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"svds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"svball\" cx=\".4\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FFE9D6\"/><stop offset=\"1\" stop-color=\"#E96E24\"/></radialGradient><linearGradient id=\"svbody\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFE9D6\"/><stop offset=\".45\" stop-color=\"#F6A066\"/><stop offset=\"1\" stop-color=\"#C9561A\"/></linearGradient><ellipse cx=\"280\" cy=\"{180+r*k+16}\" rx=\"{(h/2+r)*k+10}\" ry=\"9\" fill=\"url(#svsh)\"/><g filter=\"url(#svds)\"><circle cx=\"{280-h*k/2}\" cy=\"170\" r=\"{r*k}\" fill=\"url(#svball)\"/><circle cx=\"{280+h*k/2}\" cy=\"170\" r=\"{r*k}\" fill=\"url(#svball)\"/><rect x=\"{280-h*k/2}\" y=\"{170-r*k}\" width=\"{h*k}\" height=\"{2*r*k}\" fill=\"url(#svbody)\"/></g><g stroke=\"#3D0E37\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"{min(1,h)}\"><line x1=\"{280-h*k/2}\" y1=\"{170-r*k}\" x2=\"{280-h*k/2}\" y2=\"{170+r*k}\"/><line x1=\"{280+h*k/2}\" y1=\"{170-r*k}\" x2=\"{280+h*k/2}\" y2=\"{170+r*k}\"/></g><text x=\"280\" y=\"{160-r*k}\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">cylinder h = {h} cm</text><text x=\"280\" y=\"{196+r*k+24}\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">total length {Lt} cm · r = {r} cm</text><text x=\"530\" y=\"50\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Volume</text><text x=\"530\" y=\"90\" font-size=\"28\" font-weight=\"800\" fill=\"#E96E24\">{V:1} cm³</text><text x=\"530\" y=\"130\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Surface</text><text x=\"530\" y=\"170\" font-size=\"28\" font-weight=\"800\" fill=\"#2E86AB\">{S:1} cm²</text></svg>",
+        "scene3d": {
+          "kind": "capsule",
+          "bind": {
+            "r": "r",
+            "h": "h"
+          },
+          "readouts": [
+            {
+              "show": "Volume = {V:1} cm³",
+              "color": "#CC3054"
+            },
+            {
+              "show": "Surface area = {S:1} cm²",
+              "color": "#E96E24"
+            }
+          ]
+        },
+        "solution": {
+          "title": "Add the parts",
+          "lines": [
+            "Volume = πr²h + 2 × ⅔πr³ = {pi*r^2*h:1} + {4/3*pi*r^3:1} = {V:1} cm³",
+            "Surface = 2πrh + 2 × 2πr² = {2*pi*r*h:1} + {4*pi*r^2:1} = {S:1} cm²",
+            "Total length = h + 2r = {Lt} cm"
+          ],
+          "note": "The flat circles where the parts join are inside the capsule, so they are not part of its surface."
+        },
+        "predict": [
+          {
+            "text": "r = 2 cm, h = 10 cm. If the radius doubles to 4 cm, the volume of the two round ends together becomes…",
+            "set": {
+              "r": 2,
+              "h": 10
+            },
+            "then": {
+              "r": 4
+            },
+            "options": ["8 times as big", "2 times as big", "4 times as big"],
+            "answer": 0,
+            "explain": "Two hemispheres make a sphere, with volume 4/3 πr³. Doubling r multiplies r³ by 2 × 2 × 2 = 8."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Shrink the cylinder away. What is left?",
+            "inputs": [
+              {
+                "id": "h",
+                "equals": 0
+              }
+            ],
+            "say": "Two hemispheres make a sphere: V = 4/3 πr³ and S = 4πr²."
+          },
+          {
+            "text": "Make a capsule 14 cm long with radius 2 cm.",
+            "inputs": [
+              {
+                "id": "r",
+                "equals": 2
+              }
+            ],
+            "outputs": [
+              {
+                "id": "Lt",
+                "equals": 14
+              }
+            ],
+            "say": "14 = h + 2 × 2, so the cylinder is 10 cm long."
+          },
+          {
+            "text": "Make the cylinder's curved surface equal to the area of the two ends.",
+            "outputs": [
+              {
+                "id": "q",
+                "equals": 0
+              }
+            ],
+            "say": "2πrh = 4πr² when h = 2r."
+          }
+        ],
+        "doneText": "Add the parts, count only the outside!"
+      }
+    },
+    {
+      "label": "Which formula?",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each measurement onto its formula.",
+        "intro": "Surface area is the paint you need; volume is the space inside.",
+        "pairs": [
+          [
+            {
+              "text": "Curved surface of a cylinder"
+            },
+            {
+              "text": "2πrh"
+            },
+            "Unroll it: a rectangle 2πr long and h high."
+          ],
+          [
+            {
+              "text": "Curved surface of a cone"
+            },
+            {
+              "text": "πrl"
+            },
+            "l is the slant height."
+          ],
+          [
+            {
+              "text": "Surface of a sphere"
+            },
+            {
+              "text": "4πr²"
+            },
+            "Four times the area of its biggest circle."
+          ],
+          [
+            {
+              "text": "Volume of a cone"
+            },
+            {
+              "text": "⅓πr²h"
+            },
+            "One third of the cylinder."
+          ],
+          [
+            {
+              "text": "Volume of a hemisphere"
+            },
+            {
+              "text": "⅔πr³"
+            },
+            "Half of four thirds pi r cubed."
+          ]
+        ],
+        "doneText": "Formulas matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A cone and a cylinder have the same base and height. The cylinder holds 600 cm³. How much does the cone hold?",
+            "options": ["200 cm³", "300 cm³", "600 cm³", "1800 cm³"],
+            "answer": 0,
+            "explain": "A cone is one third of the cylinder."
+          },
+          {
+            "q": "A cone has radius 6 cm and height 8 cm. What is its slant height?",
+            "options": ["10 cm", "14 cm", "7 cm", "48 cm"],
+            "answer": 0,
+            "explain": "Radius, height and slant height make a right triangle: 6, 8, 10."
+          },
+          {
+            "q": "If the radius of a sphere doubles, its surface area becomes…",
+            "options": ["4 times", "2 times", "8 times", "the same"],
+            "answer": 0,
+            "explain": "Area grows with the square of the radius: 2 squared is 4."
+          },
+          {
+            "type": "truefalse",
+            "q": "A sphere that just fits inside a cylinder has two thirds of the cylinder's volume.",
+            "answer": true,
+            "explain": "Archimedes was so proud of this that he wanted it on his tomb."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -420,6 +420,8 @@ const rows = [
   ["Trolley", "ट्रॉली", "ట్రాలీ"],
   ["One dot every second", "हर सेकंड एक बिंदु", "ప్రతి సెకనుకు ఒక చుక్క"],
   ["Start", "आरंभ", "ప్రారంభం"],
+  ["Cone", "शंकु", "శంకువు"],
+  ["Sphere", "गोला", "గోళం"],
 ];
 // Urdu (2026-11-30): the same lines, written in Urdu (Arabic script, shown in Nastaliq). "{n} / {m}"
 // sits in a left-to-right isolate (U+2066 … U+2069), so "1 / 10" never reads "10 / 1" in a right-to-left line
@@ -778,6 +780,8 @@ const urdu = {
   Trolley: "ٹرالی",
   "One dot every second": "ہر سیکنڈ ایک نقطہ",
   Start: "آغاز",
+  Cone: "مخروط",
+  Sphere: "کرہ",
 };
 export const UI_TEXT = { "hi-IN": {}, "te-IN": {}, "ur-IN": urdu };
 for (const [en, hi, te] of rows) {
