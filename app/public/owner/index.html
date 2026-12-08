@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3D0E37" />
+    <meta name="robots" content="noindex" />
+    <title>MagicTouch · Owner console</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/shared/app-bar.css" />
+    <link rel="stylesheet" href="owner.css" />
+  </head>
+  <body class="ow">
+    <header class="mt-appbar" data-app="owner" data-active="schools">
+      <span data-slot="who" id="owWho"></span>
+      <button data-slot="out" id="owOut" type="button" hidden>Sign out</button>
+    </header>
+
+    <!-- sign in -->
+    <main id="owSignin" class="ow-signin" hidden>
+      <form id="owLogin" class="ow-card ow-login" autocomplete="on">
+        <h1>Owner console</h1>
+        <p class="ow-lead">Every school on MagicTouch, in one place. For Maqsusi EduTech only.</p>
+        <label>Owner name <input id="owUser" name="username" autocomplete="username" required /></label>
+        <label
+          >Password <input id="owPass" name="password" type="password" autocomplete="current-password" required
+        /></label>
+        <button class="ow-btn ow-primary" type="submit">Sign in</button>
+        <p id="owLoginMsg" class="ow-msg" role="alert"></p>
+      </form>
+    </main>
+
+    <!-- the console -->
+    <main id="owMain" class="ow-main" hidden>
+      <section class="ow-head">
+        <div>
+          <h1>All schools</h1>
+          <p class="ow-lead" id="owDomain"></p>
+        </div>
+        <button class="ow-btn ow-primary" id="owAddOpen" type="button">Add a school</button>
+      </section>
+
+      <section class="ow-kpis" aria-label="Summary">
+        <div class="ow-kpi"><b id="kSchools">0</b><span>Schools</span></div>
+        <div class="ow-kpi"><b id="kActive">0</b><span>Used in the last 7 days</span></div>
+        <div class="ow-kpi"><b id="kStudents">0</b><span>Students</span></div>
+        <div class="ow-kpi"><b id="kMinutes">0</b><span>Minutes on phones, 7 days</span></div>
+        <div class="ow-kpi ow-kpi-warn"><b id="kQuiet">0</b><span>Not synced in 3 days</span></div>
+      </section>
+
+      <section id="owAdd" class="ow-card ow-add" hidden>
+        <h2>Add a school</h2>
+        <form id="owAddForm" class="ow-row">
+          <label class="ow-grow">School name <input id="owAddName" required maxlength="80" /></label>
+          <label
+            >Short name (optional) <input id="owAddSlug" maxlength="30" pattern="[a-z0-9-]*" placeholder="e.g. ms"
+          /></label>
+          <button class="ow-btn ow-primary" type="submit">Add</button>
+          <button class="ow-btn" type="button" id="owAddCancel">Cancel</button>
+        </form>
+        <p id="owAddMsg" class="ow-msg" role="alert"></p>
+      </section>
+
+      <section id="owKey" class="ow-card ow-key" hidden>
+        <h2>School key: shown only now</h2>
+        <p>
+          Type both into the school's <b>School view → Online</b>. Keep the key safe; only its fingerprint is stored.
+        </p>
+        <dl>
+          <dt>School id</dt>
+          <dd><code id="owKeyId"></code></dd>
+          <dt>School key</dt>
+          <dd><code id="owKeyVal"></code></dd>
+        </dl>
+        <div class="ow-row">
+          <button class="ow-btn" type="button" id="owKeyCopy">Copy both</button>
+          <button class="ow-btn ow-primary" type="button" id="owKeyDone">Done, I saved it</button>
+        </div>
+      </section>
+
+      <section class="ow-tools">
+        <label class="ow-grow"
+          ><span class="ow-sr">Find a school</span
+          ><input id="owFind" type="search" placeholder="Find a school by name or short name"
+        /></label>
+        <div class="ow-filter" role="group" aria-label="Show">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="active" aria-pressed="false">Active</button>
+          <button type="button" data-f="quiet" aria-pressed="false">Quiet</button>
+          <button type="button" data-f="off" aria-pressed="false">Turned off</button>
+        </div>
+      </section>
+
+      <section id="owList" class="ow-list" aria-live="polite"></section>
+      <p id="owEmpty" class="ow-empty" hidden>No schools match.</p>
+    </main>
+
+    <script type="module" src="/shared/app-bar.js"></script>
+    <script type="module" src="owner.js"></script>
+  </body>
+</html>

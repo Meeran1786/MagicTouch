@@ -79,12 +79,14 @@ function createLimiter(max, windowMs, now) {
 export const DEMO_LICENCE = { school: "Demo school", levels: "all", demo: true };
 const COMMANDS = new Set(["calibrate"]);
 const LANGUAGES = ["en-IN", "hi-IN", "te-IN", "ur-IN"];
-// The second languages a page may offer: those the school admin turned on (School view → Languages)
-// and those the owner gave in the licence ("languages": [...], or its morning "language").
+// The second languages a page may offer: those the school admin turned on (School view → Languages),
+// those MagicTouch turned on in the owner console (they come with the cloud sync: ownerLanguages)
+// and those the licence gives ("languages": [...], or its morning "language").
 const cleanLanguages = (a) => LANGUAGES.slice(1).filter((l) => Array.isArray(a) && a.includes(l));
 function languagesOn(settings, lic) {
   const l = lic || {};
-  const want = [...((settings && settings.languages) || []), ...(l.languages || []), l.language];
+  const s = settings || {};
+  const want = [...(s.languages || []), ...(s.ownerLanguages || []), ...(l.languages || []), l.language];
   return ["en-IN", ...cleanLanguages(want)];
 }
 

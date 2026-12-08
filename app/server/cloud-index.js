@@ -7,6 +7,7 @@
 //   node server/cloud-index.js add-school "Name" [short]  → prints the school id and key (shown once)
 //   node server/cloud-index.js short-name <id> <short>    → gives a school its own address (short.<domain>)
 //   node server/cloud-index.js schools                    → lists the schools and when each last synced
+//   node server/cloud-index.js set-owner <name>           → makes the owner console's login (/owner/)
 //
 // Settings: PORT=8095, HOST=0.0.0.0, MT_CLOUD_DIR=./cloud-data, MT_CLOUD_DOMAIN (such as
 // magictouch.maqsusi.education: each school with a short name is then served at
@@ -23,7 +24,8 @@ import { ONLINE } from "../public/shared/online.js";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.resolve(HERE, "..", "public");
 // only what MagicTutor and the parent page load
-const SERVED = /^\/(tutor|parent|shared|curriculum|question-bank|vendor|assets\/sfx|assets\/voice)\//;
+// (and the owner console, /owner/, for Maqsusi EduTech)
+const SERVED = /^\/(tutor|parent|owner|shared|curriculum|question-bank|vendor|assets\/sfx|assets\/voice)\//;
 
 export function createCloudServer({ cloud, publicDir = PUBLIC }) {
   const send = (res, status, headers, body) => {
@@ -90,6 +92,10 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
       if (url.pathname === "/") return send(res, 302, { Location: "/tutor/" }, "");
       if (/^\/(tutor|parent|api)(\/|$)/.test(url.pathname)) url.pathname = `/s/${own}${url.pathname}`;
     }
+    // the main address opens the owner console; a school's own address never serves it
+    if (!own && url.pathname === "/") return send(res, 302, { Location: "/owner/" }, "");
+    if (own && (url.pathname.startsWith("/owner/") || url.pathname.startsWith("/api/owner/")))
+      return send(res, 404, { "Content-Type": "text/plain; charset=utf-8" }, "Not found");
     if (url.pathname.startsWith("/api/") || /^\/s\/[a-z0-9]+\/api\//.test(url.pathname)) {
       const limit = url.pathname === "/api/cloud/sync" ? ONLINE.snapshotMax : 16 * 1024;
       const body = req.method === "POST" ? await readJson(req, limit) : {};
@@ -149,6 +155,25 @@ function main() {
   } catch (e) {
     console.error(e.message);
     process.exitCode = 1;
+    return;
+  }
+  if (cmd === "set-owner") {
+    // the owner console's login: the password from MT_OWNER_PASSWORD, or typed in
+    const finish = (pw) => {
+      try {
+        console.log(`Owner login saved: ${cloud.setOwner(arg, pw)}. Sign in at /owner/.`);
+      } catch (e) {
+        console.error(e.message);
+        process.exitCode = 1;
+      }
+    };
+    if (process.env.MT_OWNER_PASSWORD) return finish(process.env.MT_OWNER_PASSWORD);
+    process.stdout.write("Owner password (10 or more characters): ");
+    let pw = "";
+    process.stdin.setEncoding("utf8");
+    process.stdin.on("data", (c) => (pw += c));
+    process.stdin.on("end", () => finish(pw.split(/\r?\n/)[0]));
+    if (process.stdin.isTTY) process.stdin.once("data", () => process.stdin.pause());
     return;
   }
   if (cmd === "schools") {

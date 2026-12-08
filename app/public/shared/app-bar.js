@@ -12,7 +12,8 @@
 //
 // and imports this module. The page keeps its own ids and handlers; the bar only lays them out.
 // Apps: "home" (the school's front door), "teacher" (MagicTeacher; a school login sees the admin menu),
-// "admin" (School view), "tutor" (MagicTutor), "parent" (the parent page).
+// "admin" (School view), "tutor" (MagicTutor), "parent" (the parent page), "owner" (the cloud's
+// owner console for Maqsusi EduTech).
 import { loadBranding } from "/shared/branding.js";
 
 const TOKEN_KEY = "wallAuthToken";
@@ -34,6 +35,7 @@ const MENUS = {
     { id: "questions", label: "Question bank", href: "/teacher/questions.html" },
     { id: "wall", label: "Classroom wall", href: "/wall/" },
   ],
+  owner: [{ id: "schools", label: "All schools", href: "/owner/" }],
   home: [],
   tutor: [],
   parent: [],
@@ -44,6 +46,7 @@ const APP_NAME = {
   admin: "School admin",
   tutor: "MagicTutor",
   parent: "For parents",
+  owner: "Owner console",
 };
 
 const MARK =
@@ -150,16 +153,18 @@ function mount(bar) {
     role().then((r) => {
       if (r === "school") drawMenu(bar, "admin");
     });
-  loadBranding().then((b) => {
-    const box = bar.querySelector(".mt-school");
-    bar.querySelector(".mt-school-name").textContent = b.name || "";
-    const logo = bar.querySelector(".mt-logo");
-    if (b.logo) {
-      logo.src = b.logo;
-      logo.hidden = false;
-    }
-    box.hidden = !b.name && !b.logo;
-  });
+  // the owner console runs on the cloud's main address, where no school's name belongs
+  if (app !== "owner")
+    loadBranding().then((b) => {
+      const box = bar.querySelector(".mt-school");
+      bar.querySelector(".mt-school-name").textContent = b.name || "";
+      const logo = bar.querySelector(".mt-logo");
+      if (b.logo) {
+        logo.src = b.logo;
+        logo.hidden = false;
+      }
+      box.hidden = !b.name && !b.logo;
+    });
 }
 
 document.querySelectorAll(".mt-appbar").forEach(mount);

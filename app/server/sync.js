@@ -131,6 +131,13 @@ export function createSync({ store, now = () => Date.now(), dayKey, log = consol
         const st = (await store.getSettings()) || {};
         if (st.online) await store.setSettings({ ...st, online: { ...st.online, home } });
       }
+      // the languages MagicTouch (the owner console) turned on for this school
+      if (Array.isArray(out.languages)) {
+        const st = (await store.getSettings()) || {};
+        const next = out.languages.filter((l) => ["hi-IN", "te-IN", "ur-IN"].includes(l));
+        if (JSON.stringify(next) !== JSON.stringify(st.ownerLanguages || []))
+          await store.setSettings({ ...st, ownerLanguages: next });
+      }
       status.received += n;
       status.lastOk = new Date(now()).toISOString();
       status.error = "";

@@ -824,7 +824,7 @@ function drawLangs(d) {
     .forEach((i) => {
       i.checked = on.includes(i.dataset.lang);
       i.disabled = on.includes(i.dataset.lang) && !mine.includes(i.dataset.lang);
-      i.closest("label").title = i.disabled ? "Turned on in the school's licence" : "";
+      i.closest("label").title = i.disabled ? "Turned on by MagicTouch for your school" : "";
     });
 }
 $("langsOn").addEventListener("change", async () => {
