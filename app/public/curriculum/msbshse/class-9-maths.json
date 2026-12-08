@@ -1,0 +1,2220 @@
+{
+  "board": "msbshse",
+  "level": "class-9",
+  "subject": "maths",
+  "subjectName": "Mathematics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. Chapter names follow the Maharashtra State Board (MSBSHSE) Class 9 Mathematics (Part I Algebra and Part II Geometry) textbooks for 2026-27. A few chapters that match other boards' books share their period plans; the rest are written for Maharashtra. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "sets",
+      "title": "Sets",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Sets",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Write sets in roster and set-builder form.",
+              "Identify finite, infinite, empty and singleton sets.",
+              "Find subsets, union, intersection and complement.",
+              "Use Venn diagrams and n(A union B) = n(A) + n(B) - n(A intersection B)."
+            ],
+            "prerequisites": ["Natural numbers, even and odd numbers."],
+            "keywords": [
+              {
+                "term": "Set",
+                "meaning": "A well-defined collection of objects, called elements."
+              },
+              {
+                "term": "Subset",
+                "meaning": "A is a subset of B if every element of A is in B."
+              },
+              {
+                "term": "Union",
+                "meaning": "A union B: all elements in A or B or both."
+              },
+              {
+                "term": "Intersection",
+                "meaning": "A intersection B: elements common to A and B."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Class lists",
+                "steps": ["Ask who likes cricket and who likes kabaddi; write both lists."],
+                "ask": ["Who is in both lists?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Venn ropes",
+                "steps": [
+                  "Groups place two hoops on the floor labelled Cricket and Kabaddi.",
+                  "Name cards go inside one hoop, the overlap or outside."
+                ],
+                "ask": ["What does the overlap show?"],
+                "materials": ["Two hoops", "Name cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A set is a well-defined collection, written with capital letters and braces: A = {1, 3, 5, 7}. 'a belongs to A' is written a in A.",
+                  "Roster form lists elements; set-builder form gives a rule: B = {x : x is a natural number less than 6}.",
+                  "Types: empty set (no elements), singleton (one element), finite and infinite sets; equal sets have exactly the same elements. Every set is a subset of itself and the empty set is a subset of every set; U is the universal set.",
+                  "A union B contains elements in either set; A intersection B contains common elements; the complement A' contains elements of U not in A. Venn diagrams show these as regions.",
+                  "For finite sets n(A union B) = n(A) + n(B) - n(A intersection B). Example: 25 like tea, 20 like coffee, 10 like both, so 35 like at least one."
+                ],
+                "ask": ["Why do we subtract the common part once?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Survey",
+                "steps": ["Pairs survey 10 classmates on two fruits and draw a Venn diagram."],
+                "ask": ["How many like neither?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the set of vowels of English in roster form."
+                ]
+              }
+            ],
+            "recap": "A set is a well-defined collection. We write it in roster or set-builder form. Sets can be empty, singleton, finite or infinite. Union, intersection and complement are shown in Venn diagrams, and n(A union B) = n(A) + n(B) - n(A intersection B).",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The set of even natural numbers less than 10 is",
+                  "options": ["{2, 4, 6, 8}", "{0, 2, 4, 6, 8, 10}", "{1, 3, 5, 7, 9}", "{2, 4, 6, 8, 10}"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A set with no elements is called",
+                  "options": ["singleton", "empty set", "universal set", "infinite set"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If A = {1, 2, 3} and B = {2, 3, 4}, A intersection B is",
+                  "options": ["{2, 3}", "{1, 2, 3, 4}", "{1, 4}", "{ }"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If n(A) = 15, n(B) = 12 and n(A intersection B) = 5, n(A union B) is",
+                  "options": ["27", "22", "32", "17"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The number of subsets of {a, b, c} is",
+                  "options": ["3", "6", "8", "9"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write {x : x is a prime less than 12} in roster form.",
+                  "answer": "{2, 3, 5, 7, 11}."
+                },
+                {
+                  "q": "What is a singleton set? Give an example.",
+                  "answer": "A set with exactly one element, e.g. {0}."
+                },
+                {
+                  "q": "If U = {1, 2, 3, 4, 5} and A = {1, 3}, find A'.",
+                  "answer": "{2, 4, 5}."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part I (Algebra)"
+    },
+    {
+      "id": "real-numbers",
+      "title": "Real Numbers",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Real Numbers",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Classify numbers as rational or irrational.",
+              "Write decimal expansions and convert recurring decimals to fractions.",
+              "Simplify surds and rationalise denominators.",
+              "Use properties and absolute value of real numbers."
+            ],
+            "prerequisites": ["Fractions and decimals, square roots."],
+            "keywords": [
+              {
+                "term": "Rational number",
+                "meaning": "A number of the form p/q where p, q are integers and q is not 0."
+              },
+              {
+                "term": "Irrational number",
+                "meaning": "A number whose decimal expansion is non-terminating and non-recurring, like root 2."
+              },
+              {
+                "term": "Surd",
+                "meaning": "An irrational root such as root 3 or cube root of 5."
+              },
+              {
+                "term": "Rationalising",
+                "meaning": "Removing a surd from the denominator by multiplying with a suitable factor."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Square of side 1",
+                "steps": ["Draw a square of side 1 cm and its diagonal."],
+                "ask": ["Can the diagonal's length be written as a fraction?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Number line spiral",
+                "steps": [
+                  "Pairs build the square-root spiral: root 2, root 3, root 4 using right triangles of side 1.",
+                  "They mark root 2 on a number line with a compass."
+                ],
+                "ask": ["Is root 4 rational?"],
+                "materials": ["Compass", "Ruler"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Natural, whole, integers and rational numbers together with irrational numbers form real numbers. Every real number is a point on the number line.",
+                  "A rational number has a terminating or non-terminating recurring decimal: 3/8 = 0.375, 1/3 = 0.333... Example: 0.272727... = 27/99 = 3/11.",
+                  "Irrational numbers like root 2, root 3 and pi have non-terminating, non-recurring decimals. The sum of a rational and an irrational is irrational.",
+                  "Surds: root a times root b = root (ab); simplify root 50 = 5 root 2. Like surds can be added: 2 root 3 + 5 root 3 = 7 root 3. To rationalise 1/(root 5 + root 2), multiply by (root 5 - root 2) to get (root 5 - root 2)/3.",
+                  "Absolute value: abs(x) = x if x is at least 0, and -x if x is negative. So abs(-7) = 7."
+                ],
+                "ask": ["Is 0.101001000100001... rational?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Sort it",
+                "steps": [
+                  "Pairs sort cards: 22/7, pi, root 16, 0.6 recurring, root 7, -3 into rational and irrational."
+                ],
+                "ask": ["Which card caused debate?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Is root 9 rational or irrational?"
+                ]
+              }
+            ],
+            "recap": "Real numbers include rational and irrational numbers. Rational decimals terminate or recur; irrational ones neither. Surds are simplified and denominators rationalised using conjugates. abs(x) is the distance of x from 0.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which is irrational?",
+                  "options": ["root 25", "0.5", "root 3", "22/7"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "The absolute value of -12 is",
+                  "options": ["-12", "12", "0", "1/12"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "0.444... as a fraction is",
+                  "options": ["4/10", "4/9", "44/100", "2/5"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "root 50 simplified is",
+                  "options": ["5 root 2", "2 root 5", "25 root 2", "10 root 5"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The rationalising factor of root 7 + root 3 is",
+                  "options": ["root 7 + root 3", "root 7 - root 3", "root 21", "7 - 3"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write 5/8 as a decimal.",
+                  "answer": "0.625, a terminating decimal."
+                },
+                {
+                  "q": "Simplify 3 root 2 + 5 root 2.",
+                  "answer": "8 root 2."
+                },
+                {
+                  "q": "Rationalise 1/root 3.",
+                  "answer": "root 3/3."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part I (Algebra)"
+    },
+    {
+      "id": "polynomials",
+      "title": "Polynomials",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Polynomials",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Identify polynomials, their degree, terms and coefficients.",
+              "Find the value and zeroes of a polynomial.",
+              "Use the Remainder and Factor Theorems.",
+              "Factorise polynomials and use algebraic identities."
+            ],
+            "prerequisites": ["Algebraic expressions and identities."],
+            "keywords": [
+              {
+                "term": "Polynomial",
+                "meaning": "An algebraic expression whose variables have whole-number powers, like 3x² − 2x + 5."
+              },
+              {
+                "term": "Degree",
+                "meaning": "The highest power of the variable in a polynomial."
+              },
+              {
+                "term": "Zero of a polynomial",
+                "meaning": "A value of x for which p(x) = 0."
+              },
+              {
+                "term": "Factor Theorem",
+                "meaning": "If p(a) = 0, then (x − a) is a factor of p(x)."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Area of a garden",
+                "steps": ["A garden has length x + 3 and breadth x + 2."],
+                "ask": ["Write its area. What kind of expression is it?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Zero hunters",
+                "steps": [
+                  "Pairs evaluate p(x) = x² − 5x + 6 for x = 0, 1, 2, 3, 4.",
+                  "They mark where the value is zero."
+                ],
+                "ask": ["What do the zeroes tell you about the factors?"],
+                "materials": ["Worksheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Polynomials in one variable have whole-number powers. By degree: linear (1), quadratic (2), cubic (3). By terms: monomial, binomial, trinomial. A non-zero constant has degree 0.",
+                  "Value: for p(x) = 2x² − 3x + 1, p(2) = 8 − 6 + 1 = 3. A zero of p(x) is a number a with p(a) = 0; a linear polynomial ax + b has exactly one zero, −b/a.",
+                  "Remainder Theorem: when p(x) is divided by (x − a), the remainder is p(a). Factor Theorem: (x − a) is a factor if p(a) = 0.",
+                  "Factorise ax² + bx + c by splitting the middle term: 6x² + 17x + 5 = 6x² + 15x + 2x + 5 = (2x + 5)(3x + 1). For cubics, find one zero by trial, then divide.",
+                  "Identities: (x + y)² = x² + 2xy + y²; (x + y)(x − y) = x² − y²; (x + y + z)² = x² + y² + z² + 2xy + 2yz + 2zx; (x + y)³ = x³ + y³ + 3xy(x + y); x³ + y³ + z³ − 3xyz = (x + y + z)(x² + y² + z² − xy − yz − zx)."
+                ],
+                "ask": ["If x + y + z = 0, what is x³ + y³ + z³?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Identity race",
+                "steps": ["Teams use identities to compute 104², 99 × 101 and 103³ mentally."],
+                "ask": ["Which identity saved most time?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the Factor Theorem."
+                ]
+              }
+            ],
+            "recap": "A polynomial has whole-number powers; its degree is the highest power. A zero makes p(x) = 0. The Remainder Theorem gives the remainder p(a) on dividing by x − a, and the Factor Theorem says x − a is a factor when p(a) = 0. Identities help in factorising and quick calculation.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The degree of 5x³ − 2x + 7 is",
+                  "options": ["1", "2", "3", "7"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "The zero of x − 4 is",
+                  "options": ["−4", "4", "0", "1/4"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The remainder when x² + 2x + 1 is divided by x − 1 is",
+                  "options": ["0", "2", "4", "1"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "(x + 3)(x − 3) =",
+                  "options": ["x² + 9", "x² − 9", "x² − 6x + 9", "x² + 6x − 9"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "If x + y + z = 0, then x³ + y³ + z³ equals",
+                  "options": ["0", "xyz", "3xyz", "x + y + z"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Is √x + 2 a polynomial? Why?",
+                  "answer": "No; √x has power 1/2, which is not a whole number."
+                },
+                {
+                  "q": "Check if x + 1 is a factor of x³ + x² + x + 1.",
+                  "answer": "p(−1) = −1 + 1 − 1 + 1 = 0, so yes."
+                },
+                {
+                  "q": "Expand (2x + 3)².",
+                  "answer": "4x² + 12x + 9."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part I (Algebra)"
+    },
+    {
+      "id": "ratio-and-proportion",
+      "title": "Ratio and Proportion",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Ratio and Proportion",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Simplify ratios and compare them.",
+              "Use properties of equal ratios: invertendo, alternendo, componendo, dividendo.",
+              "Use the theorem on equal ratios (k-method).",
+              "Find continued proportion and mean proportional."
+            ],
+            "prerequisites": ["Fractions, percentages."],
+            "keywords": [
+              {
+                "term": "Ratio",
+                "meaning": "Comparison of two quantities of the same kind by division, a : b."
+              },
+              {
+                "term": "Proportion",
+                "meaning": "Equality of two ratios, a : b = c : d."
+              },
+              {
+                "term": "Componendo-dividendo",
+                "meaning": "If a/b = c/d then (a + b)/(a - b) = (c + d)/(c - d)."
+              },
+              {
+                "term": "Mean proportional",
+                "meaning": "If a : b = b : c, then b is the mean proportional and b squared = ac."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Recipe",
+                "steps": ["A sheera recipe uses 2 cups rava for 3 cups milk."],
+                "ask": ["How much milk for 6 cups rava?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Ratio hunt",
+                "steps": [
+                  "Groups measure the length and breadth of the book, desk and board and write each ratio in simplest form.",
+                  "They compare which ratios are close."
+                ],
+                "ask": ["Which objects have almost equal ratios?"],
+                "materials": ["Measuring tape"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A ratio a : b compares two quantities of the same unit. Ratios are simplified like fractions: 24 : 36 = 2 : 3. A ratio as a percentage: 3 : 4 = 75 percent.",
+                  "If a/b = c/d, then: invertendo b/a = d/c; alternendo a/c = b/d; componendo (a + b)/b = (c + d)/d; dividendo (a - b)/b = (c - d)/d; and componendo-dividendo (a + b)/(a - b) = (c + d)/(c - d).",
+                  "Theorem on equal ratios: if a/b = c/d = e/f = k, then each equals (a + c + e)/(b + d + f). The k-method: put a = bk, c = dk to prove results.",
+                  "a, b, c are in continued proportion if a/b = b/c, so b squared = ac. The mean proportional of 4 and 25 is 10.",
+                  "Example: if (x + 3)/(x - 3) = 5/3, by componendo-dividendo 2x/6 = 8/2, so x = 12."
+                ],
+                "ask": ["Why must quantities be in the same unit?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Prove it",
+                "steps": ["Pairs use the k-method to show that if a/b = c/d then (a + c)/(b + d) = a/b."],
+                "ask": ["What value did you give to k?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the mean proportional of 9 and 16."
+                ]
+              }
+            ],
+            "recap": "A ratio compares like quantities; a proportion equates ratios. Invertendo, alternendo, componendo and dividendo transform proportions. The k-method proves results. In continued proportion b squared = ac.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "24 : 36 in simplest form is",
+                  "options": ["2 : 3", "3 : 2", "4 : 6", "6 : 9"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "3 : 5 as a percentage is",
+                  "options": ["35%", "60%", "53%", "30%"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The mean proportional of 4 and 25 is",
+                  "options": ["10", "14.5", "100", "29"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If a/b = 2/3, then (a + b)/b equals",
+                  "options": ["5/3", "2/5", "3/5", "5/2"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "If (x + 2)/(x - 2) = 3, then x is",
+                  "options": ["4", "2", "6", "8"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Is 2 : 5 = 6 : 15 a proportion?",
+                  "answer": "Yes, both equal 2/5."
+                },
+                {
+                  "q": "State alternendo.",
+                  "answer": "If a/b = c/d, then a/c = b/d."
+                },
+                {
+                  "q": "Find x if 3, x, 12 are in continued proportion.",
+                  "answer": "x squared = 36, so x = 6."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part I (Algebra)"
+    },
+    {
+      "id": "linear-equations-in-two-variables",
+      "title": "Linear Equations in Two Variables",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Linear Equations in Two Variables",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Recognise linear equations in two variables.",
+              "Solve simultaneous equations by elimination.",
+              "Solve simultaneous equations by substitution.",
+              "Form and solve equations from word problems."
+            ],
+            "prerequisites": ["Linear equations in one variable."],
+            "keywords": [
+              {
+                "term": "Linear equation in two variables",
+                "meaning": "An equation of the form ax + by + c = 0 with a and b not both zero."
+              },
+              {
+                "term": "Simultaneous equations",
+                "meaning": "Two equations in the same two variables solved together."
+              },
+              {
+                "term": "Elimination",
+                "meaning": "Removing one variable by adding or subtracting equations."
+              },
+              {
+                "term": "Substitution",
+                "meaning": "Expressing one variable from one equation and putting it in the other."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Pens and pencils",
+                "steps": ["2 pens and 1 pencil cost 25 rupees; 1 pen and 1 pencil cost 15 rupees."],
+                "ask": ["What does a pen cost?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Guess and check",
+                "steps": [
+                  "Pairs guess values of x and y for x + y = 10 and x - y = 2 using a table.",
+                  "They then compare with an elimination solution."
+                ],
+                "ask": ["Which way was faster?"],
+                "materials": ["Worksheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "An equation like 2x + 3y = 12 is linear in two variables; it has infinitely many solutions, each an ordered pair (x, y).",
+                  "Two such equations together usually have one common solution.",
+                  "Elimination: make the coefficients of one variable equal, add or subtract. Example: x + y = 10 and x - y = 2; adding gives 2x = 12, so x = 6, y = 4.",
+                  "Substitution: from x + 2y = 7, x = 7 - 2y; put it in 2x - y = 4: 14 - 4y - y = 4, y = 2, x = 3. Always check in both equations.",
+                  "Word problems: choose variables, write two equations from the facts, solve and answer in words (ages, money, digits, fractions)."
+                ],
+                "ask": ["Why do we need two equations for two unknowns?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Puzzle swap",
+                "steps": ["Pairs write a two-variable puzzle for another pair to solve."],
+                "ask": ["Which method did they use?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Solve x + y = 7, x - y = 1."
+                ]
+              }
+            ],
+            "recap": "A linear equation in two variables has many solutions. Two simultaneous equations are solved by elimination or substitution. Word problems are turned into two equations, solved and checked.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which is a linear equation in two variables?",
+                  "options": ["x squared + y = 4", "3x + 2y = 7", "xy = 5", "x + 1/y = 2"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Solution of x + y = 5 and x - y = 1 is",
+                  "options": ["(3, 2)", "(2, 3)", "(4, 1)", "(1, 4)"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If 2x + y = 9 and x = 3, then y is",
+                  "options": ["3", "6", "9", "1"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "To eliminate y from 3x + 2y = 12 and 5x - 2y = 4, we",
+                  "options": ["add", "subtract", "multiply by y", "divide"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The sum of two numbers is 30 and their difference is 6. The larger number is",
+                  "options": ["18", "12", "24", "15"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Solve 2x + y = 11 and x - y = 1.",
+                  "answer": "Adding: 3x = 12, x = 4, y = 3."
+                },
+                {
+                  "q": "How many solutions does one linear equation in two variables have?",
+                  "answer": "Infinitely many."
+                },
+                {
+                  "q": "Solve x = 2y and x + y = 9.",
+                  "answer": "3y = 9, y = 3, x = 6."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part I (Algebra)"
+    },
+    {
+      "id": "financial-planning",
+      "title": "Financial Planning",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Financial Planning",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain income, expenditure and savings.",
+              "Compare ways of saving and investing.",
+              "Explain income tax, PAN and income tax returns.",
+              "Make a simple family budget."
+            ],
+            "prerequisites": ["Percentages, simple interest."],
+            "keywords": [
+              {
+                "term": "Budget",
+                "meaning": "A plan of expected income and spending for a period."
+              },
+              {
+                "term": "Investment",
+                "meaning": "Putting money in a bank deposit, scheme or asset to earn returns."
+              },
+              {
+                "term": "Income tax",
+                "meaning": "A tax paid to the government on yearly income above a limit."
+              },
+              {
+                "term": "PAN",
+                "meaning": "Permanent Account Number, a 10-character ID for tax."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Pocket money",
+                "steps": ["Ask: if you get 500 rupees a month, how would you spend and save it?"],
+                "ask": ["Why save at all?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Family budget",
+                "steps": [
+                  "Groups get a sample monthly income of 30,000 rupees and list expenses.",
+                  "They decide a savings target and show it as a percentage."
+                ],
+                "ask": ["Which expense can be cut?"],
+                "materials": ["Budget sheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Income minus expenditure equals savings. A budget lists necessary expenses (food, rent, fees) and others, and keeps a part for savings.",
+                  "Savings can go to a savings bank account, recurring deposit, fixed deposit, post office schemes, public provident fund, mutual funds or shares. Returns and risk differ: bank deposits are safer, shares are riskier.",
+                  "Interest: simple interest = PNR/100. Compound interest grows on interest too, so long-term savings grow faster.",
+                  "Income tax is levied on yearly taxable income above an exemption limit, at rates by slab that the government sets each year in the budget. Taxpayers need a PAN and file an income tax return.",
+                  "Good financial habits: spend less than you earn, save regularly, avoid unnecessary loans, and keep money in safe, legal schemes, not with unknown agents promising very high returns."
+                ],
+                "ask": ["Why is a high-return promise risky?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Savings plan",
+                "steps": ["Pairs plan how 1,200 rupees a year can be saved and where to keep it."],
+                "ask": ["How much will it be after 3 years at simple interest 6 percent?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: What is PAN?"]
+              }
+            ],
+            "recap": "A budget balances income, expenses and savings. Savings go into deposits, schemes or shares with different returns and risks. Income tax is paid on income above a limit using a PAN and a return. Wise planning means regular saving and safe investment.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Savings = income minus",
+                  "options": ["tax only", "expenditure", "interest", "loan"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "PAN has",
+                  "options": ["10 characters", "6 digits", "12 digits", "4 letters"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Simple interest on 5,000 rupees at 8% for 2 years is",
+                  "options": ["400 rupees", "800 rupees", "1,000 rupees", "80 rupees"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Which is generally the safest?",
+                  "options": [
+                    "a bank fixed deposit",
+                    "an unknown chit scheme",
+                    "lottery tickets",
+                    "a loan to a stranger"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "A family earns 40,000 rupees a month and saves 15%. Its monthly savings are",
+                  "options": ["6,000 rupees", "4,000 rupees", "15,000 rupees", "600 rupees"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a budget?",
+                  "answer": "A plan of expected income and spending."
+                },
+                {
+                  "q": "Name two ways to invest savings.",
+                  "answer": "Fixed deposit and public provident fund (also mutual funds, shares)."
+                },
+                {
+                  "q": "Why file an income tax return?",
+                  "answer": "To report income and tax paid to the government as the law requires."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part I (Algebra)"
+    },
+    {
+      "id": "statistics",
+      "title": "Statistics",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Statistics",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Distinguish primary and secondary data.",
+              "Make frequency and grouped frequency tables.",
+              "Make cumulative frequency tables.",
+              "Find mean, median and mode of ungrouped data."
+            ],
+            "prerequisites": ["Data handling, averages."],
+            "keywords": [
+              {
+                "term": "Primary data",
+                "meaning": "Data collected first-hand by the investigator."
+              },
+              {
+                "term": "Class interval",
+                "meaning": "A group like 10-20 used in a grouped frequency table."
+              },
+              {
+                "term": "Cumulative frequency",
+                "meaning": "Running total of frequencies up to a class."
+              },
+              {
+                "term": "Median",
+                "meaning": "The middle value of data arranged in order."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Test marks",
+                "steps": ["Write 20 made-up test marks on the board."],
+                "ask": ["How can we make sense of these quickly?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Tally time",
+                "steps": [
+                  "Groups tally the marks into classes 0-10, 10-20 and so on.",
+                  "They add a cumulative frequency column."
+                ],
+                "ask": ["Which class has the most students?"],
+                "materials": ["Marks list", "Grid paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Data collected by the investigator (survey, measurement) is primary; data taken from records, books or websites is secondary.",
+                  "A frequency table shows how often each value occurs. For many values we group them into class intervals; in the exclusive form 10-20 includes 10 but not 20. Class mark = (lower + upper)/2.",
+                  "Cumulative frequency (less than type) adds frequencies up to each class; the last one equals the total.",
+                  "Mean = sum of observations / number of observations. For a frequency table, mean = sum of fx / sum of f.",
+                  "Median is the middle value of ordered data (average of the two middle ones when n is even). Mode is the value occurring most often."
+                ],
+                "ask": ["Why is the median useful when one value is very large?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Our heights",
+                "steps": ["Pairs measure five heights and find mean, median and mode."],
+                "ask": ["Which average describes the group best?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the mode of 3, 5, 5, 7, 8, 5, 2."
+                ]
+              }
+            ],
+            "recap": "Data is primary or secondary. Frequency and grouped tables organise data; cumulative frequency adds it up. Mean, median and mode are measures of central tendency.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Data collected from a newspaper is",
+                  "options": ["primary", "secondary", "grouped", "cumulative"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The class mark of 20-30 is",
+                  "options": ["20", "25", "30", "10"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The median of 4, 9, 2, 7, 5 is",
+                  "options": ["5", "7", "4", "9"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The mean of 6, 8, 10, 12, 14 is",
+                  "options": ["10", "12", "8", "50"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The median of 3, 8, 6, 10, 12, 5 is",
+                  "options": ["7", "6", "8", "6.5"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is cumulative frequency?",
+                  "answer": "The running total of frequencies up to a class."
+                },
+                {
+                  "q": "Find the mean of 2, 4, 6, 8.",
+                  "answer": "20/4 = 5."
+                },
+                {
+                  "q": "In the class 30-40 (exclusive), is 40 included?",
+                  "answer": "No, 40 goes in the class 40-50."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part I (Algebra)"
+    },
+    {
+      "id": "basic-concepts-in-geometry",
+      "title": "Basic Concepts in Geometry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Basic Concepts in Geometry",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain undefined terms: point, line, plane.",
+              "Find distance between points on a number line using coordinates.",
+              "Decide betweenness of points.",
+              "Write conditional statements and their converses."
+            ],
+            "prerequisites": ["Number line, integers."],
+            "keywords": [
+              {
+                "term": "Coordinate",
+                "meaning": "The number linked to a point on a number line."
+              },
+              {
+                "term": "Distance",
+                "meaning": "d(P, Q) = larger coordinate minus smaller coordinate."
+              },
+              {
+                "term": "Betweenness",
+                "meaning": "Q is between P and R if d(P, Q) + d(Q, R) = d(P, R)."
+              },
+              {
+                "term": "Converse",
+                "meaning": "A statement formed by swapping the 'if' and 'then' parts."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Tightrope",
+                "steps": ["Stretch a string across the class and stick three paper dots on it."],
+                "ask": ["Which dot is between the other two, and how can we prove it?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Number-line walk",
+                "steps": [
+                  "Mark a number line on the floor from -5 to 5.",
+                  "Students stand on given coordinates; others find their distances."
+                ],
+                "ask": ["Can distance be negative?"],
+                "materials": ["Chalk number line"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Point, line and plane are undefined terms understood through examples. A line extends without end; two points determine exactly one line.",
+                  "Each point on a number line has a coordinate. The distance between P and Q with coordinates x and y is the larger minus the smaller. Example: d(-3, 5) = 5 - (-3) = 8.",
+                  "If d(P, Q) + d(Q, R) = d(P, R), then Q lies between P and R, and the three points are collinear.",
+                  "Segment, ray, midpoint and congruent segments: a midpoint divides a segment into two equal parts; segments of equal length are congruent.",
+                  "A conditional statement has the form 'if p, then q'. Its converse is 'if q, then p'. A converse is not always true: 'if a figure is a square, it is a rectangle' is true, but its converse is false. Theorems are proved from definitions and earlier results."
+                ],
+                "ask": ["Give a true statement whose converse is false."]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Statement swap",
+                "steps": ["Pairs write three if-then statements and test their converses."],
+                "ask": ["Which converses were true?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find d(P, Q) if P is -2 and Q is 7."
+                ]
+              }
+            ],
+            "recap": "Point, line and plane are undefined terms. Distance on a number line is the larger coordinate minus the smaller. Betweenness uses sums of distances. A conditional statement's converse swaps its parts and may not be true.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Two distinct points determine",
+                  "options": ["exactly one line", "two lines", "no line", "many lines"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Distance between points with coordinates 3 and 10 is",
+                  "options": ["13", "7", "-7", "30"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Distance between -4 and 6 is",
+                  "options": ["2", "10", "-10", "24"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If d(A, B) = 5, d(B, C) = 8 and d(A, C) = 13, the point between the others is",
+                  "options": ["A", "B", "C", "none"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The converse of 'if two angles are vertically opposite, they are equal' is",
+                  "options": [
+                    "if two angles are equal, they are vertically opposite",
+                    "if angles are unequal, they are not opposite",
+                    "vertically opposite angles are supplementary",
+                    "equal angles are right angles"
+                  ],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What are undefined terms in geometry?",
+                  "answer": "Point, line and plane."
+                },
+                {
+                  "q": "Find the midpoint coordinate of points 2 and 8.",
+                  "answer": "5."
+                },
+                {
+                  "q": "Write the converse of 'If a number is even, it is divisible by 2'.",
+                  "answer": "If a number is divisible by 2, it is even."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part II (Geometry)"
+    },
+    {
+      "id": "parallel-lines",
+      "title": "Parallel Lines",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Parallel Lines",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Name angles formed by a transversal.",
+              "Use properties of angles made by parallel lines and a transversal.",
+              "Use tests for parallel lines.",
+              "Prove the angle sum of a triangle using parallel lines."
+            ],
+            "prerequisites": ["Basic concepts in geometry, angles."],
+            "keywords": [
+              {
+                "term": "Transversal",
+                "meaning": "A line that intersects two or more lines in distinct points."
+              },
+              {
+                "term": "Corresponding angles",
+                "meaning": "Angles in matching positions at the two intersections."
+              },
+              {
+                "term": "Alternate angles",
+                "meaning": "Angles on opposite sides of the transversal between the two lines."
+              },
+              {
+                "term": "Interior angles",
+                "meaning": "Angles on the same side of the transversal between the two lines."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Railway tracks",
+                "steps": ["Show a photo of railway tracks with a sleeper across them."],
+                "ask": ["Which angles look equal?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Angle hunt",
+                "steps": [
+                  "Groups draw two parallel lines and a transversal and measure all 8 angles.",
+                  "They colour equal angles in the same colour."
+                ],
+                "ask": ["How many different sizes did you find?"],
+                "materials": ["Protractor", "Coloured pencils"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Parallel lines lie in one plane and never meet. A transversal cutting two lines forms 8 angles: corresponding, alternate (interior and exterior) and interior angles on the same side.",
+                  "Properties: if two parallel lines are cut by a transversal, corresponding angles are equal, alternate angles are equal, and interior angles on the same side are supplementary (sum 180 degrees).",
+                  "Tests (converses): if corresponding angles are equal, or alternate angles are equal, or interior angles are supplementary, then the lines are parallel.",
+                  "Lines perpendicular to the same line in a plane are parallel to each other.",
+                  "Using a line through a vertex parallel to the opposite side and alternate angles, we prove that the sum of angles of a triangle is 180 degrees."
+                ],
+                "ask": ["Why is a ladder's rungs-and-rail picture useful here?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find x",
+                "steps": ["Pairs solve: interior angles on the same side are (2x + 10) and (3x - 30) degrees; find x."],
+                "ask": ["Check your answer."]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: If one corresponding angle is 70 degrees, what is the other?"
+                ]
+              }
+            ],
+            "recap": "A transversal on parallel lines makes equal corresponding and alternate angles and supplementary interior angles. The converses test whether lines are parallel. Parallel lines prove the triangle angle sum is 180 degrees.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "If two parallel lines are cut by a transversal, alternate angles are",
+                  "options": ["supplementary", "equal", "complementary", "90 degrees"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A transversal on two lines makes",
+                  "options": ["4 angles", "6 angles", "8 angles", "12 angles"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Interior angles on the same side of parallel lines add to",
+                  "options": ["90 degrees", "180 degrees", "360 degrees", "120 degrees"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If interior angles on the same side are 110 degrees and x degrees for parallel lines, x is",
+                  "options": ["110", "70", "90", "250"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "If (2x + 10) and (3x - 30) are interior angles on the same side of parallel lines, x is",
+                  "options": ["40", "50", "30", "60"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the corresponding angles test.",
+                  "answer": "If corresponding angles are equal, the lines are parallel."
+                },
+                {
+                  "q": "What is a transversal?",
+                  "answer": "A line cutting two or more lines in distinct points."
+                },
+                {
+                  "q": "If one alternate angle is 65 degrees, find the other.",
+                  "answer": "65 degrees."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part II (Geometry)"
+    },
+    {
+      "id": "triangles",
+      "title": "Triangles",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Triangles",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use the exterior angle theorem.",
+              "Use congruence tests SAS, ASA, SSS, AAS and hypotenuse-side.",
+              "Use the isosceles triangle theorem and its converse.",
+              "Use the 30-60-90 property, the median to the hypotenuse and the side-angle inequality."
+            ],
+            "prerequisites": ["Parallel lines, angle sum of a triangle."],
+            "keywords": [
+              {
+                "term": "Exterior angle",
+                "meaning": "Angle formed by one side and the extension of another; equals the sum of the two remote interior angles."
+              },
+              {
+                "term": "Congruent triangles",
+                "meaning": "Triangles whose corresponding sides and angles are equal."
+              },
+              {
+                "term": "Isosceles triangle theorem",
+                "meaning": "Angles opposite equal sides are equal."
+              },
+              {
+                "term": "Median",
+                "meaning": "A segment joining a vertex to the midpoint of the opposite side."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Cut and match",
+                "steps": ["Give pairs two paper triangles that may or may not match."],
+                "ask": ["What is the least we must check to know they match?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Congruence lab",
+                "steps": [
+                  "Groups get side and angle cards and build triangles with straws.",
+                  "They find which sets always give the same triangle."
+                ],
+                "ask": ["Does AAA always fix one triangle?"],
+                "materials": ["Straws", "Protractor"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Exterior angle theorem: an exterior angle of a triangle equals the sum of its two remote interior angles, so it is greater than each of them.",
+                  "Congruence tests: SAS, ASA, AAS, SSS and, for right triangles, hypotenuse-side. Corresponding parts of congruent triangles are equal (c.s.c.t. and c.a.c.t.).",
+                  "Isosceles triangle theorem: if two sides are equal, the angles opposite them are equal; the converse is also true. Each angle of an equilateral triangle is 60 degrees.",
+                  "In a 30-60-90 triangle, the side opposite 30 degrees is half the hypotenuse and the side opposite 60 degrees is (root 3/2) times the hypotenuse. In a right triangle the median to the hypotenuse is half the hypotenuse.",
+                  "In a triangle the larger side is opposite the larger angle, and the sum of any two sides is greater than the third side. Points on the perpendicular bisector of a segment are equidistant from its ends."
+                ],
+                "ask": ["Can sides 3, 4 and 8 form a triangle?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Proof relay",
+                "steps": [
+                  "Pairs prove that the bisector of the vertex angle of an isosceles triangle bisects the base."
+                ],
+                "ask": ["Which test did you use?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: An exterior angle is 110 degrees and one remote interior angle is 45 degrees. Find the other."
+                ]
+              }
+            ],
+            "recap": "The exterior angle equals the sum of remote interior angles. Triangles are congruent by SAS, ASA, AAS, SSS or hypotenuse-side. Equal sides face equal angles. In a 30-60-90 triangle the side opposite 30 degrees is half the hypotenuse.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Each angle of an equilateral triangle is",
+                  "options": ["45 degrees", "60 degrees", "90 degrees", "30 degrees"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "An exterior angle equals",
+                  "options": [
+                    "the sum of the remote interior angles",
+                    "the adjacent interior angle",
+                    "180 degrees",
+                    "90 degrees"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "In a 30-60-90 triangle with hypotenuse 12 cm, the side opposite 30 degrees is",
+                  "options": ["6 cm", "12 cm", "6 root 3 cm", "24 cm"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Which is NOT a congruence test?",
+                  "options": ["SAS", "SSS", "AAA", "ASA"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "Which set of lengths can form a triangle?",
+                  "options": ["2, 3, 6", "3, 4, 8", "5, 6, 10", "1, 2, 3"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the isosceles triangle theorem.",
+                  "answer": "Angles opposite equal sides of a triangle are equal."
+                },
+                {
+                  "q": "Hypotenuse of a right triangle is 10 cm. Find the median to it.",
+                  "answer": "5 cm."
+                },
+                {
+                  "q": "In triangle ABC, AB > AC. Which angle is larger, B or C?",
+                  "answer": "Angle C (opposite the larger side AB)."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part II (Geometry)"
+    },
+    {
+      "id": "constructions-of-triangles",
+      "title": "Constructions of Triangles",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Constructions of Triangles",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Construct perpendicular bisectors and angle bisectors.",
+              "Construct a triangle given base, a base angle and the sum of the other two sides.",
+              "Construct a triangle given base, a base angle and the difference of the other two sides.",
+              "Construct a triangle given perimeter and both base angles."
+            ],
+            "prerequisites": ["Triangles, perpendicular bisector property."],
+            "keywords": [
+              {
+                "term": "Perpendicular bisector",
+                "meaning": "Line perpendicular to a segment through its midpoint."
+              },
+              {
+                "term": "Angle bisector",
+                "meaning": "Ray dividing an angle into two equal angles."
+              },
+              {
+                "term": "Perimeter",
+                "meaning": "The sum of the lengths of the sides."
+              },
+              {
+                "term": "Rough figure",
+                "meaning": "A quick sketch with given data, drawn before the exact construction."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Missing triangle",
+                "steps": ["Give base 6 cm, angle B = 60 degrees and AB + AC = 10 cm."],
+                "ask": ["We do not know AB alone; how can we still draw it?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Construct in pairs",
+                "steps": [
+                  "One student reads steps, the other constructs with compass and ruler.",
+                  "They swap for the next construction."
+                ],
+                "ask": ["Which step uses the perpendicular bisector?"],
+                "materials": ["Compass", "Ruler", "Protractor"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Every construction starts with a rough figure showing the given data, then uses compass and ruler; the steps rely on the property that points on a perpendicular bisector are equidistant from the ends.",
+                  "Base BC, angle B and AB + AC: draw BC and the ray at B; cut BD = AB + AC on it; join DC; draw the perpendicular bisector of DC meeting BD at A. Since AD = AC, AB + AC = BD.",
+                  "Base BC, angle B and AB - AC (AB longer): cut BD = AB - AC on the ray; join DC; the perpendicular bisector of DC meets the ray BD produced at A. If AC is longer than AB, cut D on the opposite ray.",
+                  "Perimeter and base angles: draw PQ = perimeter; at P and Q draw half of each base angle; the rays meet at A; perpendicular bisectors of PA and QA meet PQ at B and C; ABC is the triangle.",
+                  "Always check by measuring the given parts after constructing."
+                ],
+                "ask": ["Why does the perpendicular bisector give AD = AC?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Check and justify",
+                "steps": [
+                  "Pairs construct triangle with QR = 6.2 cm, angle Q = 50 degrees and PQ - PR = 2 cm and write why it works."
+                ],
+                "ask": ["Did your measured difference match?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What is drawn first in every construction?"
+                ]
+              }
+            ],
+            "recap": "Constructions use a rough figure, compass and ruler. With the sum or difference of two sides, we use the perpendicular bisector to find the third vertex. With the perimeter, we bisect the base angles and use perpendicular bisectors.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Before an exact construction we draw a",
+                  "options": ["rough figure", "graph", "table", "circle"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A point on the perpendicular bisector of a segment is",
+                  "options": ["equidistant from its ends", "on the segment always", "at its end", "outside the plane"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "For base BC, angle B and AB + AC, we cut BD equal to",
+                  "options": ["AB + AC", "BC", "AB - AC", "half of BC"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "In the perimeter construction we draw at each end",
+                  "options": ["half of each base angle", "double the base angle", "a right angle", "a 60 degree angle"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "In the sum construction, the third vertex A is found where the perpendicular bisector of DC meets",
+                  "options": ["BD", "BC", "DC", "the circle"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Which property is used in these constructions?",
+                  "answer": "Points on a perpendicular bisector are equidistant from the ends of the segment."
+                },
+                {
+                  "q": "Name the tools used.",
+                  "answer": "Compass, ruler (scale) and protractor."
+                },
+                {
+                  "q": "In the difference case with AB > AC, where is D taken?",
+                  "answer": "On ray BA with BD = AB - AC."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part II (Geometry)"
+    },
+    {
+      "id": "quadrilaterals",
+      "title": "Quadrilaterals",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Quadrilaterals",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State the angle sum property of a quadrilateral.",
+              "Prove and use properties of a parallelogram.",
+              "State conditions for a quadrilateral to be a parallelogram.",
+              "Use the mid-point theorem and its converse."
+            ],
+            "prerequisites": ["Triangles and congruence."],
+            "keywords": [
+              {
+                "term": "Parallelogram",
+                "meaning": "A quadrilateral with both pairs of opposite sides parallel."
+              },
+              {
+                "term": "Diagonal",
+                "meaning": "A line segment joining two opposite vertices."
+              },
+              {
+                "term": "Mid-point theorem",
+                "meaning": "The segment joining the mid-points of two sides of a triangle is parallel to the third side and half of it."
+              },
+              {
+                "term": "Rhombus",
+                "meaning": "A parallelogram with all sides equal."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Shape family",
+                "steps": ["Show a square, rectangle, rhombus and parallelogram."],
+                "ask": ["What do they all have in common?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Diagonal check",
+                "steps": [
+                  "Groups draw a parallelogram, rectangle, rhombus and square, draw diagonals and measure.",
+                  "They record whether diagonals bisect each other, are equal, or are perpendicular."
+                ],
+                "ask": ["Which shape has all three properties?"],
+                "materials": ["Ruler", "Protractor"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "The angles of a quadrilateral add to 360° (a diagonal splits it into two triangles).",
+                  "Properties of a parallelogram: a diagonal divides it into two congruent triangles; opposite sides are equal; opposite angles are equal; diagonals bisect each other; adjacent angles are supplementary.",
+                  "A quadrilateral is a parallelogram if: opposite sides are equal, or opposite angles are equal, or diagonals bisect each other, or one pair of opposite sides is equal and parallel.",
+                  "Special parallelograms: a rectangle has equal diagonals; a rhombus has perpendicular diagonals; a square has equal and perpendicular diagonals.",
+                  "Mid-point theorem: in △ABC, if E and F are mid-points of AB and AC, then EF ∥ BC and EF = BC/2. Converse: a line through the mid-point of one side parallel to another side bisects the third side."
+                ],
+                "ask": ["Is every square a rhombus? Is every rhombus a square?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Mid-point model",
+                "steps": ["Pairs join mid-points of the sides of any quadrilateral and identify the shape formed."],
+                "ask": ["Why is it always a parallelogram?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the mid-point theorem."
+                ]
+              }
+            ],
+            "recap": "A quadrilateral's angles add to 360°. A parallelogram has equal opposite sides and angles and diagonals that bisect each other; these properties also prove a shape is a parallelogram. The mid-point theorem links mid-points of a triangle's sides with the third side.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The angle sum of a quadrilateral is",
+                  "options": ["180°", "270°", "360°", "540°"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "Diagonals of a parallelogram",
+                  "options": ["are always equal", "bisect each other", "are always perpendicular", "never meet"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "In a parallelogram one angle is 70°. Its adjacent angle is",
+                  "options": ["70°", "110°", "20°", "290°"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A parallelogram with equal diagonals is a",
+                  "options": ["rhombus", "rectangle", "trapezium", "kite"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "In △ABC, mid-points of AB and AC are joined. If BC = 12 cm, the segment is",
+                  "options": ["12 cm", "24 cm", "6 cm", "3 cm"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Three angles of a quadrilateral are 75°, 90°, 75°. Find the fourth.",
+                  "answer": "120°."
+                },
+                {
+                  "q": "Give two conditions for a quadrilateral to be a parallelogram.",
+                  "answer": "Opposite sides equal; diagonals bisect each other (also one pair equal and parallel)."
+                },
+                {
+                  "q": "What is special about the diagonals of a rhombus?",
+                  "answer": "They bisect each other at right angles."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part II (Geometry)"
+    },
+    {
+      "id": "circle",
+      "title": "Circle",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Circles",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use terms: chord, arc, segment, sector, subtended angle.",
+              "Prove that equal chords subtend equal angles at the centre.",
+              "Use the perpendicular from the centre to a chord and equal chords' distances.",
+              "Use angle properties: angle at centre, angles in the same segment, cyclic quadrilaterals."
+            ],
+            "prerequisites": ["Triangles and congruence."],
+            "keywords": [
+              {
+                "term": "Chord",
+                "meaning": "A line segment joining two points on a circle."
+              },
+              {
+                "term": "Arc",
+                "meaning": "A part of the circle between two points."
+              },
+              {
+                "term": "Cyclic quadrilateral",
+                "meaning": "A quadrilateral whose four vertices lie on a circle."
+              },
+              {
+                "term": "Subtended angle",
+                "meaning": "The angle formed at a point by the two ends of a chord or arc."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Bangle geometry",
+                "steps": ["Hold up a bangle and a thread stretched across it."],
+                "ask": ["What is the thread called? Where is the longest such thread?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Fold and find",
+                "steps": [
+                  "Pairs cut a paper circle, fold to make two equal chords, and fold to find the centre.",
+                  "They measure angles at the centre and on the circle for one chord."
+                ],
+                "ask": ["How does the centre angle compare with the circle angle?"],
+                "materials": ["Paper circles", "Protractor"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Terms: centre, radius, diameter (longest chord), chord, arc (minor, major), segment, sector. Equal chords subtend equal angles at the centre, and the converse holds.",
+                  "The perpendicular from the centre to a chord bisects it; the line from the centre to the mid-point of a chord is perpendicular to it. There is exactly one circle through three non-collinear points.",
+                  "Equal chords are equidistant from the centre, and chords equidistant from the centre are equal.",
+                  "The angle subtended by an arc at the centre is double the angle it subtends at any point on the remaining part of the circle. Angles in the same segment are equal; the angle in a semicircle is 90°.",
+                  "In a cyclic quadrilateral, each pair of opposite angles adds to 180°; if opposite angles of a quadrilateral add to 180°, it is cyclic."
+                ],
+                "ask": ["Why is the angle in a semicircle a right angle?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find the angle",
+                "steps": ["Pairs solve angle problems in circles drawn on cards."],
+                "ask": ["Which property did you use most?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What is the sum of opposite angles of a cyclic quadrilateral?"
+                ]
+              }
+            ],
+            "recap": "Equal chords subtend equal angles at the centre and are equidistant from it. The perpendicular from the centre bisects a chord. The angle at the centre is twice the angle on the circle, angles in the same segment are equal, and opposite angles of a cyclic quadrilateral add to 180°.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The longest chord of a circle is the",
+                  "options": ["radius", "diameter", "arc", "tangent"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The angle in a semicircle is",
+                  "options": ["45°", "60°", "90°", "180°"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "An arc subtends 100° at the centre. At a point on the remaining circle it subtends",
+                  "options": ["50°", "100°", "200°", "80°"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "In a cyclic quadrilateral, one angle is 75°. Its opposite angle is",
+                  "options": ["75°", "105°", "15°", "285°"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A chord of length 8 cm is 3 cm from the centre. The radius is",
+                  "options": ["4 cm", "5 cm", "6 cm", "7 cm"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does the perpendicular from the centre do to a chord?",
+                  "answer": "It bisects the chord."
+                },
+                {
+                  "q": "How many circles pass through three non-collinear points?",
+                  "answer": "Exactly one."
+                },
+                {
+                  "q": "What are angles in the same segment?",
+                  "answer": "Angles subtended by the same chord at points on the same arc; they are equal."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part II (Geometry)"
+    },
+    {
+      "id": "co-ordinate-geometry",
+      "title": "Co-ordinate Geometry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Co-ordinate Geometry",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Name the axes, origin and quadrants.",
+              "Plot points and read their coordinates.",
+              "Identify the quadrant from signs of coordinates.",
+              "Draw lines parallel to the axes and write their equations."
+            ],
+            "prerequisites": ["Number line, integers."],
+            "keywords": [
+              {
+                "term": "Origin",
+                "meaning": "The point O (0, 0) where the axes meet."
+              },
+              {
+                "term": "Abscissa",
+                "meaning": "The x-coordinate of a point."
+              },
+              {
+                "term": "Ordinate",
+                "meaning": "The y-coordinate of a point."
+              },
+              {
+                "term": "Quadrant",
+                "meaning": "One of the four parts of the plane made by the axes."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Cinema seat",
+                "steps": ["Show a ticket: Row F, seat 12."],
+                "ask": ["Why do we need two numbers to find a seat?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Human grid",
+                "steps": [
+                  "Make a grid on the floor with chalk and label axes.",
+                  "Students stand at called points like (3, -2)."
+                ],
+                "ask": ["Where do you stand for (0, 4)?"],
+                "materials": ["Chalk", "Labels"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Two perpendicular number lines, the X-axis (horizontal) and Y-axis (vertical), meet at the origin O (0, 0).",
+                  "A point is written (x, y): x is the abscissa and y the ordinate. To plot (3, -2), move 3 right and 2 down.",
+                  "Quadrants: I (+, +), II (-, +), III (-, -), IV (+, -). A point on an axis lies in no quadrant: (5, 0) is on the X-axis, (0, -3) on the Y-axis.",
+                  "A line parallel to the Y-axis has equation x = a; a line parallel to the X-axis has y = b. The X-axis is y = 0 and the Y-axis is x = 0.",
+                  "The distance of (x, y) from the X-axis is the absolute value of y and from the Y-axis the absolute value of x."
+                ],
+                "ask": ["In which quadrant is (-4, 7)?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Picture plot",
+                "steps": ["Pairs plot (1, 1), (5, 1), (5, 4), (3, 6), (1, 4) and join them in order."],
+                "ask": ["What shape did you get?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the coordinates of the origin."
+                ]
+              }
+            ],
+            "recap": "Axes meet at the origin. A point (x, y) has abscissa x and ordinate y. Signs tell the quadrant. Lines x = a and y = b are parallel to the Y-axis and X-axis.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The point (0, 0) is called the",
+                  "options": ["origin", "abscissa", "ordinate", "quadrant"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The point (-3, 5) lies in quadrant",
+                  "options": ["I", "II", "III", "IV"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The point (4, 0) lies",
+                  "options": ["on the X-axis", "on the Y-axis", "in quadrant I", "in quadrant IV"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The equation of a line parallel to the X-axis through (2, -3) is",
+                  "options": ["x = 2", "y = -3", "y = 2", "x = -3"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The distance of (-6, 8) from the X-axis is",
+                  "options": ["6", "8", "10", "14"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write the signs of coordinates in quadrant III.",
+                  "answer": "(-, -)."
+                },
+                {
+                  "q": "What is the ordinate of (7, -2)?",
+                  "answer": "-2."
+                },
+                {
+                  "q": "Write the equation of the Y-axis.",
+                  "answer": "x = 0."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part II (Geometry)"
+    },
+    {
+      "id": "trigonometry",
+      "title": "Trigonometry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Trigonometry",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define sine, cosine and tangent of an acute angle in a right triangle.",
+              "Find trigonometric ratios from given sides.",
+              "Use the relation sin squared + cos squared = 1 and tan = sin/cos.",
+              "Use values for 0, 30, 45, 60 and 90 degrees."
+            ],
+            "prerequisites": ["Right triangles, Pythagoras theorem, 30-60-90 property."],
+            "keywords": [
+              {
+                "term": "Sine",
+                "meaning": "sin A = opposite side / hypotenuse."
+              },
+              {
+                "term": "Cosine",
+                "meaning": "cos A = adjacent side / hypotenuse."
+              },
+              {
+                "term": "Tangent",
+                "meaning": "tan A = opposite side / adjacent side."
+              },
+              {
+                "term": "Hypotenuse",
+                "meaning": "The side opposite the right angle, the longest side."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Tree shadow",
+                "steps": ["A tree's shadow is as long as the tree."],
+                "ask": ["What is the sun's angle of elevation?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Ratio lab",
+                "steps": [
+                  "Groups draw three right triangles with the same 30 degree angle but different sizes.",
+                  "They measure sides and compute opposite/hypotenuse."
+                ],
+                "ask": ["Did the ratio change with size?"],
+                "materials": ["Protractor", "Ruler"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "In right triangle ABC with angle B = 90 degrees, for angle A: sin A = BC/AC, cos A = AB/AC, tan A = BC/AB. The ratios depend only on the angle, not on the size of the triangle.",
+                  "Relations: tan A = sin A / cos A, and sin squared A + cos squared A = 1. Also sin A = cos (90 - A).",
+                  "Values: sin 30 = 1/2, sin 45 = 1/root 2, sin 60 = root 3/2; cos 30 = root 3/2, cos 45 = 1/root 2, cos 60 = 1/2; tan 30 = 1/root 3, tan 45 = 1, tan 60 = root 3. sin 0 = 0, cos 0 = 1, sin 90 = 1, cos 90 = 0.",
+                  "Example: if sin A = 3/5, take opposite 3 and hypotenuse 5, so adjacent = 4: cos A = 4/5 and tan A = 3/4.",
+                  "Trigonometry helps find heights and distances without climbing, using an angle and one length."
+                ],
+                "ask": ["Why is sin A never more than 1?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Table memory",
+                "steps": [
+                  "Pairs build the value table using the pattern root 0/2, root 1/2, root 2/2, root 3/2, root 4/2 for sine."
+                ],
+                "ask": ["How does cosine relate to this?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: Find tan 45 degrees."]
+              }
+            ],
+            "recap": "sin, cos and tan are ratios of sides in a right triangle and depend only on the angle. sin squared + cos squared = 1 and tan = sin/cos. Standard values for 30, 45 and 60 degrees help solve problems.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "sin 30 degrees equals",
+                  "options": ["1/2", "root 3/2", "1", "0"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "tan A equals",
+                  "options": ["opposite/adjacent", "adjacent/hypotenuse", "opposite/hypotenuse", "hypotenuse/opposite"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If sin A = 3/5, cos A is",
+                  "options": ["4/5", "3/4", "5/4", "5/3"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "cos 60 + sin 30 equals",
+                  "options": ["1", "1/2", "root 3", "0"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "sin squared 25 + cos squared 25 equals",
+                  "options": ["1", "0", "25", "1/2"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write cos A in terms of sides.",
+                  "answer": "Adjacent side / hypotenuse."
+                },
+                {
+                  "q": "Find sin 60 times cos 30.",
+                  "answer": "(root 3/2)(root 3/2) = 3/4."
+                },
+                {
+                  "q": "If tan A = 1, find A.",
+                  "answer": "45 degrees."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part II (Geometry)"
+    },
+    {
+      "id": "surface-area-and-volume",
+      "title": "Surface Area and Volume",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Surface Area and Volume",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find surface area and volume of cuboid and cube.",
+              "Find curved and total surface area and volume of a cylinder.",
+              "Find slant height, surface area and volume of a cone.",
+              "Find surface area and volume of sphere and hemisphere."
+            ],
+            "prerequisites": ["Area of rectangle and circle."],
+            "keywords": [
+              {
+                "term": "Total surface area",
+                "meaning": "The area of all faces of a solid."
+              },
+              {
+                "term": "Curved surface area",
+                "meaning": "The area of only the curved part of a solid."
+              },
+              {
+                "term": "Slant height",
+                "meaning": "Distance from a cone's vertex to a point on the edge of its base: l squared = r squared + h squared."
+              },
+              {
+                "term": "Volume",
+                "meaning": "The space inside a solid, in cubic units."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Kitchen solids",
+                "steps": ["Show a box, a tin, a cone of paper and a ball."],
+                "ask": ["Which holds the most water?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Cone and cylinder",
+                "steps": [
+                  "Groups fill a paper cone with rice and pour it into a cylinder of the same radius and height.",
+                  "They count how many cones fill the cylinder."
+                ],
+                "ask": ["What fraction is the cone?"],
+                "materials": ["Paper cone", "Cylinder", "Rice"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Cuboid: total surface area 2(lb + bh + lh), volume lbh. Cube: 6a squared and a cubed.",
+                  "Cylinder: curved surface area 2 pi r h, total 2 pi r (r + h), volume pi r squared h.",
+                  "Cone: l = root (r squared + h squared); curved surface area pi r l; total pi r (l + r); volume (1/3) pi r squared h, one third of the cylinder of the same base and height.",
+                  "Sphere: surface area 4 pi r squared, volume (4/3) pi r cubed. Hemisphere: curved surface 2 pi r squared, total 3 pi r squared, volume (2/3) pi r cubed.",
+                  "Use pi = 22/7 or 3.14 and keep units consistent: 1 litre = 1,000 cubic cm."
+                ],
+                "ask": ["Why is the cone one third of the cylinder?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Tank problem",
+                "steps": ["Pairs find how many litres a cylindrical tank of radius 70 cm and height 1 m holds."],
+                "ask": ["Show your units."]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the volume of a cube of side 4 cm."
+                ]
+              }
+            ],
+            "recap": "Surface area covers the faces; volume measures space inside. Cuboid lbh, cylinder pi r squared h, cone one third pi r squared h, sphere four thirds pi r cubed. Slant height l squared = r squared + h squared.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Volume of a cube of side 3 cm is",
+                  "options": ["9 cubic cm", "27 cubic cm", "18 cubic cm", "54 cubic cm"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Curved surface area of a cylinder is",
+                  "options": ["2 pi r h", "pi r squared h", "4 pi r squared", "pi r l"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "A cone with r = 3 cm and h = 4 cm has slant height",
+                  "options": ["5 cm", "7 cm", "12 cm", "25 cm"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Surface area of a sphere of radius 7 cm (pi = 22/7) is",
+                  "options": ["616 sq cm", "154 sq cm", "1,437 sq cm", "308 sq cm"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "A cone and a cylinder have the same radius and height. Volume of cylinder : cone is",
+                  "options": ["3 : 1", "1 : 3", "2 : 1", "1 : 1"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find total surface area of a cube of side 5 cm.",
+                  "answer": "6 x 25 = 150 sq cm."
+                },
+                {
+                  "q": "Write the formula for volume of a hemisphere.",
+                  "answer": "(2/3) pi r cubed."
+                },
+                {
+                  "q": "Find volume of a cuboid 10 cm by 6 cm by 4 cm.",
+                  "answer": "240 cubic cm."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics Part II (Geometry)"
+    }
+  ]
+}
