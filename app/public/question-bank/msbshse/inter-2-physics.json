@@ -1,0 +1,2746 @@
+{
+  "board": "msbshse",
+  "level": "inter-2",
+  "subject": "physics",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Questions are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "rotational-dynamics",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Centre of mass, torque and rotation"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The rotational analogue of mass is",
+          "options": ["torque", "moment of inertia", "angular velocity", "angular momentum"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Torque is the product of force and",
+          "options": ["time", "perpendicular distance from the axis", "velocity", "mass"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "When a skater pulls in her arms, her angular velocity",
+          "options": ["decreases", "increases", "stays the same", "becomes zero"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Masses 2 kg at x = 0 and 3 kg at x = 5 m have centre of mass at",
+          "options": ["2 m", "3 m", "2.5 m", "5 m"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A ring and a disc of equal mass and radius roll down a slope. The one that reaches first is the",
+          "options": ["ring", "disc", "both together", "depends on mass"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State the conditions for equilibrium of a rigid body.",
+          "answer": "Net external force is zero and net external torque is zero."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State the theorem of parallel axes.",
+          "answer": "I = I_cm + Md², where d is the distance between the parallel axes."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why is it easier to open a door by pushing far from the hinges?",
+          "answer": "A larger perpendicular distance gives a larger torque for the same force."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Centre of mass",
+          "right": "The point where the whole mass may be taken to act for translation."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Torque",
+          "right": "τ = r × F, the turning effect of a force."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Moment of inertia",
+          "right": "I = Σmr², resistance to change in rotation."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Angular momentum",
+          "right": "L = Iω, conserved when net external torque is zero."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The SI unit of torque is ____.",
+          "answer": "N m"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Moment of inertia of a ring about its axis is ____.",
+          "answer": "MR²"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A 10 N force acts 0.5 m from a hinge at right angles. The torque is",
+          "options": ["20 N m", "5 N m", "10 N m", "0.5 N m"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Derive the kinetic energy of a body rolling without slipping and show that a solid sphere rolling down a slope is slower than one sliding without friction.",
+          "answer": "KE = ½mv² + ½Iω² with v = ωR, so KE = ½mv²(1 + I/(mR²)). For a sphere I = (2/5)mR², so mgh = (7/10)mv² and v = √(10gh/7). A frictionless sliding body has v = √(2gh), which is larger, because some energy of the rolling sphere goes into rotation."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "medium",
+          "q": "A figure skater spinning with arms stretched pulls them close to her body and spins much faster. No outside torque acts on her.",
+          "parts": [
+            {
+              "q": "Which quantity is conserved?",
+              "answer": "Angular momentum."
+            },
+            {
+              "q": "Why does she spin faster?",
+              "answer": "Her moment of inertia falls, so angular speed rises to keep Iω constant."
+            },
+            {
+              "q": "If I becomes half, what happens to ω?",
+              "answer": "It doubles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-properties-of-fluids",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Fluid pressure, flow, viscosity and surface tension"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "A hydraulic lift works on",
+          "options": ["Archimedes' principle", "Pascal's law", "Hooke's law", "Bernoulli's principle"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Water rising in a thin glass tube is called",
+          "options": ["viscosity", "capillary action", "buoyancy", "diffusion"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Water flows from a wide pipe into a narrow one. Its speed",
+          "options": ["decreases", "increases", "stays the same", "becomes zero"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Raindrops are spherical because of",
+          "options": ["gravity", "surface tension", "viscosity", "air pressure"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Pistons of 0.01 m² and 1 m² lift a 1000 kg car (g = 10). Force on the small piston is",
+          "options": ["10 N", "100 N", "1000 N", "10000 N"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is terminal velocity?",
+          "answer": "The constant speed reached when the drag and buoyancy balance the weight of a falling body."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why does a fast-moving train pull nearby people towards it?",
+          "answer": "Air moving fast near the train has lower pressure, so higher pressure behind pushes them towards it."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Write the excess pressure inside a soap bubble.",
+          "answer": "4S/r, because a bubble has two surfaces."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Pascal's law",
+          "right": "Pressure applied to an enclosed fluid is passed equally in all directions."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Bernoulli's principle",
+          "right": "Along a streamline p + ½ρv² + ρgh is constant."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Viscosity",
+          "right": "Internal friction between fluid layers."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Surface tension",
+          "right": "Force per unit length on a liquid surface, making it act like a stretched skin."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The SI unit of viscosity is ____.",
+          "answer": "Pa s"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Excess pressure inside a liquid drop is ____.",
+          "answer": "2S/r"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Pressure at 10 m depth in water (ρ = 1000, g = 10) above the surface pressure is",
+          "options": ["10⁴ Pa", "10⁵ Pa", "10³ Pa", "10⁶ Pa"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "State Bernoulli's principle and explain how it gives lift to an aeroplane wing.",
+          "answer": "Along a streamline, p + ½ρv² + ρgh is constant. A wing is shaped and tilted so air flows faster over the top than below. Faster flow means lower pressure on top, so the pressure difference pushes the wing up, giving lift."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A hydraulic lift at a garage has a small piston of area 0.01 m² and a large piston of area 1 m². A force of 100 N is applied on the small piston.",
+          "parts": [
+            {
+              "q": "Which principle is used?",
+              "answer": "Pascal's law."
+            },
+            {
+              "q": "What force acts on the large piston?",
+              "answer": "10,000 N."
+            },
+            {
+              "q": "Why does the small piston move much farther than the large one?",
+              "answer": "Volume is the same, so the smaller area moves a larger distance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kinetic-theory-of-gases-and-radiation",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Kinetic theory of gases"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The average kinetic energy of a gas molecule depends on",
+          "options": ["volume only", "temperature only", "pressure only", "shape of container"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "For a monatomic gas, γ is",
+          "options": ["7/5", "5/3", "4/3", "1"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If absolute temperature is doubled, rms speed becomes",
+          "options": ["double", "√2 times", "half", "four times"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Each degree of freedom has average energy",
+          "options": ["k_BT", "½k_BT", "(3/2)k_BT", "2k_BT"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "At the same temperature, the rms speed of hydrogen compared to oxygen is",
+          "options": ["the same", "4 times", "16 times", "one-fourth"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Give two assumptions of the kinetic theory.",
+          "answer": "Molecules are point-like and in random motion; collisions are perfectly elastic and there are no forces between collisions."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why does perfume spread slowly though molecules are fast?",
+          "answer": "Molecules collide very often and travel only a short mean free path, so their path is zig-zag."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Write C_v for a diatomic gas.",
+          "answer": "(5/2)R."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Ideal gas",
+          "right": "A gas of point molecules with no forces between them except during elastic collisions."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "rms speed",
+          "right": "√(3RT/M), the square root of the mean of squared speeds."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Degrees of freedom",
+          "right": "Independent ways a molecule can store energy."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Mean free path",
+          "right": "Average distance a molecule travels between collisions."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The Boltzmann constant k_B equals R divided by ____.",
+          "answer": "Avogadro's number"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A diatomic molecule at room temperature has ____ degrees of freedom.",
+          "answer": "5"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Doubling the absolute temperature of a gas makes the average kinetic energy of its molecules",
+          "options": ["the same", "double", "four times", "half"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Derive the expression for pressure of an ideal gas from kinetic theory.",
+          "answer": "A molecule with velocity component v_x hits a wall and changes momentum by 2mv_x; it returns after 2L/v_x. Force from one molecule is mv_x²/L. For N molecules in volume V, p = (N m ⟨v_x²⟩)/V. By random motion ⟨v_x²⟩ = ⅓⟨v²⟩, so p = ⅓ n m ⟨v²⟩ = ⅓ρv²_rms."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A bicycle tyre pumped in the morning feels harder by afternoon in the hot sun. Its volume hardly changes.",
+          "parts": [
+            {
+              "q": "Why does pressure rise?",
+              "answer": "Molecules move faster at higher temperature and hit the walls harder and more often."
+            },
+            {
+              "q": "Which gas law relates pressure and temperature at fixed volume?",
+              "answer": "Gay-Lussac's (pressure) law."
+            },
+            {
+              "q": "How does average kinetic energy depend on temperature?",
+              "answer": "It is directly proportional to the absolute temperature."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thermodynamics",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Laws of thermodynamics and heat engines"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "In an isothermal process the change in internal energy of an ideal gas is",
+          "options": ["maximum", "zero", "negative", "equal to the work"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "A process with no heat exchange is",
+          "options": ["isothermal", "adiabatic", "isobaric", "isochoric"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "In an isochoric process the work done is",
+          "options": ["pΔV", "zero", "nRT", "infinite"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A pump gets hot when air is compressed quickly because the compression is nearly",
+          "options": ["isothermal", "adiabatic", "isobaric", "cyclic"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "The Carnot efficiency between 500 K and 300 K is",
+          "options": ["60%", "40%", "30%", "100%"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State the second law (Kelvin-Planck form).",
+          "answer": "No process can turn heat completely into work with no other effect."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Write the work done in an isobaric process.",
+          "answer": "W = pΔV = p(V₂ − V₁)."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is the coefficient of performance of a refrigerator?",
+          "answer": "Heat removed from the cold body divided by work done: Q₂/W."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Internal energy",
+          "right": "Total energy of the molecules of a system; depends only on its state."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "First law",
+          "right": "ΔQ = ΔU + ΔW, energy conservation for heat and work."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Adiabatic process",
+          "right": "A change with no heat exchange."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Efficiency",
+          "right": "η = W/Q₁, the fraction of heat input turned into work."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The law that defines temperature is the ____ law.",
+          "answer": "zeroth"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "In an adiabatic process, pV^γ is ____.",
+          "answer": "constant"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A gas absorbs 500 J of heat and does 200 J of work. Its internal energy rises by",
+          "options": ["700 J", "300 J", "200 J", "500 J"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Describe the four steps of a Carnot cycle and state why its efficiency is the maximum possible.",
+          "answer": "1. Isothermal expansion at T₁ taking heat Q₁. 2. Adiabatic expansion cooling the gas to T₂. 3. Isothermal compression at T₂ giving out Q₂. 4. Adiabatic compression back to T₁. All steps are reversible, and Carnot's theorem says no engine between the same two temperatures can beat a reversible one: η = 1 − T₂/T₁."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "An engine takes in 1,000 J of heat from a hot source at 500 K and gives out 600 J to a sink at 300 K in each cycle.",
+          "parts": [
+            {
+              "q": "What work does it do in each cycle?",
+              "answer": "400 J."
+            },
+            {
+              "q": "What is its efficiency?",
+              "answer": "40%."
+            },
+            {
+              "q": "What is the Carnot efficiency between these temperatures?",
+              "answer": "40%, so this engine works at the ideal limit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oscillations",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Simple harmonic motion"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "In SHM acceleration is proportional to",
+          "options": ["velocity", "displacement", "time", "mass"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The period of a simple pendulum does not depend on",
+          "options": ["length", "g", "mass of bob", "location"],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "In SHM the speed is greatest at",
+          "options": ["the extreme position", "the mean position", "half the amplitude", "nowhere"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If the mass on a spring is made 4 times, the period becomes",
+          "options": ["4 times", "2 times", "half", "same"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A 1 m pendulum makes 20 swings in 40.1 s. g is about",
+          "options": ["9.6 m s⁻²", "9.8 m s⁻²", "10.2 m s⁻²", "8.9 m s⁻²"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Define SHM.",
+          "answer": "Periodic motion where the restoring acceleration is proportional to displacement from the mean position and directed towards it."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why do soldiers break step on a bridge?",
+          "answer": "To avoid resonance, which could cause dangerously large oscillations."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Write the total energy in SHM.",
+          "answer": "½kA², or ½mω²A², which stays constant."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "SHM",
+          "right": "Motion where acceleration is proportional to displacement and opposite to it: a = −ω²x."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Amplitude",
+          "right": "The greatest displacement from the mean position."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Period",
+          "right": "Time for one complete oscillation, T = 2π/ω."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Resonance",
+          "right": "Large oscillation when the driving frequency equals the natural frequency."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The number of oscillations per second is the ____.",
+          "answer": "frequency"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "In SHM, at the extreme position, the acceleration is ____.",
+          "answer": "maximum"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A spring with k = 100 N m⁻¹ carries 1 kg. Its period is about",
+          "options": ["0.2 s", "0.63 s", "6.3 s", "1 s"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Show that the motion of a simple pendulum is SHM for small angles and derive its period.",
+          "answer": "The restoring force is −mg sin θ. For small θ, sin θ ≈ θ = x/l, so F = −(mg/l)x, which is proportional to x and opposite to it: SHM with ω² = g/l. So T = 2π/ω = 2π√(l/g), independent of mass and of small amplitude."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A simple pendulum of length 1 m swings in a lab. Take g = 9.8 m/s² and π² ≈ 9.8.",
+          "parts": [
+            {
+              "q": "What is its time period?",
+              "answer": "About 2 s."
+            },
+            {
+              "q": "What will the period be if the length is made 4 m?",
+              "answer": "About 4 s."
+            },
+            {
+              "q": "Does the period depend on the mass of the bob?",
+              "answer": "No."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "superposition-of-waves",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Superposition of Waves"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "The distance between two successive nodes is",
+          "options": ["lambda/2", "lambda", "lambda/4", "2 lambda"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A pipe closed at one end produces",
+          "options": ["all harmonics", "only odd harmonics", "only even harmonics", "no harmonics"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Forks of 400 Hz and 404 Hz produce beats of",
+          "options": ["404 per s", "804 per s", "4 per s", "1 per s"],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Increasing string tension makes the frequency",
+          "options": ["decrease", "stay the same", "become zero", "increase"],
+          "answer": 3
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "The fundamental of an open pipe 0.5 m long (v = 340 m/s, no end correction) is",
+          "options": ["340 Hz", "170 Hz", "680 Hz", "85 Hz"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State the principle of superposition.",
+          "answer": "The resultant displacement is the vector sum of individual displacements."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is an antinode?",
+          "answer": "A point of maximum displacement in a stationary wave."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Give one use of beats.",
+          "answer": "Tuning musical instruments (or finding unknown frequency)."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Superposition",
+          "right": "The resultant displacement is the vector sum of displacements of overlapping waves."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Stationary wave",
+          "right": "A wave pattern formed by two identical waves moving in opposite directions."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Node",
+          "right": "A point of zero displacement in a stationary wave."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Beats",
+          "right": "Periodic rise and fall of loudness when two close frequencies sound together."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Points of zero displacement in a stationary wave are ____.",
+          "answer": "nodes"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A closed pipe 0.85 m long (v = 340 m/s) has fundamental ____ Hz.",
+          "answer": "100"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "What are beats?",
+          "answer": "Periodic rise and fall of loudness from two close frequencies."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why does a closed pipe give only odd harmonics?",
+          "answer": "It must have a node at the closed end and an antinode at the open end."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Beat frequency equals",
+          "options": ["the difference of frequencies", "the sum", "the product", "the ratio"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "The 3rd harmonic of a string with fundamental 100 Hz is",
+          "options": ["150 Hz", "300 Hz", "33 Hz", "400 Hz"],
+          "answer": 1
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Find the fundamental of a 1 m string with T = 100 N and m = 0.01 kg/m.",
+          "answer": "f = (1/2) root(100/0.01) = 50 Hz."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "A fork gives 4 beats per s with 256 Hz; waxing it reduces beats to 2. Find its frequency.",
+          "answer": "Waxing lowers frequency; beats fall, so it was above 256: 260 Hz."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "understand",
+          "level": "hard",
+          "q": "Compare stationary waves in closed and open pipes.",
+          "answer": "Closed pipe: node at the closed end, antinode at the open end; L = lambda/4 for the fundamental, f1 = v/4L; only odd harmonics. Open pipe: antinodes at both ends; L = lambda/2, f1 = v/2L; all harmonics. So an open pipe's fundamental is twice that of a closed pipe of equal length and sounds richer. End corrections add about 0.3 d per open end."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A musician tuning a sitar hears a slow throbbing when a string and a tuning fork sound together; as she tightens the string the throbbing slows and stops.",
+          "parts": [
+            {
+              "q": "What is the throbbing called?",
+              "answer": "Beats."
+            },
+            {
+              "q": "What does stopping mean?",
+              "answer": "The frequencies are now equal."
+            },
+            {
+              "q": "Why does tightening change the pitch?",
+              "answer": "Frequency increases with root of tension."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wave-optics",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Huygens' principle, interference, diffraction and polarisation"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Interference needs",
+          "options": ["any two sources", "coherent sources", "white light only", "a prism"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Polarisation shows that light is",
+          "options": ["longitudinal", "transverse", "a particle only", "sound"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "If the slit separation in YDSE is doubled, fringe width",
+          "options": ["doubles", "halves", "stays the same", "becomes zero"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Malus's law is",
+          "options": ["I = I₀ cos θ", "I = I₀ cos²θ", "I = I₀ sin θ", "I = I₀ tan θ"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "With d = 0.5 mm, D = 1 m and λ = 600 nm, fringe width is",
+          "options": ["1.2 mm", "0.12 mm", "12 mm", "0.6 mm"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State Brewster's law.",
+          "answer": "At the polarising angle, tan i_p = n, and the reflected and refracted rays are perpendicular."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a coherent source?",
+          "answer": "A source whose waves keep a constant phase difference with another, e.g. two slits lit by one source."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What decides the width of the central maximum in single-slit diffraction?",
+          "answer": "Wavelength, slit width and screen distance: 2λD/a."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Wavefront",
+          "right": "A surface of points vibrating in the same phase."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Coherent sources",
+          "right": "Sources with a constant phase difference."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Fringe width",
+          "right": "β = λD/d, spacing of bright fringes in Young's experiment."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Polarisation",
+          "right": "Restricting light's vibrations to one plane."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Bending of light round small obstacles is ____.",
+          "answer": "diffraction"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "In YDSE, the central fringe is ____.",
+          "answer": "bright"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Unpolarised light through one polaroid has its intensity",
+          "options": ["unchanged", "halved", "doubled", "zero"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Compare interference and diffraction patterns in three points.",
+          "answer": "Interference comes from two separate coherent wavefronts; diffraction from different parts of one wavefront. Interference fringes are of equal width; in diffraction the central maximum is twice as wide as the others. Interference bright fringes have equal intensity; diffraction maxima fall quickly in intensity away from the centre."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "In Young's double-slit experiment, the slits are 1 mm apart, the screen is 1 m away and light of wavelength 600 nm is used.",
+          "parts": [
+            {
+              "q": "Find the fringe width.",
+              "answer": "0.6 mm."
+            },
+            {
+              "q": "What happens to the fringe width if the screen is moved to 2 m?",
+              "answer": "It doubles to 1.2 mm."
+            },
+            {
+              "q": "What does this experiment show about light?",
+              "answer": "Light behaves as a wave (interference)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrostatics",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Electric potential and capacitors"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The SI unit of capacitance is the",
+          "options": ["volt", "farad", "ohm", "henry"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Work done moving a charge along an equipotential surface is",
+          "options": ["maximum", "zero", "negative", "infinite"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Two 6 μF capacitors in series give",
+          "options": ["12 μF", "3 μF", "6 μF", "36 μF"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Inserting a dielectric of K = 5 makes capacitance",
+          "options": ["5 times", "one-fifth", "unchanged", "25 times"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A 10 μF capacitor charged to 100 V stores",
+          "options": ["0.05 J", "0.5 J", "5 J", "1 J"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is electrostatic shielding?",
+          "answer": "The field inside a hollow conductor is zero, so it protects what is inside from outside fields."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Relate electric field and potential.",
+          "answer": "E = −dV/dr; the field points towards decreasing potential."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Write the energy stored in a capacitor.",
+          "answer": "U = ½CV²."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Electric potential",
+          "right": "Work done per unit charge to bring a test charge from infinity, V = kq/r."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Equipotential surface",
+          "right": "A surface where potential is the same everywhere."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Capacitance",
+          "right": "C = Q/V, charge stored per volt."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Dielectric",
+          "right": "An insulator that raises capacitance by factor K."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Potential energy of two like charges brought closer ____.",
+          "answer": "increases"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Capacitors in parallel have the same ____.",
+          "answer": "potential difference"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "The potential 0.3 m from a 3 nC charge is",
+          "options": ["9 V", "90 V", "900 V", "30 V"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Derive the expression for the energy stored in a capacitor.",
+          "answer": "While charging, at charge q the voltage is q/C. Work to add dq is (q/C) dq. Total work W = ∫ from 0 to Q of q/C dq = Q²/2C. Using Q = CV, U = Q²/2C = ½CV² = ½QV. This energy is stored in the electric field between the plates."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A camera flash uses a 100 μF capacitor charged to 300 V, which then discharges through the flash bulb in a fraction of a second.",
+          "parts": [
+            {
+              "q": "What charge is stored?",
+              "answer": "0.03 C."
+            },
+            {
+              "q": "What energy is stored?",
+              "answer": "4.5 J."
+            },
+            {
+              "q": "Why is a capacitor used instead of the battery directly?",
+              "answer": "It can release stored energy very quickly as a large burst."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "current-electricity",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Current, resistivity, Kirchhoff's laws and bridges"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The SI unit of resistivity is",
+          "options": ["ohm", "ohm metre", "ohm per metre", "siemens"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Kirchhoff's junction rule is based on conservation of",
+          "options": ["energy", "charge", "momentum", "mass"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A cell of EMF 2 V and internal resistance 1 Ω sends 0.5 A. Its terminal voltage is",
+          "options": ["2 V", "1.5 V", "2.5 V", "1 V"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Resistance of a metal wire with rising temperature",
+          "options": ["decreases", "increases", "stays the same", "becomes zero"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A 10 Ω wire is stretched to double its length. New resistance is",
+          "options": ["20 Ω", "40 Ω", "5 Ω", "10 Ω"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is drift velocity?",
+          "answer": "The small average velocity of free electrons along a conductor under an electric field."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State the condition for a balanced Wheatstone bridge.",
+          "answer": "P/Q = R/S, with no current through the galvanometer."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why is a potentiometer better than a voltmeter for EMF?",
+          "answer": "At balance it draws no current from the cell, so it measures the true EMF."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Drift velocity",
+          "right": "Average velocity of electrons in a conductor under an electric field."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Resistivity",
+          "right": "ρ = RA/L, a property of the material."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "EMF",
+          "right": "Energy given per unit charge by a cell when no current flows."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Kirchhoff's junction rule",
+          "right": "Total current into a junction equals total current out."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The SI unit of conductance is the ____.",
+          "answer": "siemens"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Kirchhoff's loop rule is based on conservation of ____.",
+          "answer": "energy"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Three 6 Ω resistors in parallel have a total resistance of",
+          "options": ["18 Ω", "2 Ω", "6 Ω", "3 Ω"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Derive the condition for balance of a Wheatstone bridge using Kirchhoff's laws.",
+          "answer": "Let resistors P, Q, R, S form the bridge with galvanometer G between B and D. At balance the galvanometer current is zero, so current I₁ flows through P and Q, and I₂ through R and S. Loop ABDA: I₁P − I₂R = 0. Loop BCDB: I₁Q − I₂S = 0. Dividing, P/Q = R/S."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A 12 V car battery with internal resistance 0.5 Ω is connected to a headlight of resistance 5.5 Ω.",
+          "parts": [
+            {
+              "q": "What current flows?",
+              "answer": "2 A."
+            },
+            {
+              "q": "What is the terminal voltage?",
+              "answer": "11 V."
+            },
+            {
+              "q": "What power does the headlight use?",
+              "answer": "22 W."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magnetic-fields-due-to-electric-current",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Magnetic force, Biot-Savart and Ampere's law"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The magnetic field inside a long solenoid is",
+          "options": ["zero", "uniform", "maximum at the ends", "circular"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Two parallel wires carrying currents in the same direction",
+          "options": ["repel", "attract", "do not interact", "rotate"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The magnetic force on a charge moving parallel to B is",
+          "options": ["maximum", "zero", "qvB", "negative"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "To convert a galvanometer to a voltmeter we add a",
+          "options": ["small shunt in parallel", "large resistance in series", "capacitor", "battery"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A 50 Ω galvanometer (full scale 1 mA) needs a shunt for 1 A of about",
+          "options": ["0.05 Ω", "0.5 Ω", "5 Ω", "50 Ω"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why does a magnetic force do no work?",
+          "answer": "It is always perpendicular to velocity, so it changes direction, not speed."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Write the field at the centre of a circular loop.",
+          "answer": "B = μ₀I/2R."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State Ampere's circuital law.",
+          "answer": "The line integral of B around a closed loop equals μ₀ times the current enclosed."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Lorentz force",
+          "right": "F = q(E + v × B), force on a moving charge."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Biot-Savart law",
+          "right": "Gives the field dB from a small current element."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Solenoid",
+          "right": "A long coil whose inside field is B = μ₀nI."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Galvanometer",
+          "right": "A device that detects small currents using a coil in a magnetic field."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The SI unit of magnetic field is the ____.",
+          "answer": "tesla"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A charged particle entering a field at an angle moves in a ____ path.",
+          "answer": "helical"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "The field inside a solenoid with 1000 turns per metre carrying 1 A is about",
+          "options": ["1.26 × 10⁻⁶ T", "1.26 × 10⁻³ T", "1.26 T", "0.126 T"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Explain the working of a cyclotron and why the time for half a revolution does not depend on speed.",
+          "answer": "Two hollow D-shaped electrodes sit in a uniform magnetic field with an alternating voltage between them. A charge is accelerated across the gap each time it crosses, and inside the Ds it moves in a semicircle. Radius r = mv/qB grows with speed, but time for half a circle = πm/qB, independent of speed, so a fixed-frequency voltage stays in step."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "In a lab, a beam of protons enters a uniform magnetic field at right angles and moves in a circle. A galvanometer coil also turns when current passes in a magnetic field.",
+          "parts": [
+            {
+              "q": "Why does the proton move in a circle?",
+              "answer": "The magnetic force qvB is perpendicular to its velocity and acts as centripetal force."
+            },
+            {
+              "q": "Does the magnetic force change the proton's speed?",
+              "answer": "No, it does no work, so speed stays the same."
+            },
+            {
+              "q": "Why does the galvanometer coil turn?",
+              "answer": "A current loop in a magnetic field feels a torque."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magnetic-materials",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Bar magnets, Earth's magnetism and magnetic materials"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Magnetic field lines are",
+          "options": ["open curves", "closed loops", "straight always", "crossing each other"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Iron is",
+          "options": ["diamagnetic", "paramagnetic", "ferromagnetic", "non-magnetic"],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Diamagnetic materials have susceptibility",
+          "options": ["large positive", "small positive", "small negative", "zero"],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The angle between the Earth's field and the horizontal is the",
+          "options": ["declination", "dip", "meridian", "variation"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Above the Curie temperature, a ferromagnet becomes",
+          "options": ["diamagnetic", "paramagnetic", "a superconductor", "more ferromagnetic"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why is soft iron used in electromagnets?",
+          "answer": "It is easily magnetised and demagnetised, with a narrow hysteresis loop and low loss."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State Curie's law.",
+          "answer": "The susceptibility of a paramagnetic material is inversely proportional to absolute temperature."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is magnetic declination?",
+          "answer": "The angle between the geographic and magnetic meridians at a place."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Magnetic dipole moment",
+          "right": "m = pole strength × length, a vector from S to N."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Declination",
+          "right": "Angle between geographic and magnetic meridians."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Susceptibility",
+          "right": "χ = M/H, how easily a material is magnetised."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Hysteresis",
+          "right": "Lag of magnetisation behind the applied field."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "A freely suspended magnet points ____ and south.",
+          "answer": "north"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The magnetic dipole moment's SI unit is ____.",
+          "answer": "A m²"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A substance weakly repelled by a magnet is",
+          "options": ["paramagnetic", "ferromagnetic", "diamagnetic", "magnetised iron"],
+          "answer": 2
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Compare dia-, para- and ferromagnetic substances in four properties.",
+          "answer": "Behaviour in a field: weakly repelled, weakly attracted, strongly attracted. Susceptibility: small negative, small positive, large positive. Relative permeability: slightly less than 1, slightly more than 1, much more than 1. Temperature: diamagnetism does not depend on it; paramagnetic χ falls as 1/T (Curie's law); ferromagnets become paramagnetic above the Curie temperature. Examples: bismuth, aluminium, iron."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A soft iron rod placed in a coil becomes a strong magnet when current flows and loses its magnetism when it stops. Steel keeps its magnetism.",
+          "parts": [
+            {
+              "q": "Why is soft iron used in electromagnets?",
+              "answer": "It is easily magnetised and demagnetised (low retentivity)."
+            },
+            {
+              "q": "Why is steel used for permanent magnets?",
+              "answer": "It has high retentivity and coercivity."
+            },
+            {
+              "q": "What kind of material is iron?",
+              "answer": "Ferromagnetic."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electromagnetic-induction",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Faraday's law, Lenz's law and inductance"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The SI unit of magnetic flux is the",
+          "options": ["tesla", "weber", "henry", "gauss"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The SI unit of inductance is the",
+          "options": ["farad", "henry", "ohm", "weber"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Lenz's law is a consequence of conservation of",
+          "options": ["charge", "energy", "momentum", "mass"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Eddy currents are reduced by using",
+          "options": ["thick solid cores", "laminated cores", "copper cores", "no core"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A 0.5 m rod moving at 4 m s⁻¹ in 0.2 T gives an EMF of",
+          "options": ["0.4 V", "4 V", "0.04 V", "2 V"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State Faraday's law.",
+          "answer": "The induced EMF equals the rate of change of magnetic flux linkage."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Give two uses of eddy currents.",
+          "answer": "Electromagnetic brakes in trains and induction cooktops (also speedometers)."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Write the energy stored in an inductor.",
+          "answer": "U = ½LI²."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Magnetic flux",
+          "right": "Φ = BA cos θ, the field passing through an area."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Faraday's law",
+          "right": "Induced EMF = −dΦ/dt."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Lenz's law",
+          "right": "The induced current opposes the change that causes it."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Self-inductance",
+          "right": "L, the property of a coil that opposes change in its own current."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The induced current opposes its cause, according to ____ law.",
+          "answer": "Lenz's"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The SI unit of mutual inductance is ____.",
+          "answer": "henry"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Flux through a coil of 100 turns changes from 0.02 Wb to 0 in 0.1 s. The EMF is",
+          "options": ["2 V", "20 V", "0.2 V", "200 V"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Derive the EMF induced in a rod moving on rails in a magnetic field.",
+          "answer": "A rod of length l moves with velocity v perpendicular to field B on rails forming a circuit. In time dt it sweeps area l v dt, so flux changes by dΦ = B l v dt. By Faraday's law E = dΦ/dt = Blv. Equivalently, the magnetic force qvB on charges in the rod pushes them along it, giving EMF Blv."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A bicycle dynamo has a magnet that spins inside a coil and lights the front lamp. The faster the cyclist pedals, the brighter the lamp.",
+          "parts": [
+            {
+              "q": "Which law explains the dynamo?",
+              "answer": "Faraday's law of electromagnetic induction."
+            },
+            {
+              "q": "Why is the lamp brighter at higher speed?",
+              "answer": "Flux changes faster, so a larger emf is induced."
+            },
+            {
+              "q": "Which law gives the direction of the induced current?",
+              "answer": "Lenz's law."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ac-circuits",
+      "topics": [
+        {
+          "id": "main",
+          "title": "AC circuits, resonance and transformers"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The rms value of AC with peak 311 V is about",
+          "options": ["311 V", "220 V", "155 V", "440 V"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "A transformer works only with",
+          "options": ["DC", "AC", "both equally", "batteries"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "In a pure inductor, current",
+          "options": ["leads voltage by 90°", "lags voltage by 90°", "is in phase", "is zero"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "At resonance in a series LCR circuit, impedance equals",
+          "options": ["X_L", "R", "X_C", "zero"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "220 V to 11 V with 2000 primary turns needs secondary turns of",
+          "options": ["100", "200", "40", "1000"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is wattless current?",
+          "answer": "Current in a purely inductive or capacitive circuit where power factor is zero, so no average power is used."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Give two energy losses in a transformer.",
+          "answer": "Eddy current loss and hysteresis loss (also copper loss and flux leakage)."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Write the resonant frequency of an LC circuit.",
+          "answer": "f₀ = 1/(2π√(LC))."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "rms value",
+          "right": "The steady value with the same heating effect: I_rms = I₀/√2."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Reactance",
+          "right": "Opposition of an inductor (ωL) or capacitor (1/ωC) to AC."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Impedance",
+          "right": "Total opposition in an AC circuit, Z = √(R² + (X_L − X_C)²)."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Power factor",
+          "right": "cos φ = R/Z."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The reactance of a capacitor ____ with frequency.",
+          "answer": "decreases"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "At resonance the power factor of an LCR circuit is ____.",
+          "answer": "1"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "An inductor of 0.1 H on 50 Hz AC has reactance about",
+          "options": ["5 Ω", "31.4 Ω", "314 Ω", "0.1 Ω"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Explain why electric power is transmitted at high voltage over long distances.",
+          "answer": "Power P = VI. For the same power, a higher voltage means a smaller current. Heat loss in the lines is I²R, so a small current greatly reduces loss. Transformers step voltage up at the station and down near homes, which is possible only with AC."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A phone charger has a transformer that steps 220 V down to 11 V. The primary coil has 2,000 turns.",
+          "parts": [
+            {
+              "q": "How many turns are on the secondary?",
+              "answer": "100."
+            },
+            {
+              "q": "Is this a step-up or step-down transformer?",
+              "answer": "Step-down."
+            },
+            {
+              "q": "Why can a transformer not work on DC?",
+              "answer": "DC gives no changing flux, so no emf is induced."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dual-nature-of-radiation-and-matter",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Photoelectric effect and matter waves"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The energy of a photon is",
+          "options": ["h/ν", "hν", "ν/h", "hλ"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Increasing light intensity increases the",
+          "options": ["KE of electrons", "number of photoelectrons", "threshold frequency", "work function"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The de Broglie wavelength is",
+          "options": ["h/p", "p/h", "hp", "h/E"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Photoelectric emission does not occur if frequency is",
+          "options": ["above threshold", "below threshold", "equal to threshold", "very large"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "5 eV photons on a 2 eV work-function metal give a stopping potential of",
+          "options": ["5 V", "3 V", "2 V", "7 V"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is the work function?",
+          "answer": "The least energy needed to free an electron from a metal surface."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Which experiment confirmed matter waves?",
+          "answer": "The Davisson-Germer electron diffraction experiment."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why does KE not depend on intensity?",
+          "answer": "Each electron absorbs one photon; brighter light gives more photons, not more energetic ones."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Work function",
+          "right": "Least energy needed to remove an electron from a metal surface."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Threshold frequency",
+          "right": "Least frequency of light that can eject electrons."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Stopping potential",
+          "right": "Negative potential that just stops the fastest photoelectrons."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "de Broglie wavelength",
+          "right": "λ = h/p of a moving particle."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The particle of light is the ____.",
+          "answer": "photon"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The stopping potential depends on the ____ of light.",
+          "answer": "frequency"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "An electron accelerated through 100 V has de Broglie wavelength about",
+          "options": ["1.227 nm", "0.1227 nm", "12.27 nm", "0.01 nm"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "List the observations of the photoelectric effect that wave theory could not explain, and how photon theory explains them.",
+          "answer": "Threshold frequency: no emission below it however bright the light; one photon must have energy at least φ₀. KE independent of intensity: each electron absorbs one photon of energy hν. Instant emission: one photon gives its energy at once, with no build-up time. KE rises with frequency: KE_max = hν − φ₀."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Light of energy 5 eV falls on a metal with work function 2 eV in a photocell.",
+          "parts": [
+            {
+              "q": "What is the maximum kinetic energy of the electrons?",
+              "answer": "3 eV."
+            },
+            {
+              "q": "What is the stopping potential?",
+              "answer": "3 V."
+            },
+            {
+              "q": "What happens if the intensity is doubled?",
+              "answer": "More electrons are emitted, but their maximum kinetic energy stays the same."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structure-of-atoms-and-nuclei",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Structure of Atoms and Nuclei"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "The ground-state energy of hydrogen is",
+          "options": ["-13.6 eV", "13.6 eV", "-3.4 eV", "0 eV"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "The Balmer series lies in the",
+          "options": ["ultraviolet", "visible region", "infrared only", "X-ray region"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "1 u of mass is equivalent to about",
+          "options": ["1 MeV", "13.6 eV", "931.5 MeV", "200 MeV"],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Half-life T is related to lambda by",
+          "options": ["T = lambda/0.693", "T = 1/lambda", "T = lambda", "T = 0.693/lambda"],
+          "answer": 3
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Binding energy per nucleon is highest near",
+          "options": ["iron-56", "hydrogen-1", "uranium-238", "helium-3"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "State Bohr's quantisation condition.",
+          "answer": "Angular momentum of the electron = nh/2 pi."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is mass defect?",
+          "answer": "Sum of nucleon masses minus the nuclear mass."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "How does nuclear radius depend on mass number?",
+          "answer": "R = R0 A to the 1/3."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Bohr orbit",
+          "right": "A stationary orbit in which the electron's angular momentum is nh/2 pi."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Mass defect",
+          "right": "Difference between the sum of nucleon masses and the nuclear mass."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Binding energy",
+          "right": "Energy needed to break a nucleus into its nucleons, equal to mass defect x c squared."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Decay constant",
+          "right": "Probability per unit time of a nucleus decaying; N = N0 e to the -lambda t."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The Lyman series lies in the ____ region.",
+          "answer": "ultraviolet"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Energy of hydrogen in n = 3 is ____ eV.",
+          "answer": "-1.51"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "What did Rutherford's experiment show?",
+          "answer": "A tiny, dense, positive nucleus."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why is nuclear density nearly the same for all nuclei?",
+          "answer": "Volume is proportional to A, so mass/volume is constant."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Mean life of a radioactive nucleus is",
+          "options": ["1/lambda", "0.693/lambda", "lambda", "2 lambda"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Energy to ionise hydrogen from n = 2 is",
+          "options": ["13.6 eV", "3.4 eV", "10.2 eV", "1.51 eV"],
+          "answer": 1
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Find the energy of the photon when hydrogen goes from n = 3 to n = 2.",
+          "answer": "13.6(1/4 - 1/9) = 1.89 eV."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "hard",
+          "q": "Why does fusion need very high temperature?",
+          "answer": "Nuclei must overcome strong electrostatic repulsion to come close."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "State Bohr's postulates and derive that E_n is proportional to -1/n squared for hydrogen; give E for n = 1, 2, 3.",
+          "answer": "Postulates: stationary orbits without radiation; angular momentum mvr = nh/2 pi; radiation hf = E2 - E1 on jumps. Combining mv squared/r = ke squared/r squared with mvr = nh/2 pi gives r proportional to n squared and total energy E = -ke squared/2r, so E proportional to -1/n squared: -13.6, -3.4 and -1.51 eV."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A sample of 80 mg of a radioisotope used in a hospital has a half-life of 6 hours.",
+          "parts": [
+            {
+              "q": "How much remains after 18 hours?",
+              "answer": "10 mg."
+            },
+            {
+              "q": "What is the decay constant?",
+              "answer": "0.693/6 = about 0.1155 per hour."
+            },
+            {
+              "q": "Why must hospitals order it fresh?",
+              "answer": "It decays quickly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "semiconductor-devices",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Semiconductors, p-n junction and rectifiers"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Silicon is a",
+          "options": ["conductor", "semiconductor", "insulator", "superconductor"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "A device that converts AC to DC is a",
+          "options": ["transformer", "rectifier", "amplifier", "capacitor"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Doping silicon with phosphorus makes it",
+          "options": ["p-type", "n-type", "intrinsic", "an insulator"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "In forward bias, the depletion layer",
+          "options": ["widens", "narrows", "stays the same", "disappears always"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A full-wave rectifier on 50 Hz AC gives output ripple frequency of",
+          "options": ["50 Hz", "100 Hz", "25 Hz", "0 Hz"],
+          "answer": 1
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is the depletion layer?",
+          "answer": "A region at the p-n junction empty of free carriers, holding fixed ions."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why does reverse current stay small?",
+          "answer": "Only minority carriers cross the junction, and they are few."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is the role of a capacitor filter?",
+          "answer": "It charges at peaks and discharges between them, smoothing the DC output."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Energy band",
+          "right": "A range of allowed electron energies in a solid."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Doping",
+          "right": "Adding tiny amounts of impurity to a semiconductor."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Depletion layer",
+          "right": "Region near a p-n junction with no free carriers."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Rectifier",
+          "right": "A circuit that changes AC to DC."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "In p-type semiconductors the majority carriers are ____.",
+          "answer": "holes"
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The barrier potential of a silicon diode is about ____.",
+          "answer": "0.7 V"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A diode in reverse bias acts nearly like",
+          "options": ["a closed switch", "an open switch", "a resistor of 1 Ω", "a battery"],
+          "answer": 1
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Explain the working of a full-wave bridge rectifier.",
+          "answer": "Four diodes form a bridge. In one half cycle, two opposite diodes are forward-biased and current flows through the load in one direction. In the next half cycle the other two diodes conduct, and current again flows through the load in the same direction. So both halves of the AC are used, giving pulsating DC at twice the input frequency, smoothed by a capacitor."
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "medium",
+          "q": "A mobile charger converts AC to DC using diodes. An LED in it glows only when connected one way round.",
+          "parts": [
+            {
+              "q": "What is the circuit that converts AC to DC called?",
+              "answer": "A rectifier."
+            },
+            {
+              "q": "Why does the LED glow only one way?",
+              "answer": "A diode conducts only in forward bias."
+            },
+            {
+              "q": "What type of semiconductor is made by adding boron to silicon?",
+              "answer": "p-type."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
