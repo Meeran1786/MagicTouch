@@ -2328,6 +2328,371 @@ const KITS = {
       },
     };
   },
+  // ---------- Class 9 kits (2026-12-08): sound, simple machines, motion ----------
+
+  // Sound in air (Class 9 Sound; Inter Waves). Inputs: frequency in Hz (100 to 1000) and amplitude
+  // (1 to 5). A loudspeaker cone pushes a column of air particles in a clear tube: they swing back
+  // and forth along the tube (a longitudinal wave), bunching into compressions and spreading into
+  // rarefactions. A pressure curve above the tube and a wavelength bracket follow v = f λ with
+  // v = 340 m/s (the tube shows a λ scaled to fit; the motion is slowed so the eye can follow it).
+  wave(low) {
+    const root = new THREE.Group(),
+      X0 = -2.1,
+      X1 = 2.7;
+    bounds(root, V(-2.9, -1.35, -0.8), V(2.9, 1.55, 0.8));
+    const glass = new THREE.MeshPhysicalMaterial({
+      color: 0xeef6fa,
+      transparent: true,
+      opacity: 0.22,
+      roughness: 0.05,
+      clearcoat: 1,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, X1 - X0, 48, 1, true), glass);
+    tube.rotation.z = Math.PI / 2;
+    tube.position.x = (X0 + X1) / 2;
+    // the loudspeaker: a plum box with a cone that moves with the wave
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.5, 1.5), glossy(0x3d0e37));
+    box.position.set(X0 - 0.4, 0, 0);
+    box.castShadow = true;
+    const coneGeo = new THREE.ConeGeometry(0.58, 0.32, 40, 1, true);
+    coneGeo.rotateZ(-Math.PI / 2);
+    const cone = new THREE.Mesh(coneGeo, glossy(0x9a8aa0, { side: THREE.DoubleSide }));
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 14), glossy(0xe96e24));
+    const base = new THREE.Mesh(
+      new THREE.BoxGeometry(5.8, 0.12, 1.5),
+      new THREE.MeshPhysicalMaterial({ color: 0xf7f1f5, roughness: 0.7 }),
+    );
+    base.position.set(0.3, -0.82, 0);
+    base.receiveShadow = true;
+    root.add(tube, box, cone, cap, base);
+    // air particles: rows across the tube, columns along it (an instanced mesh: one draw call)
+    const COLS = low ? 26 : 38,
+      RINGS = low ? 4 : 6;
+    const air = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.055, 10, 8),
+      glossy(0x4d6fd0, { roughness: 0.3 }),
+      COLS * RINGS,
+    );
+    const home = [];
+    const rnd = rng(9);
+    for (let c = 0; c < COLS; c++)
+      for (let r = 0; r < RINGS; r++) {
+        const a = (r / RINGS) * Math.PI * 2 + rnd() * 0.6,
+          rr = 0.15 + 0.38 * rnd();
+        home.push(V(X0 + 0.25 + ((X1 - X0 - 0.4) * (c + rnd() * 0.4)) / COLS, rr * Math.cos(a), rr * Math.sin(a)));
+      }
+    root.add(air);
+    // the pressure curve above the tube and the wavelength bracket
+    const CURVE_N = 90;
+    const curveGeo = new THREE.BufferGeometry();
+    curveGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(CURVE_N * 3), 3));
+    const curve = new THREE.Line(curveGeo, new THREE.LineBasicMaterial({ color: 0xcc3054 }));
+    root.add(curve);
+    const brMat = new THREE.MeshBasicMaterial({ color: 0xe96e24 });
+    const bar = rod(brMat, 0.02),
+      tickA = rod(brMat, 0.02),
+      tickB = rod(brMat, 0.02);
+    root.add(bar, tickA, tickB);
+    const m4 = new THREE.Matrix4();
+    let f = 300,
+      amp = 3,
+      ph = 0;
+    const where = {};
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.18, -0.2, 0],
+      spin: "sway",
+      parts: {
+        speaker: V(X0 - 0.4, 0.95, 0.4),
+        compression: () => where.comp,
+        rarefaction: () => where.rare,
+        wavelength: () => where.lambda,
+      },
+      labels: [
+        { text: "Loudspeaker", part: "speaker", color: "#631654" },
+        { text: "Compression", part: "compression", color: "#CC3054" },
+        { text: "Rarefaction", part: "rarefaction", color: "#4D6FD0" },
+        { text: "Wavelength", part: "wavelength", color: "#E96E24" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        dt = dt || 0;
+        const k1 = Math.min(1, dt * 3);
+        f += ((inp.frequency == null ? 300 : inp.frequency) - f) * k1;
+        amp += ((inp.amplitude == null ? 3 : inp.amplitude) - amp) * k1;
+        const F = Math.max(50, Math.min(2000, f)),
+          lam = Math.max(0.55, Math.min(3.4, (340 / F) * 1.0)), // on-screen wavelength
+          k = (2 * Math.PI) / lam,
+          A = 0.03 + 0.03 * Math.max(0, Math.min(6, amp)),
+          w = 2 * Math.PI * (0.35 + F / 900); // slowed so the eye can follow it
+        ph += w * dt;
+        // u(x) = A sin(k (x − X0) − ph): the cone moves with u(X0)
+        const u0 = A * Math.sin(-ph);
+        cone.position.set(X0 - 0.05 + u0 * 1.6, 0, 0);
+        cap.position.set(X0 + 0.12 + u0 * 1.6, 0, 0);
+        home.forEach((h, i) => {
+          const u = A * Math.sin(k * (h.x - X0) - ph);
+          m4.makeTranslation(h.x + u, h.y, h.z);
+          air.setMatrixAt(i, m4);
+        });
+        air.instanceMatrix.needsUpdate = true;
+        // pressure (density) ∝ −du/dx = −A k cos(k(x − X0) − ph)
+        const pos = curveGeo.attributes.position;
+        for (let i = 0; i < CURVE_N; i++) {
+          const x = X0 + ((X1 - X0) * i) / (CURVE_N - 1);
+          pos.setXYZ(i, x, 1.0 - 0.32 * (A / 0.18) * Math.cos(k * (x - X0) - ph), 0);
+        }
+        pos.needsUpdate = true;
+        // compressions where k(x − X0) − ph = π (mod 2π)
+        let xc = X0 + (((Math.PI + ph) % (2 * Math.PI)) / (2 * Math.PI)) * lam;
+        while (xc < X0 + 0.4) xc += lam;
+        while (xc + lam > X1 - 0.1 && xc - lam > X0 + 0.4) xc -= lam;
+        const xr = xc + lam / 2 <= X1 - 0.2 ? xc + lam / 2 : xc - lam / 2;
+        where.comp = V(xc, -1.15, 0.5);
+        where.rare = xr > X0 + 0.3 ? V(xr, 0.95, 0.6) : null;
+        const xb = xc + lam <= X1 ? xc : xc - lam;
+        if (xb > X0) {
+          bar.between(V(xb, 0.72, 0.66), V(xb + lam, 0.72, 0.66));
+          tickA.between(V(xb, 0.62, 0.66), V(xb, 0.82, 0.66));
+          tickB.between(V(xb + lam, 0.62, 0.66), V(xb + lam, 0.82, 0.66));
+          where.lambda = V(xb + lam / 2, 1.45, 0.4);
+        } else {
+          bar.visible = tickA.visible = tickB.visible = false;
+          where.lambda = null;
+        }
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
+
+  // A lever (Class 9 Work, energy and simple machines). Inputs: load in newtons, load arm and
+  // effort arm in cm. A plank rests on a fulcrum; a load box sits on one side and a hand pushes
+  // down on the other. The effort arrow's length is the effort needed, load × load arm ÷ effort
+  // arm, and the plank gently lifts the load and lets it down again.
+  lever(low) {
+    const root = new THREE.Group(),
+      Y = -0.35;
+    bounds(root, V(-2.9, -1.6, -1), V(2.9, 1.7, 1));
+    const floor = new THREE.Mesh(
+      new THREE.BoxGeometry(6, 0.12, 2),
+      new THREE.MeshPhysicalMaterial({ color: 0xf7f1f5, roughness: 0.7 }),
+    );
+    floor.position.y = -1.42;
+    floor.receiveShadow = true;
+    const fulcrum = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.0, 3), glossy(0xe96e24));
+    fulcrum.rotation.y = Math.PI / 6;
+    fulcrum.position.set(0, -0.86, 0);
+    fulcrum.castShadow = true;
+    root.add(floor, fulcrum);
+    const arm = new THREE.Group();
+    arm.position.set(0, Y, 0);
+    root.add(arm);
+    const wood = new THREE.Mesh(
+      new THREE.BoxGeometry(5.4, 0.14, 0.7),
+      new THREE.MeshPhysicalMaterial({
+        roughness: 0.55,
+        map: canvasTex(512, 64, (g, w, h) => {
+          g.fillStyle = "#C98D52";
+          g.fillRect(0, 0, w, h);
+          for (let i = 0; i < 26; i++) {
+            g.strokeStyle = i % 2 ? "rgba(120,70,30,.25)" : "rgba(255,230,190,.25)";
+            g.lineWidth = 2;
+            g.beginPath();
+            g.moveTo(0, (i * h) / 26 + Math.sin(i) * 3);
+            g.bezierCurveTo(w / 3, (i * h) / 26 + 6, (2 * w) / 3, (i * h) / 26 - 6, w, (i * h) / 26);
+            g.stroke();
+          }
+          // centimetre marks
+          g.fillStyle = "rgba(61,14,55,.55)";
+          for (let x = 0; x <= 100; x += 5) g.fillRect((x / 100) * w - 1, 0, 2, x % 10 ? 10 : 18);
+        }),
+      }),
+    );
+    wood.castShadow = true;
+    arm.add(wood);
+    const load = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), glossy(0x631654));
+    load.castShadow = true;
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), glossy(0xc98d62));
+    hand.scale.set(1.2, 0.7, 1);
+    hand.castShadow = true;
+    arm.add(load, hand);
+    // the effort arrow (a rod and a cone, pointing down onto the hand)
+    const arrowMat = new THREE.MeshBasicMaterial({ color: 0x2fa86a });
+    const shaft = rod(arrowMat, 0.05);
+    const head = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.28, 20), arrowMat);
+    head.rotation.z = Math.PI;
+    const loadArrow = rod(new THREE.MeshBasicMaterial({ color: 0xcc3054 }), 0.05);
+    const loadHead = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.28, 20), loadArrow.material);
+    loadHead.rotation.z = Math.PI;
+    root.add(shaft, head, loadArrow, loadHead);
+    const S = 2.6 / 100; // metres of plank per cm of arm (100 cm reaches the end)
+    let L = 100,
+      la = 40,
+      ea = 80,
+      ph = 0;
+    const where = {};
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.16, 0, 0],
+      spin: "sway",
+      parts: {
+        fulcrum: V(0.55, -1.0, 0.6),
+        load: () => where.load,
+        effort: () => where.effort,
+      },
+      labels: [
+        { text: "Fulcrum", part: "fulcrum", color: "#E96E24" },
+        { text: "Load", part: "load", color: "#CC3054" },
+        { text: "Effort", part: "effort", color: "#2FA86A" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        dt = dt || 0;
+        const kk = Math.min(1, dt * 4);
+        L += ((inp.load == null ? 100 : inp.load) - L) * kk;
+        la += ((inp.loadArm == null ? 40 : inp.loadArm) - la) * kk;
+        ea += ((inp.effortArm == null ? 80 : inp.effortArm) - ea) * kk;
+        const lx = -Math.max(5, Math.min(100, la)) * S,
+          ex = Math.max(5, Math.min(100, ea)) * S,
+          E = (L * la) / Math.max(1, ea);
+        ph += dt * 1.4;
+        const tiltA = 0.07 * Math.sin(ph); // + : the effort side goes down, the load rises
+        arm.rotation.z = tiltA;
+        load.position.set(lx, 0.37, 0);
+        load.scale.setScalar(0.7 + 0.6 * Math.min(1, L / 200));
+        hand.position.set(ex, 0.2, 0);
+        // arrows in world space: rotate the arm points by the tilt
+        const c = Math.cos(tiltA),
+          s = Math.sin(tiltA);
+        const toW = (x, y) => V(x * c - y * s, Y + x * s + y * c, 0);
+        const hp = toW(ex, 0.34),
+          eLen = 0.25 + Math.min(1.6, E / 120);
+        shaft.between(V(hp.x, hp.y + 0.28 + eLen, 0), V(hp.x, hp.y + 0.28, 0));
+        head.position.set(hp.x, hp.y + 0.14, 0);
+        const lp = toW(lx, 0.37 + 0.35 * load.scale.y);
+        const lLen = 0.25 + Math.min(1.2, L / 160);
+        loadArrow.between(V(lp.x - 0.45, lp.y + lLen, 0), V(lp.x - 0.45, lp.y, 0));
+        loadHead.position.set(lp.x - 0.45, lp.y - 0.14, 0);
+        where.load = V(lp.x, lp.y + 0.75, 0.4);
+        where.effort = V(hp.x + 0.25, hp.y + 0.5 + eLen, 0.3);
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
+
+  // A trolley on a track (Class 9 Motion; Force and laws of motion). Inputs: starting speed u in
+  // m/s, acceleration a in m/s², mass in kg. The trolley runs 0 → 10 s again and again, leaving
+  // ticker-tape dots one second apart: equal gaps for uniform motion, growing gaps when it speeds
+  // up, shrinking gaps when it slows down. The load on the trolley grows with its mass.
+  cart(low) {
+    const root = new THREE.Group(),
+      X0 = -2.6,
+      X1 = 2.6,
+      G = -0.9;
+    bounds(root, V(-2.9, -1.3, -0.8), V(2.9, 1.0, 0.8));
+    const track = new THREE.Mesh(
+      new THREE.BoxGeometry(X1 - X0 + 0.4, 0.1, 1.5),
+      new THREE.MeshPhysicalMaterial({
+        roughness: 0.6,
+        map: canvasTex(1024, 64, (g, w, h) => {
+          g.fillStyle = "#F7F1F5";
+          g.fillRect(0, 0, w, h);
+          g.fillStyle = "rgba(99,22,84,.45)";
+          for (let i = 0; i <= 20; i++) g.fillRect(((i + 0.8) / 21.6) * w - 1, 0, 3, i % 5 ? 14 : 30);
+        }),
+      }),
+    );
+    track.position.set(0, G - 0.05, 0);
+    track.receiveShadow = true;
+    root.add(track);
+    const trolley = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.26, 0.5), glossy(0xcc3054));
+    body.position.y = 0.25;
+    const wheels = [];
+    [-0.24, 0.24].forEach((x) =>
+      [-0.22, 0.22].forEach((z) => {
+        const wGeo = new THREE.CylinderGeometry(0.1, 0.1, 0.06, 20);
+        wGeo.rotateX(Math.PI / 2);
+        const wh = new THREE.Mesh(wGeo, glossy(0x3d0e37));
+        wh.position.set(x, 0.1, z);
+        wheels.push(wh);
+        trolley.add(wh);
+      }),
+    );
+    const cargo = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.34), glossy(0xf3a328));
+    trolley.add(body, cargo);
+    trolley.traverse((m) => m.isMesh && (m.castShadow = true));
+    trolley.scale.setScalar(1.7);
+    root.add(trolley);
+    const dotMat = new THREE.MeshBasicMaterial({ color: 0x631654 });
+    const dots = [];
+    for (let i = 0; i <= 10; i++) {
+      const d = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.02, 14), dotMat);
+      d.position.set(0, G + 0.01, 0.58);
+      root.add(d);
+      dots.push(d);
+    }
+    let u = 2,
+      a = 0,
+      m = 2,
+      tt = 0,
+      roll = 0;
+    const where = {};
+    const at = (time) => u * time + 0.5 * a * time * time;
+    return {
+      root,
+      fit: { y: 0, scale: 1 },
+      tilt: [0.28, -0.12, 0],
+      spin: "sway",
+      parts: {
+        trolley: () => where.trolley,
+        dots: () => where.dots,
+        start: V(X0 + 0.1, G + 0.55, 0.4),
+      },
+      labels: [
+        { text: "Trolley", part: "trolley", color: "#CC3054" },
+        { text: "One dot every second", part: "dots", color: "#631654" },
+        { text: "Start", part: "start", color: "#2FA86A" },
+      ],
+      flows: [],
+      tick(t, inp, dt) {
+        dt = dt || 0;
+        const kk = Math.min(1, dt * 4);
+        u += ((inp.u == null ? 2 : inp.u) - u) * kk;
+        a += ((inp.a == null ? 0 : inp.a) - a) * kk;
+        m += ((inp.mass == null ? 2 : inp.mass) - m) * kk;
+        // the run lasts 10 s of model time (or until the trolley stops), shown in about 5 s
+        let tStop = 10;
+        if (a < -1e-6 && u > 0) tStop = Math.min(10, -u / a);
+        let maxS = 0;
+        for (let i = 0; i <= 20; i++) maxS = Math.max(maxS, at((i / 20) * tStop));
+        const scale = (X1 - X0 - 0.6) / Math.max(10, maxS);
+        tt += dt * 2;
+        if (tt > tStop + 1.5) tt = 0;
+        const now = Math.min(tt, tStop),
+          s = Math.max(0, at(now));
+        const x = X0 + 0.3 + s * scale;
+        trolley.position.set(x, G, 0);
+        const v = u + a * now;
+        roll += (v * scale * dt * 2) / 0.1;
+        wheels.forEach((w) => (w.rotation.z = -roll));
+        cargo.scale.setScalar(0.4 + 0.6 * Math.min(1, m / 10));
+        cargo.position.y = 0.38 + 0.2 * cargo.scale.y;
+        dots.forEach((d, i) => {
+          d.visible = i <= now + 1e-6 && i <= tStop + 1e-6;
+          d.position.x = X0 + 0.3 + Math.max(0, at(i)) * scale;
+        });
+        where.trolley = V(x, G + 1.6, 0.2);
+        const mid = Math.max(1, Math.min(Math.floor(now), 10));
+        where.dots = now >= 2 ? V(X0 + 0.3 + Math.max(0, at(mid / 2)) * scale, G - 0.35, 0.6) : null;
+        return { pulse: 0, speed: 0 };
+      },
+    };
+  },
 };
 
 // ---------- the stage ----------

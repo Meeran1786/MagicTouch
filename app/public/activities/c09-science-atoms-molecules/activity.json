@@ -1,0 +1,349 @@
+{
+  "id": "c09-science-atoms-molecules",
+  "level": "class-9",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Atomic foundations of matter",
+  "icon": "🧪",
+  "topic": "Laws of chemical combination, atoms, molecules, ions, formulae and the mole",
+  "concept": "science.chemistry.atoms-molecules",
+  "sfx": "",
+  "doneText": "Chapter complete! You can write formulas and count with moles.",
+  "steps": [
+    {
+      "label": "Atom, molecule or ion?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each particle into the right group.",
+        "intro": "An atom is the smallest particle of an element. A molecule is atoms joined together. An ion is an atom or group of atoms with a charge.",
+        "bins": [
+          {
+            "id": "at",
+            "label": "⚪ Atom"
+          },
+          {
+            "id": "mo",
+            "label": "🔗 Molecule"
+          },
+          {
+            "id": "io",
+            "label": "⚡ Ion"
+          }
+        ],
+        "items": [
+          {
+            "text": "He, a helium atom",
+            "bin": "at",
+            "say": "Helium atoms stay on their own."
+          },
+          {
+            "text": "Fe, an iron atom",
+            "bin": "at",
+            "say": "Fe is the symbol of one iron atom."
+          },
+          {
+            "text": "O₂, oxygen gas",
+            "bin": "mo",
+            "say": "Two oxygen atoms joined: a molecule of an element."
+          },
+          {
+            "text": "H₂O, water",
+            "bin": "mo",
+            "say": "Two hydrogen atoms and one oxygen atom: a molecule of a compound."
+          },
+          {
+            "text": "CO₂, carbon dioxide",
+            "bin": "mo",
+            "say": "One carbon and two oxygen atoms joined."
+          },
+          {
+            "text": "Na⁺, a sodium ion",
+            "bin": "io",
+            "say": "Sodium lost one electron, so it has a positive charge."
+          },
+          {
+            "text": "Cl⁻, a chloride ion",
+            "bin": "io",
+            "say": "Chlorine gained one electron, so it has a negative charge."
+          },
+          {
+            "text": "SO₄²⁻, a sulphate ion",
+            "bin": "io",
+            "say": "A group of atoms carrying a charge of minus two."
+          }
+        ],
+        "doneText": "Atoms, molecules and ions sorted!"
+      }
+    },
+    {
+      "label": "Count by weighing",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the mass of water. Count the moles and the molecules.",
+        "intro": "A water molecule has a mass of 18 atomic mass units, so 18 grams of water is one mole: 6.022 × 10²³ molecules.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Mass of water, m",
+            "min": 9,
+            "max": 108,
+            "step": 9,
+            "value": 27,
+            "unit": "g"
+          }
+        ],
+        "formulas": {
+          "n": "m / 18",
+          "N": "m / 18 * 6.022",
+          "bp": "2",
+          "lp": "2"
+        },
+        "picture": "<svg viewBox=\"0 0 700 300\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"mlg\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".5\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"mlw\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9FD3EA\"/><stop offset=\"1\" stop-color=\"#4D9CC8\"/></linearGradient><radialGradient id=\"mlo\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient><radialGradient id=\"mlh\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#C9C4CE\"/></radialGradient><filter id=\"mld\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><path d=\"M70 60 L70 250 Q70 270 90 270 L230 270 Q250 270 250 250 L250 60\" fill=\"url(#mlg)\" stroke=\"#9CC9DC\" stroke-width=\"3\" filter=\"url(#mld)\"/><rect x=\"73\" y=\"{266 - m * 1.9}\" width=\"174\" height=\"{m * 1.9}\" rx=\"6\" fill=\"url(#mlw)\" opacity=\".9\"/><text x=\"160\" y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{m} g of water</text><g transform=\"translate(470 120)\" filter=\"url(#mld)\"><circle r=\"44\" fill=\"url(#mlo)\"/><circle cx=\"-52\" cy=\"34\" r=\"28\" fill=\"url(#mlh)\"/><circle cx=\"52\" cy=\"34\" r=\"28\" fill=\"url(#mlh)\"/><text y=\"10\" font-size=\"26\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">O</text><text x=\"-52\" y=\"43\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">H</text><text x=\"52\" y=\"43\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">H</text></g><text x=\"470\" y=\"216\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">H₂O: 2 × 1 + 16 = 18 u</text><text x=\"470\" y=\"250\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{n:1} mol = {N:2} × 10²³ molecules</text></svg>",
+        "scene3d": {
+          "kind": "molecule",
+          "bind": {
+            "bonds": "bp",
+            "lone": "lp"
+          },
+          "readouts": [
+            {
+              "show": "Moles n = {n:1} mol",
+              "color": "#CC3054"
+            },
+            {
+              "show": "Molecules = {N:2} × 10²³",
+              "color": "#631654"
+            }
+          ]
+        },
+        "solution": {
+          "title": "Moles from mass",
+          "lines": ["n = m ÷ molar mass = {m} ÷ 18 = {n:2} mol", "N = n × 6.022 × 10²³ = {N:2} × 10²³"]
+        },
+        "goals": [
+          {
+            "text": "Take exactly 2 moles of water.",
+            "outputs": [
+              {
+                "id": "n",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "36 grams: twice the molar mass of water."
+          },
+          {
+            "text": "Take half a mole of water.",
+            "outputs": [
+              {
+                "id": "n",
+                "equals": 0.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "9 grams of water holds about 3 × 10²³ molecules."
+          }
+        ],
+        "doneText": "You can count molecules by weighing!"
+      }
+    },
+    {
+      "label": "Write the formula",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each compound onto its formula.",
+        "intro": "Cross the valencies: the valency of one part becomes the number of atoms of the other.",
+        "pairs": [
+          [
+            {
+              "text": "Sodium chloride"
+            },
+            {
+              "text": "NaCl"
+            },
+            "Sodium and chlorine both have valency 1, so they join 1 to 1."
+          ],
+          [
+            {
+              "text": "Magnesium oxide"
+            },
+            {
+              "text": "MgO"
+            },
+            "Both have valency 2, so the ratio is 1 to 1."
+          ],
+          [
+            {
+              "text": "Calcium chloride"
+            },
+            {
+              "text": "CaCl₂"
+            },
+            "Calcium has valency 2, so it takes two chlorines."
+          ],
+          [
+            {
+              "text": "Aluminium oxide"
+            },
+            {
+              "text": "Al₂O₃"
+            },
+            "Aluminium 3 and oxygen 2 cross over to give two aluminiums and three oxygens."
+          ],
+          [
+            {
+              "text": "Ammonia"
+            },
+            {
+              "text": "NH₃"
+            },
+            "Nitrogen has valency 3, so it joins three hydrogens."
+          ]
+        ],
+        "doneText": "Formulas matched!"
+      }
+    },
+    {
+      "label": "Mass is conserved",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the masses of hydrogen and oxygen. Watch how much water forms and what is left over.",
+        "intro": "Two moles of hydrogen react with one mole of oxygen. Hydrogen's molar mass is 2 grams per mole, oxygen's is 32 and water's is 18.",
+        "sliders": [
+          {
+            "id": "mH",
+            "label": "Hydrogen, m(H₂)",
+            "min": 2,
+            "max": 20,
+            "step": 2,
+            "value": 4,
+            "unit": "g"
+          },
+          {
+            "id": "mO",
+            "label": "Oxygen, m(O₂)",
+            "min": 16,
+            "max": 160,
+            "step": 16,
+            "value": 32,
+            "unit": "g"
+          }
+        ],
+        "formulas": {
+          "nH": "mH / 2",
+          "nO": "mO / 32",
+          "w": "min(nH, 2 * nO)",
+          "mw": "18 * w",
+          "hl": "2 * (nH - w)",
+          "ol": "32 * (nO - w / 2)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"wagl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"wamt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"wash\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"wads\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><ellipse cx=\"225\" cy=\"384\" rx=\"190\" ry=\"12\" fill=\"url(#wash)\"/><line x1=\"60\" y1=\"380\" x2=\"390\" y2=\"380\" stroke=\"#9A8A96\" stroke-width=\"3\"/><rect x=\"90\" y=\"{380 - 1.9*mH}\" width=\"110\" height=\"{1.9*mH}\" fill=\"#5B8DEF\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"90\" y=\"{380 - 1.9*(mH + mO)}\" width=\"110\" height=\"{1.9*mO}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"250\" y=\"{380 - 1.9*mw}\" width=\"110\" height=\"{1.9*mw}\" fill=\"#3FA7C9\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"250\" y=\"{380 - 1.9*(mw + hl)}\" width=\"110\" height=\"{1.9*hl}\" fill=\"#5B8DEF\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\".55\"/><rect x=\"250\" y=\"{380 - 1.9*(mw + hl + ol)}\" width=\"110\" height=\"{1.9*ol}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\" opacity=\".55\"/><line x1=\"80\" y1=\"{380 - 1.9*(mH + mO)}\" x2=\"370\" y2=\"{380 - 1.9*(mH + mO)}\" stroke=\"#631654\" stroke-width=\"2.5\" stroke-dasharray=\"7 6\"/><text x=\"145\" y=\"408\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">before</text><text x=\"305\" y=\"408\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">after</text><text x=\"440\" y=\"46\" font-size=\"28\" font-weight=\"800\" fill=\"#3D0E37\">2H₂ + O₂ → 2H₂O</text><text x=\"440\" y=\"96\" font-size=\"22\" font-weight=\"800\" fill=\"#3D6FD6\">H₂: {mH} g = {nH} mol</text><text x=\"440\" y=\"136\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">O₂: {mO} g = {nO} mol</text><text x=\"440\" y=\"176\" font-size=\"26\" font-weight=\"800\" fill=\"#1F86A8\">Water: {mw} g</text><text x=\"440\" y=\"216\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">Left over: H₂ {hl} g · O₂ {ol} g</text><rect x=\"440\" y=\"276\" width=\"18\" height=\"18\" fill=\"#5B8DEF\"/><text x=\"466\" y=\"292\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">hydrogen</text><rect x=\"560\" y=\"276\" width=\"18\" height=\"18\" fill=\"#E96E24\"/><text x=\"586\" y=\"292\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">oxygen</text><rect x=\"440\" y=\"306\" width=\"18\" height=\"18\" fill=\"#3FA7C9\"/><text x=\"466\" y=\"322\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">water · pale: left over</text><text x=\"440\" y=\"366\" font-size=\"20\" font-weight=\"800\" fill=\"#2FA86A\">mass before = mass after = {mH + mO} g</text></svg>",
+        "solution": {
+          "title": "Limiting reagent",
+          "lines": [
+            "n(H₂) = {mH} ÷ 2 = {nH} mol, n(O₂) = {mO} ÷ 32 = {nO} mol",
+            "Water formed = {w} mol × 18 g/mol = {mw} g",
+            "Left over: H₂ {hl} g, O₂ {ol} g"
+          ],
+          "note": "The reactant that runs out first is the limiting reagent. It decides how much product forms, and the total mass never changes."
+        },
+        "goals": [
+          {
+            "text": "Make 72 g of water with nothing left over.",
+            "outputs": [
+              {
+                "id": "mw",
+                "equals": 72
+              },
+              {
+                "id": "hl",
+                "equals": 0
+              },
+              {
+                "id": "ol",
+                "equals": 0
+              }
+            ],
+            "say": "8 grams of hydrogen and 64 grams of oxygen: 4 moles and 2 moles, in the ratio 2 to 1."
+          },
+          {
+            "text": "Use 64 g of oxygen and leave 32 g of it unused.",
+            "inputs": [
+              {
+                "id": "mO",
+                "equals": 64
+              }
+            ],
+            "outputs": [
+              {
+                "id": "ol",
+                "equals": 32
+              }
+            ],
+            "say": "4 grams of hydrogen. Hydrogen is now the limiting reagent, and only 1 mole of oxygen reacts."
+          },
+          {
+            "text": "Make 90 g of water with no oxygen left over.",
+            "outputs": [
+              {
+                "id": "mw",
+                "equals": 90
+              },
+              {
+                "id": "ol",
+                "equals": 0
+              }
+            ],
+            "say": "5 moles of water need 5 moles of hydrogen and 2.5 moles, or 80 grams, of oxygen."
+          }
+        ],
+        "doneText": "You can find the limiting reagent!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is the molecular mass of carbon dioxide, CO₂? (C = 12 u, O = 16 u)",
+            "options": ["44 u", "28 u", "32 u", "60 u"],
+            "answer": 0,
+            "explain": "12 plus 2 times 16 is 44 atomic mass units."
+          },
+          {
+            "q": "How many molecules are there in 1 mole of any substance?",
+            "options": ["6.022 × 10²³", "1000", "18", "6.022 × 10²³ grams"],
+            "answer": 0,
+            "explain": "One mole always holds the Avogadro number of particles, 6.022 × 10²³."
+          },
+          {
+            "q": "Water always has hydrogen and oxygen in the mass ratio 1 : 8. This is the law of…",
+            "options": ["Constant proportions", "Conservation of mass", "Motion", "Gravitation"],
+            "answer": 0,
+            "explain": "A compound always has the same elements in the same ratio by mass."
+          },
+          {
+            "type": "truefalse",
+            "q": "In a chemical reaction, the total mass of the products equals the total mass of the reactants.",
+            "answer": true,
+            "explain": "This is the law of conservation of mass: atoms are only rearranged, never made or destroyed."
+          },
+          {
+            "q": "How many moles are there in 88 g of carbon dioxide? (molar mass 44 g/mol)",
+            "options": ["2", "44", "0.5", "88"],
+            "answer": 0,
+            "explain": "Moles equal mass divided by molar mass: 88 divided by 44 is 2."
+          }
+        ]
+      }
+    }
+  ]
+}

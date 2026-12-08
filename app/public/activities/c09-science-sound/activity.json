@@ -1,0 +1,401 @@
+{
+  "id": "c09-science-sound",
+  "level": "class-9",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Sound waves",
+  "icon": "🔔",
+  "topic": "How sound travels, pitch and loudness, echo, ultrasound and SONAR",
+  "concept": "science.physics.sound",
+  "sfx": "",
+  "doneText": "Chapter complete! You can explain how sound travels and how we use echoes.",
+  "steps": [
+    {
+      "label": "Make a sound wave",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the frequency and the amplitude. Watch the air particles bunch up and spread out.",
+        "intro": "A loudspeaker pushes and pulls the air. The particles swing back and forth along the direction the sound travels, so sound is a longitudinal wave.",
+        "sliders": [
+          {
+            "id": "f",
+            "label": "Frequency, f",
+            "min": 100,
+            "max": 1000,
+            "step": 50,
+            "value": 300,
+            "unit": "Hz"
+          },
+          {
+            "id": "A",
+            "label": "Amplitude (loudness)",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "lam": "340 / f",
+          "T": "1000 / f"
+        },
+        "picture": "<svg viewBox=\"0 0 700 320\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"swt\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F4FBFE\"/><stop offset=\".5\" stop-color=\"#DCEFF7\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"sws\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#3D0E37\"/><stop offset=\"1\" stop-color=\"#631654\"/></linearGradient><radialGradient id=\"swg\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"swd\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"130%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><ellipse cx=\"360\" cy=\"236\" rx=\"330\" ry=\"14\" fill=\"url(#swg)\"/><rect x=\"58\" y=\"90\" width=\"600\" height=\"120\" rx=\"60\" fill=\"url(#swt)\" stroke=\"#9CC9DC\" stroke-width=\"2\" filter=\"url(#swd)\"/><rect x=\"{70 + 0 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 0 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 1 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 1 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 2 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 2 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 3 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 3 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 4 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 4 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 5 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 5 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 6 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 6 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 7 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 7 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 8 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 8 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 9 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 9 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 10 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 10 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 11 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 11 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 12 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 12 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 13 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 13 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 14 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 14 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><rect x=\"{70 + 15 * lam * 120}\" y=\"96\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#CC3054\" opacity=\"{min(0.85, max(0, (650 - 70 - 15 * lam * 120) / 40)) * (0.25 + A * 0.12)}\"/><circle cx=\"70\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"90\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"110\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"130\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"150\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"170\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"190\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"210\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"230\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"250\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"270\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"290\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"310\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"330\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"350\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"370\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"390\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"410\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"430\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"450\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"470\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"490\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"510\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"530\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"550\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"570\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"590\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"610\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"630\" cy=\"108\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"70\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"90\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"110\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"130\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"150\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"170\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"190\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"210\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"230\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"250\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"270\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"290\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"310\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"330\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"350\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"370\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"390\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"410\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"430\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"450\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"470\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"490\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"510\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"530\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"550\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"570\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"590\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"610\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"630\" cy=\"130\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"70\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"90\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"110\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"130\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"150\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"170\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"190\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"210\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"230\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"250\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"270\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"290\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"310\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"330\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"350\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"370\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"390\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"410\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"430\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"450\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"470\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"490\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"510\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"530\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"550\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"570\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"590\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"610\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"630\" cy=\"152\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"70\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"90\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"110\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"130\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"150\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"170\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"190\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"210\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"230\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"250\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"270\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"290\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"310\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"330\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"350\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"370\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"390\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"410\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"430\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"450\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"470\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"490\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"510\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"530\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"550\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"570\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"590\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"610\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"630\" cy=\"174\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"70\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"90\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"110\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"130\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"150\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"170\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"190\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"210\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"230\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"250\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"270\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"290\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"310\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"330\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"350\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"370\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"390\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"410\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"430\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"450\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"470\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"490\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"510\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"530\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"550\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"570\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"590\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"610\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><circle cx=\"630\" cy=\"196\" r=\"3.4\" fill=\"#4D6FD0\" opacity=\".55\"/><rect x=\"18\" y=\"70\" width=\"44\" height=\"160\" rx=\"10\" fill=\"url(#sws)\" filter=\"url(#swd)\"/><path d=\"M62 110 L84 96 L84 204 L62 190 Z\" fill=\"#9A8AA0\"/><circle cx=\"74\" cy=\"150\" r=\"9\" fill=\"#E96E24\"/><line x1=\"{70 + lam * 120}\" y1=\"62\" x2=\"{70 + 2 * lam * 120}\" y2=\"62\" stroke=\"#E96E24\" stroke-width=\"4\" opacity=\"{min(1, max(0, (650 - 70 - 2 * lam * 120) / 20))}\"/><text x=\"{70 + 1.5 * lam * 120}\" y=\"50\" font-size=\"20\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\" opacity=\"{min(1, max(0, (650 - 70 - 2 * lam * 120) / 20))}\">λ = {lam:2} m</text><text x=\"360\" y=\"276\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">f = {f} Hz · v = 340 m/s · T = {T:1} ms</text><text x=\"360\" y=\"304\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">red bands: compressions · gaps: rarefactions</text></svg>",
+        "scene3d": {
+          "kind": "wave",
+          "bind": {
+            "frequency": "f",
+            "amplitude": "A"
+          },
+          "readouts": [
+            {
+              "show": "Wavelength λ = {lam:2} m",
+              "color": "#E96E24"
+            },
+            {
+              "show": "Time period T = {T:1} ms",
+              "color": "#631654"
+            }
+          ]
+        },
+        "solution": {
+          "title": "Working it out",
+          "lines": ["v = f × λ, so λ = v ÷ f", "λ = 340 ÷ {f} = {lam:2} m", "T = 1 ÷ f = {T:1} ms"],
+          "note": "A higher frequency gives a higher pitch. A bigger amplitude gives a louder sound."
+        },
+        "goals": [
+          {
+            "text": "Make a sound with a wavelength of 1.7 m.",
+            "outputs": [
+              {
+                "id": "lam",
+                "equals": 1.7,
+                "tol": 0.001
+              }
+            ],
+            "say": "200 hertz! 340 divided by 200 is 1.7 metres."
+          },
+          {
+            "text": "Make a loud, high note with a wavelength of 0.4 m.",
+            "outputs": [
+              {
+                "id": "lam",
+                "equals": 0.4,
+                "tol": 0.001
+              }
+            ],
+            "inputs": [
+              {
+                "id": "A",
+                "equals": 5
+              }
+            ],
+            "say": "850 hertz at full amplitude: high pitch and loud."
+          }
+        ],
+        "doneText": "Frequency sets the pitch, amplitude sets the loudness!"
+      }
+    },
+    {
+      "label": "Transverse or longitudinal?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each wave into the right group.",
+        "intro": "In a transverse wave the particles move across the direction of the wave. In a longitudinal wave they move back and forth along it.",
+        "bins": [
+          {
+            "id": "tr",
+            "label": "Transverse"
+          },
+          {
+            "id": "lo",
+            "label": "Longitudinal"
+          }
+        ],
+        "items": [
+          {
+            "text": "A wave on a plucked guitar string",
+            "bin": "tr",
+            "say": "The string moves up and down while the wave runs along it."
+          },
+          {
+            "text": "A slinky shaken from side to side",
+            "bin": "tr",
+            "say": "The coils move sideways, across the direction of the wave."
+          },
+          {
+            "text": "S waves from an earthquake",
+            "bin": "tr",
+            "say": "S waves are transverse, and they cannot pass through liquids."
+          },
+          {
+            "text": "Waves along a rope tied to a wall and flicked",
+            "bin": "tr",
+            "say": "The rope moves up and down as the pulse travels along it."
+          },
+          {
+            "text": "Sound travelling through air",
+            "bin": "lo",
+            "say": "Air is squeezed and stretched along the direction of travel: compressions and rarefactions."
+          },
+          {
+            "text": "Sound travelling through water",
+            "bin": "lo",
+            "say": "Sound in water is also longitudinal."
+          },
+          {
+            "text": "A slinky pushed and pulled along its length",
+            "bin": "lo",
+            "say": "The coils bunch up and spread out along the wave."
+          },
+          {
+            "text": "P waves from an earthquake",
+            "bin": "lo",
+            "say": "P waves are longitudinal, and they arrive first."
+          }
+        ],
+        "doneText": "Transverse and longitudinal sorted!"
+      }
+    },
+    {
+      "label": "Can we hear it?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each sound into the right group by its frequency.",
+        "intro": "Humans hear sounds from about 20 hertz to 20,000 hertz. Lower is infrasound, higher is ultrasound.",
+        "bins": [
+          {
+            "id": "in",
+            "label": "🐘 Infrasound, below 20 Hz"
+          },
+          {
+            "id": "au",
+            "label": "👂 We can hear it"
+          },
+          {
+            "id": "ul",
+            "label": "🦇 Ultrasound, above 20,000 Hz"
+          }
+        ],
+        "items": [
+          {
+            "text": "Rumble of an elephant",
+            "bin": "in",
+            "say": "Elephants call to each other with rumbles too low for us to hear."
+          },
+          {
+            "text": "Shaking of an earthquake",
+            "bin": "in",
+            "say": "Earthquakes send out infrasound before the main shock. Some animals sense it."
+          },
+          {
+            "text": "A friend talking",
+            "bin": "au",
+            "say": "Our voices are a few hundred hertz, well inside our hearing range."
+          },
+          {
+            "text": "A flute playing",
+            "bin": "au",
+            "say": "A flute's notes are around a thousand hertz."
+          },
+          {
+            "text": "A temple bell",
+            "bin": "au",
+            "say": "We hear the bell ring, so it is in the audible range."
+          },
+          {
+            "text": "A bat finding its way",
+            "bin": "ul",
+            "say": "Bats send out ultrasound and listen for the echoes."
+          },
+          {
+            "text": "Dolphin clicks",
+            "bin": "ul",
+            "say": "Dolphins use ultrasound clicks to find fish."
+          },
+          {
+            "text": "A hospital scan of a baby",
+            "bin": "ul",
+            "say": "Ultrasound scans use millions of hertz to see inside the body safely."
+          }
+        ],
+        "doneText": "Infrasound, audible sound and ultrasound sorted!"
+      }
+    },
+    {
+      "label": "Echo and SONAR",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the time the echo takes to come back. Find how deep the sea is.",
+        "intro": "A ship's SONAR sends ultrasound down to the seabed and times the echo. Sound travels about 1500 metres every second in sea water.",
+        "sliders": [
+          {
+            "id": "t",
+            "label": "Time for the echo, t",
+            "min": 0.4,
+            "max": 4,
+            "step": 0.2,
+            "value": 1,
+            "unit": "s"
+          }
+        ],
+        "formulas": {
+          "d": "1500 * t / 2"
+        },
+        "picture": "<svg viewBox=\"0 0 700 330\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"sns\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBE9D0\"/><stop offset=\"1\" stop-color=\"#FDF6EC\"/></linearGradient><linearGradient id=\"snw\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5FB3D6\"/><stop offset=\"1\" stop-color=\"#1D4E7A\"/></linearGradient><linearGradient id=\"snb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#C9A26B\"/><stop offset=\"1\" stop-color=\"#8C6A3E\"/></linearGradient><linearGradient id=\"snh\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CC3054\"/><stop offset=\"1\" stop-color=\"#631654\"/></linearGradient><filter id=\"snd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".25\"/></filter></defs><rect x=\"0\" y=\"0\" width=\"700\" height=\"60\" fill=\"url(#sns)\"/><rect x=\"0\" y=\"60\" width=\"700\" height=\"270\" fill=\"url(#snw)\"/><path d=\"M0 {64 + d / 3000 * 230} Q 175 {54 + d / 3000 * 230} 350 {64 + d / 3000 * 230} T 700 {64 + d / 3000 * 230} L 700 330 L 0 330 Z\" fill=\"url(#snb)\"/><path d=\"M180 46 L340 46 L320 70 L200 70 Z\" fill=\"url(#snh)\" filter=\"url(#snd)\"/><rect x=\"236\" y=\"26\" width=\"52\" height=\"20\" rx=\"4\" fill=\"#F7F1F5\"/><line x1=\"250\" y1=\"74\" x2=\"250\" y2=\"{58 + d / 3000 * 230}\" stroke=\"#FBD064\" stroke-width=\"5\" stroke-dasharray=\"10 8\"/><line x1=\"282\" y1=\"{58 + d / 3000 * 230}\" x2=\"282\" y2=\"74\" stroke=\"#FFFFFF\" stroke-width=\"5\" stroke-dasharray=\"10 8\" opacity=\".9\"/><path d=\"M244 {50 + d / 3000 * 230} l6 10 l6 -10 Z\" fill=\"#FBD064\"/><path d=\"M276 82 l6 -10 l6 10 Z\" fill=\"#FFFFFF\"/><rect x=\"400\" y=\"96\" width=\"270\" height=\"96\" rx=\"14\" fill=\"#FFFFFF\" opacity=\".92\" filter=\"url(#snd)\"/><text x=\"535\" y=\"130\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">echo after {t:1} s</text><text x=\"535\" y=\"170\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">depth = {d} m</text></svg>",
+        "solution": {
+          "title": "Working it out",
+          "lines": ["The sound goes down and comes back: 2d = v × t", "d = 1500 × {t} ÷ 2 = {d} m"]
+        },
+        "goals": [
+          {
+            "text": "The seabed is 1500 m deep. How long does the echo take?",
+            "outputs": [
+              {
+                "id": "d",
+                "equals": 1500
+              }
+            ],
+            "say": "2 seconds: 1 second down and 1 second back up."
+          },
+          {
+            "text": "Find a place where the sea is 2700 m deep.",
+            "outputs": [
+              {
+                "id": "d",
+                "equals": 2700
+              }
+            ],
+            "say": "An echo after 3.6 seconds means 2700 metres."
+          }
+        ],
+        "doneText": "You can measure the sea with sound!"
+      }
+    },
+    {
+      "label": "Sound words",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "Every sound has a pitch, a loudness and a quality.",
+        "pairs": [
+          [
+            {
+              "text": "Frequency"
+            },
+            {
+              "text": "Vibrations in one second, in hertz"
+            },
+            "One hertz is one vibration every second."
+          ],
+          [
+            {
+              "text": "Pitch"
+            },
+            {
+              "text": "How high or low a note sounds"
+            },
+            "Pitch rises with frequency: a whistle has a high pitch."
+          ],
+          [
+            {
+              "text": "Loudness"
+            },
+            {
+              "text": "Depends on the amplitude"
+            },
+            "A bigger amplitude carries more energy, so the sound is louder."
+          ],
+          [
+            {
+              "text": "Echo"
+            },
+            {
+              "text": "A reflected sound heard at least 0.1 s later"
+            },
+            "For a clear echo in air, the wall must be at least about 17 metres away."
+          ],
+          [
+            {
+              "text": "Reverberation"
+            },
+            {
+              "text": "Sound lingering after many reflections"
+            },
+            "Halls use curtains and soft boards to cut down reverberation."
+          ]
+        ],
+        "doneText": "Sound words matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Sound travels through air as…",
+            "options": [
+              "A longitudinal wave",
+              "A transverse wave",
+              "A stream of particles flying from the source",
+              "A ray, like light"
+            ],
+            "answer": 0,
+            "explain": "The air particles vibrate back and forth along the direction the sound travels."
+          },
+          {
+            "q": "A sound has a frequency of 500 Hz and a speed of 340 m/s. What is its wavelength?",
+            "options": ["0.68 m", "1.47 m", "170 m", "840 m"],
+            "answer": 0,
+            "explain": "Wavelength equals speed divided by frequency: 340 divided by 500 is 0.68 metres."
+          },
+          {
+            "q": "Which change makes a sound louder?",
+            "options": ["A bigger amplitude", "A higher frequency", "A longer time period", "A slower speed"],
+            "answer": 0,
+            "explain": "Loudness depends on amplitude. Frequency changes the pitch, not the loudness."
+          },
+          {
+            "type": "truefalse",
+            "q": "Sound can travel through empty space, like light.",
+            "answer": false,
+            "explain": "Sound needs a medium, a solid, liquid or gas. In a vacuum there are no particles to vibrate."
+          },
+          {
+            "q": "In which medium does sound travel fastest?",
+            "options": ["Steel", "Water", "Air", "It is the same in all of them"],
+            "answer": 0,
+            "explain": "Sound is fastest in solids, slower in liquids and slowest in gases."
+          },
+          {
+            "q": "A SONAR echo returns after 4 s. Sound travels 1500 m/s in sea water. How deep is the sea?",
+            "options": ["3000 m", "6000 m", "1500 m", "375 m"],
+            "answer": 0,
+            "explain": "The sound goes down and back, so the depth is 1500 times 4 divided by 2, which is 3000 metres."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Bats can fly in the dark without hitting things.",
+            "reason": "Bats send out ultrasound and use the echoes to find obstacles.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion: bats find their way by echoes."
+          },
+          {
+            "q": "A wave has a frequency of 50 Hz. What is its time period?",
+            "options": ["0.02 s", "50 s", "0.5 s", "2 s"],
+            "answer": 0,
+            "explain": "The time period is one divided by the frequency: 1 divided by 50 is 0.02 seconds."
+          }
+        ]
+      }
+    }
+  ]
+}

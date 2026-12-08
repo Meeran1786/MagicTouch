@@ -1,0 +1,220 @@
+{
+  "id": "c09-science-diversity",
+  "level": "class-9",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Diversity of living things",
+  "icon": "🐘",
+  "topic": "Why we classify, the five kingdoms, the hierarchy of groups and the vertebrate classes",
+  "concept": "science.biology.biological-classification",
+  "sfx": "",
+  "doneText": "Chapter complete! You can place living things in their groups.",
+  "steps": [
+    {
+      "label": "From kingdom to species",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the groups in order, from the biggest to the smallest.",
+        "intro": "Living things are grouped in steps. Each step holds fewer kinds, and they share more features.",
+        "items": [
+          {
+            "icon": "👑",
+            "text": "Kingdom",
+            "say": "Kingdom: the biggest group, such as all animals."
+          },
+          {
+            "icon": "🦴",
+            "text": "Phylum",
+            "say": "Phylum: animals with a backbone are chordates."
+          },
+          {
+            "icon": "🥛",
+            "text": "Class",
+            "say": "Class: mammals feed their young on milk."
+          },
+          {
+            "icon": "🥩",
+            "text": "Order",
+            "say": "Order: carnivores have teeth for meat."
+          },
+          {
+            "icon": "🐈",
+            "text": "Family",
+            "say": "Family: the cat family."
+          },
+          {
+            "icon": "🦁",
+            "text": "Genus",
+            "say": "Genus: Panthera, the big cats that roar."
+          },
+          {
+            "icon": "🐯",
+            "text": "Species",
+            "say": "Species: the tiger, Panthera tigris."
+          }
+        ],
+        "hintWrong": "Start with the biggest group of all.",
+        "doneText": "The tiger is classified, step by step!"
+      }
+    },
+    {
+      "label": "Which kingdom?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each organism into its kingdom.",
+        "intro": "Monera have no nucleus. Protista are single-celled with a nucleus. Fungi absorb their food and have cell walls of chitin.",
+        "bins": [
+          {
+            "id": "m",
+            "label": "Monera"
+          },
+          {
+            "id": "p",
+            "label": "Protista"
+          },
+          {
+            "id": "f",
+            "label": "Fungi"
+          }
+        ],
+        "items": [
+          {
+            "text": "Bacteria",
+            "bin": "m",
+            "say": "No nuclear membrane: prokaryotes."
+          },
+          {
+            "text": "Blue-green algae",
+            "bin": "m",
+            "say": "Cyanobacteria are prokaryotes."
+          },
+          {
+            "text": "Mycoplasma",
+            "bin": "m",
+            "say": "The smallest living cells, with no cell wall."
+          },
+          {
+            "text": "Amoeba",
+            "bin": "p",
+            "say": "A single-celled protozoan."
+          },
+          {
+            "text": "Paramoecium",
+            "bin": "p",
+            "say": "A ciliated protozoan."
+          },
+          {
+            "text": "Diatoms",
+            "bin": "p",
+            "say": "Chrysophytes with silica walls."
+          },
+          {
+            "text": "Mushroom",
+            "bin": "f",
+            "say": "A club fungus."
+          },
+          {
+            "text": "Yeast",
+            "bin": "f",
+            "say": "A single-celled fungus."
+          }
+        ],
+        "doneText": "Kingdoms sorted!"
+      }
+    },
+    {
+      "label": "Five vertebrate classes",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each animal onto its class.",
+        "intro": "All these animals have a backbone, but their skin, breathing and young are different.",
+        "pairs": [
+          [
+            {
+              "text": "Rohu fish"
+            },
+            {
+              "text": "Fishes"
+            },
+            "Fish breathe with gills and have scales and fins."
+          ],
+          [
+            {
+              "text": "Frog"
+            },
+            {
+              "text": "Amphibians"
+            },
+            "Frogs live in water and on land, with moist skin."
+          ],
+          [
+            {
+              "text": "Cobra"
+            },
+            {
+              "text": "Reptiles"
+            },
+            "Reptiles have dry, scaly skin and lay eggs with a tough shell."
+          ],
+          [
+            {
+              "text": "Peacock"
+            },
+            {
+              "text": "Birds"
+            },
+            "Birds have feathers and a beak, and keep a steady body heat."
+          ],
+          [
+            {
+              "text": "Elephant"
+            },
+            {
+              "text": "Mammals"
+            },
+            "Mammals have hair and feed their young on milk."
+          ]
+        ],
+        "doneText": "All five classes matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which kingdom has organisms whose cells have no nucleus?",
+            "options": ["Monera", "Protista", "Fungi", "Plantae"],
+            "answer": 0,
+            "explain": "Bacteria are in Monera: their cells have no true nucleus."
+          },
+          {
+            "q": "Who gave us the two-part scientific name for every species?",
+            "options": ["Carolus Linnaeus", "Charles Darwin", "Robert Hooke", "Gregor Mendel"],
+            "answer": 0,
+            "explain": "Linnaeus named each species with its genus and species, like Homo sapiens."
+          },
+          {
+            "q": "Which feature puts a whale among the mammals?",
+            "options": ["It feeds its young on milk", "It lives in water", "It has fins", "It is very large"],
+            "answer": 0,
+            "explain": "Living in water does not make an animal a fish; milk for the young makes it a mammal."
+          },
+          {
+            "type": "truefalse",
+            "q": "Mushrooms are plants because they grow out of the soil.",
+            "answer": false,
+            "explain": "Mushrooms are fungi: they have no chlorophyll and cannot make their own food."
+          }
+        ]
+      }
+    }
+  ]
+}
