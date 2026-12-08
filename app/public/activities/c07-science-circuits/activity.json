@@ -1,0 +1,225 @@
+{
+  "id": "c07-science-circuits",
+  "level": "class-7",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Electricity: circuits and their components",
+  "icon": "💡",
+  "topic": "Cells, switches, bulbs, closed circuits, conductors and insulators",
+  "concept": "science.physics.simple-circuits",
+  "sfx": "",
+  "doneText": "Chapter complete! You can build a working circuit.",
+  "steps": [
+    {
+      "label": "Light the bulb",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Add cells and close the switch. Watch the bulb.",
+        "intro": "Current flows only in a closed circuit, from the cell, through the wires and the bulb, and back. More cells make the bulb brighter.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Number of cells",
+            "min": 0,
+            "max": 3,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "s",
+            "label": "Switch: off 0, on 1",
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "V": "1.5 * n",
+          "b": "round(100 * s * n / 3)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 400\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"cid\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"cib\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><path d=\"M120 330 L120 90 L360 90 M440 90 L620 90 L620 330 L120 330\" fill=\"none\" stroke=\"#6E6170\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M120 330 L120 90 L360 90 M440 90 L620 90 L620 330 L120 330\" fill=\"none\" stroke=\"#F3A328\" stroke-width=\"6\" opacity=\"{s * n / 3}\"/><circle cx=\"360\" cy=\"90\" r=\"8\" fill=\"#3D0E37\"/><circle cx=\"440\" cy=\"90\" r=\"8\" fill=\"#3D0E37\"/><line x1=\"360\" y1=\"90\" x2=\"440\" y2=\"90\" stroke=\"#631654\" stroke-width=\"8\" stroke-linecap=\"round\" transform=\"rotate({-35 * (1 - s)} 360 90)\"/><text x=\"400\" y=\"130\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Switch</text><circle cx=\"620\" cy=\"200\" r=\"{30 + 50 * s * n / 3}\" fill=\"#FBD064\" opacity=\"{0.6 * s * n / 3}\"/><circle cx=\"620\" cy=\"200\" r=\"32\" fill=\"rgb(255, {255 - 40 * s * n / 3}, {255 - 200 * s * n / 3})\" stroke=\"#3D0E37\" stroke-width=\"3\" filter=\"url(#cid)\"/><path d=\"M608 214 Q614 190 620 214 Q626 190 632 214\" fill=\"none\" stroke=\"#3D0E37\" stroke-width=\"2\"/><text x=\"680\" y=\"206\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">Bulb</text><text x=\"370\" y=\"220\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(1, max(0, s * n))}\">Closed circuit: current flows</text><text x=\"370\" y=\"220\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1 - min(1, max(0, s * n))}\">Open circuit: no current</text><g opacity=\"{min(1, max(0, n - 0))}\" transform=\"translate(170 330)\"><rect x=\"-26\" y=\"-16\" width=\"52\" height=\"32\" rx=\"6\" fill=\"#3D0E37\"/><rect x=\"26\" y=\"-7\" width=\"8\" height=\"14\" fill=\"#F3A328\"/><text y=\"7\" font-size=\"16\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">1.5V</text></g><g opacity=\"{min(1, max(0, n - 1))}\" transform=\"translate(240 330)\"><rect x=\"-26\" y=\"-16\" width=\"52\" height=\"32\" rx=\"6\" fill=\"#3D0E37\"/><rect x=\"26\" y=\"-7\" width=\"8\" height=\"14\" fill=\"#F3A328\"/><text y=\"7\" font-size=\"16\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">1.5V</text></g><g opacity=\"{min(1, max(0, n - 2))}\" transform=\"translate(310 330)\"><rect x=\"-26\" y=\"-16\" width=\"52\" height=\"32\" rx=\"6\" fill=\"#3D0E37\"/><rect x=\"26\" y=\"-7\" width=\"8\" height=\"14\" fill=\"#F3A328\"/><text y=\"7\" font-size=\"16\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">1.5V</text></g></svg>",
+        "solution": {
+          "title": "The circuit",
+          "lines": ["Cells: {n} × 1.5 V = {V} V", "Brightness: {b}%"]
+        },
+        "goals": [
+          {
+            "text": "Light the bulb with 2 cells.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 2,
+                "tol": 0.001
+              },
+              {
+                "id": "s",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "Two cells and a closed switch complete the circuit."
+          },
+          {
+            "text": "Make the bulb as bright as it can be.",
+            "outputs": [
+              {
+                "id": "b",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "say": "Three cells give the most push."
+          }
+        ],
+        "doneText": "Circuit complete!"
+      }
+    },
+    {
+      "label": "Circuit symbols",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each part onto how we draw it in a circuit diagram.",
+        "intro": "Symbols let anyone read a circuit quickly, in any language.",
+        "pairs": [
+          [
+            {
+              "text": "Cell"
+            },
+            {
+              "text": "A long line and a short line"
+            },
+            "The long line is the positive end."
+          ],
+          [
+            {
+              "text": "Battery"
+            },
+            {
+              "text": "Two or more cells joined"
+            },
+            "A battery is cells joined end to end."
+          ],
+          [
+            {
+              "text": "Switch"
+            },
+            {
+              "text": "A gap with a lever"
+            },
+            "Closing the gap lets the current flow."
+          ],
+          [
+            {
+              "text": "Bulb"
+            },
+            {
+              "text": "A circle with a cross"
+            },
+            "The cross stands for the filament."
+          ],
+          [
+            {
+              "text": "Wire"
+            },
+            {
+              "text": "A straight line"
+            },
+            "Wires join the parts into a loop."
+          ]
+        ],
+        "doneText": "You can read a circuit diagram!"
+      }
+    },
+    {
+      "label": "Conductor or insulator?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Put each object in the gap of a circuit. Does the bulb glow?",
+        "intro": "Conductors let current pass. Insulators do not.",
+        "bins": [
+          {
+            "id": "c",
+            "label": "💡 Conductor"
+          },
+          {
+            "id": "i",
+            "label": "🚫 Insulator"
+          }
+        ],
+        "items": [
+          {
+            "text": "Iron nail",
+            "bin": "c",
+            "say": "Metals conduct."
+          },
+          {
+            "text": "Copper wire",
+            "bin": "c",
+            "say": "That is why wires are copper."
+          },
+          {
+            "text": "Aluminium foil",
+            "bin": "c",
+            "say": "Aluminium is a metal."
+          },
+          {
+            "text": "Pencil lead",
+            "bin": "c",
+            "say": "Graphite is a non-metal that conducts."
+          },
+          {
+            "text": "Plastic scale",
+            "bin": "i",
+            "say": "Plastic blocks current."
+          },
+          {
+            "text": "Rubber band",
+            "bin": "i",
+            "say": "Rubber is used on wire covers."
+          },
+          {
+            "text": "Wooden stick",
+            "bin": "i",
+            "say": "Dry wood does not conduct."
+          }
+        ],
+        "doneText": "Materials sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Why does a bulb not glow when the switch is open?",
+            "options": ["The circuit is broken", "The cell is too strong", "The wires are too long", "The bulb is new"],
+            "answer": 0,
+            "explain": "An open switch leaves a gap, so no current flows."
+          },
+          {
+            "q": "Which part of a bulb glows?",
+            "options": ["The filament", "The glass", "The base", "The air inside"],
+            "answer": 0,
+            "explain": "The thin filament gets hot and glows."
+          },
+          {
+            "type": "truefalse",
+            "q": "Electricians use tools with rubber or plastic handles for safety.",
+            "answer": true,
+            "explain": "Insulators keep current away from the hand."
+          }
+        ]
+      }
+    }
+  ]
+}
