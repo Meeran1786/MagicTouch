@@ -45,7 +45,7 @@ Needs [Node.js](https://nodejs.org/) 18 or newer and Chrome or Edge. Nothing els
 
 - **Mac:** double-click `Start MagicTouch Wall (Mac).command`
 - **Windows:** double-click `start-magictouch-wall-windows.bat`
-- **Any:** `node server/index.js`, then open http://localhost:8090/
+- **Any:** `node server/index.js`, then open http://localhost:8090/ (school home) or http://localhost:8090/wall/ (the classroom wall)
 
 The first time, the wall asks you to **set up the school's first login** (for example `office`
 and a password of 8+ characters). That login opens the **School view** and also works as a wall,
@@ -87,7 +87,7 @@ whole-class quiz and shows the class's level for every period of the subject (No
 Proficient, Mastered; rules in `masteryLevel()`). Results are kept per wall login and period by
 `GET`/`POST /api/mastery`, the last 10 quizzes each, with nothing stored per child.
 
-**Phone remote:** the server prints a "Phone remote" address such as `http://192.168.1.20:8090/`.
+**Phone remote:** the server prints a "Phone remote" address such as `http://192.168.1.20:8090/wall/`.
 Open it on a phone on the same Wi-Fi and sign in with the same school login. From the phone the
 teacher can open any activity on the wall, go back to the menu, lock the wall, and start the pen
 calibration.

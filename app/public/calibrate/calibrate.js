@@ -14,8 +14,8 @@ function done() {
   if (window.parent && window.parent !== window) {
     window.parent.postMessage({ type: "wall-calibrated" }, location.origin);
   } else {
-    const back = new URLSearchParams(location.search).get("return") || "/";
-    location.href = back.startsWith("/") && !back.startsWith("//") ? back : "/";
+    const back = new URLSearchParams(location.search).get("return") || "/wall/";
+    location.href = back.startsWith("/") && !back.startsWith("//") ? back : "/wall/";
   }
 }
 

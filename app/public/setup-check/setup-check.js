@@ -92,7 +92,7 @@ function checkPhone(h) {
       "warn",
       "This PC is not on a Wi-Fi or school network, so phones cannot reach it. The wall itself works without one.",
     );
-  const urls = lan.map((a) => `<code>http://${esc(a)}:${h.port || 8090}/</code>`).join(" or ");
+  const urls = lan.map((a) => `<code>http://${esc(a)}:${h.port || 8090}/wall/</code>`).join(" or ");
   mark(
     "phone",
     "ok",

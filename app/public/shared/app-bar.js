@@ -24,7 +24,7 @@ const MENUS = {
     { id: "papers", label: "Question papers", href: "/teacher/paper.html" },
     { id: "questions", label: "Question bank", href: "/teacher/questions.html" },
     { id: "classes", label: "Classes and students", href: "/teacher/classes.html" },
-    { id: "wall", label: "Classroom wall", href: "/" },
+    { id: "wall", label: "Classroom wall", href: "/wall/" },
   ],
   admin: [
     { id: "school", label: "Dashboard", href: "/school/" },
@@ -32,7 +32,7 @@ const MENUS = {
     { id: "plans", label: "Lesson plans", href: "/teacher/" },
     { id: "papers", label: "Question papers", href: "/teacher/paper.html" },
     { id: "questions", label: "Question bank", href: "/teacher/questions.html" },
-    { id: "wall", label: "Classroom wall", href: "/" },
+    { id: "wall", label: "Classroom wall", href: "/wall/" },
   ],
   home: [],
   tutor: [],
@@ -80,7 +80,7 @@ async function signOut() {
   }
   if (token)
     await fetch("/api/auth/logout", { method: "POST", headers: { authorization: "Bearer " + token } }).catch(() => {});
-  location.href = "/home/";
+  location.href = "/";
 }
 
 function drawMenu(bar, app) {
@@ -107,7 +107,7 @@ function mount(bar) {
   bar.insertAdjacentHTML(
     "afterbegin",
     `<div class="mt-row">
-      <a class="mt-brand" href="/home/" aria-label="School home">${MARK}<span class="mt-word">MagicTouch</span></a>
+      <a class="mt-brand" href="/" aria-label="School home">${MARK}<span class="mt-word">MagicTouch</span></a>
       <span class="mt-school" hidden><img class="mt-logo" alt="" hidden /><span class="mt-school-name"></span></span>
       <span class="mt-app" hidden></span>
       <nav class="mt-menu" aria-label="Main menu" hidden></nav>

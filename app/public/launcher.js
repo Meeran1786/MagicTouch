@@ -486,7 +486,7 @@ function startWall() {
       if (!e.newValue && !calibrating && currentApp !== "menu") startCalibration();
     }
   });
-  // Activities with a "back to hub" link (href="/") would load a launcher inside the frame: show the menu instead.
+  // Activities with a "back to hub" link (href="/") would load the school home or a launcher inside the frame: show the menu instead.
   frame.addEventListener("load", () => {
     let p = "";
     try {
@@ -494,7 +494,7 @@ function startWall() {
     } catch (e) {
       return;
     }
-    if ((p === "/" || p === "/index.html") && !locked) home.click();
+    if ((p === "/" || p === "/index.html" || p === "/wall/" || p === "/wall/index.html") && !locked) home.click();
   });
 
   // ── settings ──
