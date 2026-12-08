@@ -143,7 +143,7 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
   });
 }
 
-function main() {
+async function main() {
   const dir = path.resolve(process.env.MT_CLOUD_DIR || path.join(HERE, "..", "cloud-data"));
   const cloud = createCloud({ dir, domain: process.env.MT_CLOUD_DOMAIN || "" });
   const [cmd, arg, arg2] = process.argv.slice(2);
@@ -178,13 +178,43 @@ function main() {
       }
     };
     if (process.env.MT_OWNER_PASSWORD) return finish(process.env.MT_OWNER_PASSWORD);
-    process.stdout.write("Owner password (10 or more characters): ");
-    let pw = "";
-    process.stdin.setEncoding("utf8");
-    process.stdin.on("data", (c) => (pw += c));
-    process.stdin.on("end", () => finish(pw.split(/\r?\n/)[0]));
-    if (process.stdin.isTTY) process.stdin.once("data", () => process.stdin.pause());
-    return;
+    // typed at a terminal: asked twice, nothing shown on screen; piped in: the first line
+    const ask = async (q) => {
+      if (!process.stdin.isTTY) {
+        let all = "";
+        for await (const c of process.stdin) all += c;
+        return all.split(/\r?\n/)[0];
+      }
+      process.stdout.write(q);
+      process.stdin.setRawMode(true);
+      process.stdin.setEncoding("utf8");
+      process.stdin.resume();
+      let pw = "";
+      return new Promise((resolve) => {
+        const on = (c) => {
+          for (const ch of c) {
+            if (ch === "\r" || ch === "\n") {
+              process.stdin.off("data", on);
+              process.stdin.setRawMode(false);
+              process.stdin.pause();
+              process.stdout.write("\n");
+              return resolve(pw);
+            }
+            if (ch === "\u0003") process.exit(130);
+            if (ch === "\u007f" || ch === "\b") pw = pw.slice(0, -1);
+            else pw += ch;
+          }
+        };
+        process.stdin.on("data", on);
+      });
+    };
+    const pw = await ask("Owner password (10 or more characters, not shown): ");
+    if (process.stdin.isTTY && (await ask("Type it again: ")) !== pw) {
+      console.error("The two passwords are not the same. Nothing was saved.");
+      process.exitCode = 1;
+      return;
+    }
+    return finish(pw);
   }
   if (cmd === "schools") {
     for (const s of cloud.schools())
