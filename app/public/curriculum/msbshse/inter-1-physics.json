@@ -1,0 +1,1987 @@
+{
+  "board": "msbshse",
+  "level": "inter-1",
+  "subject": "physics",
+  "subjectName": "Physics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. Chapter names follow the Maharashtra State Board (MSBSHSE) Std XI Physics textbook for 2026-27. Chapters that match the CBSE Class 11 or 12 syllabus share those period plans; the rest are written for Maharashtra. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "units-and-measurements",
+      "title": "Units and Measurements",
+      "book": "Physics",
+      "topics": [
+        {
+          "id": "si-units-and-dimensions",
+          "title": "SI units, errors and dimensions",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State the seven SI base units and form derived units.",
+              "Use significant figures correctly in measured and calculated values.",
+              "Estimate absolute, relative and percentage errors, and combine errors.",
+              "Check equations and derive relations using dimensional analysis."
+            ],
+            "prerequisites": ["Basic units of length, mass and time.", "Powers of ten and scientific notation."],
+            "keywords": [
+              {
+                "term": "SI base unit",
+                "meaning": "One of seven agreed units (m, kg, s, A, K, mol, cd) from which all others are made."
+              },
+              {
+                "term": "Significant figures",
+                "meaning": "The reliable digits of a measurement plus the first uncertain digit."
+              },
+              {
+                "term": "Relative error",
+                "meaning": "Mean absolute error divided by the mean value."
+              },
+              {
+                "term": "Dimensions",
+                "meaning": "The powers of base quantities (M, L, T…) in a physical quantity."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Whose hand span?",
+                "steps": [
+                  "Three students measure the bench in hand spans and get different answers. Ask why the world needs agreed units."
+                ],
+                "ask": ["What makes a unit a good standard?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Measure and repeat",
+                "steps": [
+                  "Groups measure a pencil's length five times with a scale and the thickness of a coin stack with a vernier, if available. Find the mean, absolute errors and percentage error.",
+                  "Open the units activity on the wall to compare prefixes and orders of magnitude."
+                ],
+                "ask": ["Why is the mean better than one reading?"],
+                "materials": ["Scale, coins, vernier calipers"],
+                "activity": {
+                  "id": "p11-science-units"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Units, errors, dimensions",
+                "steps": [
+                  "Seven base units; derived units like N = kg m s⁻²; prefixes milli to giga.",
+                  "Significant figures: zeros between digits count, leading zeros do not; in multiplication keep the fewest significant figures, in addition the fewest decimal places.",
+                  "Errors: in a sum or difference, absolute errors add; in a product or quotient, relative errors add; for Aⁿ the relative error is multiplied by n.",
+                  "Dimensions: [F] = [M L T⁻²]. A correct equation must be dimensionally consistent, but consistency does not prove it is right and cannot give pure-number constants."
+                ],
+                "ask": ["Can a dimensionally correct equation still be wrong?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Derive the pendulum",
+                "steps": [
+                  "Assume the period T depends on length l, mass m and g. Use dimensions to show T ∝ √(l/g) and that mass does not appear."
+                ],
+                "ask": ["What does dimensional analysis not tell us here?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the dimensions of pressure and say how many significant figures 0.05020 has."
+                ]
+              }
+            ],
+            "recap": "Physics rests on agreed SI units: seven base units and the derived units built from them. Every measurement has error; we report it with significant figures and combine absolute or relative errors by simple rules. Dimensional analysis checks equations and can suggest relations, but cannot find pure-number constants.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of luminous intensity is the",
+                  "options": ["lumen", "candela", "lux", "watt"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The number of significant figures in 0.05020 is",
+                  "options": ["5", "4", "3", "2"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The dimensions of work are",
+                  "options": ["[M L T⁻²]", "[M L² T⁻²]", "[M L² T⁻³]", "[M L⁻¹ T⁻²]"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If length is measured with 1% error, the percentage error in area of a square is",
+                  "options": ["1%", "2%", "0.5%", "4%"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Using dimensions, the period of a pendulum T is proportional to",
+                  "options": ["√(g/l)", "√(l/g)", "l/g", "√(m l/g)"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Name the seven SI base quantities.",
+                  "answer": "Length, mass, time, electric current, temperature, amount of substance and luminous intensity."
+                },
+                {
+                  "q": "State one limitation of dimensional analysis.",
+                  "answer": "It cannot find dimensionless constants such as 2π, and cannot handle relations with sums of different kinds or trig/exponential functions."
+                },
+                {
+                  "q": "Round 2.746 to three significant figures.",
+                  "answer": "2.75"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mathematical-methods",
+      "title": "Mathematical Methods",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Mathematical Methods",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Distinguish scalars and vectors.",
+              "Add and resolve vectors.",
+              "Find scalar (dot) and vector (cross) products.",
+              "Use simple derivatives and integrals in physics."
+            ],
+            "prerequisites": ["Algebra, trigonometry and graphs."],
+            "keywords": [
+              {
+                "term": "Vector",
+                "meaning": "A quantity with magnitude and direction, like displacement or force."
+              },
+              {
+                "term": "Resolution",
+                "meaning": "Splitting a vector into components along chosen axes."
+              },
+              {
+                "term": "Dot product",
+                "meaning": "A.B = AB cos theta, a scalar."
+              },
+              {
+                "term": "Cross product",
+                "meaning": "A x B = AB sin theta n, a vector perpendicular to both."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Two ropes",
+                "steps": ["Two students pull a box with ropes at an angle."],
+                "ask": ["Is the result simply the sum of their pulls?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Vector walk",
+                "steps": [
+                  "Pairs walk 4 m east then 3 m north in the playground and measure the straight-line distance back to the start.",
+                  "They draw it to scale and find the resultant by the triangle law."
+                ],
+                "ask": ["Why is the resultant 5 m and not 7 m?"],
+                "materials": ["Measuring tape", "Chalk", "Graph paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Scalars have only magnitude (mass, time, energy); vectors have magnitude and direction (displacement, velocity, force). Unit vectors i, j, k point along x, y, z.",
+                  "Addition: triangle or parallelogram law. Magnitude of resultant R = root of (A squared + B squared + 2AB cos theta).",
+                  "Resolution: A = Ax i + Ay j with Ax = A cos theta and Ay = A sin theta.",
+                  "Dot product A.B = AB cos theta = AxBx + AyBy + AzBz (work = F.s). Cross product magnitude AB sin theta, direction by the right-hand rule (torque = r x F).",
+                  "Calculus: derivative dy/dx is the rate of change (velocity = ds/dt, d(x to the n)/dx = n x to the n-1). Integration is the reverse; the area under a v-t graph gives displacement."
+                ],
+                "ask": ["Why is work a scalar but torque a vector?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Practice set",
+                "steps": ["Groups find A.B and the magnitude of A x B for A = 3i + 4j and B = 4i - 3j."],
+                "ask": ["What does A.B = 0 tell you?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the resultant of two perpendicular forces of 6 N and 8 N."
+                ]
+              }
+            ],
+            "recap": "Vectors add by the triangle or parallelogram law and are resolved into components. The dot product gives scalars like work; the cross product gives vectors like torque. Derivatives give rates and integrals give areas.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which is a vector?",
+                  "options": ["Velocity", "Mass", "Time", "Energy"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Work is the",
+                  "options": [
+                    "cross product of F and s",
+                    "dot product of F and s",
+                    "sum of F and s",
+                    "ratio of F and s"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The resultant of 3 N and 4 N at right angles is",
+                  "options": ["7 N", "1 N", "5 N", "12 N"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "If A.B = 0 for non-zero vectors, the angle between them is",
+                  "options": ["0 degrees", "180 degrees", "45 degrees", "90 degrees"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "d(t cubed)/dt is",
+                  "options": ["3 t squared", "t squared", "3t", "t to the 4 / 4"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Distinguish scalar and vector.",
+                  "answer": "A scalar has only magnitude; a vector has magnitude and direction."
+                },
+                {
+                  "q": "Write the components of a vector A at angle theta to the x-axis.",
+                  "answer": "Ax = A cos theta, Ay = A sin theta."
+                },
+                {
+                  "q": "What does the area under a velocity-time graph give?",
+                  "answer": "Displacement."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Physics"
+    },
+    {
+      "id": "motion-in-a-plane",
+      "title": "Motion in a Plane",
+      "book": "Physics",
+      "topics": [
+        {
+          "id": "vectors-and-projectiles",
+          "title": "Vectors, projectiles and circular motion",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Add and resolve vectors graphically and by components.",
+              "Analyse projectile motion as two independent motions.",
+              "Find time of flight, maximum height and range of a projectile.",
+              "Explain uniform circular motion and centripetal acceleration."
+            ],
+            "prerequisites": ["Motion in a straight line.", "Basic trigonometry: sin, cos, tan."],
+            "keywords": [
+              {
+                "term": "Vector",
+                "meaning": "A quantity with magnitude and direction that adds by the triangle law."
+              },
+              {
+                "term": "Resolution",
+                "meaning": "Splitting a vector into perpendicular components, like A cos θ and A sin θ."
+              },
+              {
+                "term": "Projectile",
+                "meaning": "A body thrown into the air that moves only under gravity."
+              },
+              {
+                "term": "Centripetal acceleration",
+                "meaning": "v²/r directed towards the centre of the circular path."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Drop and throw",
+                "steps": [
+                  "Hold two coins at the edge of a table: flick one off sideways while the other drops straight. Listen: they land together."
+                ],
+                "ask": ["Why do they land at the same time?"],
+                "materials": ["Two coins, ruler"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Projectile lab",
+                "steps": [
+                  "Open the motion in a plane activity on the wall. Change launch angle and speed and note range and height.",
+                  "Groups find the angle that gives the greatest range and pairs of angles that give equal range."
+                ],
+                "ask": ["Which pairs give the same range?"],
+                "activity": {
+                  "id": "p11-science-motion-plane"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Components and formulas",
+                "steps": [
+                  "Vectors add head to tail; components A_x = A cos θ, A_y = A sin θ; |A| = √(A_x² + A_y²).",
+                  "Projectile: horizontal velocity u cos θ is constant; vertical motion has acceleration g.",
+                  "T = 2u sin θ / g, H = u² sin²θ / 2g, R = u² sin 2θ / g; R is greatest at 45°, and θ and 90° − θ give the same range.",
+                  "Uniform circular motion: speed constant but velocity changes direction; a_c = v²/r = ω²r towards the centre."
+                ],
+                "ask": ["Is uniform circular motion accelerated motion?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "River crossing",
+                "steps": [
+                  "A swimmer swims at 4 m s⁻¹ across a river flowing at 3 m s⁻¹. Find the resultant speed and the direction using vectors."
+                ],
+                "ask": ["How should she head to land straight across?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for range and say which angle gives the greatest range."
+                ]
+              }
+            ],
+            "recap": "Vectors add by the triangle law and can be split into components. A projectile moves with constant horizontal velocity and constant downward acceleration g, giving T = 2u sin θ/g, H = u² sin²θ/2g and R = u² sin 2θ/g. In uniform circular motion speed is constant but velocity turns, so there is a centripetal acceleration v²/r.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which of these is a vector?",
+                  "options": ["Mass", "Speed", "Displacement", "Time"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "The horizontal velocity of a projectile (no air resistance)",
+                  "options": ["increases", "stays constant", "decreases", "becomes zero at the top"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "For the same launch speed, the range is greatest at",
+                  "options": ["30°", "45°", "60°", "90°"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The resultant of 3 N and 4 N at right angles is",
+                  "options": ["7 N", "5 N", "1 N", "12 N"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A stone on a 0.5 m string moves at 2 m s⁻¹ in a circle. Its centripetal acceleration is",
+                  "options": ["4 m s⁻²", "8 m s⁻²", "1 m s⁻²", "2 m s⁻²"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Which two launch angles give the same range?",
+                  "answer": "Complementary angles, θ and 90° − θ, for example 30° and 60°."
+                },
+                {
+                  "q": "Why is uniform circular motion accelerated?",
+                  "answer": "The direction of velocity keeps changing, so velocity changes."
+                },
+                {
+                  "q": "Resolve 10 N at 30° to the horizontal.",
+                  "answer": "Horizontal 10 cos 30° ≈ 8.66 N, vertical 10 sin 30° = 5 N."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "laws-of-motion",
+      "title": "Laws of Motion",
+      "book": "Physics",
+      "topics": [
+        {
+          "id": "newtons-laws-and-friction",
+          "title": "Newton's laws, momentum and friction",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State Newton's three laws and the idea of inertia.",
+              "Use F = dp/dt and impulse to explain everyday events.",
+              "Apply conservation of momentum to recoil and collisions.",
+              "Draw free-body diagrams and solve problems with friction and circular motion."
+            ],
+            "prerequisites": ["Force, mass and acceleration from Class 9.", "Vectors and components."],
+            "keywords": [
+              {
+                "term": "Inertia",
+                "meaning": "The tendency of a body to keep its state of rest or uniform motion."
+              },
+              {
+                "term": "Momentum",
+                "meaning": "p = mv, a vector."
+              },
+              {
+                "term": "Impulse",
+                "meaning": "Force × time = change in momentum."
+              },
+              {
+                "term": "Limiting friction",
+                "meaning": "The greatest static friction, μ_s N, just before sliding starts."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Coin on card",
+                "steps": [
+                  "Place a card on a glass and a coin on the card; flick the card away. The coin drops into the glass."
+                ],
+                "ask": ["Why did the coin not fly off with the card?"],
+                "materials": ["Glass, card, coin"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Forces lab",
+                "steps": [
+                  "Open the laws of motion activity on the wall. Change mass, force and friction and watch acceleration.",
+                  "Groups draw free-body diagrams for: a book on a table, a box pulled by a rope at an angle, a lift going up."
+                ],
+                "ask": ["Which forces act on the box?"],
+                "activity": {
+                  "id": "p11-science-laws-motion"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Three laws",
+                "steps": [
+                  "First law: no net force, no change in velocity. Second law: F = dp/dt = ma for constant mass. Third law: forces come in equal and opposite pairs on different bodies.",
+                  "Impulse: a cricketer moves hands back to increase time and reduce force.",
+                  "Momentum is conserved when no external force acts: gun recoil m₁v₁ = −m₂v₂.",
+                  "Friction: static up to μ_s N, kinetic μ_k N; on a banked road friction and the normal force give the centripetal force."
+                ],
+                "ask": ["Why don't action and reaction cancel?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Lift problem",
+                "steps": [
+                  "A 50 kg student stands on a scale in a lift accelerating up at 2 m s⁻². Find the reading (g = 10 m s⁻²). Then find it when the lift falls freely."
+                ],
+                "ask": ["Why do we feel weightless in free fall?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Draw a free-body diagram of a box being pushed along a rough floor."
+                ]
+              }
+            ],
+            "recap": "Newton's first law describes inertia, the second law F = dp/dt links force to change of momentum, and the third law gives equal and opposite pairs acting on different bodies. With no external force, momentum is conserved. Friction opposes relative motion, up to μ_s N before sliding and μ_k N during it, and free-body diagrams help solve every problem.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The tendency of a body to resist change in motion is",
+                  "options": ["momentum", "inertia", "impulse", "friction"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The SI unit of impulse is the same as that of",
+                  "options": ["force", "momentum", "energy", "power"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A 2 kg body accelerates at 3 m s⁻². The net force is",
+                  "options": ["5 N", "6 N", "1.5 N", "9 N"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A gun recoils when fired because of",
+                  "options": ["the first law", "conservation of momentum", "friction", "gravity"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 50 kg person in a lift accelerating up at 2 m s⁻² (g = 10) has apparent weight",
+                  "options": ["400 N", "600 N", "500 N", "100 N"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Newton's third law.",
+                  "answer": "To every action there is an equal and opposite reaction, acting on a different body."
+                },
+                {
+                  "q": "Why does a fielder pull hands back when catching?",
+                  "answer": "It increases the time of stopping, so the force for the same change in momentum is smaller."
+                },
+                {
+                  "q": "What is the angle of friction?",
+                  "answer": "The angle whose tangent equals μ_s, the angle between the resultant reaction and the normal at limiting friction."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gravitation",
+      "title": "Gravitation",
+      "book": "Physics",
+      "topics": [
+        {
+          "id": "universal-gravitation-and-orbits",
+          "title": "Gravitation and satellites",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State Newton's law of gravitation and Kepler's laws.",
+              "Explain how g varies with height and depth.",
+              "Calculate gravitational potential energy and escape speed.",
+              "Find orbital speed and period of satellites."
+            ],
+            "prerequisites": ["Circular motion and centripetal force.", "Laws of motion."],
+            "keywords": [
+              {
+                "term": "Gravitational constant G",
+                "meaning": "6.67 × 10⁻¹¹ N m² kg⁻², the same everywhere."
+              },
+              {
+                "term": "Escape speed",
+                "meaning": "Least speed to leave the Earth's pull: √(2gR) ≈ 11.2 km s⁻¹."
+              },
+              {
+                "term": "Orbital speed",
+                "meaning": "√(GM/r) for a satellite in a circular orbit."
+              },
+              {
+                "term": "Geostationary orbit",
+                "meaning": "An orbit with a 24-hour period above the equator, so the satellite seems fixed."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Why doesn't the Moon fall?",
+                "steps": ["Ask the class: the Moon is pulled by Earth, so why doesn't it fall? Take ideas."],
+                "ask": ["Is the Moon actually falling?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Orbit lab",
+                "steps": [
+                  "Open the gravitation activity on the wall. Change launch speed and height to get a fall, an orbit and escape.",
+                  "Groups note orbital period at two heights."
+                ],
+                "ask": ["Does a higher satellite go round faster or slower?"],
+                "activity": {
+                  "id": "p11-science-gravitation"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Laws and orbits",
+                "steps": [
+                  "F = Gm₁m₂/r². Kepler: elliptical orbits, equal areas in equal times, T² ∝ r³.",
+                  "g = GM/R²; above the surface g falls as (R/(R+h))², below as (1 − d/R).",
+                  "U = −GMm/r; escape speed v_e = √(2GM/R) ≈ 11.2 km s⁻¹ for Earth.",
+                  "Orbital speed v₀ = √(GM/r), about 7.9 km s⁻¹ near the surface; astronauts feel weightless because they and the craft fall together."
+                ],
+                "ask": ["Why is potential energy negative?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Kepler check",
+                "steps": ["Mars is about 1.52 times as far from the Sun as Earth. Use T² ∝ r³ to estimate its year."],
+                "ask": ["Answer in Earth years?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for escape speed and its value for the Earth."
+                ]
+              }
+            ],
+            "recap": "Every two masses attract with F = Gm₁m₂/r². Planets obey Kepler's three laws. The value of g falls with height and depth. Gravitational potential energy is −GMm/r, and a body needs about 11.2 km s⁻¹ to escape the Earth. Satellites orbit at √(GM/r), and geostationary ones have a 24-hour period.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The value of G is",
+                  "options": ["9.8 m s⁻²", "6.67 × 10⁻¹¹ N m² kg⁻²", "3 × 10⁸ m s⁻¹", "1.6 × 10⁻¹⁹ C"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The escape speed from Earth is about",
+                  "options": ["7.9 km s⁻¹", "11.2 km s⁻¹", "3 km s⁻¹", "30 km s⁻¹"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If the distance between two masses doubles, the force becomes",
+                  "options": ["half", "one-fourth", "double", "four times"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Kepler's third law says T² is proportional to",
+                  "options": ["r", "r²", "r³", "1/r"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "Mars is 1.52 times Earth's distance from the Sun. Its year is about",
+                  "options": ["1.52 years", "1.9 years", "2.3 years", "3.5 years"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why do astronauts in orbit feel weightless?",
+                  "answer": "They and the spacecraft are both in free fall with the same acceleration, so no normal force acts."
+                },
+                {
+                  "q": "How does g change with depth?",
+                  "answer": "It decreases as g(1 − d/R) and becomes zero at the centre."
+                },
+                {
+                  "q": "What is a geostationary satellite?",
+                  "answer": "A satellite above the equator with a 24-hour period, moving with the Earth's rotation."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical-properties-of-solids",
+      "title": "Mechanical Properties of Solids",
+      "book": "Physics",
+      "topics": [
+        {
+          "id": "stress-strain-elasticity",
+          "title": "Stress, strain and elastic moduli",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define stress and strain and their types.",
+              "State Hooke's law and read the stress-strain curve.",
+              "Use Young's, bulk and shear moduli in calculations.",
+              "Relate elastic behaviour to engineering design."
+            ],
+            "prerequisites": ["Force and pressure.", "Area and volume."],
+            "keywords": [
+              {
+                "term": "Stress",
+                "meaning": "Restoring force per unit area, in pascal."
+              },
+              {
+                "term": "Strain",
+                "meaning": "Fractional change in size or shape, with no unit."
+              },
+              {
+                "term": "Young's modulus",
+                "meaning": "Y = tensile stress / tensile strain."
+              },
+              {
+                "term": "Elastic limit",
+                "meaning": "Largest stress after which the body still returns to its shape."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Rubber or steel?",
+                "steps": ["Ask: which is more elastic, rubber or steel? Most say rubber. Keep the answers for later."],
+                "ask": ["What does elastic really mean?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Stretch test",
+                "steps": [
+                  "Hang increasing masses from a spring or rubber band and record extension. Plot load against extension.",
+                  "Open the mechanical properties of solids activity on the wall to see the stress-strain curve."
+                ],
+                "ask": ["Where does the graph stop being straight?"],
+                "materials": ["Spring, slotted masses, scale"],
+                "activity": {
+                  "id": "p11-science-solids"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Moduli",
+                "steps": [
+                  "Stress = F/A; longitudinal strain = ΔL/L; volume strain = ΔV/V; shear strain = angle θ.",
+                  "Hooke's law: stress ∝ strain up to the proportional limit. Curve: elastic limit, yield point, ultimate stress, fracture.",
+                  "Y = FL/(AΔL); bulk modulus B = −p/(ΔV/V); shear modulus G = shear stress / θ.",
+                  "Steel has a larger Y than rubber, so steel is more elastic. Bridges and cranes use these values; beams are I-shaped to resist bending."
+                ],
+                "ask": ["Now, rubber or steel?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Wire problem",
+                "steps": ["A 2 m steel wire of area 1 mm² carries 100 N. Find the extension (Y = 2 × 10¹¹ Pa)."],
+                "ask": ["How would doubling the area change it?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Define Young's modulus and give its SI unit."
+                ]
+              }
+            ],
+            "recap": "Stress is restoring force per unit area and strain is the fractional change in size or shape. Up to the proportional limit, stress is proportional to strain (Hooke's law). Young's, bulk and shear moduli measure stiffness; steel's large modulus makes it more elastic than rubber. Engineers use these values to design safe structures.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of stress is",
+                  "options": ["newton", "pascal", "joule", "no unit"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Strain has",
+                  "options": ["unit N", "unit m", "no unit", "unit Pa"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Which is more elastic?",
+                  "options": ["Rubber", "Steel", "Clay", "Putty"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The modulus related to change in volume is the",
+                  "options": ["Young's modulus", "bulk modulus", "shear modulus", "Poisson ratio"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 2 m wire of area 1 mm² under 100 N with Y = 2 × 10¹¹ Pa extends by",
+                  "options": ["1 mm", "0.1 mm", "1 cm", "0.01 mm"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Hooke's law.",
+                  "answer": "Within the elastic limit, stress is proportional to strain."
+                },
+                {
+                  "q": "What is the yield point?",
+                  "answer": "The stress beyond which the material deforms plastically and does not regain its shape."
+                },
+                {
+                  "q": "Why are beams I-shaped?",
+                  "answer": "Most material is placed away from the middle, giving high resistance to bending for less weight."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "thermal-properties-of-matter",
+      "title": "Thermal Properties of Matter",
+      "book": "Physics",
+      "topics": [
+        {
+          "id": "expansion-heat-and-transfer",
+          "title": "Expansion, calorimetry and heat transfer",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain linear, area and volume expansion and anomalous expansion of water.",
+              "Use specific heat, latent heat and the principle of calorimetry.",
+              "Describe conduction, convection and radiation.",
+              "Apply Newton's law of cooling and the black-body ideas of Stefan and Wien."
+            ],
+            "prerequisites": ["Temperature scales.", "Heat as energy."],
+            "keywords": [
+              {
+                "term": "Coefficient of linear expansion",
+                "meaning": "α = ΔL / (L ΔT)."
+              },
+              {
+                "term": "Specific heat capacity",
+                "meaning": "Heat to raise 1 kg of a substance by 1 K."
+              },
+              {
+                "term": "Latent heat",
+                "meaning": "Heat per kg to change state at constant temperature."
+              },
+              {
+                "term": "Newton's law of cooling",
+                "meaning": "Rate of cooling is proportional to the temperature difference with the surroundings."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Why gaps?",
+                "steps": ["Show a photo or sketch of gaps in railway tracks and bridges."],
+                "ask": ["What would happen in summer without gaps?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Heat lab",
+                "steps": [
+                  "Open the thermal properties activity on the wall. Heat ice to steam and watch the flat parts of the graph.",
+                  "Groups record the temperature of hot water every minute as it cools and plot the curve."
+                ],
+                "ask": ["Why does temperature stop rising while ice melts?"],
+                "materials": ["Hot water, thermometer, clock"],
+                "activity": {
+                  "id": "p11-science-thermal"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Heat ideas",
+                "steps": [
+                  "ΔL = αLΔT; β ≈ 2α, γ ≈ 3α. Water is densest at 4 °C, so lakes freeze from the top.",
+                  "Q = mcΔT; Q = mL during change of state; in a mixture heat lost = heat gained.",
+                  "Conduction: rate = KAΔT/L; convection: sea breeze, land breeze; radiation needs no medium.",
+                  "Stefan: E = σT⁴; Wien: λ_max T = constant; Newton's law of cooling for small differences."
+                ],
+                "ask": ["Why do fish survive in frozen lakes?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Mixing problem",
+                "steps": ["Mix 200 g of water at 80 °C with 300 g at 20 °C. Find the final temperature."],
+                "ask": ["Which assumption did we make?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Explain why railway tracks have small gaps."
+                ]
+              }
+            ],
+            "recap": "Solids, liquids and gases expand on heating; water is unusual, densest at 4 °C. Heat raises temperature by Q = mcΔT or changes state by Q = mL, and in a mixture heat lost equals heat gained. Heat moves by conduction, convection and radiation. Hot bodies cool at a rate proportional to the temperature difference.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Water has its greatest density at",
+                  "options": ["0 °C", "4 °C", "100 °C", "−4 °C"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Heat from the Sun reaches the Earth by",
+                  "options": ["conduction", "convection", "radiation", "all three"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Temperature stays constant while ice melts because the heat goes into",
+                  "options": ["raising kinetic energy", "latent heat to change state", "expansion", "radiation"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Sea breeze blows during the day because",
+                  "options": [
+                    "sea heats faster",
+                    "land heats faster",
+                    "sea is colder at night",
+                    "wind comes from mountains"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "200 g water at 80 °C mixed with 300 g at 20 °C reaches",
+                  "options": ["50 °C", "44 °C", "40 °C", "60 °C"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the principle of calorimetry.",
+                  "answer": "In an isolated system, heat lost by hot bodies equals heat gained by cold bodies."
+                },
+                {
+                  "q": "State Wien's displacement law.",
+                  "answer": "The wavelength of maximum emission is inversely proportional to absolute temperature: λ_max T = constant."
+                },
+                {
+                  "q": "Why do lakes freeze from the top?",
+                  "answer": "Water at 4 °C is densest and sinks; colder water stays on top and freezes, insulating the water below."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "title": "Sound",
+      "book": "Physics",
+      "topics": [
+        {
+          "id": "progressive-and-standing-waves",
+          "title": "Progressive waves, standing waves and beats",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Distinguish transverse and longitudinal waves.",
+              "Use the wave equation y = a sin(kx − ωt) and v = fλ.",
+              "Find the speed of waves on strings and of sound in gases.",
+              "Explain standing waves in strings and pipes, and beats."
+            ],
+            "prerequisites": ["Oscillations.", "Sound from Class 9."],
+            "keywords": [
+              {
+                "term": "Wavelength",
+                "meaning": "Distance between two nearest points in the same phase."
+              },
+              {
+                "term": "Wave speed",
+                "meaning": "v = fλ; on a string v = √(T/μ)."
+              },
+              {
+                "term": "Standing wave",
+                "meaning": "A pattern of nodes and antinodes from two equal waves moving opposite ways."
+              },
+              {
+                "term": "Beats",
+                "meaning": "Regular rise and fall of loudness when two close frequencies sound together."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Slinky waves",
+                "steps": ["Stretch a slinky or long rope: send a sideways pulse, then a push-pull pulse."],
+                "ask": ["How are the two pulses different?"],
+                "materials": ["Slinky or rope"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Wave lab",
+                "steps": [
+                  "Open the waves activity on the wall. Change tension and frequency on a string and find the harmonics.",
+                  "Groups pluck a stretched rubber band at different tensions and listen."
+                ],
+                "ask": ["What happens to pitch when tension rises?"],
+                "materials": ["Rubber bands"],
+                "activity": {
+                  "id": "p11-science-waves"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Wave equations",
+                "steps": [
+                  "Transverse (string) and longitudinal (sound). y = a sin(kx − ωt), k = 2π/λ, ω = 2πf, v = ω/k = fλ.",
+                  "String: v = √(T/μ). Sound: v = √(γp/ρ) (Laplace correction to Newton's √(p/ρ)); speed rises with temperature, not with pressure.",
+                  "Standing waves: string fixed at both ends f_n = nv/2L; closed pipe odd harmonics only f = (2n−1)v/4L; open pipe all harmonics.",
+                  "Beats: beat frequency = |f₁ − f₂|; used to tune instruments."
+                ],
+                "ask": ["Why does a closed pipe give only odd harmonics?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Tuning",
+                "steps": [
+                  "A tuning fork of 256 Hz and a string give 4 beats per second. When the string is tightened slightly the beats drop. What was the string's frequency?"
+                ],
+                "ask": ["How did tightening help?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the fundamental frequency of a string fixed at both ends."
+                ]
+              }
+            ],
+            "recap": "Waves carry energy without carrying matter: transverse on strings, longitudinal in sound. A wave is described by y = a sin(kx − ωt) with v = fλ. Wave speed on a string is √(T/μ) and sound speed in a gas is √(γp/ρ). Reflected waves form standing waves with nodes and antinodes, and two close frequencies give beats.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Sound in air is a",
+                  "options": ["transverse wave", "longitudinal wave", "electromagnetic wave", "standing wave only"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The relation between speed, frequency and wavelength is",
+                  "options": ["v = f/λ", "v = fλ", "v = λ/f", "v = f + λ"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If tension in a string is made 4 times, wave speed becomes",
+                  "options": ["4 times", "2 times", "half", "16 times"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A pipe closed at one end produces",
+                  "options": ["all harmonics", "only odd harmonics", "only even harmonics", "no harmonics"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A 256 Hz fork and a string give 4 beats/s; tightening the string lowers the beats. The string was at",
+                  "options": ["260 Hz", "252 Hz", "256 Hz", "264 Hz"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the Laplace correction?",
+                  "answer": "Sound compressions are adiabatic, not isothermal, so speed is √(γp/ρ) instead of Newton's √(p/ρ)."
+                },
+                {
+                  "q": "Define node and antinode.",
+                  "answer": "A node is a point of zero amplitude; an antinode is a point of greatest amplitude in a standing wave."
+                },
+                {
+                  "q": "What are beats used for?",
+                  "answer": "To tune musical instruments and compare frequencies."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "optics",
+      "title": "Optics",
+      "book": "Physics",
+      "topics": [
+        {
+          "id": "reflection-refraction-instruments",
+          "title": "Mirrors, lenses, prisms and optical instruments",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use the mirror and lens formulas and magnification.",
+              "Explain refraction, total internal reflection and optical fibres.",
+              "Find lens power and combinations; explain dispersion by a prism.",
+              "Explain the microscope and telescope."
+            ],
+            "prerequisites": ["Light from Class 10.", "Sign convention."],
+            "keywords": [
+              {
+                "term": "Critical angle",
+                "meaning": "Angle of incidence in a denser medium for which the refracted angle is 90°."
+              },
+              {
+                "term": "Lensmaker's formula",
+                "meaning": "1/f = (n − 1)(1/R₁ − 1/R₂)."
+              },
+              {
+                "term": "Power of a lens",
+                "meaning": "P = 1/f in metres, measured in dioptres."
+              },
+              {
+                "term": "Angle of minimum deviation",
+                "meaning": "Least deviation of light by a prism, used to find n."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Sparkling diamond",
+                "steps": ["Ask why a diamond sparkles more than glass of the same shape."],
+                "ask": ["What happens to light inside it?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Optics lab",
+                "steps": [
+                  "Open the ray optics activity on the wall. Move objects before lenses and mirrors and trace rays; bend light through a prism.",
+                  "Groups find the focal length of a convex lens using a distant window."
+                ],
+                "ask": ["How did you find f quickly?"],
+                "materials": ["Convex lens, screen"],
+                "activity": {
+                  "id": "p12-science-ray-optics"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Mirror 1/v + 1/u = 1/f, f = R/2; lens 1/v − 1/u = 1/f; m = h′/h.",
+                  "Snell's law; apparent depth; total internal reflection (sin C = 1/n): diamonds, mirages, optical fibres.",
+                  "Lensmaker's formula; P = 1/f; lenses in contact P = P₁ + P₂. Prism: n = sin((A + D_m)/2)/sin(A/2); dispersion; scattering (blue sky, red sunset).",
+                  "Simple and compound microscope (m ≈ (L/f_o)(D/f_e)); astronomical telescope (m = f_o/f_e), reflecting telescope advantages."
+                ],
+                "ask": ["Why are big telescopes reflecting, not refracting?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Lens combo",
+                "steps": ["Lenses of +10 D and −5 D are in contact. Find the power and focal length."],
+                "ask": ["Is the combination converging?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the lens formula and the formula for power."
+                ]
+              }
+            ],
+            "wall": {
+              "model3d": {
+                "id": "p12-science-ray-optics",
+                "step": "A convex lens"
+              }
+            },
+            "recap": "Mirrors and lenses form images given by 1/v + 1/u = 1/f and 1/v − 1/u = 1/f. Refraction follows Snell's law, and light trapped by total internal reflection makes diamonds sparkle and fibres carry signals. Lens power adds for lenses in contact, prisms disperse light, and microscopes and telescopes combine lenses to magnify.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The unit of lens power is the",
+                  "options": ["metre", "dioptre", "watt", "lux"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Optical fibres work by",
+                  "options": ["dispersion", "total internal reflection", "scattering", "diffraction"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A concave mirror with R = 30 cm has focal length",
+                  "options": ["30 cm", "15 cm", "60 cm", "10 cm"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The sky looks blue because of",
+                  "options": ["reflection", "scattering", "refraction", "dispersion only"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Lenses of +10 D and −5 D in contact have focal length",
+                  "options": ["+20 cm", "−20 cm", "+10 cm", "+5 cm"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the condition for total internal reflection.",
+                  "answer": "Light goes from denser to rarer medium and the angle of incidence exceeds the critical angle."
+                },
+                {
+                  "q": "Write the magnification of an astronomical telescope in normal adjustment.",
+                  "answer": "m = f_o/f_e."
+                },
+                {
+                  "q": "Why does the Sun look red at sunrise?",
+                  "answer": "Light travels a long path through air, so blue is scattered away and red reaches us."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "electrostatics",
+      "title": "Electrostatics",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Electrostatics",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe properties of electric charge.",
+              "Apply Coulomb's law.",
+              "Define electric field and draw field lines.",
+              "Describe an electric dipole."
+            ],
+            "prerequisites": ["Static electricity; forces."],
+            "keywords": [
+              {
+                "term": "Electric charge",
+                "meaning": "A property of matter causing electric force; SI unit coulomb."
+              },
+              {
+                "term": "Quantisation of charge",
+                "meaning": "Every charge is a whole-number multiple of e = 1.6 x 10 to the -19 C."
+              },
+              {
+                "term": "Electric field",
+                "meaning": "Force per unit positive test charge, E = F/q."
+              },
+              {
+                "term": "Electric dipole",
+                "meaning": "Two equal and opposite charges separated by a small distance."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Charged comb",
+                "steps": ["Run a comb through dry hair and bring it near a thin stream of tap water."],
+                "ask": ["Why does the water bend?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Field mapping",
+                "steps": [
+                  "Groups draw field lines for a single positive charge, a single negative charge, two like charges and a dipole.",
+                  "They compare with a simulation picture."
+                ],
+                "ask": ["Why can field lines never cross?"],
+                "materials": ["Worksheet", "Coloured pens"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Charges are positive or negative; like charges repel, unlike attract. Charge is conserved, additive and quantised: q = ne.",
+                  "Coulomb's law: F = k q1 q2 / r squared, with k = 1/(4 pi epsilon0) = 9 x 10 to the 9 N m squared per C squared in vacuum. In a medium the force is reduced by the dielectric constant K.",
+                  "Electric field E = F/q0; for a point charge E = kq/r squared, directed away from a positive charge.",
+                  "Field lines start on positive and end on negative charges, never cross, and are closer where the field is stronger.",
+                  "Electric dipole moment p = q x 2a, directed from negative to positive charge. Water molecules are natural dipoles."
+                ],
+                "ask": ["How does the force between two charges change if the distance is doubled?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Coulomb problems",
+                "steps": ["Groups solve: force between 2 microcoulomb and 3 microcoulomb charges 30 cm apart."],
+                "ask": ["Is it attractive or repulsive?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: State Coulomb's law."]
+              }
+            ],
+            "recap": "Charge is conserved and quantised. Coulomb's law gives the force between point charges. The electric field is force per unit charge, shown by field lines. A dipole has equal and opposite charges.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of charge is the",
+                  "options": ["coulomb", "ampere", "volt", "newton"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Doubling the distance between two charges makes the force",
+                  "options": ["double", "one-fourth", "half", "four times"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The charge on an electron is",
+                  "options": ["1.6 x 10 to the 19 C", "9 x 10 to the 9 C", "-1.6 x 10 to the -19 C", "1 C"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Electric field lines",
+                  "options": [
+                    "form closed loops always",
+                    "cross each other",
+                    "start on negative charges",
+                    "never cross"
+                  ],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "Dipole moment points from",
+                  "options": [
+                    "negative to positive charge",
+                    "positive to negative charge",
+                    "centre outwards",
+                    "nowhere"
+                  ],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is quantisation of charge?",
+                  "answer": "Every charge is a whole-number multiple of e."
+                },
+                {
+                  "q": "Define electric field.",
+                  "answer": "Force per unit positive test charge."
+                },
+                {
+                  "q": "Why does a charged comb attract water?",
+                  "answer": "Water molecules are dipoles and are pulled towards the comb."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Physics"
+    },
+    {
+      "id": "electric-current-through-conductors",
+      "title": "Electric Current through Conductors",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Electric Current through Conductors",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define electric current and drift velocity.",
+              "State Ohm's law and define resistivity.",
+              "Combine resistors in series and parallel.",
+              "Read the colour code of resistors and explain emf."
+            ],
+            "prerequisites": ["Electricity and circuits."],
+            "keywords": [
+              {
+                "term": "Electric current",
+                "meaning": "Rate of flow of charge, I = q/t; SI unit ampere."
+              },
+              {
+                "term": "Drift velocity",
+                "meaning": "The small average velocity of free electrons along a conductor under a field."
+              },
+              {
+                "term": "Resistivity",
+                "meaning": "Resistance of a conductor of unit length and unit area; depends on material and temperature."
+              },
+              {
+                "term": "EMF",
+                "meaning": "Energy given per unit charge by a source, in volts."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Dim bulbs",
+                "steps": ["Connect two bulbs first in series and then in parallel with one cell."],
+                "ask": ["Why does the brightness change?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Ohm's law lab",
+                "steps": [
+                  "Groups vary voltage across a resistor using cells and record current.",
+                  "They plot V against I."
+                ],
+                "ask": ["What does the slope show?"],
+                "materials": ["Cells", "Resistor", "Ammeter", "Voltmeter", "Wires"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Current I = q/t (ampere). Free electrons drift opposite to the field with drift velocity vd; I = n A e vd.",
+                  "Ohm's law: at constant temperature V = IR. R = rho L / A, where rho is resistivity (ohm metre). Metals' resistance increases with temperature; semiconductors' decreases.",
+                  "Series: R = R1 + R2 + ...; same current. Parallel: 1/R = 1/R1 + 1/R2 + ...; same voltage. Household wiring is parallel.",
+                  "Carbon resistors are marked by colour bands: Black 0, Brown 1, Red 2, Orange 3, Yellow 4, Green 5, Blue 6, Violet 7, Grey 8, White 9; third band is the multiplier, fourth (gold 5 per cent, silver 10 per cent) the tolerance.",
+                  "EMF is the energy per unit charge from a cell. With internal resistance r, terminal voltage V = E - Ir."
+                ],
+                "ask": ["Why are household appliances connected in parallel?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Colour code drill",
+                "steps": ["Pairs decode five resistors from colour bands."],
+                "ask": ["What is the value of brown-black-red-gold?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the equivalent resistance of 4 ohm and 6 ohm in parallel."
+                ]
+              }
+            ],
+            "recap": "Current is the rate of flow of charge carried by drifting electrons. Ohm's law V = IR and R = rho L/A describe conductors. Resistors combine in series and parallel, carbon resistors use a colour code and cells supply emf.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of current is the",
+                  "options": ["ampere", "volt", "ohm", "coulomb"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Resistances in series",
+                  "options": [
+                    "share the same voltage",
+                    "carry the same current",
+                    "always add as reciprocals",
+                    "become zero"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Two 6 ohm resistors in parallel give",
+                  "options": ["12 ohm", "6 ohm", "3 ohm", "36 ohm"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "A resistor banded red-red-brown has",
+                  "options": ["22 ohm", "2.2 ohm", "2200 ohm", "220 ohm"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "If the length of a wire is doubled at the same volume, its resistance becomes",
+                  "options": ["4 times", "2 times", "half", "unchanged"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Ohm's law.",
+                  "answer": "At constant temperature, current through a conductor is proportional to the voltage across it: V = IR."
+                },
+                {
+                  "q": "What is drift velocity?",
+                  "answer": "The small average velocity of free electrons along a conductor under a field."
+                },
+                {
+                  "q": "What is internal resistance?",
+                  "answer": "Resistance inside a cell that lowers its terminal voltage when current flows."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Physics"
+    },
+    {
+      "id": "magnetism",
+      "title": "Magnetism",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Magnetism",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe magnetic dipole moment of a bar magnet.",
+              "Describe field lines of a bar magnet.",
+              "Find the field on the axis and equator of a short magnet.",
+              "Describe the earth's magnetism."
+            ],
+            "prerequisites": ["Magnets and magnetic fields."],
+            "keywords": [
+              {
+                "term": "Magnetic dipole moment",
+                "meaning": "m = pole strength x magnetic length; points from S to N."
+              },
+              {
+                "term": "Magnetic field (B)",
+                "meaning": "The region around a magnet where magnetic force acts; SI unit tesla."
+              },
+              {
+                "term": "Magnetic declination",
+                "meaning": "The angle between geographic and magnetic meridians."
+              },
+              {
+                "term": "Angle of dip",
+                "meaning": "The angle the earth's total field makes with the horizontal."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Compass around a magnet",
+                "steps": ["Move a compass around a bar magnet."],
+                "ask": ["How does the needle turn at each point?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Field patterns",
+                "steps": [
+                  "Groups sprinkle iron filings around a bar magnet and two magnets facing N-N and N-S.",
+                  "They sketch the patterns and mark neutral points."
+                ],
+                "ask": ["Where is the field strongest?"],
+                "materials": ["Bar magnets", "Iron filings", "Sheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A bar magnet behaves like a magnetic dipole with moment m = qm x 2l (A m squared), pointing from S to N. Magnetic poles always come in pairs.",
+                  "Field lines form closed loops: outside from N to S, inside from S to N. They never cross; crowding shows strength.",
+                  "For a short magnet: on the axis B = (mu0/4 pi) 2m / r cubed; on the equator B = (mu0/4 pi) m / r cubed, opposite to m. So the axial field is twice the equatorial field at the same distance.",
+                  "The earth behaves like a huge magnet whose south pole is near the geographic north. Its elements are declination, dip and the horizontal component BH.",
+                  "At the magnetic equator dip is 0 degrees; at magnetic poles it is 90 degrees."
+                ],
+                "ask": ["Why does a dip needle stand vertical at the magnetic poles?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Axial vs equatorial",
+                "steps": ["Groups calculate both fields for m = 2 A m squared at 0.1 m."],
+                "ask": ["Which is larger and by how much?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Give the relation between axial and equatorial fields of a short magnet."
+                ]
+              }
+            ],
+            "recap": "A bar magnet is a magnetic dipole with closed field lines. The axial field of a short magnet is twice its equatorial field. The earth acts as a magnet described by declination, dip and horizontal component.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The SI unit of magnetic field is the",
+                  "options": ["tesla", "weber", "ampere", "henry"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Outside a magnet, field lines go from",
+                  "options": ["S to N", "N to S", "centre to ends", "east to west"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "At the same distance, the axial field of a short magnet is",
+                  "options": ["half", "equal to", "twice", "four times"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "At the magnetic poles the angle of dip is",
+                  "options": ["0 degrees", "45 degrees", "60 degrees", "90 degrees"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "The field of a short magnet varies with distance as",
+                  "options": ["1/r cubed", "1/r", "1/r squared", "r"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is magnetic declination?",
+                  "answer": "The angle between geographic and magnetic meridians."
+                },
+                {
+                  "q": "Why do magnetic field lines form closed loops?",
+                  "answer": "Magnetic monopoles do not exist."
+                },
+                {
+                  "q": "What is the angle of dip at the magnetic equator?",
+                  "answer": "0 degrees."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Physics"
+    },
+    {
+      "id": "electromagnetic-waves-and-communication-system",
+      "title": "Electromagnetic Waves and Communication System",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Electromagnetic Waves and Communication System",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe EM waves and their properties.",
+              "List the EM spectrum and uses.",
+              "Describe the elements of a communication system.",
+              "Explain modulation and modes of propagation."
+            ],
+            "prerequisites": ["Waves and light."],
+            "keywords": [
+              {
+                "term": "Electromagnetic wave",
+                "meaning": "A wave of oscillating electric and magnetic fields at right angles, moving at 3 x 10 to the 8 m/s in vacuum."
+              },
+              {
+                "term": "Modulation",
+                "meaning": "Superimposing a message signal on a high-frequency carrier wave."
+              },
+              {
+                "term": "Bandwidth",
+                "meaning": "The range of frequencies used by a signal or channel."
+              },
+              {
+                "term": "Sky wave",
+                "meaning": "Radio wave reflected back by the ionosphere."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Phone call",
+                "steps": ["Ask: How does your voice reach a friend 1,000 km away in a second?"],
+                "ask": ["What carries it?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Spectrum ladder",
+                "steps": [
+                  "Groups arrange cards from radio waves to gamma rays by wavelength.",
+                  "They add one use for each."
+                ],
+                "ask": ["What do all these waves share?"],
+                "materials": ["Spectrum cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "EM waves are transverse, need no medium, travel at c = 1/root(mu0 epsilon0) = 3 x 10 to the 8 m/s in vacuum, and c = f x lambda.",
+                  "Spectrum (increasing frequency): radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays. Uses: radio and TV, microwave ovens and radar, remote controls, sight, sterilising, medical imaging, cancer treatment.",
+                  "A communication system has a transmitter, a channel and a receiver; noise disturbs the signal. Signals may be analog or digital.",
+                  "Modulation is needed for practical antenna size, to avoid mixing signals and to send far. AM varies the carrier's amplitude; FM varies its frequency (less noise).",
+                  "Propagation: ground waves (low frequencies), sky waves reflected by the ionosphere (about 3-30 MHz), space waves in straight lines (TV, mobile, satellite)."
+                ],
+                "ask": ["Why does FM radio sound clearer than AM?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Design a link",
+                "steps": ["Groups draw a block diagram of a mobile call from phone to tower to phone."],
+                "ask": ["Where can noise enter?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the three basic elements of a communication system."
+                ]
+              }
+            ],
+            "recap": "EM waves need no medium and travel at the speed of light, from radio to gamma rays. Communication uses a transmitter, channel and receiver, with modulation and ground, sky or space wave propagation.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The speed of EM waves in vacuum is",
+                  "options": ["3 x 10 to the 8 m/s", "340 m/s", "3 x 10 to the 5 m/s", "infinite"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Remote controls use",
+                  "options": ["X-rays", "infrared", "gamma rays", "ultraviolet"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "In FM, the carrier's",
+                  "options": ["amplitude changes", "phase only changes", "frequency changes", "speed changes"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Sky waves are reflected by the",
+                  "options": ["ground", "sea", "moon", "ionosphere"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "A 100 MHz wave has wavelength",
+                  "options": ["3 m", "30 m", "0.3 m", "300 m"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why is modulation needed?",
+                  "answer": "For practical antenna size, to avoid mixing signals and to send far."
+                },
+                {
+                  "q": "Give one use of X-rays.",
+                  "answer": "Imaging bones in hospitals."
+                },
+                {
+                  "q": "What is bandwidth?",
+                  "answer": "The range of frequencies used by a signal or channel."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Physics"
+    },
+    {
+      "id": "semiconductors",
+      "title": "Semiconductors",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Semiconductors",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Distinguish conductors, insulators and semiconductors.",
+              "Explain intrinsic and extrinsic semiconductors.",
+              "Describe the p-n junction.",
+              "Explain forward and reverse bias of a diode."
+            ],
+            "prerequisites": ["Electric current; atomic structure."],
+            "keywords": [
+              {
+                "term": "Semiconductor",
+                "meaning": "A material whose conductivity lies between conductors and insulators, like silicon."
+              },
+              {
+                "term": "Doping",
+                "meaning": "Adding a small amount of impurity to change conductivity."
+              },
+              {
+                "term": "Depletion region",
+                "meaning": "The region at a p-n junction with no free charge carriers."
+              },
+              {
+                "term": "Forward bias",
+                "meaning": "Connecting p to positive and n to negative so the diode conducts."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Phone inside",
+                "steps": ["Show an old circuit board with diodes and chips."],
+                "ask": ["What material are these made of?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Diode test",
+                "steps": [
+                  "Groups connect an LED with a cell both ways.",
+                  "They note when it glows and measure current."
+                ],
+                "ask": ["Why does it glow only one way?"],
+                "materials": ["LED", "Cell", "Resistor", "Wires"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Conductors have overlapping bands; insulators have a large energy gap (over 3 eV); semiconductors have a small gap (Si about 1.1 eV, Ge about 0.7 eV).",
+                  "Intrinsic semiconductors are pure; electrons and holes are equal in number. Conductivity rises with temperature.",
+                  "Extrinsic: n-type is doped with pentavalent atoms (P, As) giving extra electrons; p-type with trivalent atoms (B, Al, In) giving holes. Majority carriers: electrons in n-type, holes in p-type.",
+                  "At a p-n junction, diffusion creates a depletion region and a barrier potential (about 0.7 V for Si).",
+                  "Forward bias reduces the barrier and current flows; reverse bias widens it and only a tiny current flows. This one-way action is used in rectifiers, LEDs and solar cells."
+                ],
+                "ask": ["Why does conductivity of a semiconductor rise with temperature?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Rectifier sketch",
+                "steps": ["Pairs draw how a diode turns AC into pulsing DC."],
+                "ask": ["What is lost in a half-wave rectifier?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What is the majority carrier in a p-type semiconductor?"
+                ]
+              }
+            ],
+            "recap": "Semiconductors have a small energy gap. Doping makes n-type and p-type materials. A p-n junction conducts in forward bias and blocks in reverse bias, used in rectifiers, LEDs and solar cells.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Silicon is a",
+                  "options": ["semiconductor", "metal", "insulator", "superconductor"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "n-type silicon is doped with",
+                  "options": ["boron", "phosphorus", "aluminium", "indium"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Majority carriers in p-type are",
+                  "options": ["electrons", "protons", "holes", "ions"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "A diode conducts well in",
+                  "options": ["reverse bias", "no bias", "both biases equally", "forward bias"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "The energy gap of silicon is about",
+                  "options": ["1.1 eV", "0.01 eV", "5 eV", "10 eV"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is doping?",
+                  "answer": "Adding a small amount of impurity to change conductivity."
+                },
+                {
+                  "q": "What is the depletion region?",
+                  "answer": "The region at a p-n junction with no free charge carriers."
+                },
+                {
+                  "q": "Give one use of a p-n junction diode.",
+                  "answer": "Rectifier (or LED, solar cell)."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Physics"
+    }
+  ]
+}
