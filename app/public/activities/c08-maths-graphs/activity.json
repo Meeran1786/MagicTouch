@@ -1,0 +1,233 @@
+{
+  "id": "c08-maths-graphs",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Tales by dots and lines: graphs",
+  "icon": "📊",
+  "topic": "Frequency tables, histograms, line graphs, pie charts and misleading graphs",
+  "concept": "maths.data.graphs",
+  "sfx": "",
+  "doneText": "Chapter complete! You can pick, read and check a graph.",
+  "steps": [
+    {
+      "label": "How we come to school",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change how many students walk, take the bus, cycle or take an auto. Watch the pie chart.",
+        "intro": "A pie chart shows parts of a whole. Each slice's angle is its share of 360 degrees.",
+        "sliders": [
+          {
+            "id": "w",
+            "label": "Walk",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 9,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Bus",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 6,
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Cycle",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "o",
+            "label": "Auto",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 6,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "tot": "w + b + c + o",
+          "pw": "100 * w / (w + b + c + o)",
+          "ab": "360 * b / (w + b + c + o)"
+        },
+        "picture": "<svg viewBox=\"0 0 780 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"grd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"grb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><circle cx=\"230\" cy=\"190\" r=\"142\" fill=\"#FFF\" filter=\"url(#grd)\"/><g transform=\"translate(230 190) rotate(-90)\"><circle r=\"70\" fill=\"none\" stroke=\"#2FA86A\" stroke-width=\"140\" pathLength=\"100\" stroke-dasharray=\"{100 * w / tot} 100\" stroke-dashoffset=\"{-100 * (0) / tot}\"/><circle r=\"70\" fill=\"none\" stroke=\"#631654\" stroke-width=\"140\" pathLength=\"100\" stroke-dasharray=\"{100 * b / tot} 100\" stroke-dashoffset=\"{-100 * (w) / tot}\"/><circle r=\"70\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"140\" pathLength=\"100\" stroke-dasharray=\"{100 * c / tot} 100\" stroke-dashoffset=\"{-100 * (w + b) / tot}\"/><circle r=\"70\" fill=\"none\" stroke=\"#F3A328\" stroke-width=\"140\" pathLength=\"100\" stroke-dasharray=\"{100 * o / tot} 100\" stroke-dashoffset=\"{-100 * (w + b + c) / tot}\"/></g><g transform=\"translate(470 70)\"><rect width=\"34\" height=\"34\" rx=\"7\" fill=\"#2FA86A\"/><text x=\"48\" y=\"26\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">Walk: {w} ({round(100 * w / tot)}%, {round(360 * w / tot)}°)</text></g><g transform=\"translate(470 132)\"><rect width=\"34\" height=\"34\" rx=\"7\" fill=\"#631654\"/><text x=\"48\" y=\"26\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">Bus: {b} ({round(100 * b / tot)}%, {round(360 * b / tot)}°)</text></g><g transform=\"translate(470 194)\"><rect width=\"34\" height=\"34\" rx=\"7\" fill=\"#E96E24\"/><text x=\"48\" y=\"26\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">Cycle: {c} ({round(100 * c / tot)}%, {round(360 * c / tot)}°)</text></g><g transform=\"translate(470 256)\"><rect width=\"34\" height=\"34\" rx=\"7\" fill=\"#F3A328\"/><text x=\"48\" y=\"26\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">Auto: {o} ({round(100 * o / tot)}%, {round(360 * o / tot)}°)</text></g><text x=\"470\" y=\"345\" font-size=\"20\" font-weight=\"700\" fill=\"#6E6170\">Total {tot} students</text></svg>",
+        "solution": {
+          "title": "Slice angles",
+          "lines": ["Walk: {w} ÷ {tot} × 360° = {round(360 * w / tot)}°", "Bus: {b} ÷ {tot} × 360° = {round(ab)}°"]
+        },
+        "goals": [
+          {
+            "text": "Make walking exactly half of the class.",
+            "outputs": [
+              {
+                "id": "pw",
+                "equals": 50,
+                "tol": 0.001
+              }
+            ],
+            "say": "Half the class is half the circle: 180 degrees."
+          },
+          {
+            "text": "Now make the bus slice a right angle.",
+            "outputs": [
+              {
+                "id": "ab",
+                "equals": 90,
+                "tol": 0.001
+              }
+            ],
+            "say": "A quarter of the class gives 90 degrees."
+          }
+        ],
+        "doneText": "You can read and build a pie chart!"
+      }
+    },
+    {
+      "label": "Bar graph or histogram?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each data set onto the best graph for it.",
+        "intro": "Separate categories go in a bar graph with gaps. Continuous ranges, like heights from 140 to 150, go in a histogram with no gaps.",
+        "bins": [
+          {
+            "id": "bar",
+            "label": "📊 Bar graph"
+          },
+          {
+            "id": "his",
+            "label": "📶 Histogram"
+          }
+        ],
+        "items": [
+          {
+            "text": "Favourite sport of each student",
+            "bin": "bar",
+            "say": "Sports are separate categories."
+          },
+          {
+            "text": "Rainfall in each month",
+            "bin": "bar",
+            "say": "Months are separate labels."
+          },
+          {
+            "text": "Students in each class section",
+            "bin": "bar",
+            "say": "Sections A, B and C are categories."
+          },
+          {
+            "text": "Heights of students in groups of 5 cm",
+            "bin": "his",
+            "say": "Height is continuous: one group runs into the next."
+          },
+          {
+            "text": "Marks in ranges 0–10, 10–20, 20–30",
+            "bin": "his",
+            "say": "Class intervals with no gaps: a histogram."
+          },
+          {
+            "text": "Ages of people in a village, in 10-year groups",
+            "bin": "his",
+            "say": "Age is continuous too."
+          }
+        ],
+        "doneText": "Right graph for every data set!"
+      }
+    },
+    {
+      "label": "Which graph fits?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Choose the best graph for each set of data.",
+        "intro": "A pie chart shows parts of a whole, a line graph shows change over time, and a histogram shows grouped data.",
+        "bins": [
+          {
+            "id": "p",
+            "label": "🥧 Pie chart"
+          },
+          {
+            "id": "l",
+            "label": "📈 Line graph"
+          },
+          {
+            "id": "h",
+            "label": "📊 Histogram"
+          }
+        ],
+        "items": [
+          {
+            "text": "How a family spends its income",
+            "bin": "p",
+            "say": "Each kind of spending is a part of the whole income."
+          },
+          {
+            "text": "Crops grown on a farm, by share of land",
+            "bin": "p",
+            "say": "Each crop takes a slice of the land."
+          },
+          {
+            "text": "Temperature every hour of the day",
+            "bin": "l",
+            "say": "It changes over time."
+          },
+          {
+            "text": "Height of a plant each week",
+            "bin": "l",
+            "say": "Growth over time is a line."
+          },
+          {
+            "text": "Marks of 40 students in groups of 10",
+            "bin": "h",
+            "say": "Grouped data needs bars that touch."
+          },
+          {
+            "text": "Ages of people in a village, in groups",
+            "bin": "h",
+            "say": "Age groups follow on with no gaps."
+          }
+        ],
+        "doneText": "Every graph in its place!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "In a pie chart, a slice shows 25% of the data. What is its angle?",
+            "options": ["90°", "25°", "45°", "180°"],
+            "answer": 0,
+            "explain": "A quarter of 360 degrees is 90 degrees."
+          },
+          {
+            "q": "A bar graph's scale starts at 90 instead of 0. What can go wrong?",
+            "options": ["Small differences look huge", "Nothing at all", "The bars disappear", "The totals change"],
+            "answer": 0,
+            "explain": "Cutting the scale makes a graph misleading."
+          },
+          {
+            "type": "truefalse",
+            "q": "In a histogram, the bars touch each other.",
+            "answer": true,
+            "explain": "The groups follow on with no gaps."
+          }
+        ]
+      }
+    }
+  ]
+}

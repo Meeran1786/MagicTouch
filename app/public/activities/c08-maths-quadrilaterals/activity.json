@@ -1,0 +1,237 @@
+{
+  "id": "c08-maths-quadrilaterals",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Quadrilaterals",
+  "icon": "🔷",
+  "topic": "Angle sum, special quadrilaterals and their properties",
+  "concept": "maths.geometry.quadrilateral-types",
+  "sfx": "",
+  "doneText": "Chapter complete! You know the quadrilateral family.",
+  "steps": [
+    {
+      "label": "Shape a parallelogram",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Tilt the parallelogram and change its side. Watch the angles and the diagonals.",
+        "intro": "In every parallelogram, opposite angles are equal, neighbouring angles add up to 180 degrees, and the diagonals cut each other in half.",
+        "sliders": [
+          {
+            "id": "A",
+            "label": "Angle A",
+            "min": 40,
+            "max": 140,
+            "step": 5,
+            "value": 60,
+            "unit": "°"
+          },
+          {
+            "id": "b",
+            "label": "Side AD",
+            "min": 2,
+            "max": 5,
+            "step": 0.5,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "Bk": "180 - A",
+          "dAC": "sqrt((5 + b*cos(A))^2 + (b*sin(A))^2)",
+          "dBD": "sqrt((5 - b*cos(A))^2 + (b*sin(A))^2)",
+          "dd": "dAC - dBD"
+        },
+        "picture": "<svg viewBox=\"0 0 780 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"qdd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"qdb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><path d=\"M110 330 L330 330 L{330 + 44*b*cos(A)} {330 - 44*b*sin(A)} L{110 + 44*b*cos(A)} {330 - 44*b*sin(A)} Z\" fill=\"#CC3054\" fill-opacity=\".14\" stroke=\"#631654\" stroke-width=\"5\" stroke-linejoin=\"round\" filter=\"url(#qdd)\"/><line x1=\"110\" y1=\"330\" x2=\"{330 + 44*b*cos(A)}\" y2=\"{330 - 44*b*sin(A)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"9 6\"/><line x1=\"330\" y1=\"330\" x2=\"{110 + 44*b*cos(A)}\" y2=\"{330 - 44*b*sin(A)}\" stroke=\"#2FA86A\" stroke-width=\"3\" stroke-dasharray=\"9 6\"/><circle cx=\"{(110 + 330 + 44*b*cos(A)) / 2}\" cy=\"{(330 + 330 - 44*b*sin(A)) / 2}\" r=\"8\" fill=\"#3D0E37\"/><g font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\"><text x=\"80\" y=\"338\">A</text><text x=\"342\" y=\"338\">B</text><text x=\"{330 + 44*b*cos(A) + 12}\" y=\"{330 - 44*b*sin(A) - 6}\">C</text><text x=\"{110 + 44*b*cos(A) - 30}\" y=\"{330 - 44*b*sin(A) - 6}\">D</text></g><g transform=\"translate(640 160)\"><rect x=\"-120\" y=\"-110\" width=\"240\" height=\"220\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#qdd)\"/><g font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\"><text y=\"-62\" fill=\"#CC3054\">∠A = ∠C = {A}°</text><text y=\"-22\" fill=\"#631654\">∠B = ∠D = {Bk}°</text><text y=\"22\" fill=\"#E96E24\">AC = {dAC:1}</text><text y=\"60\" fill=\"#2FA86A\">BD = {dBD:1}</text></g></g></svg>",
+        "solution": {
+          "title": "Parallelogram facts",
+          "lines": ["∠A + ∠B = {A}° + {Bk}° = 180°", "AB = 5, AD = {b}; diagonals {dAC:1} and {dBD:1}"]
+        },
+        "goals": [
+          {
+            "text": "Make angle B equal to 115 degrees.",
+            "outputs": [
+              {
+                "id": "Bk",
+                "equals": 115,
+                "tol": 0.001
+              }
+            ],
+            "say": "Angle A is 65: neighbours add up to 180."
+          },
+          {
+            "text": "Make the two diagonals equal.",
+            "outputs": [
+              {
+                "id": "dd",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Equal diagonals happen only at 90 degrees: a rectangle."
+          },
+          {
+            "text": "Now turn it into a square.",
+            "inputs": [
+              {
+                "id": "A",
+                "equals": 90,
+                "tol": 0.001
+              },
+              {
+                "id": "b",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Right angles and all four sides equal: a square."
+          }
+        ],
+        "doneText": "Every parallelogram follows the same rules!"
+      }
+    },
+    {
+      "label": "Know your quadrilaterals",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each shape onto the property that makes it special.",
+        "intro": "Each special quadrilateral is a parallelogram with something extra, except the trapezium and the kite.",
+        "pairs": [
+          [
+            {
+              "text": "Rectangle"
+            },
+            {
+              "text": "Parallelogram with a right angle"
+            },
+            "Its diagonals are equal."
+          ],
+          [
+            {
+              "text": "Rhombus"
+            },
+            {
+              "text": "Parallelogram with all sides equal"
+            },
+            "Its diagonals cross at right angles."
+          ],
+          [
+            {
+              "text": "Square"
+            },
+            {
+              "text": "Both a rectangle and a rhombus"
+            },
+            "Equal sides and right angles."
+          ],
+          [
+            {
+              "text": "Trapezium"
+            },
+            {
+              "text": "Exactly one pair of parallel sides"
+            },
+            "Not a parallelogram."
+          ],
+          [
+            {
+              "text": "Kite"
+            },
+            {
+              "text": "Two pairs of equal neighbouring sides"
+            },
+            "Like a kite flown at Sankranti."
+          ]
+        ],
+        "doneText": "Quadrilaterals known!"
+      }
+    },
+    {
+      "label": "Always, sometimes or never?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each statement into the right group.",
+        "intro": "Special quadrilaterals belong to families: every square is a rectangle and a rhombus.",
+        "bins": [
+          {
+            "id": "a",
+            "label": "✅ Always"
+          },
+          {
+            "id": "s",
+            "label": "🤔 Sometimes"
+          },
+          {
+            "id": "n",
+            "label": "🚫 Never"
+          }
+        ],
+        "items": [
+          {
+            "text": "A square is a rectangle",
+            "bin": "a",
+            "say": "It has four right angles."
+          },
+          {
+            "text": "The angles of a quadrilateral add up to 360°",
+            "bin": "a",
+            "say": "A diagonal splits it into two triangles of 180° each."
+          },
+          {
+            "text": "A rectangle is a square",
+            "bin": "s",
+            "say": "Only when all its sides are equal."
+          },
+          {
+            "text": "A rhombus has equal diagonals",
+            "bin": "s",
+            "say": "Only when the rhombus is a square."
+          },
+          {
+            "text": "A parallelogram has a right angle",
+            "bin": "s",
+            "say": "Only when it is a rectangle."
+          },
+          {
+            "text": "A quadrilateral has three right angles and one angle of 100°",
+            "bin": "n",
+            "say": "Three right angles make 270°, so the fourth must be 90°."
+          }
+        ],
+        "doneText": "Families of shapes sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Three angles of a quadrilateral are 80°, 100° and 70°. What is the fourth?",
+            "options": ["110°", "90°", "100°", "70°"],
+            "answer": 0,
+            "explain": "360 minus 250 is 110."
+          },
+          {
+            "q": "Which shape has diagonals that cross at right angles but are not equal?",
+            "options": ["Rhombus", "Rectangle", "Square", "Trapezium"],
+            "answer": 0,
+            "explain": "A rhombus's diagonals are perpendicular; a square's are also equal."
+          },
+          {
+            "type": "truefalse",
+            "q": "Every rhombus is a parallelogram.",
+            "answer": true,
+            "explain": "Its opposite sides are parallel."
+          }
+        ]
+      }
+    }
+  ]
+}
