@@ -1,0 +1,1678 @@
+{
+  "board": "dge-tn",
+  "level": "inter-2",
+  "subject": "maths",
+  "subjectName": "Mathematics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. Chapter names follow the Tamil Nadu (Samacheer Kalvi) Higher Secondary Second Year (Class 12) Mathematics textbook (Volumes 1 and 2) for 2026-27. Chapters that match the CBSE or Maharashtra Class 11 or 12 syllabus share those period plans; the rest are written for Tamil Nadu. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "applications-of-matrices-and-determinants",
+      "title": "Applications of Matrices and Determinants",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "determinants-and-linear-systems",
+          "title": "Determinants, adjoint, inverse and linear equations",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find determinants of 2 × 3 and 3 × 3 matrices.",
+              "Find area of a triangle using determinants.",
+              "Find minors, cofactors, adjoint and inverse.",
+              "Solve linear equations by the matrix method and check consistency."
+            ],
+            "prerequisites": ["Matrices.", "Linear equations."],
+            "keywords": [
+              {
+                "term": "Determinant",
+                "meaning": "A number from a square matrix; zero means no inverse."
+              },
+              {
+                "term": "Cofactor",
+                "meaning": "Aᵢⱼ = (−1)^(i+j) Mᵢⱼ."
+              },
+              {
+                "term": "Adjoint",
+                "meaning": "Transpose of the cofactor matrix."
+              },
+              {
+                "term": "Singular matrix",
+                "meaning": "A square matrix with determinant zero."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Three friends",
+                "steps": ["Three friends buy fruit; give three equations for apple, banana and mango prices."],
+                "ask": ["How can we solve three equations neatly?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Solve it",
+                "steps": [
+                  "Groups find the determinant and inverse of a 2 × 2 matrix and use it to solve 2x + 3y = 8, x − y = −1."
+                ],
+                "ask": ["What if the determinant were 0?"],
+                "materials": ["Worksheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Determinant of 2 × 2: ad − bc; 3 × 3 by expansion along any row or column.",
+                  "Area of triangle = ½ times the determinant of the coordinates (take its size); zero area means collinear.",
+                  "Minors, cofactors; adj A; A(adj A) = |A| I; A⁻¹ = adj A / |A| when |A| ≠ 0.",
+                  "AX = B: X = A⁻¹B if |A| ≠ 0 (unique solution). If |A| = 0: check (adj A)B; zero → infinitely many or none, non-zero → inconsistent."
+                ],
+                "ask": ["Why can't a singular matrix have an inverse?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Collinear?",
+                "steps": ["Use determinants to check if (1, 2), (3, 6) and (5, 10) are collinear."],
+                "ask": ["What area did you get?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for the inverse of a matrix using the adjoint."
+                ]
+              }
+            ],
+            "recap": "A determinant is a number from a square matrix; it gives areas and tells whether the matrix has an inverse. Using minors and cofactors we form the adjoint, and A⁻¹ = adj A / |A| when |A| ≠ 0. A system AX = B then has the unique solution X = A⁻¹B; when |A| = 0 it may have none or infinitely many.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The determinant of [[2, 3],[1, 4]] is",
+                  "options": ["5", "11", "8", "−5"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A matrix with determinant zero is",
+                  "options": ["identity", "singular", "symmetric", "invertible"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If det A = 3 for a 2 × 2 matrix, then det(2A) is",
+                  "options": ["6", "12", "3", "9"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A(adj A) equals",
+                  "options": ["A", "(det A) I", "I", "adj A"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The area of the triangle with vertices (0, 0), (4, 0), (0, 3) is",
+                  "options": ["12", "6", "7", "3.5"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "When does AX = B have a unique solution?",
+                  "answer": "When det A ≠ 0."
+                },
+                {
+                  "q": "Define a cofactor.",
+                  "answer": "Aᵢⱼ = (−1)^(i+j) times the minor Mᵢⱼ."
+                },
+                {
+                  "q": "What does zero area of a triangle show?",
+                  "answer": "The three points are collinear."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "complex-numbers",
+      "title": "Complex Numbers",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "complex-numbers",
+          "title": "Complex numbers and quadratic equations",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the need for complex numbers and the unit i.",
+              "Add, subtract, multiply and divide complex numbers.",
+              "Find modulus and conjugate and use the Argand plane and polar form.",
+              "Solve quadratic equations with negative discriminant."
+            ],
+            "prerequisites": ["Quadratic equations and the discriminant.", "Square roots."],
+            "keywords": [
+              {
+                "term": "Imaginary unit",
+                "meaning": "i = √−1, so i² = −1."
+              },
+              {
+                "term": "Complex number",
+                "meaning": "z = a + ib with real part a and imaginary part b."
+              },
+              {
+                "term": "Conjugate",
+                "meaning": "z̄ = a − ib."
+              },
+              {
+                "term": "Modulus",
+                "meaning": "The distance of z from the origin, √(a² + b²)."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "No real root?",
+                "steps": ["Ask the class to solve x² + 1 = 0. Discuss why no real number works."],
+                "ask": ["Could we invent a new number?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Argand lab",
+                "steps": [
+                  "Open the complex numbers activity on the wall. Plot z, its conjugate and iz on the Argand plane and watch the rotation.",
+                  "Groups find powers of i: i, i², i³, i⁴, i⁵."
+                ],
+                "ask": ["What pattern do the powers of i follow?"],
+                "activity": {
+                  "id": "p11-maths-complex"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Operations",
+                "steps": [
+                  "(a + ib) + (c + id) = (a + c) + i(b + d); (a + ib)(c + id) = (ac − bd) + i(ad + bc).",
+                  "Division: multiply top and bottom by the conjugate. z × z̄ = a² + b², the square of the modulus.",
+                  "Argand plane: z = r(cos θ + i sin θ), r = modulus, θ = argument. Multiplying by i turns a point 90°.",
+                  "Quadratic ax² + bx + c = 0 with D < 0: x = (−b ± i√(−D))/2a, complex conjugate roots."
+                ],
+                "ask": ["Why do the complex roots come in conjugate pairs?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Solve",
+                "steps": ["Solve x² + x + 1 = 0 and write the roots in the form a + ib."],
+                "ask": ["Check by adding the roots."]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the modulus of 3 + 4i and write its conjugate."
+                ]
+              }
+            ],
+            "recap": "Complex numbers a + ib, with i² = −1, let every quadratic equation have roots. They add, multiply and divide like algebra, using the conjugate to divide. On the Argand plane each one is a point with a modulus and argument, giving the polar form. A quadratic with negative discriminant has a pair of conjugate complex roots.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "i² equals",
+                  "options": ["1", "−1", "i", "0"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The conjugate of 2 − 5i is",
+                  "options": ["2 + 5i", "−2 + 5i", "−2 − 5i", "5 − 2i"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The modulus of 3 + 4i is",
+                  "options": ["7", "5", "1", "25"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "i³⁷ equals",
+                  "options": ["1", "i", "−1", "−i"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The roots of x² + x + 1 = 0 are",
+                  "options": ["(−1 ± i√3)/2", "(1 ± i√3)/2", "−1 ± i", "(−1 ± √3)/2"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find (2 + 3i)(1 − i).",
+                  "answer": "2 − 2i + 3i − 3i² = 5 + i."
+                },
+                {
+                  "q": "Write 1/i in the form a + ib.",
+                  "answer": "−i, i.e. 0 − 1i."
+                },
+                {
+                  "q": "What does multiplying by i do on the Argand plane?",
+                  "answer": "It rotates the point by 90° anticlockwise about the origin."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "theory-of-equations",
+      "title": "Theory of Equations",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Theory of Equations",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Relate roots and coefficients of polynomial equations.",
+              "Form equations with given roots.",
+              "Use conjugate pairs of roots.",
+              "Solve higher degree and reciprocal equations; use Descartes' rule."
+            ],
+            "prerequisites": ["Quadratic equations and complex numbers."],
+            "keywords": [
+              {
+                "term": "Vieta's formulae",
+                "meaning": "Relations between roots and coefficients of a polynomial."
+              },
+              {
+                "term": "Conjugate roots",
+                "meaning": "For real coefficients, complex roots occur in pairs a + ib and a - ib."
+              },
+              {
+                "term": "Reciprocal equation",
+                "meaning": "An equation unchanged when x is replaced by 1/x."
+              },
+              {
+                "term": "Descartes' rule of signs",
+                "meaning": "A rule bounding the number of positive and negative real roots."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Root detective",
+                "steps": ["If 2 and 3 are roots, what is the quadratic?"],
+                "ask": ["Can you write a cubic with roots 1, 2 and 3?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Equation builder",
+                "steps": [
+                  "Groups form equations with given roots and check them by substitution.",
+                  "They count sign changes in given polynomials to predict positive roots."
+                ],
+                "ask": ["Does the prediction match the actual roots?"],
+                "materials": ["Worksheets", "Graphing tool"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "For ax cubed + bx squared + cx + d = 0 with roots p, q, r: p + q + r = -b/a, pq + qr + rp = c/a, pqr = -d/a.",
+                  "An equation of degree n has exactly n roots (counting complex ones); a polynomial with roots r1 to rn is a(x - r1) ... (x - rn).",
+                  "With real coefficients, complex roots occur in conjugate pairs; with rational coefficients, surd roots occur in pairs a + root b and a - root b.",
+                  "Reciprocal equations of even degree are solved by substituting y = x + 1/x; equations with given relations among roots use Vieta's formulae.",
+                  "Descartes' rule: positive roots are at most the number of sign changes in p(x) (and differ by an even number); negative roots use p(-x)."
+                ],
+                "ask": ["Why must complex roots come in pairs for real coefficients?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Puzzle",
+                "steps": ["Pairs solve x cubed - 6x squared + 11x - 6 = 0 given roots in arithmetic progression."],
+                "ask": ["What did the AP condition give you?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Form the cubic equation with roots 1, 2 and 3."
+                ]
+              }
+            ],
+            "recap": "Vieta's formulae link roots and coefficients. Complex and surd roots come in pairs, reciprocal equations reduce by substitution, and Descartes' rule bounds the number of real roots.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A cubic equation has how many roots?",
+                  "options": ["1", "2", "3", "4"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "Sum of roots of x cubed - 6x squared + 11x - 6 = 0 is",
+                  "options": ["6", "-6", "11", "-11"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If 2 + 3i is a root of a real cubic, another root is",
+                  "options": ["3 + 2i", "2 - 3i", "-2 + 3i", "-2 - 3i"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The cubic with roots 1, 2, 3 is",
+                  "options": [
+                    "x cubed - 6x squared + 11x - 6 = 0",
+                    "x cubed + 6x squared + 11x + 6 = 0",
+                    "x cubed - 11x + 6 = 0",
+                    "x cubed - 6 = 0"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "x cubed + 2x squared + 3x + 4 = 0 has how many positive real roots?",
+                  "options": ["0", "1", "2", "3"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Vieta's formula for product of roots of a cubic.",
+                  "answer": "pqr = -d/a."
+                },
+                {
+                  "q": "What is a reciprocal equation?",
+                  "answer": "One unchanged when x is replaced by 1/x."
+                },
+                {
+                  "q": "If root 3 is a root of a rational quadratic, what is the other root?",
+                  "answer": "-root 3."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "inverse-trigonometric-functions",
+      "title": "Inverse Trigonometric Functions",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "principal-values-and-graphs",
+          "title": "Inverse trigonometric functions",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain why trigonometric functions need restricted domains to have inverses.",
+              "State domains and principal value ranges of inverse trigonometric functions.",
+              "Draw their graphs.",
+              "Find principal values and simplify expressions."
+            ],
+            "prerequisites": ["Trigonometric functions.", "Inverse of a function."],
+            "keywords": [
+              {
+                "term": "Principal value",
+                "meaning": "The value of an inverse trig function within its chosen range."
+              },
+              {
+                "term": "sin⁻¹ x",
+                "meaning": "The angle in [−π/2, π/2] whose sine is x."
+              },
+              {
+                "term": "cos⁻¹ x",
+                "meaning": "The angle in [0, π] whose cosine is x."
+              },
+              {
+                "term": "tan⁻¹ x",
+                "meaning": "The angle in (−π/2, π/2) whose tangent is x."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Which angle?",
+                "steps": ["Ask: sin θ = 1/2. What is θ? Students give 30°, 150°, 390°…"],
+                "ask": ["Which one should a calculator give?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Graph lab",
+                "steps": [
+                  "Open the trigonometric functions activity on the wall. Highlight one branch of sin x and reflect it in y = x.",
+                  "Groups write domain and range of sin⁻¹, cos⁻¹ and tan⁻¹."
+                ],
+                "ask": ["Why reflect in y = x?"],
+                "activity": {
+                  "id": "p11-maths-trigonometry"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Trig functions are not one-one, so we restrict domains to principal branches.",
+                  "sin⁻¹: [−1, 1] → [−π/2, π/2]; cos⁻¹: [−1, 1] → [0, π]; tan⁻¹: R → (−π/2, π/2); cot⁻¹, sec⁻¹, cosec⁻¹ ranges.",
+                  "Graphs are reflections of restricted branches in y = x.",
+                  "Properties: sin⁻¹(−x) = −sin⁻¹ x; cos⁻¹(−x) = π − cos⁻¹ x; sin⁻¹ x + cos⁻¹ x = π/2; tan⁻¹ x + cot⁻¹ x = π/2."
+                ],
+                "ask": ["Why is the range of cos⁻¹ [0, π] and not [−π/2, π/2]?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Principal values",
+                "steps": ["Find sin⁻¹(−1/2), cos⁻¹(−1/2) and tan⁻¹(−√3)."],
+                "ask": ["Why is cos⁻¹(−1/2) positive?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the principal value range of sin⁻¹ x."
+                ]
+              }
+            ],
+            "recap": "Trigonometric functions repeat, so their inverses use restricted principal branches: sin⁻¹ has range [−π/2, π/2], cos⁻¹ has [0, π] and tan⁻¹ has (−π/2, π/2). Their graphs are reflections in y = x, and simple properties help find principal values.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The principal value of sin⁻¹(1) is",
+                  "options": ["0", "π/2", "π", "−π/2"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The domain of cos⁻¹ x is",
+                  "options": ["all reals", "[−1, 1]", "[0, π]", "(−1, 1)"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "cos⁻¹(−1/2) equals",
+                  "options": ["−π/3", "2π/3", "π/3", "4π/3"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "sin⁻¹ x + cos⁻¹ x equals",
+                  "options": ["π", "π/2", "0", "π/4"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "sin⁻¹(sin 2π/3) equals",
+                  "options": ["2π/3", "π/3", "−π/3", "π/6"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find tan⁻¹(−√3).",
+                  "answer": "−π/3."
+                },
+                {
+                  "q": "Why do we need principal values?",
+                  "answer": "A trig function takes each value at many angles; the principal branch picks one so the inverse is a function."
+                },
+                {
+                  "q": "What is the range of tan⁻¹ x?",
+                  "answer": "(−π/2, π/2)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-dimensional-analytical-geometry-ii",
+      "title": "Two Dimensional Analytical Geometry II",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "circle-parabola-ellipse-hyperbola",
+          "title": "Circle, parabola, ellipse and hyperbola",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain conic sections as slices of a double cone.",
+              "Write the equation of a circle from its centre and radius.",
+              "Know the standard equations, foci, axes and latus rectum of parabolas, ellipses and hyperbolas.",
+              "Use eccentricity to compare conics."
+            ],
+            "prerequisites": ["Straight lines and distance formula.", "Completing the square."],
+            "keywords": [
+              {
+                "term": "Conic section",
+                "meaning": "A curve cut from a double cone by a plane."
+              },
+              {
+                "term": "Focus",
+                "meaning": "A fixed point used to define a conic."
+              },
+              {
+                "term": "Directrix",
+                "meaning": "A fixed line; a parabola's points are as far from the focus as from the directrix."
+              },
+              {
+                "term": "Eccentricity",
+                "meaning": "e = c/a: 0 for a circle, below 1 for an ellipse, 1 for a parabola, above 1 for a hyperbola."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Torch on a wall",
+                "steps": [
+                  "Shine a torch on the wall straight, then at an angle, then nearly parallel. Students name the shapes of light."
+                ],
+                "ask": ["Why does the shape change?"],
+                "materials": ["Torch"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Conic lab",
+                "steps": [
+                  "Open the parabola journey on the wall: watch points equally far from the focus and the directrix build a parabola.",
+                  "Draw an ellipse with two pins and a loop of string."
+                ],
+                "ask": ["What stays the same along the ellipse?"],
+                "materials": ["Pins, string, chart paper"],
+                "activity": {
+                  "id": "c11-maths-parabola-journey"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Standard equations",
+                "steps": [
+                  "Circle: (x − h)² + (y − k)² = r²; general form x² + y² + 2gx + 2fy + c = 0.",
+                  "Parabola y² = 4ax: focus (a, 0), directrix x = −a, latus rectum 4a.",
+                  "Ellipse x²/a² + y²/b² = 1, c² = a² − b², foci (±c, 0), sum of distances to foci = 2a.",
+                  "Hyperbola x²/a² − y²/b² = 1, c² = a² + b², difference of distances = 2a. e = c/a."
+                ],
+                "ask": ["Where do we see parabolas and ellipses in real life?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find the parts",
+                "steps": [
+                  "For y² = 12x find the focus, directrix and length of the latus rectum; for x²/25 + y²/9 = 1 find the foci and e."
+                ],
+                "ask": ["Which is longer, a or b, in the ellipse?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the equation of the circle with centre (2, −3) and radius 5."
+                ]
+              }
+            ],
+            "recap": "Slicing a double cone gives circles, ellipses, parabolas and hyperbolas. A circle is the set of points at a fixed distance from a centre. A parabola keeps equal distance from a focus and a directrix; an ellipse keeps a constant sum and a hyperbola a constant difference of distances to two foci. Eccentricity tells them apart.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The eccentricity of a parabola is",
+                  "options": ["0", "1", "less than 1", "more than 1"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The centre of x² + y² = 16 is",
+                  "options": ["(4, 4)", "(0, 0)", "(16, 0)", "(0, 4)"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The focus of y² = 12x is",
+                  "options": ["(12, 0)", "(3, 0)", "(0, 3)", "(4, 0)"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "For an ellipse, e is",
+                  "options": ["0", "1", "between 0 and 1", "more than 1"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "The foci of x²/25 + y²/9 = 1 are",
+                  "options": ["(±3, 0)", "(±4, 0)", "(±5, 0)", "(0, ±4)"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find the centre and radius of x² + y² − 4x + 6y − 3 = 0.",
+                  "answer": "Centre (2, −3), radius √(4 + 9 + 3) = 4."
+                },
+                {
+                  "q": "What is the latus rectum of y² = 4ax?",
+                  "answer": "4a."
+                },
+                {
+                  "q": "For a hyperbola, how are a, b and c related?",
+                  "answer": "c² = a² + b²."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "applications-of-vector-algebra",
+      "title": "Applications of Vector Algebra",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "lines-in-space",
+          "title": "Lines in space: direction cosines, angles and shortest distance",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find direction cosines and ratios of a line.",
+              "Write the equation of a line in vector and Cartesian forms.",
+              "Find the angle between two lines.",
+              "Find the shortest distance between two skew lines and between parallel lines."
+            ],
+            "prerequisites": ["Vectors.", "3D coordinates from Class 11."],
+            "keywords": [
+              {
+                "term": "Direction cosines",
+                "meaning": "Cosines l, m, n of the angles a line makes with the axes; l² + m² + n² = 1."
+              },
+              {
+                "term": "Direction ratios",
+                "meaning": "Numbers proportional to direction cosines."
+              },
+              {
+                "term": "Skew lines",
+                "meaning": "Lines that are neither parallel nor intersecting."
+              },
+              {
+                "term": "Shortest distance",
+                "meaning": "Length of the common perpendicular between two lines."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Room edges",
+                "steps": [
+                  "Point to the edge between the ceiling and front wall and the edge between the floor and side wall."
+                ],
+                "ask": ["Do they meet? Are they parallel?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Line lab",
+                "steps": [
+                  "Open the three-dimensional geometry activity on the wall. Draw lines through points and see skew lines and their common perpendicular.",
+                  "Groups write the line through (1, 2, 3) parallel to 2i + j − k."
+                ],
+                "ask": ["How many forms can you write it in?"],
+                "activity": {
+                  "id": "p11-maths-three-d"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Direction cosines l, m, n; direction ratios; DCs of the line through two points.",
+                  "Line: r = a + λb (vector); (x − x₁)/a = (y − y₁)/b = (z − z₁)/c (Cartesian).",
+                  "Angle: cos θ = |b₁ · b₂|/(|b₁||b₂|); perpendicular if b₁ · b₂ = 0.",
+                  "Shortest distance between skew lines = |(a₂ − a₁) · (b₁ × b₂)|/|b₁ × b₂|; parallel lines |b × (a₂ − a₁)|/|b|."
+                ],
+                "ask": ["Why is the common perpendicular the shortest path?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Angle",
+                "steps": ["Find the angle between the lines with direction ratios (1, 1, 2) and (√3 − 1, −√3 − 1, 4)."],
+                "ask": ["Are they perpendicular?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the vector equation of a line through a point a parallel to b."
+                ]
+              }
+            ],
+            "recap": "A line in space has direction cosines and direction ratios and can be written in vector form r = a + λb or Cartesian form. The angle between lines comes from the dot product of their directions. Skew lines never meet, and the shortest distance between them is along their common perpendicular, found with the cross product.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "l² + m² + n² equals",
+                  "options": ["0", "1", "3", "2"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Lines that are neither parallel nor intersecting are",
+                  "options": ["coplanar", "skew", "perpendicular", "concurrent"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The direction cosines of the x-axis are",
+                  "options": ["(0, 1, 0)", "(1, 0, 0)", "(0, 0, 1)", "(1, 1, 1)"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Two lines with direction ratios (1, 2, 3) and (3, 0, −1) are",
+                  "options": ["parallel", "perpendicular", "the same", "skew always"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The line through (1, 2, 3) parallel to 2i + j − k is",
+                  "options": [
+                    "(x − 1)/2 = (y − 2)/1 = (z − 3)/(−1)",
+                    "(x − 2)/1 = (y − 1)/2 = (z + 1)/3",
+                    "x/2 = y = −z",
+                    "(x + 1)/2 = (y + 2) = (z + 3)/(−1)"
+                  ],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What are direction ratios?",
+                  "answer": "Any three numbers proportional to the direction cosines of a line."
+                },
+                {
+                  "q": "When are two lines perpendicular?",
+                  "answer": "When the dot product of their direction vectors is zero."
+                },
+                {
+                  "q": "What are skew lines? Give an example in a room.",
+                  "answer": "Non-parallel lines that never meet, like a ceiling edge and a non-adjacent floor edge."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "applications-of-differential-calculus",
+      "title": "Applications of Differential Calculus",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "rates-extrema",
+          "title": "Rates of change, increasing functions and maxima and minima",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use derivatives as rates of change.",
+              "Find intervals where functions increase or decrease.",
+              "Find local maxima and minima with first and second derivative tests.",
+              "Solve real-life optimisation problems."
+            ],
+            "prerequisites": ["Differentiation.", "Graphs of functions."],
+            "keywords": [
+              {
+                "term": "Rate of change",
+                "meaning": "dy/dx, how fast y changes with x."
+              },
+              {
+                "term": "Increasing function",
+                "meaning": "f′(x) > 0 on an interval."
+              },
+              {
+                "term": "Critical point",
+                "meaning": "Where f′(x) = 0 or does not exist."
+              },
+              {
+                "term": "Local maximum",
+                "meaning": "A point higher than all nearby points."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Best box",
+                "steps": ["Give a square card of side 18 cm. Cut equal squares from corners and fold a box."],
+                "ask": ["What cut size gives the biggest box?"],
+                "materials": ["Square cards, scissors"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Optimise on the wall",
+                "steps": [
+                  "Open the application of derivatives activity on the wall. Change the corner cut and watch the volume graph peak.",
+                  "Groups write V(x) = x(18 − 2x)² and find where V′ = 0."
+                ],
+                "ask": ["Does the wall agree with your answer?"],
+                "activity": {
+                  "id": "p12-maths-derivatives"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Rate of change: area of a circle grows at dA/dt = 2πr dr/dt.",
+                  "Increasing when f′ > 0, decreasing when f′ < 0; find intervals from critical points.",
+                  "First derivative test (sign change) and second derivative test (f″ < 0 maximum, f″ > 0 minimum); absolute extrema on closed intervals.",
+                  "Optimisation: write the quantity as a function of one variable, differentiate, check."
+                ],
+                "ask": ["Why check the second derivative?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Fencing",
+                "steps": ["A farmer has 100 m of fence for a rectangle. Find the dimensions for the largest area."],
+                "ask": ["What shape is best?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the second derivative test for a local maximum."
+                ]
+              }
+            ],
+            "recap": "Derivatives measure rates of change. A function increases where f′ > 0 and decreases where f′ < 0. Critical points, found from f′ = 0, are tested by sign change or by f″ to find maxima and minima. These tools solve real problems like the largest box or the cheapest design.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A function is increasing where its derivative is",
+                  "options": ["negative", "positive", "zero", "undefined"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "At a local maximum, f′(x) is",
+                  "options": ["positive", "zero", "negative", "infinite"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "f(x) = x² − 4x has a minimum at x =",
+                  "options": ["4", "2", "0", "−2"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If r increases at 2 cm/s, the area of a circle at r = 5 cm increases at",
+                  "options": ["10π cm²/s", "20π cm²/s", "25π cm²/s", "5π cm²/s"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "From an 18 cm square, the corner cut for the largest open box is",
+                  "options": ["2 cm", "3 cm", "4 cm", "6 cm"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a critical point?",
+                  "answer": "A point where f′(x) = 0 or f′ does not exist."
+                },
+                {
+                  "q": "Find the maximum area of a rectangle with perimeter 100 m.",
+                  "answer": "A 25 m by 25 m square, area 625 m²."
+                },
+                {
+                  "q": "When is f″(c) < 0 at a critical point?",
+                  "answer": "Then c is a local maximum."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "differentials-and-partial-derivatives",
+      "title": "Differentials and Partial Derivatives",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Differentials and Partial Derivatives",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use linear approximation and differentials.",
+              "Estimate errors using differentials.",
+              "Find partial derivatives of functions of two variables.",
+              "Apply Euler's theorem for homogeneous functions."
+            ],
+            "prerequisites": ["Differentiation."],
+            "keywords": [
+              {
+                "term": "Differential",
+                "meaning": "dy = f'(x) dx, the approximate change in y."
+              },
+              {
+                "term": "Linear approximation",
+                "meaning": "f(x + h) is about f(x) + h f'(x) for small h."
+              },
+              {
+                "term": "Partial derivative",
+                "meaning": "Derivative with respect to one variable, others held fixed."
+              },
+              {
+                "term": "Homogeneous function",
+                "meaning": "f(tx, ty) = t to the power n times f(x, y)."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Square root guess",
+                "steps": ["Estimate root 26 without a calculator."],
+                "ask": ["How close can you get using root 25?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Error lab",
+                "steps": [
+                  "Groups measure a cube's side with a 1 mm error and estimate the volume error using differentials.",
+                  "They compare with the exact change."
+                ],
+                "ask": ["How good is the approximation?"],
+                "materials": ["Wooden cube", "Ruler", "Calculator"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Linear approximation: L(x) = f(a) + f'(a)(x - a) near a; root 26 is about 5 + 1/10 = 5.1.",
+                  "Differentials: dy = f'(x) dx; absolute error, relative error dy/y and percentage error 100 dy/y.",
+                  "For V = x cubed, percentage error in V is about 3 times that in x.",
+                  "Functions of two variables: partial derivatives fx and fy; second order fxx, fyy, fxy (equal for smooth functions).",
+                  "Euler's theorem: for a homogeneous function of degree n, x fx + y fy = n f; total differential df = fx dx + fy dy."
+                ],
+                "ask": ["Why does a small error in radius cause a bigger percentage error in a sphere's volume?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Cylinder check",
+                "steps": ["Pairs estimate the change in a tin's volume when radius grows by 1 %."],
+                "ask": ["Which variable matters more?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Use differentials to approximate root 36.1."
+                ]
+              }
+            ],
+            "recap": "Differentials estimate small changes and errors through linear approximation. Partial derivatives handle several variables, and Euler's theorem links them for homogeneous functions.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "If y = x squared, dy equals",
+                  "options": ["2x dx", "x dx", "x squared dx", "2 dx"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Linear approximation of root 25.1 is about",
+                  "options": ["5.01", "5.1", "5.5", "5.001"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If f = x squared y, fx is",
+                  "options": ["2xy", "x squared", "2x", "y"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If side has 1 % error, volume of a cube has about",
+                  "options": ["1 %", "2 %", "3 %", "6 %"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "For f = x cubed + y cubed, x fx + y fy equals",
+                  "options": ["f", "2f", "3f", "0"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Euler's theorem.",
+                  "answer": "For f homogeneous of degree n, x fx + y fy = n f."
+                },
+                {
+                  "q": "What is relative error?",
+                  "answer": "dy divided by y."
+                },
+                {
+                  "q": "Find fy for f = x squared + 3xy.",
+                  "answer": "3x."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "applications-of-integration",
+      "title": "Applications of Integration",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "area-under-curves",
+          "title": "Area under curves",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the area between a curve and the x-axis or y-axis.",
+              "Find areas bounded by simple curves such as circles, parabolas and ellipses.",
+              "Find the area between a curve and a line.",
+              "Interpret areas in real situations."
+            ],
+            "prerequisites": ["Definite integrals.", "Conic sections."],
+            "keywords": [
+              {
+                "term": "Area under a curve",
+                "meaning": "∫ from a to b of y dx when y ≥ 0."
+              },
+              {
+                "term": "Strip method",
+                "meaning": "Adding thin vertical or horizontal strips to find area."
+              },
+              {
+                "term": "Bounded region",
+                "meaning": "A region enclosed by curves and lines."
+              },
+              {
+                "term": "Symmetry",
+                "meaning": "Using equal parts of a figure to simplify area work."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Odd-shaped field",
+                "steps": ["Show a field with one curved edge. Ask how a farmer could find its area."],
+                "ask": ["Can we use rectangles?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Strips",
+                "steps": [
+                  "Groups estimate the area under y = x² from 0 to 2 using four rectangles, then compare with ∫ x² dx."
+                ],
+                "ask": ["How close was the estimate?"],
+                "materials": ["Graph paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Area = ∫ from a to b of y dx (vertical strips) or ∫ x dy (horizontal strips); take the size when the curve is below the axis.",
+                  "Circle x² + y² = a²: area πa²; ellipse πab, using symmetry.",
+                  "Parabola y² = 4ax and its latus rectum; area between y = x and y = x².",
+                  "Draw a sketch first, find intersection points, set limits."
+                ],
+                "ask": ["Why sketch before integrating?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Between curves",
+                "steps": ["Find the area between y = x² and y = x."],
+                "ask": ["Where do they meet?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the integral for the area under y = f(x) from x = a to x = b."
+                ]
+              }
+            ],
+            "recap": "Definite integrals give areas under curves using thin strips. With sketches, intersection points and symmetry, we find areas of circles, ellipses, parabolic regions and regions between curves and lines.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The area under y = 2 from x = 0 to 3 is",
+                  "options": ["2", "6", "3", "5"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The area of the circle x² + y² = 4 is",
+                  "options": ["2π", "4π", "16π", "π"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The area under y = x² from 0 to 3 is",
+                  "options": ["9", "27", "3", "6"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The area of the ellipse x²/9 + y²/4 = 1 is",
+                  "options": ["6π", "36π", "13π", "5π"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The area between y = x² and y = x is",
+                  "options": ["1/2", "1/6", "1/3", "1"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why take the size of the integral for a curve below the x-axis?",
+                  "answer": "The integral is negative there, but area is positive."
+                },
+                {
+                  "q": "Find the area under y = x from 0 to 4.",
+                  "answer": "8 square units."
+                },
+                {
+                  "q": "What is the first step in an area problem?",
+                  "answer": "Sketch the region and find the points of intersection."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ordinary-differential-equations",
+      "title": "Ordinary Differential Equations",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "solving-first-order-des",
+          "title": "Differential equations: order, degree and solutions",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find order and degree of differential equations.",
+              "Form a differential equation from a family of curves.",
+              "Solve variables-separable and homogeneous equations.",
+              "Solve linear first-order equations with an integrating factor."
+            ],
+            "prerequisites": ["Integration.", "Derivatives."],
+            "keywords": [
+              {
+                "term": "Differential equation",
+                "meaning": "An equation with derivatives of an unknown function."
+              },
+              {
+                "term": "Order",
+                "meaning": "The highest derivative in the equation."
+              },
+              {
+                "term": "General solution",
+                "meaning": "A solution with arbitrary constants."
+              },
+              {
+                "term": "Integrating factor",
+                "meaning": "e^(∫P dx) for dy/dx + Py = Q."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Growing money",
+                "steps": ["Ask: if money grows at a rate proportional to the amount, how does it grow over time?"],
+                "ask": ["Can you write the rate as an equation?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Classify",
+                "steps": [
+                  "Groups classify given equations as separable, homogeneous or linear, and write their order and degree."
+                ],
+                "ask": ["Which clue tells you the type?"],
+                "materials": ["Equation cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Order and degree (degree defined when the equation is a polynomial in derivatives).",
+                  "Forming equations by eliminating constants (y = Ae^(2x) gives y′ = 2y).",
+                  "Separable: dy/dx = g(x)h(y). Homogeneous: dy/dx = F(y/x), put y = vx.",
+                  "Linear: dy/dx + Py = Q; IF = e^(∫P dx); y × IF = ∫Q × IF dx + C. Uses: growth, decay, cooling."
+                ],
+                "ask": ["Why do general solutions have constants?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Solve",
+                "steps": ["Solve dy/dx + y/x = x² and the growth equation dP/dt = kP."],
+                "ask": ["Which method did each need?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the integrating factor for dy/dx + Py = Q."
+                ]
+              }
+            ],
+            "recap": "Differential equations link a function to its derivatives; their order is the highest derivative. We form them from families of curves and solve first-order ones by separating variables, by y = vx for homogeneous equations or by an integrating factor for linear ones. They model growth, decay and cooling.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The order of d²y/dx² + 3dy/dx = 0 is",
+                  "options": ["1", "2", "3", "0"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The number of constants in the general solution of a 2nd-order equation is",
+                  "options": ["1", "2", "0", "3"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The integrating factor of dy/dx + y/x = x² is",
+                  "options": ["x", "eˣ", "1/x", "log x"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "dy/dx = y has the general solution",
+                  "options": ["y = x + C", "y = Ceˣ", "y = Cx", "y = eˣ + C"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The solution of dy/dx + y/x = x² is",
+                  "options": ["xy = x⁴/4 + C", "y = x³ + C", "xy = x³ + C", "y = x⁴/4 + C"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Form the differential equation of y = Ae^(2x).",
+                  "answer": "dy/dx = 2y."
+                },
+                {
+                  "q": "What substitution solves a homogeneous equation?",
+                  "answer": "y = vx."
+                },
+                {
+                  "q": "Solve dy/dx = x/y.",
+                  "answer": "y² − x² = C."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "probability-distributions",
+      "title": "Probability Distributions",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "conditional-bayes-distributions",
+          "title": "Conditional probability, Bayes' theorem and random variables",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find conditional probability and use the multiplication rule.",
+              "Identify independent events.",
+              "Use the theorem of total probability and Bayes' theorem.",
+              "Find the probability distribution and mean of a random variable."
+            ],
+            "prerequisites": ["Probability from Class 11.", "Sets."],
+            "keywords": [
+              {
+                "term": "Conditional probability",
+                "meaning": "P(A given B) = P(A ∩ B)/P(B)."
+              },
+              {
+                "term": "Independent events",
+                "meaning": "P(A ∩ B) = P(A)P(B)."
+              },
+              {
+                "term": "Bayes' theorem",
+                "meaning": "Finds the probability of a cause given the result."
+              },
+              {
+                "term": "Random variable",
+                "meaning": "A number assigned to each outcome of an experiment."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Medical test",
+                "steps": [
+                  "A test is 99% accurate for a rare disease. Ask: if a person tests positive, are they almost surely ill?"
+                ],
+                "ask": ["What else should we know?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Probability lab",
+                "steps": [
+                  "Open the probability activity on the wall. Draw from two bags and track conditional probabilities on a tree.",
+                  "Groups draw a tree for picking a bag then a ball."
+                ],
+                "ask": ["How does the first pick change the second?"],
+                "activity": {
+                  "id": "p11-maths-probability"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "P(A|B) = P(A ∩ B)/P(B); multiplication rule P(A ∩ B) = P(A)P(B|A).",
+                  "Independent events: P(A ∩ B) = P(A)P(B); not the same as mutually exclusive.",
+                  "Total probability: P(A) = Σ P(Eᵢ)P(A|Eᵢ). Bayes: P(Eᵢ|A) = P(Eᵢ)P(A|Eᵢ)/Σ P(Eⱼ)P(A|Eⱼ).",
+                  "Random variable X, probability distribution (sum 1), mean E(X) = Σ xᵢpᵢ."
+                ],
+                "ask": ["Can two events be both independent and mutually exclusive?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Bags",
+                "steps": [
+                  "Bag I has 3 red, 4 black; bag II has 5 red, 6 black. A bag is chosen at random and a red ball drawn. Find the probability it came from bag II."
+                ],
+                "ask": ["Did the result surprise you?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for conditional probability."
+                ]
+              }
+            ],
+            "recap": "Conditional probability updates chances when we know something has happened. Independent events multiply their probabilities. The theorem of total probability combines cases, and Bayes' theorem works backwards from a result to its likely cause. A random variable's distribution lists values with probabilities, and its mean is the expected value.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "If A and B are independent, P(A ∩ B) equals",
+                  "options": ["P(A) + P(B)", "P(A)P(B)", "0", "1"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The probabilities of a distribution add to",
+                  "options": ["0", "1", "100", "any value"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If P(A ∩ B) = 0.2 and P(B) = 0.5, then P(A given B) is",
+                  "options": ["0.1", "0.4", "0.7", "0.25"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The mean of X taking 0, 1, 2 with probabilities 0.25, 0.5, 0.25 is",
+                  "options": ["0.5", "1", "1.5", "2"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Bag I: 3 red, 4 black; bag II: 5 red, 6 black. A red ball came from bag II with probability",
+                  "options": ["33/68", "35/68", "1/2", "5/11"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State Bayes' theorem in words.",
+                  "answer": "The probability of a cause given an outcome equals the probability of the cause times the outcome given it, divided by the total probability of the outcome."
+                },
+                {
+                  "q": "Are mutually exclusive events independent?",
+                  "answer": "No (unless one has probability 0); if one happens the other cannot."
+                },
+                {
+                  "q": "Find the expected number of heads in two coin tosses.",
+                  "answer": "1."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "discrete-mathematics",
+      "title": "Discrete Mathematics",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Discrete Mathematics",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define binary operations and their properties.",
+              "Check closure, associativity, identity and inverse.",
+              "Use propositions, connectives and truth tables.",
+              "Identify tautologies, contradictions and logical equivalence."
+            ],
+            "prerequisites": ["Sets and functions."],
+            "keywords": [
+              {
+                "term": "Binary operation",
+                "meaning": "A rule that combines two elements of a set to give an element of the same set."
+              },
+              {
+                "term": "Proposition",
+                "meaning": "A statement that is either true or false."
+              },
+              {
+                "term": "Tautology",
+                "meaning": "A compound statement that is always true."
+              },
+              {
+                "term": "Logical equivalence",
+                "meaning": "Two statements with identical truth tables."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "True or false",
+                "steps": ["Read statements: 7 is prime; Close the door; x + 2 = 5."],
+                "ask": ["Which are propositions?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Truth table workshop",
+                "steps": [
+                  "Groups build truth tables for p and q, p or q, not p, p implies q and p iff q.",
+                  "They test whether p or not p is a tautology."
+                ],
+                "ask": ["When is p implies q false?"],
+                "materials": ["Worksheets", "Cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A binary operation * on S maps S x S to S; addition on natural numbers is binary, subtraction is not.",
+                  "Properties: closure, commutative, associative, identity element, inverse; modular arithmetic tables (addition mod n).",
+                  "Propositions are true or false; connectives: negation, conjunction (and), disjunction (or), conditional (if then), biconditional.",
+                  "Truth tables find values of compound statements; p implies q is false only when p is true and q false.",
+                  "Tautology (always true), contradiction (always false), contingency; equivalences like De Morgan's laws and p implies q equivalent to not q implies not p."
+                ],
+                "ask": ["Is subtraction a binary operation on natural numbers?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Logic in daily life",
+                "steps": ["Pairs write three real-life if-then statements and their contrapositives."],
+                "ask": ["Are they still true?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the truth table for p implies q."
+                ]
+              }
+            ],
+            "recap": "Discrete mathematics studies binary operations with their properties and mathematical logic with connectives, truth tables, tautologies and equivalences.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A statement that is always true is a",
+                  "options": ["contradiction", "tautology", "contingency", "question"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Which is a proposition?",
+                  "options": ["Shut the window", "5 is an odd number", "How are you?", "Wow!"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "p implies q is false when",
+                  "options": ["p true, q true", "p true, q false", "p false, q true", "p false, q false"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Subtraction on natural numbers is",
+                  "options": ["a binary operation", "not a binary operation", "commutative", "associative"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The identity element for multiplication mod 5 on 1 to 4 is",
+                  "options": ["0", "1", "4", "5"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a binary operation?",
+                  "answer": "A rule combining two elements of a set into an element of the same set."
+                },
+                {
+                  "q": "State one De Morgan's law.",
+                  "answer": "not (p and q) is equivalent to not p or not q."
+                },
+                {
+                  "q": "What is a contradiction?",
+                  "answer": "A statement that is always false."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    }
+  ]
+}
