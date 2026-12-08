@@ -160,6 +160,57 @@ test("server serves files, blocks path traversal, sends security headers", async
   }
 });
 
+test("an online school's wall pages open only for a signed-in login", async () => {
+  const { store } = setup();
+  const pub = fs.mkdtempSync(path.join(os.tmpdir(), "mtpub-"));
+  for (const d of ["engine", "calibrate", "wall", "school"]) {
+    fs.mkdirSync(path.join(pub, d));
+    fs.writeFileSync(path.join(pub, d, "index.html"), `<h1>${d}</h1>`);
+  }
+  fs.writeFileSync(path.join(pub, "engine", "app.js"), "export {}");
+  const srv = createServer({ store, publicDir: pub, log: { error() {} }, lockWall: true });
+  await new Promise((r) => srv.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  const get = (p, cookie) => fetch(base + p, { redirect: "manual", headers: cookie ? { cookie } : {} });
+  try {
+    // no login: the activities and the pen set-up go to the wall's sign-in; the sign-in pages open
+    for (const p of ["/engine/", "/engine/index.html?a=x", "/calibrate/"]) {
+      const r = await get(p);
+      assert.equal(r.status, 302, p);
+      assert.equal(r.headers.get("location"), "/wall/");
+    }
+    assert.equal((await get("/wall/")).status, 200);
+    assert.equal((await get("/school/")).status, 200);
+    assert.equal((await get("/engine/app.js")).status, 200, "scripts the AR book shares still load");
+    assert.equal((await get("/engine/", "mt_session=" + "a".repeat(64))).status, 302, "a made-up cookie");
+    // a login sets the cookie, and the cookie opens the pages
+    const login = await fetch(base + "/api/auth/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: "office", password: "longpassword1" }),
+    });
+    assert.equal(login.status, 200);
+    const set = login.headers.get("set-cookie");
+    assert.match(set, /^mt_session=[a-f0-9]{64};.*HttpOnly/);
+    const cookie = set.split(";")[0];
+    const { token } = await login.json();
+    assert.equal((await get("/engine/", cookie)).status, 200);
+    assert.equal((await get("/calibrate/", cookie)).status, 200);
+    // a page already signed in (token, no cookie yet) gets the cookie on its next call
+    const me = await fetch(base + "/api/auth/me", { headers: { Authorization: "Bearer " + token } });
+    assert.match(me.headers.get("set-cookie") || "", /^mt_session=/);
+    // signing out ends it
+    const out = await fetch(base + "/api/auth/logout", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + token, cookie },
+    });
+    assert.match(out.headers.get("set-cookie"), /Max-Age=0/);
+    assert.equal((await get("/engine/", cookie)).status, 302);
+  } finally {
+    srv.close();
+  }
+});
+
 // ── School view ──
 async function schoolSetup() {
   const s = setup();

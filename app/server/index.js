@@ -28,7 +28,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createApi, DEMO_LICENCE, USAGE, dayKey } from "./api.js";
+import { createApi, DEMO_LICENCE, LIMITS, USAGE, dayKey } from "./api.js";
 import { createFileStore } from "./store-file.js";
 import { createSync } from "./sync.js";
 import { createAiWriter, readEnvFiles } from "./ai-writer.js";
@@ -102,6 +102,10 @@ export function createServer({
   about = null,
   activation = null, // a school MagicTouch hosts online: its setup link (server/cloud.js)
   behindProxy = false, // the client's address comes from X-Forwarded-For (the cloud's reverse proxy)
+  // The classroom wall's pages (the activities, the IR pen set-up) open only for a signed-in login.
+  // On by default for a school MagicTouch hosts online (behind the cloud's proxy); MT_LOCK_WALL=1
+  // turns it on for a school's own computer too.
+  lockWall = behindProxy,
 } = {}) {
   const api = createApi({
     ai,
@@ -138,6 +142,32 @@ export function createServer({
       return fs.existsSync(f) ? f : null;
     }
     return null;
+  }
+
+  // The wall's pages are plain files that the browser opens itself, with no Authorization header,
+  // so a login also gets an HttpOnly cookie with the same session token, and the server checks it
+  // before it sends one of those pages.
+  const COOKIE = "mt_session";
+  const LOCKED = /^\/(engine|calibrate)\//;
+  const cookieOf = (req) => {
+    const m = new RegExp("(?:^|;\\s*)" + COOKIE + "=([a-f0-9]{64})").exec(req.headers.cookie || "");
+    return m ? m[1] : null;
+  };
+  const cookieFor = (req, token) => {
+    const secure = behindProxy || req.socket.encrypted ? "; Secure" : "";
+    return token
+      ? `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${LIMITS.sessionDays * 86400}${secure}`
+      : `${COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`;
+  };
+  // the cookie to set after an API call: a new login, a sign-out, or a signed-in page that has no cookie yet
+  async function sessionCookie(req, path, out) {
+    if (path === "/api/auth/logout") return cookieFor(req, null);
+    if (out.status !== 200) return null;
+    const fresh = out.body && typeof out.body.token === "string" && /^[a-f0-9]{64}$/i.test(out.body.token);
+    if (fresh) return cookieFor(req, out.body.token.toLowerCase());
+    const m = /^Bearer\s+([a-f0-9]{64})$/i.exec(req.headers.authorization || "");
+    if (!m || cookieOf(req) === m[1].toLowerCase()) return null;
+    return (await api.userOfToken(m[1])) ? cookieFor(req, m[1].toLowerCase()) : null;
   }
 
   function send(res, status, headers, body) {
@@ -194,10 +224,15 @@ export function createServer({
           req.socket.remoteAddress ||
           "?",
       });
+      const cookie = await sessionCookie(req, url.pathname, out);
       return send(
         res,
         out.status,
-        { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "no-store",
+          ...(cookie ? { "Set-Cookie": cookie } : {}),
+        },
         JSON.stringify(out.body),
       );
     }
@@ -260,6 +295,9 @@ export function createServer({
     const file = resolveFile(url.pathname);
     if (!file) return send(res, 404, { "Content-Type": "text/plain; charset=utf-8" }, "Not found");
     const ext = path.extname(file).toLowerCase();
+    // a wall page with no signed-in login goes to the wall's sign-in
+    if (lockWall && ext === ".html" && LOCKED.test(url.pathname) && !(await api.userOfToken(cookieOf(req))))
+      return send(res, 302, { Location: "/wall/", "Cache-Control": "no-store" }, "");
     const stat = fs.statSync(file);
     const headers = {
       "Content-Type": MIME[ext] || "application/octet-stream",
@@ -365,6 +403,7 @@ async function main() {
     ai,
     about,
     signup: process.env.MT_SIGNUP || "first",
+    lockWall: process.env.MT_LOCK_WALL === "1",
     licence: licenceLoader(process.env.MT_LICENCE || path.join(dataDir, "licence.json")),
   });
   server.on("error", (e) => {

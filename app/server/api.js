@@ -750,6 +750,9 @@ export function createApi({
   Object.assign(routes, parentRoutes({ store, now, ok, err, dayKey: (ms) => dayKey(ms, timeZone), licence, teams }));
 
   return {
+    // The signed-in user behind a session token (the wall's cookie: server/index.js), or null.
+    userOfToken: (token) =>
+      /^[a-f0-9]{64}$/i.test(String(token || "")) ? currentUser({ authorization: "Bearer " + token }) : null,
     async handle({ method, path, headers = {}, body = {}, query = {}, ip = "local" }) {
       const route = routes[`${method} ${path}`];
       if (!route)
