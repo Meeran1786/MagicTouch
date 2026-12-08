@@ -480,8 +480,6 @@ export function createFileStore(file) {
         usage,
         // the school's logo and name, so MagicTutor and the parent page at home show them too
         branding: (data.settings && data.settings.branding) || {},
-        // the languages the school turned on, so the pages at home offer the same ones
-        languages: (data.settings && data.settings.languages) || [],
       });
     },
     // The cloud copy takes the school's snapshot as it is (sign-ins made at home are kept).
@@ -494,7 +492,6 @@ export function createFileStore(file) {
       data.settings = {
         ...(data.settings || {}),
         branding: structuredClone(snap.branding || {}),
-        languages: Array.isArray(snap.languages) ? snap.languages.slice() : [],
       };
       const ids = new Set(Object.keys(r.students));
       data.studentSessions = data.studentSessions.filter((x) => ids.has(x.studentId));

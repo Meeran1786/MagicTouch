@@ -814,37 +814,18 @@ $("simLook").addEventListener("click", async (e) => {
   }
 });
 
-// languages: English always; Hindi, Telugu and Urdu only once the school turns them on
-// (a language the owner's licence gives is on and cannot be turned off here)
+// languages: English always; Hindi, Telugu and Urdu once MagicTouch turns them on for the school
+// (owner console or licence). The school admin sees them here but cannot change them.
 function drawLangs(d) {
-  const mine = d.schoolLanguages || [];
   const on = d.languages || ["en-IN"];
   $("langsOn")
     .querySelectorAll("input[data-lang]")
     .forEach((i) => {
       i.checked = on.includes(i.dataset.lang);
-      i.disabled = on.includes(i.dataset.lang) && !mine.includes(i.dataset.lang);
-      i.closest("label").title = i.disabled ? "Turned on by MagicTouch for your school" : "";
+      i.disabled = true;
     });
+  MagicAudio.setLanguages(on);
 }
-$("langsOn").addEventListener("change", async () => {
-  const languages = [...$("langsOn").querySelectorAll("input[data-lang]")]
-    .filter((i) => i.checked && !i.disabled)
-    .map((i) => i.dataset.lang);
-  try {
-    const d = await api("POST", "/api/school/settings", { languages });
-    drawLangs(d);
-    MagicAudio.setLanguages(d.languages);
-    $("langMsg").textContent =
-      d.languages.length > 1
-        ? "Saved. The language switch shows on every page from the next time it opens."
-        : "Saved. Every page is in English only.";
-    $("langMsg").classList.remove("err");
-  } catch (err) {
-    $("langMsg").textContent = err.message;
-    $("langMsg").classList.add("err");
-  }
-});
 
 // ══ boot ══
 async function start() {

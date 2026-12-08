@@ -54,15 +54,12 @@ test("the school logo: set by a school login, read without one, sent to the clou
     token,
   );
   assert.equal(r.status, 400, "no SVG (it can carry script)");
-  // languages: English only until the school turns one on; unknown ones are dropped
-  r = await call("POST", "/api/school/settings", { languages: ["te-IN", "fr-FR", "en-IN"] }, token);
-  assert.equal(r.status, 200, JSON.stringify(r.body));
-  assert.deepEqual(r.body.languages, ["en-IN", "te-IN"]);
-  assert.deepEqual((await call("GET", "/api/branding")).body.languages, ["en-IN", "te-IN"]);
-  assert.equal((await call("POST", "/api/school/settings", { languages: "hi-IN" }, token)).status, 400);
+  // languages: English only; the school login cannot turn one on (MagicTouch does, on request)
+  r = await call("POST", "/api/school/settings", { languages: ["te-IN"] }, token);
+  assert.equal(r.status, 403);
+  assert.deepEqual((await call("GET", "/api/branding")).body.languages, ["en-IN"]);
   const snap = await store.exportSnapshot([], "2026-01-01");
   assert.equal(snap.branding.logo, LOGO);
-  assert.deepEqual(snap.languages, ["te-IN"]);
 
   // the cloud copy keeps it and serves it at /s/<id>/api/branding and at the school's own address
   const cloud = createCloud({ dir: path.join(dir, "cloud"), domain: "magictouch.maqsusi.education", log: {} });
@@ -79,7 +76,7 @@ test("the school logo: set by a school login, read without one, sent to the clou
   assert.equal(sync.body.home, home);
   const b = await cloud.handle({ method: "GET", path: `/s/${id}/api/branding` });
   assert.equal(b.body.logo, LOGO);
-  assert.deepEqual(b.body.languages, ["en-IN", "te-IN"]);
+  assert.deepEqual(b.body.languages, ["en-IN"], "only the owner turns languages on");
   assert.equal(cloud.schoolOfHost("ms.magictouch.maqsusi.education"), id);
   assert.equal(cloud.schoolOfHost("xx.magictouch.maqsusi.education"), null);
   assert.equal(cloud.setSlug(id, "model-school"), "https://model-school.magictouch.maqsusi.education");

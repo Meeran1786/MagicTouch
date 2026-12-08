@@ -274,16 +274,21 @@
         <section class="panel">
           <h2>Languages</h2>
           <p class="sv-help">
-            Every wall, MagicTeacher page, MagicTutor and the parent page are in English. Turn on a second language and
-            a language switch appears on them: the words on screen and the voice change together.
+            Every wall, MagicTeacher page, MagicTutor and the parent page are in English. A second language is turned on
+            by MagicTouch on request: ask us, and a language switch appears on every page, changing the words on screen
+            and the voice together.
           </p>
           <div class="sv-langs" id="langsOn" role="group" aria-label="Languages turned on">
             <label class="sv-lang"><input type="checkbox" checked disabled /> English <small>always on</small></label>
-            <label class="sv-lang"><input type="checkbox" data-lang="hi-IN" /> <span lang="hi">हिंदी</span> Hindi</label>
             <label class="sv-lang"
-              ><input type="checkbox" data-lang="te-IN" /> <span lang="te">తెలుగు</span> Telugu</label
+              ><input type="checkbox" data-lang="hi-IN" disabled /> <span lang="hi">हिंदी</span> Hindi</label
             >
-            <label class="sv-lang"><input type="checkbox" data-lang="ur-IN" /> <span lang="ur">اردو</span> Urdu</label>
+            <label class="sv-lang"
+              ><input type="checkbox" data-lang="te-IN" disabled /> <span lang="te">తెలుగు</span> Telugu</label
+            >
+            <label class="sv-lang"
+              ><input type="checkbox" data-lang="ur-IN" disabled /> <span lang="ur">اردو</span> Urdu</label
+            >
           </div>
           <p id="langMsg" class="sv-msg" role="status"></p>
         </section>
