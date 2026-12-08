@@ -218,6 +218,18 @@ async function schoolSetup() {
   return { ...s, admin };
 }
 
+test("the School view sees which logins have never signed in", async () => {
+  const { call, admin } = await schoolSetup();
+  await call("POST", "/api/school/accounts", { username: "room-1a", password: "classroom1" }, admin.token);
+  await call("POST", "/api/school/accounts", { username: "room-1b", password: "classroom1" }, admin.token);
+  await call("POST", "/api/auth/login", { username: "room-1a", password: "classroom1" });
+  const walls = (await call("GET", "/api/school/usage?days=14", {}, admin.token)).body.walls;
+  const by = Object.fromEntries(walls.map((w) => [w.username, w]));
+  assert.ok(by["office"].lastLoginAt, "the admin signed in");
+  assert.ok(by["room-1a"].lastLoginAt, "a wall that signed in");
+  assert.equal(by["room-1b"].lastLoginAt, null, "a wall that never signed in");
+});
+
 test("first login is the school's; it adds classroom logins, a wall can't see the School view", async () => {
   const { call, admin } = await schoolSetup();
   assert.equal(admin.role, "school");

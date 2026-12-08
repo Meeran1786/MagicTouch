@@ -36,44 +36,55 @@
       </defs>
     </svg>
 
-    <!-- sign in -->
+    <!-- sign in: the school's welcome beside the login card -->
     <div id="svAuth" class="view hidden">
-      <main class="auth">
-        <div class="auth-school" id="brandBox" hidden>
-          <img id="brandLogo" class="auth-logo" alt="" hidden /><span
-            id="brandName"
-            class="auth-school-name"
-            data-no-translate
-            hidden
-          ></span>
-        </div>
-        <div class="auth-brand">
-          <svg aria-hidden="true"><use href="#i-mark" /></svg><span>MagicTouch</span>
-        </div>
-        <h1>School view</h1>
-        <p class="auth-sub">
-          For the principal, HODs and floor in-charges. Sign in with a school login to see how every classroom wall is
-          used.
-        </p>
-        <form id="svForm" class="auth-form" novalidate>
-          <label
-            >School login<input
-              id="svUser"
-              type="text"
-              autocomplete="username"
-              autocapitalize="none"
-              spellcheck="false"
-              required
-          /></label>
-          <label>Password<input id="svPass" type="password" autocomplete="current-password" required /></label>
-          <button type="submit" class="btn btn-primary" id="svSubmit">Sign in</button>
-        </form>
-        <p id="svError" class="auth-error" role="alert"></p>
-        <p class="auth-foot">
-          Teachers open the classroom wall on the classroom computer with their own login. Usage is counted per wall,
-          never per child.
-        </p>
-      </main>
+      <div class="sv-auth">
+        <aside class="sv-welcome">
+          <div class="auth-school" id="brandBox" hidden>
+            <img id="brandLogo" class="auth-logo" alt="" hidden /><span
+              id="brandName"
+              class="auth-school-name"
+              data-no-translate
+              hidden
+            ></span>
+          </div>
+          <h2 class="sv-welcome-title">Your school's MagicTouch office</h2>
+          <ul class="sv-welcome-list">
+            <li>
+              <b>Every classroom wall</b
+              ><span>Which walls are on now, what each class is doing and the time used.</span>
+            </li>
+            <li>
+              <b>Syllabus on the walls</b><span>Chapters taught from MagicTeacher's lesson plans, class by class.</span>
+            </li>
+            <li><b>Logins</b><span>A login for every classroom wall, and who has not signed in yet.</span></li>
+            <li><b>Reports</b><span>Usage and teaching reports, ready to download for the management.</span></li>
+          </ul>
+          <p class="sv-welcome-foot">Usage is counted per wall, never per child.</p>
+        </aside>
+        <main class="auth">
+          <div class="auth-brand">
+            <svg aria-hidden="true"><use href="#i-mark" /></svg><span>MagicTouch</span>
+          </div>
+          <h1>School admin sign-in</h1>
+          <p class="auth-sub">For the principal, HODs and office. Teachers sign in on the classroom wall.</p>
+          <form id="svForm" class="auth-form" novalidate>
+            <label
+              >School login<input
+                id="svUser"
+                type="text"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+            /></label>
+            <label>Password<input id="svPass" type="password" autocomplete="current-password" required /></label>
+            <button type="submit" class="btn btn-primary" id="svSubmit">Sign in</button>
+          </form>
+          <p id="svError" class="auth-error" role="alert"></p>
+          <p class="auth-foot">Forgot the password? Ask MagicTouch support to set a new one.</p>
+        </main>
+      </div>
     </div>
 
     <!-- school view -->
@@ -82,7 +93,8 @@
         <span data-slot="who" id="svSchool"></span>
         <button type="button" data-slot="out" id="svLogout">Sign out</button>
         <nav class="sv-tabs" role="tablist" data-slot="tabs">
-          <button type="button" role="tab" data-tab="usage" aria-selected="true">Usage</button>
+          <button type="button" role="tab" data-tab="today" aria-selected="true">Today</button>
+          <button type="button" role="tab" data-tab="usage" aria-selected="false">Usage</button>
           <button type="button" role="tab" data-tab="teaching" aria-selected="false">Teaching</button>
           <button type="button" role="tab" data-tab="logins" aria-selected="false">Logins</button>
           <button type="button" role="tab" data-tab="teams" aria-selected="false">Teams and looks</button>
@@ -90,7 +102,48 @@
         </nav>
       </header>
 
-      <main class="sv-body" id="tabUsage">
+      <main class="sv-body sv-today" id="tabToday">
+        <div class="td-head">
+          <div class="td-hello">
+            <span id="tdDate"></span>
+            <h1 id="tdHello">Welcome</h1>
+          </div>
+          <div class="td-actions">
+            <button type="button" class="btn btn-primary" data-go="logins">Add a login</button>
+            <button type="button" class="btn btn-line" data-go="usage">Usage report</button>
+            <button type="button" class="btn btn-line" data-go="teaching">Teaching report</button>
+          </div>
+        </div>
+        <section class="kpis" id="tdKpis"></section>
+        <div class="td-grid">
+          <div class="td-col">
+            <section class="panel">
+              <h2>Classrooms right now</h2>
+              <div id="tdNow" class="tbl-wrap"></div>
+            </section>
+            <section class="panel">
+              <h2>Syllabus by class</h2>
+              <p class="sv-help">
+                Chapters taught on each wall from MagicTeacher's lesson plans, over the last 120 days.
+              </p>
+              <div id="tdSyllabus"></div>
+            </section>
+          </div>
+          <div class="td-col">
+            <section class="panel">
+              <h2>Needs your attention</h2>
+              <div id="tdAttention" class="td-alerts"></div>
+            </section>
+            <section class="panel">
+              <h2>Most used this week</h2>
+              <div id="tdTop"></div>
+            </section>
+          </div>
+        </div>
+        <p class="sv-note">Counted per classroom wall. MagicTouch keeps no names, photos or marks of children.</p>
+      </main>
+
+      <main class="sv-body hidden" id="tabUsage">
         <div class="sv-filters">
           <div class="seg sv-period" id="svPeriod" role="radiogroup" aria-label="Period">
             <button type="button" role="radio" data-days="1">Today</button>

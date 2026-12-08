@@ -83,6 +83,11 @@ export function createFileStore(file) {
       label: u.label || "",
       disabled: !!u.disabled,
       createdAt: u.createdAt,
+      // when the login last signed in (older stores: its newest session)
+      lastLoginAt:
+        u.lastLoginAt ||
+        data.sessions.reduce((m, x) => (x.userId === u.id && x.createdAt > m ? x.createdAt : m), 0) ||
+        null,
     };
   const view = (u) => ({
     app: u.app,
@@ -124,6 +129,8 @@ export function createFileStore(file) {
     },
     async createSession({ tokenHash, userId, expiresAt }) {
       data.sessions.push({ tokenHash, userId, expiresAt, createdAt: Date.now() });
+      const u = data.users.find((x) => x.id === userId);
+      if (u) u.lastLoginAt = Date.now();
       await save();
     },
     async findSession(tokenHash) {

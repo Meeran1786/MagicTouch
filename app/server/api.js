@@ -246,6 +246,7 @@ export function createApi({
     role: u.role || "wall",
     disabled: !!u.disabled,
     createdAt: u.createdAt || null,
+    lastLoginAt: u.lastLoginAt || null,
   });
 
   const routes = {
