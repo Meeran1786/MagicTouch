@@ -94,19 +94,15 @@
         <section class="ow-page" data-page="schools">
           <section class="ow-head">
             <div>
+              <p class="ow-eyebrow" id="owWallsLine"></p>
               <h1>Schools &amp; licences</h1>
-              <p class="ow-lead" id="owDomain"></p>
+              <p class="ow-lead">Who has which plan, how many walls, what is switched on, and when it renews.</p>
+              <p class="ow-lead ow-small-lead" id="owDomain"></p>
             </div>
             <button class="ow-btn ow-primary" id="owAddOpen" type="button" data-need="schools">Add a school</button>
           </section>
 
-          <section class="ow-kpis" aria-label="Summary">
-            <div class="ow-kpi"><b id="kSchools">0</b><span>Schools</span></div>
-            <div class="ow-kpi"><b id="kActive">0</b><span>Used in the last 7 days</span></div>
-            <div class="ow-kpi"><b id="kStudents">0</b><span>Students</span></div>
-            <div class="ow-kpi"><b id="kMinutes">0</b><span>Minutes on phones, 7 days</span></div>
-            <div class="ow-kpi ow-kpi-warn"><b id="kQuiet">0</b><span>Not synced in 3 days</span></div>
-          </section>
+          <section class="ow-kpis ow-plans" aria-label="Plans" id="owPlans"></section>
 
           <section id="owAdd" class="ow-card ow-add" hidden>
             <h2>Add a school</h2>
@@ -171,16 +167,34 @@
               ><span class="ow-sr">Find a school</span
               ><input id="owFind" type="search" placeholder="Find a school by name or short name"
             /></label>
-            <div class="ow-filter" role="group" aria-label="Show">
-              <button type="button" data-f="all" aria-pressed="true">All</button>
-              <button type="button" data-f="active" aria-pressed="false">Active</button>
-              <button type="button" data-f="quiet" aria-pressed="false">Quiet</button>
-              <button type="button" data-f="off" aria-pressed="false">Turned off</button>
-            </div>
+            <div class="ow-filter" role="group" aria-label="Show" id="owFilters"></div>
           </section>
 
-          <section id="owList" class="ow-list" aria-live="polite"></section>
-          <p id="owEmpty" class="ow-empty" hidden>No schools match.</p>
+          <div class="ow-split">
+            <section class="ow-card ow-table-card">
+              <table class="ow-table" id="owTable">
+                <thead>
+                  <tr>
+                    <th>School</th>
+                    <th>Plan</th>
+                    <th class="num">Walls used</th>
+                    <th>Switched on</th>
+                    <th>Term</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="owEmpty" class="ow-empty" hidden>No schools match.</p>
+            </section>
+            <aside class="ow-card ow-edit" id="scEdit" aria-labelledby="scTitle">
+              <button class="ow-btn ow-small ow-edit-close" type="button" id="scClose">Close</button>
+              <p class="ow-eyebrow">Selected school</p>
+              <h2 id="scTitle">Pick a school</h2>
+              <p class="ow-lead" id="scHint">Pick a row to see its licence.</p>
+              <div id="scBody" hidden></div>
+            </aside>
+          </div>
         </section>
 
         <!-- products & prices -->

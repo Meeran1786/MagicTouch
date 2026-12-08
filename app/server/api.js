@@ -703,6 +703,17 @@ export function createApi({
       if (password.length < LIMITS.passwordMin || password.length > LIMITS.passwordMax)
         return err(400, `Use a password of at least ${LIMITS.passwordMin} characters.`);
       if (await store.findUserByName(username)) return err(409, "That login is already taken.");
+      // the licence may say how many classroom walls the school has bought (online schools: the owner console)
+      if (role === "wall") {
+        const l = typeof licence === "function" ? await licence() : licence;
+        const max = Number(l && l.walls) || 0;
+        const walls = (await store.listUsers()).filter((x) => (x.role || "wall") === "wall").length;
+        if (max && walls >= max)
+          return err(
+            403,
+            `Your licence covers ${max} classroom wall${max === 1 ? "" : "s"}, and all are in use. Ask MagicTouch to add walls.`,
+          );
+      }
       const u = await store.createUser({ username, role, label: cleanLabel(body.label), ...hashPassword(password) });
       return ok({ account: pubAccount({ ...u, role, label: cleanLabel(body.label) }) });
     },

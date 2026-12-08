@@ -202,3 +202,73 @@ test("products: one price list; a price change is kept in the history; checks", 
   });
   assert.equal(p2.body.products.find((p) => p.id === id).price, 499);
 });
+
+test("licences: walls, renewals, status; an online school's licence carries the wall count", async () => {
+  let t = Date.parse("2026-12-09T06:00:00Z");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mt-lic-"));
+  const cloud = createCloud({ dir, domain: "magictouch.maqsusi.education", log: {}, now: () => t });
+  cloud.setOwner("meeran", "a-long-owner-pass");
+  const call = (method, p, body, token) =>
+    cloud.handle({
+      method,
+      path: p,
+      body: body || {},
+      headers: token ? { authorization: "Bearer " + token } : {},
+      ip: "1.1.1.1",
+    });
+  let T = (await call("POST", "/api/owner/login", { username: "meeran", password: "a-long-owner-pass" })).body.token;
+  const { id } = (await call("POST", "/api/owner/schools", { name: "Maqsusi Kids", slug: "mk" }, T)).body;
+  const row = async () => (await call("GET", "/api/owner/schools", null, T)).body.schools.find((x) => x.id === id);
+  assert.equal((await row()).status.k, "setup", "an online school waits for its setup first");
+  assert.equal((await call("POST", "/api/owner/school", { id, plan: "Gold" }, T)).status, 400);
+  assert.equal((await call("POST", "/api/owner/school", { id, walls: -1 }, T)).status, 400);
+  assert.equal(
+    (await call("POST", "/api/owner/school", { id, startsOn: "2027-01-01", validUntil: "2026-12-31" }, T)).status,
+    400,
+  );
+  const up = await call("POST", "/api/owner/school", { id, plan: "Standard", walls: 4 }, T);
+  assert.equal(up.body.school.walls, 4);
+  assert.equal(up.body.school.wallsUsed, 0);
+  assert.equal(cloud.hosted(id).licence().walls, 4, "the school server gets the wall count");
+
+  // renew with no term yet: 12 months from today
+  let r = await call("POST", "/api/owner/school/renew", { id, months: 12 }, T);
+  assert.equal(r.body.school.startsOn, "2026-12-09");
+  assert.equal(r.body.school.validUntil, "2027-12-08");
+  // renew again: on from the present end
+  r = await call("POST", "/api/owner/school/renew", { id }, T);
+  assert.equal(r.body.school.validUntil, "2028-12-08");
+  assert.equal(r.body.school.renewals.length, 2);
+  assert.equal((await call("POST", "/api/owner/school/renew", { id, months: 5 }, T)).status, 400);
+
+  // add and take away walls
+  assert.equal((await call("POST", "/api/owner/school/walls", { id, add: 2 }, T)).body.school.walls, 6);
+  assert.equal((await call("POST", "/api/owner/school/walls", { id, add: -10 }, T)).status, 400);
+
+  // statuses by date (activated so the setup step is past)
+  cloud.reload();
+  const reg = JSON.parse(fs.readFileSync(path.join(dir, "schools.json"), "utf8"));
+  reg.schools[id].activated = new Date(t).toISOString();
+  reg.schools[id].validUntil = "2027-01-10";
+  fs.writeFileSync(path.join(dir, "schools.json"), JSON.stringify(reg));
+  cloud.reload();
+  assert.deepEqual((await row()).status, { k: "renew", label: "Renews in 32 days", days: 32 });
+  t = Date.parse("2027-01-12T06:00:00Z");
+  T = (await call("POST", "/api/owner/login", { username: "meeran", password: "a-long-owner-pass" })).body.token;
+  assert.equal((await row()).status.k, "ended");
+  // after an end date has passed, a renewal starts today
+  r = await call("POST", "/api/owner/school/renew", { id, months: 3 }, T);
+  assert.equal(r.body.school.validUntil, "2027-04-11");
+  assert.equal(r.body.school.status.k, "active");
+  await call("POST", "/api/owner/school", { id, off: true }, T);
+  assert.equal((await row()).status.k, "off");
+
+  // sales can see licences but not renew
+  const inv = await call("POST", "/api/owner/team", { username: "ravi.sales", name: "Ravi", role: "sales" }, T);
+  const R = (await call("POST", "/api/owner/invite", { code: codeOf(inv.body.link), password: "ravi-long-password" }))
+    .body.token;
+  assert.equal((await call("POST", "/api/owner/school/renew", { id }, R)).status, 403);
+  const log = (await call("GET", "/api/owner/team", null, T)).body.log.map((l) => l.text);
+  assert.ok(log.some((x) => /renewed Maqsusi Kids for 12 months, to 2027-12-08/.test(x)));
+  assert.ok(log.some((x) => /added 2 walls for Maqsusi Kids: now 6/.test(x)));
+});

@@ -149,6 +149,17 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
   const ownerSessions = new Map(); // token hash → { exp, username, role }
   const ownerFails = new Map(); // ip → { n, until }
   const LANGS = ["hi-IN", "te-IN", "ur-IN"];
+  const PLANS = ["Lite", "Standard", "Premium", "Trial"];
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const RENEW_DAYS = 45; // "renews in N days" from 45 days before the end
+  const YMD = /^\d{4}-\d{2}-\d{2}$/;
+  // a date N months on from YYYY-MM-DD (31 Jan + 1 month → 28/29 Feb)
+  const addMonths = (ymd, n) => {
+    const [y, m, d] = ymd.split("-").map(Number);
+    const last = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))).toISOString().slice(0, 10);
+  };
+  const addDays = (ymd, n) => new Date(Date.parse(ymd + "T00:00:00Z") + n * DAY_MS).toISOString().slice(0, 10);
   // the business side: team logins with roles, the price list, the activity log (server/office.js)
   const office = createOffice({ dir, now });
   const tokenOf = (headers) => {
@@ -181,18 +192,43 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
   };
   async function schoolFacts(id) {
     const s = hostingOf(id) === "online" ? { store: hostedStore(id) } : school(id);
-    if (!s) return { students: 0, sections: 0, minutes7: 0, activeDays7: 0 };
+    if (!s) return { wallsUsed: null, students: 0, sections: 0, minutes7: 0, activeDays7: 0 };
     const roster = await s.store.getRoster();
     const to = dayKey(now(), timeZone);
     const from = dayKey(now() - 6 * 24 * 60 * 60 * 1000, timeZone);
     const use = await s.store.getUsage(from, to);
     const days = new Set(use.filter((u) => u.seconds > 0).map((u) => u.day));
+    // an online school's wall logins are on this cloud; a school on its own computer keeps its own
+    const wallsUsed =
+      hostingOf(id) === "online"
+        ? (await s.store.listUsers()).filter((u) => (u.role || "wall") === "wall").length
+        : null;
     return {
+      wallsUsed,
       students: roster.students.length,
       sections: roster.sections.length,
       minutes7: Math.round(use.reduce((a, u) => a + (u.seconds || 0), 0) / 60),
       activeDays7: days.size,
     };
+  }
+  // the one status a school's licence row shows, the most urgent first (the dashboard and the
+  // payment reminders of later stages read the same)
+  const today = () => dayKey(now(), timeZone);
+  const daysTo = (ymd) => Math.round((Date.parse(ymd + "T00:00:00Z") - Date.parse(today() + "T00:00:00Z")) / DAY_MS);
+  function licenceStatus(x) {
+    if (x.off) return { k: "off", label: "Turned off" };
+    if (x.hosting === "online" && !x.activated) return { k: "setup", label: "Waiting for setup" };
+    if (x.validUntil) {
+      const d = daysTo(x.validUntil);
+      if (d < 0) return { k: "ended", label: `Ended ${-d} day${d === -1 ? "" : "s"} ago`, days: d };
+      if (d <= RENEW_DAYS)
+        return { k: "renew", label: d === 0 ? "Ends today" : `Renews in ${d} day${d === 1 ? "" : "s"}`, days: d };
+    }
+    if (x.walls && x.wallsUsed !== null && x.wallsUsed > x.walls) return { k: "over", label: "Over wall limit" };
+    if (x.hosting !== "online" && (!x.lastSync || now() - Date.parse(x.lastSync) > 3 * DAY_MS))
+      return { k: "quiet", label: x.lastSync ? "Not syncing" : "Not synced yet" };
+    if (!x.validUntil) return { k: "noterm", label: "No end date" };
+    return { k: "active", label: "Active" };
   }
   async function ownerList() {
     const out = [];
@@ -215,8 +251,13 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
         ...(hostingOf(id) === "online"
           ? { activated: s.activated || null, setupWaiting: !!s.setupHash && !s.activated }
           : {}),
-        ...(s.off ? { students: 0, sections: 0, minutes7: 0, activeDays7: 0 } : await schoolFacts(id)),
+        walls: Number(s.walls) || 0,
+        startsOn: s.startsOn || "",
+        renewals: (s.renewals || []).slice(0, 10),
+        ...(s.off ? { wallsUsed: null, students: 0, sections: 0, minutes7: 0, activeDays7: 0 } : await schoolFacts(id)),
       });
+      const x = out[out.length - 1];
+      x.status = licenceStatus(x);
     }
     return out.sort((a, b) => a.name.localeCompare(b.name));
   }
@@ -352,7 +393,8 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       }
       return err(404, "Not found.");
     }
-    if (p === "/api/owner/schools" && method === "GET") return ok({ schools: await ownerList(), domain });
+    if (p === "/api/owner/schools" && method === "GET")
+      return ok({ schools: await ownerList(), domain, plans: PLANS, renewDays: RENEW_DAYS });
     if (p === "/api/owner/schools" && method === "POST") {
       const name = String(body.name || "").trim();
       if (!name) return err(400, "Give the school's name.");
@@ -372,6 +414,23 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       const id = String(body.id || "");
       const s = reg.schools[id];
       if (!s) return err(404, "No such school.");
+      // check everything first, so a refused change leaves the school as it was
+      const pl = body.plan !== undefined ? String(body.plan || "") : undefined;
+      if (pl && !PLANS.includes(pl)) return err(400, "Pick Lite, Standard, Premium or Trial.");
+      const w = body.walls !== undefined ? Number(body.walls) : undefined;
+      if (w !== undefined && (!Number.isInteger(w) || w < 0 || w > 500))
+        return err(400, "Walls: a whole number from 0 to 500.");
+      const dates = {};
+      for (const k of ["validUntil", "startsOn"])
+        if (body[k] !== undefined) {
+          const v = String(body[k] || "");
+          if (v && !YMD.test(v)) return err(400, "Give the date as YYYY-MM-DD.");
+          dates[k] = v;
+        }
+      const st = dates.startsOn ?? s.startsOn,
+        en = dates.validUntil ?? s.validUntil;
+      if (st && en && st > en) return err(400, "The licence cannot end before it starts.");
+      if (body.languages !== undefined && !Array.isArray(body.languages)) return err(400, "Unknown languages.");
       try {
         if (body.slug !== undefined) cloudApi.setSlug(id, String(body.slug || "").trim());
         if (body.hosting !== undefined) {
@@ -387,7 +446,6 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
         open.delete(id);
       }
       if (body.languages !== undefined) {
-        if (!Array.isArray(body.languages)) return err(400, "Unknown languages.");
         s.languages = LANGS.filter((l) => body.languages.includes(l));
       }
       // the AI question writer add-on (server/ai-writer.js): works where the cloud has an Anthropic key
@@ -395,17 +453,50 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
         if (body.ai) s.ai = true;
         else delete s.ai;
       }
-      for (const k of ["plan", "note"])
-        if (body[k] !== undefined) s[k] = String(body[k] || "").slice(0, k === "note" ? 300 : 40);
-      if (body.validUntil !== undefined) {
-        const v = String(body.validUntil || "");
-        if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return err(400, "Give the date as YYYY-MM-DD.");
-        s.validUntil = v;
-      }
+      if (pl !== undefined) s.plan = pl;
+      if (body.note !== undefined) s.note = String(body.note || "").slice(0, 300);
+      if (w !== undefined) s.walls = w;
+      Object.assign(s, dates);
       writeReg();
       office.note(
         who.username,
         body.off !== undefined ? `turned ${s.name} ${body.off ? "off" : "on"}` : `changed the details of ${s.name}`,
+      );
+      return ok({ school: (await ownerList()).find((x) => x.id === id) });
+    }
+    // renew: N months on from the present end (or from today when it has ended or has none)
+    if (p === "/api/owner/school/renew" && method === "POST") {
+      const id = String(body.id || "");
+      const s = reg.schools[id];
+      if (!s) return err(404, "No such school.");
+      const months = Number(body.months || 12);
+      if (![1, 3, 6, 12, 24, 36].includes(months)) return err(400, "Renew for 1, 3, 6, 12, 24 or 36 months.");
+      const t = today();
+      const from = s.validUntil && s.validUntil >= t ? addDays(s.validUntil, 1) : t;
+      const to = addDays(addMonths(from, months), -1);
+      s.renewals = [
+        { at: new Date(now()).toISOString(), by: who.username, from, to, months, walls: Number(s.walls) || 0 },
+        ...(s.renewals || []),
+      ].slice(0, 50);
+      if (!s.startsOn) s.startsOn = from;
+      s.validUntil = to;
+      writeReg();
+      office.note(who.username, `renewed ${s.name} for ${months} months, to ${to}`);
+      return ok({ school: (await ownerList()).find((x) => x.id === id) });
+    }
+    if (p === "/api/owner/school/walls" && method === "POST") {
+      const id = String(body.id || "");
+      const s = reg.schools[id];
+      if (!s) return err(404, "No such school.");
+      const add = Number(body.add);
+      const w = (Number(s.walls) || 0) + add;
+      if (!Number.isInteger(add) || add === 0 || w < 0 || w > 500)
+        return err(400, "Add 1 to 100 walls (or take some away).");
+      s.walls = w;
+      writeReg();
+      office.note(
+        who.username,
+        `${add > 0 ? "added" : "took away"} ${Math.abs(add)} wall${Math.abs(add) === 1 ? "" : "s"} for ${s.name}: now ${w}`,
       );
       return ok({ school: (await ownerList()).find((x) => x.id === id) });
     }
@@ -500,6 +591,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
             ...(x.validUntil ? { validUntil: x.validUntil } : {}),
             languages: x.languages || [],
             ...(x.plan ? { plan: x.plan } : {}),
+            ...(x.walls ? { walls: Number(x.walls) } : {}),
             ...(x.ai ? { addons: ["ai-writer"] } : {}),
           };
         },
