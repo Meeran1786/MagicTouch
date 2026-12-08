@@ -1,0 +1,336 @@
+{
+  "id": "c08-science-light",
+  "level": "class-8",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Light: mirrors and lenses",
+  "icon": "🔦",
+  "topic": "Laws of reflection, plane mirror images, curved mirrors and lenses",
+  "concept": "science.physics.reflection",
+  "sfx": "",
+  "doneText": "Chapter complete! You can explain mirrors and lenses.",
+  "steps": [
+    {
+      "label": "Laws of reflection",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move the torch. Compare the angle going in with the angle coming out.",
+        "intro": "The normal is a line at right angles to the mirror. The angle of incidence always equals the angle of reflection, and both rays and the normal lie in one plane.",
+        "sliders": [
+          {
+            "id": "i",
+            "label": "Angle of incidence",
+            "min": 0,
+            "max": 80,
+            "step": 5,
+            "value": 40,
+            "unit": "°"
+          }
+        ],
+        "formulas": {
+          "r": "i"
+        },
+        "picture": "<svg viewBox=\"0 0 700 320\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"lrm\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E8F4FA\"/><stop offset=\".5\" stop-color=\"#B9D7E6\"/><stop offset=\"1\" stop-color=\"#7FA8BD\"/></linearGradient><filter id=\"lrg\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feGaussianBlur stdDeviation=\"3\"/></filter><filter id=\"lrd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect x=\"120\" y=\"262\" width=\"460\" height=\"16\" rx=\"4\" fill=\"url(#lrm)\" filter=\"url(#lrd)\"/><rect x=\"120\" y=\"278\" width=\"460\" height=\"10\" fill=\"#8E8A99\"/><line x1=\"350\" y1=\"40\" x2=\"350\" y2=\"262\" stroke=\"#8E8A99\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><g filter=\"url(#lrg)\" opacity=\".5\"><line x1=\"{350 - 220 * sin(i)}\" y1=\"{262 - 220 * cos(i)}\" x2=\"350\" y2=\"262\" stroke=\"#F3A328\" stroke-width=\"12\"/><line x1=\"350\" y1=\"262\" x2=\"{350 + 220 * sin(i)}\" y2=\"{262 - 220 * cos(i)}\" stroke=\"#F3A328\" stroke-width=\"12\"/></g><line x1=\"{350 - 220 * sin(i)}\" y1=\"{262 - 220 * cos(i)}\" x2=\"350\" y2=\"262\" stroke=\"#E96E24\" stroke-width=\"5\"/><line x1=\"350\" y1=\"262\" x2=\"{350 + 220 * sin(i)}\" y2=\"{262 - 220 * cos(i)}\" stroke=\"#CC3054\" stroke-width=\"5\"/><circle cx=\"{350 - 220 * sin(i)}\" cy=\"{262 - 220 * cos(i)}\" r=\"12\" fill=\"#F3A328\" filter=\"url(#lrd)\"/><path d=\"M350 202 A60 60 0 0 0 {350 - 60 * sin(i)} {262 - 60 * cos(i)}\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"3\"/><path d=\"M350 202 A60 60 0 0 1 {350 + 60 * sin(i)} {262 - 60 * cos(i)}\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"3\"/><text x=\"70\" y=\"70\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\">i = {i}°</text><text x=\"630\" y=\"70\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"end\">r = {r}°</text><text x=\"350\" y=\"306\" font-size=\"16\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">Plane mirror</text><text x=\"368\" y=\"52\" font-size=\"16\" font-weight=\"700\" fill=\"#8E8A99\">Normal</text></svg>",
+        "solution": {
+          "title": "Angle in = angle out",
+          "lines": ["∠i = {i}°, so ∠r = {r}°"]
+        },
+        "goals": [
+          {
+            "text": "Make the light bounce off at 60 degrees.",
+            "outputs": [
+              {
+                "id": "r",
+                "equals": 60,
+                "tol": 0.001
+              }
+            ],
+            "say": "To leave at 60 degrees, it had to arrive at 60 degrees."
+          },
+          {
+            "text": "Send the light straight back to the torch.",
+            "inputs": [
+              {
+                "id": "i",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Along the normal, the light comes straight back."
+          }
+        ],
+        "doneText": "You know the laws of reflection!"
+      }
+    },
+    {
+      "label": "True of a plane mirror?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Is each statement about the image in a plane mirror true or false?",
+        "intro": "Stand in front of a mirror and raise your right hand. Notice what your image does.",
+        "bins": [
+          {
+            "id": "t",
+            "label": "✅ True"
+          },
+          {
+            "id": "f",
+            "label": "❌ False"
+          }
+        ],
+        "items": [
+          {
+            "text": "The image is upright",
+            "bin": "t",
+            "say": "Your head stays at the top."
+          },
+          {
+            "text": "The image is the same size",
+            "bin": "t",
+            "say": "A plane mirror does not enlarge."
+          },
+          {
+            "text": "The image is as far behind as you are in front",
+            "bin": "t",
+            "say": "Step back one metre and the image moves back one metre."
+          },
+          {
+            "text": "Left and right are swapped",
+            "bin": "t",
+            "say": "That is why AMBULANCE is written in reverse."
+          },
+          {
+            "text": "The image can be caught on a screen",
+            "bin": "f",
+            "say": "It is a virtual image: no light really meets behind the mirror."
+          },
+          {
+            "text": "The image is upside down",
+            "bin": "f",
+            "say": "Only left and right swap, not top and bottom."
+          }
+        ],
+        "doneText": "You know your mirror image!"
+      }
+    },
+    {
+      "label": "Concave, convex or plane?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each use onto the mirror it needs.",
+        "intro": "A concave mirror curves in and can make things look bigger. A convex mirror bulges out and shows a wide view.",
+        "bins": [
+          {
+            "id": "cc",
+            "label": "🔦 Concave"
+          },
+          {
+            "id": "cx",
+            "label": "🚗 Convex"
+          },
+          {
+            "id": "pl",
+            "label": "🪞 Plane"
+          }
+        ],
+        "items": [
+          {
+            "text": "Dentist's mirror",
+            "bin": "cc",
+            "say": "It shows a large image of a tooth."
+          },
+          {
+            "text": "Torch reflector",
+            "bin": "cc",
+            "say": "It sends the light out in a strong beam."
+          },
+          {
+            "text": "Rear-view mirror of a car",
+            "bin": "cx",
+            "say": "It shows a wide view of the road behind."
+          },
+          {
+            "text": "Mirror at a sharp road bend",
+            "bin": "cx",
+            "say": "Drivers can see traffic coming round the bend."
+          },
+          {
+            "text": "Dressing mirror",
+            "bin": "pl",
+            "say": "It shows you at your real size."
+          },
+          {
+            "text": "Periscope",
+            "bin": "pl",
+            "say": "Two plane mirrors let you see over a wall."
+          }
+        ],
+        "doneText": "Mirrors matched to their jobs!"
+      }
+    },
+    {
+      "label": "Lens formula",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move the object and change the focal length. Watch where the image forms and how big it is.",
+        "intro": "For a convex lens, the lens formula tells us exactly where the image will form.",
+        "sliders": [
+          {
+            "id": "d",
+            "label": "Object distance",
+            "min": 20,
+            "max": 60,
+            "step": 5,
+            "value": 40,
+            "unit": "cm"
+          },
+          {
+            "id": "f",
+            "label": "Focal length (f)",
+            "min": 5,
+            "max": 15,
+            "step": 5,
+            "value": 10,
+            "unit": "cm"
+          }
+        ],
+        "formulas": {
+          "v": "d * f / (d - f)",
+          "m": "f / (d - f)"
+        },
+        "picture": "<svg viewBox=\"0 0 600 300\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"lsgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"lsmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"lssh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"lsds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><line x1=\"10\" y1=\"170\" x2=\"590\" y2=\"170\" stroke=\"#9A8A96\" stroke-width=\"2\"/><ellipse cx=\"300\" cy=\"175\" rx=\"16\" ry=\"95\" fill=\"url(#lsgl)\" stroke=\"#5B9DB8\" stroke-width=\"3\" filter=\"url(#lsds)\"/><circle cx=\"{300-4*f}\" cy=\"170\" r=\"7\" fill=\"#CC3054\"/><text x=\"{300-4*f}\" y=\"200\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">F₁</text><circle cx=\"{300+4*f}\" cy=\"170\" r=\"7\" fill=\"#CC3054\"/><text x=\"{300+4*f}\" y=\"200\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">F₂</text><circle cx=\"{300-8*f}\" cy=\"170\" r=\"5\" fill=\"#9A8A96\"/><text x=\"{300-8*f}\" y=\"222\" font-size=\"17\" font-weight=\"700\" fill=\"#9A8A96\" text-anchor=\"middle\">2F₁</text><circle cx=\"{300+8*f}\" cy=\"170\" r=\"5\" fill=\"#9A8A96\"/><text x=\"{300+8*f}\" y=\"222\" font-size=\"17\" font-weight=\"700\" fill=\"#9A8A96\" text-anchor=\"middle\">2F₂</text><path d=\"M{300-4*d} 134 L300 134 L{300+4*v} {170+36*m}\" stroke=\"#E96E24\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M{300-4*d} 134 L{300+4*v} {170+36*m}\" stroke=\"#E96E24\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" opacity=\".8\"/><line x1=\"{300-4*d}\" y1=\"170\" x2=\"{300-4*d}\" y2=\"140\" stroke=\"#631654\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M{300-4*d-12} 144 L{300-4*d} 126 L{300-4*d+12} 144 Z\" fill=\"#631654\"/><line x1=\"{300+4*v}\" y1=\"170\" x2=\"{300+4*v}\" y2=\"{164+36*m}\" stroke=\"#2FA86A\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M{300+4*v-12} {156+36*m} L{300+4*v} {176+36*m} L{300+4*v+12} {156+36*m} Z\" fill=\"#2FA86A\"/><text x=\"{300-4*d}\" y=\"116\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">object</text><text x=\"300\" y=\"28\" font-size=\"28\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">u = −{d} cm · f = +{f} cm · v = +{v:1} cm</text><text x=\"300\" y=\"60\" font-size=\"22\" font-weight=\"700\" fill=\"#2FA86A\" text-anchor=\"middle\">Image: real, inverted, {m:2} × the object's size</text></svg>",
+        "scene3d": {
+          "kind": "lens",
+          "bind": {
+            "u": "d",
+            "f": "f"
+          },
+          "readouts": [
+            {
+              "show": "Image distance v = {v:1} cm",
+              "color": "#CC3054"
+            },
+            {
+              "show": "Magnification m = −{m:2}",
+              "color": "#E96E24"
+            }
+          ]
+        },
+        "solution": {
+          "title": "Worked solution",
+          "lines": [
+            "Lens formula: 1/v − 1/u = 1/f",
+            "u = −{d} cm, f = +{f} cm",
+            "1/v = 1/f + 1/u = 1/{f} − 1/{d}",
+            "v = +{v:2} cm (real image, behind the lens)",
+            "m = v ÷ u = {v:2} ÷ (−{d}) = −{m:2}"
+          ],
+          "note": "Sign convention: distances along the incoming light are +, against it −. Negative m: inverted image."
+        },
+        "predict": [
+          {
+            "text": "The object is {d} cm from a lens with f = {f} cm. The image is {v:1} cm behind the lens. If the object moves closer, to 30 cm, the image will…",
+            "set": {
+              "d": 60,
+              "f": 10
+            },
+            "then": {
+              "d": 30
+            },
+            "options": [
+              "Move away from the lens and get bigger",
+              "Move towards the lens and get smaller",
+              "Stay where it is"
+            ],
+            "answer": 0,
+            "explain": "Now v = {v:1} cm and the image is {m:2} × the object. As the object comes towards F, the image moves away and grows."
+          },
+          {
+            "text": "The object is at 30 cm and f = 10 cm, so v = {v:1} cm. If we swap in a weaker lens, with f = 15 cm, the image distance v will…",
+            "set": {
+              "d": 30,
+              "f": 10
+            },
+            "then": {
+              "f": 15
+            },
+            "options": ["Get bigger", "Get smaller", "Stay the same"],
+            "answer": 0,
+            "explain": "v went from 15 cm to {v:1} cm. Now the object is at 2F, so the image is also at 2F and the same size."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a real image exactly the same size as the object.",
+            "outputs": [
+              {
+                "id": "m",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "Same size! The object is at 2F, twice the focal length, so the image forms at 2F on the other side."
+          },
+          {
+            "text": "With f = 10 cm, form the image exactly 15 cm behind the lens.",
+            "inputs": [
+              {
+                "id": "f",
+                "equals": 10
+              }
+            ],
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 15,
+                "tol": 0.001
+              }
+            ],
+            "say": "Put the object at 30 cm. One fifteenth minus one thirtieth... 1/v = 1/10 − 1/30 = 1/15."
+          }
+        ],
+        "doneText": "You can predict images with the lens formula!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The angle of incidence is 35°. What is the angle of reflection?",
+            "options": ["35°", "55°", "70°", "90°"],
+            "answer": 0,
+            "explain": "The two angles are always equal."
+          },
+          {
+            "q": "Which lens can form a real image on a screen?",
+            "options": ["Convex lens", "Concave lens", "A sheet of glass", "None"],
+            "answer": 0,
+            "explain": "A convex lens brings rays together to form a real image."
+          },
+          {
+            "type": "truefalse",
+            "q": "A magnifying glass is a concave lens.",
+            "answer": false,
+            "explain": "A magnifying glass is a convex lens, thicker in the middle."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Vehicles use convex mirrors to see behind.",
+            "reason": "A convex mirror gives an upright image of a wide area.",
+            "answer": 0,
+            "explain": "Both are true, and the wide upright view is why."
+          }
+        ]
+      }
+    }
+  ]
+}
