@@ -409,6 +409,19 @@ const rows = [
   ["On the page", "पन्ने पर", "పేజీ మీద"],
   ["Amazing!", "शानदार!", "అద్భుతం!"],
   ["Brilliant!", "बहुत बढ़िया!", "చాలా బాగుంది!"],
+  // Class 9 kits of 2026-12-08 (sound wave, lever, trolley)
+  ["Loudspeaker", "लाउडस्पीकर", "లౌడ్‌స్పీకర్"],
+  ["Compression", "संपीडन", "సంపీడనం"],
+  ["Rarefaction", "विरलन", "విరళీకరణం"],
+  ["Wavelength", "तरंगदैर्ध्य", "తరంగదైర్ఘ్యం"],
+  ["Fulcrum", "आलंब", "ఆధారం"],
+  ["Load", "भार", "భారం"],
+  ["Effort", "आयास", "యత్నం"],
+  ["Trolley", "ट्रॉली", "ట్రాలీ"],
+  ["One dot every second", "हर सेकंड एक बिंदु", "ప్రతి సెకనుకు ఒక చుక్క"],
+  ["Start", "आरंभ", "ప్రారంభం"],
+  ["Cone", "शंकु", "శంకువు"],
+  ["Sphere", "गोला", "గోళం"],
 ];
 // Urdu (2026-11-30): the same lines, written in Urdu (Arabic script, shown in Nastaliq). "{n} / {m}"
 // sits in a left-to-right isolate (U+2066 … U+2069), so "1 / 10" never reads "10 / 1" in a right-to-left line
@@ -757,6 +770,18 @@ const urdu = {
   "Amazing!": "زبردست!",
   "Brilliant!": "بہت عمدہ!",
   "Sellers offer (supply)": "بیچنے والے پیش کرتے ہیں (رسد)",
+  Loudspeaker: "لاؤڈ اسپیکر",
+  Compression: "دباؤ",
+  Rarefaction: "پھیلاؤ",
+  Wavelength: "طول موج",
+  Fulcrum: "تکیہ گاہ",
+  Load: "بوجھ",
+  Effort: "قوت",
+  Trolley: "ٹرالی",
+  "One dot every second": "ہر سیکنڈ ایک نقطہ",
+  Start: "آغاز",
+  Cone: "مخروط",
+  Sphere: "کرہ",
 };
 export const UI_TEXT = { "hi-IN": {}, "te-IN": {}, "ur-IN": urdu };
 for (const [en, hi, te] of rows) {

@@ -1,0 +1,235 @@
+{
+  "id": "c09-maths-algorithms",
+  "level": "class-9",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "The world of algorithms",
+  "icon": "🧮",
+  "topic": "Clear step-by-step methods, Euclid's algorithm for the HCF, sorting and searching",
+  "concept": "maths.reasoning.algorithms",
+  "sfx": "",
+  "doneText": "Chapter complete! You can follow and write clear step-by-step methods.",
+  "steps": [
+    {
+      "label": "Is it an algorithm?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each set of instructions into the right group.",
+        "intro": "An algorithm is a list of clear steps that always finishes and always gives the answer.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "✅ Algorithm"
+          },
+          {
+            "id": "n",
+            "label": "❌ Not an algorithm"
+          }
+        ],
+        "items": [
+          {
+            "text": "Add the units digits, carry, then add the tens digits",
+            "bin": "y",
+            "say": "Column addition: clear steps that always end."
+          },
+          {
+            "text": "Divide the bigger number by the smaller and keep the remainder until it is 0",
+            "bin": "y",
+            "say": "Euclid's method for the HCF always stops."
+          },
+          {
+            "text": "Sort cards by swapping neighbours that are in the wrong order, until no swap is needed",
+            "bin": "y",
+            "say": "Bubble sort: simple and certain."
+          },
+          {
+            "text": "Add a little salt until it tastes nice",
+            "bin": "n",
+            "say": "Tastes nice is not a clear rule."
+          },
+          {
+            "text": "Keep counting up from 1 for ever",
+            "bin": "n",
+            "say": "It never finishes, so it gives no answer."
+          },
+          {
+            "text": "Guess the answer",
+            "bin": "n",
+            "say": "A guess has no steps and may be wrong."
+          }
+        ],
+        "doneText": "Algorithms spotted!"
+      }
+    },
+    {
+      "label": "Euclid finds the HCF of 48 and 18",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps in order.",
+        "intro": "Euclid's algorithm is more than two thousand years old and still runs inside computers today.",
+        "items": [
+          {
+            "icon": "1️⃣",
+            "text": "48 = 2 × 18 + 12",
+            "say": "Divide 48 by 18: remainder 12."
+          },
+          {
+            "icon": "2️⃣",
+            "text": "18 = 1 × 12 + 6",
+            "say": "Now divide 18 by 12: remainder 6."
+          },
+          {
+            "icon": "3️⃣",
+            "text": "12 = 2 × 6 + 0",
+            "say": "Divide 12 by 6: no remainder."
+          },
+          {
+            "icon": "✅",
+            "text": "HCF = 6",
+            "say": "The last non-zero remainder is the HCF."
+          }
+        ],
+        "hintWrong": "Start by dividing the bigger number.",
+        "doneText": "HCF found in three steps!"
+      }
+    },
+    {
+      "label": "HCF and LCM",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the two numbers. The biggest square tile that fits both sides exactly is the HCF.",
+        "intro": "An a by b rectangle can be tiled with squares whose side is the HCF of a and b.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "First number, a",
+            "min": 2,
+            "max": 36,
+            "step": 1,
+            "value": 12,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Second number, b",
+            "min": 2,
+            "max": 36,
+            "step": 1,
+            "value": 20,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "h": "gcd(a, b)",
+          "l": "lcm(a, b)",
+          "d": "a - gcd(a, b)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 330\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"hcgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"hcmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"hcsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"hcds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><pattern id=\"hcsq\" patternUnits=\"userSpaceOnUse\" x=\"40\" y=\"40\" width=\"{h*min(420/a,250/b)}\" height=\"{h*min(420/a,250/b)}\"><rect width=\"{h*min(420/a,250/b)}\" height=\"{h*min(420/a,250/b)}\" fill=\"#F7E3EA\" stroke=\"#CC3054\" stroke-width=\"2.5\"/></pattern><ellipse cx=\"{40+a*min(420/a,250/b)/2}\" cy=\"{48+b*min(420/a,250/b)}\" rx=\"{a*min(420/a,250/b)/2}\" ry=\"8\" fill=\"url(#hcsh)\"/><rect x=\"40\" y=\"40\" width=\"{a*min(420/a,250/b)}\" height=\"{b*min(420/a,250/b)}\" fill=\"url(#hcsq)\" stroke=\"#631654\" stroke-width=\"4\" filter=\"url(#hcds)\"/><text x=\"{40+a*min(420/a,250/b)/2}\" y=\"30\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{a}</text><text x=\"{52+a*min(420/a,250/b)}\" y=\"{46+b*min(420/a,250/b)/2}\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\">{b}</text><text x=\"510\" y=\"70\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\">HCF = {h}</text><text x=\"510\" y=\"110\" font-size=\"30\" font-weight=\"800\" fill=\"#E96E24\">LCM = {l}</text><text x=\"510\" y=\"150\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">HCF × LCM = {h*l}</text><text x=\"510\" y=\"190\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\">a × b = {a*b}</text></svg>",
+        "solution": {
+          "title": "Check the rule",
+          "lines": ["HCF({a}, {b}) = {h}", "LCM({a}, {b}) = {l}", "HCF × LCM = {h} × {l} = {h*l} = {a} × {b}"],
+          "note": "For any two positive whole numbers, HCF × LCM = the product of the numbers."
+        },
+        "predict": [
+          {
+            "text": "HCF(12, 18) = 6. Without counting, what is LCM(12, 18)?",
+            "set": {
+              "a": 12,
+              "b": 9
+            },
+            "then": {
+              "a": 12,
+              "b": 18
+            },
+            "options": ["36", "216", "6"],
+            "answer": 0,
+            "explain": "HCF × LCM = 12 × 18 = 216, so LCM = 216 ÷ 6 = 36."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the numbers co-prime: HCF = 1.",
+            "outputs": [
+              {
+                "id": "h",
+                "equals": 1
+              }
+            ],
+            "say": "Co-prime! Their only common factor is 1, so the tile is a 1 by 1 square."
+          },
+          {
+            "text": "Keep a = 12 and make the LCM 36.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 12
+              }
+            ],
+            "outputs": [
+              {
+                "id": "l",
+                "equals": 36
+              }
+            ],
+            "say": "12 and 36 (or 18, or 9) have LCM 36."
+          },
+          {
+            "text": "Make the HCF as big as the first number.",
+            "outputs": [
+              {
+                "id": "d",
+                "equals": 0
+              }
+            ],
+            "say": "When a divides b, the HCF is a itself."
+          }
+        ],
+        "doneText": "HCF × LCM = a × b, every time!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Using Euclid's algorithm, what is the HCF of 84 and 36?",
+            "options": ["12", "6", "4", "36"],
+            "answer": 0,
+            "explain": "84 is 2 times 36 plus 12, and 36 is 3 times 12 plus 0."
+          },
+          {
+            "q": "What must every algorithm do?",
+            "options": ["Finish after a finite number of clear steps", "Use a computer", "Be guessed", "Run for ever"],
+            "answer": 0,
+            "explain": "Clear steps, and a guaranteed end."
+          },
+          {
+            "q": "Binary search finds a word in a sorted list by…",
+            "options": [
+              "checking the middle and throwing away half each time",
+              "reading every word",
+              "starting from the end",
+              "picking at random"
+            ],
+            "answer": 0,
+            "explain": "Halving the list each time makes it very fast."
+          },
+          {
+            "type": "truefalse",
+            "q": "The same algorithm always gives the same answer for the same input.",
+            "answer": true,
+            "explain": "Its steps leave nothing to chance."
+          }
+        ]
+      }
+    }
+  ]
+}

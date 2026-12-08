@@ -1,0 +1,314 @@
+{
+  "id": "c08-science-nature-harmony",
+  "level": "class-8",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "How nature works in harmony",
+  "icon": "🌳",
+  "topic": "Food chains and webs, producers, consumers and decomposers, cycles and living together",
+  "concept": "science.biology.interdependence",
+  "sfx": "",
+  "doneText": "Chapter complete! You see how nature stays in balance.",
+  "steps": [
+    {
+      "label": "Food chain",
+      "ref": "c07-science-food-chain"
+    },
+    {
+      "label": "Producer, consumer or decomposer?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each living thing into its role in nature.",
+        "intro": "Producers make food from sunlight. Consumers eat other living things. Decomposers break down dead matter and return it to the soil.",
+        "bins": [
+          {
+            "id": "p",
+            "label": "🌿 Producer"
+          },
+          {
+            "id": "c",
+            "label": "🐸 Consumer"
+          },
+          {
+            "id": "d",
+            "label": "🍄 Decomposer"
+          }
+        ],
+        "items": [
+          {
+            "text": "Grass",
+            "bin": "p",
+            "say": "Grass makes food by photosynthesis."
+          },
+          {
+            "text": "Neem tree",
+            "bin": "p",
+            "say": "Green leaves trap sunlight."
+          },
+          {
+            "text": "Grasshopper",
+            "bin": "c",
+            "say": "It eats plants: a herbivore."
+          },
+          {
+            "text": "Snake",
+            "bin": "c",
+            "say": "It eats frogs and mice: a carnivore."
+          },
+          {
+            "text": "Eagle",
+            "bin": "c",
+            "say": "A top consumer at the end of a chain."
+          },
+          {
+            "text": "Mushroom",
+            "bin": "d",
+            "say": "Fungi feed on dead leaves and wood."
+          },
+          {
+            "text": "Soil bacteria",
+            "bin": "d",
+            "say": "They turn waste into nutrients for plants."
+          }
+        ],
+        "doneText": "Roles sorted!"
+      }
+    },
+    {
+      "label": "10% law",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change how much energy the plants trap. Watch how much reaches each level.",
+        "intro": "At each step of a food chain, only about a tenth of the energy is passed on. The rest is used for living, or lost as heat.",
+        "sliders": [
+          {
+            "id": "E",
+            "label": "Energy trapped by plants",
+            "min": 1000,
+            "max": 20000,
+            "step": 1000,
+            "value": 2000,
+            "unit": "kJ"
+          }
+        ],
+        "formulas": {
+          "L2": "E / 10",
+          "L3": "E / 100",
+          "L4": "E / 1000"
+        },
+        "picture": "<svg viewBox=\"0 0 680 300\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"pygl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"pymt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"pysh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"pyds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect x=\"40\" y=\"240\" width=\"600\" height=\"52\" rx=\"10\" fill=\"#2FA86A\" filter=\"url(#pyds)\"/><text x=\"56\" y=\"273\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\">Plants (producers)</text><text x=\"624\" y=\"273\" font-size=\"21\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"end\">{E} kJ</text><rect x=\"100\" y=\"180\" width=\"480\" height=\"52\" rx=\"10\" fill=\"#F3A328\" filter=\"url(#pyds)\"/><text x=\"116\" y=\"213\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\">Grasshoppers</text><text x=\"564\" y=\"213\" font-size=\"21\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"end\">{E/10} kJ</text><rect x=\"160\" y=\"120\" width=\"360\" height=\"52\" rx=\"10\" fill=\"#E96E24\" filter=\"url(#pyds)\"/><text x=\"176\" y=\"153\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\">Frogs</text><text x=\"504\" y=\"153\" font-size=\"21\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"end\">{E/100} kJ</text><rect x=\"220\" y=\"60\" width=\"240\" height=\"52\" rx=\"10\" fill=\"#CC3054\" filter=\"url(#pyds)\"/><text x=\"236\" y=\"93\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\">Snakes</text><text x=\"444\" y=\"93\" font-size=\"21\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"end\">{E/1000} kJ</text><text x=\"340\" y=\"30\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">About 10% passes up each level</text></svg>",
+        "scene3d": {
+          "kind": "pyramid",
+          "bind": {
+            "energy": "E"
+          },
+          "readouts": [
+            {
+              "show": "Plants: {E} kJ",
+              "color": "#2FA86A"
+            },
+            {
+              "show": "Grasshoppers: {L2} kJ",
+              "color": "#9A6A1E"
+            },
+            {
+              "show": "Frogs: {L3} kJ",
+              "color": "#E96E24"
+            },
+            {
+              "show": "Snakes: {L4} kJ",
+              "color": "#CC3054"
+            }
+          ]
+        },
+        "solution": {
+          "title": "Working it out",
+          "lines": [
+            "Plants: {E} kJ",
+            "Grasshoppers: {E} ÷ 10 = {L2} kJ",
+            "Frogs: {L2} ÷ 10 = {L3} kJ",
+            "Snakes: {L3} ÷ 10 = {L4} kJ"
+          ],
+          "note": "This is why food chains rarely have more than four or five levels: there is too little energy left."
+        },
+        "predict": [
+          {
+            "text": "The snakes get {L4} kJ. If the plants trap twice as much energy, the snakes will get…",
+            "set": {
+              "E": 5000
+            },
+            "then": {
+              "E": 10000
+            },
+            "options": ["Twice as much", "Ten times as much", "The same"],
+            "answer": 0,
+            "explain": "Now {L4} kJ. Every level gets the same fraction, so it doubles too."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Give the frogs exactly 100 kJ.",
+            "outputs": [
+              {
+                "id": "L3",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "say": "10 000 kJ in the plants gives 1000 to grasshoppers and 100 to frogs."
+          },
+          {
+            "text": "Give the snakes exactly 15 kJ.",
+            "outputs": [
+              {
+                "id": "L4",
+                "equals": 15,
+                "tol": 0.001
+              }
+            ],
+            "say": "The plants must trap 15 000 kJ."
+          }
+        ],
+        "doneText": "Only a tenth goes up each step!"
+      }
+    },
+    {
+      "label": "Living together",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each pair onto how they help each other.",
+        "intro": "In nature many living things depend on each other, and both partners gain.",
+        "pairs": [
+          [
+            {
+              "text": "Bee and flower"
+            },
+            {
+              "text": "Nectar for pollination"
+            },
+            "The bee drinks nectar and carries pollen to the next flower."
+          ],
+          [
+            {
+              "text": "Rhizobium and pea plant"
+            },
+            {
+              "text": "Nitrogen for food and shelter"
+            },
+            "Bacteria in the root nodules fix nitrogen for the plant."
+          ],
+          [
+            {
+              "text": "Alga and fungus in a lichen"
+            },
+            {
+              "text": "Food for water and shelter"
+            },
+            "The alga makes food; the fungus holds water and gives shelter."
+          ],
+          [
+            {
+              "text": "Cattle egret and cow"
+            },
+            {
+              "text": "Insects stirred up by grazing"
+            },
+            "The egret eats the insects the cow disturbs."
+          ]
+        ],
+        "doneText": "Partners matched!"
+      }
+    },
+    {
+      "label": "Nature's cycles",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each step onto the cycle it belongs to.",
+        "intro": "Elements move again and again between air, water, soil and living things.",
+        "pairs": [
+          [
+            {
+              "text": "Bacteria in root nodules fix it"
+            },
+            {
+              "text": "Nitrogen cycle"
+            },
+            "Bacteria in pulse plants turn nitrogen gas into compounds plants can use."
+          ],
+          [
+            {
+              "text": "Plants take in carbon dioxide"
+            },
+            {
+              "text": "Carbon cycle"
+            },
+            "Photosynthesis locks carbon from the air into food."
+          ],
+          [
+            {
+              "text": "Animals breathe it in for respiration"
+            },
+            {
+              "text": "Oxygen cycle"
+            },
+            "Living things use oxygen and plants give it back."
+          ],
+          [
+            {
+              "text": "Clouds form and rain falls"
+            },
+            {
+              "text": "Water cycle"
+            },
+            "Water vapour cools into clouds and falls back as rain."
+          ]
+        ],
+        "doneText": "All four cycles matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What would happen if all decomposers disappeared?",
+            "options": [
+              "Dead matter would pile up and soil would lose nutrients",
+              "Plants would grow faster",
+              "Nothing would change",
+              "Animals would eat more"
+            ],
+            "answer": 0,
+            "explain": "Decomposers recycle nutrients back into the soil."
+          },
+          {
+            "q": "Plants take carbon from the air as…",
+            "options": ["Carbon dioxide", "Oxygen", "Nitrogen", "Water vapour"],
+            "answer": 0,
+            "explain": "In photosynthesis, plants use carbon dioxide to make sugar."
+          },
+          {
+            "type": "truefalse",
+            "q": "A food web is made of many food chains joined together.",
+            "answer": true,
+            "explain": "Most animals eat more than one kind of food, so chains link up into a web."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Killing all the snakes in a field can harm the crops.",
+            "reason": "With no snakes, rats multiply and eat the grain.",
+            "answer": 0,
+            "explain": "Both are true, and the rats explain the harm: the balance is broken."
+          }
+        ]
+      }
+    }
+  ]
+}

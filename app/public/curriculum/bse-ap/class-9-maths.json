@@ -65,7 +65,11 @@
                   "Each student walks along x first, then y, and stands on the spot. The class checks each position."
                 ],
                 "ask": ["Which cards put you on an axis?", "Is (2, 3) the same place as (3, 2)?"],
-                "materials": ["Chalk, coordinate cards"]
+                "materials": ["Chalk, coordinate cards"],
+                "activity": {
+                  "id": "c09-maths-coordinates",
+                  "step": "Plot a point"
+                }
               },
               {
                 "phase": "explain",
@@ -76,10 +80,7 @@
                   "Quadrant I (+, +), II (−, +), III (−, −), IV (+, −). A point on the x-axis has y = 0; on the y-axis, x = 0.",
                   "Points with the same y lie on a horizontal line; the distance between (x₁, y) and (x₂, y) is |x₂ − x₁|. Same for vertical lines."
                 ],
-                "ask": ["In which quadrant is (−5, 7)?"],
-                "activity": {
-                  "id": "p10-maths-coordinate-geometry"
-                }
+                "ask": ["In which quadrant is (−5, 7)?"]
               },
               {
                 "phase": "elaborate",
@@ -89,7 +90,11 @@
                   "Pairs plot A(1, 1), B(5, 1), C(5, 4), D(1, 4), join them and name the shape (rectangle). They find its sides from the coordinates (4 and 3) and its area (12 square units).",
                   "Pairs write the coordinates of the mirror image of A, B, C and D in the y-axis."
                 ],
-                "ask": ["What happens to the coordinates when a point is reflected in the y-axis?"]
+                "ask": ["What happens to the coordinates when a point is reflected in the y-axis?"],
+                "activity": {
+                  "id": "c09-maths-coordinates",
+                  "step": "How far apart?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -101,6 +106,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-coordinates",
+                "step": "Which quadrant?"
+              }
+            },
             "recap": "Two perpendicular axes meeting at the origin turn a flat surface into a grid. Every point has a pair (x, y), x first. The signs tell the quadrant, and a zero puts the point on an axis. Distances along horizontal or vertical lines come from subtracting coordinates.",
             "homework": {
               "mcq": [
@@ -212,7 +223,11 @@
                   "Groups make a table of x and 2x − 6 for x = 0 to 5 and plot the points."
                 ],
                 "ask": ["Where does the line cross the x-axis?"],
-                "materials": ["Graph paper"]
+                "materials": ["Graph paper"],
+                "activity": {
+                  "id": "c09-maths-linear-polynomials",
+                  "step": "Graph of ax + b"
+                }
               },
               {
                 "phase": "explain",
@@ -224,10 +239,7 @@
                   "Zero: solve ax + b = 0, x = −b/a. For 2x − 6 the zero is 3. A linear polynomial has exactly one zero.",
                   "On the graph, the zero is the x-coordinate where the straight line meets the x-axis."
                 ],
-                "ask": ["Why can a linear polynomial not have two zeroes?"],
-                "activity": {
-                  "id": "p10-maths-polynomials"
-                }
+                "ask": ["Why can a linear polynomial not have two zeroes?"]
               },
               {
                 "phase": "elaborate",
@@ -237,7 +249,11 @@
                   "Pairs write the polynomial for a phone plan: ₹99 plus ₹2 per GB. They find the bill for 10 GB.",
                   "Pairs find the zeroes of 5x + 10, 3x, and −x + 4."
                 ],
-                "ask": ["What does a zero mean in the auto fare problem? Does it make sense?"]
+                "ask": ["What does a zero mean in the auto fare problem? Does it make sense?"],
+                "activity": {
+                  "id": "c09-maths-linear-polynomials",
+                  "step": "Find the zero"
+                }
               },
               {
                 "phase": "evaluate",
@@ -249,6 +265,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-linear-polynomials",
+                "step": "Linear or not?"
+              }
+            },
             "recap": "A polynomial has whole-number powers of x; its degree is the highest power. A linear polynomial ax + b has degree 1 and exactly one zero, x = −b/a, where its straight-line graph crosses the x-axis. Linear polynomials model fixed-plus-rate situations.",
             "homework": {
               "mcq": [
@@ -356,7 +378,11 @@
                   "Groups divide: 1/4, 3/8, 1/3, 2/7, 5/11. They mark each decimal as ending or repeating.",
                   "Groups use a calculator for √2 and π and look for a repeating block."
                 ],
-                "ask": ["Which fractions give ending decimals? Look at the denominators."]
+                "ask": ["Which fractions give ending decimals? Look at the denominators."],
+                "activity": {
+                  "id": "c09-maths-numbers",
+                  "step": "Square root spiral"
+                }
               },
               {
                 "phase": "explain",
@@ -378,7 +404,11 @@
                   "Pairs sort √16, √5, 22/7, 0.4̅7̅, π, 3.1416, 0 into rational and irrational.",
                   "Pairs simplify 8^(2/3), 2^5 × 2^−3, and rationalise 1/(√5)."
                 ],
-                "ask": ["Is 22/7 equal to π?"]
+                "ask": ["Is 22/7 equal to π?"],
+                "activity": {
+                  "id": "c09-maths-numbers",
+                  "step": "Decimals tell the story"
+                }
               },
               {
                 "phase": "evaluate",
@@ -390,6 +420,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-numbers",
+                "step": "Rational?"
+              }
+            },
             "recap": "Rational numbers are fractions whose decimals end or repeat; irrational numbers like √2 and π have endless non-repeating decimals. Together they make the real numbers, which fill the number line. Recurring decimals convert to fractions, and exponent laws and rationalising simplify roots.",
             "homework": {
               "mcq": [
@@ -498,7 +534,11 @@
                   "Groups find the pieces: one a × a, one b × b and two a × b, and write the area two ways."
                 ],
                 "ask": ["How many a × b rectangles did you find?"],
-                "materials": ["Squared paper, scissors"]
+                "materials": ["Squared paper, scissors"],
+                "activity": {
+                  "id": "c09-maths-identities",
+                  "step": "Square of a sum"
+                }
               },
               {
                 "phase": "explain",
@@ -520,7 +560,11 @@
                   "Pairs calculate 99², 105 × 95, 1.02² and factorise 9x² − 16, x² + 7x + 12, 27y³ + 8.",
                   "Pairs find 12³ + (−7)³ + (−5)³ without cubing (12 − 7 − 5 = 0, so 3 × 12 × −7 × −5 = 1260)."
                 ],
-                "ask": ["Which identity did you use most?"]
+                "ask": ["Which identity did you use most?"],
+                "activity": {
+                  "id": "c09-maths-identities",
+                  "step": "Quick sums"
+                }
               },
               {
                 "phase": "evaluate",
@@ -532,6 +576,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-identities",
+                "step": "Identities"
+              }
+            },
             "recap": "An identity holds for every value. Squares and products of binomials follow (a ± b)², (a + b)(a − b) and (x + a)(x + b); cubes follow (a ± b)³ and a³ + b³ + c³ − 3abc. Identities speed up multiplication and factorisation.",
             "homework": {
               "mcq": [
@@ -644,7 +694,11 @@
                   "What do you notice about angle AOB and angle ACB?",
                   "What do opposite angles of the cyclic quadrilateral add up to?"
                 ],
-                "materials": ["Compass, protractor, ruler"]
+                "materials": ["Compass, protractor, ruler"],
+                "activity": {
+                  "id": "c09-maths-circles",
+                  "step": "Angle at the centre"
+                }
               },
               {
                 "phase": "explain",
@@ -657,10 +711,7 @@
                   "Opposite angles of a cyclic quadrilateral add up to 180°.",
                   "Example: a chord 8 cm long is 3 cm from the centre; the radius is √(4² + 3²) = 5 cm."
                 ],
-                "ask": ["Why is the angle in a semicircle 90°? (Half of 180°)"],
-                "activity": {
-                  "id": "p10-maths-circles"
-                }
+                "ask": ["Why is the angle in a semicircle 90°? (Half of 180°)"]
               },
               {
                 "phase": "elaborate",
@@ -670,7 +721,11 @@
                   "Pairs solve: angle AOB = 110°, find angle ACB (55°). ABCD is cyclic and angle A = 72°, find angle C (108°).",
                   "Pairs find the radius when a 24 cm chord is 5 cm from the centre (13 cm)."
                 ],
-                "ask": ["How would you find the centre of a round plate?"]
+                "ask": ["How would you find the centre of a round plate?"],
+                "activity": {
+                  "id": "c09-maths-circles",
+                  "step": "Circle facts"
+                }
               },
               {
                 "phase": "evaluate",
@@ -682,6 +737,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-circles",
+                "step": "Lines & circles"
+              }
+            },
             "recap": "A circle's chords and angles follow fixed rules: the perpendicular from the centre bisects a chord, the angle at the centre is twice the angle at the circle, angles in the same segment are equal, the angle in a semicircle is 90°, and opposite angles of a cyclic quadrilateral add to 180°.",
             "homework": {
               "mcq": [
@@ -789,7 +850,11 @@
                   "Groups draw a triangle with sides 6, 8 and 10 cm, measure a height, and find the area with ½ × b × h."
                 ],
                 "ask": ["What kind of triangle has sides 6, 8 and 10?"],
-                "materials": ["Measuring tape, rulers"]
+                "materials": ["Measuring tape, rulers"],
+                "activity": {
+                  "id": "c09-maths-area",
+                  "step": "Heron's formula"
+                }
               },
               {
                 "phase": "explain",
@@ -811,7 +876,11 @@
                   "Pairs find the area of an equilateral triangle of side 10 cm with Heron's formula (25√3 ≈ 43.3 cm²).",
                   "Pairs find the cost of levelling the 13-14-15 field at ₹20 per m² (₹1680)."
                 ],
-                "ask": ["When would you use Heron instead of ½ × b × h?"]
+                "ask": ["When would you use Heron instead of ½ × b × h?"],
+                "activity": {
+                  "id": "c09-maths-area",
+                  "step": "Heron step by step"
+                }
               },
               {
                 "phase": "evaluate",
@@ -823,6 +892,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-area",
+                "step": "Area formulas"
+              }
+            },
             "recap": "Perimeter is the length round a figure and area is the surface it covers. When only the three sides of a triangle are known, Heron's formula gives the area: s = (a + b + c) ÷ 2 and area = √[s(s − a)(s − b)(s − c)]. Quadrilaterals can be split into triangles.",
             "homework": {
               "mcq": [
@@ -934,7 +1009,11 @@
                   "Did every pair get exactly 10 heads?",
                   "What happened when we added the whole class's tosses?"
                 ],
-                "materials": ["Coins, dice, tally sheets"]
+                "materials": ["Coins, dice, tally sheets"],
+                "activity": {
+                  "id": "c09-maths-probability",
+                  "step": "From tosses to probability"
+                }
               },
               {
                 "phase": "explain",
@@ -946,10 +1025,7 @@
                   "For a fair coin the expected value is ½; for a die each face is ⅙. With more trials, experimental results come closer to these values.",
                   "Real data also gives probabilities: if 45 of 300 bulbs were faulty, P(faulty) = 0.15."
                 ],
-                "ask": ["Why did the class total come closer to ½ than one pair's result?"],
-                "activity": {
-                  "id": "p10-maths-probability"
-                }
+                "ask": ["Why did the class total come closer to ½ than one pair's result?"]
               },
               {
                 "phase": "elaborate",
@@ -959,7 +1035,11 @@
                   "Pairs solve: in 60 days of records it rained on 15 days; find P(rain) and P(no rain).",
                   "Pairs find P(a six) from the class die data and compare with ⅙."
                 ],
-                "ask": ["Can a probability be 1.2?"]
+                "ask": ["Can a probability be 1.2?"],
+                "activity": {
+                  "id": "c09-maths-probability",
+                  "step": "Probability from data"
+                }
               },
               {
                 "phase": "evaluate",
@@ -971,6 +1051,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-probability",
+                "step": "How likely?"
+              }
+            },
             "recap": "Probability measures chance from 0 (impossible) to 1 (certain). Experimental probability is the number of times an event happens divided by the number of trials. P(E) + P(not E) = 1. As trials increase, results settle near the expected values, such as ½ for heads.",
             "homework": {
               "mcq": [
@@ -1081,7 +1167,11 @@
                   "Groups get sequences: 5, 9, 13, 17 …; 1, 4, 9, 16 …; 2, 4, 8, 16 …; 20, 17, 14, 11 …; 1, 1, 2, 3, 5 ….",
                   "For each, groups write the next two terms and describe the rule in words."
                 ],
-                "ask": ["Which sequences add the same amount every time?"]
+                "ask": ["Which sequences add the same amount every time?"],
+                "activity": {
+                  "id": "c09-maths-sequences",
+                  "step": "What comes next?"
+                }
               },
               {
                 "phase": "explain",
@@ -1093,10 +1183,7 @@
                   "Other sequences: squares n², doubling 2ⁿ, the Fibonacci sequence (each term the sum of the two before). These are not APs.",
                   "Real life: saving ₹50 more each month, seats in rows of a stadium, taxi fares."
                 ],
-                "ask": ["Is 1, 4, 9, 16 an AP? Why not?"],
-                "activity": {
-                  "id": "p10-maths-arithmetic-progressions"
-                }
+                "ask": ["Is 1, 4, 9, 16 an AP? Why not?"]
               },
               {
                 "phase": "elaborate",
@@ -1106,7 +1193,11 @@
                   "Pairs find the 50th term of 7, 12, 17 … (252) and which term of 3, 8, 13 … is 98 (20th).",
                   "Pairs write their own AP from a story and swap with another pair to solve."
                 ],
-                "ask": ["Can 100 be a term of 3, 6, 9 …? Explain."]
+                "ask": ["Can 100 be a term of 3, 6, 9 …? Explain."],
+                "activity": {
+                  "id": "c09-maths-sequences",
+                  "step": "Build an AP"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1118,6 +1209,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-sequences",
+                "step": "AP or not?"
+              }
+            },
             "recap": "A sequence follows a rule, which may give its nth term directly. In an arithmetic progression each term adds the same common difference d, so aₙ = a + (n − 1)d. Squares, doubling and Fibonacci numbers are sequences but not APs.",
             "homework": {
               "mcq": [
@@ -1230,7 +1327,11 @@
                   "Groups get cards: 'If a number ends in 0, it is divisible by 5.' 'If two angles are vertically opposite, they are equal.' 'If a triangle has two equal sides, its base angles are equal.' 'If a shape is a square, it has four equal sides.'",
                   "Groups write the converse of each and decide whether the converse is true, giving a reason or a counter-example."
                 ],
-                "ask": ["Which converse was false? What was your counter-example?"]
+                "ask": ["Which converse was false? What was your counter-example?"],
+                "activity": {
+                  "id": "c09-maths-proofs",
+                  "step": "Is it a proposition?"
+                }
               },
               {
                 "phase": "explain",
@@ -1253,7 +1354,11 @@
                   "Pairs prove: the exterior angle of a triangle equals the sum of the two interior opposite angles.",
                   "Pairs find a counter-example for 'n² + n + 41 is always prime' (n = 40 gives 41²)."
                 ],
-                "ask": ["Is the converse of the Pythagoras theorem true?"]
+                "ask": ["Is the converse of the Pythagoras theorem true?"],
+                "activity": {
+                  "id": "c09-maths-proofs",
+                  "step": "Prove it: angles of a triangle"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1265,6 +1370,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-proofs",
+                "step": "Is the converse true?"
+              }
+            },
             "recap": "A statement is either true or false. Its converse swaps the 'if' and 'then' parts and may not be true. One counter-example disproves a statement, but a proof needs reasons for every step. Vertically opposite angles are equal, and a triangle has two equal sides if and only if it has two equal base angles.",
             "homework": {
               "mcq": [
@@ -1392,7 +1503,11 @@
                   "Groups find the mean, median and mode of their own group's raw times."
                 ],
                 "ask": ["Why do histogram bars touch but bar-graph bars do not?"],
-                "materials": ["Graph paper"]
+                "materials": ["Graph paper"],
+                "activity": {
+                  "id": "c09-maths-data",
+                  "step": "Mean and median"
+                }
               },
               {
                 "phase": "explain",
@@ -1404,10 +1519,7 @@
                   "A few very large values pull the mean up; then the median describes a 'typical' value better (house prices, salaries). The mode suits shoe sizes.",
                   "Combining groups: Class A (30 students) has mean 60 and Class B (20 students) has mean 70. The combined mean is (30 × 60 + 20 × 70) ÷ 50 = 64, not 65."
                 ],
-                "ask": ["Why is the combined mean not just (60 + 70) ÷ 2?"],
-                "activity": {
-                  "id": "p10-maths-statistics"
-                }
+                "ask": ["Why is the combined mean not just (60 + 70) ÷ 2?"]
               },
               {
                 "phase": "elaborate",
@@ -1417,7 +1529,11 @@
                   "Pairs choose and justify the best average: wages of 9 workers and 1 manager, shoe sizes sold in a shop, marks in a test.",
                   "Pairs find the mean, median and mode of 12, 15, 11, 15, 18, 20, 15, 14."
                 ],
-                "ask": ["Can the mean be a value that never appears in the data?"]
+                "ask": ["Can the mean be a value that never appears in the data?"],
+                "activity": {
+                  "id": "c09-maths-data",
+                  "step": "Bar graph or histogram?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1429,6 +1545,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-data",
+                "step": "Ways to sum up data"
+              }
+            },
             "recap": "Raw data becomes clearer in a frequency table, a bar graph (separate categories) or a histogram (grouped continuous data). Mean, median and mode each summarise data; the median resists extreme values. Combining groups needs a weighted mean that counts each group's size.",
             "homework": {
               "mcq": [
@@ -1541,7 +1663,11 @@
                   "The teacher thinks of a number from 1 to 100. Pairs try to guess it, getting 'higher' or 'lower' after each guess, and count their guesses.",
                   "Groups write down the best strategy they found as numbered steps."
                 ],
-                "ask": ["What is the most guesses the halving strategy can ever need? (7)"]
+                "ask": ["What is the most guesses the halving strategy can ever need? (7)"],
+                "activity": {
+                  "id": "c09-maths-algorithms",
+                  "step": "Euclid finds the HCF of 48 and 18"
+                }
               },
               {
                 "phase": "explain",
@@ -1564,7 +1690,11 @@
                   "Pairs use Euclid's algorithm for HCF(240, 96) (48) and HCF(867, 255) (51).",
                   "Pairs draw a flowchart that checks whether a number is even or odd and prints the answer."
                 ],
-                "ask": ["Where in daily life do machines follow algorithms?"]
+                "ask": ["Where in daily life do machines follow algorithms?"],
+                "activity": {
+                  "id": "c09-maths-algorithms",
+                  "step": "HCF and LCM"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1576,6 +1706,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-algorithms",
+                "step": "Is it an algorithm?"
+              }
+            },
             "recap": "An algorithm is a finite set of exact steps that solves a problem for every allowed input; a flowchart shows its steps, decisions and loops. Euclid's division algorithm finds the HCF by repeated division until the remainder is zero. Better algorithms solve the same task in fewer steps.",
             "homework": {
               "mcq": [
@@ -1692,7 +1828,11 @@
                   "Groups join the mid-points of two sides of a triangle and measure the joining segment and the third side."
                 ],
                 "ask": ["What did the two triangles show?"],
-                "materials": ["Paper, scissors, ruler, protractor"]
+                "materials": ["Paper, scissors, ruler, protractor"],
+                "activity": {
+                  "id": "c09-maths-quadrilaterals",
+                  "step": "Shape a parallelogram"
+                }
               },
               {
                 "phase": "explain",
@@ -1715,7 +1855,11 @@
                   "Pairs solve: in a parallelogram one angle is 70°; find the others (110°, 70°, 110°).",
                   "Pairs join the mid-points of the sides of any quadrilateral and explain why the new shape is a parallelogram."
                 ],
-                "ask": ["What shape do you get by joining the mid-points of a rhombus?"]
+                "ask": ["What shape do you get by joining the mid-points of a rhombus?"],
+                "activity": {
+                  "id": "c09-maths-quadrilaterals",
+                  "step": "Know your quadrilaterals"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1727,6 +1871,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-quadrilaterals",
+                "step": "Know your quadrilaterals"
+              }
+            },
             "recap": "A quadrilateral's angles add to 360°. In a parallelogram opposite sides and angles are equal and the diagonals bisect each other; rectangles, rhombuses and squares add equal or perpendicular diagonals. The mid-point theorem says the segment joining two mid-points is parallel to the third side and half its length.",
             "homework": {
               "mcq": [
@@ -1831,7 +1981,11 @@
                   "Groups pick any other point on the line they drew and check whether it fits the equation."
                 ],
                 "ask": ["Do all your points lie on one straight line?"],
-                "materials": ["Graph paper, rulers"]
+                "materials": ["Graph paper, rulers"],
+                "activity": {
+                  "id": "c09-maths-linear-equations",
+                  "step": "Walk along the line"
+                }
               },
               {
                 "phase": "explain",
@@ -1843,10 +1997,7 @@
                   "Every solution lies on the graph and every point on the graph is a solution. The graph is a straight line; two points are enough to draw it, a third checks it.",
                   "x = 3 is a vertical line parallel to the y-axis; y = −2 is a horizontal line parallel to the x-axis. y = 0 is the x-axis itself."
                 ],
-                "ask": ["Does the line y = 3x pass through the origin? Why?"],
-                "activity": {
-                  "id": "p10-maths-linear-equations"
-                }
+                "ask": ["Does the line y = 3x pass through the origin? Why?"]
               },
               {
                 "phase": "elaborate",
@@ -1856,7 +2007,11 @@
                   "Pairs write and graph: a taxi charges ₹10 for the first km and ₹8 for each further km: y = 8x + 2 for x km (total fare y).",
                   "Pairs read from their graph the fare for 5 km and the distance for ₹50."
                 ],
-                "ask": ["Where does the line 2x + 3y = 12 cut each axis?"]
+                "ask": ["Where does the line 2x + 3y = 12 cut each axis?"],
+                "activity": {
+                  "id": "c09-maths-linear-equations",
+                  "step": "Write the equation"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1868,6 +2023,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-linear-equations",
+                "step": "Is it a solution of 2x + y = 8?"
+              }
+            },
             "recap": "A linear equation in two variables, ax + by + c = 0, has infinitely many solutions, and together they form a straight line. Two points draw the line; every point on it is a solution. x = a and y = b are lines parallel to the axes.",
             "homework": {
               "mcq": [
@@ -1979,7 +2140,11 @@
                   "Groups make a cone and a cylinder of the same base and height from card, fill the cone with sand and pour it into the cylinder, counting how many cones fill it."
                 ],
                 "ask": ["How many cones filled the cylinder?"],
-                "materials": ["A tin with label, card, tape, sand or rice"]
+                "materials": ["A tin with label, card, tape, sand or rice"],
+                "activity": {
+                  "id": "c09-maths-surface-volume",
+                  "step": "Cone, cylinder and sphere"
+                }
               },
               {
                 "phase": "explain",
@@ -1992,10 +2157,7 @@
                   "Sphere: surface 4πr², volume ⁴⁄₃πr³. Hemisphere: curved 2πr², total 3πr², volume ⅔πr³.",
                   "1 litre = 1000 cm³; 1 m³ = 1000 litres."
                 ],
-                "ask": ["Why does the cone's curved surface use l and not h?"],
-                "activity": {
-                  "id": "p10-maths-surface-volume"
-                }
+                "ask": ["Why does the cone's curved surface use l and not h?"]
               },
               {
                 "phase": "elaborate",
@@ -2005,7 +2167,11 @@
                   "Pairs solve: a cylindrical tank of radius 1.4 m and height 2 m holds how many litres? (π = 22/7: 12.32 m³ = 12 320 L).",
                   "Pairs find the cost of painting the curved surface of a conical tent of radius 7 m and slant height 10 m at ₹5 per m² (220 m², ₹1100)."
                 ],
-                "ask": ["What happens to the volume of a sphere if the radius doubles?"]
+                "ask": ["What happens to the volume of a sphere if the radius doubles?"],
+                "activity": {
+                  "id": "c09-maths-surface-volume",
+                  "step": "Which formula?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -2018,9 +2184,13 @@
               }
             ],
             "wall": {
-              "model3d": {
-                "id": "p10-maths-surface-volume",
+              "diagram": {
+                "id": "c09-maths-surface-volume",
                 "step": "A capsule"
+              },
+              "model3d": {
+                "id": "c09-maths-surface-volume",
+                "step": "Cone, cylinder and sphere"
               }
             },
             "recap": "Surface area covers the outside of a solid and volume fills it. Cuboid 2(lb + bh + hl) and lbh; cylinder 2πrh and πr²h; cone πrl and ⅓πr²h; sphere 4πr² and ⁴⁄₃πr³. A cone holds one third of the cylinder with the same base and height.",

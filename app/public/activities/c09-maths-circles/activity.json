@@ -1,0 +1,229 @@
+{
+  "id": "c09-maths-circles",
+  "level": "class-9",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Up and down and round and round: circles",
+  "icon": "⭕",
+  "topic": "Chords, arcs, angles at the centre and on the circle, and cyclic quadrilaterals",
+  "concept": "maths.geometry.circle-chords-angles",
+  "sfx": "",
+  "doneText": "Chapter complete! You can find angles and chords in any circle.",
+  "steps": [
+    {
+      "label": "Lines & circles",
+      "activity": {
+        "template": "explore",
+        "instruction": "Tap each glowing circle to meet the ways a line can meet a circle.",
+        "intro": "A line can miss a circle, touch it at one point, or cut it at two points.",
+        "scene": "<svg viewBox=\"0 0 600 320\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"crgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"crmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"crsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"crds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><radialGradient id=\"crdisk\" cx=\".4\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#F3E4EE\"/></radialGradient><g font-size=\"17\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\"><text x=\"100\" y=\"30\">Misses</text><text x=\"300\" y=\"30\">Tangent</text><text x=\"500\" y=\"30\">Secant</text></g><g filter=\"url(#crds)\"><circle cx=\"100\" cy=\"170\" r=\"70\" fill=\"url(#crdisk)\" stroke=\"#631654\" stroke-width=\"4\"/><circle cx=\"300\" cy=\"170\" r=\"70\" fill=\"url(#crdisk)\" stroke=\"#631654\" stroke-width=\"4\"/><circle cx=\"500\" cy=\"170\" r=\"70\" fill=\"url(#crdisk)\" stroke=\"#631654\" stroke-width=\"4\"/></g><line x1=\"20\" y1=\"270\" x2=\"190\" y2=\"270\" stroke=\"#9A8A96\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"210\" y1=\"240\" x2=\"390\" y2=\"240\" stroke=\"#E96E24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"300\" y1=\"170\" x2=\"300\" y2=\"240\" stroke=\"#2FA86A\" stroke-width=\"4\"/><path d=\"M300 226 H314 V240\" fill=\"none\" stroke=\"#2FA86A\" stroke-width=\"3\"/><circle cx=\"300\" cy=\"240\" r=\"7\" fill=\"#CC3054\"/><line x1=\"410\" y1=\"130\" x2=\"590\" y2=\"230\" stroke=\"#CC3054\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"437\" cy=\"145\" r=\"6\" fill=\"#CC3054\"/><circle cx=\"564\" cy=\"216\" r=\"6\" fill=\"#CC3054\"/><g fill=\"#3D0E37\"><circle cx=\"100\" cy=\"170\" r=\"5\"/><circle cx=\"300\" cy=\"170\" r=\"5\"/><circle cx=\"500\" cy=\"170\" r=\"5\"/></g><g font-size=\"17\" font-weight=\"800\" fill=\"#3D0E37\"><text x=\"88\" y=\"164\">O</text><text x=\"288\" y=\"164\">O</text><text x=\"488\" y=\"164\">O</text><text x=\"310\" y=\"266\">P</text></g></svg>",
+        "look": "diagram",
+        "hotspots": [
+          {
+            "x": 7,
+            "y": 84,
+            "label": "A line that misses",
+            "text": "This line has no point in common with the circle. It is a non-intersecting line."
+          },
+          {
+            "x": 16.7,
+            "y": 53,
+            "label": "Centre and radius",
+            "text": "Every point of a circle is the same distance, the radius, from its centre O."
+          },
+          {
+            "x": 50,
+            "y": 75,
+            "label": "Point of contact",
+            "text": "A tangent touches the circle at exactly one point, P. The radius OP is perpendicular to the tangent there: this right angle is the key theorem of the chapter."
+          },
+          {
+            "x": 63,
+            "y": 75,
+            "label": "Tangent",
+            "text": "A tangent touches the circle at exactly one point. At every point of a circle there is exactly one tangent."
+          },
+          {
+            "x": 70,
+            "y": 42,
+            "label": "Secant",
+            "text": "A secant cuts the circle at two points. Slide it away from the centre and the two points come closer, until they meet: it has become a tangent."
+          },
+          {
+            "x": 83,
+            "y": 56,
+            "label": "Chord",
+            "text": "The part of the secant inside the circle, between the two points, is a chord. The longest chord is a diameter."
+          }
+        ],
+        "doneText": "Misses, touches or cuts: you know all three!"
+      }
+    },
+    {
+      "label": "Angle at the centre",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Open the arc AB, then move P around the circle. Compare the two angles.",
+        "intro": "The angle an arc makes at the centre is twice the angle it makes at any point on the rest of the circle.",
+        "sliders": [
+          {
+            "id": "t",
+            "label": "Arc AB, angle at O",
+            "min": 20,
+            "max": 180,
+            "step": 10,
+            "value": 80,
+            "unit": "°"
+          },
+          {
+            "id": "f",
+            "label": "Where P is",
+            "min": 10,
+            "max": 170,
+            "step": 10,
+            "value": 60,
+            "unit": "°"
+          }
+        ],
+        "formulas": {
+          "h": "t / 2"
+        },
+        "picture": "<svg viewBox=\"0 0 760 430\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"cid\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"cib\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><circle cx=\"250\" cy=\"215\" r=\"165\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"4\" filter=\"url(#cid)\"/><path d=\"M250 215 L{250 + 165*cos(90 + t/2)} {215 + 165*sin(90 + t/2)} L{250 + 165*cos(90 - t/2)} {215 + 165*sin(90 - t/2)} Z\" fill=\"#CC3054\" opacity=\".18\"/><line x1=\"250\" y1=\"215\" x2=\"{250 + 165*cos(90 + t/2)}\" y2=\"{215 + 165*sin(90 + t/2)}\" stroke=\"#CC3054\" stroke-width=\"4\"/><line x1=\"250\" y1=\"215\" x2=\"{250 + 165*cos(90 - t/2)}\" y2=\"{215 + 165*sin(90 - t/2)}\" stroke=\"#CC3054\" stroke-width=\"4\"/><line x1=\"{250 + 165*cos(0 - f)}\" y1=\"{215 + 165*sin(0 - f)}\" x2=\"{250 + 165*cos(90 + t/2)}\" y2=\"{215 + 165*sin(90 + t/2)}\" stroke=\"#E96E24\" stroke-width=\"4\"/><line x1=\"{250 + 165*cos(0 - f)}\" y1=\"{215 + 165*sin(0 - f)}\" x2=\"{250 + 165*cos(90 - t/2)}\" y2=\"{215 + 165*sin(90 - t/2)}\" stroke=\"#E96E24\" stroke-width=\"4\"/><circle cx=\"250\" cy=\"215\" r=\"7\" fill=\"#3D0E37\"/><g fill=\"#FFFFFF\" stroke-width=\"3\"><circle cx=\"{250 + 165*cos(90 + t/2)}\" cy=\"{215 + 165*sin(90 + t/2)}\" r=\"9\" stroke=\"#CC3054\"/><circle cx=\"{250 + 165*cos(90 - t/2)}\" cy=\"{215 + 165*sin(90 - t/2)}\" r=\"9\" stroke=\"#CC3054\"/><circle cx=\"{250 + 165*cos(0 - f)}\" cy=\"{215 + 165*sin(0 - f)}\" r=\"11\" stroke=\"#E96E24\"/></g><g font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\"><text x=\"262\" y=\"205\">O</text><text x=\"{250 + 190*cos(90 + t/2) - 8}\" y=\"{215 + 190*sin(90 + t/2) + 8}\">A</text><text x=\"{250 + 190*cos(90 - t/2) - 8}\" y=\"{215 + 190*sin(90 - t/2) + 8}\">B</text><text x=\"{250 + 192*cos(0 - f) - 8}\" y=\"{215 + 192*sin(0 - f) + 6}\" fill=\"#E96E24\">P</text></g><g transform=\"translate(600 150)\"><rect x=\"-130\" y=\"-90\" width=\"260\" height=\"180\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#cid)\"/><text y=\"-36\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">∠AOB = {t}°</text><text y=\"10\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">∠APB = {h}°</text><text y=\"56\" font-size=\"18\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">centre angle = 2 × edge angle</text></g></svg>",
+        "solution": {
+          "title": "Twice the angle",
+          "lines": ["∠AOB = {t}°", "∠APB = {t}° ÷ 2 = {h}°"]
+        },
+        "goals": [
+          {
+            "text": "Make the angle at P equal to 60 degrees.",
+            "outputs": [
+              {
+                "id": "h",
+                "equals": 60,
+                "tol": 0.001
+              }
+            ],
+            "say": "The centre angle must be 120 degrees. Move P: the angle at P stays 60."
+          },
+          {
+            "text": "Make AB a diameter.",
+            "inputs": [
+              {
+                "id": "t",
+                "equals": 180,
+                "tol": 0.001
+              }
+            ],
+            "say": "The angle in a semicircle is a right angle: 90 degrees."
+          },
+          {
+            "text": "Make the angle at P equal to 35 degrees.",
+            "outputs": [
+              {
+                "id": "h",
+                "equals": 35,
+                "tol": 0.001
+              }
+            ],
+            "say": "Seventy at the centre, thirty-five at the circle."
+          }
+        ],
+        "doneText": "Twice at the centre, every time!"
+      }
+    },
+    {
+      "label": "Circle facts",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each fact onto what it tells us.",
+        "intro": "These theorems are proved in the chapter. Each one links a chord, an arc or an angle to something else.",
+        "pairs": [
+          [
+            {
+              "text": "Equal chords"
+            },
+            {
+              "text": "are equally far from the centre"
+            },
+            "And chords equally far from the centre are equal."
+          ],
+          [
+            {
+              "text": "A perpendicular from the centre to a chord"
+            },
+            {
+              "text": "cuts the chord in half"
+            },
+            "It bisects the chord."
+          ],
+          [
+            {
+              "text": "The angle in a semicircle"
+            },
+            {
+              "text": "is 90 degrees"
+            },
+            "Half of the 180 degrees at the centre."
+          ],
+          [
+            {
+              "text": "Opposite angles of a cyclic quadrilateral"
+            },
+            {
+              "text": "add up to 180 degrees"
+            },
+            "Their arcs together make the whole circle."
+          ],
+          [
+            {
+              "text": "Angles in the same segment"
+            },
+            {
+              "text": "are equal"
+            },
+            "They stand on the same arc."
+          ]
+        ],
+        "doneText": "Circle facts matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "An arc makes 110° at the centre. What angle does it make at a point on the rest of the circle?",
+            "options": ["55°", "110°", "220°", "70°"],
+            "answer": 0,
+            "explain": "Half of the centre angle: 55 degrees."
+          },
+          {
+            "q": "In a cyclic quadrilateral one angle is 75°. What is the opposite angle?",
+            "options": ["105°", "75°", "150°", "15°"],
+            "answer": 0,
+            "explain": "Opposite angles add up to 180 degrees."
+          },
+          {
+            "q": "A chord of length 8 cm is 3 cm from the centre. What is the radius?",
+            "options": ["5 cm", "4 cm", "8 cm", "11 cm"],
+            "answer": 0,
+            "explain": "The perpendicular halves the chord: 4 and 3 make a right triangle with hypotenuse 5."
+          },
+          {
+            "type": "truefalse",
+            "q": "The longest chord of a circle is its diameter.",
+            "answer": true,
+            "explain": "A diameter passes through the centre, so no chord is longer."
+          }
+        ]
+      }
+    }
+  ]
+}

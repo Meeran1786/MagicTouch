@@ -1,0 +1,218 @@
+{
+  "id": "c09-maths-linear-equations",
+  "level": "class-9",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Two variables, one line",
+  "icon": "🎯",
+  "topic": "Linear equations in two variables, their solutions and their straight-line graphs",
+  "concept": "maths.algebra.linear-equations-two-variables",
+  "sfx": "",
+  "doneText": "Chapter complete! You can find solutions and draw the line of an equation.",
+  "steps": [
+    {
+      "label": "Walk along the line",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose x. The point slides along the line x + 2y = 6 and shows the matching y.",
+        "intro": "A linear equation in two variables has many solutions. Every point on its line is one of them.",
+        "sliders": [
+          {
+            "id": "x",
+            "label": "Value of x",
+            "min": -4,
+            "max": 9,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "y": "(6 - x) / 2"
+        },
+        "picture": "<svg viewBox=\"0 0 820 400\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"led\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"leb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"126\" y=\"74\" width=\"338\" height=\"234\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#led)\"/><line x1=\"126\" y1=\"74\" x2=\"126\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"152\" y1=\"74\" x2=\"152\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"178\" y1=\"74\" x2=\"178\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"204\" y1=\"74\" x2=\"204\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"230\" y1=\"74\" x2=\"230\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"256\" y1=\"74\" x2=\"256\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"282\" y1=\"74\" x2=\"282\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"308\" y1=\"74\" x2=\"308\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"334\" y1=\"74\" x2=\"334\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"360\" y1=\"74\" x2=\"360\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"386\" y1=\"74\" x2=\"386\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"412\" y1=\"74\" x2=\"412\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"438\" y1=\"74\" x2=\"438\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"464\" y1=\"74\" x2=\"464\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"308\" x2=\"464\" y2=\"308\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"282\" x2=\"464\" y2=\"282\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"256\" x2=\"464\" y2=\"256\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"230\" x2=\"464\" y2=\"230\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"204\" x2=\"464\" y2=\"204\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"178\" x2=\"464\" y2=\"178\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"152\" x2=\"464\" y2=\"152\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"126\" x2=\"464\" y2=\"126\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"100\" x2=\"464\" y2=\"100\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"74\" x2=\"464\" y2=\"74\" stroke=\"#EADFE7\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"230\" x2=\"464\" y2=\"230\" stroke=\"#631654\" stroke-width=\"3\"/><line x1=\"230\" y1=\"74\" x2=\"230\" y2=\"308\" stroke=\"#631654\" stroke-width=\"3\"/><text x=\"126\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">-4</text><text x=\"152\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">-3</text><text x=\"178\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">-2</text><text x=\"204\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">-1</text><text x=\"256\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">1</text><text x=\"282\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2</text><text x=\"308\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">3</text><text x=\"334\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">4</text><text x=\"360\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">5</text><text x=\"386\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">6</text><text x=\"412\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">7</text><text x=\"438\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">8</text><text x=\"464\" y=\"252\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">9</text><text x=\"220\" y=\"314\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">-3</text><text x=\"220\" y=\"288\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">-2</text><text x=\"220\" y=\"262\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">-1</text><text x=\"220\" y=\"210\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">1</text><text x=\"220\" y=\"184\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">2</text><text x=\"220\" y=\"158\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">3</text><text x=\"220\" y=\"132\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">4</text><text x=\"220\" y=\"106\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">5</text><text x=\"220\" y=\"80\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">6</text><clipPath id=\"lec\"><rect x=\"126\" y=\"74\" width=\"338\" height=\"234\"/></clipPath><line clip-path=\"url(#lec)\" x1=\"126\" y1=\"100\" x2=\"464\" y2=\"269.0\" stroke=\"#CC3054\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"{230 + 26*x}\" y1=\"230\" x2=\"{230 + 26*x}\" y2=\"{230 - 26*y}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><circle cx=\"{230 + 26*x}\" cy=\"{230 - 26*y}\" r=\"12\" fill=\"url(#leb)\" stroke=\"#FFFFFF\" stroke-width=\"3\" filter=\"url(#led)\"/><text x=\"{230 + 26*x + 16}\" y=\"{230 - 26*y - 14}\" font-size=\"21\" font-weight=\"800\" fill=\"#3D0E37\">({x}, {y:1})</text><text x=\"600\" y=\"60\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\">x + 2y = 6</text><text x=\"600\" y=\"100\" font-size=\"20\" font-weight=\"700\" fill=\"#631654\">{x} + 2 × {y:1} = 6 ✓</text></svg>",
+        "solution": {
+          "title": "Finding y",
+          "lines": ["2y = 6 − {x} = {6 - x}", "y = {6 - x} ÷ 2 = {y:1}"]
+        },
+        "goals": [
+          {
+            "text": "Find where the line crosses the y-axis.",
+            "inputs": [
+              {
+                "id": "x",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "At x equal to 0, y is 3: the point 0, 3."
+          },
+          {
+            "text": "Find where the line crosses the x-axis.",
+            "outputs": [
+              {
+                "id": "y",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "y is 0 when x is 6: the point 6, 0."
+          },
+          {
+            "text": "Find a solution with a negative y.",
+            "outputs": [
+              {
+                "id": "y",
+                "equals": -1,
+                "tol": 0.001
+              }
+            ],
+            "say": "8 plus 2 times minus 1 is 6: the line goes on below the x-axis."
+          }
+        ],
+        "doneText": "Endless solutions, one straight line!"
+      }
+    },
+    {
+      "label": "Is it a solution of 2x + y = 8?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Put each pair into the equation and move it into the right group.",
+        "intro": "Twice the first number plus the second must give 8.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "✅ Solution"
+          },
+          {
+            "id": "n",
+            "label": "❌ Not a solution"
+          }
+        ],
+        "items": [
+          {
+            "text": "(4, 0)",
+            "bin": "y",
+            "say": "8 plus 0 is 8."
+          },
+          {
+            "text": "(1, 6)",
+            "bin": "y",
+            "say": "2 plus 6 is 8."
+          },
+          {
+            "text": "(5, −2)",
+            "bin": "y",
+            "say": "10 minus 2 is 8."
+          },
+          {
+            "text": "(0, 8)",
+            "bin": "y",
+            "say": "0 plus 8 is 8."
+          },
+          {
+            "text": "(2, 2)",
+            "bin": "n",
+            "say": "4 plus 2 is 6, not 8."
+          },
+          {
+            "text": "(8, 0)",
+            "bin": "n",
+            "say": "16 plus 0 is 16. Order matters."
+          },
+          {
+            "text": "(3, 3)",
+            "bin": "n",
+            "say": "6 plus 3 is 9."
+          }
+        ],
+        "doneText": "Solutions checked!"
+      }
+    },
+    {
+      "label": "Write the equation",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each story onto its equation.",
+        "intro": "Let x and y stand for the two unknown amounts.",
+        "pairs": [
+          [
+            {
+              "text": "A pen costs x and a notebook y rupees; together 40 rupees"
+            },
+            {
+              "text": "x + y = 40"
+            },
+            "The two prices add up to 40."
+          ],
+          [
+            {
+              "text": "Ravi has 10 more marbles than Asha"
+            },
+            {
+              "text": "x − y = 10"
+            },
+            "Ravi's x minus Asha's y is 10."
+          ],
+          [
+            {
+              "text": "A taxi fare: 50 rupees plus 15 per km"
+            },
+            {
+              "text": "y = 15x + 50"
+            },
+            "y is the fare for x kilometres."
+          ],
+          [
+            {
+              "text": "Twice a number is another number"
+            },
+            {
+              "text": "y = 2x"
+            },
+            "This line passes through the origin."
+          ]
+        ],
+        "doneText": "Stories turned into equations!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "How many solutions does x + y = 5 have?",
+            "options": ["Infinitely many", "One", "Two", "None"],
+            "answer": 0,
+            "explain": "Every point on its line is a solution."
+          },
+          {
+            "q": "Where does 3x + 2y = 12 cut the y-axis?",
+            "options": ["(0, 6)", "(4, 0)", "(0, 4)", "(6, 0)"],
+            "answer": 0,
+            "explain": "Put x equal to 0: 2y is 12, so y is 6."
+          },
+          {
+            "q": "Which equation's line is parallel to the x-axis?",
+            "options": ["y = 3", "x = 3", "y = x", "x + y = 3"],
+            "answer": 0,
+            "explain": "y stays 3 whatever x is: a flat line."
+          },
+          {
+            "type": "truefalse",
+            "q": "The point (2, 1) lies on the line x + 2y = 4.",
+            "answer": true,
+            "explain": "2 plus 2 times 1 is 4."
+          }
+        ]
+      }
+    }
+  ]
+}

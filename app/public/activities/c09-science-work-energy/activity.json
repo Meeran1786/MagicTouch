@@ -1,0 +1,329 @@
+{
+  "id": "c09-science-work-energy",
+  "level": "class-9",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Work, energy and simple machines",
+  "icon": "⚙️",
+  "topic": "Work, kinetic and potential energy, power, levers and mechanical advantage",
+  "concept": "science.physics.work-energy-machines",
+  "sfx": "",
+  "doneText": "Chapter complete! You can work out work, energy and power, and use a lever.",
+  "steps": [
+    {
+      "label": "Is work done?",
+      "activity": {
+        "template": "sort",
+        "instruction": "In science, work is done only when a force moves something in the direction of the force. Move each case into the right group.",
+        "intro": "Work = force × distance moved in the direction of the force. No movement means no work, however tired you feel.",
+        "bins": [
+          {
+            "id": "yes",
+            "label": "✅ Work is done"
+          },
+          {
+            "id": "no",
+            "label": "❌ No work is done"
+          }
+        ],
+        "items": [
+          {
+            "text": "Lifting a school bag onto a desk",
+            "bin": "yes",
+            "say": "You push up and the bag moves up."
+          },
+          {
+            "text": "Pulling a cart along the road",
+            "bin": "yes",
+            "say": "The pull and the movement are in the same direction."
+          },
+          {
+            "text": "A mango falling from a tree",
+            "bin": "yes",
+            "say": "Gravity pulls down and the mango moves down, so gravity does work."
+          },
+          {
+            "text": "Pushing hard against a wall",
+            "bin": "no",
+            "say": "The wall does not move, so no work is done on it."
+          },
+          {
+            "text": "Holding a heavy box still",
+            "bin": "no",
+            "say": "Your arms get tired, but the box does not move, so no work is done on it."
+          },
+          {
+            "text": "Reading a book in a chair",
+            "bin": "no",
+            "say": "Thinking is hard, but nothing is moved by a force."
+          }
+        ],
+        "doneText": "You know when work is done!"
+      }
+    },
+    {
+      "label": "Lift with a lever",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move the load and the place where you push. Find the smallest effort that lifts the 120 newton load.",
+        "intro": "A lever turns about a fulcrum. It balances when load × load arm = effort × effort arm.",
+        "sliders": [
+          {
+            "id": "la",
+            "label": "Load arm",
+            "min": 10,
+            "max": 100,
+            "step": 10,
+            "value": 60,
+            "unit": "cm"
+          },
+          {
+            "id": "ea",
+            "label": "Effort arm",
+            "min": 10,
+            "max": 100,
+            "step": 10,
+            "value": 60,
+            "unit": "cm"
+          }
+        ],
+        "formulas": {
+          "Lc": "120",
+          "E": "120 * la / ea",
+          "MA": "ea / la"
+        },
+        "picture": "<svg viewBox=\"0 0 760 300\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"lvw\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E0AA70\"/><stop offset=\"1\" stop-color=\"#B07840\"/></linearGradient><linearGradient id=\"lvf\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7B58A\"/><stop offset=\"1\" stop-color=\"#E96E24\"/></linearGradient><linearGradient id=\"lvl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8E2F78\"/><stop offset=\"1\" stop-color=\"#3D0E37\"/></linearGradient><filter id=\"lvd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".25\"/></filter></defs><rect x=\"30\" y=\"232\" width=\"700\" height=\"12\" rx=\"6\" fill=\"#EADBE5\"/><path d=\"M380 168 L420 232 L340 232 Z\" fill=\"url(#lvf)\" filter=\"url(#lvd)\"/><rect x=\"80\" y=\"154\" width=\"600\" height=\"16\" rx=\"6\" fill=\"url(#lvw)\" filter=\"url(#lvd)\"/><rect x=\"{380 - la * 3 - 34}\" y=\"86\" width=\"68\" height=\"68\" rx=\"10\" fill=\"url(#lvl)\" filter=\"url(#lvd)\"/><text x=\"{380 - la * 3}\" y=\"128\" font-size=\"18\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">120 N</text><line x1=\"{380 + ea * 3}\" y1=\"{110 - min(90, E / 3)}\" x2=\"{380 + ea * 3}\" y2=\"140\" stroke=\"#2FA86A\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M{380 + ea * 3 - 12} 136 l12 16 l12 -16 Z\" fill=\"#2FA86A\"/><text x=\"{380 + ea * 3}\" y=\"{100 - min(90, E / 3)}\" font-size=\"19\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{E:1} N</text><line x1=\"{380 - la * 3}\" y1=\"196\" x2=\"380\" y2=\"196\" stroke=\"#CC3054\" stroke-width=\"4\"/><text x=\"{380 - la * 1.5}\" y=\"220\" font-size=\"17\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{la} cm</text><line x1=\"380\" y1=\"196\" x2=\"{380 + ea * 3}\" y2=\"196\" stroke=\"#2FA86A\" stroke-width=\"4\"/><text x=\"{380 + ea * 1.5}\" y=\"220\" font-size=\"17\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{ea} cm</text><text x=\"380\" y=\"280\" font-size=\"19\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">mechanical advantage = {MA:2}</text></svg>",
+        "scene3d": {
+          "kind": "lever",
+          "bind": {
+            "load": "Lc",
+            "loadArm": "la",
+            "effortArm": "ea"
+          },
+          "readouts": [
+            {
+              "show": "Effort needed = {E:1} N",
+              "color": "#2FA86A"
+            },
+            {
+              "show": "Mechanical advantage = {MA:2}",
+              "color": "#631654"
+            }
+          ]
+        },
+        "solution": {
+          "title": "Balancing the lever",
+          "lines": ["120 × {la} = E × {ea}", "E = 120 × {la} ÷ {ea} = {E:1} N"]
+        },
+        "goals": [
+          {
+            "text": "Lift the load with an effort of only 40 N.",
+            "outputs": [
+              {
+                "id": "E",
+                "equals": 40,
+                "tol": 0.01
+              }
+            ],
+            "say": "The effort arm is three times the load arm, so you need only a third of the load."
+          },
+          {
+            "text": "Find the smallest effort this lever can give.",
+            "outputs": [
+              {
+                "id": "E",
+                "equals": 12,
+                "tol": 0.01
+              }
+            ],
+            "say": "12 newtons: the load right next to the fulcrum and the push at the far end."
+          }
+        ],
+        "doneText": "A long effort arm makes lifting easy!"
+      }
+    },
+    {
+      "label": "Drop a ball",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the height and the mass. All the potential energy at the top becomes kinetic energy at the bottom.",
+        "intro": "With no air resistance, mechanical energy is conserved: mgh at the top equals ½mv² at the bottom. Here g = 10 metres per second squared.",
+        "sliders": [
+          {
+            "id": "h",
+            "label": "Height, h",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "value": 4,
+            "unit": "m"
+          },
+          {
+            "id": "m",
+            "label": "Mass, m",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": "kg"
+          }
+        ],
+        "formulas": {
+          "pe": "m * 10 * h",
+          "v": "sqrt(2 * 10 * h)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"wegl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"wemt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"wesh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"weds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"weah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><linearGradient id=\"wefl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9DDE5\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><rect x=\"0\" y=\"370\" width=\"760\" height=\"60\" fill=\"url(#wefl)\"/><line x1=\"0\" y1=\"370\" x2=\"760\" y2=\"370\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><rect x=\"60\" y=\"{370 - h*15}\" width=\"70\" height=\"{h*15}\" fill=\"#EDE1EA\" stroke=\"#C9B6C4\" stroke-width=\"2.5\"/><rect x=\"56\" y=\"{370 - h*15 - 8}\" width=\"150\" height=\"10\" rx=\"3\" fill=\"#9A8A96\"/><line x1=\"40\" y1=\"{370 - h*15}\" x2=\"40\" y2=\"370\" stroke=\"#631654\" stroke-width=\"3\" marker-start=\"url(#weah)\" marker-end=\"url(#weah)\"/><text x=\"34\" y=\"{370 - h*7.5}\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\" transform=\"rotate(-90 34 {370 - h*7.5})\">h = {h} m</text><circle cx=\"180\" cy=\"{370 - h*15 - 8 - (10 + m*1.2) + (h*15 + 8)*0.0000}\" r=\"{10 + m*1.2}\" fill=\"#CC3054\" opacity=\"1\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"{370 - h*15 - 8 - (10 + m*1.2) + (h*15 + 8)*0.0625}\" r=\"{10 + m*1.2}\" fill=\"#CC3054\" opacity=\"0.24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"{370 - h*15 - 8 - (10 + m*1.2) + (h*15 + 8)*0.2500}\" r=\"{10 + m*1.2}\" fill=\"#CC3054\" opacity=\"0.3\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"{370 - h*15 - 8 - (10 + m*1.2) + (h*15 + 8)*0.5625}\" r=\"{10 + m*1.2}\" fill=\"#CC3054\" opacity=\"0.36\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"{370 - h*15 - 8 - (10 + m*1.2) + (h*15 + 8)*1.0000}\" r=\"{10 + m*1.2}\" fill=\"#CC3054\" opacity=\"0.42\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><text x=\"215\" y=\"{370 - h*15 - 14}\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\">{m} kg</text><text x=\"180\" y=\"404\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">equal time steps</text><g transform=\"translate(320 0)\"><rect x=\"0\" y=\"{370 - pe*0.13}\" width=\"80\" height=\"{pe*0.13}\" rx=\"6\" fill=\"#F3A328\" filter=\"url(#weds)\"/><rect x=\"120\" y=\"{370 - pe*0.13}\" width=\"80\" height=\"{pe*0.13}\" rx=\"6\" fill=\"#2FA86A\" filter=\"url(#weds)\"/><text x=\"40\" y=\"400\" font-size=\"18\" font-weight=\"800\" fill=\"#9A6A10\" text-anchor=\"middle\">PE at top</text><text x=\"160\" y=\"400\" font-size=\"18\" font-weight=\"800\" fill=\"#1E7A4C\" text-anchor=\"middle\">KE at bottom</text><text x=\"100\" y=\"{370 - pe*0.13 - 14}\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{pe} J</text></g><text x=\"560\" y=\"60\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\">v at the bottom</text><text x=\"560\" y=\"102\" font-size=\"34\" font-weight=\"800\" fill=\"#2FA86A\">{v:1} m/s</text><text x=\"560\" y=\"144\" font-size=\"22\" font-weight=\"800\" fill=\"#9A6A10\">mgh = {pe} J</text><text x=\"560\" y=\"186\" font-size=\"22\" font-weight=\"800\" fill=\"#1E7A4C\">½mv² = {pe} J</text></svg>",
+        "solution": {
+          "title": "Conservation of energy",
+          "lines": [
+            "PE at the top = mgh = {m} × 10 × {h} = {pe} J",
+            "KE at the bottom = ½mv² = {pe} J",
+            "v = √(2gh) = √(2 × 10 × {h}) = {v:2} m/s"
+          ],
+          "note": "The mass cancels out of mgh = ½mv², so every body dropped from the same height lands at the same speed."
+        },
+        "goals": [
+          {
+            "text": "Make the ball land at 10 m/s.",
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 10,
+                "tol": 0.01
+              }
+            ],
+            "say": "From 5 metres, v = √100 = 10 metres per second."
+          },
+          {
+            "text": "Store 300 J of potential energy at the top.",
+            "outputs": [
+              {
+                "id": "pe",
+                "equals": 300
+              }
+            ],
+            "say": "300 joules: mass times 10 times height is 300."
+          },
+          {
+            "text": "Make the ball land at 20 m/s.",
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 20,
+                "tol": 0.01
+              }
+            ],
+            "say": "Twice the speed needs four times the height: 20 metres."
+          }
+        ],
+        "doneText": "Energy is never lost, only changed!"
+      }
+    },
+    {
+      "label": "Units of work and energy",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each quantity onto its unit or rule.",
+        "intro": "Work and energy are both measured in joules. Power tells how fast the work is done.",
+        "pairs": [
+          [
+            {
+              "text": "Work"
+            },
+            {
+              "text": "W = F × s, in joules"
+            },
+            "A force of 1 newton moving something 1 metre does 1 joule of work."
+          ],
+          [
+            {
+              "text": "Power"
+            },
+            {
+              "text": "Work ÷ time, in watts"
+            },
+            "One watt is one joule of work every second."
+          ],
+          [
+            {
+              "text": "Kinetic energy"
+            },
+            {
+              "text": "½ × m × v²"
+            },
+            "Double the speed and the kinetic energy becomes four times as big."
+          ],
+          [
+            {
+              "text": "Potential energy"
+            },
+            {
+              "text": "m × g × h"
+            },
+            "Lifting something higher stores more energy in it."
+          ],
+          [
+            {
+              "text": "1 kilowatt hour"
+            },
+            {
+              "text": "3.6 million joules, one unit of electricity"
+            },
+            "A 1000 watt heater running for one hour uses one unit."
+          ]
+        ],
+        "doneText": "Units matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A boy pushes a box with 50 N for 4 m. How much work does he do?",
+            "options": ["200 J", "12.5 J", "54 J", "46 J"],
+            "answer": 0,
+            "explain": "Work is force times distance: 50 times 4 is 200 joules."
+          },
+          {
+            "q": "A 2 kg ball is at a height of 5 m. Taking g = 10 m/s², its potential energy is…",
+            "options": ["100 J", "10 J", "50 J", "17 J"],
+            "answer": 0,
+            "explain": "Potential energy is m g h: 2 times 10 times 5 is 100 joules."
+          },
+          {
+            "q": "A motor does 3000 J of work in 10 s. What is its power?",
+            "options": ["300 W", "30,000 W", "3 W", "30 W"],
+            "answer": 0,
+            "explain": "Power is work divided by time: 3000 divided by 10 is 300 watts."
+          },
+          {
+            "type": "truefalse",
+            "q": "When a ball falls, its potential energy turns into kinetic energy.",
+            "answer": true,
+            "explain": "Energy is not lost; it changes from one form to another."
+          },
+          {
+            "q": "Why is a ramp used to load heavy drums onto a truck?",
+            "options": [
+              "It needs a smaller force over a longer distance",
+              "It makes the drums lighter",
+              "It does the work for us",
+              "It removes friction"
+            ],
+            "answer": 0,
+            "explain": "An inclined plane is a simple machine: a smaller effort, pushed over a longer distance, lifts the same load."
+          }
+        ]
+      }
+    }
+  ]
+}

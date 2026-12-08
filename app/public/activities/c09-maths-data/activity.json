@@ -1,0 +1,244 @@
+{
+  "id": "c09-maths-data",
+  "level": "class-9",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "How quantities combine: understanding data",
+  "icon": "📊",
+  "topic": "Collecting and showing data, bar graphs and histograms, mean, median and mode",
+  "concept": "maths.statistics.ungrouped-data",
+  "sfx": "",
+  "doneText": "Chapter complete! You can organise data and sum it up with one number.",
+  "steps": [
+    {
+      "label": "Mean and median",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change your own mark and add a bonus to everyone. Watch the mean and the median.",
+        "intro": "Five friends took a test out of 10. The mean shares the total equally; the median is the middle mark when the marks are in order.",
+        "sliders": [
+          {
+            "id": "x",
+            "label": "Your mark, x",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Bonus for everyone",
+            "min": 0,
+            "max": 3,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "M": "(30 + x) / 5 + b",
+          "Md": "max(7, min(8, x)) + b"
+        },
+        "picture": "<svg viewBox=\"0 0 780 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"dad\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"dab\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><line x1=\"50\" y1=\"370\" x2=\"480\" y2=\"370\" stroke=\"#631654\" stroke-width=\"3\"/><rect x=\"70\" y=\"{370 - 26*(6 + b)}\" width=\"56\" height=\"{26*(6 + b) + 0.5}\" rx=\"6\" fill=\"#631654\" opacity=\".85\" filter=\"url(#dad)\"/><text x=\"98\" y=\"{370 - 26*(6 + b) - 8}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{6 + b}</text><text x=\"98\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Asha</text><rect x=\"152\" y=\"{370 - 26*(8 + b)}\" width=\"56\" height=\"{26*(8 + b) + 0.5}\" rx=\"6\" fill=\"#631654\" opacity=\".85\" filter=\"url(#dad)\"/><text x=\"180\" y=\"{370 - 26*(8 + b) - 8}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{8 + b}</text><text x=\"180\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Ravi</text><rect x=\"234\" y=\"{370 - 26*(9 + b)}\" width=\"56\" height=\"{26*(9 + b) + 0.5}\" rx=\"6\" fill=\"#631654\" opacity=\".85\" filter=\"url(#dad)\"/><text x=\"262\" y=\"{370 - 26*(9 + b) - 8}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{9 + b}</text><text x=\"262\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Meena</text><rect x=\"316\" y=\"{370 - 26*(7 + b)}\" width=\"56\" height=\"{26*(7 + b) + 0.5}\" rx=\"6\" fill=\"#631654\" opacity=\".85\" filter=\"url(#dad)\"/><text x=\"344\" y=\"{370 - 26*(7 + b) - 8}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{7 + b}</text><text x=\"344\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Arjun</text><rect x=\"398\" y=\"{370 - 26*(x + b)}\" width=\"56\" height=\"{26*(x + b) + 0.5}\" rx=\"6\" fill=\"#CC3054\" opacity=\".85\" filter=\"url(#dad)\"/><text x=\"426\" y=\"{370 - 26*(x + b) - 8}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{x + b}</text><text x=\"426\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">You</text><line x1=\"50\" y1=\"{370 - 26*M}\" x2=\"480\" y2=\"{370 - 26*M}\" stroke=\"#2FA86A\" stroke-width=\"4\" stroke-dasharray=\"10 7\"/><text x=\"486\" y=\"{370 - 26*M + 6}\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\">mean</text><g transform=\"translate(650 170)\"><rect x=\"-110\" y=\"-90\" width=\"220\" height=\"180\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#dad)\"/><text y=\"-30\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">Mean {M:1}</text><text y=\"20\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">Median {Md}</text><text y=\"64\" font-size=\"20\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">Range {max(9, x) - min(6, x)}</text></g></svg>",
+        "solution": {
+          "title": "Working it out",
+          "lines": ["Mean = (6 + 8 + 9 + 7 + {x}) ÷ 5 + {b} = {M:1}", "Median = middle of the five marks = {Md}"]
+        },
+        "goals": [
+          {
+            "text": "With no bonus, make the mean exactly 7.",
+            "inputs": [
+              {
+                "id": "b",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 7,
+                "tol": 0.001
+              }
+            ],
+            "say": "The total must be 35, so your mark is 5."
+          },
+          {
+            "text": "Now give everyone a bonus of 2.",
+            "inputs": [
+              {
+                "id": "x",
+                "equals": 5,
+                "tol": 0.001
+              },
+              {
+                "id": "b",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "Every mark goes up by 2, so the mean and the median both go up by 2."
+          },
+          {
+            "text": "Make the median 10.",
+            "outputs": [
+              {
+                "id": "Md",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "say": "With a bonus of 2, any mark of 8 or more puts 8 plus 2 in the middle."
+          }
+        ],
+        "doneText": "Mean and median under control!"
+      }
+    },
+    {
+      "label": "Ways to sum up data",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "One number can describe a whole list of data.",
+        "pairs": [
+          [
+            {
+              "text": "Mean"
+            },
+            {
+              "text": "Total divided by how many"
+            },
+            "Share the total out equally."
+          ],
+          [
+            {
+              "text": "Median"
+            },
+            {
+              "text": "The middle value in order"
+            },
+            "Line the values up and take the middle one."
+          ],
+          [
+            {
+              "text": "Mode"
+            },
+            {
+              "text": "The value that comes most often"
+            },
+            "The most popular value."
+          ],
+          [
+            {
+              "text": "Range"
+            },
+            {
+              "text": "Largest minus smallest"
+            },
+            "It shows how spread out the data is."
+          ],
+          [
+            {
+              "text": "Frequency"
+            },
+            {
+              "text": "How many times a value occurs"
+            },
+            "Tally marks count frequency."
+          ]
+        ],
+        "doneText": "Data words matched!"
+      }
+    },
+    {
+      "label": "Bar graph or histogram?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each data set onto the best graph for it.",
+        "intro": "Separate categories go in a bar graph with gaps. Continuous ranges, like heights from 140 to 150, go in a histogram with no gaps.",
+        "bins": [
+          {
+            "id": "bar",
+            "label": "📊 Bar graph"
+          },
+          {
+            "id": "his",
+            "label": "📶 Histogram"
+          }
+        ],
+        "items": [
+          {
+            "text": "Favourite sport of each student",
+            "bin": "bar",
+            "say": "Sports are separate categories."
+          },
+          {
+            "text": "Rainfall in each month",
+            "bin": "bar",
+            "say": "Months are separate labels."
+          },
+          {
+            "text": "Students in each class section",
+            "bin": "bar",
+            "say": "Sections A, B and C are categories."
+          },
+          {
+            "text": "Heights of students in groups of 5 cm",
+            "bin": "his",
+            "say": "Height is continuous: one group runs into the next."
+          },
+          {
+            "text": "Marks in ranges 0–10, 10–20, 20–30",
+            "bin": "his",
+            "say": "Class intervals with no gaps: a histogram."
+          },
+          {
+            "text": "Ages of people in a village, in 10-year groups",
+            "bin": "his",
+            "say": "Age is continuous too."
+          }
+        ],
+        "doneText": "Right graph for every data set!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Find the median of 3, 9, 5, 7, 1.",
+            "options": ["5", "7", "9", "4"],
+            "answer": 0,
+            "explain": "In order: 1, 3, 5, 7, 9. The middle value is 5."
+          },
+          {
+            "q": "The mean of 4 numbers is 12. What is their total?",
+            "options": ["48", "16", "3", "12"],
+            "answer": 0,
+            "explain": "Total is mean times count: 12 times 4 is 48."
+          },
+          {
+            "q": "What is the mode of 2, 4, 4, 5, 4, 6, 2?",
+            "options": ["4", "2", "5", "6"],
+            "answer": 0,
+            "explain": "4 appears three times, more than any other."
+          },
+          {
+            "type": "truefalse",
+            "q": "Adding 5 to every value adds 5 to the mean.",
+            "answer": true,
+            "explain": "You saw this with the bonus slider."
+          }
+        ]
+      }
+    }
+  ]
+}

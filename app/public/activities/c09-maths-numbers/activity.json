@@ -1,0 +1,223 @@
+{
+  "id": "c09-maths-numbers",
+  "level": "class-9",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "The world of numbers",
+  "icon": "🔢",
+  "topic": "Rational and irrational numbers, decimals, the square root spiral and the real number line",
+  "concept": "maths.number.real-numbers",
+  "sfx": "",
+  "doneText": "Chapter complete! You can place rational and irrational numbers on the number line.",
+  "steps": [
+    {
+      "label": "Square root spiral",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Add triangles one by one. Each new line is the square root of the next number.",
+        "intro": "Start with a line of length one. Draw a side of length one at right angles to it and join the ends: Pythagoras gives root two, then root three, and so on.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Triangles, n",
+            "min": 1,
+            "max": 16,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "r": "sqrt(n + 1)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 430\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"nud\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"nub\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><g opacity=\"{min(1, max(0, n - 1 + 1))}\"><path d=\"M250 215 L300.0 215.0 L300.0 165.0 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"300.0\" y2=\"165.0\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 2 + 1))}\"><path d=\"M250 215 L300.0 165.0 L264.6 129.6 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"264.6\" y2=\"129.6\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 3 + 1))}\"><path d=\"M250 215 L264.6 129.6 L215.4 121.2 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"215.4\" y2=\"121.2\" stroke=\"#CC3054\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 4 + 1))}\"><path d=\"M250 215 L215.4 121.2 L168.5 138.5 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"168.5\" y2=\"138.5\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 5 + 1))}\"><path d=\"M250 215 L168.5 138.5 L134.3 175.0 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"134.3\" y2=\"175.0\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 6 + 1))}\"><path d=\"M250 215 L134.3 175.0 L117.9 222.2 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"117.9\" y2=\"222.2\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 7 + 1))}\"><path d=\"M250 215 L117.9 222.2 L120.6 272.2 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"120.6\" y2=\"272.2\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 8 + 1))}\"><path d=\"M250 215 L120.6 272.2 L140.8 317.9 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"140.8\" y2=\"317.9\" stroke=\"#CC3054\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 9 + 1))}\"><path d=\"M250 215 L140.8 317.9 L175.1 354.3 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"175.1\" y2=\"354.3\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 10 + 1))}\"><path d=\"M250 215 L175.1 354.3 L219.2 377.9 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"219.2\" y2=\"377.9\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 11 + 1))}\"><path d=\"M250 215 L219.2 377.9 L268.3 387.2 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"268.3\" y2=\"387.2\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 12 + 1))}\"><path d=\"M250 215 L268.3 387.2 L318.0 381.9 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"318.0\" y2=\"381.9\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 13 + 1))}\"><path d=\"M250 215 L318.0 381.9 L364.3 363.1 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"364.3\" y2=\"363.1\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 14 + 1))}\"><path d=\"M250 215 L364.3 363.1 L403.9 332.5 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"403.9\" y2=\"332.5\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 15 + 1))}\"><path d=\"M250 215 L403.9 332.5 L434.3 292.8 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"434.3\" y2=\"292.8\" stroke=\"#CC3054\" stroke-width=\"3.5\"/></g><g opacity=\"{min(1, max(0, n - 16 + 1))}\"><path d=\"M250 215 L434.3 292.8 L453.7 246.7 Z\" fill=\"#F7F1F5\" stroke=\"#B9A4B4\" stroke-width=\"2\"/><line x1=\"250\" y1=\"215\" x2=\"453.7\" y2=\"246.7\" stroke=\"#631654\" stroke-width=\"3.5\"/></g><circle cx=\"250\" cy=\"215\" r=\"7\" fill=\"#3D0E37\"/><g transform=\"translate(590 150)\"><rect x=\"-130\" y=\"-70\" width=\"260\" height=\"140\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#nud)\"/><text y=\"-20\" font-size=\"22\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">Newest line</text><text y=\"32\" font-size=\"38\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">√{n + 1} = {r:3}</text></g></svg>",
+        "solution": {
+          "title": "Pythagoras each time",
+          "lines": ["(√{n})² + 1² = {n} + 1 = {n + 1}", "New line = √{n + 1} ≈ {r:3}"]
+        },
+        "goals": [
+          {
+            "text": "Draw a line of length root 5.",
+            "outputs": [
+              {
+                "id": "r",
+                "equals": 2.23606797749979,
+                "tol": 0.001
+              }
+            ],
+            "say": "Root 5 is about 2.236. Its decimal never ends and never repeats."
+          },
+          {
+            "text": "Find a line whose length is a whole number bigger than 2.",
+            "outputs": [
+              {
+                "id": "r",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "say": "Root 9 is exactly 3: 9 is a perfect square."
+          },
+          {
+            "text": "Grow the spiral until its newest line is 4 units long.",
+            "outputs": [
+              {
+                "id": "r",
+                "equals": 4,
+                "tol": 0.001
+              }
+            ],
+            "say": "Root 16 is 4. Between the perfect squares, every line is irrational."
+          }
+        ],
+        "doneText": "You built irrational lengths with a ruler!"
+      }
+    },
+    {
+      "label": "Rational?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each number into rational or irrational.",
+        "intro": "A rational number can be written as p/q with whole numbers p and q, q ≠ 0.",
+        "bins": [
+          {
+            "id": "rat",
+            "label": "➗ Rational"
+          },
+          {
+            "id": "irr",
+            "label": "♾️ Irrational"
+          }
+        ],
+        "items": [
+          {
+            "text": "0.75",
+            "bin": "rat",
+            "say": "0.75 = 3/4. A decimal that ends is rational."
+          },
+          {
+            "text": "√9",
+            "bin": "rat",
+            "say": "√9 = 3, a whole number, so it is rational."
+          },
+          {
+            "text": "0.333… (recurring)",
+            "bin": "rat",
+            "say": "0.333… = 1/3. A recurring decimal is rational."
+          },
+          {
+            "text": "22/7",
+            "bin": "rat",
+            "say": "22/7 is a fraction, so it is rational. It is only close to π."
+          },
+          {
+            "text": "√2",
+            "bin": "irr",
+            "say": "√2 cannot be written as p/q. Its decimal never ends and never repeats."
+          },
+          {
+            "text": "π",
+            "bin": "irr",
+            "say": "π = 3.14159… goes on for ever without repeating."
+          },
+          {
+            "text": "3 + √5",
+            "bin": "irr",
+            "say": "A rational number plus an irrational number is irrational."
+          },
+          {
+            "text": "2√3",
+            "bin": "irr",
+            "say": "A non-zero rational number times an irrational number is irrational."
+          }
+        ],
+        "doneText": "You can tell rational from irrational!"
+      }
+    },
+    {
+      "label": "Decimals tell the story",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each number onto the kind of decimal it has.",
+        "intro": "Rational numbers end or repeat. Irrational numbers go on for ever without a pattern.",
+        "pairs": [
+          [
+            {
+              "text": "7/8"
+            },
+            {
+              "text": "0.875, it ends"
+            },
+            "8 is a power of 2, so the decimal ends."
+          ],
+          [
+            {
+              "text": "2/3"
+            },
+            {
+              "text": "0.666…, the 6 repeats"
+            },
+            "Dividing by 3 never ends, but the 6 keeps coming back."
+          ],
+          [
+            {
+              "text": "1/7"
+            },
+            {
+              "text": "0.142857142857…, a block repeats"
+            },
+            "The six digits 142857 repeat for ever."
+          ],
+          [
+            {
+              "text": "√2"
+            },
+            {
+              "text": "1.41421356…, no pattern"
+            },
+            "Root 2 is irrational: no block of digits ever repeats."
+          ]
+        ],
+        "doneText": "Decimals read!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which number is irrational?",
+            "options": ["√7", "√16", "0.25", "5/11"],
+            "answer": 0,
+            "explain": "7 is not a perfect square, so root 7 is irrational."
+          },
+          {
+            "q": "Write 0.4444… as a fraction.",
+            "options": ["4/9", "4/10", "44/100", "1/4"],
+            "answer": 0,
+            "explain": "Call it x. Then 10x minus x is 4, so 9x is 4 and x is four ninths."
+          },
+          {
+            "q": "Which number lies between 2 and 3?",
+            "options": ["√6", "√3", "√10", "√1"],
+            "answer": 0,
+            "explain": "4 is less than 6 and 6 is less than 9, so root 6 is between 2 and 3."
+          },
+          {
+            "type": "truefalse",
+            "q": "Every point on the number line stands for a real number.",
+            "answer": true,
+            "explain": "Rational and irrational numbers together fill the whole line."
+          }
+        ]
+      }
+    }
+  ]
+}

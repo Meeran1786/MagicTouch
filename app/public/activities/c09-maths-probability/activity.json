@@ -1,0 +1,253 @@
+{
+  "id": "c09-maths-probability",
+  "level": "class-9",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "The mathematics of maybe: probability",
+  "icon": "🪙",
+  "topic": "Experiments, outcomes, experimental probability and how likely events are",
+  "concept": "maths.probability.experimental",
+  "sfx": "",
+  "doneText": "Chapter complete! You can work out probability from real experiments.",
+  "steps": [
+    {
+      "label": "From tosses to probability",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set how many times the coin was tossed and how many heads came up.",
+        "intro": "Experimental probability is the number of times an event happened divided by the number of trials.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Tosses, n",
+            "min": 10,
+            "max": 100,
+            "step": 10,
+            "value": 20,
+            "unit": ""
+          },
+          {
+            "id": "h",
+            "label": "Heads seen",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "value": 12,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "P": "min(h, n) / n"
+        },
+        "picture": "<svg viewBox=\"0 0 760 400\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"prd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"prb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><circle cx=\"60\" cy=\"40\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 0))}\"/><circle cx=\"60\" cy=\"40\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 0)) * min(1, max(0, 0 + 1 - h))}\"/><circle cx=\"60\" cy=\"40\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"40\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 1))}\"/><circle cx=\"94\" cy=\"40\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 1)) * min(1, max(0, 1 + 1 - h))}\"/><circle cx=\"94\" cy=\"40\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"40\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 2))}\"/><circle cx=\"128\" cy=\"40\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 2)) * min(1, max(0, 2 + 1 - h))}\"/><circle cx=\"128\" cy=\"40\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"40\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 3))}\"/><circle cx=\"162\" cy=\"40\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 3)) * min(1, max(0, 3 + 1 - h))}\"/><circle cx=\"162\" cy=\"40\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"40\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 4))}\"/><circle cx=\"196\" cy=\"40\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 4)) * min(1, max(0, 4 + 1 - h))}\"/><circle cx=\"196\" cy=\"40\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"40\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 5))}\"/><circle cx=\"230\" cy=\"40\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5)) * min(1, max(0, 5 + 1 - h))}\"/><circle cx=\"230\" cy=\"40\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"40\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 6))}\"/><circle cx=\"264\" cy=\"40\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 6)) * min(1, max(0, 6 + 1 - h))}\"/><circle cx=\"264\" cy=\"40\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"298\" cy=\"40\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 7))}\"/><circle cx=\"298\" cy=\"40\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7)) * min(1, max(0, 7 + 1 - h))}\"/><circle cx=\"298\" cy=\"40\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"40\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 8))}\"/><circle cx=\"332\" cy=\"40\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 8)) * min(1, max(0, 8 + 1 - h))}\"/><circle cx=\"332\" cy=\"40\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"40\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 9))}\"/><circle cx=\"366\" cy=\"40\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9)) * min(1, max(0, 9 + 1 - h))}\"/><circle cx=\"366\" cy=\"40\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"74\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 10))}\"/><circle cx=\"60\" cy=\"74\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 10)) * min(1, max(0, 10 + 1 - h))}\"/><circle cx=\"60\" cy=\"74\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"74\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 11))}\"/><circle cx=\"94\" cy=\"74\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 11)) * min(1, max(0, 11 + 1 - h))}\"/><circle cx=\"94\" cy=\"74\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"74\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 12))}\"/><circle cx=\"128\" cy=\"74\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 12)) * min(1, max(0, 12 + 1 - h))}\"/><circle cx=\"128\" cy=\"74\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"74\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 13))}\"/><circle cx=\"162\" cy=\"74\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 13)) * min(1, max(0, 13 + 1 - h))}\"/><circle cx=\"162\" cy=\"74\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"74\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 14))}\"/><circle cx=\"196\" cy=\"74\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 14)) * min(1, max(0, 14 + 1 - h))}\"/><circle cx=\"196\" cy=\"74\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"74\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 15))}\"/><circle cx=\"230\" cy=\"74\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 15)) * min(1, max(0, 15 + 1 - h))}\"/><circle cx=\"230\" cy=\"74\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"74\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 16))}\"/><circle cx=\"264\" cy=\"74\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 16)) * min(1, max(0, 16 + 1 - h))}\"/><circle cx=\"264\" cy=\"74\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"298\" cy=\"74\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 17))}\"/><circle cx=\"298\" cy=\"74\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 17)) * min(1, max(0, 17 + 1 - h))}\"/><circle cx=\"298\" cy=\"74\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"74\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 18))}\"/><circle cx=\"332\" cy=\"74\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 18)) * min(1, max(0, 18 + 1 - h))}\"/><circle cx=\"332\" cy=\"74\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"74\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 19))}\"/><circle cx=\"366\" cy=\"74\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 19)) * min(1, max(0, 19 + 1 - h))}\"/><circle cx=\"366\" cy=\"74\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"108\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 20))}\"/><circle cx=\"60\" cy=\"108\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 20)) * min(1, max(0, 20 + 1 - h))}\"/><circle cx=\"60\" cy=\"108\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"108\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 21))}\"/><circle cx=\"94\" cy=\"108\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 21)) * min(1, max(0, 21 + 1 - h))}\"/><circle cx=\"94\" cy=\"108\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"108\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 22))}\"/><circle cx=\"128\" cy=\"108\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 22)) * min(1, max(0, 22 + 1 - h))}\"/><circle cx=\"128\" cy=\"108\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"108\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 23))}\"/><circle cx=\"162\" cy=\"108\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 23)) * min(1, max(0, 23 + 1 - h))}\"/><circle cx=\"162\" cy=\"108\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"108\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 24))}\"/><circle cx=\"196\" cy=\"108\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 24)) * min(1, max(0, 24 + 1 - h))}\"/><circle cx=\"196\" cy=\"108\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"108\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 25))}\"/><circle cx=\"230\" cy=\"108\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 25)) * min(1, max(0, 25 + 1 - h))}\"/><circle cx=\"230\" cy=\"108\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"108\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 26))}\"/><circle cx=\"264\" cy=\"108\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 26)) * min(1, max(0, 26 + 1 - h))}\"/><circle cx=\"264\" cy=\"108\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"298\" cy=\"108\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 27))}\"/><circle cx=\"298\" cy=\"108\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 27)) * min(1, max(0, 27 + 1 - h))}\"/><circle cx=\"298\" cy=\"108\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"108\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 28))}\"/><circle cx=\"332\" cy=\"108\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 28)) * min(1, max(0, 28 + 1 - h))}\"/><circle cx=\"332\" cy=\"108\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"108\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 29))}\"/><circle cx=\"366\" cy=\"108\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 29)) * min(1, max(0, 29 + 1 - h))}\"/><circle cx=\"366\" cy=\"108\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"142\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 30))}\"/><circle cx=\"60\" cy=\"142\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 30)) * min(1, max(0, 30 + 1 - h))}\"/><circle cx=\"60\" cy=\"142\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"142\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 31))}\"/><circle cx=\"94\" cy=\"142\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 31)) * min(1, max(0, 31 + 1 - h))}\"/><circle cx=\"94\" cy=\"142\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"142\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 32))}\"/><circle cx=\"128\" cy=\"142\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 32)) * min(1, max(0, 32 + 1 - h))}\"/><circle cx=\"128\" cy=\"142\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"142\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 33))}\"/><circle cx=\"162\" cy=\"142\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 33)) * min(1, max(0, 33 + 1 - h))}\"/><circle cx=\"162\" cy=\"142\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"142\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 34))}\"/><circle cx=\"196\" cy=\"142\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 34)) * min(1, max(0, 34 + 1 - h))}\"/><circle cx=\"196\" cy=\"142\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"142\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 35))}\"/><circle cx=\"230\" cy=\"142\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 35)) * min(1, max(0, 35 + 1 - h))}\"/><circle cx=\"230\" cy=\"142\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"142\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 36))}\"/><circle cx=\"264\" cy=\"142\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 36)) * min(1, max(0, 36 + 1 - h))}\"/><circle cx=\"264\" cy=\"142\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"298\" cy=\"142\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 37))}\"/><circle cx=\"298\" cy=\"142\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 37)) * min(1, max(0, 37 + 1 - h))}\"/><circle cx=\"298\" cy=\"142\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"142\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 38))}\"/><circle cx=\"332\" cy=\"142\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 38)) * min(1, max(0, 38 + 1 - h))}\"/><circle cx=\"332\" cy=\"142\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"142\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 39))}\"/><circle cx=\"366\" cy=\"142\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 39)) * min(1, max(0, 39 + 1 - h))}\"/><circle cx=\"366\" cy=\"142\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"176\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 40))}\"/><circle cx=\"60\" cy=\"176\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 40)) * min(1, max(0, 40 + 1 - h))}\"/><circle cx=\"60\" cy=\"176\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"176\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 41))}\"/><circle cx=\"94\" cy=\"176\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 41)) * min(1, max(0, 41 + 1 - h))}\"/><circle cx=\"94\" cy=\"176\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"176\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 42))}\"/><circle cx=\"128\" cy=\"176\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 42)) * min(1, max(0, 42 + 1 - h))}\"/><circle cx=\"128\" cy=\"176\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"176\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 43))}\"/><circle cx=\"162\" cy=\"176\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 43)) * min(1, max(0, 43 + 1 - h))}\"/><circle cx=\"162\" cy=\"176\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"176\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 44))}\"/><circle cx=\"196\" cy=\"176\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 44)) * min(1, max(0, 44 + 1 - h))}\"/><circle cx=\"196\" cy=\"176\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"176\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 45))}\"/><circle cx=\"230\" cy=\"176\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 45)) * min(1, max(0, 45 + 1 - h))}\"/><circle cx=\"230\" cy=\"176\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"176\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 46))}\"/><circle cx=\"264\" cy=\"176\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 46)) * min(1, max(0, 46 + 1 - h))}\"/><circle cx=\"264\" cy=\"176\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"298\" cy=\"176\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 47))}\"/><circle cx=\"298\" cy=\"176\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 47)) * min(1, max(0, 47 + 1 - h))}\"/><circle cx=\"298\" cy=\"176\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"176\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 48))}\"/><circle cx=\"332\" cy=\"176\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 48)) * min(1, max(0, 48 + 1 - h))}\"/><circle cx=\"332\" cy=\"176\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"176\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 49))}\"/><circle cx=\"366\" cy=\"176\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 49)) * min(1, max(0, 49 + 1 - h))}\"/><circle cx=\"366\" cy=\"176\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"210\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 50))}\"/><circle cx=\"60\" cy=\"210\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 50)) * min(1, max(0, 50 + 1 - h))}\"/><circle cx=\"60\" cy=\"210\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"210\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 51))}\"/><circle cx=\"94\" cy=\"210\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 51)) * min(1, max(0, 51 + 1 - h))}\"/><circle cx=\"94\" cy=\"210\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"210\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 52))}\"/><circle cx=\"128\" cy=\"210\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 52)) * min(1, max(0, 52 + 1 - h))}\"/><circle cx=\"128\" cy=\"210\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"210\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 53))}\"/><circle cx=\"162\" cy=\"210\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 53)) * min(1, max(0, 53 + 1 - h))}\"/><circle cx=\"162\" cy=\"210\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"210\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 54))}\"/><circle cx=\"196\" cy=\"210\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 54)) * min(1, max(0, 54 + 1 - h))}\"/><circle cx=\"196\" cy=\"210\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"210\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 55))}\"/><circle cx=\"230\" cy=\"210\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 55)) * min(1, max(0, 55 + 1 - h))}\"/><circle cx=\"230\" cy=\"210\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"210\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 56))}\"/><circle cx=\"264\" cy=\"210\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 56)) * min(1, max(0, 56 + 1 - h))}\"/><circle cx=\"264\" cy=\"210\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"298\" cy=\"210\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 57))}\"/><circle cx=\"298\" cy=\"210\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 57)) * min(1, max(0, 57 + 1 - h))}\"/><circle cx=\"298\" cy=\"210\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"210\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 58))}\"/><circle cx=\"332\" cy=\"210\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 58)) * min(1, max(0, 58 + 1 - h))}\"/><circle cx=\"332\" cy=\"210\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"210\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 59))}\"/><circle cx=\"366\" cy=\"210\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 59)) * min(1, max(0, 59 + 1 - h))}\"/><circle cx=\"366\" cy=\"210\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"244\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 60))}\"/><circle cx=\"60\" cy=\"244\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 60)) * min(1, max(0, 60 + 1 - h))}\"/><circle cx=\"60\" cy=\"244\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"244\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 61))}\"/><circle cx=\"94\" cy=\"244\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 61)) * min(1, max(0, 61 + 1 - h))}\"/><circle cx=\"94\" cy=\"244\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"244\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 62))}\"/><circle cx=\"128\" cy=\"244\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 62)) * min(1, max(0, 62 + 1 - h))}\"/><circle cx=\"128\" cy=\"244\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"244\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 63))}\"/><circle cx=\"162\" cy=\"244\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 63)) * min(1, max(0, 63 + 1 - h))}\"/><circle cx=\"162\" cy=\"244\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"244\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 64))}\"/><circle cx=\"196\" cy=\"244\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 64)) * min(1, max(0, 64 + 1 - h))}\"/><circle cx=\"196\" cy=\"244\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"244\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 65))}\"/><circle cx=\"230\" cy=\"244\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 65)) * min(1, max(0, 65 + 1 - h))}\"/><circle cx=\"230\" cy=\"244\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"244\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 66))}\"/><circle cx=\"264\" cy=\"244\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 66)) * min(1, max(0, 66 + 1 - h))}\"/><circle cx=\"264\" cy=\"244\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"298\" cy=\"244\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 67))}\"/><circle cx=\"298\" cy=\"244\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 67)) * min(1, max(0, 67 + 1 - h))}\"/><circle cx=\"298\" cy=\"244\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"244\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 68))}\"/><circle cx=\"332\" cy=\"244\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 68)) * min(1, max(0, 68 + 1 - h))}\"/><circle cx=\"332\" cy=\"244\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"244\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 69))}\"/><circle cx=\"366\" cy=\"244\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 69)) * min(1, max(0, 69 + 1 - h))}\"/><circle cx=\"366\" cy=\"244\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"278\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 70))}\"/><circle cx=\"60\" cy=\"278\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 70)) * min(1, max(0, 70 + 1 - h))}\"/><circle cx=\"60\" cy=\"278\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"278\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 71))}\"/><circle cx=\"94\" cy=\"278\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 71)) * min(1, max(0, 71 + 1 - h))}\"/><circle cx=\"94\" cy=\"278\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"278\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 72))}\"/><circle cx=\"128\" cy=\"278\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 72)) * min(1, max(0, 72 + 1 - h))}\"/><circle cx=\"128\" cy=\"278\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"278\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 73))}\"/><circle cx=\"162\" cy=\"278\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 73)) * min(1, max(0, 73 + 1 - h))}\"/><circle cx=\"162\" cy=\"278\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"278\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 74))}\"/><circle cx=\"196\" cy=\"278\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 74)) * min(1, max(0, 74 + 1 - h))}\"/><circle cx=\"196\" cy=\"278\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"278\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 75))}\"/><circle cx=\"230\" cy=\"278\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 75)) * min(1, max(0, 75 + 1 - h))}\"/><circle cx=\"230\" cy=\"278\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"278\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 76))}\"/><circle cx=\"264\" cy=\"278\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 76)) * min(1, max(0, 76 + 1 - h))}\"/><circle cx=\"264\" cy=\"278\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"298\" cy=\"278\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 77))}\"/><circle cx=\"298\" cy=\"278\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 77)) * min(1, max(0, 77 + 1 - h))}\"/><circle cx=\"298\" cy=\"278\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"278\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 78))}\"/><circle cx=\"332\" cy=\"278\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 78)) * min(1, max(0, 78 + 1 - h))}\"/><circle cx=\"332\" cy=\"278\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"278\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 79))}\"/><circle cx=\"366\" cy=\"278\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 79)) * min(1, max(0, 79 + 1 - h))}\"/><circle cx=\"366\" cy=\"278\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"312\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 80))}\"/><circle cx=\"60\" cy=\"312\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 80)) * min(1, max(0, 80 + 1 - h))}\"/><circle cx=\"60\" cy=\"312\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"312\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 81))}\"/><circle cx=\"94\" cy=\"312\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 81)) * min(1, max(0, 81 + 1 - h))}\"/><circle cx=\"94\" cy=\"312\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"312\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 82))}\"/><circle cx=\"128\" cy=\"312\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 82)) * min(1, max(0, 82 + 1 - h))}\"/><circle cx=\"128\" cy=\"312\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"312\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 83))}\"/><circle cx=\"162\" cy=\"312\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 83)) * min(1, max(0, 83 + 1 - h))}\"/><circle cx=\"162\" cy=\"312\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"312\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 84))}\"/><circle cx=\"196\" cy=\"312\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 84)) * min(1, max(0, 84 + 1 - h))}\"/><circle cx=\"196\" cy=\"312\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"312\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 85))}\"/><circle cx=\"230\" cy=\"312\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 85)) * min(1, max(0, 85 + 1 - h))}\"/><circle cx=\"230\" cy=\"312\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"312\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 86))}\"/><circle cx=\"264\" cy=\"312\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 86)) * min(1, max(0, 86 + 1 - h))}\"/><circle cx=\"264\" cy=\"312\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"298\" cy=\"312\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 87))}\"/><circle cx=\"298\" cy=\"312\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 87)) * min(1, max(0, 87 + 1 - h))}\"/><circle cx=\"298\" cy=\"312\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"312\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 88))}\"/><circle cx=\"332\" cy=\"312\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 88)) * min(1, max(0, 88 + 1 - h))}\"/><circle cx=\"332\" cy=\"312\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"312\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 89))}\"/><circle cx=\"366\" cy=\"312\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 89)) * min(1, max(0, 89 + 1 - h))}\"/><circle cx=\"366\" cy=\"312\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"346\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 90))}\"/><circle cx=\"60\" cy=\"346\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 90)) * min(1, max(0, 90 + 1 - h))}\"/><circle cx=\"60\" cy=\"346\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"346\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 91))}\"/><circle cx=\"94\" cy=\"346\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 91)) * min(1, max(0, 91 + 1 - h))}\"/><circle cx=\"94\" cy=\"346\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"346\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 92))}\"/><circle cx=\"128\" cy=\"346\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 92)) * min(1, max(0, 92 + 1 - h))}\"/><circle cx=\"128\" cy=\"346\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"346\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 93))}\"/><circle cx=\"162\" cy=\"346\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 93)) * min(1, max(0, 93 + 1 - h))}\"/><circle cx=\"162\" cy=\"346\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"346\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 94))}\"/><circle cx=\"196\" cy=\"346\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 94)) * min(1, max(0, 94 + 1 - h))}\"/><circle cx=\"196\" cy=\"346\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"346\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 95))}\"/><circle cx=\"230\" cy=\"346\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 95)) * min(1, max(0, 95 + 1 - h))}\"/><circle cx=\"230\" cy=\"346\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"346\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 96))}\"/><circle cx=\"264\" cy=\"346\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 96)) * min(1, max(0, 96 + 1 - h))}\"/><circle cx=\"264\" cy=\"346\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"298\" cy=\"346\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 97))}\"/><circle cx=\"298\" cy=\"346\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 97)) * min(1, max(0, 97 + 1 - h))}\"/><circle cx=\"298\" cy=\"346\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"346\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 98))}\"/><circle cx=\"332\" cy=\"346\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 98)) * min(1, max(0, 98 + 1 - h))}\"/><circle cx=\"332\" cy=\"346\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"346\" r=\"14\" fill=\"#CC3054\" opacity=\"{min(1, max(0, h - 99))}\"/><circle cx=\"366\" cy=\"346\" r=\"14\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 99)) * min(1, max(0, 99 + 1 - h))}\"/><circle cx=\"366\" cy=\"346\" r=\"14\" fill=\"none\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><g transform=\"translate(600 120)\"><rect x=\"-130\" y=\"-80\" width=\"260\" height=\"210\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#prd)\"/><circle cx=\"-90\" cy=\"-40\" r=\"12\" fill=\"#CC3054\"/><text x=\"-70\" y=\"-33\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\">Heads {h}</text><circle cx=\"-90\" cy=\"0\" r=\"12\" fill=\"#F3A328\"/><text x=\"-70\" y=\"7\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\">Tails {n - h}</text><text y=\"80\" font-size=\"34\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">P(H) = {P:2}</text></g></svg>",
+        "solution": {
+          "title": "Experimental probability",
+          "lines": ["P(H) = heads ÷ tosses = {min(h, n)} ÷ {n}", "P(H) = {P:2}, P(T) = {1 - P:2}"]
+        },
+        "goals": [
+          {
+            "text": "40 tosses gave 20 heads. Set it and read the probability.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 40,
+                "tol": 0.001
+              },
+              {
+                "id": "h",
+                "equals": 20,
+                "tol": 0.001
+              }
+            ],
+            "say": "20 out of 40 is one half, 0.5."
+          },
+          {
+            "text": "Make the probability of a tail 0.7 with 50 tosses.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 50,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 0.3,
+                "tol": 0.001
+              }
+            ],
+            "say": "35 tails means 15 heads: 0.3 plus 0.7 is 1."
+          },
+          {
+            "text": "Toss 100 times and get heads 52 times.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 100,
+                "tol": 0.001
+              },
+              {
+                "id": "h",
+                "equals": 52,
+                "tol": 0.001
+              }
+            ],
+            "say": "0.52: with many tosses the result gets close to one half."
+          }
+        ],
+        "doneText": "Probability from real data!"
+      }
+    },
+    {
+      "label": "How likely?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each event into impossible, certain, or in between.",
+        "intro": "Probability runs from 0 (impossible) to 1 (certain).",
+        "bins": [
+          {
+            "id": "0",
+            "label": "🚫 Impossible (0)"
+          },
+          {
+            "id": "m",
+            "label": "🤔 In between"
+          },
+          {
+            "id": "1",
+            "label": "✅ Certain (1)"
+          }
+        ],
+        "items": [
+          {
+            "text": "Getting 7 on one ordinary die",
+            "bin": "0",
+            "say": "A die only has 1 to 6, so P = 0."
+          },
+          {
+            "text": "Two dice add up to 13",
+            "bin": "0",
+            "say": "The largest total is 6 + 6 = 12."
+          },
+          {
+            "text": "Picking a vowel from the letters of A, E, I, O, U",
+            "bin": "1",
+            "say": "Every letter is a vowel: P = 1."
+          },
+          {
+            "text": "Getting a number less than 7 on a die",
+            "bin": "1",
+            "say": "All six outcomes are less than 7."
+          },
+          {
+            "text": "A head when a coin is tossed",
+            "bin": "m",
+            "say": "P = 1/2."
+          },
+          {
+            "text": "An even number on a die",
+            "bin": "m",
+            "say": "2, 4 or 6: P = 3/6 = 1/2."
+          },
+          {
+            "text": "A king from a well-shuffled pack of 52 cards",
+            "bin": "m",
+            "say": "4 kings in 52 cards: P = 1/13."
+          },
+          {
+            "text": "Two dice add up to at least 2",
+            "bin": "1",
+            "say": "The smallest total is 1 + 1 = 2."
+          }
+        ],
+        "doneText": "From impossible to certain!"
+      }
+    },
+    {
+      "label": "Probability from data",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each record onto its experimental probability.",
+        "intro": "Divide how often it happened by how many times you watched.",
+        "pairs": [
+          [
+            {
+              "text": "It rained on 6 of 30 days"
+            },
+            {
+              "text": "0.2"
+            },
+            "6 divided by 30 is 0.2."
+          ],
+          [
+            {
+              "text": "A batter hit 4 sixes in 16 balls"
+            },
+            {
+              "text": "0.25"
+            },
+            "4 out of 16 is one quarter."
+          ],
+          [
+            {
+              "text": "A die showed six 9 times in 60 throws"
+            },
+            {
+              "text": "0.15"
+            },
+            "9 divided by 60 is 0.15, close to one sixth."
+          ],
+          [
+            {
+              "text": "8 of 10 bulbs worked"
+            },
+            {
+              "text": "0.8"
+            },
+            "8 tenths is 0.8."
+          ]
+        ],
+        "doneText": "All probabilities found!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A coin is tossed 500 times and lands heads 240 times. What is the experimental probability of a tail?",
+            "options": ["0.52", "0.48", "0.5", "0.24"],
+            "answer": 0,
+            "explain": "260 tails out of 500 is 0.52."
+          },
+          {
+            "q": "Which can never be a probability?",
+            "options": ["1.2", "0", "1", "0.05"],
+            "answer": 0,
+            "explain": "A probability is always between 0 and 1."
+          },
+          {
+            "q": "Probabilities of all outcomes of an experiment add up to…",
+            "options": ["1", "0", "100", "0.5"],
+            "answer": 0,
+            "explain": "Some outcome always happens, so they add up to 1."
+          },
+          {
+            "type": "truefalse",
+            "q": "The more trials we do, the closer the experimental probability usually gets to the theoretical one.",
+            "answer": true,
+            "explain": "A few tosses can be lucky; many tosses even out."
+          }
+        ]
+      }
+    }
+  ]
+}

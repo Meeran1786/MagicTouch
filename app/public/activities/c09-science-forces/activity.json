@@ -1,0 +1,366 @@
+{
+  "id": "c09-science-forces",
+  "level": "class-9",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "How forces affect motion",
+  "icon": "🚀",
+  "topic": "Balanced forces, inertia, Newton's three laws and momentum",
+  "concept": "science.physics.force-newton",
+  "sfx": "",
+  "doneText": "Chapter complete! You can explain motion with Newton's laws.",
+  "steps": [
+    {
+      "label": "Balanced or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each situation into balanced or unbalanced forces.",
+        "intro": "Balanced forces cancel, so the motion does not change. An unbalanced force changes speed or direction.",
+        "bins": [
+          {
+            "id": "bal",
+            "label": "⚖️ Balanced"
+          },
+          {
+            "id": "unb",
+            "label": "➡️ Unbalanced"
+          }
+        ],
+        "items": [
+          {
+            "text": "A book resting on a table",
+            "bin": "bal",
+            "say": "Its weight is balanced by the push of the table."
+          },
+          {
+            "text": "A tug of war with no winner",
+            "bin": "bal",
+            "say": "Both teams pull equally hard, so the rope does not move."
+          },
+          {
+            "text": "A car moving at a steady speed on a straight road",
+            "bin": "bal",
+            "say": "The engine's push just balances friction and air, so the speed stays the same."
+          },
+          {
+            "text": "A ball being kicked",
+            "bin": "unb",
+            "say": "The kick is an unbalanced force that sets the ball moving."
+          },
+          {
+            "text": "A cycle slowing down after you stop pedalling",
+            "bin": "unb",
+            "say": "Friction is now unbalanced, so the cycle slows."
+          },
+          {
+            "text": "An apple falling from a tree",
+            "bin": "unb",
+            "say": "Gravity pulls it down and nothing balances it, so it speeds up."
+          }
+        ],
+        "doneText": "Balanced and unbalanced forces sorted!"
+      }
+    },
+    {
+      "label": "Push a block",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the push and the mass of the block. Friction holds it back until the push wins.",
+        "intro": "Newton's second law: the net force equals mass times acceleration. Friction opposes the push, up to a limit.",
+        "sliders": [
+          {
+            "id": "F",
+            "label": "Push, F",
+            "min": 0,
+            "max": 60,
+            "step": 5,
+            "value": 10,
+            "unit": "N"
+          },
+          {
+            "id": "m",
+            "label": "Mass of the block, m",
+            "min": 2,
+            "max": 20,
+            "step": 2,
+            "value": 4,
+            "unit": "kg"
+          }
+        ],
+        "formulas": {
+          "fr": "min(F, 2 * m)",
+          "net": "max(0, F - 2 * m)",
+          "a": "max(0, F - 2 * m) / m",
+          "zero": "0"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"lmgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"lmmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"lmsh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"lmds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><defs><marker id=\"lmah\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"context-stroke\"/></marker><linearGradient id=\"lmbx\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E2A35E\"/><stop offset=\"1\" stop-color=\"#B9772F\"/></linearGradient></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><linearGradient id=\"lmfl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9DDE5\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><rect x=\"0\" y=\"300\" width=\"760\" height=\"60\" fill=\"url(#lmfl)\"/><line x1=\"0\" y1=\"300\" x2=\"760\" y2=\"300\" stroke=\"#C9B6C4\" stroke-width=\"3\"/><g stroke=\"#D6C6D1\" stroke-width=\"2\"><line x1=\"0\" y1=\"304\" x2=\"-18\" y2=\"322\"/><line x1=\"42\" y1=\"304\" x2=\"24\" y2=\"322\"/><line x1=\"84\" y1=\"304\" x2=\"66\" y2=\"322\"/><line x1=\"126\" y1=\"304\" x2=\"108\" y2=\"322\"/><line x1=\"168\" y1=\"304\" x2=\"150\" y2=\"322\"/><line x1=\"210\" y1=\"304\" x2=\"192\" y2=\"322\"/><line x1=\"252\" y1=\"304\" x2=\"234\" y2=\"322\"/><line x1=\"294\" y1=\"304\" x2=\"276\" y2=\"322\"/><line x1=\"336\" y1=\"304\" x2=\"318\" y2=\"322\"/><line x1=\"378\" y1=\"304\" x2=\"360\" y2=\"322\"/><line x1=\"420\" y1=\"304\" x2=\"402\" y2=\"322\"/><line x1=\"462\" y1=\"304\" x2=\"444\" y2=\"322\"/><line x1=\"504\" y1=\"304\" x2=\"486\" y2=\"322\"/><line x1=\"546\" y1=\"304\" x2=\"528\" y2=\"322\"/><line x1=\"588\" y1=\"304\" x2=\"570\" y2=\"322\"/><line x1=\"630\" y1=\"304\" x2=\"612\" y2=\"322\"/><line x1=\"672\" y1=\"304\" x2=\"654\" y2=\"322\"/><line x1=\"714\" y1=\"304\" x2=\"696\" y2=\"322\"/><line x1=\"756\" y1=\"304\" x2=\"738\" y2=\"322\"/></g><ellipse cx=\"380\" cy=\"304\" rx=\"{40 + m*4}\" ry=\"7\" fill=\"url(#lmsh)\"/><rect x=\"{380 - 40 - m*4}\" y=\"{300 - 50 - m*5}\" width=\"{80 + m*8}\" height=\"{50 + m*5}\" rx=\"8\" fill=\"url(#lmbx)\" stroke=\"#7A4A18\" stroke-width=\"3\" filter=\"url(#lmds)\"/><text x=\"380\" y=\"{300 - 18 - m*2.5}\" font-size=\"24\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">{m} kg</text><line x1=\"{380 - 46 - m*4 - F*3}\" y1=\"{300 - 25 - m*2.5}\" x2=\"{380 - 46 - m*4}\" y2=\"{300 - 25 - m*2.5}\" stroke=\"#E96E24\" stroke-width=\"7\" marker-end=\"url(#lmah)\" opacity=\"{min(1, F)}\"/><text x=\"{380 - 52 - m*4}\" y=\"{300 - 42 - m*2.5}\" font-size=\"20\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"end\" opacity=\"{min(1, F)}\">F = {F} N</text><line x1=\"{380 + m*0}\" y1=\"334\" x2=\"{380 - fr*3}\" y2=\"334\" stroke=\"#CC3054\" stroke-width=\"6\" marker-end=\"url(#lmah)\" opacity=\"{min(1, fr)}\"/><text x=\"{392}\" y=\"340\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\">friction {fr} N</text><line x1=\"380\" y1=\"{300 - 70 - m*5}\" x2=\"{380 + a*45}\" y2=\"{300 - 70 - m*5}\" stroke=\"#2FA86A\" stroke-width=\"6\" marker-end=\"url(#lmah)\" opacity=\"{min(1, a*3)}\"/><text x=\"366\" y=\"{300 - 63 - m*5}\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"end\" opacity=\"{min(1, a*3)}\">a</text><text x=\"30\" y=\"44\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">Net force = {net} N</text><text x=\"30\" y=\"88\" font-size=\"30\" font-weight=\"800\" fill=\"#2FA86A\">a = {a:2} m/s²</text><text x=\"760\" y=\"400\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">μ = 0.2, g = 10 m/s²: friction can reach 0.2 × m × 10 = {2*m} N</text></svg>",
+        "solution": {
+          "title": "F = ma with friction",
+          "lines": [
+            "Limiting friction = μmg = 0.2 × {m} × 10 = {2*m} N",
+            "Net force = {F} − {fr} = {net} N",
+            "a = net force ÷ m = {net} ÷ {m} = {a:2} m/s²"
+          ],
+          "note": "Until the push beats limiting friction, static friction matches the push and the block stays still."
+        },
+        "goals": [
+          {
+            "text": "Make a 10 kg block accelerate at 1 m/s².",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 10
+              }
+            ],
+            "outputs": [
+              {
+                "id": "a",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "30 newtons: 20 to beat friction and 10 to accelerate it."
+          },
+          {
+            "text": "Now make a 20 kg block accelerate at 1 m/s².",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 20
+              }
+            ],
+            "outputs": [
+              {
+                "id": "a",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "Twice the mass needs twice the net force, and friction doubles too."
+          },
+          {
+            "text": "Push a 10 kg block with 15 N. Does it move?",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 10
+              },
+              {
+                "id": "F",
+                "equals": 15
+              }
+            ],
+            "outputs": [
+              {
+                "id": "a",
+                "equals": 0
+              }
+            ],
+            "say": "It stays still! Static friction matches the 15 newton push."
+          }
+        ],
+        "doneText": "Net force makes acceleration!",
+        "scene3d": {
+          "kind": "cart",
+          "bind": {
+            "u": "zero",
+            "a": "a",
+            "mass": "m"
+          },
+          "readouts": [
+            {
+              "show": "Net force = {net} N",
+              "color": "#CC3054"
+            },
+            {
+              "show": "Acceleration a = {a:2} m/s²",
+              "color": "#E96E24"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Which law?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each example onto the law of motion it shows best.",
+        "intro": "First law: inertia. Second law: force changes momentum. Third law: forces come in equal and opposite pairs.",
+        "bins": [
+          {
+            "id": "one",
+            "label": "1️⃣ First law"
+          },
+          {
+            "id": "two",
+            "label": "2️⃣ Second law"
+          },
+          {
+            "id": "three",
+            "label": "3️⃣ Third law"
+          }
+        ],
+        "items": [
+          {
+            "text": "Passengers lurch forward when a bus brakes",
+            "bin": "one",
+            "say": "Their bodies keep moving forward: inertia of motion."
+          },
+          {
+            "text": "Dust falls out of a carpet when it is beaten",
+            "bin": "one",
+            "say": "The carpet moves, but the dust stays at rest: inertia."
+          },
+          {
+            "text": "A cricketer pulls the hands back while catching",
+            "bin": "two",
+            "say": "A longer time to stop the ball means a smaller force for the same change in momentum."
+          },
+          {
+            "text": "A loaded cart needs a bigger push to speed up",
+            "bin": "two",
+            "say": "More mass needs more force for the same acceleration."
+          },
+          {
+            "text": "A rocket pushes gas down and rises",
+            "bin": "three",
+            "say": "The gas pushes back on the rocket, upwards."
+          },
+          {
+            "text": "A gun recoils when it fires",
+            "bin": "three",
+            "say": "The bullet is pushed forward, so the gun is pushed back."
+          },
+          {
+            "text": "A swimmer pushes the water back",
+            "bin": "three",
+            "say": "The water pushes the swimmer forward."
+          }
+        ],
+        "doneText": "You know Newton's three laws!"
+      }
+    },
+    {
+      "label": "Recoil",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the mass of the toy cannon and the speed of the shell. Watch how fast the cannon rolls back.",
+        "intro": "Before firing, nothing moves, so the total momentum is zero. After firing, the shell's momentum forward equals the cannon's momentum backward.",
+        "sliders": [
+          {
+            "id": "M",
+            "label": "Mass of the cannon, M",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": "kg"
+          },
+          {
+            "id": "u",
+            "label": "Speed of the 50 g shell",
+            "min": 20,
+            "max": 200,
+            "step": 20,
+            "value": 80,
+            "unit": "m/s"
+          }
+        ],
+        "formulas": {
+          "p": "0.05 * u",
+          "V": "0.05 * u / M"
+        },
+        "picture": "<svg viewBox=\"0 0 700 300\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"rcb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8E2F78\"/><stop offset=\"1\" stop-color=\"#3D0E37\"/></linearGradient><linearGradient id=\"rcw\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBE9D0\"/><stop offset=\"1\" stop-color=\"#F3D2A6\"/></linearGradient><radialGradient id=\"rcs\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".25\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"rcd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".25\"/></filter></defs><rect x=\"20\" y=\"196\" width=\"660\" height=\"18\" rx=\"9\" fill=\"url(#rcw)\"/><ellipse cx=\"{300 - min(160, V * 40)}\" cy=\"200\" rx=\"90\" ry=\"8\" fill=\"url(#rcs)\"/><g transform=\"translate({300 - min(160, V * 40)} 0)\" filter=\"url(#rcd)\"><rect x=\"-90\" y=\"150\" width=\"180\" height=\"40\" rx=\"14\" fill=\"url(#rcb)\"/><circle cx=\"-50\" cy=\"190\" r=\"14\" fill=\"#3D0E37\"/><circle cx=\"50\" cy=\"190\" r=\"14\" fill=\"#3D0E37\"/><rect x=\"-30\" y=\"118\" width=\"60\" height=\"34\" rx=\"10\" fill=\"#CC3054\"/><rect x=\"20\" y=\"126\" width=\"80\" height=\"16\" rx=\"6\" fill=\"#631654\"/></g><line x1=\"{300 - min(160, V * 40) - 100}\" y1=\"104\" x2=\"{300 - min(160, V * 40) - 100 - min(140, 20 + V * 30)}\" y2=\"104\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M{300 - min(160, V * 40) - 100 - min(140, 20 + V * 30) - 4} 104 l16 -10 v20 Z\" fill=\"#E96E24\"/><circle cx=\"{420 + min(230, u / 3)}\" cy=\"134\" r=\"9\" fill=\"#F3A328\" stroke=\"#9A6A1E\" stroke-width=\"2\"/><line x1=\"{440 + min(230, u / 3)}\" y1=\"134\" x2=\"{440 + min(230, u / 3) + 60}\" y2=\"134\" stroke=\"#2FA86A\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, (660 - 440 - min(230, u / 3) - 60) / 20))}\"/><text x=\"350\" y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">momentum before = 0 = momentum after</text><text x=\"350\" y=\"260\" font-size=\"19\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">recoil {V:2} m/s ←      → shell {u} m/s</text></svg>",
+        "solution": {
+          "title": "Conservation of momentum",
+          "lines": [
+            "Shell: p = m × u = 0.05 × {u} = {p:1} kg m/s",
+            "Cannon: M × V = {p:1}, so V = {p:1} ÷ {M} = {V:2} m/s"
+          ]
+        },
+        "goals": [
+          {
+            "text": "Make the cannon recoil at exactly 1 m/s.",
+            "outputs": [
+              {
+                "id": "V",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "The shell's momentum equals the cannon's mass, so the cannon moves back at 1 metre per second."
+          },
+          {
+            "text": "Fire the fastest shell but keep the recoil at 1 m/s.",
+            "inputs": [
+              {
+                "id": "u",
+                "equals": 200
+              }
+            ],
+            "outputs": [
+              {
+                "id": "V",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "A 10 kilogram cannon! A heavier gun recoils more gently."
+          }
+        ],
+        "doneText": "Momentum is conserved!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Passengers fall forward when a bus stops suddenly. This is because of…",
+            "options": ["Inertia", "Friction", "Gravity", "Air pressure"],
+            "answer": 0,
+            "explain": "Their bodies tend to keep moving forward: the inertia of motion."
+          },
+          {
+            "q": "What force gives a 5 kg box an acceleration of 2 m/s²?",
+            "options": ["10 N", "2.5 N", "7 N", "3 N"],
+            "answer": 0,
+            "explain": "Force equals mass times acceleration: 5 times 2 is 10 newtons."
+          },
+          {
+            "q": "Which has the most momentum?",
+            "options": [
+              "A 1000 kg car at 10 m/s",
+              "A 60 kg runner at 8 m/s",
+              "A 0.15 kg cricket ball at 40 m/s",
+              "A parked truck"
+            ],
+            "answer": 0,
+            "explain": "Momentum is mass times velocity: the car has 10,000 kilogram metres per second. A parked truck has none."
+          },
+          {
+            "type": "truefalse",
+            "q": "When you push a wall, the wall pushes back on you with an equal force.",
+            "answer": true,
+            "explain": "Newton's third law: action and reaction are equal and opposite, and act on different bodies."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A fielder pulls their hands back while catching a fast ball.",
+            "reason": "Taking more time to stop the ball makes the force on the hands smaller.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains it: the same change in momentum over a longer time needs a smaller force."
+          }
+        ]
+      }
+    }
+  ]
+}

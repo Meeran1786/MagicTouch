@@ -1,0 +1,228 @@
+{
+  "id": "c08-science-sky-clocks",
+  "level": "class-8",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Keeping time with the skies",
+  "icon": "🌙",
+  "topic": "Day and night, the year, phases of the Moon, calendars and the Pole Star",
+  "concept": "science.earth.sky-time",
+  "sfx": "",
+  "doneText": "Chapter complete! You can tell time from the sky.",
+  "steps": [
+    {
+      "label": "Phases of the Moon",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move through the days of the lunar month. Watch the Moon's shape change.",
+        "intro": "The Sun always lights half of the Moon. As the Moon goes round the Earth, we see more or less of that lit half. A full cycle, new moon to new moon, takes about 29 and a half days.",
+        "sliders": [
+          {
+            "id": "d",
+            "label": "Day of the lunar month",
+            "min": 0,
+            "max": 29,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "lit": "round((1 - cos(360 * d / 29.5)) / 2 * 100)"
+        },
+        "picture": "<svg viewBox=\"0 0 700 320\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mnl\" cx=\".45\" cy=\".4\"><stop offset=\"0\" stop-color=\"#FFF8E1\"/><stop offset=\"1\" stop-color=\"#E9D9A8\"/></radialGradient><radialGradient id=\"mne\" cx=\".4\" cy=\".35\"><stop offset=\"0\" stop-color=\"#7EC8F0\"/><stop offset=\"1\" stop-color=\"#2E6FA8\"/></radialGradient><filter id=\"mng\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\"><feGaussianBlur stdDeviation=\"6\"/></filter></defs><rect x=\"0\" y=\"0\" width=\"700\" height=\"320\" rx=\"18\" fill=\"#2A0B26\"/><g transform=\"translate(170 160)\"><circle r=\"110\" fill=\"none\" stroke=\"#8E8A99\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><circle r=\"26\" fill=\"url(#mne)\"/><path d=\"M0 -26 A26 26 0 0 0 0 26 Z\" fill=\"#000\" opacity=\".45\"/><g transform=\"translate({110 * cos((360 * d / 29.5))} {-110 * sin((360 * d / 29.5))})\"><circle r=\"13\" fill=\"#3A3346\"/><path d=\"M0 -13 A13 13 0 0 1 0 13 Z\" fill=\"url(#mnl)\"/></g><text x=\"140\" y=\"-120\" font-size=\"16\" font-weight=\"700\" fill=\"#FBD064\" text-anchor=\"end\">Sunlight →</text></g><g transform=\"translate(500 150)\"><circle r=\"104\" fill=\"#F3A328\" opacity=\".12\" filter=\"url(#mng)\"/><circle r=\"90\" fill=\"#3A3346\"/><path d=\"M0 -90 A90 90 0 0 1 0 90 Z\" fill=\"url(#mnl)\" opacity=\"{min(1, max(0, (sin(360 * d / 29.5)) * 1000))}\"/><path d=\"M0 -90 A90 90 0 0 0 0 90 Z\" fill=\"url(#mnl)\" opacity=\"{min(1, max(0, (-sin(360 * d / 29.5)) * 1000))}\"/><ellipse rx=\"{90 * abs(cos(360 * d / 29.5))}\" ry=\"90\" fill=\"url(#mnl)\" opacity=\"{min(1, max(0, (-cos(360 * d / 29.5)) * 1000))}\"/><ellipse rx=\"{90 * abs(cos(360 * d / 29.5))}\" ry=\"90\" fill=\"#3A3346\" opacity=\"{min(1, max(0, (cos(360 * d / 29.5)) * 1000))}\"/></g><text x=\"500\" y=\"282\" font-size=\"22\" font-weight=\"800\" fill=\"#FBD064\" text-anchor=\"middle\">Day {d} · {lit}% lit</text></svg>",
+        "solution": {
+          "title": "How much is lit?",
+          "lines": ["Day {d} of about 29.5", "The face we see is {lit}% lit"]
+        },
+        "goals": [
+          {
+            "text": "Show a full moon.",
+            "outputs": [
+              {
+                "id": "lit",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "say": "At full moon the Earth is between the Sun and the Moon."
+          },
+          {
+            "text": "Now show a new moon, after the full moon.",
+            "inputs": [
+              {
+                "id": "d",
+                "equals": 29,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "lit",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "The Moon is between the Earth and the Sun, so its dark side faces us."
+          }
+        ],
+        "doneText": "You can explain the phases of the Moon!"
+      }
+    },
+    {
+      "label": "Rotation or revolution?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Which movement of the Earth causes each thing?",
+        "intro": "The Earth spins on its axis once a day: that is rotation. It goes round the Sun once a year: that is revolution.",
+        "bins": [
+          {
+            "id": "ro",
+            "label": "🌍 Rotation"
+          },
+          {
+            "id": "re",
+            "label": "☀️ Revolution"
+          }
+        ],
+        "items": [
+          {
+            "text": "Day and night",
+            "bin": "ro",
+            "say": "The side facing the Sun has day."
+          },
+          {
+            "text": "The Sun seems to rise in the east",
+            "bin": "ro",
+            "say": "The Earth spins from west to east."
+          },
+          {
+            "text": "Stars seem to move across the night sky",
+            "bin": "ro",
+            "say": "We are spinning under them."
+          },
+          {
+            "text": "One year",
+            "bin": "re",
+            "say": "One trip round the Sun takes about 365 and a quarter days."
+          },
+          {
+            "text": "Seasons",
+            "bin": "re",
+            "say": "The tilted Earth leans towards and away from the Sun during the year."
+          },
+          {
+            "text": "Different stars in different months",
+            "bin": "re",
+            "say": "As we go round the Sun, the night side faces a new part of space."
+          }
+        ],
+        "doneText": "Spins and orbits sorted!"
+      }
+    },
+    {
+      "label": "Keeping time with the sky",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each clue onto what it tells us.",
+        "intro": "Long before clocks, people read time from the Sun, the Moon and the stars.",
+        "pairs": [
+          [
+            {
+              "text": "Shadow of a sundial"
+            },
+            {
+              "text": "Time of day"
+            },
+            "The shadow moves as the Sun crosses the sky."
+          ],
+          [
+            {
+              "text": "New moon to new moon"
+            },
+            {
+              "text": "A lunar month"
+            },
+            "About 29 and a half days."
+          ],
+          [
+            {
+              "text": "One trip round the Sun"
+            },
+            {
+              "text": "A solar year"
+            },
+            "About 365 and a quarter days."
+          ],
+          [
+            {
+              "text": "An extra day every fourth year"
+            },
+            {
+              "text": "A leap year"
+            },
+            "Four quarter days add up to one whole day."
+          ],
+          [
+            {
+              "text": "The Pole Star"
+            },
+            {
+              "text": "The direction north"
+            },
+            "It stays almost still above the north."
+          ]
+        ],
+        "doneText": "You can read the sky clock!"
+      }
+    },
+    {
+      "label": "Our solar system in 3D",
+      "ref": "s01-space-solar-system"
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Why do we see phases of the Moon?",
+            "options": [
+              "We see different parts of its lit half",
+              "The Earth's shadow covers it",
+              "The Moon changes size",
+              "Clouds hide it"
+            ],
+            "answer": 0,
+            "explain": "The Earth's shadow causes an eclipse, not the phases."
+          },
+          {
+            "q": "A calendar based on the Moon has months of about…",
+            "options": ["29.5 days", "31 days", "7 days", "365 days"],
+            "answer": 0,
+            "explain": "That is one cycle of the Moon's phases."
+          },
+          {
+            "type": "truefalse",
+            "q": "The Sun really moves across the sky from east to west each day.",
+            "answer": false,
+            "explain": "It only seems to move, because the Earth rotates."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Travellers at night used the Pole Star to find north.",
+            "reason": "The Pole Star lies almost exactly above the Earth's North Pole.",
+            "answer": 0,
+            "explain": "Both are true, and its place above the pole is why it shows north."
+          }
+        ]
+      }
+    }
+  ]
+}

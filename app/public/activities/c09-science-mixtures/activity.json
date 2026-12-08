@@ -1,0 +1,315 @@
+{
+  "id": "c09-science-mixtures",
+  "level": "class-9",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Mixtures and solutions",
+  "icon": "⚗️",
+  "topic": "Pure substances, solutions, suspensions, colloids, concentration and separating mixtures",
+  "concept": "science.chemistry.mixtures",
+  "sfx": "",
+  "doneText": "Chapter complete! You can tell mixtures apart and separate them.",
+  "steps": [
+    {
+      "label": "Solution, suspension or colloid?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each mixture into the right group.",
+        "intro": "In a solution the particles are too small to see. In a suspension they are big and settle down. A colloid is in between: it looks even but scatters a beam of light.",
+        "bins": [
+          {
+            "id": "so",
+            "label": "💧 Solution"
+          },
+          {
+            "id": "su",
+            "label": "🏺 Suspension"
+          },
+          {
+            "id": "co",
+            "label": "🥛 Colloid"
+          }
+        ],
+        "items": [
+          {
+            "text": "Salt in water",
+            "bin": "so",
+            "say": "Salt dissolves completely and never settles."
+          },
+          {
+            "text": "Sugar syrup",
+            "bin": "so",
+            "say": "Sugar spreads evenly through the water."
+          },
+          {
+            "text": "Air",
+            "bin": "so",
+            "say": "Air is a solution of gases."
+          },
+          {
+            "text": "Muddy water",
+            "bin": "su",
+            "say": "Mud settles to the bottom if you leave it."
+          },
+          {
+            "text": "Chalk in water",
+            "bin": "su",
+            "say": "Chalk powder floats around, then settles."
+          },
+          {
+            "text": "Milk",
+            "bin": "co",
+            "say": "Milk looks even, but tiny fat drops scatter light."
+          },
+          {
+            "text": "Fog",
+            "bin": "co",
+            "say": "Fog is water drops spread through air."
+          },
+          {
+            "text": "Shaving cream",
+            "bin": "co",
+            "say": "A foam: gas spread through a liquid."
+          }
+        ],
+        "doneText": "Mixtures sorted!"
+      }
+    },
+    {
+      "label": "Make a solution",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the sugar and the water. Watch the concentration.",
+        "intro": "Concentration by mass is the mass of solute divided by the mass of the whole solution, times one hundred.",
+        "sliders": [
+          {
+            "id": "s",
+            "label": "Sugar, solute",
+            "min": 5,
+            "max": 50,
+            "step": 5,
+            "value": 10,
+            "unit": "g"
+          },
+          {
+            "id": "w",
+            "label": "Water, solvent",
+            "min": 50,
+            "max": 200,
+            "step": 10,
+            "value": 100,
+            "unit": "g"
+          }
+        ],
+        "formulas": {
+          "c": "s / (s + w) * 100"
+        },
+        "picture": "<svg viewBox=\"0 0 700 320\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"mxg\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".5\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"mxl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F3A328\"/><stop offset=\"1\" stop-color=\"#E96E24\"/></linearGradient><radialGradient id=\"mxs\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"mxd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><ellipse cx=\"250\" cy=\"296\" rx=\"150\" ry=\"10\" fill=\"url(#mxs)\"/><rect x=\"133\" y=\"{286 - (s + w) * 0.8}\" width=\"234\" height=\"{(s + w) * 0.8}\" rx=\"8\" fill=\"#E4F1F6\"/><rect x=\"133\" y=\"{286 - (s + w) * 0.8}\" width=\"234\" height=\"{(s + w) * 0.8}\" rx=\"8\" fill=\"url(#mxl)\" opacity=\"{min(0.95, 0.25 + c / 25)}\"/><path d=\"M130 60 L130 276 Q130 290 144 290 L356 290 Q370 290 370 276 L370 60\" fill=\"url(#mxg)\" fill-opacity=\".3\" stroke=\"#8E8A99\" stroke-width=\"3\" filter=\"url(#mxd)\"/><text x=\"250\" y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{s} g sugar + {w} g water</text><g transform=\"translate(530 150)\"><rect x=\"-110\" y=\"-60\" width=\"220\" height=\"120\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#mxd)\"/><text y=\"-18\" font-size=\"20\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">Mass %</text><text y=\"30\" font-size=\"40\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{c:1} %</text></g></svg>",
+        "solution": {
+          "title": "Mass percentage",
+          "lines": ["Solution = {s} + {w} = {s + w} g", "Mass % = {s} ÷ {s + w} × 100 = {c:1} %"]
+        },
+        "goals": [
+          {
+            "text": "Make a 10 percent sugar solution.",
+            "outputs": [
+              {
+                "id": "c",
+                "equals": 10,
+                "tol": 0.01
+              }
+            ],
+            "say": "10 grams of sugar in 100 grams of solution."
+          },
+          {
+            "text": "Now make it twice as strong: 20 percent.",
+            "outputs": [
+              {
+                "id": "c",
+                "equals": 20,
+                "tol": 0.01
+              }
+            ],
+            "say": "One part sugar in every five parts of solution."
+          }
+        ],
+        "doneText": "You can work out the concentration of a solution!"
+      }
+    },
+    {
+      "label": "Separate it",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each mixture onto the best way to separate it.",
+        "intro": "Each method uses a difference between the parts: size, boiling point, density or how fast they move on paper.",
+        "pairs": [
+          [
+            {
+              "text": "Ink dyes"
+            },
+            {
+              "text": "Chromatography"
+            },
+            "The dyes climb the paper at different speeds."
+          ],
+          [
+            {
+              "text": "Acetone and water"
+            },
+            {
+              "text": "Distillation"
+            },
+            "They boil at very different temperatures."
+          ],
+          [
+            {
+              "text": "Cream from milk"
+            },
+            {
+              "text": "Centrifugation"
+            },
+            "Spinning fast pushes the heavier part out and leaves the light cream."
+          ],
+          [
+            {
+              "text": "Oil and water"
+            },
+            {
+              "text": "Separating funnel"
+            },
+            "Oil floats on water; open the tap to let the water out first."
+          ],
+          [
+            {
+              "text": "Salt from sea water"
+            },
+            {
+              "text": "Evaporation"
+            },
+            "The water goes off as vapour and the salt stays behind."
+          ],
+          [
+            {
+              "text": "Camphor and salt"
+            },
+            {
+              "text": "Sublimation"
+            },
+            "Camphor turns straight into vapour when heated; salt does not."
+          ]
+        ],
+        "doneText": "Every mixture separated!"
+      }
+    },
+    {
+      "label": "Element, compound or mixture?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each substance into the right group.",
+        "intro": "An element has only one kind of atom. A compound has two or more elements joined in a fixed ratio. A mixture has substances that are not chemically joined.",
+        "bins": [
+          {
+            "id": "el",
+            "label": "Element"
+          },
+          {
+            "id": "co",
+            "label": "Compound"
+          },
+          {
+            "id": "mi",
+            "label": "Mixture"
+          }
+        ],
+        "items": [
+          {
+            "text": "Oxygen gas",
+            "bin": "el",
+            "say": "Oxygen gas is made of oxygen atoms only, joined in pairs."
+          },
+          {
+            "text": "Copper wire",
+            "bin": "el",
+            "say": "Copper is a pure element: only copper atoms."
+          },
+          {
+            "text": "Water",
+            "bin": "co",
+            "say": "Water has hydrogen and oxygen joined in a fixed ratio, H₂O."
+          },
+          {
+            "text": "Common salt",
+            "bin": "co",
+            "say": "Sodium chloride has sodium and chlorine joined in the ratio 1 to 1."
+          },
+          {
+            "text": "Carbon dioxide",
+            "bin": "co",
+            "say": "Carbon dioxide always has one carbon atom for every two oxygen atoms."
+          },
+          {
+            "text": "Air",
+            "bin": "mi",
+            "say": "Air is a mixture of nitrogen, oxygen, argon, carbon dioxide and water vapour."
+          },
+          {
+            "text": "Sea water",
+            "bin": "mi",
+            "say": "Sea water is salt and many other substances dissolved in water."
+          },
+          {
+            "text": "Brass",
+            "bin": "mi",
+            "say": "Brass is an alloy, a mixture of copper and zinc in varying amounts."
+          }
+        ],
+        "doneText": "Elements, compounds and mixtures sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which one is a pure substance?",
+            "options": ["Distilled water", "Sea water", "Air", "Soil"],
+            "answer": 0,
+            "explain": "Distilled water is only water molecules; the others are mixtures."
+          },
+          {
+            "q": "A beam of light shows its path through a liquid. The liquid is…",
+            "options": ["A colloid", "A true solution", "Pure water", "A pure element"],
+            "answer": 0,
+            "explain": "Colloid particles scatter light: the Tyndall effect."
+          },
+          {
+            "q": "20 g of salt is dissolved in 180 g of water. What is the mass percentage?",
+            "options": ["10 %", "11 %", "20 %", "9 %"],
+            "answer": 0,
+            "explain": "20 divided by 200, times 100, is 10 percent."
+          },
+          {
+            "type": "truefalse",
+            "q": "Rusting of iron is a physical change.",
+            "answer": false,
+            "explain": "Rust is a new substance, so rusting is a chemical change."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A suspension is unstable.",
+            "reason": "Its particles are large enough to settle down when left undisturbed.",
+            "answer": 0,
+            "explain": "Both are true, and the settling of the particles is why a suspension is unstable."
+          }
+        ]
+      }
+    }
+  ]
+}

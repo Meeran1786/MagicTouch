@@ -1,0 +1,225 @@
+{
+  "id": "c08-science-particles",
+  "level": "class-8",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Matter is made of particles",
+  "icon": "🧊",
+  "topic": "Particles, diffusion, the three states and changes of state",
+  "concept": "science.chemistry.particle-model",
+  "sfx": "",
+  "doneText": "Chapter complete! You can explain matter with particles.",
+  "steps": [
+    {
+      "label": "Heat the particles",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the temperature of the water. Watch how the particles are arranged.",
+        "intro": "All matter is made of tiny particles with spaces between them. Heating makes the particles move faster and spread out, so a solid melts and a liquid boils.",
+        "sliders": [
+          {
+            "id": "T",
+            "label": "Temperature",
+            "min": -20,
+            "max": 120,
+            "step": 10,
+            "value": -10,
+            "unit": "°C"
+          }
+        ],
+        "formulas": {
+          "sol": "min(1, max(0, 1 - T / 10))",
+          "gas": "min(1, max(0, (T - 90) / 10))",
+          "liq": "1 - min(1, max(0, 1 - T / 10)) - min(1, max(0, (T - 90) / 10))",
+          "sp": "1 + 0.3 * (1 - min(1, max(0, 1 - T / 10))) + 1.2 * min(1, max(0, (T - 90) / 10))",
+          "v": "sqrt((T + 273) / 273)"
+        },
+        "picture": "<svg viewBox=\"0 0 700 320\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"ptb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#9FD8F5\"/><stop offset=\"1\" stop-color=\"#2E7FB8\"/></radialGradient><filter id=\"ptd\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#3D0E37\" flood-opacity=\".25\"/></filter></defs><rect x=\"110\" y=\"70\" width=\"300\" height=\"230\" rx=\"16\" fill=\"#F7F1F5\" stroke=\"#8E8A99\" stroke-width=\"3\"/><circle cx=\"{260 + -57.0 * sp + -32 * gas}\" cy=\"{200 + -38 * sp + 24 * gas + 0 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><circle cx=\"{260 + -19.0 * sp + -58 * gas}\" cy=\"{200 + -38 * sp + -21 * gas + 5 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><circle cx=\"{260 + 19.0 * sp + -79 * gas}\" cy=\"{200 + -38 * sp + -49 * gas + -4 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><circle cx=\"{260 + 57.0 * sp + -27 * gas}\" cy=\"{200 + -38 * sp + 59 * gas + -3 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><circle cx=\"{260 + -57.0 * sp + 12 * gas}\" cy=\"{200 + 0 * sp + -63 * gas + 1 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><circle cx=\"{260 + -19.0 * sp + 34 * gas}\" cy=\"{200 + 0 * sp + 46 * gas + 0 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><circle cx=\"{260 + 19.0 * sp + 36 * gas}\" cy=\"{200 + 0 * sp + -21 * gas + 0 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><circle cx=\"{260 + 57.0 * sp + -68 * gas}\" cy=\"{200 + 0 * sp + 54 * gas + -3 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><circle cx=\"{260 + -57.0 * sp + -85 * gas}\" cy=\"{200 + 38 * sp + -2 * gas + 2 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><circle cx=\"{260 + -19.0 * sp + 14 * gas}\" cy=\"{200 + 38 * sp + 51 * gas + 0 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><circle cx=\"{260 + 19.0 * sp + -61 * gas}\" cy=\"{200 + 38 * sp + -4 * gas + -5 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><circle cx=\"{260 + 57.0 * sp + -74 * gas}\" cy=\"{200 + 38 * sp + 28 * gas + 3 * liq}\" r=\"16\" fill=\"url(#ptb)\" filter=\"url(#ptd)\"/><g font-size=\"30\" font-weight=\"800\" text-anchor=\"middle\"><text x=\"560\" y=\"120\" fill=\"#631654\" opacity=\"{sol}\">Solid · ice</text><text x=\"560\" y=\"120\" fill=\"#2E7FB8\" opacity=\"{liq}\">Liquid · water</text><text x=\"560\" y=\"120\" fill=\"#CC3054\" opacity=\"{gas}\">Gas · steam</text></g><text x=\"560\" y=\"190\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">{T} °C</text><text x=\"560\" y=\"240\" font-size=\"18\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">Speed × {v:2}</text></svg>",
+        "solution": {
+          "title": "Particles and temperature",
+          "lines": ["Ice melts at 0 °C and water boils at 100 °C", "Particle speed: {v:2} × the speed at 0 °C"]
+        },
+        "goals": [
+          {
+            "text": "Melt the ice into water.",
+            "outputs": [
+              {
+                "id": "liq",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "The particles can now slide past each other."
+          },
+          {
+            "text": "Now boil the water into steam.",
+            "outputs": [
+              {
+                "id": "gas",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "In a gas the particles are far apart and move freely."
+          }
+        ],
+        "doneText": "You can see matter change state!"
+      }
+    },
+    {
+      "label": "Solid, liquid or gas?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each property into the state it describes.",
+        "intro": "The three states differ in how close the particles are, how they move, and how strongly they pull on each other.",
+        "bins": [
+          {
+            "id": "s",
+            "label": "🧊 Solid"
+          },
+          {
+            "id": "l",
+            "label": "💧 Liquid"
+          },
+          {
+            "id": "g",
+            "label": "🎈 Gas"
+          }
+        ],
+        "items": [
+          {
+            "text": "Fixed shape and fixed volume",
+            "bin": "s",
+            "say": "Particles are packed tight and only vibrate."
+          },
+          {
+            "text": "Strongest pull between particles",
+            "bin": "s",
+            "say": "Strong forces hold a solid together."
+          },
+          {
+            "text": "Takes the shape of its container",
+            "bin": "l",
+            "say": "A liquid flows but keeps its volume."
+          },
+          {
+            "text": "Particles slide past each other",
+            "bin": "l",
+            "say": "That is why liquids can be poured."
+          },
+          {
+            "text": "Fills the whole container",
+            "bin": "g",
+            "say": "Gas particles spread out in every direction."
+          },
+          {
+            "text": "Easy to squeeze",
+            "bin": "g",
+            "say": "There is a lot of empty space between gas particles."
+          }
+        ],
+        "doneText": "States sorted!"
+      }
+    },
+    {
+      "label": "Changes of state",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each change onto its name.",
+        "intro": "Heating or cooling moves matter from one state to another.",
+        "pairs": [
+          [
+            {
+              "text": "Ice turns into water"
+            },
+            {
+              "text": "Melting"
+            },
+            "Solid to liquid."
+          ],
+          [
+            {
+              "text": "Water turns into ice"
+            },
+            {
+              "text": "Freezing"
+            },
+            "Liquid to solid."
+          ],
+          [
+            {
+              "text": "Wet clothes dry in the sun"
+            },
+            {
+              "text": "Evaporation"
+            },
+            "Water leaves the surface as vapour, below its boiling point."
+          ],
+          [
+            {
+              "text": "Drops form on a cold glass"
+            },
+            {
+              "text": "Condensation"
+            },
+            "Water vapour in the air cools into a liquid."
+          ],
+          [
+            {
+              "text": "Camphor disappears from a dish"
+            },
+            {
+              "text": "Sublimation"
+            },
+            "A solid turns straight into a gas."
+          ]
+        ],
+        "doneText": "All the changes named!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The smell of hot food reaches us faster than cold food because…",
+            "options": [
+              "Hot particles diffuse faster",
+              "Hot food is heavier",
+              "Cold food has no smell",
+              "Air stops moving"
+            ],
+            "answer": 0,
+            "explain": "Heat makes particles move faster, so they spread sooner."
+          },
+          {
+            "q": "In which state is diffusion fastest?",
+            "options": ["Gas", "Liquid", "Solid", "All are the same"],
+            "answer": 0,
+            "explain": "Gas particles move fastest and have the most space."
+          },
+          {
+            "type": "truefalse",
+            "q": "When sugar dissolves in water, the level of water rises a lot.",
+            "answer": false,
+            "explain": "Sugar particles fit into the spaces between water particles."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Evaporation cools the surface it happens from.",
+            "reason": "The fastest particles escape and take energy with them.",
+            "answer": 0,
+            "explain": "Both are true, and the escaping particles explain the cooling."
+          }
+        ]
+      }
+    }
+  ]
+}

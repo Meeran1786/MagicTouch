@@ -1,0 +1,278 @@
+{
+  "id": "c08-science-pressure-winds",
+  "level": "class-8",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Pressure, winds, storms and cyclones",
+  "icon": "🌀",
+  "topic": "Pressure as force on an area, air and liquid pressure, winds, cyclones and safety",
+  "concept": "science.physics.pressure-winds",
+  "sfx": "",
+  "doneText": "Chapter complete! You can explain pressure, winds and cyclones.",
+  "steps": [
+    {
+      "label": "Pressing into sand",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the force and the area of the block. Watch how deep it sinks.",
+        "intro": "Pressure is the force on each unit of area. The same force on a small area gives a big pressure; spread over a large area, it gives a small pressure.",
+        "sliders": [
+          {
+            "id": "F",
+            "label": "Force",
+            "min": 10,
+            "max": 100,
+            "step": 10,
+            "value": 40,
+            "unit": "N"
+          },
+          {
+            "id": "A",
+            "label": "Area",
+            "min": 10,
+            "max": 100,
+            "step": 10,
+            "value": 40,
+            "unit": "cm²"
+          }
+        ],
+        "formulas": {
+          "P": "F / A"
+        },
+        "picture": "<svg viewBox=\"0 0 700 320\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"psb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8E3A7E\"/><stop offset=\"1\" stop-color=\"#631654\"/></linearGradient><linearGradient id=\"pss\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FBD064\"/><stop offset=\"1\" stop-color=\"#E9B54A\"/></linearGradient><filter id=\"psd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect x=\"40\" y=\"200\" width=\"620\" height=\"100\" fill=\"url(#pss)\"/><g transform=\"translate(0 {min(60, P * 6)})\"><rect x=\"{300 - A * 1.6}\" y=\"{140}\" width=\"{A * 3.2}\" height=\"60\" rx=\"6\" fill=\"url(#psb)\" filter=\"url(#psd)\"/><text x=\"300\" y=\"178\" font-size=\"20\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">{A} cm²</text><path d=\"M300 60 L300 120\" stroke=\"#E96E24\" stroke-width=\"{4 + F / 12}\" stroke-linecap=\"round\"/><path d=\"M284 112 L300 136 L316 112 Z\" fill=\"#E96E24\"/><text x=\"300\" y=\"48\" font-size=\"20\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">{F} N</text></g><g transform=\"translate(570 100)\"><rect x=\"-90\" y=\"-50\" width=\"180\" height=\"100\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#psd)\"/><text y=\"-14\" font-size=\"18\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">Pressure</text><text y=\"28\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{P:1} N/cm²</text></g></svg>",
+        "solution": {
+          "title": "Pressure = force ÷ area",
+          "lines": ["P = {F} ÷ {A} = {P:2} N/cm²"]
+        },
+        "goals": [
+          {
+            "text": "With the smallest area, press with a pressure of 5.",
+            "inputs": [
+              {
+                "id": "A",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "say": "50 newtons on 10 square centimetres: like a sharp heel."
+          },
+          {
+            "text": "Push with 60 newtons but spread it so the pressure is only 1.",
+            "inputs": [
+              {
+                "id": "F",
+                "equals": 60,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "A wide base spreads the force, like a camel's broad feet on sand."
+          }
+        ],
+        "doneText": "You can spread a force or focus it!"
+      }
+    },
+    {
+      "label": "Pressure in daily life",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each example onto the reason it works.",
+        "intro": "Solids, liquids and air all press on things around them.",
+        "pairs": [
+          [
+            {
+              "text": "Sharp knife"
+            },
+            {
+              "text": "Small area, big pressure"
+            },
+            "A thin edge cuts with little force."
+          ],
+          [
+            {
+              "text": "Wide school-bag straps"
+            },
+            {
+              "text": "Large area, small pressure"
+            },
+            "Wide straps do not dig into the shoulders."
+          ],
+          [
+            {
+              "text": "Dam wall thicker at the bottom"
+            },
+            {
+              "text": "Liquid pressure grows with depth"
+            },
+            "Water pushes hardest at the bottom."
+          ],
+          [
+            {
+              "text": "Rubber sucker sticks to a wall"
+            },
+            {
+              "text": "Air pressure pushes on it"
+            },
+            "With little air inside, the air outside holds it on."
+          ],
+          [
+            {
+              "text": "Water spurts from holes in a bottle"
+            },
+            {
+              "text": "Liquids push in all directions"
+            },
+            "Water comes out of holes on every side."
+          ]
+        ],
+        "doneText": "Pressure explained!"
+      }
+    },
+    {
+      "label": "How a cyclone forms",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps in order.",
+        "intro": "Air moves from high pressure to low pressure. That moving air is wind, and over a warm sea it can grow into a cyclone.",
+        "items": [
+          {
+            "icon": "☀️",
+            "text": "The Sun heats the sea",
+            "say": "Warm sea water heats the air above it."
+          },
+          {
+            "icon": "🎈",
+            "text": "Warm, moist air rises",
+            "say": "Warm air is lighter, so it goes up."
+          },
+          {
+            "icon": "⬇️",
+            "text": "A low-pressure area forms",
+            "say": "Rising air leaves lower pressure behind."
+          },
+          {
+            "icon": "🌬️",
+            "text": "Cooler air rushes in",
+            "say": "Air from around flows in to fill the low."
+          },
+          {
+            "icon": "🌀",
+            "text": "The air spins into a cyclone",
+            "say": "The Earth's spin twists the winds around a calm eye."
+          }
+        ],
+        "hintWrong": "Start with what gives the energy.",
+        "doneText": "You know how a cyclone is born!"
+      }
+    },
+    {
+      "label": "Cyclone warning: do or don't?",
+      "activity": {
+        "template": "sort",
+        "instruction": "A cyclone warning is on the radio. Move each action into Do or Don't.",
+        "intro": "Weather offices track cyclones with satellites and warn people early.",
+        "bins": [
+          {
+            "id": "do",
+            "label": "✅ Do"
+          },
+          {
+            "id": "no",
+            "label": "❌ Don't"
+          }
+        ],
+        "items": [
+          {
+            "text": "Move to a cyclone shelter",
+            "bin": "do",
+            "say": "Shelters are built to stand strong winds."
+          },
+          {
+            "text": "Keep drinking water and a torch ready",
+            "bin": "do",
+            "say": "Power and water may be cut for days."
+          },
+          {
+            "text": "Follow official warnings",
+            "bin": "do",
+            "say": "Trust the weather office, not rumours."
+          },
+          {
+            "text": "Go fishing in the sea",
+            "bin": "no",
+            "say": "The sea becomes very dangerous."
+          },
+          {
+            "text": "Touch fallen power lines",
+            "bin": "no",
+            "say": "They can still carry current."
+          },
+          {
+            "text": "Stand under a big tree",
+            "bin": "no",
+            "say": "Strong winds can bring trees down."
+          }
+        ],
+        "doneText": "Stay safe in a storm!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Why do camels walk easily on sand?",
+            "options": ["Broad feet lower the pressure", "They are very light", "Sand is hard", "They walk slowly"],
+            "answer": 0,
+            "explain": "A large area spreads their weight."
+          },
+          {
+            "q": "Wind blows from…",
+            "options": [
+              "High pressure to low pressure",
+              "Low pressure to high pressure",
+              "Only from the sea",
+              "Only at night"
+            ],
+            "answer": 0,
+            "explain": "Air is pushed from where the pressure is high to where it is low."
+          },
+          {
+            "type": "truefalse",
+            "q": "Air exerts pressure in all directions.",
+            "answer": true,
+            "explain": "That is why a sucker sticks to a wall and a balloon swells evenly."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The centre of a cyclone, the eye, is calm.",
+            "reason": "The strongest winds spin in a ring around the eye.",
+            "answer": 0,
+            "explain": "Both are true, and the ring of winds around it is why the eye stays calm."
+          }
+        ]
+      }
+    }
+  ]
+}
