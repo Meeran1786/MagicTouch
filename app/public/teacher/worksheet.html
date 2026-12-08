@@ -7,16 +7,14 @@
     <title>Worksheet · MagicTeacher · MagicTouch</title>
     <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
     <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="/shared/app-bar.css" />
     <link rel="stylesheet" href="teacher.css" />
     <link rel="stylesheet" href="paper.css" />
     <link rel="stylesheet" href="worksheet.css" />
   </head>
   <body class="tc pp ws">
-    <header class="tc-bar">
-      <a class="brand" href="/teacher/">MagicTeacher</a>
-      <span class="tc-title">Worksheets</span>
-      <span class="sp"></span>
-      <a class="link-btn" id="wsBack" href="/teacher/">Back to the plan</a>
+    <header class="mt-appbar" data-app="teacher" data-active="plans">
+      <a data-slot="extra" class="mt-out" id="wsBack" href="/teacher/">Back to the plan</a>
     </header>
 
     <main class="pp-main ws-main">
@@ -42,5 +40,6 @@
       </section>
     </main>
     <script type="module" src="worksheet.js"></script>
+    <script type="module" src="/shared/app-bar.js"></script>
   </body>
 </html>

@@ -7,18 +7,14 @@
     <title>Our own questions · MagicTeacher · MagicTouch</title>
     <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
     <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="/shared/app-bar.css" />
     <link rel="stylesheet" href="teacher.css" />
     <link rel="stylesheet" href="paper.css" />
     <link rel="stylesheet" href="questions.css" />
   </head>
   <body class="tc pp oq">
-    <header class="tc-bar">
-      <a class="brand" href="/teacher/">MagicTeacher</a>
-      <span class="tc-title">Our own questions</span>
-      <span class="tc-wall" id="oqWall"></span>
-      <span class="sp"></span>
-      <a class="link-btn" href="/teacher/">Lesson plans</a>
-      <a class="link-btn" href="/teacher/paper.html">Question papers</a>
+    <header class="mt-appbar" data-app="teacher" data-active="questions">
+      <span data-slot="who" id="oqWall"></span>
     </header>
 
     <main class="pp-main">
@@ -119,5 +115,6 @@
     </main>
 
     <script type="module" src="questions.js"></script>
+    <script type="module" src="/shared/app-bar.js"></script>
   </body>
 </html>

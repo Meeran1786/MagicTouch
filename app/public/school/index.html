@@ -7,6 +7,7 @@
     <title>MagicTouch · School view</title>
     <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
     <link rel="stylesheet" href="/launcher.css" />
+    <link rel="stylesheet" href="/shared/app-bar.css" />
     <link rel="stylesheet" href="/shared/studio/card-art.css" />
     <link rel="stylesheet" href="school.css" />
   </head>
@@ -74,22 +75,16 @@
 
     <!-- school view -->
     <div id="svMain" class="hidden">
-      <header class="sv-bar">
-        <a class="brand" href="/" aria-label="MagicTouch wall"
-          ><svg aria-hidden="true"><use href="#i-mark" /></svg>MagicTouch</a
-        >
-        <span class="sv-title">School view</span>
-        <span class="sv-school" id="svSchool"></span>
-        <span class="sp"></span>
-        <nav class="sv-tabs" role="tablist">
+      <header class="mt-appbar" data-app="admin" data-active="school">
+        <span data-slot="who" id="svSchool"></span>
+        <button type="button" data-slot="out" id="svLogout">Sign out</button>
+        <nav class="sv-tabs" role="tablist" data-slot="tabs">
           <button type="button" role="tab" data-tab="usage" aria-selected="true">Usage</button>
           <button type="button" role="tab" data-tab="teaching" aria-selected="false">Teaching</button>
           <button type="button" role="tab" data-tab="logins" aria-selected="false">Logins</button>
           <button type="button" role="tab" data-tab="teams" aria-selected="false">Teams and looks</button>
           <button type="button" role="tab" data-tab="online" aria-selected="false">Online</button>
         </nav>
-        <a class="link-btn" href="/teacher/classes.html">Classes and students</a>
-        <button type="button" class="link-btn" id="svLogout">Sign out</button>
       </header>
 
       <main class="sv-body" id="tabUsage">
@@ -328,5 +323,6 @@
     <div id="tip" class="tip hidden" role="tooltip"></div>
 
     <script type="module" src="school.js"></script>
+    <script type="module" src="/shared/app-bar.js"></script>
   </body>
 </html>
