@@ -13,6 +13,7 @@
   <body class="ow">
     <header class="mt-appbar" data-app="owner" data-active="schools">
       <span data-slot="who" id="owWho"></span>
+      <span data-slot="extra"><button id="owPwOpen" class="ow-btn" type="button" hidden>Change password</button></span>
       <button data-slot="out" id="owOut" type="button" hidden>Sign out</button>
     </header>
 
@@ -76,6 +77,25 @@
           <button class="ow-btn" type="button" id="owKeyCopy">Copy both</button>
           <button class="ow-btn ow-primary" type="button" id="owKeyDone">Done, I saved it</button>
         </div>
+      </section>
+
+      <section id="owPw" class="ow-card" hidden>
+        <h2>Change your password</h2>
+        <form id="owPwForm" class="ow-row">
+          <label class="ow-grow"
+            >Present password <input id="owPwOld" type="password" autocomplete="current-password" required
+          /></label>
+          <label class="ow-grow"
+            >New password (10 or more characters)
+            <input id="owPwNew" type="password" autocomplete="new-password" minlength="10" required
+          /></label>
+          <label class="ow-grow"
+            >New password again <input id="owPwNew2" type="password" autocomplete="new-password" required
+          /></label>
+          <button class="ow-btn ow-primary" type="submit">Save</button>
+          <button class="ow-btn" type="button" id="owPwCancel">Cancel</button>
+        </form>
+        <p id="owPwMsg" class="ow-msg" role="status"></p>
       </section>
 
       <section class="ow-tools">

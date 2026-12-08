@@ -194,6 +194,20 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       if (m) ownerSessions.delete(sha256(m[1]));
       return ok({ ok: true });
     }
+    if (p === "/api/owner/password" && method === "POST") {
+      const o = readOwner();
+      if (!o || !verifyPassword(String(body.old || ""), o.salt, o.hash))
+        return err(403, "The present password is wrong.");
+      try {
+        cloudApi.setOwner(o.username, String(body.password || ""));
+      } catch (e) {
+        return err(400, e.message);
+      }
+      // every other session ends; this one is signed in again
+      const token = crypto.randomBytes(32).toString("base64url");
+      ownerSessions.set(sha256(token), now() + OWNER_SESSION_MS);
+      return ok({ token });
+    }
     if (p === "/api/owner/me") return ok({ username: (readOwner() || {}).username || "owner" });
     if (p === "/api/owner/schools" && method === "GET") return ok({ schools: await ownerList(), domain });
     if (p === "/api/owner/schools" && method === "POST") {

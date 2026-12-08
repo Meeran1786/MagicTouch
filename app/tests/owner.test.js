@@ -99,9 +99,29 @@ test("owner console: sign in, schools, languages reach the school, keys, off", a
   assert.equal((await sync.run()).ok, true);
   assert.equal(cloud.schoolOfHost("ms.magictouch.maqsusi.education"), id);
 
+  // the owner changes the password: the old one and other sessions stop working
+  const T2 = (await call("POST", "/api/owner/login", { username: "meeran", password: "a-long-owner-pass" })).body.token;
+  assert.equal(
+    (await call("POST", "/api/owner/password", { old: "wrong", password: "new-owner-pass-2" }, T)).status,
+    403,
+  );
+  assert.equal(
+    (await call("POST", "/api/owner/password", { old: "a-long-owner-pass", password: "short" }, T)).status,
+    400,
+  );
+  const ch = await call("POST", "/api/owner/password", { old: "a-long-owner-pass", password: "new-owner-pass-2" }, T);
+  assert.equal(ch.status, 200);
+  assert.equal((await call("GET", "/api/owner/me", null, T2)).status, 401);
+  assert.equal(
+    (await call("POST", "/api/owner/login", { username: "meeran", password: "a-long-owner-pass" })).status,
+    401,
+  );
+  const T3 = ch.body.token;
+  assert.equal((await call("GET", "/api/owner/me", null, T3)).status, 200);
+
   // signing out ends the session; eight wrong tries lock the address for 15 minutes
-  assert.equal((await call("POST", "/api/owner/logout", {}, T)).status, 200);
-  assert.equal((await call("GET", "/api/owner/schools", null, T)).status, 401);
+  assert.equal((await call("POST", "/api/owner/logout", {}, T3)).status, 200);
+  assert.equal((await call("GET", "/api/owner/schools", null, T3)).status, 401);
   for (let i = 0; i < 8; i++)
     await call("POST", "/api/owner/login", { username: "meeran", password: "nope-nope-1" }, null, "9.9.9.9");
   assert.equal(

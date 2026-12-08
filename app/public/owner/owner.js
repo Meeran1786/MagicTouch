@@ -40,6 +40,7 @@ function signedOut() {
   sessionStorage.removeItem(TOKEN);
   $("owMain").hidden = true;
   $("owOut").hidden = true;
+  $("owPwOpen").hidden = true;
   $("owWho").textContent = "";
   $("owSignin").hidden = false;
   $("owUser").focus();
@@ -137,6 +138,7 @@ async function start() {
     const me = await api("/api/owner/me");
     $("owWho").textContent = me.username;
     $("owOut").hidden = false;
+    $("owPwOpen").hidden = false;
     $("owSignin").hidden = true;
     $("owMain").hidden = false;
     await load();
@@ -161,6 +163,32 @@ $("owLogin").addEventListener("submit", async (e) => {
 $("owOut").addEventListener("click", async () => {
   await api("/api/owner/logout", {}).catch(() => {});
   signedOut();
+});
+
+// change the owner password
+$("owPwOpen").addEventListener("click", () => {
+  $("owPw").hidden = false;
+  $("owPwOld").focus();
+});
+$("owPwCancel").addEventListener("click", () => ($("owPw").hidden = true));
+$("owPwForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("owPwMsg");
+  msg.className = "ow-msg";
+  if ($("owPwNew").value !== $("owPwNew2").value) {
+    msg.textContent = "The two new passwords are not the same.";
+    return;
+  }
+  try {
+    const r = await api("/api/owner/password", { old: $("owPwOld").value, password: $("owPwNew").value });
+    token = r.token;
+    sessionStorage.setItem(TOKEN, token);
+    $("owPwForm").reset();
+    msg.className = "ow-msg ok";
+    msg.textContent = "Saved. Use the new password from now on.";
+  } catch (err) {
+    msg.textContent = err.message;
+  }
 });
 
 // add a school
