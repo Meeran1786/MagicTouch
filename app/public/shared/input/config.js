@@ -1,9 +1,9 @@
 // ═══════════════════════════════════════════════════════════════
 //  shared/input/config.js — which pointing device the wall uses.
 //
-//    "irpen" (default) → IR pen seen by an IR webcam (ir-pen-tracker.js)
+//    "irpen"           → IR pen seen by an IR webcam (ir-pen-tracker.js)
 //    "hand"            → original MediaPipe fingertip tracking
-//    "mouse"           → no camera: mouse, touch screen or interactive panel
+//    "mouse" (default) → no camera: mouse, touch screen or interactive panel
 //                        (input/pointer.js then leaves the browser's own events alone)
 //
 //  Switch any time by opening the wall once with  ?input=hand  or
@@ -57,7 +57,7 @@ export function getInputMode() {
   } catch (e) {
     /* ignore */
   }
-  return "irpen";
+  return "mouse";
 }
 
 /** localStorage key for the camera→screen calibration of the active device. */

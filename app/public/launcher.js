@@ -247,7 +247,7 @@ function startWall() {
   // input device + calibration (shared with every activity through localStorage)
   const inputMode = () => {
     const m = localStorage.getItem("wallInputMode");
-    return m === "hand" || m === "mouse" ? m : "irpen";
+    return m === "hand" || m === "irpen" ? m : "mouse";
   };
   const calKey = () =>
     ({ hand: "wallSharedCalibration", mouse: "wallSharedCalibrationMouse", irpen: "wallSharedCalibrationIR" })[
