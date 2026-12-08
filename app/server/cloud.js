@@ -13,6 +13,8 @@
 // school with what its last sync showed, adds schools, gives short names, turns a school off and
 // turns languages on for a school (they reach the school server with its next sync).
 // Each school's copy is a file store of its own (cloud dir/schools/<id>/store.json).
+// The team (Sales, Accounts, Support logins), the price list and the activity log are in
+// server/office.js; every /api/owner/ call is checked against the person's role.
 //
 // Two ways a school runs (Meeran, 8 Dec 2026: an online version of everything, offline on request):
 //   "online"  MagicTouch hosts the whole school here: https://<short>.<domain>/ is its school home
@@ -27,6 +29,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createApi, hashPassword, verifyPassword, dayKey } from "./api.js";
 import { createFileStore } from "./store-file.js";
+import { createOffice, can, PERMS, AREAS, ROLE_NAMES, PRODUCT_TYPES, SOLD_PER, GST_RATES } from "./office.js";
 import { applyItems } from "./sync.js";
 import { SCHOOL_ID_RE, homeItems, snapshotIndex, slugProblem, slugOfHost } from "../public/shared/online.js";
 
@@ -143,19 +146,38 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
     }
   };
   const OWNER_SESSION_MS = 12 * 60 * 60 * 1000;
-  const ownerSessions = new Map(); // token hash → expiry
+  const ownerSessions = new Map(); // token hash → { exp, username, role }
   const ownerFails = new Map(); // ip → { n, until }
   const LANGS = ["hi-IN", "te-IN", "ur-IN"];
-  const ownerOk = (headers) => {
+  // the business side: team logins with roles, the price list, the activity log (server/office.js)
+  const office = createOffice({ dir, now });
+  const tokenOf = (headers) => {
     const m = /^Bearer\s+([A-Za-z0-9_-]+)$/.exec(headers.authorization || "");
-    if (!m) return false;
-    const h = sha256(m[1]);
-    const exp = ownerSessions.get(h);
-    if (!exp || exp < now()) {
+    return m ? m[1] : "";
+  };
+  /** The signed-in person ({ username, role }) or null. A member turned off or removed is signed out. */
+  const ownerWho = (headers) => {
+    const t = tokenOf(headers);
+    if (!t) return null;
+    const h = sha256(t);
+    const s = ownerSessions.get(h);
+    if (!s || s.exp < now()) {
       ownerSessions.delete(h);
-      return false;
+      return null;
     }
-    return true;
+    if (s.role !== "owner" && !office.member(s.username)) {
+      ownerSessions.delete(h);
+      return null;
+    }
+    return s;
+  };
+  const newSession = (username, role) => {
+    const token = crypto.randomBytes(32).toString("base64url");
+    ownerSessions.set(sha256(token), { exp: now() + OWNER_SESSION_MS, username, role });
+    return token;
+  };
+  const endSessionsOf = (username) => {
+    for (const [h, s] of ownerSessions) if (s.username === username) ownerSessions.delete(h);
   };
   async function schoolFacts(id) {
     const s = hostingOf(id) === "online" ? { store: hostedStore(id) } : school(id);
@@ -198,46 +220,138 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
     }
     return out.sort((a, b) => a.name.localeCompare(b.name));
   }
-  async function ownerHandle({ method, p, headers, body, ip }) {
+  async function ownerHandle({ method, p, headers, body, query = {}, ip }) {
     if (p === "/api/owner/login" && method === "POST") {
       const o = readOwner();
       if (!o) return err(503, "No owner login yet. On the server run: node server/cloud-index.js set-owner <name>");
       const f = ownerFails.get(ip);
       if (f && f.until > now()) return err(429, "Too many wrong tries. Wait 15 minutes.");
-      const good =
-        String(body.username || "").toLowerCase() === o.username &&
-        verifyPassword(String(body.password || ""), o.salt, o.hash);
-      if (!good) {
+      const username = String(body.username || "")
+        .trim()
+        .toLowerCase();
+      const password = String(body.password || "");
+      let who = null;
+      if (username === o.username && verifyPassword(password, o.salt, o.hash)) {
+        who = { username, role: "owner" };
+        office.ownerSignedIn(username);
+      } else if (username !== o.username) who = office.login(username, password);
+      if (!who) {
         const n = ((f && f.n) || 0) + 1;
         ownerFails.set(ip, { n, until: n >= 8 ? now() + 15 * 60 * 1000 : 0 });
-        return err(401, "Wrong owner name or password.");
+        return err(401, "Wrong login name or password.");
       }
       ownerFails.delete(ip);
-      const token = crypto.randomBytes(32).toString("base64url");
-      ownerSessions.set(sha256(token), now() + OWNER_SESSION_MS);
-      return ok({ token, username: o.username });
+      return ok({ token: newSession(who.username, who.role), username: who.username, role: who.role });
     }
-    if (!ownerOk(headers)) return err(401, "Sign in as the owner.");
+    // a team member's one-time link: see who it is for, then make the password (and sign in)
+    if (p === "/api/owner/invite" && method === "GET") {
+      const i = office.inviteInfo(typeof query.get === "function" ? query.get("code") : query.code);
+      return i ? ok({ ...i, roleName: ROLE_NAMES[i.role] }) : err(404, "This link is used, out of date or wrong.");
+    }
+    if (p === "/api/owner/invite" && method === "POST") {
+      const f = ownerFails.get(ip);
+      if (f && f.until > now()) return err(429, "Too many wrong tries. Wait 15 minutes.");
+      try {
+        const who = office.acceptInvite(body.code, body.password);
+        return ok({ token: newSession(who.username, who.role), username: who.username, role: who.role });
+      } catch (e) {
+        const n = ((f && f.n) || 0) + 1;
+        ownerFails.set(ip, { n, until: n >= 8 ? now() + 15 * 60 * 1000 : 0 });
+        return err(400, e.message);
+      }
+    }
+    const who = ownerWho(headers);
+    if (!who) return err(401, "Sign in to the owner console.");
+    const role = who.role;
+    const deny = () => err(403, `A ${ROLE_NAMES[role]} login cannot do this. Ask the owner.`);
     if (p === "/api/owner/logout" && method === "POST") {
-      const m = /^Bearer\s+(\S+)$/.exec(headers.authorization || "");
-      if (m) ownerSessions.delete(sha256(m[1]));
+      ownerSessions.delete(sha256(tokenOf(headers)));
       return ok({ ok: true });
     }
     if (p === "/api/owner/password" && method === "POST") {
-      const o = readOwner();
-      if (!o || !verifyPassword(String(body.old || ""), o.salt, o.hash))
-        return err(403, "The present password is wrong.");
+      if (role === "owner") {
+        const o = readOwner();
+        if (!o || !verifyPassword(String(body.old || ""), o.salt, o.hash))
+          return err(403, "The present password is wrong.");
+        try {
+          cloudApi.setOwner(o.username, String(body.password || ""));
+        } catch (e) {
+          return err(400, e.message);
+        }
+      } else {
+        try {
+          office.setPassword(who.username, body.old, body.password);
+        } catch (e) {
+          return err(400, e.message);
+        }
+        endSessionsOf(who.username);
+      }
+      // every other session ends; this one is signed in again
+      return ok({ token: newSession(who.username, role) });
+    }
+    if (p === "/api/owner/me") {
+      const m = role === "owner" ? null : office.member(who.username);
+      return ok({
+        username: who.username,
+        name: m ? m.name : (readOwner() || {}).name || who.username,
+        role,
+        roleName: ROLE_NAMES[role],
+        perms: PERMS[role],
+        lastLogin: m ? m.lastLogin : office.ownerLastLogin(),
+      });
+    }
+    const need = (area, level = "view") => can(role, area, level);
+    if (p.startsWith("/api/owner/school") && !need("schools", method === "GET" ? "view" : "full")) return deny();
+
+    // ── products & prices ──
+    if (p === "/api/owner/products" && method === "GET") {
+      if (!need("products")) return deny();
+      return ok({ products: office.products(), types: PRODUCT_TYPES, per: SOLD_PER, gst: GST_RATES });
+    }
+    if (p === "/api/owner/products" && method === "POST") {
+      if (!need("products", "full")) return deny();
       try {
-        cloudApi.setOwner(o.username, String(body.password || ""));
+        return ok({ product: office.saveProduct(who.username, body) });
       } catch (e) {
         return err(400, e.message);
       }
-      // every other session ends; this one is signed in again
-      const token = crypto.randomBytes(32).toString("base64url");
-      ownerSessions.set(sha256(token), now() + OWNER_SESSION_MS);
-      return ok({ token });
     }
-    if (p === "/api/owner/me") return ok({ username: (readOwner() || {}).username || "owner" });
+
+    // ── team & roles (owner only) ──
+    if (p.startsWith("/api/owner/team")) {
+      if (!need("team", "full")) return deny();
+      const ownerName = (readOwner() || {}).username;
+      const linkOf = (code) =>
+        `${domain ? "https://" + domain : "http://" + (headers.host || "localhost")}/owner/?invite=${code}`;
+      try {
+        if (p === "/api/owner/team" && method === "GET")
+          return ok({
+            owner: { username: ownerName, lastLogin: office.ownerLastLogin() },
+            team: office.team(),
+            log: office.log(40),
+            areas: AREAS,
+            perms: PERMS,
+            roles: ROLE_NAMES,
+          });
+        if (p === "/api/owner/team" && method === "POST") {
+          const r = office.addMember(who.username, body, ownerName);
+          return ok({ member: r.member, link: linkOf(r.code) });
+        }
+        if (p === "/api/owner/team/update" && method === "POST") {
+          const r = office.updateMember(who.username, body);
+          if (r.end) endSessionsOf(r.member.username);
+          return ok({ member: r.member });
+        }
+        if (p === "/api/owner/team/link" && method === "POST") {
+          const code = office.newInvite(who.username, String(body.username || ""));
+          endSessionsOf(String(body.username || ""));
+          return ok({ link: linkOf(code) });
+        }
+      } catch (e) {
+        return err(400, e.message);
+      }
+      return err(404, "Not found.");
+    }
     if (p === "/api/owner/schools" && method === "GET") return ok({ schools: await ownerList(), domain });
     if (p === "/api/owner/schools" && method === "POST") {
       const name = String(body.name || "").trim();
@@ -248,6 +362,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
           String(body.slug || "").trim() || undefined,
           body.hosting === "school" ? "school" : "online",
         );
+        office.note(who.username, `added the school ${name}`);
         return ok(r);
       } catch (e) {
         return err(400, e.message);
@@ -288,13 +403,19 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
         s.validUntil = v;
       }
       writeReg();
+      office.note(
+        who.username,
+        body.off !== undefined ? `turned ${s.name} ${body.off ? "off" : "on"}` : `changed the details of ${s.name}`,
+      );
       return ok({ school: (await ownerList()).find((x) => x.id === id) });
     }
     if (p === "/api/owner/school/setup" && method === "POST") {
       const id = String(body.id || "");
       if (!reg.schools[id]) return err(404, "No such school.");
       try {
-        return ok({ id, link: await cloudApi.newSetupLink(id) });
+        const link = await cloudApi.newSetupLink(id);
+        office.note(who.username, `made a setup link for ${reg.schools[id].name}`);
+        return ok({ id, link });
       } catch (e) {
         return err(400, e.message);
       }
@@ -305,6 +426,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       const key = crypto.randomBytes(24).toString("base64url");
       reg.schools[id].keyHash = sha256(key);
       writeReg();
+      office.note(who.username, `made a new school key for ${reg.schools[id].name}`);
       return ok({ id, key });
     }
     return err(404, "Not found.");
@@ -445,7 +567,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
           if (!good) return err(401, "Unknown school or wrong school key.");
           return await syncSchool(m[1], body || {});
         }
-        if (p.startsWith("/api/owner/")) return await ownerHandle({ method, p, headers, body, ip });
+        if (p.startsWith("/api/owner/")) return await ownerHandle({ method, p, headers, body, query, ip });
         const m = /^\/s\/([a-z0-9]+)(\/api\/.*)$/.exec(p);
         if (!m) return err(404, "Not found.");
         const s = school(m[1]);
