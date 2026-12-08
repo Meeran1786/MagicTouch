@@ -137,22 +137,199 @@ $("svLogout").addEventListener("click", () => {
 });
 
 // ══ tabs ══
+const TABS = ["today", "usage", "teaching", "logins", "teams", "online"];
+const tabEl = (t) => $("tab" + t[0].toUpperCase() + t.slice(1));
+function showTab(tab) {
+  document
+    .querySelectorAll(".sv-tabs [data-tab]")
+    .forEach((x) => x.setAttribute("aria-selected", String(x.dataset.tab === tab)));
+  TABS.forEach((t) => tabEl(t).classList.toggle("hidden", t !== tab));
+  if (tab === "today") loadToday();
+  if (tab === "usage") loadUsage();
+  if (tab === "online") loadOnline();
+  if (tab === "teaching") loadTeaching();
+  if (tab === "logins") loadAccounts();
+  if (tab === "teams") loadTeams();
+  window.scrollTo(0, 0);
+}
 $("svMain")
   .querySelector(".sv-tabs")
   .addEventListener("click", (e) => {
     const b = e.target.closest("[data-tab]");
-    if (!b) return;
-    document.querySelectorAll(".sv-tabs [data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-    $("tabUsage").classList.toggle("hidden", b.dataset.tab !== "usage");
-    $("tabTeaching").classList.toggle("hidden", b.dataset.tab !== "teaching");
-    $("tabLogins").classList.toggle("hidden", b.dataset.tab !== "logins");
-    $("tabTeams").classList.toggle("hidden", b.dataset.tab !== "teams");
-    $("tabOnline").classList.toggle("hidden", b.dataset.tab !== "online");
-    if (b.dataset.tab === "online") loadOnline();
-    if (b.dataset.tab === "teaching") loadTeaching();
-    if (b.dataset.tab === "logins") loadAccounts();
-    if (b.dataset.tab === "teams") loadTeams();
+    if (b) showTab(b.dataset.tab);
   });
+$("tabToday").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-go]");
+  if (b) showTab(b.dataset.go);
+});
+
+// ══ today: the admin's first screen ══
+const TODAY_FMT = new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" });
+let tdTeach = null; // the teaching rows change slowly: loaded once a visit
+async function loadToday() {
+  try {
+    const [u] = await Promise.all([
+      api("GET", "/api/school/usage?days=14"),
+      tdTeach
+        ? null
+        : (async () => {
+            if (!tcIndex) tcIndex = await fetch("/curriculum/index.json").then((r) => r.json());
+            tdTeach = teachingRows(await api("GET", "/api/school/teaching?days=120"), tcIndex);
+          })().catch(() => {
+            tdTeach = tdTeach || [];
+          }),
+    ]);
+    renderToday(u);
+  } catch (e) {
+    if (e.status === 401 || e.status === 403) return showAuth(e.status === 403 ? e.message : "");
+    $("tdAttention").innerHTML = `<p class="empty">Could not load today's view: ${esc(e.message)}</p>`;
+  }
+}
+function renderToday({ walls, rows, to }) {
+  const h = new Date().getHours();
+  const name = LIC.demo ? "" : LIC.school;
+  $("tdDate").textContent = TODAY_FMT.format(new Date());
+  $("tdHello").textContent =
+    (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening") + (name ? ", " + name : "");
+
+  const weekFrom = dayKey(to, -6),
+    prevFrom = dayKey(to, -13);
+  const week = rows.filter((r) => r.day >= weekFrom),
+    prev = rows.filter((r) => r.day >= prevFrom && r.day < weekFrom),
+    today = rows.filter((r) => r.day === to);
+  const secs = (list) => list.reduce((a, r) => a + r.seconds, 0);
+  const lastDay = new Map();
+  rows.forEach((r) => r.day > (lastDay.get(r.wall) || "") && lastDay.set(r.wall, r.day));
+  // classroom walls: wall logins, and a school login only if it has run a wall
+  const classWalls = walls.filter((w) => !w.disabled && (w.role === "wall" || w.online || lastDay.has(w.id)));
+  const on = classWalls.filter((w) => w.online);
+  const usedWeek = new Set(week.map((r) => r.wall));
+  const wallLogins = walls.filter((w) => !w.disabled && w.role === "wall");
+  const never = walls.filter((w) => !w.disabled && !w.lastLoginAt);
+  const taught = (tdTeach || []).filter((r) => r.lessons > 0);
+  const chap = taught.reduce((a, r) => a + r.chapters, 0),
+    chapDone = taught.reduce((a, r) => a + r.chaptersTaught, 0);
+  const tw = secs(week),
+    pw = secs(prev);
+  const trend =
+    !pw && !tw
+      ? "no class time yet"
+      : !pw
+        ? "the first week of use"
+        : tw >= pw
+          ? `<em class="up">${dur(tw - pw)} more</em> than last week`
+          : `${dur(pw - tw)} less than last week`;
+
+  $("tdKpis").innerHTML = [
+    [
+      "Walls on right now",
+      `${on.length}<small> of ${classWalls.length}</small>`,
+      on.length ? esc(on.map(wallName).join(", ")) : "no wall is switched on",
+      on.length ? "good" : "",
+    ],
+    ["Class time this week", tw ? dur(tw) : "0 min", trend, ""],
+    [
+      "Syllabus taught",
+      chap ? pct(chapDone, chap) + "%" : "—",
+      chap ? `${chapDone} of ${plural(chap, "chapter")} on the walls` : "no lesson plan opened yet",
+      chap ? "warm" : "",
+    ],
+    [
+      "Walls used this week",
+      `${[...usedWeek].filter((id) => classWalls.some((w) => w.id === id)).length}<small> of ${classWalls.length}</small>`,
+      never.length ? plural(never.length, "login") + " never signed in" : "every login has signed in",
+      "",
+    ],
+  ]
+    .map(
+      ([k, v, sub, tone]) => `<div class="kpi td-kpi ${tone}"><small>${k}</small><b>${v}</b><span>${sub}</span></div>`,
+    )
+    .join("");
+
+  // classrooms right now
+  const todayBy = sum(today, (r) => r.wall);
+  const order = [...classWalls].sort((a, b) => b.online - a.online || wallName(a).localeCompare(wallName(b)));
+  $("tdNow").innerHTML = order.length
+    ? `<table class="t td-now"><thead><tr><th>Wall</th><th>Status</th><th>On the wall</th><th class="num">Today</th></tr></thead><tbody>${order
+        .map((w) => {
+          const st = w.online ? (w.showing ? "live" : "idle") : "off";
+          const what = w.online
+            ? w.showing
+              ? esc(actTitle(w.showing))
+              : "<small>Home screen</small>"
+            : `<small>${lastDay.has(w.id) ? "Last used " + (lastDay.get(w.id) === to ? "today" : fmtDay(lastDay.get(w.id))) : "Not used in 2 weeks"}</small>`;
+          return `<tr><td><b>${esc(wallName(w))}</b></td><td><span class="td-st ${st}"><i></i>${st === "live" ? "In class" : st === "idle" ? "On" : "Off"}</span></td><td>${what}${w.locked && w.online ? " <small>· locked</small>" : ""}</td><td class="num">${todayBy.has(w.id) ? dur(todayBy.get(w.id).seconds) : "—"}</td></tr>`;
+        })
+        .join("")}</tbody></table>`
+    : '<p class="empty">No classroom wall yet. Add a login for each classroom under Logins.</p>';
+
+  // syllabus by class: one bar per wall and syllabus
+  $("tdSyllabus").innerHTML = taught.length
+    ? `<div class="td-bars">${taught
+        .slice()
+        .sort((a, b) => pct(b.chaptersTaught, b.chapters) - pct(a.chaptersTaught, a.chapters))
+        .slice(0, 8)
+        .map((r) => {
+          const p = pct(r.chaptersTaught, r.chapters);
+          const w = walls.find((x) => x.id === r.wall);
+          return `<div class="td-bar-row"><span class="td-bar-name"><b>${esc(wallName(w))}</b><small>${esc(r.title)}</small></span><span class="td-bar"><span style="transform:scaleX(${p / 100})"></span></span><b class="td-bar-v">${p}%</b></div>`;
+        })
+        .join("")}</div>`
+    : '<p class="empty">No lesson plan has been opened on a wall yet. Teachers open plans from MagicTeacher on the classroom wall.</p>';
+
+  // needs your attention
+  const alerts = [];
+  const quiet = wallLogins.filter((w) => !w.online && (!lastDay.has(w.id) || lastDay.get(w.id) < dayKey(to, -2)));
+  if (!wallLogins.length)
+    alerts.push(["warn", "No classroom wall login yet.", "Add one for each classroom.", "logins", "Add a login"]);
+  quiet
+    .slice(0, 4)
+    .forEach((w) =>
+      alerts.push([
+        "bad",
+        `${wallName(w)} has not been used ${lastDay.has(w.id) ? "since " + fmtDay(lastDay.get(w.id)) : "in the last 2 weeks"}.`,
+        "Check the projector and the computer in that room.",
+      ]),
+    );
+  if (quiet.length > 4) alerts.push(["bad", `${quiet.length - 4} more walls have not been used for 3 days.`, ""]);
+  if (never.length)
+    alerts.push([
+      "warn",
+      `${plural(never.length, "login")} never signed in: ${never.map(wallName).slice(0, 4).join(", ")}${never.length > 4 ? " …" : ""}.`,
+      "Give the teachers their login, or make a new password.",
+      "logins",
+      "Open Logins",
+    ]);
+  if (LIC.validUntil && !LIC.demo) {
+    const left = Math.ceil((new Date(LIC.validUntil + "T23:59:59") - Date.now()) / 864e5);
+    if (left <= 45)
+      alerts.push([
+        left < 0 ? "bad" : "warn",
+        left < 0 ? "The MagicTouch licence has ended." : `The MagicTouch licence ends in ${plural(left, "day")}.`,
+        `Valid until ${fmtDay(LIC.validUntil)}. Ask MagicTouch to renew it.`,
+      ]);
+  }
+  $("tdAttention").innerHTML = alerts.length
+    ? alerts
+        .map(
+          ([tone, head, sub, go, label]) =>
+            `<div class="td-alert ${tone}"><b>${esc(head)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}${go ? `<button type="button" class="btn btn-line" data-go="${go}">${esc(label)}</button>` : ""}</div>`,
+        )
+        .join("")
+    : '<div class="td-alert ok"><b>Nothing needs you today.</b><span>Every wall has been used in the last 3 days and every login has signed in.</span></div>';
+
+  // most used this week
+  const top = [...sum(week, (r) => r.app).entries()].sort((a, b) => b[1].seconds - a[1].seconds).slice(0, 5);
+  $("tdTop").innerHTML = top.length
+    ? `<ol class="td-top">${top.map(([id, v]) => `<li><span>${esc(actTitle(id))}<small>${esc(levelLabel(levelOf(id)))}</small></span><b>${dur(v.seconds)}</b></li>`).join("")}</ol>`
+    : '<p class="empty">No activity used this week yet.</p>';
+}
+// "2026-12-09", -6 → "2026-12-03" (days as the server counts them)
+function dayKey(d, add) {
+  const t = dayDate(d);
+  t.setUTCDate(t.getUTCDate() + add);
+  return t.toISOString().slice(0, 10);
+}
 
 // ══ usage ══
 function drawPeriod() {
@@ -838,10 +1015,12 @@ async function start() {
   $("svSchool").textContent = LIC.demo ? "Demo licence" : LIC.school;
   $("addPass").value = genPassword();
   drawPeriod();
-  await loadUsage();
+  showTab("today");
   clearInterval(timer);
   timer = setInterval(() => {
-    if (!document.hidden && !$("tabUsage").classList.contains("hidden")) loadUsage();
+    if (document.hidden) return;
+    if (!$("tabToday").classList.contains("hidden")) loadToday();
+    if (!$("tabUsage").classList.contains("hidden")) loadUsage();
   }, REFRESH_MS);
 }
 (async () => {
