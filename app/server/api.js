@@ -168,6 +168,10 @@ export function createApi({
   sync = null, // the cloud sync of this school server (server/sync.js), when there is one
   ai = null, // the AI question writer (server/ai-writer.js), when this server has one
   about = null, // the classroom server only: { version, lan(), port, httpsPort } for GET /api/health
+  // a school MagicTouch hosts online (server/cloud.js): its first login is made only with the setup
+  // link the owner console gives, never from the open sign-in screen.
+  //   { pending() → is a setup code waiting, check(code) → right code?, used() → called once it is used }
+  activation = null,
 } = {}) {
   const lastSeen = new Map(); // wall id -> last time that wall polled (memory only, never written)
   const loginFails = createLimiter(LIMITS.loginFailsPerWindow, LIMITS.loginWindowMs, now);
@@ -272,7 +276,39 @@ export function createApi({
       });
     },
 
-    "GET /api/auth/config": async () => ok({ signup: await signupAllowed(), passwordMin: LIMITS.passwordMin }),
+    "GET /api/auth/config": async () =>
+      ok({
+        signup: await signupAllowed(),
+        passwordMin: LIMITS.passwordMin,
+        ...(activation ? { activate: (await store.countUsers()) === 0 && !!(await activation.pending()) } : {}),
+      }),
+
+    // A hosted school's setup link (/activate/?code=…): makes the school's first login, the school
+    // admin, once. The code is used up with it.
+    "POST /api/auth/activate": async ({ body, ip }) => {
+      if (!activation) return err(404, "Not found.");
+      if ((await store.countUsers()) > 0)
+        return err(409, "This school is already set up. Sign in with the school admin login.");
+      if (signups.blocked(ip)) return err(429, "Too many tries from this device. Try again in an hour.");
+      if (!(await activation.pending()) || !(await activation.check(String(body.code || "")))) {
+        signups.hit(ip);
+        return err(403, "This setup link is not valid any more. Ask MagicTouch for a new one.");
+      }
+      const username = String(body.username || "").trim(),
+        password = String(body.password || "");
+      if (!USERNAME_RE.test(username))
+        return err(400, "Use 3 to 32 letters, numbers, dots, dashes or underscores for the login name.");
+      if (password.length < LIMITS.passwordMin || password.length > LIMITS.passwordMax)
+        return err(400, `Use a password of at least ${LIMITS.passwordMin} characters.`);
+      const user = await store.createUser({
+        username,
+        role: "school",
+        label: "School office",
+        ...hashPassword(password),
+      });
+      await activation.used();
+      return ok(await newSession(user));
+    },
 
     "POST /api/auth/signup": async ({ body, ip }) => {
       if (!(await signupAllowed()))
