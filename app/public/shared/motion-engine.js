@@ -584,6 +584,19 @@ function langSwitch(host) {
   });
   t.el.classList.add("st-langs");
   t.el.setAttribute("aria-label", "Voice language");
+  // only the languages the school has turned on (School view → Languages); English alone: no switch
+  function showAllowed(list) {
+    // style.display, not [hidden]: the Studio toggle's own display would win over the attribute
+    [].forEach.call(t.el.children, function (b) {
+      b.style.display = list.indexOf(b.dataset.id) < 0 ? "none" : "";
+    });
+    t.el.style.display = list.length < 2 ? "none" : "";
+  }
+  showAllowed(MagicAudio.languages());
+  const offAllowed = MagicAudio.onLanguages(function (list) {
+    if (!t.el.isConnected) return offAllowed();
+    showAllowed(list);
+  });
   const off = MagicAudio.onVoiceLang(function (l) {
     if (!t.el.isConnected) return off();
     t.set(l);

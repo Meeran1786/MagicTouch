@@ -327,14 +327,64 @@ function uatNote(why, lang, text) {
 }
 
 // ── voice language: English | हिंदी | తెలుగు (one choice for the whole wall) ──
+// Which languages this school has turned on (School view → Languages, or the owner's licence).
+// English only until then: the switch stays hidden and every page speaks and shows English.
+// Kept in localStorage so the first paint is right before the server answers.
+const ALLOWED_KEY = "mtLanguages";
+function readAllowed() {
+  try {
+    const a = JSON.parse(localStorage.getItem(ALLOWED_KEY) || "null");
+    if (Array.isArray(a)) return ["en-IN", ...SECOND_LANGS.filter((l) => a.includes(l))];
+  } catch {
+    /* fall through */
+  }
+  return ["en-IN"];
+}
+let allowed = readAllowed();
+const allowedFns = new Set();
 function readLang() {
   try {
-    return langCode(localStorage.getItem(LANG_KEY) || "en-IN");
+    const l = langCode(localStorage.getItem(LANG_KEY) || "en-IN");
+    return allowed.includes(l) ? l : "en-IN";
   } catch {
     return "en-IN";
   }
 }
 let chosenLang = readLang();
+function setAllowed(list) {
+  const next = ["en-IN", ...SECOND_LANGS.filter((l) => (list || []).includes(l))];
+  try {
+    localStorage.setItem(ALLOWED_KEY, JSON.stringify(next));
+  } catch {
+    /* storage blocked */
+  }
+  if (next.join() === allowed.join()) return;
+  allowed = next;
+  allowedFns.forEach((fn) => {
+    try {
+      fn(allowed.slice());
+    } catch {
+      /* a listener's own problem */
+    }
+  });
+  if (!allowed.includes(chosenLang)) {
+    chosenLang = "en-IN";
+    emitLang();
+  }
+}
+// the school's own answer (on the MagicTouch cloud copy, the school's page lives under /s/<id>)
+(function loadAllowed() {
+  if (typeof fetch !== "function" || typeof location === "undefined") return;
+  const base = (location.pathname.match(/^\/s\/[^/]+/) || [""])[0];
+  fetch(base + "/api/branding", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (d && Array.isArray(d.languages)) setAllowed(d.languages);
+    })
+    .catch(() => {
+      /* offline: keep what we had */
+    });
+})();
 const langFns = new Set();
 function emitLang() {
   langFns.forEach((fn) => {
@@ -346,6 +396,7 @@ function emitLang() {
   });
 }
 window.addEventListener("storage", (e) => {
+  if (e.key === ALLOWED_KEY) return setAllowed(readAllowed());
   if (e.key !== LANG_KEY) return;
   const l = readLang();
   if (l === chosenLang) return;
@@ -354,7 +405,7 @@ window.addEventListener("storage", (e) => {
 });
 function setVoiceLang(l) {
   const v = langCode(l);
-  if (v === chosenLang) return;
+  if (v === chosenLang || !allowed.includes(v)) return;
   chosenLang = v;
   try {
     localStorage.setItem(LANG_KEY, v);
@@ -1149,6 +1200,14 @@ export const MagicAudio = {
   /** The teacher's chosen voice language ("en-IN" | "hi-IN" | "te-IN" | "ur-IN"). */
   voiceLang: () => chosenLang,
   setVoiceLang,
+  /** The languages this school has turned on, English first: ["en-IN"] until the admin adds one. */
+  languages: () => allowed.slice(),
+  /** After School view saves the school's languages: this browser shows them at once. */
+  setLanguages: setAllowed,
+  onLanguages(fn) {
+    allowedFns.add(fn);
+    return () => allowedFns.delete(fn);
+  },
   onVoiceLang(fn) {
     langFns.add(fn);
     return () => langFns.delete(fn);

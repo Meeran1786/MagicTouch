@@ -6,6 +6,7 @@ import { cardArt } from "/shared/studio/card-art.js";
 import { teachingRows, teachingTotals } from "/shared/teaching-report.js";
 import { MASTERY_LEVELS } from "/shared/curriculum-schema.js";
 import { showBranding } from "/shared/branding.js";
+import { MagicAudio } from "/shared/audio-engine.js";
 // the school's own logo and name on the sign-in page
 showBranding({
   logo: document.getElementById("brandLogo"),
@@ -658,6 +659,7 @@ async function loadTeams() {
     mascots = d.mascots;
     drawTeams();
     drawLook(d.simLook || "real");
+    drawLangs(d);
     brand = { ...(d.branding || {}) };
     drawBrand();
   } catch (e) {
@@ -809,6 +811,38 @@ $("simLook").addEventListener("click", async (e) => {
   } catch (err) {
     $("lookMsg").textContent = err.message;
     $("lookMsg").classList.add("err");
+  }
+});
+
+// languages: English always; Hindi, Telugu and Urdu only once the school turns them on
+// (a language the owner's licence gives is on and cannot be turned off here)
+function drawLangs(d) {
+  const mine = d.schoolLanguages || [];
+  const on = d.languages || ["en-IN"];
+  $("langsOn")
+    .querySelectorAll("input[data-lang]")
+    .forEach((i) => {
+      i.checked = on.includes(i.dataset.lang);
+      i.disabled = on.includes(i.dataset.lang) && !mine.includes(i.dataset.lang);
+      i.closest("label").title = i.disabled ? "Turned on in the school's licence" : "";
+    });
+}
+$("langsOn").addEventListener("change", async () => {
+  const languages = [...$("langsOn").querySelectorAll("input[data-lang]")]
+    .filter((i) => i.checked && !i.disabled)
+    .map((i) => i.dataset.lang);
+  try {
+    const d = await api("POST", "/api/school/settings", { languages });
+    drawLangs(d);
+    MagicAudio.setLanguages(d.languages);
+    $("langMsg").textContent =
+      d.languages.length > 1
+        ? "Saved. The language switch shows on every page from the next time it opens."
+        : "Saved. Every page is in English only.";
+    $("langMsg").classList.remove("err");
+  } catch (err) {
+    $("langMsg").textContent = err.message;
+    $("langMsg").classList.add("err");
   }
 });
 

@@ -652,3 +652,31 @@ table.t {
 .sv-brand-form .team-actions {
   margin-top: 4px;
 }
+
+/* Languages: one big tick box a line */
+.sv-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sv-lang {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--line, #e6dde4);
+  border-radius: 12px;
+  background: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sv-lang input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--plum);
+}
+.sv-lang small {
+  color: var(--muted, #6b6070);
+  font-weight: 400;
+}
