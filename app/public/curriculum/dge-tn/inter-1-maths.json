@@ -1,0 +1,1662 @@
+{
+  "board": "dge-tn",
+  "level": "inter-1",
+  "subject": "maths",
+  "subjectName": "Mathematics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. Chapter names follow the Tamil Nadu (Samacheer Kalvi) Higher Secondary First Year (Class 11) Mathematics textbook (Volumes 1 and 2) for 2026-27. Chapters that match the CBSE or Maharashtra Class 11 or 12 syllabus share those period plans; the rest are written for Tamil Nadu. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "sets-relations-and-functions",
+      "title": "Sets, Relations and Functions",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "relations-functions-graphs",
+          "title": "Cartesian products, relations and functions",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the Cartesian product of two sets.",
+              "Define a relation, its domain, codomain and range.",
+              "Identify a function and find its domain and range.",
+              "Sketch standard real functions and combine functions."
+            ],
+            "prerequisites": ["Sets.", "Plotting points on a graph."],
+            "keywords": [
+              {
+                "term": "Cartesian product",
+                "meaning": "A × B = all ordered pairs (a, b) with a in A and b in B."
+              },
+              {
+                "term": "Relation",
+                "meaning": "Any subset of A × B."
+              },
+              {
+                "term": "Function",
+                "meaning": "A relation where each element of the domain has exactly one image."
+              },
+              {
+                "term": "Range",
+                "meaning": "The set of all images of a function."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Students and roll numbers",
+                "steps": ["Ask: can one student have two roll numbers? Can two students share a birthday month?"],
+                "ask": ["Which of these is a function?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Function lab",
+                "steps": [
+                  "Open the relations and functions activity on the wall. Map inputs to outputs and test the vertical line rule on graphs.",
+                  "Groups sketch y = x, y = x², y = 1/x, the modulus function and the greatest integer function."
+                ],
+                "ask": ["Which graphs fail the vertical line test?"],
+                "activity": {
+                  "id": "p11-maths-functions"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Definitions",
+                "steps": [
+                  "A × B has n(A) × n(B) ordered pairs; (a, b) ≠ (b, a) in general.",
+                  "A relation from A to B is a subset of A × B; there are 2^(pq) relations if n(A) = p and n(B) = q.",
+                  "A function f: A → B gives each a exactly one f(a). Domain, codomain, range.",
+                  "Real functions: identity, constant, polynomial, rational, modulus, signum, greatest integer. Algebra: (f + g)(x), (fg)(x), (f/g)(x)."
+                ],
+                "ask": ["Why must the domain of 1/x leave out 0?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find the domain",
+                "steps": ["Find the domain and range of f(x) = √(9 − x²)."],
+                "ask": ["Draw it. What shape is it?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Is {(1, 2), (1, 3), (2, 4)} a function? Give a reason."
+                ]
+              }
+            ],
+            "recap": "The Cartesian product A × B collects ordered pairs, and any subset of it is a relation. A function is a relation where every input has exactly one output; it has a domain, codomain and range. Standard real functions such as polynomial, rational, modulus, signum and greatest integer functions have typical graphs, and functions can be added, multiplied and divided.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "If n(A) = 2 and n(B) = 3, then n(A × B) is",
+                  "options": ["5", "6", "8", "9"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "In a function, each input has",
+                  "options": ["no output", "exactly one output", "two outputs", "many outputs"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The domain of f(x) = 1/(x − 2) is",
+                  "options": ["all real numbers", "all reals except 2", "x > 2", "x < 2"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The range of f(x) = x² for real x is",
+                  "options": ["all real numbers", "x ≥ 0", "x > 0", "x ≤ 0"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The domain of √(9 − x²) is",
+                  "options": ["[0, 3]", "[−3, 3]", "(−3, 3)", "all reals"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Is (2, 3) the same as (3, 2)?",
+                  "answer": "No, ordered pairs depend on order."
+                },
+                {
+                  "q": "Write the greatest integer of 2.7 and −1.2.",
+                  "answer": "2 and −2."
+                },
+                {
+                  "q": "If n(A) = 2 and n(B) = 2, how many relations from A to B are there?",
+                  "answer": "2⁴ = 16."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "basic-algebra",
+      "title": "Basic Algebra",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Basic Algebra",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Work with real numbers, intervals and absolute value.",
+              "Solve linear inequalities and quadratic equations.",
+              "Use polynomial division and the remainder theorem.",
+              "Resolve rational functions into partial fractions."
+            ],
+            "prerequisites": ["Algebraic expressions and equations."],
+            "keywords": [
+              {
+                "term": "Absolute value",
+                "meaning": "The distance of a number from zero, written abs(x)."
+              },
+              {
+                "term": "Interval",
+                "meaning": "A set of real numbers between two end points."
+              },
+              {
+                "term": "Discriminant",
+                "meaning": "b squared minus 4ac for ax squared + bx + c = 0."
+              },
+              {
+                "term": "Partial fractions",
+                "meaning": "Splitting a rational expression into simpler fractions."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Number line walk",
+                "steps": ["Students stand on a floor number line at 3 and -3."],
+                "ask": ["How far is each from zero?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Algebra relay",
+                "steps": [
+                  "Groups solve an absolute value equation, a linear inequality, a quadratic and a partial fraction in turn.",
+                  "They show solution sets on a number line."
+                ],
+                "ask": ["Which answers are intervals?"],
+                "materials": ["Worksheets", "Number line strips"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Real numbers: rational and irrational; intervals open (a, b), closed [a, b] and half-open.",
+                  "Absolute value: abs(x) = x if x is 0 or more, -x if x < 0; abs(x - a) < r means a - r < x < a + r.",
+                  "Linear inequalities are solved like equations but the sign flips when multiplying by a negative number.",
+                  "Quadratic ax squared + bx + c = 0: roots by formula; discriminant decides real, equal or no real roots; sum of roots -b/a, product c/a.",
+                  "Polynomials: remainder and factor theorems; partial fractions for linear and repeated factors."
+                ],
+                "ask": ["Why does the inequality sign flip when we multiply by -1?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Model problem",
+                "steps": ["Pairs model a fencing problem as a quadratic and solve it."],
+                "ask": ["Do both roots make sense?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Solve abs(x - 3) < 2 and write the answer as an interval."
+                ]
+              }
+            ],
+            "recap": "Basic algebra covers real numbers, intervals, absolute value, inequalities, quadratic equations with the discriminant, polynomial theorems and partial fractions.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "abs(-7) equals",
+                  "options": ["-7", "7", "0", "49"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Sum of the roots of x squared - 5x + 6 = 0 is",
+                  "options": ["5", "-5", "6", "-6"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Solution of 2x - 3 > 5 is",
+                  "options": ["x > 4", "x < 4", "x > 1", "x < 1"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If the discriminant is negative, the roots are",
+                  "options": ["real and equal", "real and different", "not real", "zero"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "The remainder when x cubed - 2x + 1 is divided by x - 2 is",
+                  "options": ["5", "3", "1", "9"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write the interval for -2 <= x < 5.",
+                  "answer": "[-2, 5)."
+                },
+                {
+                  "q": "State the factor theorem.",
+                  "answer": "x - a is a factor of p(x) if and only if p(a) = 0."
+                },
+                {
+                  "q": "Find the product of roots of 2x squared + 3x - 4 = 0.",
+                  "answer": "-2."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "trigonometry",
+      "title": "Trigonometry",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "trigonometric-functions-and-identities",
+          "title": "Radians, trigonometric functions and identities",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Convert between degrees and radians.",
+              "Define trigonometric functions for any angle using the unit circle.",
+              "Know signs, domains, ranges and graphs of trigonometric functions.",
+              "Use sum, difference and multiple-angle formulas."
+            ],
+            "prerequisites": ["Trigonometric ratios from Class 10.", "Circles and arcs."],
+            "keywords": [
+              {
+                "term": "Radian",
+                "meaning": "The angle that an arc equal to the radius makes at the centre; π rad = 180°."
+              },
+              {
+                "term": "Unit circle",
+                "meaning": "A circle of radius 1 where cos x and sin x are the coordinates of a point."
+              },
+              {
+                "term": "Period",
+                "meaning": "The smallest positive value after which a function repeats; 2π for sin x."
+              },
+              {
+                "term": "Compound angle formula",
+                "meaning": "A formula for sin, cos or tan of (x ± y)."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Arc and string",
+                "steps": [
+                  "Wrap a string equal to a circle's radius around its edge and mark the angle. Repeat to see about 6.28 such arcs make a full turn."
+                ],
+                "ask": ["Why is a full turn 2π radians?"],
+                "materials": ["Circle drawn on chart, string"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Unit circle lab",
+                "steps": [
+                  "Open the trigonometric functions activity on the wall. Turn the point around the unit circle and watch sin and cos graphs draw.",
+                  "Groups fill the sign table for the four quadrants (All, Sin, Tan, Cos)."
+                ],
+                "ask": ["In which quadrant is only tan positive?"],
+                "activity": {
+                  "id": "p11-maths-trigonometry"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Functions and formulas",
+                "steps": [
+                  "l = rθ; π rad = 180°. sin x and cos x for any angle from the unit circle; periods 2π (sin, cos) and π (tan).",
+                  "Values at 0, π/6, π/4, π/3, π/2; sin(−x) = −sin x, cos(−x) = cos x.",
+                  "cos(x ± y) = cos x cos y ∓ sin x sin y; sin(x ± y) = sin x cos y ± cos x sin y; tan(x + y) = (tan x + tan y)/(1 − tan x tan y).",
+                  "sin 2x = 2 sin x cos x; cos 2x = cos²x − sin²x = 1 − 2 sin²x; sum-to-product formulas."
+                ],
+                "ask": ["Why are sin and cos periodic?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Exact value",
+                "steps": ["Find sin 75° and cos 15° using compound angle formulas."],
+                "ask": ["Are they equal? Why?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Convert 135° to radians and find its sine."
+                ]
+              }
+            ],
+            "recap": "Angles can be measured in radians, with π rad = 180°. The unit circle defines sine and cosine for every angle, giving their signs, periods and wave graphs. Compound angle and multiple-angle formulas let us find exact values and simplify expressions.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "π/3 radians equals",
+                  "options": ["30°", "60°", "90°", "120°"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The period of sin x is",
+                  "options": ["π", "2π", "π/2", "4π"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "sin x is negative and cos x positive in quadrant",
+                  "options": ["I", "II", "III", "IV"],
+                  "answer": 3
+                },
+                {
+                  "level": "medium",
+                  "q": "cos 2x equals",
+                  "options": ["2 sin x cos x", "1 − 2 sin²x", "2 cos x", "sin²x − cos²x"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "sin 75° equals",
+                  "options": ["(√6 + √2)/4", "(√6 − √2)/4", "(√3 + 1)/2", "√3/2"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "An arc of length 10 cm subtends 2 radians. Find the radius.",
+                  "answer": "r = l/θ = 5 cm."
+                },
+                {
+                  "q": "Write sin(x + y).",
+                  "answer": "sin x cos y + cos x sin y."
+                },
+                {
+                  "q": "What is the range of sin x?",
+                  "answer": "[−1, 1]."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "combinatorics-and-mathematical-induction",
+      "title": "Combinatorics and Mathematical Induction",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "counting-principles",
+          "title": "Counting, permutations and combinations",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use the fundamental principle of counting.",
+              "Find permutations with and without repeated objects using factorials.",
+              "Find combinations and know when order matters.",
+              "Solve word problems on arrangements and selections."
+            ],
+            "prerequisites": ["Multiplication.", "Sets."],
+            "keywords": [
+              {
+                "term": "Factorial",
+                "meaning": "n! = n × (n − 1) × … × 1, with 0! = 1."
+              },
+              {
+                "term": "Permutation",
+                "meaning": "An arrangement where order matters: ⁿPᵣ = n!/(n − r)!."
+              },
+              {
+                "term": "Combination",
+                "meaning": "A selection where order does not matter: ⁿCᵣ = n!/(r!(n − r)!)."
+              },
+              {
+                "term": "Fundamental principle",
+                "meaning": "If one task has m ways and the next n ways, both have m × n ways."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Outfits",
+                "steps": ["A student has 3 shirts and 2 trousers. How many outfits? List them."],
+                "ask": ["Is there a quicker way than listing?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Counting lab",
+                "steps": [
+                  "Open the permutations and combinations activity on the wall. Arrange letter tiles and compare arrangements with selections.",
+                  "Groups count arrangements of the letters of CAT, BOOK and the 3-member teams from 5 students."
+                ],
+                "ask": ["Why does BOOK give fewer than 24?"],
+                "activity": {
+                  "id": "p11-maths-permutations"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Formulas",
+                "steps": [
+                  "Multiplication principle for 'and'; addition for 'or'.",
+                  "ⁿPᵣ = n!/(n − r)!; arrangements of n objects with p alike, q alike: n!/(p! q!).",
+                  "ⁿCᵣ = n!/(r!(n − r)!); ⁿCᵣ = ⁿCₙ₋ᵣ; ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ.",
+                  "Order matters → permutation (rankings, passwords); order does not → combination (teams, committees)."
+                ],
+                "ask": ["Is a lock code a combination or a permutation?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Committee",
+                "steps": ["From 6 boys and 4 girls, choose a committee of 5 with exactly 2 girls."],
+                "ask": ["Why do we multiply?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find ⁵P₂ and ⁵C₂ and explain why they differ."
+                ]
+              }
+            ],
+            "recap": "The fundamental principle of counting multiplies the ways for steps done in turn. Permutations count arrangements where order matters, ⁿPᵣ = n!/(n − r)!, with division for repeated objects. Combinations count selections where order does not matter, ⁿCᵣ = n!/(r!(n − r)!). The key is to ask whether order matters.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "5! equals",
+                  "options": ["25", "60", "120", "720"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "0! equals",
+                  "options": ["0", "1", "undefined", "infinity"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The number of arrangements of the letters of BOOK is",
+                  "options": ["24", "12", "6", "4"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "¹⁰C₈ equals",
+                  "options": ["90", "45", "80", "180"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "From 6 boys and 4 girls, committees of 5 with exactly 2 girls number",
+                  "options": ["120", "60", "240", "252"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find ⁵P₂.",
+                  "answer": "5 × 4 = 20."
+                },
+                {
+                  "q": "Why is ⁿCᵣ = ⁿCₙ₋ᵣ?",
+                  "answer": "Choosing r objects to take is the same as choosing n − r objects to leave."
+                },
+                {
+                  "q": "How many 3-digit numbers can be made from 1 to 9 without repetition?",
+                  "answer": "9 × 8 × 7 = 504."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "binomial-theorem-sequences-and-series",
+      "title": "Binomial Theorem, Sequences and Series",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "binomial-expansion",
+          "title": "The binomial theorem and Pascal's triangle",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Build Pascal's triangle and link it to ⁿCᵣ.",
+              "State and use the binomial theorem for positive integer powers.",
+              "Find the general term and the middle term.",
+              "Use the theorem for approximations and divisibility."
+            ],
+            "prerequisites": ["Combinations.", "Expanding (a + b)² and (a + b)³."],
+            "keywords": [
+              {
+                "term": "Binomial",
+                "meaning": "An expression with two terms, such as a + b."
+              },
+              {
+                "term": "Pascal's triangle",
+                "meaning": "A triangle of numbers where each is the sum of the two above."
+              },
+              {
+                "term": "General term",
+                "meaning": "T_{r+1} = ⁿCᵣ aⁿ⁻ʳ bʳ."
+              },
+              {
+                "term": "Binomial coefficient",
+                "meaning": "The number ⁿCᵣ in an expansion."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Pattern hunt",
+                "steps": [
+                  "Expand (a + b)², (a + b)³ and (a + b)⁴ by multiplying on the board. Write only the coefficients."
+                ],
+                "ask": ["What pattern do the coefficients make?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Pascal lab",
+                "steps": [
+                  "Open the binomial theorem activity on the wall. Grow Pascal's triangle and match each row to an expansion.",
+                  "Groups write the 6th row and expand (x + 2)⁵."
+                ],
+                "ask": ["What is the sum of each row?"],
+                "activity": {
+                  "id": "p11-maths-binomial"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "The theorem",
+                "steps": [
+                  "(a + b)ⁿ = Σ ⁿCᵣ aⁿ⁻ʳ bʳ for r = 0 to n; n + 1 terms; powers of a fall while b's rise.",
+                  "General term T_{r+1} = ⁿCᵣ aⁿ⁻ʳ bʳ. Middle term: if n is even, the (n/2 + 1)th; if odd, two middle terms.",
+                  "Sum of coefficients = 2ⁿ (put a = b = 1).",
+                  "Uses: (1.01)⁵ ≈ 1.051; show 6ⁿ − 5n − 1 is divisible by 25."
+                ],
+                "ask": ["Why are there n + 1 terms?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find a term",
+                "steps": ["Find the term independent of x in (x + 1/x)⁶."],
+                "ask": ["Which r makes the power of x zero?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the general term of (a + b)ⁿ."
+                ]
+              }
+            ],
+            "recap": "Pascal's triangle gives the coefficients of (a + b)ⁿ, which are the combinations ⁿCᵣ. The binomial theorem writes the expansion as the sum of ⁿCᵣ aⁿ⁻ʳ bʳ, with n + 1 terms. The general term finds any particular term, including middle terms and terms free of x, and the theorem helps approximate powers.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The number of terms in (a + b)⁷ is",
+                  "options": ["7", "8", "6", "14"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The coefficients of (a + b)³ are",
+                  "options": ["1, 2, 1", "1, 3, 3, 1", "1, 4, 6, 4, 1", "1, 3, 1"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The sum of the coefficients in (1 + x)⁵ is",
+                  "options": ["10", "25", "32", "5"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "The middle term of (a + b)⁸ is the",
+                  "options": ["4th", "5th", "8th", "9th"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The term independent of x in (x + 1/x)⁶ is",
+                  "options": ["15", "20", "6", "1"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Expand (x + 1)⁴.",
+                  "answer": "x⁴ + 4x³ + 6x² + 4x + 1."
+                },
+                {
+                  "q": "Write the 3rd term of (2 + x)⁵.",
+                  "answer": "⁵C₂ 2³ x² = 80x²."
+                },
+                {
+                  "q": "How is Pascal's triangle formed?",
+                  "answer": "Each number is the sum of the two numbers just above it, with 1s on the edges."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-dimensional-analytical-geometry",
+      "title": "Two Dimensional Analytical Geometry",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "slope-and-equations-of-lines",
+          "title": "Slope and forms of the equation of a line",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the slope of a line from points or angle.",
+              "Know the conditions for parallel and perpendicular lines.",
+              "Write a line in point-slope, slope-intercept, two-point, intercept and general forms.",
+              "Find the distance of a point from a line and between parallel lines."
+            ],
+            "prerequisites": ["Coordinate geometry from Class 10.", "tan of an angle."],
+            "keywords": [
+              {
+                "term": "Slope",
+                "meaning": "m = tan θ = (y₂ − y₁)/(x₂ − x₁)."
+              },
+              {
+                "term": "Slope-intercept form",
+                "meaning": "y = mx + c."
+              },
+              {
+                "term": "Perpendicular lines",
+                "meaning": "Lines whose slopes multiply to −1."
+              },
+              {
+                "term": "Distance from a line",
+                "meaning": "From (x₁, y₁) to Ax + By + C = 0 it is the size of (Ax₁ + By₁ + C) divided by √(A² + B²)."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Steep roads",
+                "steps": ["Show two ramps of different steepness. Ask how to compare them using numbers."],
+                "ask": ["What does steepness depend on?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Line lab",
+                "steps": [
+                  "Open the straight lines activity on the wall. Change m and c and watch the line move; make parallel and perpendicular pairs.",
+                  "Groups find the equation of the line through (1, 2) and (3, 6)."
+                ],
+                "ask": ["What changes when only c changes?"],
+                "activity": {
+                  "id": "c11-maths-straight-lines"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Forms of a line",
+                "steps": [
+                  "m = tan θ; parallel lines have equal slopes; perpendicular slopes have product −1.",
+                  "Point-slope y − y₁ = m(x − x₁); two-point; slope-intercept y = mx + c; intercept x/a + y/b = 1; general Ax + By + C = 0 with slope −A/B.",
+                  "Angle between lines: tan θ = size of (m₂ − m₁)/(1 + m₁m₂).",
+                  "Distance of a point from a line; distance between parallel lines Ax + By + C₁ = 0 and Ax + By + C₂ = 0 is (C₁ − C₂) in size over √(A² + B²)."
+                ],
+                "ask": ["Why does a vertical line have no slope?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Distance",
+                "steps": ["Find the distance of (3, 4) from 3x + 4y − 5 = 0."],
+                "ask": ["What does this distance mean geometrically?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find the slope of the line through (2, 3) and (5, 9)."
+                ]
+              }
+            ],
+            "recap": "The slope of a line is tan θ, the rise over run between two points. Parallel lines share a slope and perpendicular slopes multiply to −1. A line can be written in point-slope, two-point, slope-intercept, intercept or general form, and simple formulas give the angle between lines and the distance of a point from a line.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The slope of the line y = 3x + 2 is",
+                  "options": ["2", "3", "1/3", "−3"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The slope through (2, 3) and (5, 9) is",
+                  "options": ["3", "2", "1/2", "6"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A line perpendicular to one of slope 2 has slope",
+                  "options": ["2", "−2", "1/2", "−1/2"],
+                  "answer": 3
+                },
+                {
+                  "level": "medium",
+                  "q": "The x-intercept of 2x + 3y = 6 is",
+                  "options": ["2", "3", "6", "−3"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The distance of (3, 4) from 3x + 4y − 5 = 0 is",
+                  "options": ["4", "5", "20", "25"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write the equation of a line with slope 2 through (1, 3).",
+                  "answer": "y − 3 = 2(x − 1), i.e. y = 2x + 1."
+                },
+                {
+                  "q": "When are two lines parallel?",
+                  "answer": "When their slopes are equal."
+                },
+                {
+                  "q": "Find the slope of 4x − 2y + 7 = 0.",
+                  "answer": "−A/B = −4/(−2) = 2."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrices-and-determinants",
+      "title": "Matrices and Determinants",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "determinants-and-linear-systems",
+          "title": "Determinants, adjoint, inverse and linear equations",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find determinants of 2 × 3 and 3 × 3 matrices.",
+              "Find area of a triangle using determinants.",
+              "Find minors, cofactors, adjoint and inverse.",
+              "Solve linear equations by the matrix method and check consistency."
+            ],
+            "prerequisites": ["Matrices.", "Linear equations."],
+            "keywords": [
+              {
+                "term": "Determinant",
+                "meaning": "A number from a square matrix; zero means no inverse."
+              },
+              {
+                "term": "Cofactor",
+                "meaning": "Aᵢⱼ = (−1)^(i+j) Mᵢⱼ."
+              },
+              {
+                "term": "Adjoint",
+                "meaning": "Transpose of the cofactor matrix."
+              },
+              {
+                "term": "Singular matrix",
+                "meaning": "A square matrix with determinant zero."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Three friends",
+                "steps": ["Three friends buy fruit; give three equations for apple, banana and mango prices."],
+                "ask": ["How can we solve three equations neatly?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Solve it",
+                "steps": [
+                  "Groups find the determinant and inverse of a 2 × 2 matrix and use it to solve 2x + 3y = 8, x − y = −1."
+                ],
+                "ask": ["What if the determinant were 0?"],
+                "materials": ["Worksheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Determinant of 2 × 2: ad − bc; 3 × 3 by expansion along any row or column.",
+                  "Area of triangle = ½ times the determinant of the coordinates (take its size); zero area means collinear.",
+                  "Minors, cofactors; adj A; A(adj A) = |A| I; A⁻¹ = adj A / |A| when |A| ≠ 0.",
+                  "AX = B: X = A⁻¹B if |A| ≠ 0 (unique solution). If |A| = 0: check (adj A)B; zero → infinitely many or none, non-zero → inconsistent."
+                ],
+                "ask": ["Why can't a singular matrix have an inverse?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Collinear?",
+                "steps": ["Use determinants to check if (1, 2), (3, 6) and (5, 10) are collinear."],
+                "ask": ["What area did you get?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for the inverse of a matrix using the adjoint."
+                ]
+              }
+            ],
+            "recap": "A determinant is a number from a square matrix; it gives areas and tells whether the matrix has an inverse. Using minors and cofactors we form the adjoint, and A⁻¹ = adj A / |A| when |A| ≠ 0. A system AX = B then has the unique solution X = A⁻¹B; when |A| = 0 it may have none or infinitely many.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The determinant of [[2, 3],[1, 4]] is",
+                  "options": ["5", "11", "8", "−5"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A matrix with determinant zero is",
+                  "options": ["identity", "singular", "symmetric", "invertible"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If det A = 3 for a 2 × 2 matrix, then det(2A) is",
+                  "options": ["6", "12", "3", "9"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A(adj A) equals",
+                  "options": ["A", "(det A) I", "I", "adj A"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The area of the triangle with vertices (0, 0), (4, 0), (0, 3) is",
+                  "options": ["12", "6", "7", "3.5"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "When does AX = B have a unique solution?",
+                  "answer": "When det A ≠ 0."
+                },
+                {
+                  "q": "Define a cofactor.",
+                  "answer": "Aᵢⱼ = (−1)^(i+j) times the minor Mᵢⱼ."
+                },
+                {
+                  "q": "What does zero area of a triangle show?",
+                  "answer": "The three points are collinear."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vector-algebra",
+      "title": "Vector Algebra",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "vectors-dot-cross",
+          "title": "Vectors: addition, dot product and cross product",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Represent vectors and their types and components.",
+              "Add vectors and use the section formula.",
+              "Find the scalar (dot) product and projection.",
+              "Find the vector (cross) product and area of triangles and parallelograms."
+            ],
+            "prerequisites": ["Coordinate geometry.", "Trigonometry."],
+            "keywords": [
+              {
+                "term": "Unit vector",
+                "meaning": "A vector of length 1, the vector divided by its length."
+              },
+              {
+                "term": "Position vector",
+                "meaning": "Vector from the origin to a point."
+              },
+              {
+                "term": "Dot product",
+                "meaning": "a·b = ab cos θ, a scalar, where a and b are the lengths."
+              },
+              {
+                "term": "Cross product",
+                "meaning": "a × b, a vector of size ab sin θ perpendicular to both a and b."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Pulling a cart",
+                "steps": ["Two students pull a cart with ropes at different angles. Ask how to find the total pull."],
+                "ask": ["Does direction matter?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Vector practice",
+                "steps": ["Groups find a + b, a·b and a × b for a = i + 2j + 3k and b = 2i − j + k."],
+                "ask": ["Are a and b perpendicular?"],
+                "materials": ["Worksheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Vectors: magnitude and direction; zero, unit, equal, collinear vectors; components xi + yj + zk; direction cosines.",
+                  "Triangle and parallelogram laws; section formula (ma + nb)/(m + n).",
+                  "Dot product: a·b = a₁b₁ + a₂b₂ + a₃b₃; perpendicular if zero; projection of a on b = a·b/|b|; work = F·d.",
+                  "Cross product by determinant; a × b = −b × a; area of parallelogram |a × b|, triangle ½|a × b|; torque."
+                ],
+                "ask": ["Why is the dot product a scalar but the cross product a vector?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Area",
+                "steps": ["Find the area of the triangle with vertices (1, 1, 1), (1, 2, 3), (2, 3, 1)."],
+                "ask": ["Which vectors did you cross?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the condition for two vectors to be perpendicular."
+                ]
+              }
+            ],
+            "recap": "Vectors have size and direction and are written in components along i, j and k. They add by the triangle law and divide segments by the section formula. The dot product gives angles, projections and work, and is zero for perpendicular vectors. The cross product gives a perpendicular vector whose size is the area of a parallelogram.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The magnitude of 3i + 4j is",
+                  "options": ["7", "5", "12", "25"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "i · i equals",
+                  "options": ["0", "1", "i", "−1"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Vectors a and b are perpendicular if",
+                  "options": ["a × b = 0", "a · b = 0", "a = b", "a + b = 0"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "i × j equals",
+                  "options": ["k", "−k", "0", "1"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "For a = i + 2j + 3k and b = 2i − j + k, a · b equals",
+                  "options": ["3", "5", "0", "7"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find a unit vector along 3i + 4j.",
+                  "answer": "(3i + 4j)/5."
+                },
+                {
+                  "q": "Write the area of a triangle with sides a and b as vectors.",
+                  "answer": "Half the magnitude of a × b."
+                },
+                {
+                  "q": "What is the projection of a on b?",
+                  "answer": "a · b divided by the length of b."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "limits-and-continuity",
+      "title": "Differential Calculus: Limits and Continuity",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "limits-and-first-derivatives",
+          "title": "Limits and derivatives",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Understand the idea of a limit from tables and graphs.",
+              "Use algebra of limits and standard limits like sin x / x.",
+              "Define the derivative from first principles.",
+              "Use rules for derivatives of polynomials, products, quotients and sin and cos."
+            ],
+            "prerequisites": ["Functions and graphs.", "Slope of a line."],
+            "keywords": [
+              {
+                "term": "Limit",
+                "meaning": "The value f(x) gets close to as x gets close to a."
+              },
+              {
+                "term": "Derivative",
+                "meaning": "f′(x) = lim (f(x + h) − f(x))/h as h → 0, the instant rate of change."
+              },
+              {
+                "term": "Tangent",
+                "meaning": "The line that touches a curve at a point, with slope f′(x)."
+              },
+              {
+                "term": "Quotient rule",
+                "meaning": "(u/v)′ = (u′v − uv′)/v²."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Speedometer",
+                "steps": [
+                  "Ask: a car covers 100 km in 2 hours. Does the speedometer always show 50? What does it show at one instant?"
+                ],
+                "ask": ["How can we find speed at an instant?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Limit lab",
+                "steps": [
+                  "Open the limits and derivatives activity on the wall. Zoom into a curve until it looks straight and watch the secant become a tangent.",
+                  "Groups make a table of (x² − 4)/(x − 2) for x = 1.9, 1.99, 2.01, 2.1."
+                ],
+                "ask": ["What value does it approach?"],
+                "activity": {
+                  "id": "p11-maths-limits"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Limits and rules",
+                "steps": [
+                  "Left and right limits must agree. Algebra of limits. lim (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹; lim sin x / x = 1 as x → 0.",
+                  "Derivative from first principles; geometric meaning: slope of the tangent.",
+                  "Rules: (xⁿ)′ = nxⁿ⁻¹; sum rule; product (uv)′ = u′v + uv′; quotient rule.",
+                  "(sin x)′ = cos x, (cos x)′ = −sin x."
+                ],
+                "ask": ["Why does the secant slope approach the tangent slope?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "First principles",
+                "steps": ["Find the derivative of x² from first principles, then of x³ + 2x using rules."],
+                "ask": ["Do both methods agree?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find lim (x² − 9)/(x − 3) as x → 3."
+                ]
+              }
+            ],
+            "recap": "A limit is the value a function approaches as x approaches a point, found from tables, graphs or algebra; sin x / x tends to 1. The derivative, the limit of (f(x + h) − f(x))/h, is the instantaneous rate of change and the slope of the tangent. Power, sum, product and quotient rules give derivatives quickly.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The derivative of x³ is",
+                  "options": ["x²", "3x²", "3x", "x⁴/4"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "lim (sin x)/x as x → 0 is",
+                  "options": ["0", "1", "∞", "does not exist"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "lim (x² − 9)/(x − 3) as x → 3 is",
+                  "options": ["0", "3", "6", "9"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "The derivative of sin x is",
+                  "options": ["−cos x", "cos x", "sin x", "−sin x"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The derivative of x²·sin x is",
+                  "options": ["2x cos x", "2x sin x + x² cos x", "x² cos x", "2x sin x − x² cos x"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Define the derivative of f at x.",
+                  "answer": "f′(x) = lim (f(x + h) − f(x))/h as h → 0."
+                },
+                {
+                  "q": "Find d/dx (5x⁴ − 3x + 2).",
+                  "answer": "20x³ − 3."
+                },
+                {
+                  "q": "What does the derivative mean geometrically?",
+                  "answer": "The slope of the tangent to the curve at that point."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "differentiability-and-methods-of-differentiation",
+      "title": "Differential Calculus: Differentiability and Methods of Differentiation",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "continuity-chain-rule",
+          "title": "Continuity, differentiability and the chain rule",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Test functions for continuity at a point.",
+              "Relate differentiability and continuity.",
+              "Differentiate composite, implicit, inverse trigonometric, exponential and logarithmic functions.",
+              "Use logarithmic and parametric differentiation and second derivatives; state Rolle's and Mean Value theorems."
+            ],
+            "prerequisites": ["Limits and derivatives.", "Functions."],
+            "keywords": [
+              {
+                "term": "Continuous function",
+                "meaning": "f is continuous at a if the limit equals f(a)."
+              },
+              {
+                "term": "Chain rule",
+                "meaning": "d/dx f(g(x)) = f′(g(x)) g′(x)."
+              },
+              {
+                "term": "Implicit differentiation",
+                "meaning": "Differentiating both sides of an equation that is not solved for y."
+              },
+              {
+                "term": "Mean Value Theorem",
+                "meaning": "Somewhere the tangent slope equals the average slope over an interval."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Draw without lifting",
+                "steps": [
+                  "Ask students to draw y = x², y = 1/x and the greatest integer function without lifting the pen."
+                ],
+                "ask": ["Where did you have to lift the pen?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Continuity lab",
+                "steps": [
+                  "Open the limits activity on the wall. Check left and right limits at jumps and corners.",
+                  "Groups decide if f(x) = |x| (modulus) is continuous and differentiable at 0."
+                ],
+                "ask": ["Why does the corner matter?"],
+                "activity": {
+                  "id": "p11-maths-limits"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Continuity: left limit = right limit = f(a). Sums, products and quotients of continuous functions are continuous.",
+                  "Differentiable ⇒ continuous, but not conversely (modulus at 0).",
+                  "Chain rule; implicit; d/dx sin⁻¹ x = 1/√(1 − x²), d/dx tan⁻¹ x = 1/(1 + x²); d/dx eˣ = eˣ, d/dx log x = 1/x.",
+                  "Logarithmic differentiation for xˣ; parametric dy/dx = (dy/dt)/(dx/dt); second derivative. Rolle's theorem and the Mean Value Theorem."
+                ],
+                "ask": ["Can a function be continuous but not differentiable?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Differentiate",
+                "steps": ["Differentiate y = sin(x²), x² + y² = 25 and y = xˣ."],
+                "ask": ["Which method did each need?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Give an example of a function continuous but not differentiable at a point."
+                ]
+              }
+            ],
+            "recap": "A function is continuous where its limit equals its value. Differentiable functions are continuous, but corners like the modulus function at 0 are continuous without a derivative. The chain rule, implicit, logarithmic and parametric differentiation handle complex functions, and Rolle's and the Mean Value theorems link average and instant rates.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The derivative of eˣ is",
+                  "options": ["x eˣ⁻¹", "eˣ", "log x", "1/x"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The derivative of log x is",
+                  "options": ["x", "1/x", "eˣ", "log x"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The modulus function at x = 0 is",
+                  "options": ["not continuous", "continuous but not differentiable", "differentiable", "undefined"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "d/dx sin(x²) is",
+                  "options": ["cos(x²)", "2x cos(x²)", "2 sin x", "x² cos x"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "For x² + y² = 25, dy/dx is",
+                  "options": ["x/y", "−x/y", "y/x", "−y/x"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the chain rule.",
+                  "answer": "If y = f(u) and u = g(x), then dy/dx = (dy/du)(du/dx)."
+                },
+                {
+                  "q": "Find dy/dx if x = t², y = 2t.",
+                  "answer": "dy/dx = 2/(2t) = 1/t."
+                },
+                {
+                  "q": "State Rolle's theorem.",
+                  "answer": "If f is continuous on [a, b], differentiable on (a, b) and f(a) = f(b), then f′(c) = 0 for some c in (a, b)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "integral-calculus",
+      "title": "Integral Calculus",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "indefinite-and-definite-integrals",
+          "title": "Integration: methods and definite integrals",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain integration as anti-differentiation.",
+              "Use standard integrals and integration by substitution.",
+              "Use partial fractions and integration by parts.",
+              "Evaluate definite integrals using the fundamental theorem and properties."
+            ],
+            "prerequisites": ["Derivatives.", "Algebra of fractions."],
+            "keywords": [
+              {
+                "term": "Antiderivative",
+                "meaning": "A function whose derivative is the given function."
+              },
+              {
+                "term": "Substitution",
+                "meaning": "Changing the variable to simplify an integral."
+              },
+              {
+                "term": "Integration by parts",
+                "meaning": "∫u v dx = u∫v dx − ∫(u′∫v dx) dx."
+              },
+              {
+                "term": "Definite integral",
+                "meaning": "∫ from a to b f(x) dx = F(b) − F(a)."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Reverse gear",
+                "steps": [
+                  "Ask: if the speed of a car at each moment is known, how can we find the distance travelled?"
+                ],
+                "ask": ["What is the opposite of differentiating?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Method sort",
+                "steps": ["Groups sort ten integrals into substitution, parts, partial fractions or standard form."],
+                "ask": ["What clue tells you which method?"],
+                "materials": ["Integral cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "∫xⁿ dx = xⁿ⁺¹/(n + 1) + C; standard integrals of sin, cos, sec², eˣ, 1/x.",
+                  "Substitution (∫2x cos(x²) dx); trig identities; special forms like ∫dx/(x² + a²).",
+                  "Partial fractions for rational functions; by parts (ILATE order), ∫x eˣ dx.",
+                  "Definite integral as limit of a sum; fundamental theorem; properties such as ∫₀^a f(x) dx = ∫₀^a f(a − x) dx and odd/even functions on [−a, a]."
+                ],
+                "ask": ["Why do we add a constant C?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Property trick",
+                "steps": ["Evaluate ∫ from 0 to π/2 of sin x/(sin x + cos x) dx using a property."],
+                "ask": ["Why does adding the two forms help?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: Find ∫(3x² + 2x) dx."]
+              }
+            ],
+            "recap": "Integration reverses differentiation. Standard forms, substitution, partial fractions and integration by parts handle most integrals. A definite integral is F(b) − F(a) by the fundamental theorem, and properties of definite integrals often give quick answers.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "∫ cos x dx equals",
+                  "options": ["−sin x + C", "sin x + C", "cos x + C", "tan x + C"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "∫ 1/x dx equals",
+                  "options": ["x² + C", "log x + C (x > 0)", "1/x² + C", "eˣ + C"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "∫ 2x cos(x²) dx equals",
+                  "options": ["sin(x²) + C", "cos(x²) + C", "2 sin x + C", "x² sin x + C"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "∫ from 0 to 1 of 2x dx is",
+                  "options": ["2", "1", "0.5", "0"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "∫ from 0 to π/2 of sin x/(sin x + cos x) dx equals",
+                  "options": ["π/2", "π/4", "1", "0"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find ∫ x eˣ dx.",
+                  "answer": "x eˣ − eˣ + C."
+                },
+                {
+                  "q": "What is ∫ from −a to a of an odd function?",
+                  "answer": "0."
+                },
+                {
+                  "q": "State the fundamental theorem of calculus.",
+                  "answer": "If F′ = f, then ∫ from a to b of f(x) dx = F(b) − F(a)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "introduction-to-probability-theory",
+      "title": "Introduction to Probability Theory",
+      "book": "Mathematics",
+      "topics": [
+        {
+          "id": "axiomatic-probability",
+          "title": "Events and axiomatic probability",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe random experiments, sample spaces and events.",
+              "Identify mutually exclusive, exhaustive and complementary events.",
+              "Use the axioms of probability.",
+              "Apply P(A ∪ B) = P(A) + P(B) − P(A ∩ B) and P(not A) = 1 − P(A)."
+            ],
+            "prerequisites": ["Classical probability from Class 10.", "Sets and Venn diagrams."],
+            "keywords": [
+              {
+                "term": "Sample space",
+                "meaning": "The set of all possible outcomes of an experiment."
+              },
+              {
+                "term": "Event",
+                "meaning": "A subset of the sample space."
+              },
+              {
+                "term": "Mutually exclusive events",
+                "meaning": "Events that cannot happen together: A ∩ B = ∅."
+              },
+              {
+                "term": "Exhaustive events",
+                "meaning": "Events whose union is the whole sample space."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Two coins",
+                "steps": ["Toss two coins 20 times as a class and tally HH, HT, TH, TT."],
+                "ask": ["Is 'one head and one tail' as likely as 'two heads'?"],
+                "materials": ["Coins"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Probability lab",
+                "steps": [
+                  "Open the probability activity on the wall. Roll dice many times and watch relative frequency settle.",
+                  "Groups write the sample space of two dice and count outcomes with sum 7."
+                ],
+                "ask": ["Which sum is most likely?"],
+                "activity": {
+                  "id": "p11-maths-probability"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Events and axioms",
+                "steps": [
+                  "Sample space S; events as subsets; simple, compound, sure and impossible events.",
+                  "Mutually exclusive, exhaustive and complementary (A′) events, using set language.",
+                  "Axioms: P(E) ≥ 0, P(S) = 1, and for mutually exclusive events P(A ∪ B) = P(A) + P(B).",
+                  "Results: P(A′) = 1 − P(A); P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."
+                ],
+                "ask": ["Why must the probabilities of all outcomes add to 1?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Cards",
+                "steps": ["One card is drawn from a pack of 52. Find P(king or heart)."],
+                "ask": ["Why subtract the king of hearts?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the sample space for tossing three coins."
+                ]
+              }
+            ],
+            "recap": "A random experiment has a sample space of outcomes, and events are subsets of it. Events may be mutually exclusive, exhaustive or complementary. Probability follows three axioms, which give P(not A) = 1 − P(A) and the addition rule P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The number of outcomes when two dice are thrown is",
+                  "options": ["12", "36", "6", "18"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The probability of a sure event is",
+                  "options": ["0", "1", "1/2", "−1"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The probability of a sum of 7 with two dice is",
+                  "options": ["1/12", "1/6", "7/36", "1/36"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If P(A) = 0.35, then P(not A) is",
+                  "options": ["0.35", "0.65", "0.5", "1.35"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "P(king or heart) from a pack of 52 is",
+                  "options": ["17/52", "4/13", "1/4", "1/52"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "When are two events mutually exclusive?",
+                  "answer": "When they cannot occur together, A ∩ B = ∅."
+                },
+                {
+                  "q": "Write the addition rule of probability.",
+                  "answer": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."
+                },
+                {
+                  "q": "Find P(at least one head) when two coins are tossed.",
+                  "answer": "1 − P(TT) = 1 − 1/4 = 3/4."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
