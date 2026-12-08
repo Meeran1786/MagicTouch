@@ -185,6 +185,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
         off: !!s.off,
         languages: s.languages || [],
         plan: s.plan || "",
+        ai: !!s.ai,
         validUntil: s.validUntil || "",
         note: s.note || "",
         hosting: hostingOf(id),
@@ -274,6 +275,11 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
         if (!Array.isArray(body.languages)) return err(400, "Unknown languages.");
         s.languages = LANGS.filter((l) => body.languages.includes(l));
       }
+      // the AI question writer add-on (server/ai-writer.js): works where the cloud has an Anthropic key
+      if (body.ai !== undefined) {
+        if (body.ai) s.ai = true;
+        else delete s.ai;
+      }
       for (const k of ["plan", "note"])
         if (body[k] !== undefined) s[k] = String(body[k] || "").slice(0, k === "note" ? 300 : 40);
       if (body.validUntil !== undefined) {
@@ -361,6 +367,8 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       if (!s || s.off || hostingOf(id) !== "online") return null;
       return {
         store: hostedStore(id),
+        // where this school's AI writer counts its drafts
+        aiUsageFile: path.join(dir, "hosted", id, "ai-usage.json"),
         // the licence comes from the owner console: name, valid until, languages turned on
         licence: () => {
           const x = reg.schools[id] || {};
@@ -370,6 +378,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
             ...(x.validUntil ? { validUntil: x.validUntil } : {}),
             languages: x.languages || [],
             ...(x.plan ? { plan: x.plan } : {}),
+            ...(x.ai ? { addons: ["ai-writer"] } : {}),
           };
         },
         activation: {

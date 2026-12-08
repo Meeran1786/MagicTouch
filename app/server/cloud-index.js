@@ -18,12 +18,15 @@
 // magictouch.maqsusi.education: each school with a short name is then served at
 // https://<short>.magictouch.maqsusi.education/tutor/ and /parent/ too; needs wildcard DNS and a
 // wildcard certificate, or Caddy's on-demand certificates asking GET /tls-check?domain=…). Put it behind https (a reverse proxy with a certificate) before schools use it.
+// ANTHROPIC_API_KEY (in app/.env or the environment) lets an online school whose owner-console entry
+// has "AI question writer" ticked use MagicTeacher's Write with AI (server/ai-writer.js).
 // MT_CLOUD_HOSTED=demo also lets demo.<domain> (served by the online demo school) get a certificate.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createCloud } from "./cloud.js";
+import { createAiWriter, readEnvFiles } from "./ai-writer.js";
 import { MIME, SECURITY_HEADERS, createServer } from "./index.js";
 import { USAGE, dayKey } from "./api.js";
 import { ONLINE, RESERVED_SLUGS, slugOfHost } from "../public/shared/online.js";
@@ -59,6 +62,8 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
         licence: h.licence,
         activation: h.activation,
         behindProxy: true,
+        // the AI writer is there for every hosted school; the owner console's tick (the licence) turns it on
+        ai: createAiWriter({ usageFile: h.aiUsageFile }),
       });
       hostedServers.set(id, { handle: srv.listeners("request")[0], store: h.store });
     }
@@ -192,6 +197,7 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
 }
 
 async function main() {
+  readEnvFiles([path.join(HERE, "..", ".env"), path.join(HERE, "..", "..", ".env")]);
   const dir = path.resolve(process.env.MT_CLOUD_DIR || path.join(HERE, "..", "cloud-data"));
   const cloud = createCloud({ dir, domain: process.env.MT_CLOUD_DOMAIN || "" });
   const [cmd, arg, arg2] = process.argv.slice(2);

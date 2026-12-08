@@ -184,3 +184,30 @@ test("refusals, unreadable answers and failures come back as plain messages", as
   assert.equal(out.status, 502);
   assert.match(out.body.error, /could not answer/);
 });
+
+test("an online school on the cloud gets the AI writer when the owner ticks it", async () => {
+  const { createCloud } = await import("../server/cloud.js");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mt-ai-cloud-"));
+  const cloud = createCloud({ dir, domain: "magictouch.maqsusi.education", log: {} });
+  const call = (method, p, body, token) =>
+    cloud.handle({
+      method,
+      path: p,
+      body: body || {},
+      headers: token ? { authorization: "Bearer " + token } : {},
+      ip: "7.7.7.7",
+    });
+  cloud.setOwner("meeran", "a-long-owner-pass");
+  const T = (await call("POST", "/api/owner/login", { username: "meeran", password: "a-long-owner-pass" })).body.token;
+  const { id } = (await call("POST", "/api/owner/schools", { name: "Maqsusi Kids", slug: "mk", hosting: "online" }, T))
+    .body;
+  assert.ok(id);
+  assert.equal(licenceHasAi(cloud.hosted(id).licence()), false, "off until the owner ticks it");
+  const r = await call("POST", "/api/owner/school", { id, ai: true }, T);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.school.ai, true);
+  assert.equal(licenceHasAi(cloud.hosted(id).licence()), true);
+  assert.match(cloud.hosted(id).aiUsageFile, /hosted.+ai-usage\.json$/);
+  await call("POST", "/api/owner/school", { id, ai: false }, T);
+  assert.equal(licenceHasAi(cloud.hosted(id).licence()), false);
+});

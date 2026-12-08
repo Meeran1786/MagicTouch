@@ -98,6 +98,7 @@ function schoolHtml(s) {
       <label>School name <input data-f="name" value="${esc(s.name)}" maxlength="80" /></label>
       <label>Short name <span class="ow-hint">${domain ? `gives the address short.${esc(domain)}` : "needs a domain on the cloud"}</span><input data-f="slug" value="${esc(s.slug || "")}" maxlength="30" /></label>
       <label>Plan <select data-f="plan">${["", "Lite", "Standard", "Trial"].map((p) => `<option${p === s.plan ? " selected" : ""} value="${p}">${p || "Not set"}</option>`).join("")}</select></label>
+      <label class="ow-lang" title="MagicTeacher's Write with AI: teachers draft questions with Claude. Works only when the cloud has an Anthropic key."><input type="checkbox" data-ai${s.ai ? " checked" : ""} /> AI question writer (add-on)</label>
       <label>Valid until <input data-f="validUntil" type="date" value="${esc(s.validUntil)}" /></label>
       <label>Runs <select data-f="hosting">${[
         ["online", "Online, hosted by MagicTouch"],
@@ -330,6 +331,7 @@ $("owList").addEventListener("click", async (e) => {
     } else {
       for (const el of box.querySelectorAll("[data-f]")) body[el.dataset.f] = el.value;
       body.languages = [...box.querySelectorAll("[data-lang]:checked")].map((i) => i.dataset.lang);
+      body.ai = !!box.querySelector("[data-ai]:checked");
     }
     const r = await api("/api/owner/school", body);
     schools = schools.map((x) => (x.id === id ? r.school : x));
