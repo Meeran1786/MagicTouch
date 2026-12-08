@@ -96,6 +96,7 @@ test("on-demand certificates: only the main address and known schools", async ()
   assert.equal(await code("ms.magictouch.maqsusi.education"), 200);
   assert.equal(await code("xx.magictouch.maqsusi.education"), 404);
   assert.equal(await code("evil.example.com"), 404);
+  assert.equal(await code("demo.magictouch.maqsusi.education"), 404, "not hosted unless named");
   // a school's own address serves its pages and API (fetch cannot set Host, so plain http)
   const http = await import("node:http");
   const status = await new Promise((resolve) =>

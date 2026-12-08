@@ -13,13 +13,14 @@
 // magictouch.maqsusi.education: each school with a short name is then served at
 // https://<short>.magictouch.maqsusi.education/tutor/ and /parent/ too; needs wildcard DNS and a
 // wildcard certificate, or Caddy's on-demand certificates asking GET /tls-check?domain=…). Put it behind https (a reverse proxy with a certificate) before schools use it.
+// MT_CLOUD_HOSTED=demo also lets demo.<domain> (served by the online demo school) get a certificate.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createCloud } from "./cloud.js";
 import { MIME, SECURITY_HEADERS } from "./index.js";
-import { ONLINE } from "../public/shared/online.js";
+import { ONLINE, RESERVED_SLUGS } from "../public/shared/online.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.resolve(HERE, "..", "public");
@@ -28,6 +29,12 @@ const PUBLIC = path.resolve(HERE, "..", "public");
 const SERVED = /^\/(tutor|parent|owner|shared|curriculum|question-bank|vendor|assets\/sfx|assets\/voice)\//;
 
 export function createCloudServer({ cloud, publicDir = PUBLIC }) {
+  // MagicTouch's own addresses served by other programs on this machine (MT_CLOUD_HOSTED=demo:
+  // demo.<domain> is the online demo school); only reserved short names, so no school can take one
+  const hosted = String(process.env.MT_CLOUD_HOSTED || "")
+    .split(",")
+    .map((h) => h.trim().toLowerCase())
+    .filter((h) => RESERVED_SLUGS.includes(h));
   const send = (res, status, headers, body) => {
     res.writeHead(status, { ...SECURITY_HEADERS, ...headers });
     res.end(body);
@@ -83,7 +90,10 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
     if (url.pathname === "/tls-check") {
       const local = /^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/.test(req.socket.remoteAddress || "");
       const d = String(url.searchParams.get("domain") || "").toLowerCase();
-      const okHost = local && cloud.domain && (d === cloud.domain || !!cloud.schoolOfHost(d));
+      const okHost =
+        local &&
+        cloud.domain &&
+        (d === cloud.domain || !!cloud.schoolOfHost(d) || hosted.some((h) => d === `${h}.${cloud.domain}`));
       return send(res, okHost ? 200 : 404, { "Content-Type": "text/plain" }, okHost ? "ok" : "no");
     }
     // ms.magictouch.maqsusi.education/… is the same as /s/<that school's id>/…

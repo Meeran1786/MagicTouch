@@ -135,3 +135,20 @@ test("owner console: the main address opens it, a school's own address never doe
   assert.deepEqual(await get("/", "ms.magictouch.maqsusi.education"), [302, "/tutor/"]);
   srv.close();
 });
+
+test("certificates for MagicTouch's own hosted addresses (MT_CLOUD_HOSTED)", async () => {
+  const { createCloudServer } = await import("../server/cloud-index.js");
+  const cloud = createCloud({
+    dir: fs.mkdtempSync(path.join(os.tmpdir(), "mt-hosted-")),
+    domain: "magictouch.maqsusi.education",
+    log: {},
+  });
+  process.env.MT_CLOUD_HOSTED = "demo, ms";
+  const srv = createCloudServer({ cloud }).listen(0, "127.0.0.1");
+  delete process.env.MT_CLOUD_HOSTED;
+  await new Promise((r) => srv.once("listening", r));
+  const code = async (d) => (await fetch(`http://127.0.0.1:${srv.address().port}/tls-check?domain=${d}`)).status;
+  assert.equal(await code("demo.magictouch.maqsusi.education"), 200);
+  assert.equal(await code("ms.magictouch.maqsusi.education"), 404, "only reserved names can be hosted");
+  srv.close();
+});
