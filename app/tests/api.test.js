@@ -620,3 +620,21 @@ test("own questions: a login adds, edits and deletes its own questions per pack 
   assert.equal((await call("POST", "/api/my-questions/delete", { pack, id }, a)).status, 200);
   assert.deepEqual((await call("GET", "/api/my-questions?pack=" + pack, null, a)).body.chapters, {});
 });
+
+test("a licence with a wall count stops new wall logins past it (school logins are not counted)", async () => {
+  const s = setup({ licence: { school: "Hill School", levels: "all", walls: 2 } });
+  const admin = (await s.call("POST", "/api/auth/signup", { username: "office", password: "principal1" })).body;
+  const add = (username, role) =>
+    s.call(
+      "POST",
+      "/api/school/accounts",
+      { username, password: "classroom1", ...(role ? { role } : {}) },
+      admin.token,
+    );
+  assert.equal((await add("room-1")).status, 200);
+  assert.equal((await add("room-2")).status, 200);
+  const third = await add("room-3");
+  assert.equal(third.status, 403);
+  assert.match(third.body.error, /covers 2 classroom walls/);
+  assert.equal((await add("deputy", "school")).status, 200, "a second office login is not a wall");
+});

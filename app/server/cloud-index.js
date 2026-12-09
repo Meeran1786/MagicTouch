@@ -80,6 +80,16 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
     60 * 60 * 1000,
   );
   tidy.unref();
+  // payment reminders: checked every hour, sent once a day from 9 am (see cloud.runReminders)
+  const remind = setInterval(
+    () =>
+      cloud
+        .runReminders()
+        .then((r) => r.sent + r.failed && console.log(`[reminders] sent ${r.sent}, failed ${r.failed}`))
+        .catch((e) => console.error("[reminders]", e.message)),
+    60 * 60 * 1000,
+  );
+  remind.unref();
   function fileFor(urlPath) {
     let p;
     try {

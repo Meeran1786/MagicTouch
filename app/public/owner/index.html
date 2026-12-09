@@ -21,126 +21,702 @@
     <main id="owSignin" class="ow-signin" hidden>
       <form id="owLogin" class="ow-card ow-login" autocomplete="on">
         <h1>Owner console</h1>
-        <p class="ow-lead">Every school on MagicTouch, in one place. For Maqsusi EduTech only.</p>
-        <label>Owner name <input id="owUser" name="username" autocomplete="username" required /></label>
+        <p class="ow-lead">Schools, prices and the team, in one place. For the Maqsusi EduTech team only.</p>
+        <label>Login name <input id="owUser" name="username" autocomplete="username" required /></label>
         <label
           >Password <input id="owPass" name="password" type="password" autocomplete="current-password" required
         /></label>
         <button class="ow-btn ow-primary" type="submit">Sign in</button>
         <p id="owLoginMsg" class="ow-msg" role="alert"></p>
       </form>
-    </main>
-
-    <!-- the console -->
-    <main id="owMain" class="ow-main" hidden>
-      <section class="ow-head">
-        <div>
-          <h1>All schools</h1>
-          <p class="ow-lead" id="owDomain"></p>
-        </div>
-        <button class="ow-btn ow-primary" id="owAddOpen" type="button">Add a school</button>
-      </section>
-
-      <section class="ow-kpis" aria-label="Summary">
-        <div class="ow-kpi"><b id="kSchools">0</b><span>Schools</span></div>
-        <div class="ow-kpi"><b id="kActive">0</b><span>Used in the last 7 days</span></div>
-        <div class="ow-kpi"><b id="kStudents">0</b><span>Students</span></div>
-        <div class="ow-kpi"><b id="kMinutes">0</b><span>Minutes on phones, 7 days</span></div>
-        <div class="ow-kpi ow-kpi-warn"><b id="kQuiet">0</b><span>Not synced in 3 days</span></div>
-      </section>
-
-      <section id="owAdd" class="ow-card ow-add" hidden>
-        <h2>Add a school</h2>
-        <form id="owAddForm" class="ow-row">
-          <label class="ow-grow">School name <input id="owAddName" required maxlength="80" /></label>
-          <label
-            >Short name (its web address)
-            <input id="owAddSlug" maxlength="30" pattern="[a-z0-9-]*" placeholder="e.g. ms"
-          /></label>
-          <label
-            >Runs
-            <select id="owAddHosting">
-              <option value="online" selected>Online, hosted by MagicTouch</option>
-              <option value="school">On the school's own computer (offline)</option>
-            </select></label
-          >
-          <button class="ow-btn ow-primary" type="submit">Add</button>
-          <button class="ow-btn" type="button" id="owAddCancel">Cancel</button>
-        </form>
-        <p id="owAddMsg" class="ow-msg" role="alert"></p>
-      </section>
-
-      <section id="owLink" class="ow-card ow-key" hidden>
-        <h2>Send this to the school</h2>
-        <p>
-          The school's address is its home on MagicTouch for every role. The setup link works <b>once</b>: the school
-          admin opens it, makes the admin login and is taken to the School view. Make a new link from the school's row
-          if it is lost.
-        </p>
-        <dl>
-          <dt>School address</dt>
-          <dd><code id="owLinkHome"></code></dd>
-          <dt>Setup link</dt>
-          <dd><code id="owLinkVal"></code></dd>
-        </dl>
-        <div class="ow-row">
-          <button class="ow-btn" type="button" id="owLinkCopy">Copy the message</button>
-          <button class="ow-btn ow-primary" type="button" id="owLinkDone">Done, I sent it</button>
-        </div>
-      </section>
-
-      <section id="owKey" class="ow-card ow-key" hidden>
-        <h2>School key: shown only now</h2>
-        <p>
-          Type both into the school's <b>School view → Online</b>. Keep the key safe; only its fingerprint is stored.
-        </p>
-        <dl>
-          <dt>School id</dt>
-          <dd><code id="owKeyId"></code></dd>
-          <dt>School key</dt>
-          <dd><code id="owKeyVal"></code></dd>
-        </dl>
-        <div class="ow-row">
-          <button class="ow-btn" type="button" id="owKeyCopy">Copy both</button>
-          <button class="ow-btn ow-primary" type="button" id="owKeyDone">Done, I saved it</button>
-        </div>
-      </section>
-
-      <section id="owPw" class="ow-card" hidden>
-        <h2>Change your password</h2>
-        <form id="owPwForm" class="ow-row">
-          <label class="ow-grow"
-            >Present password <input id="owPwOld" type="password" autocomplete="current-password" required
-          /></label>
-          <label class="ow-grow"
-            >New password (10 or more characters)
-            <input id="owPwNew" type="password" autocomplete="new-password" minlength="10" required
-          /></label>
-          <label class="ow-grow"
-            >New password again <input id="owPwNew2" type="password" autocomplete="new-password" required
-          /></label>
-          <button class="ow-btn ow-primary" type="submit">Save</button>
-          <button class="ow-btn" type="button" id="owPwCancel">Cancel</button>
-        </form>
-        <p id="owPwMsg" class="ow-msg" role="status"></p>
-      </section>
-
-      <section class="ow-tools">
-        <label class="ow-grow"
-          ><span class="ow-sr">Find a school</span
-          ><input id="owFind" type="search" placeholder="Find a school by name or short name"
+      <!-- a team member's one-time link: make the password -->
+      <form id="owInvite" class="ow-card ow-login" hidden>
+        <h1>Welcome to MagicTouch</h1>
+        <p class="ow-lead" id="owInviteWho"></p>
+        <label>Login name <input id="owInviteUser" autocomplete="username" readonly /></label>
+        <label
+          >Make a password (10 or more characters)
+          <input id="owInvitePass" type="password" autocomplete="new-password" minlength="10" required
         /></label>
-        <div class="ow-filter" role="group" aria-label="Show">
-          <button type="button" data-f="all" aria-pressed="true">All</button>
-          <button type="button" data-f="active" aria-pressed="false">Active</button>
-          <button type="button" data-f="quiet" aria-pressed="false">Quiet</button>
-          <button type="button" data-f="off" aria-pressed="false">Turned off</button>
-        </div>
-      </section>
-
-      <section id="owList" class="ow-list" aria-live="polite"></section>
-      <p id="owEmpty" class="ow-empty" hidden>No schools match.</p>
+        <label
+          >The password again <input id="owInvitePass2" type="password" autocomplete="new-password" required
+        /></label>
+        <button class="ow-btn ow-primary" type="submit">Save and sign in</button>
+        <p id="owInviteMsg" class="ow-msg" role="alert"></p>
+      </form>
     </main>
+
+    <!-- the console: a side menu with only what the person's role may open -->
+    <div id="owMain" class="ow-shell" hidden>
+      <nav class="ow-side" aria-label="Owner console">
+        <div class="ow-nav" id="owNav">
+          <a href="#dashboard" data-page="dashboard" data-area="dashboard"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z" /></svg
+            >Dashboard</a
+          >
+          <a href="#pipeline" data-page="pipeline" data-area="leads"
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z" /></svg>Sales pipeline</a
+          >
+          <a href="#leads" data-page="leads" data-area="leads"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" />
+              <circle cx="17.5" cy="17.5" r="3.5" fill="#fff" />
+              <path d="M17.5 16v1.6l1 .8" /></svg
+            >Leads &amp; follow-ups</a
+          >
+          <a href="#products" data-page="products" data-area="products"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10" /></svg
+            >Products &amp; prices</a
+          >
+          <a href="#schools" data-page="schools" data-area="schools"
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-5h4v5" /></svg
+            >Schools &amp; licences</a
+          >
+          <a href="#billing" data-page="billing" data-area="invoices"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3" /></svg
+            >Billing &amp; invoices</a
+          >
+          <a href="#reports" data-page="reports" data-area="money"
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>Reports
+            &amp; GST</a
+          >
+          <a href="#team" data-page="team" data-area="team"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.5" />
+              <path d="M2.5 20c.8-3.8 3.4-6 6.5-6s5.7 2.2 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2 .8 3.2 3 3.5 6" /></svg
+            >Team &amp; roles</a
+          >
+          <a href="#settings" data-page="settings" data-area="invoices"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"
+              /></svg
+            >Settings</a
+          >
+        </div>
+        <div class="ow-me">
+          <span class="ow-me-name"><i class="ow-dot" aria-hidden="true"></i><b id="owMeName"></b></span>
+          <span id="owMeRole"></span>
+          <span id="owMeLast" class="ow-me-last"></span>
+        </div>
+      </nav>
+      <main class="ow-main">
+        <section id="owPw" class="ow-card" hidden>
+          <h2>Change your password</h2>
+          <form id="owPwForm" class="ow-row">
+            <label class="ow-grow"
+              >Present password <input id="owPwOld" type="password" autocomplete="current-password" required
+            /></label>
+            <label class="ow-grow"
+              >New password (10 or more characters)
+              <input id="owPwNew" type="password" autocomplete="new-password" minlength="10" required
+            /></label>
+            <label class="ow-grow"
+              >New password again <input id="owPwNew2" type="password" autocomplete="new-password" required
+            /></label>
+            <button class="ow-btn ow-primary" type="submit">Save</button>
+            <button class="ow-btn" type="button" id="owPwCancel">Cancel</button>
+          </form>
+          <p id="owPwMsg" class="ow-msg" role="status"></p>
+        </section>
+        <section class="ow-page" data-page="schools">
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow" id="owWallsLine"></p>
+              <h1>Schools &amp; licences</h1>
+              <p class="ow-lead">Who has which plan, how many walls, what is switched on, and when it renews.</p>
+              <p class="ow-lead ow-small-lead" id="owDomain"></p>
+            </div>
+            <button class="ow-btn ow-primary" id="owAddOpen" type="button" data-need="schools">Add a school</button>
+          </section>
+
+          <section class="ow-kpis ow-plans" aria-label="Plans" id="owPlans"></section>
+
+          <section id="owAdd" class="ow-card ow-add" hidden>
+            <h2>Add a school</h2>
+            <form id="owAddForm" class="ow-row">
+              <label class="ow-grow">School name <input id="owAddName" required maxlength="80" /></label>
+              <label
+                >Short name (its web address)
+                <input id="owAddSlug" maxlength="30" pattern="[a-z0-9-]*" placeholder="e.g. ms"
+              /></label>
+              <label
+                >Runs
+                <select id="owAddHosting">
+                  <option value="online" selected>Online, hosted by MagicTouch</option>
+                  <option value="school">On the school's own computer (offline)</option>
+                </select></label
+              >
+              <button class="ow-btn ow-primary" type="submit">Add</button>
+              <button class="ow-btn" type="button" id="owAddCancel">Cancel</button>
+            </form>
+            <p id="owAddMsg" class="ow-msg" role="alert"></p>
+          </section>
+
+          <section id="owLink" class="ow-card ow-key" hidden>
+            <h2>Send this to the school</h2>
+            <p>
+              The school's address is its home on MagicTouch for every role. The setup link works <b>once</b>: the
+              school admin opens it, makes the admin login and is taken to the School view. Make a new link from the
+              school's row if it is lost.
+            </p>
+            <dl>
+              <dt>School address</dt>
+              <dd><code id="owLinkHome"></code></dd>
+              <dt>Setup link</dt>
+              <dd><code id="owLinkVal"></code></dd>
+            </dl>
+            <div class="ow-row">
+              <button class="ow-btn" type="button" id="owLinkCopy">Copy the message</button>
+              <button class="ow-btn ow-primary" type="button" id="owLinkDone">Done, I sent it</button>
+            </div>
+          </section>
+
+          <section id="owKey" class="ow-card ow-key" hidden>
+            <h2>School key: shown only now</h2>
+            <p>
+              Type both into the school's <b>School view → Online</b>. Keep the key safe; only its fingerprint is
+              stored.
+            </p>
+            <dl>
+              <dt>School id</dt>
+              <dd><code id="owKeyId"></code></dd>
+              <dt>School key</dt>
+              <dd><code id="owKeyVal"></code></dd>
+            </dl>
+            <div class="ow-row">
+              <button class="ow-btn" type="button" id="owKeyCopy">Copy both</button>
+              <button class="ow-btn ow-primary" type="button" id="owKeyDone">Done, I saved it</button>
+            </div>
+          </section>
+
+          <section class="ow-tools">
+            <label class="ow-grow"
+              ><span class="ow-sr">Find a school</span
+              ><input id="owFind" type="search" placeholder="Find a school by name or short name"
+            /></label>
+            <div class="ow-filter" role="group" aria-label="Show" id="owFilters"></div>
+          </section>
+
+          <div class="ow-split">
+            <section class="ow-card ow-table-card">
+              <table class="ow-table" id="owTable">
+                <thead>
+                  <tr>
+                    <th>School</th>
+                    <th>Plan</th>
+                    <th class="num">Walls used</th>
+                    <th>Switched on</th>
+                    <th>Term</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="owEmpty" class="ow-empty" hidden>No schools match.</p>
+            </section>
+            <aside class="ow-card ow-edit" id="scEdit" aria-labelledby="scTitle">
+              <button class="ow-btn ow-small ow-edit-close" type="button" id="scClose">Close</button>
+              <p class="ow-eyebrow">Selected school</p>
+              <h2 id="scTitle">Pick a school</h2>
+              <p class="ow-lead" id="scHint">Pick a row to see its licence.</p>
+              <div id="scBody" hidden></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- products & prices -->
+        <section class="ow-page" data-page="products" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow">One price list for quotes, invoices and reports</p>
+              <h1>Products &amp; prices</h1>
+              <p class="ow-lead">
+                Every quote and invoice line comes from here, so prices, GST and codes are always the same.
+              </p>
+            </div>
+            <button class="ow-btn ow-primary" id="prAdd" type="button" data-need="products">Add a product</button>
+          </section>
+          <div class="ow-filter" id="prTabs" role="group" aria-label="Show"></div>
+          <div class="ow-split">
+            <section class="ow-card ow-table-card">
+              <table class="ow-table" id="prTable">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Type</th>
+                    <th>Sold per</th>
+                    <th class="num">Price before GST</th>
+                    <th class="num">GST</th>
+                    <th>HSN / SAC</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p class="ow-foot">
+                GST rates, HSN and SAC codes are to be confirmed with our CA. A price of “Not set” cannot go on a quote.
+              </p>
+            </section>
+            <aside class="ow-card ow-edit" id="prEdit" aria-labelledby="prEditTitle">
+              <button class="ow-btn ow-small ow-edit-close" type="button" id="prClose">Close</button>
+              <h2 id="prEditTitle">Pick a product</h2>
+              <p class="ow-lead" id="prEditHint">Pick a row to see or change it.</p>
+              <form id="prForm" hidden>
+                <label>Name <input id="prName" maxlength="80" required /></label>
+                <label>What it is <input id="prDesc" maxlength="160" /></label>
+                <div class="ow-two">
+                  <label
+                    >Type
+                    <select id="prType"></select
+                  ></label>
+                  <label
+                    >Sold per
+                    <select id="prPer"></select
+                  ></label>
+                </div>
+                <div class="ow-two">
+                  <label
+                    >Price before GST (₹) <input id="prPrice" type="number" min="0" step="1" inputmode="numeric"
+                  /></label>
+                  <label
+                    >HSN / SAC <input id="prCode" maxlength="8" inputmode="numeric" placeholder="ask the CA"
+                  /></label>
+                </div>
+                <div>
+                  <span class="ow-label">GST rate</span>
+                  <div class="ow-seg" id="prGst" role="radiogroup" aria-label="GST rate"></div>
+                </div>
+                <label
+                  >Most a salesperson may discount (%)
+                  <input id="prDisc" type="number" min="0" max="100" step="0.5" inputmode="decimal"
+                /></label>
+                <p class="ow-note">
+                  A new price applies to new quotes only. Sent quotes and invoices keep the price they were made with.
+                </p>
+                <div class="ow-row">
+                  <button class="ow-btn ow-primary" type="submit" data-need="products">Save</button>
+                  <button class="ow-btn ow-danger" type="button" id="prRetire" data-need="products">Retire</button>
+                </div>
+                <p class="ow-msg" id="prMsg" role="status"></p>
+                <div id="prHist" class="ow-hist"></div>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+        <!-- dashboard (owner, accounts) -->
+        <section class="ow-page" data-page="dashboard" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow" id="dbLine"></p>
+              <h1 id="dbHello">Dashboard</h1>
+              <p class="ow-lead">Money, schools and sales at a glance, and what needs doing today.</p>
+            </div>
+          </section>
+          <section class="ow-kpis" id="dbKpis" aria-label="At a glance"></section>
+          <div class="ow-split ow-split-even">
+            <section class="ow-card" id="dbChartCard">
+              <h2>Invoiced and collected, by month</h2>
+              <div class="ow-chart" id="dbChart"></div>
+              <p class="ow-hint">
+                The month-by-month table and GST split are under <a href="#reports">Reports &amp; GST</a>.
+              </p>
+            </section>
+            <section class="ow-card">
+              <h2>Needs you today</h2>
+              <ul class="ow-todo" id="dbTodo"></ul>
+            </section>
+          </div>
+          <section class="ow-card" id="dbRenewCard">
+            <h2>Licences ending in the next 90 days</h2>
+            <ul class="ow-renew" id="dbRenew"></ul>
+          </section>
+        </section>
+
+        <!-- reports (owner, accounts) -->
+        <section class="ow-page" data-page="reports" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow" id="rpCount"></p>
+              <h1>Reports &amp; GST</h1>
+              <p class="ow-lead">
+                For GST returns and the books. Each one downloads as a spreadsheet (CSV) for the CA.
+              </p>
+            </div>
+            <label class="ow-who"
+              >Financial year
+              <select id="rpFy"></select
+            ></label>
+          </section>
+          <div class="ow-row ow-downloads">
+            <button class="ow-btn" type="button" data-csv="gst">GST by month (CSV)</button>
+            <button class="ow-btn" type="button" data-csv="register">Sales register (CSV)</button>
+            <button class="ow-btn" type="button" data-csv="collections">Collections (CSV)</button>
+          </div>
+          <section class="ow-card ow-table-card">
+            <h2>GST by month</h2>
+            <p class="ow-hint">Issued invoices less credit notes, by invoice date. Amounts in ₹.</p>
+            <table class="ow-table" id="rpGst">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th class="num">Invoices</th>
+                  <th class="num">Taxable value</th>
+                  <th class="num">CGST</th>
+                  <th class="num">SGST</th>
+                  <th class="num">IGST</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+          <div class="ow-split ow-split-even">
+            <section class="ow-card ow-table-card">
+              <h2>Money owed, by school</h2>
+              <table class="ow-table" id="rpOwed">
+                <thead>
+                  <tr>
+                    <th>School</th>
+                    <th class="num">Not yet due</th>
+                    <th class="num">1–30 days</th>
+                    <th class="num">31–60</th>
+                    <th class="num">60+</th>
+                    <th class="num">Total</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="rpOwedEmpty" class="ow-empty" hidden>No money owed.</p>
+            </section>
+            <section class="ow-card ow-table-card">
+              <h2>Sales by product</h2>
+              <table class="ow-table" id="rpProducts">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="num">Qty</th>
+                    <th class="num">Taxable value</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="rpProductsEmpty" class="ow-empty" hidden>No invoices in this year yet.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- sales pipeline (owner, accounts; sales sees its own) -->
+        <section class="ow-page" data-page="pipeline" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow" id="spLine"></p>
+              <h1>Sales pipeline</h1>
+              <p class="ow-lead">Every open deal by stage, the quotes waiting for an answer, and what has sold.</p>
+            </div>
+            <label class="ow-who"
+              >Salesperson
+              <select id="spWho"></select
+            ></label>
+          </section>
+          <section class="ow-kpis" id="spKpis" aria-label="Sales"></section>
+          <section class="ow-board" id="spBoard" aria-label="Open deals by stage"></section>
+          <div class="ow-split ow-split-even">
+            <section class="ow-card ow-table-card">
+              <h2>Quotes</h2>
+              <table class="ow-table" id="spQuotes">
+                <thead>
+                  <tr></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="spQuotesEmpty" class="ow-empty" hidden>No quotes yet.</p>
+            </section>
+            <section class="ow-card ow-table-card">
+              <h2>Sales by product, this FY</h2>
+              <table class="ow-table" id="spProducts">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="num">Qty</th>
+                    <th class="num">Schools</th>
+                    <th class="num">Value</th>
+                    <th><span class="ow-sr">Share</span></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="spProductsEmpty" class="ow-empty" hidden>Nothing won yet this year. Won quotes show here.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- leads & follow-ups -->
+        <section class="ow-page" data-page="leads" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow">Sales</p>
+              <h1>Leads &amp; follow-ups</h1>
+              <p class="ow-lead">Who to call today, what was said last time, and the quotes for each school.</p>
+            </div>
+            <button class="ow-btn ow-primary" id="ldNew" type="button" hidden>New lead</button>
+          </section>
+          <div class="ow-filter" id="ldTabs" role="group" aria-label="Show"></div>
+          <div class="ow-split">
+            <section class="ow-card ow-table-card">
+              <table class="ow-table" id="ldTable">
+                <thead>
+                  <tr></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="ldEmpty" class="ow-empty" hidden></p>
+            </section>
+            <aside class="ow-card ow-edit ow-edit-wide" id="ldEdit" aria-labelledby="ldTitle">
+              <button class="ow-btn ow-small ow-edit-close" type="button" id="ldClose">Close</button>
+              <p class="ow-eyebrow" id="ldKind">Lead</p>
+              <h2 id="ldTitle">Pick a school</h2>
+              <p class="ow-lead" id="ldHint">Pick a row to log a call, set the next follow-up or make a quote.</p>
+              <div id="ldBody" hidden></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- billing & invoices (owner, accounts) -->
+        <section class="ow-page" data-page="billing" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow" id="biLine"></p>
+              <h1>Billing &amp; invoices</h1>
+              <p class="ow-lead">
+                Raise GST invoices, email them with the PDF, record payments, put mistakes right with a credit note.
+              </p>
+            </div>
+            <button class="ow-btn ow-primary" id="biNew" type="button" data-need="invoices">New invoice</button>
+          </section>
+          <p class="ow-warn" id="biSetup" hidden></p>
+          <section class="ow-kpis ow-money" id="biKpis" aria-label="Money"></section>
+          <section class="ow-card ow-age" id="biAge" aria-label="Money owed, by age"></section>
+          <div class="ow-filter" id="biTabs" role="group" aria-label="Show"></div>
+          <div class="ow-split">
+            <section class="ow-card ow-table-card">
+              <table class="ow-table" id="biTable">
+                <thead>
+                  <tr>
+                    <th>Invoice</th>
+                    <th>School</th>
+                    <th>For</th>
+                    <th class="num">Amount</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="biEmpty" class="ow-empty" hidden>No invoices yet.</p>
+            </section>
+            <aside class="ow-card ow-edit ow-edit-wide" id="biEdit" aria-labelledby="biTitle">
+              <button class="ow-btn ow-small ow-edit-close" type="button" id="biClose">Close</button>
+              <p class="ow-eyebrow" id="biKind">Invoice</p>
+              <h2 id="biTitle">Pick an invoice</h2>
+              <p class="ow-lead" id="biHint">Pick a row, or make a new invoice.</p>
+              <div id="biBody" hidden></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- settings (owner only) -->
+        <section class="ow-page" data-page="settings" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow">Printed on every invoice</p>
+              <h1>Settings</h1>
+              <p class="ow-lead">Company details for GST invoices, and the mailbox invoices are sent from.</p>
+            </div>
+          </section>
+          <div class="ow-split ow-split-even">
+            <form class="ow-card ow-form" id="stCompany">
+              <h2>Company details</h2>
+              <label>Legal name (as on the GST certificate) <input name="name" maxlength="120" required /></label>
+              <label>Registered address <textarea name="address" rows="3" maxlength="300"></textarea></label>
+              <div class="ow-two">
+                <label
+                  >State
+                  <select name="state" id="stState"></select
+                ></label>
+                <label>GSTIN <input name="gstin" maxlength="15" placeholder="36ABCDE1234F1Z5" /></label>
+              </div>
+              <div class="ow-two">
+                <label>PAN <input name="pan" maxlength="10" /></label>
+                <label>Phone <input name="phone" maxlength="20" inputmode="tel" /></label>
+              </div>
+              <label>Email on the invoice <input name="email" type="email" maxlength="120" /></label>
+              <h3 class="ow-h3">Where payments go</h3>
+              <div class="ow-two">
+                <label>Bank <input name="bankName" maxlength="60" placeholder="State Bank of India" /></label>
+                <label>Branch <input name="branch" maxlength="80" /></label>
+              </div>
+              <label>Account name <input name="accountName" maxlength="120" /></label>
+              <div class="ow-two">
+                <label>Account number <input name="account" maxlength="20" inputmode="numeric" /></label>
+                <label>IFSC <input name="ifsc" maxlength="11" /></label>
+              </div>
+              <label>UPI ID <input name="upi" maxlength="60" /></label>
+              <div class="ow-two">
+                <label>Payment terms (days) <input name="terms" type="number" min="0" max="120" /></label>
+                <label>Invoice prefix <input name="prefix" maxlength="6" /></label>
+              </div>
+              <p class="ow-note">Invoices already sent keep the details they were made with.</p>
+              <button class="ow-btn ow-primary" type="submit">Save company details</button>
+              <p class="ow-msg" id="stCompanyMsg" role="status"></p>
+            </form>
+            <form class="ow-card ow-form" id="stMail">
+              <h2>Email from the system</h2>
+              <p class="ow-lead">
+                Invoices and receipts go out from your own mailbox. Turn on two-step sign-in there and make an
+                <b>app password</b> for MagicTouch; put it below.
+              </p>
+              <label
+                >Provider
+                <select id="stProvider">
+                  <option value="">Choose to fill in the server…</option>
+                  <option value="smtp.gmail.com|587">Google Workspace / Gmail</option>
+                  <option value="smtp.zoho.in|587">Zoho Mail (India)</option>
+                  <option value="smtp.office365.com|587">Microsoft 365 / Outlook</option>
+                  <option value="smtpout.secureserver.net|465">GoDaddy</option>
+                </select></label
+              >
+              <div class="ow-two">
+                <label>Mail server <input name="host" maxlength="120" placeholder="smtp.gmail.com" /></label>
+                <label>Port <input name="port" type="number" placeholder="587" /></label>
+              </div>
+              <label>Mailbox (user name) <input name="user" maxlength="120" autocomplete="off" /></label>
+              <label
+                >App password
+                <input name="pass" type="password" maxlength="200" autocomplete="new-password" id="stPass"
+              /></label>
+              <div class="ow-two">
+                <label>Send as <input name="from" type="email" maxlength="120" placeholder="billing@…" /></label>
+                <label>Sender name <input name="fromName" maxlength="60" placeholder="Maqsusi EduTech" /></label>
+              </div>
+              <div class="ow-two">
+                <label>Replies go to <input name="replyTo" type="email" maxlength="120" /></label>
+                <label>Copy every invoice to <input name="cc" maxlength="200" /></label>
+              </div>
+              <button class="ow-btn ow-primary" type="submit">Save email settings</button>
+              <p class="ow-msg" id="stMailMsg" role="status"></p>
+              <div class="ow-row">
+                <label class="ow-grow">Send a test to <input id="stTestTo" type="email" /></label>
+                <button class="ow-btn" type="button" id="stTest">Send a test email</button>
+              </div>
+            </form>
+          </div>
+          <section class="ow-card ow-form" id="stRemind">
+            <h2>Payment reminders</h2>
+            <p class="ow-lead">
+              Each morning from 9 am the system emails the school, with the invoice attached, 7 days before an invoice
+              is due, on the due day, 3 days late and 14 days late. It stops once the invoice is paid. Every reminder is
+              listed on the invoice.
+            </p>
+            <label class="ow-lang ow-switch"
+              ><input type="checkbox" id="stRemindOn" /> Send payment reminders automatically</label
+            >
+            <p class="ow-msg" id="stRemindMsg" role="status"></p>
+          </section>
+        </section>
+
+        <!-- team & roles (owner only) -->
+        <section class="ow-page" data-page="team" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow">Each person signs in with their own login</p>
+              <h1>Team &amp; roles</h1>
+              <p class="ow-lead">
+                Sales adds leads and quotes. Accounts handles invoices, payments and renewals. Support looks after the
+                schools' walls. Only the owner sees everything.
+              </p>
+            </div>
+            <button class="ow-btn ow-primary" id="tmAddOpen" type="button">Invite a team member</button>
+          </section>
+
+          <section id="tmAdd" class="ow-card" hidden>
+            <h2>Invite a team member</h2>
+            <form id="tmAddForm" class="ow-row">
+              <label class="ow-grow">Name <input id="tmName" maxlength="60" required /></label>
+              <label
+                >Login name
+                <input
+                  id="tmUser"
+                  maxlength="32"
+                  pattern="[a-zA-Z0-9._\-]{3,32}"
+                  placeholder="e.g. ravi.sales"
+                  required
+              /></label>
+              <label
+                >Role
+                <select id="tmRole">
+                  <option value="sales">Sales</option>
+                  <option value="accounts">Accounts</option>
+                  <option value="support">Support</option>
+                </select></label
+              >
+              <label class="ow-grow">Email <input id="tmEmail" type="email" maxlength="120" /></label>
+              <label>Phone <input id="tmPhone" maxlength="20" inputmode="tel" /></label>
+              <button class="ow-btn ow-primary" type="submit">Make the sign-in link</button>
+              <button class="ow-btn" type="button" id="tmAddCancel">Cancel</button>
+            </form>
+            <p id="tmAddMsg" class="ow-msg" role="alert"></p>
+          </section>
+
+          <section id="tmLink" class="ow-card ow-key" hidden>
+            <h2>Send this to <span id="tmLinkName"></span></h2>
+            <p>
+              The link works <b>once</b>, for 7 days: they open it, make their own password and are signed in. Make a
+              new link from their row if it is lost or the password is forgotten.
+            </p>
+            <dl>
+              <dt>Sign-in link</dt>
+              <dd><code id="tmLinkVal"></code></dd>
+            </dl>
+            <div class="ow-row">
+              <button class="ow-btn" type="button" id="tmLinkCopy">Copy the message</button>
+              <button class="ow-btn ow-primary" type="button" id="tmLinkDone">Done, I sent it</button>
+            </div>
+          </section>
+
+          <section class="ow-card ow-table-card">
+            <table class="ow-table" id="tmTable">
+              <thead>
+                <tr>
+                  <th>Person</th>
+                  <th>Role</th>
+                  <th>Contact</th>
+                  <th>Last sign-in</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+
+          <div class="ow-split ow-split-even">
+            <section class="ow-card ow-table-card">
+              <h2 class="ow-card-h">Who can do what</h2>
+              <table class="ow-table ow-perm" id="tmPerm"></table>
+            </section>
+            <section class="ow-card">
+              <h2>Activity log</h2>
+              <ol class="ow-log" id="tmLog"></ol>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <script type="module" src="/shared/app-bar.js"></script>
     <script type="module" src="owner.js"></script>
