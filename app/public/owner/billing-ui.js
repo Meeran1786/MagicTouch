@@ -20,6 +20,7 @@ export function initBilling(ctx) {
   let states = [];
   let products = [];
   let schools = [];
+  let reminders = { on: false, days: [] };
   let tab = "all";
   let sel = null; // invoice id, or "new"
   let draft = null; // the draft being edited (a copy)
@@ -42,6 +43,7 @@ export function initBilling(ctx) {
     ]);
     invoices = d.invoices;
     company = d.company;
+    reminders = d.reminders || reminders;
     states = d.states;
     products = p.products.filter((x) => !x.retired);
     schools = s.schools;
@@ -281,6 +283,12 @@ export function initBilling(ctx) {
       </div>
       ${
         !credit && !inv.cancelled && s.balance > 0
+          ? `<div class="ow-box"><span class="ow-label">Payment reminder</span><p class="ow-hint">${esc(nextReminder(inv))}</p>
+        <button class="ow-btn" type="button" data-act="remind">Send a reminder now</button></div>`
+          : ""
+      }
+      ${
+        !credit && !inv.cancelled && s.balance > 0
           ? `<div class="ow-box">
         <span class="ow-label">Record a payment</span>
         <div class="ow-two"><label>Amount ₹ <input id="biAmt" type="number" min="0" step="0.01" value="${s.balance}" /></label><label>Received on <input id="biOn" type="date" value="${today()}" /></label></div>
@@ -313,6 +321,16 @@ export function initBilling(ctx) {
           : ""
       }
       ${
+        (inv.reminders || []).length
+          ? `<div class="ow-hist"><span class="ow-label">Reminders</span><ul>${inv.reminders
+              .map(
+                (e) =>
+                  `<li>${e.ok ? "Sent" : "Failed"} to ${esc(e.to.join(", "))} <span class="ow-hint">${when(e.at)} · ${e.by === "auto" ? "automatic" : esc(e.by)}${e.error ? " · " + esc(e.error) : ""}</span></li>`,
+              )
+              .join("")}</ul></div>`
+          : ""
+      }
+      ${
         inv.emails.length
           ? `<div class="ow-hist"><span class="ow-label">Email log</span><ul>${inv.emails
               .map(
@@ -324,6 +342,21 @@ export function initBilling(ctx) {
       }
       <p class="ow-hint">Issued ${when(inv.issued.at)} by ${esc(inv.issued.by)}</p>`;
   }
+  // when the next automatic reminder goes (the same points as the server: −7, 0, 3, 14 days)
+  function nextReminder(inv) {
+    if (!reminders.on) return "Automatic reminders are off (Settings).";
+    if (!inv.billTo.emails) return "No email address on this invoice, so no automatic reminders.";
+    const late = -Math.round((new Date(inv.due + "T00:00:00") - new Date(today() + "T00:00:00")) / 864e5);
+    const next = reminders.days.find((x) => x > late);
+    return next === undefined
+      ? "The last automatic reminder has gone. Call the school, or send one more now."
+      : `Next automatic reminder: ${day(addDays(inv.due, next))} (${next < 0 ? -next + " days before the due date" : next === 0 ? "on the due date" : next + " days late"}).`;
+  }
+  const addDays = (ymd, n) => {
+    const x = new Date(ymd + "T00:00:00Z");
+    x.setUTCDate(x.getUTCDate() + n);
+    return x.toISOString().slice(0, 10);
+  };
   const msg = (t, good) => {
     const m = $("biMsg");
     if (!m) return;
@@ -466,6 +499,13 @@ export function initBilling(ctx) {
         msg("Sent.", true);
         return;
       }
+      if (act === "remind") {
+        msg("Sending …", true);
+        await api("/api/owner/invoice/remind", { id: inv.id });
+        await load();
+        msg("Reminder sent.", true);
+        return;
+      }
       if (act === "pay") {
         const mode = $("biBody").querySelector("#biMode [aria-checked=true]").dataset.mode;
         await api("/api/owner/invoice/payment", {
@@ -525,6 +565,10 @@ export function initSettings(ctx) {
     const d = await api("/api/owner/settings");
     $("stState").innerHTML = d.states.map(([c, n]) => `<option value="${c}">${esc(n)} (${c})</option>`).join("");
     fill($("stCompany"), d.company);
+    $("stRemindOn").checked = !!(d.reminders && d.reminders.on);
+    $("stRemindOn").disabled = !d.canEdit;
+    $("stRemindMsg").className = "ow-msg" + (d.mailReady ? "" : " warn");
+    $("stRemindMsg").textContent = d.mailReady ? "" : "Nothing is sent until the email settings are saved.";
     $("stMail").hidden = !d.canMail;
     if (d.smtp) fill($("stMail"), d.smtp);
     $("stPass").value = "";
@@ -548,6 +592,18 @@ export function initSettings(ctx) {
     }
   };
   $("stCompany").addEventListener("submit", save($("stCompany"), "company", "stCompanyMsg"));
+  $("stRemindOn").addEventListener("change", async (e) => {
+    const m = $("stRemindMsg");
+    try {
+      await api("/api/owner/settings", { reminders: { on: e.target.checked } });
+      m.className = "ow-msg ok";
+      m.textContent = e.target.checked ? "Reminders are on." : "Reminders are off.";
+    } catch (err) {
+      e.target.checked = !e.target.checked;
+      m.className = "ow-msg";
+      m.textContent = err.message;
+    }
+  });
   $("stMail").addEventListener("submit", save($("stMail"), "smtp", "stMailMsg"));
   $("stProvider").addEventListener("change", (e) => {
     const [host, port] = e.target.value.split("|");

@@ -1104,3 +1104,131 @@ form.ow-card.ow-form {
     transition: none;
   }
 }
+.ow-msg.warn {
+  color: #b44a12;
+}
+.ow-switch {
+  min-height: 52px;
+  font-weight: 700;
+}
+#stRemind {
+  margin-top: 20px;
+}
+
+/* ── dashboard and reports ── */
+.ow-chart {
+  position: relative;
+}
+.ow-chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ow-ax {
+  font: 600 13px var(--mt-body);
+  fill: var(--mt-mute);
+}
+.ow-hit:focus-visible rect {
+  fill: rgba(99, 22, 84, 0.06);
+}
+.ow-hit:hover rect {
+  fill: rgba(99, 22, 84, 0.05);
+}
+.ow-legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 4px 0 8px;
+  color: var(--mt-ink);
+  font-size: 15px;
+}
+.ow-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.ow-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  background: var(--mt-plum-dark);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: var(--mt-shadow);
+}
+.ow-todo,
+.ow-renew {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ow-todo a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--mt-line);
+  color: var(--mt-ink);
+  text-decoration: none;
+}
+.ow-todo a:hover,
+.ow-todo a:focus-visible {
+  background: var(--mt-tint);
+}
+.ow-todo a > span:first-of-type {
+  flex: 1;
+}
+.ow-go {
+  font-size: 24px;
+  color: var(--mt-plum);
+}
+.ow-dotk {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mt-plum);
+  flex: none;
+}
+.ow-dotk.k-warn {
+  background: var(--mt-amber);
+}
+.ow-dotk.k-bad {
+  background: var(--mt-magenta);
+}
+.ow-renew li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  border-bottom: 1px solid var(--mt-line);
+  padding: 6px;
+}
+.ow-renew li > span:last-child {
+  font-weight: 700;
+  color: var(--mt-plum-dark);
+}
+.ow-table tr.ow-sum td {
+  border-top: 2px solid var(--mt-plum);
+  font-weight: 700;
+}
+.ow-downloads {
+  align-items: center;
+}
+#dbRenewCard {
+  margin-top: 20px;
+}
+.ow-hint a {
+  color: var(--mt-plum);
+  font-weight: 700;
+}

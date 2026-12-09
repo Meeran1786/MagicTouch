@@ -10,6 +10,7 @@
 // hosts online gets a one-time setup link to send instead of an id and key.
 import { initBilling, initSettings } from "./billing-ui.js";
 import { initSales } from "./sales-ui.js";
+import { initDashboard, initReports } from "./dashboard-ui.js";
 import { STATES as STATE_LIST } from "/shared/billing.js";
 
 const TOKEN = "mtOwnerToken";
@@ -269,7 +270,11 @@ async function load() {
 const billing = initBilling({ api, $, esc, may, when });
 const settings = initSettings({ api, $, esc });
 const sales = initSales({ api, $, esc, when, go: (p) => go(p) });
+const dashboard = initDashboard({ api, $, esc, may, me: () => me });
+const reports = initReports({ api, $, esc });
 const PAGES = {
+  dashboard: dashboard.load,
+  reports: reports.load,
   pipeline: sales.loadPipeline,
   leads: sales.loadLeads,
   products: loadProducts,
@@ -281,7 +286,10 @@ const PAGES = {
 
 async function go(p) {
   const allowed = [...document.querySelectorAll("#owNav a")].filter((a) => !a.hidden).map((a) => a.dataset.page);
-  if (!allowed.includes(p)) p = me.role === "sales" ? "leads" : allowed.includes("schools") ? "schools" : allowed[0];
+  if (!allowed.includes(p)) {
+    const first = me.role === "sales" ? "leads" : "dashboard";
+    p = allowed.includes(first) ? first : allowed.includes("schools") ? "schools" : allowed[0];
+  }
 
   document.querySelectorAll(".ow-page").forEach((el) => (el.hidden = el.dataset.page !== p));
   document.querySelectorAll("#owNav a").forEach((a) => {

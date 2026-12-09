@@ -439,3 +439,113 @@ test("invoices through the owner console: draft, issue, number, email, payment, 
     srv.close();
   }
 });
+
+test("payment reminders: 7 days before, on the day, 3 and 14 days late, once each, stop when paid", async () => {
+  const { srv, got } = fakeSmtp();
+  await new Promise((r) => srv.listen(0, "127.0.0.1", r));
+  // 06:00 UTC = 11:30 in India, after the 9 am start
+  let t = Date.parse("2026-12-01T06:00:00Z");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mt-remind-"));
+  const mk = () => {
+    const c = createCloud({ dir, domain: "magictouch.maqsusi.education", log: {}, now: () => t });
+    c.setOwner("meeran", "a-long-owner-pass");
+    return c;
+  };
+  let cloud = mk();
+  const call = (method, p, body, token, query = {}) =>
+    cloud.handle({
+      method,
+      path: p,
+      body: body || {},
+      query,
+      headers: token ? { authorization: "Bearer " + token } : {},
+      ip: "1.1.1.1",
+    });
+  const login = async () =>
+    (await call("POST", "/api/owner/login", { username: "meeran", password: "a-long-owner-pass" })).body.token;
+  let T = await login();
+  try {
+    // no mailbox yet: nothing is sent
+    assert.deepEqual(await cloud.runReminders(), { sent: 0, failed: 0, skipped: "off" });
+    await call(
+      "POST",
+      "/api/owner/settings",
+      {
+        company: { state: "36", terms: 15 },
+        smtp: { host: "127.0.0.1", port: 587, user: "billing@maqsusi.test", pass: "app-pass" },
+      },
+      T,
+    );
+    const officeFile = path.join(dir, "office.json");
+    const raw = JSON.parse(fs.readFileSync(officeFile, "utf8"));
+    raw.settings.smtp.port = srv.address().port;
+    raw.settings.smtp.starttls = false;
+    fs.writeFileSync(officeFile, JSON.stringify(raw));
+    cloud = mk();
+    T = await login();
+
+    // an invoice dated 1 Dec, due 16 Dec
+    const d = await call(
+      "POST",
+      "/api/owner/invoices",
+      {
+        billTo: { name: "Little Stars Trust", state: "36", emails: "principal@ls.test" },
+        lines: [{ name: "Licence", qty: 2, rate: 1000 }],
+      },
+      T,
+    );
+    const id = (await call("POST", "/api/owner/invoice/issue", { id: d.body.invoice.id }, T)).body.invoice.id;
+    const at = (ymd, hh = "06") => (t = Date.parse(`${ymd}T${hh}:00:00Z`));
+
+    at("2026-12-05");
+    assert.equal((await cloud.runReminders()).sent, 0, "nothing until 7 days before");
+    at("2026-12-09", "02"); // 07:30 in India
+    assert.equal((await cloud.runReminders()).skipped, "early");
+    at("2026-12-09");
+    assert.equal((await cloud.runReminders()).sent, 1, "7 days before");
+    assert.equal((await cloud.runReminders()).sent, 0, "once");
+    assert.match(got.at(-1).data, /Subject: =\?UTF-8\?B\?/);
+    assert.match(got.at(-1).data, /application\/pdf/);
+    assert.deepEqual(got.at(-1).rcpt, ["principal@ls.test"]);
+    at("2026-12-16");
+    assert.equal((await cloud.runReminders()).sent, 1, "on the due day");
+    at("2026-12-20"); // 4 days late: the 3-days-late one is caught up
+    assert.equal((await cloud.runReminders()).sent, 1);
+    at("2026-12-26");
+    assert.equal((await cloud.runReminders()).sent, 0, "nothing between 3 and 14 days late");
+    // turned off: nothing; on again: the 14-days-late one
+    T = await login();
+    await call("POST", "/api/owner/settings", { reminders: { on: false } }, T);
+    at("2026-12-30");
+    assert.equal((await cloud.runReminders()).skipped, "off");
+    T = await login();
+    await call("POST", "/api/owner/settings", { reminders: { on: true } }, T);
+    assert.equal((await cloud.runReminders()).sent, 1, "14 days late");
+    let inv = (await call("GET", "/api/owner/invoice", null, T, { id })).body.invoice;
+    assert.deepEqual(
+      inv.reminders.map((r) => r.point),
+      [14, 3, 0, -7],
+    );
+    assert.ok(inv.reminders.every((r) => r.ok && r.by === "auto"));
+    // long after: no flood of old reminders
+    at("2027-02-10");
+    T = await login();
+    assert.equal((await cloud.runReminders()).sent, 0);
+    // by hand
+    const n = got.length;
+    const r = await call("POST", "/api/owner/invoice/remind", { id }, T);
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    assert.equal(got.length, n + 1);
+    assert.match(
+      Buffer.from(got.at(-1).data.match(/Subject: =\?UTF-8\?B\?([^?]+)/)[1], "base64").toString(),
+      /overdue/,
+    );
+    // paid: no more
+    await call("POST", "/api/owner/invoice/payment", { id, amount: 2360, mode: "UPI" }, T);
+    assert.equal((await call("POST", "/api/owner/invoice/remind", { id }, T)).status, 400);
+    inv = (await call("GET", "/api/owner/invoice", null, T, { id })).body.invoice;
+    assert.equal(inv.state.k, "paid");
+  } finally {
+    srv.close();
+  }
+});

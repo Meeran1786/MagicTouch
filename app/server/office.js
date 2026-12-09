@@ -25,7 +25,16 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { hashPassword, verifyPassword } from "./api.js";
-import { STATES, GSTIN_RE, PAN_RE, fyOf, invoiceTotals, invoiceStatus, addDaysYmd } from "../public/shared/billing.js";
+import {
+  STATES,
+  GSTIN_RE,
+  PAN_RE,
+  fyOf,
+  invoiceTotals,
+  invoiceStatus,
+  addDaysYmd,
+  daysBetween,
+} from "../public/shared/billing.js";
 import { isEmail, emailList } from "./mailer.js";
 
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
@@ -81,6 +90,7 @@ export const SOLD_PER = [
   "school",
 ];
 export const GST_RATES = [18, 12, 5, 0];
+export const REMINDER_DAYS = [-7, 0, 3, 14];
 export const LEAD_STAGES = ["lead", "demo", "proposal", "quote", "won", "lost"];
 const OPEN_STAGES = ["lead", "demo", "proposal", "quote"];
 export const STAGE_NAMES = {
@@ -194,6 +204,8 @@ export function createOffice({ dir, now = () => Date.now() }) {
   db.settings ||= {};
   db.settings.company ||= { name: "Maqsusi EduTech", state: "36", terms: 15, prefix: "MT" };
   db.settings.smtp ||= {};
+  // payment reminders: days from the due date (−7 = a week before, 0 = on the day, 3 = three days late)
+  db.settings.reminders ||= { on: true, days: REMINDER_DAYS };
   db.invoices ||= [];
   db.counters ||= {};
   db.leads ||= [];
@@ -476,6 +488,7 @@ export function createOffice({ dir, now = () => Date.now() }) {
       const { pass, ...smtp } = db.settings.smtp;
       return {
         company: { ...db.settings.company },
+        reminders: { ...db.settings.reminders },
         smtp: withSecret ? { ...db.settings.smtp } : { ...smtp, passSet: !!pass },
       };
     },
@@ -528,6 +541,10 @@ export function createOffice({ dir, now = () => Date.now() }) {
         }
         db.settings.company = c;
         log(by, "changed the company details for invoices");
+      }
+      if (b.reminders && typeof b.reminders.on === "boolean") {
+        db.settings.reminders.on = b.reminders.on;
+        log(by, `turned automatic payment reminders ${b.reminders.on ? "on" : "off"}`);
       }
       if (b.smtp) {
         const m = { ...db.settings.smtp };
@@ -698,6 +715,36 @@ export function createOffice({ dir, now = () => Date.now() }) {
       inv.emails.unshift({ at: new Date(now()).toISOString(), ...entry });
       inv.emails.length = Math.min(inv.emails.length, 30);
       if (entry.ok) log(entry.by, `emailed ${inv.no} to ${entry.to.join(", ")}`);
+      write();
+    },
+
+    /**
+     * The payment reminders due today: for each open invoice, the latest reminder point it has
+     * reached (−7, 0, 3, 14 days from the due date), if that one is not sent yet and the point
+     * was at most 2 days ago (so a server that was down catches up, but an old invoice is not
+     * flooded with every reminder at once).
+     */
+    remindersDue(timeZone) {
+      const today = todayOf(timeZone);
+      const out = [];
+      for (const raw of db.invoices) {
+        if (raw.kind !== "invoice" || raw.status !== "issued" || raw.cancelled) continue;
+        const inv = withMoney(raw, today);
+        if (!(inv.state.balance > 0) || !emailList(inv.billTo.emails).length) continue;
+        const late = daysBetween(inv.due, today);
+        const point = Math.max(...db.settings.reminders.days.filter((d) => d <= late));
+        if (!Number.isFinite(point) || late - point > 2) continue;
+        if ((raw.reminders || []).some((r) => r.point === point && r.ok)) continue;
+        out.push({ inv, point, late });
+      }
+      return out;
+    },
+    logReminder(id, entry) {
+      const inv = findInv(id);
+      inv.reminders ||= [];
+      inv.reminders.unshift({ at: new Date(now()).toISOString(), ...entry });
+      inv.reminders.length = Math.min(inv.reminders.length, 30);
+      if (entry.ok) log(entry.by, `sent a payment reminder for ${inv.no} to ${entry.to.join(", ")}`);
       write();
     },
 

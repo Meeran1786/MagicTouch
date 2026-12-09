@@ -321,6 +321,73 @@ ${pay.map((x) => `<p style="margin:4px 0">${esc(x)}</p>`).join("")}<p>Please quo
 <p>Thank you,<br>${esc(company.name)}</p></div>`;
     return { subject, text, html };
   }
+  // a payment reminder: before the due date, on it, or after it (point = days from the due date)
+  function reminderMail(inv, company, late) {
+    const day = (ymd) =>
+      new Date(ymd + "T00:00:00Z").toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+    const amount = "₹" + inr2(inv.state.balance);
+    const when =
+      late < 0
+        ? `is due on ${day(inv.due)}`
+        : late === 0
+          ? "is due today"
+          : `was due on ${day(inv.due)} (${late} day${late === 1 ? "" : "s"} ago)`;
+    const subject =
+      late > 0
+        ? `Payment overdue: MagicTouch invoice ${inv.no} · ${amount}`
+        : `Payment reminder: MagicTouch invoice ${inv.no} · ${amount} due ${day(inv.due)}`;
+    const pay = [
+      company.bankName || company.account
+        ? `Bank: ${company.bankName || ""} · A/c ${company.account || ""} · IFSC ${company.ifsc || ""}`
+        : "",
+      company.upi ? `UPI: ${company.upi}` : "",
+    ].filter(Boolean);
+    const esc = (t) =>
+      String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const lead = `A gentle reminder that ${amount} on MagicTouch invoice ${inv.no} ${when}.`;
+    const text = `Dear ${inv.billTo.name},\n\n${lead}\n${pay.join("\n")}\nPlease quote ${inv.no} with your payment. If you have already paid, thank you, and please ignore this email.\n\nThank you,\n${company.name}`;
+    const html = `<div style="font-family:Calibri,Carlito,Arial,sans-serif;color:#242430;font-size:15px;line-height:1.5;max-width:560px">
+<p style="font:700 20px Cambria,Georgia,serif;color:#631654;margin:0 0 12px">${esc(company.name)}</p>
+<p>Dear ${esc(inv.billTo.name)},</p><p>${esc(lead)}</p>
+${pay.map((x) => `<p style="margin:4px 0">${esc(x)}</p>`).join("")}
+<p>Please quote <b>${esc(inv.no)}</b> with your payment. If you have already paid, thank you, and please ignore this email.</p>
+<p>Thank you,<br>${esc(company.name)}</p></div>`;
+    return { subject, text, html };
+  }
+  /** Emails one reminder with the invoice PDF; logs it on the invoice either way. */
+  async function sendReminder(inv, point, late, by) {
+    const { smtp, company } = office.settings(true);
+    const to = emailList(inv.billTo.emails);
+    const mail = reminderMail(inv, inv.company || company, late);
+    const entry = { by, point, to, subject: mail.subject };
+    try {
+      await sendMail(smtp, {
+        from: smtp.from || smtp.user,
+        fromName: smtp.fromName || company.name,
+        to,
+        cc: emailList(smtp.cc),
+        replyTo: smtp.replyTo || undefined,
+        ...mail,
+        attachments: [
+          {
+            filename: inv.no.replace(/\//g, "-") + ".pdf",
+            contentType: "application/pdf",
+            content: invoicePdf(inv, inv.company),
+          },
+        ],
+      });
+      office.logReminder(inv.id, { ...entry, ok: true });
+      return true;
+    } catch (e) {
+      office.logReminder(inv.id, { ...entry, ok: false, error: e.message });
+      return false;
+    }
+  }
   // the email that carries a quote (its PDF is attached)
   function quoteMail(q, company) {
     const day = (ymd) =>
@@ -445,6 +512,8 @@ ${pay.map((x) => `<p style="margin:4px 0">${esc(x)}</p>`).join("")}<p>Please quo
       const st = office.settings();
       return ok({
         company: st.company,
+        reminders: st.reminders,
+        mailReady: !!st.smtp.host,
         ...(need("team", "full") ? { smtp: st.smtp } : {}),
         states: STATES,
         canEdit: need("invoices", "full"),
@@ -488,7 +557,12 @@ ${pay.map((x) => `<p style="margin:4px 0">${esc(x)}</p>`).join("")}<p>Please quo
         id && reg.schools[id] ? { id, name: reg.schools[id].name, billing: reg.schools[id].billing } : null;
       try {
         if (p === "/api/owner/invoices" && method === "GET")
-          return ok({ invoices: office.invoices(timeZone), states: STATES, company: office.settings().company });
+          return ok({
+            invoices: office.invoices(timeZone),
+            states: STATES,
+            company: office.settings().company,
+            reminders: office.settings().reminders,
+          });
         if (p === "/api/owner/invoice" && method === "GET")
           return ok({ invoice: office.invoice(String(query.id || ""), timeZone) });
         if (p === "/api/owner/invoices" && method === "POST") {
@@ -506,6 +580,16 @@ ${pay.map((x) => `<p style="margin:4px 0">${esc(x)}</p>`).join("")}<p>Please quo
           return ok({ invoice: office.recordPayment(who.username, String(body.id || ""), body, timeZone) });
         if (p === "/api/owner/invoice/credit" && method === "POST")
           return ok({ invoice: office.creditNote(who.username, String(body.id || ""), body.reason, timeZone) });
+        if (p === "/api/owner/invoice/remind" && method === "POST") {
+          const inv = office.invoice(String(body.id || ""), timeZone);
+          if (inv.status !== "issued" || inv.kind !== "invoice" || inv.cancelled || !(inv.state.balance > 0))
+            return err(400, "Only an open invoice gets a reminder.");
+          if (!emailList(inv.billTo.emails).length) return err(400, "The invoice has no email address.");
+          const late = -(inv.state.inDays ?? -(inv.state.late || 0));
+          if (!(await sendReminder(inv, "now", late, who.username)))
+            return err(502, office.invoice(inv.id, timeZone).reminders[0].error);
+          return ok({ invoice: office.invoice(inv.id, timeZone) });
+        }
         if (p === "/api/owner/invoice/pdf" && method === "GET") {
           const inv = office.invoice(String(query.id || ""), timeZone);
           if (inv.status !== "issued") return err(400, "Issue the invoice first.");
@@ -919,6 +1003,23 @@ ${pay.map((x) => `<p style="margin:4px 0">${esc(x)}</p>`).join("")}<p>Please quo
           },
         },
       };
+    },
+    /**
+     * The daily payment reminders (cloud-index calls this every hour; it works once a day, from
+     * 9 am in the school's time zone, and only when reminders are on and the mailbox is set).
+     */
+    async runReminders({ force = false } = {}) {
+      const st = office.settings(true);
+      if (!st.reminders.on || !st.smtp.host) return { sent: 0, failed: 0, skipped: "off" };
+      const hour = Number(
+        new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone }).format(new Date(now())),
+      );
+      if (!force && hour < 9) return { sent: 0, failed: 0, skipped: "early" };
+      let sent = 0,
+        failed = 0;
+      for (const { inv, point, late } of office.remindersDue(timeZone))
+        (await sendReminder(inv, point, late, "auto")) ? sent++ : failed++;
+      return { sent, failed };
     },
     hostingOf,
     /** online: MagicTouch hosts the school here; school: it runs on the school's own computer. */

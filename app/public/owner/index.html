@@ -50,6 +50,11 @@
     <div id="owMain" class="ow-shell" hidden>
       <nav class="ow-side" aria-label="Owner console">
         <div class="ow-nav" id="owNav">
+          <a href="#dashboard" data-page="dashboard" data-area="dashboard"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z" /></svg
+            >Dashboard</a
+          >
           <a href="#pipeline" data-page="pipeline" data-area="leads"
             ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z" /></svg>Sales pipeline</a
           >
@@ -73,6 +78,10 @@
             ><svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3" /></svg
             >Billing &amp; invoices</a
+          >
+          <a href="#reports" data-page="reports" data-area="money"
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>Reports
+            &amp; GST</a
           >
           <a href="#team" data-page="team" data-area="team"
             ><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -300,6 +309,108 @@
           </div>
         </section>
 
+        <!-- dashboard (owner, accounts) -->
+        <section class="ow-page" data-page="dashboard" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow" id="dbLine"></p>
+              <h1 id="dbHello">Dashboard</h1>
+              <p class="ow-lead">Money, schools and sales at a glance, and what needs doing today.</p>
+            </div>
+          </section>
+          <section class="ow-kpis" id="dbKpis" aria-label="At a glance"></section>
+          <div class="ow-split ow-split-even">
+            <section class="ow-card" id="dbChartCard">
+              <h2>Invoiced and collected, by month</h2>
+              <div class="ow-chart" id="dbChart"></div>
+              <p class="ow-hint">
+                The month-by-month table and GST split are under <a href="#reports">Reports &amp; GST</a>.
+              </p>
+            </section>
+            <section class="ow-card">
+              <h2>Needs you today</h2>
+              <ul class="ow-todo" id="dbTodo"></ul>
+            </section>
+          </div>
+          <section class="ow-card" id="dbRenewCard">
+            <h2>Licences ending in the next 90 days</h2>
+            <ul class="ow-renew" id="dbRenew"></ul>
+          </section>
+        </section>
+
+        <!-- reports (owner, accounts) -->
+        <section class="ow-page" data-page="reports" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow" id="rpCount"></p>
+              <h1>Reports &amp; GST</h1>
+              <p class="ow-lead">
+                For GST returns and the books. Each one downloads as a spreadsheet (CSV) for the CA.
+              </p>
+            </div>
+            <label class="ow-who"
+              >Financial year
+              <select id="rpFy"></select
+            ></label>
+          </section>
+          <div class="ow-row ow-downloads">
+            <button class="ow-btn" type="button" data-csv="gst">GST by month (CSV)</button>
+            <button class="ow-btn" type="button" data-csv="register">Sales register (CSV)</button>
+            <button class="ow-btn" type="button" data-csv="collections">Collections (CSV)</button>
+          </div>
+          <section class="ow-card ow-table-card">
+            <h2>GST by month</h2>
+            <p class="ow-hint">Issued invoices less credit notes, by invoice date. Amounts in ₹.</p>
+            <table class="ow-table" id="rpGst">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th class="num">Invoices</th>
+                  <th class="num">Taxable value</th>
+                  <th class="num">CGST</th>
+                  <th class="num">SGST</th>
+                  <th class="num">IGST</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+          <div class="ow-split ow-split-even">
+            <section class="ow-card ow-table-card">
+              <h2>Money owed, by school</h2>
+              <table class="ow-table" id="rpOwed">
+                <thead>
+                  <tr>
+                    <th>School</th>
+                    <th class="num">Not yet due</th>
+                    <th class="num">1–30 days</th>
+                    <th class="num">31–60</th>
+                    <th class="num">60+</th>
+                    <th class="num">Total</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="rpOwedEmpty" class="ow-empty" hidden>No money owed.</p>
+            </section>
+            <section class="ow-card ow-table-card">
+              <h2>Sales by product</h2>
+              <table class="ow-table" id="rpProducts">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="num">Qty</th>
+                    <th class="num">Taxable value</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="rpProductsEmpty" class="ow-empty" hidden>No invoices in this year yet.</p>
+            </section>
+          </div>
+        </section>
+
         <!-- sales pipeline (owner, accounts; sales sees its own) -->
         <section class="ow-page" data-page="pipeline" hidden>
           <section class="ow-head">
@@ -505,6 +616,18 @@
               </div>
             </form>
           </div>
+          <section class="ow-card ow-form" id="stRemind">
+            <h2>Payment reminders</h2>
+            <p class="ow-lead">
+              Each morning from 9 am the system emails the school, with the invoice attached, 7 days before an invoice
+              is due, on the due day, 3 days late and 14 days late. It stops once the invoice is paid. Every reminder is
+              listed on the invoice.
+            </p>
+            <label class="ow-lang ow-switch"
+              ><input type="checkbox" id="stRemindOn" /> Send payment reminders automatically</label
+            >
+            <p class="ow-msg" id="stRemindMsg" role="status"></p>
+          </section>
         </section>
 
         <!-- team & roles (owner only) -->
