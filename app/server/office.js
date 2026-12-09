@@ -82,6 +82,7 @@ export const SOLD_PER = [
 ];
 export const GST_RATES = [18, 12, 5, 0];
 export const LEAD_STAGES = ["lead", "demo", "proposal", "quote", "won", "lost"];
+const OPEN_STAGES = ["lead", "demo", "proposal", "quote"];
 export const STAGE_NAMES = {
   lead: "Lead",
   demo: "Demo booked",
@@ -356,7 +357,9 @@ export function createOffice({ dir, now = () => Date.now() }) {
     },
     member(username) {
       const m = db.team[username];
-      return m && !m.off ? { username, name: m.name, role: m.role, lastLogin: m.lastLogin || null } : null;
+      return m && !m.off
+        ? { username, name: m.name, role: m.role, email: m.email || "", lastLogin: m.lastLogin || null }
+        : null;
     },
     hasMember: (username) => !!db.team[username],
     ownerSignedIn(username) {
@@ -852,6 +855,13 @@ export function createOffice({ dir, now = () => Date.now() }) {
       write();
       return this.quote(q.id);
     },
+    deleteQuote(by, id) {
+      const i = db.quotes.findIndex((x) => x.id === id);
+      if (i < 0) throw new Error("No such quote.");
+      if (db.quotes[i].status !== "draft") throw new Error("Only a quote that is not sent yet can be deleted.");
+      db.quotes.splice(i, 1);
+      write();
+    },
     /** Sends a quote: it gets its number and the lead moves to "Quote sent". */
     sendQuote(by, id, timeZone) {
       const q = db.quotes.find((x) => x.id === id);
@@ -868,6 +878,7 @@ export function createOffice({ dir, now = () => Date.now() }) {
       q.status = "sent";
       q.sent = { at: new Date(now()).toISOString(), by };
       const l = db.leads.find((x) => x.id === q.leadId);
+      if (l && OPEN_STAGES.includes(l.stage)) l.value = invoiceTotals(q.lines, true).total;
       if (l && ["lead", "demo", "proposal"].includes(l.stage)) {
         l.log.unshift({ at: q.sent.at, by, kind: "note", text: `Quote ${q.no} sent`, from: l.stage, to: "quote" });
         l.stage = "quote";

@@ -151,6 +151,8 @@ const day = (ymd) =>
  */
 export function invoicePdf(inv, company) {
   const credit = inv.kind === "credit";
+  const quote = inv.kind === "quote";
+  const docName = credit ? "Credit note" : quote ? "Quotation" : "Invoice";
   const L = 40,
     R = 555.28,
     pages = [];
@@ -160,7 +162,7 @@ export function invoicePdf(inv, company) {
     pages.push(pg);
     y = 800;
     if (!first) {
-      pg.text(L, y, `${credit ? "Credit note" : "Invoice"} ${inv.no} (continued)`, {
+      pg.text(L, y, `${docName} ${inv.no} (continued)`, {
         size: 10,
         bold: true,
         color: PLUM,
@@ -171,7 +173,12 @@ export function invoicePdf(inv, company) {
   newPage(true);
   // header: company left, title right
   pg.text(L, y, company.name || "Maqsusi EduTech", { size: 17, bold: true, color: PLUM });
-  pg.text(R, y, credit ? "CREDIT NOTE" : "TAX INVOICE", { size: 15, bold: true, color: PLUM, align: "right" });
+  pg.text(R, y, credit ? "CREDIT NOTE" : quote ? "QUOTATION" : "TAX INVOICE", {
+    size: 15,
+    bold: true,
+    color: PLUM,
+    align: "right",
+  });
   y -= 15;
   for (const ln of wrap(company.address || "", "F1", 9, 300)) {
     pg.text(L, y, ln, { size: 9, color: MUTE });
@@ -185,7 +192,7 @@ export function invoicePdf(inv, company) {
     .filter(Boolean)
     .join(" · ");
   pg.text(L, y, idLine, { size: 9, color: MUTE });
-  pg.text(R, 785, "Original for recipient", { size: 9, color: MUTE, align: "right" });
+  if (!quote) pg.text(R, 785, "Original for recipient", { size: 9, color: MUTE, align: "right" });
   if (company.email || company.phone)
     pg.text(R, 773, [company.email, company.phone].filter(Boolean).join(" · "), {
       size: 9,
@@ -198,7 +205,7 @@ export function invoicePdf(inv, company) {
 
   // bill to | invoice facts
   const top = y;
-  pg.text(L, y, "BILL TO", { size: 8, bold: true, color: MUTE });
+  pg.text(L, y, quote ? "PREPARED FOR" : "BILL TO", { size: 8, bold: true, color: MUTE });
   y -= 14;
   const b = inv.billTo || {};
   pg.text(L, y, b.name || inv.schoolName || "", { size: 11, bold: true, color: INK });
@@ -207,20 +214,25 @@ export function invoicePdf(inv, company) {
     pg.text(L, y, ln, { size: 9, color: INK });
     y -= 11;
   }
-  pg.text(
-    L,
-    y,
-    [b.gstin ? `GSTIN ${b.gstin}` : "GSTIN: not registered", b.pan ? `PAN ${b.pan}` : ""].filter(Boolean).join(" · "),
-    {
-      size: 9,
-      color: MUTE,
-    },
-  );
+  if (!quote || b.gstin)
+    pg.text(
+      L,
+      y,
+      [b.gstin ? `GSTIN ${b.gstin}` : "GSTIN: not registered", b.pan ? `PAN ${b.pan}` : ""].filter(Boolean).join(" · "),
+      {
+        size: 9,
+        color: MUTE,
+      },
+    );
   y -= 11;
   const facts = [
-    [credit ? "Credit note No." : "Invoice No.", inv.no],
+    [`${docName} No.`, inv.no],
     ["Date", day(inv.date)],
-    ...(credit ? [["Against invoice", inv.against || ""]] : [["Due", `${day(inv.due)} (${inv.terms} days)`]]),
+    ...(credit
+      ? [["Against invoice", inv.against || ""]]
+      : quote
+        ? [["Valid until", day(inv.validUntil)]]
+        : [["Due", `${day(inv.due)} (${inv.terms} days)`]]),
     ["Place of supply", `${stateName(inv.placeOfSupply)} (${inv.placeOfSupply})`],
     ...(inv.period ? [["Period", inv.period]] : []),
   ];
@@ -290,14 +302,27 @@ export function invoicePdf(inv, company) {
   if (t.roundOff) row("Round off", (t.roundOff > 0 ? "+" : "") + inr2(t.roundOff));
   pg.line(390, ty + 8, R, ty + 8, PLUM, 1);
   ty -= 4;
-  row(credit ? "Credit total" : "Total", "Rs. " + inr2(t.total), true);
+  row(credit ? "Credit total" : quote ? "Quote total" : "Total", "Rs. " + inr2(t.total), true);
   for (const ln of wrap(rupeesInWords(t.total), "F1", 8.5, R - 300)) {
     pg.text(R, ty, ln, { size: 8.5, color: MUTE, align: "right" });
     ty -= 10;
   }
 
   let py = y - 4;
-  if (!credit) {
+  if (quote) {
+    pg.text(L, py, "TERMS", { size: 8, bold: true, color: MUTE });
+    py -= 14;
+    const terms = [
+      `Prices are valid until ${day(inv.validUntil)}. GST is shown separately.`,
+      "Delivery within one week of the purchase order. Payment: 100% advance (70/30 for 10 or more classrooms).",
+      "Projector and computer are not included unless listed above.",
+    ];
+    for (const ln of terms)
+      for (const w2 of wrap(ln, "F1", 9, 320)) {
+        pg.text(L, py, w2, { size: 9, color: INK });
+        py -= 12;
+      }
+  } else if (!credit) {
     pg.text(L, py, "PAY TO", { size: 8, bold: true, color: MUTE });
     py -= 14;
     const pay = [
@@ -332,8 +357,15 @@ export function invoicePdf(inv, company) {
   // footer on every page
   pages.forEach((p, i) => {
     p.line(L, 60, R, 60, "#E7DBE3", 0.8);
-    p.text(L, 46, "This is a computer-generated document and needs no signature.", { size: 8, color: MUTE });
+    p.text(
+      L,
+      46,
+      quote
+        ? "This is a quotation, not a tax invoice."
+        : "This is a computer-generated document and needs no signature.",
+      { size: 8, color: MUTE },
+    );
     p.text(R, 46, `${inv.no} · page ${i + 1} of ${pages.length}`, { size: 8, color: MUTE, align: "right" });
   });
-  return buildPdf(pages, `${credit ? "Credit note" : "Invoice"} ${inv.no}`);
+  return buildPdf(pages, `${docName} ${inv.no}`);
 }

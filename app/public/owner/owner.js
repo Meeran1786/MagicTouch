@@ -9,6 +9,7 @@
 // (the key is shown once), rotate a key, change a short name, or turn a school off. A school MagicTouch
 // hosts online gets a one-time setup link to send instead of an id and key.
 import { initBilling, initSettings } from "./billing-ui.js";
+import { initSales } from "./sales-ui.js";
 import { STATES as STATE_LIST } from "/shared/billing.js";
 
 const TOKEN = "mtOwnerToken";
@@ -267,7 +268,10 @@ async function load() {
 
 const billing = initBilling({ api, $, esc, may, when });
 const settings = initSettings({ api, $, esc });
+const sales = initSales({ api, $, esc, when, go: (p) => go(p) });
 const PAGES = {
+  pipeline: sales.loadPipeline,
+  leads: sales.loadLeads,
   products: loadProducts,
   schools: load,
   billing: billing.load,
@@ -277,7 +281,7 @@ const PAGES = {
 
 async function go(p) {
   const allowed = [...document.querySelectorAll("#owNav a")].filter((a) => !a.hidden).map((a) => a.dataset.page);
-  if (!allowed.includes(p)) p = allowed.includes("schools") ? "schools" : allowed[0];
+  if (!allowed.includes(p)) p = me.role === "sales" ? "leads" : allowed.includes("schools") ? "schools" : allowed[0];
 
   document.querySelectorAll(".ow-page").forEach((el) => (el.hidden = el.dataset.page !== p));
   document.querySelectorAll("#owNav a").forEach((a) => {

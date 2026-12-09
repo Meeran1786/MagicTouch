@@ -50,6 +50,16 @@
     <div id="owMain" class="ow-shell" hidden>
       <nav class="ow-side" aria-label="Owner console">
         <div class="ow-nav" id="owNav">
+          <a href="#pipeline" data-page="pipeline" data-area="leads"
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z" /></svg>Sales pipeline</a
+          >
+          <a href="#leads" data-page="leads" data-area="leads"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" />
+              <circle cx="17.5" cy="17.5" r="3.5" fill="#fff" />
+              <path d="M17.5 16v1.6l1 .8" /></svg
+            >Leads &amp; follow-ups</a
+          >
           <a href="#products" data-page="products" data-area="products"
             ><svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10" /></svg
@@ -286,6 +296,82 @@
                 <p class="ow-msg" id="prMsg" role="status"></p>
                 <div id="prHist" class="ow-hist"></div>
               </form>
+            </aside>
+          </div>
+        </section>
+
+        <!-- sales pipeline (owner, accounts; sales sees its own) -->
+        <section class="ow-page" data-page="pipeline" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow" id="spLine"></p>
+              <h1>Sales pipeline</h1>
+              <p class="ow-lead">Every open deal by stage, the quotes waiting for an answer, and what has sold.</p>
+            </div>
+            <label class="ow-who"
+              >Salesperson
+              <select id="spWho"></select
+            ></label>
+          </section>
+          <section class="ow-kpis" id="spKpis" aria-label="Sales"></section>
+          <section class="ow-board" id="spBoard" aria-label="Open deals by stage"></section>
+          <div class="ow-split ow-split-even">
+            <section class="ow-card ow-table-card">
+              <h2>Quotes</h2>
+              <table class="ow-table" id="spQuotes">
+                <thead>
+                  <tr></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="spQuotesEmpty" class="ow-empty" hidden>No quotes yet.</p>
+            </section>
+            <section class="ow-card ow-table-card">
+              <h2>Sales by product, this FY</h2>
+              <table class="ow-table" id="spProducts">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="num">Qty</th>
+                    <th class="num">Schools</th>
+                    <th class="num">Value</th>
+                    <th><span class="ow-sr">Share</span></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="spProductsEmpty" class="ow-empty" hidden>Nothing won yet this year. Won quotes show here.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- leads & follow-ups -->
+        <section class="ow-page" data-page="leads" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow">Sales</p>
+              <h1>Leads &amp; follow-ups</h1>
+              <p class="ow-lead">Who to call today, what was said last time, and the quotes for each school.</p>
+            </div>
+            <button class="ow-btn ow-primary" id="ldNew" type="button" hidden>New lead</button>
+          </section>
+          <div class="ow-filter" id="ldTabs" role="group" aria-label="Show"></div>
+          <div class="ow-split">
+            <section class="ow-card ow-table-card">
+              <table class="ow-table" id="ldTable">
+                <thead>
+                  <tr></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="ldEmpty" class="ow-empty" hidden></p>
+            </section>
+            <aside class="ow-card ow-edit ow-edit-wide" id="ldEdit" aria-labelledby="ldTitle">
+              <button class="ow-btn ow-small ow-edit-close" type="button" id="ldClose">Close</button>
+              <p class="ow-eyebrow" id="ldKind">Lead</p>
+              <h2 id="ldTitle">Pick a school</h2>
+              <p class="ow-lead" id="ldHint">Pick a row to log a call, set the next follow-up or make a quote.</p>
+              <div id="ldBody" hidden></div>
             </aside>
           </div>
         </section>

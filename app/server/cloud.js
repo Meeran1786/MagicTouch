@@ -29,7 +29,18 @@ import fs from "node:fs";
 import path from "node:path";
 import { createApi, hashPassword, verifyPassword, dayKey } from "./api.js";
 import { createFileStore } from "./store-file.js";
-import { createOffice, can, PERMS, AREAS, ROLE_NAMES, PRODUCT_TYPES, SOLD_PER, GST_RATES } from "./office.js";
+import {
+  createOffice,
+  can,
+  PERMS,
+  AREAS,
+  ROLE_NAMES,
+  PRODUCT_TYPES,
+  SOLD_PER,
+  GST_RATES,
+  LEAD_STAGES,
+  STAGE_NAMES,
+} from "./office.js";
 import { STATES, inr2 } from "../public/shared/billing.js";
 import { invoicePdf } from "./invoice-pdf.js";
 import { sendMail as realSendMail, emailList } from "./mailer.js";
@@ -310,6 +321,27 @@ ${pay.map((x) => `<p style="margin:4px 0">${esc(x)}</p>`).join("")}<p>Please quo
 <p>Thank you,<br>${esc(company.name)}</p></div>`;
     return { subject, text, html };
   }
+  // the email that carries a quote (its PDF is attached)
+  function quoteMail(q, company) {
+    const day = (ymd) =>
+      new Date(ymd + "T00:00:00Z").toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+    const amount = "₹" + inr2(q.totals.total);
+    const esc = (t) =>
+      String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const subject = `MagicTouch quotation ${q.no} for ${q.billTo.name} · ${amount}`;
+    const text = `Dear ${q.billTo.name},\n\nThank you for your interest in MagicTouch. Please find attached our quotation ${q.no} for ${amount} (GST included), valid until ${day(q.validUntil)}.\n\nWe will be glad to answer any questions or arrange a demo in your classroom.\n\nThank you,\n${company.name}`;
+    const html = `<div style="font-family:Calibri,Carlito,Arial,sans-serif;color:#242430;font-size:15px;line-height:1.5;max-width:560px">
+<p style="font:700 20px Cambria,Georgia,serif;color:#631654;margin:0 0 12px">${esc(company.name)}</p>
+<p>Dear ${esc(q.billTo.name)},</p><p>Thank you for your interest in MagicTouch. Please find attached our quotation <b>${esc(q.no)}</b>.</p>
+<table style="border-collapse:collapse;margin:12px 0;background:#F7F1F5;border-radius:10px"><tr><td style="padding:10px 16px">Amount (GST included)</td><td style="padding:10px 16px;font-weight:700">${esc(amount)}</td></tr><tr><td style="padding:10px 16px">Valid until</td><td style="padding:10px 16px;font-weight:700">${esc(day(q.validUntil))}</td></tr></table>
+<p>We will be glad to answer any questions or arrange a demo in your classroom.</p><p>Thank you,<br>${esc(company.name)}</p></div>`;
+    return { subject, text, html };
+  }
   async function ownerHandle({ method, p, headers, body, query = {}, ip }) {
     if (p === "/api/owner/login" && method === "POST") {
       const o = readOwner();
@@ -512,6 +544,114 @@ ${pay.map((x) => `<p style="margin:4px 0">${esc(x)}</p>`).join("")}<p>Please quo
             return err(502, e.message);
           }
           return ok({ invoice: office.invoice(inv.id, timeZone) });
+        }
+      } catch (e) {
+        return err(400, e.message);
+      }
+      return err(404, "Not found.");
+    }
+
+    // ── sales: leads, follow-ups, quotes. Sales sees and changes only its own; Accounts reads. ──
+    if (p.startsWith("/api/owner/lead") || p.startsWith("/api/owner/quote")) {
+      const area = p.startsWith("/api/owner/lead") ? "leads" : "quotes";
+      if (!need(area)) return deny();
+      const level = (PERMS[role] || {})[area];
+      const mine = level === "own" ? who.username : null;
+      const write = level === "full" || level === "own";
+      if (method !== "GET" && !write) return deny();
+      const ownsLead = (id) => {
+        const l = office.lead(String(id || ""));
+        if (!l) throw new Error("No such lead.");
+        if (mine && l.owner !== mine) throw new Error("This lead belongs to someone else.");
+        return l;
+      };
+      const ownsQuote = (id) => {
+        const q = office.quote(String(id || ""));
+        if (mine && q.owner !== mine) throw new Error("This quote belongs to someone else.");
+        return q;
+      };
+      try {
+        if (p === "/api/owner/leads" && method === "GET")
+          return ok({
+            leads: office.leads(mine),
+            quotes: office.quotes(mine),
+            products: office.products().filter((x) => !x.retired),
+            people: office.people(),
+            owner: (readOwner() || {}).username,
+            ownerName: (readOwner() || {}).name || "Owner",
+            stages: LEAD_STAGES,
+            stageNames: STAGE_NAMES,
+            states: STATES,
+            homeState: office.settings().company.state || "36",
+            canWrite: write,
+            canAssign: role === "owner",
+            capDiscount: role !== "owner",
+            canMail: !!office.settings(true).smtp.host,
+            me: who.username,
+          });
+        if (p === "/api/owner/leads" && method === "POST") {
+          if (body.id) ownsLead(body.id);
+          return ok({ lead: office.saveLead(who.username, body, { canAssign: role === "owner" }) });
+        }
+        if (p === "/api/owner/lead/log" && method === "POST") {
+          ownsLead(body.id);
+          return ok({ lead: office.logLead(who.username, String(body.id), body) });
+        }
+        if (p === "/api/owner/quotes" && method === "POST") {
+          if (body.id) ownsQuote(body.id);
+          ownsLead(body.leadId || (body.id && office.quote(String(body.id)).leadId));
+          return ok({ quote: office.saveQuote(who.username, body, { capDiscount: role !== "owner", timeZone }) });
+        }
+        if (p === "/api/owner/quote/delete" && method === "POST") {
+          ownsQuote(body.id);
+          office.deleteQuote(who.username, String(body.id));
+          return ok({ ok: true });
+        }
+        if (p === "/api/owner/quote/send" && method === "POST") {
+          ownsQuote(body.id);
+          return ok({ quote: office.sendQuote(who.username, String(body.id), timeZone) });
+        }
+        if (p === "/api/owner/quote/won" && method === "POST") {
+          ownsQuote(body.id);
+          return ok(office.winQuote(who.username, String(body.id), timeZone));
+        }
+        if (p === "/api/owner/quote/pdf" && method === "GET") {
+          const q = ownsQuote(query.id);
+          if (!q.no) return err(400, "Send the quote first: it gets its number then.");
+          return ok({ file: q.no + ".pdf", pdf: invoicePdf({ ...q, kind: "quote" }, q.company).toString("base64") });
+        }
+        if (p === "/api/owner/quote/email" && method === "POST") {
+          const q = ownsQuote(body.id);
+          if (!q.no) return err(400, "Send the quote first: it gets its number then.");
+          const to = emailList(body.to || q.billTo.email);
+          if (!to.length) return err(400, "Add the school's email address to the lead first.");
+          const { smtp, company } = office.settings(true);
+          const c = q.company || company;
+          const mail = quoteMail(q, c);
+          const entry = { by: who.username, to, subject: mail.subject };
+          const m = office.member(who.username);
+          try {
+            await sendMail(smtp, {
+              from: smtp.from || smtp.user,
+              fromName: smtp.fromName || company.name,
+              to,
+              cc: emailList([smtp.cc, m && m.email].filter(Boolean).join(",")),
+              replyTo: (m && m.email) || smtp.replyTo || undefined,
+              ...mail,
+              attachments: [
+                {
+                  filename: q.no + ".pdf",
+                  contentType: "application/pdf",
+                  content: invoicePdf({ ...q, kind: "quote" }, c),
+                },
+              ],
+            });
+            office.logQuoteEmail(q.id, { ...entry, ok: true });
+          } catch (e) {
+            office.logQuoteEmail(q.id, { ...entry, ok: false, error: e.message });
+            return err(502, e.message);
+          }
+          return ok({ quote: office.quote(q.id) });
         }
       } catch (e) {
         return err(400, e.message);
