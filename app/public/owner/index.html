@@ -59,11 +59,24 @@
             ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-5h4v5" /></svg
             >Schools &amp; licences</a
           >
+          <a href="#billing" data-page="billing" data-area="invoices"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3" /></svg
+            >Billing &amp; invoices</a
+          >
           <a href="#team" data-page="team" data-area="team"
             ><svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="9" cy="8" r="3.5" />
               <path d="M2.5 20c.8-3.8 3.4-6 6.5-6s5.7 2.2 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2 .8 3.2 3 3.5 6" /></svg
             >Team &amp; roles</a
+          >
+          <a href="#settings" data-page="settings" data-area="team"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"
+              /></svg
+            >Settings</a
           >
         </div>
         <div class="ow-me">
@@ -274,6 +287,136 @@
                 <div id="prHist" class="ow-hist"></div>
               </form>
             </aside>
+          </div>
+        </section>
+
+        <!-- billing & invoices (owner, accounts) -->
+        <section class="ow-page" data-page="billing" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow" id="biLine"></p>
+              <h1>Billing &amp; invoices</h1>
+              <p class="ow-lead">
+                Raise GST invoices, email them with the PDF, record payments, put mistakes right with a credit note.
+              </p>
+            </div>
+            <button class="ow-btn ow-primary" id="biNew" type="button" data-need="invoices">New invoice</button>
+          </section>
+          <p class="ow-warn" id="biSetup" hidden></p>
+          <section class="ow-kpis ow-money" id="biKpis" aria-label="Money"></section>
+          <section class="ow-card ow-age" id="biAge" aria-label="Money owed, by age"></section>
+          <div class="ow-filter" id="biTabs" role="group" aria-label="Show"></div>
+          <div class="ow-split">
+            <section class="ow-card ow-table-card">
+              <table class="ow-table" id="biTable">
+                <thead>
+                  <tr>
+                    <th>Invoice</th>
+                    <th>School</th>
+                    <th>For</th>
+                    <th class="num">Amount</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="biEmpty" class="ow-empty" hidden>No invoices yet.</p>
+            </section>
+            <aside class="ow-card ow-edit ow-edit-wide" id="biEdit" aria-labelledby="biTitle">
+              <button class="ow-btn ow-small ow-edit-close" type="button" id="biClose">Close</button>
+              <p class="ow-eyebrow" id="biKind">Invoice</p>
+              <h2 id="biTitle">Pick an invoice</h2>
+              <p class="ow-lead" id="biHint">Pick a row, or make a new invoice.</p>
+              <div id="biBody" hidden></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- settings (owner only) -->
+        <section class="ow-page" data-page="settings" hidden>
+          <section class="ow-head">
+            <div>
+              <p class="ow-eyebrow">Printed on every invoice</p>
+              <h1>Settings</h1>
+              <p class="ow-lead">Company details for GST invoices, and the mailbox invoices are sent from.</p>
+            </div>
+          </section>
+          <div class="ow-split ow-split-even">
+            <form class="ow-card ow-form" id="stCompany">
+              <h2>Company details</h2>
+              <label>Legal name <input name="name" maxlength="120" required /></label>
+              <label>Address <textarea name="address" rows="3" maxlength="300"></textarea></label>
+              <div class="ow-two">
+                <label
+                  >State
+                  <select name="state" id="stState"></select
+                ></label>
+                <label>GSTIN <input name="gstin" maxlength="15" placeholder="36ABCDE1234F1Z5" /></label>
+              </div>
+              <div class="ow-two">
+                <label>PAN <input name="pan" maxlength="10" /></label>
+                <label>Phone <input name="phone" maxlength="20" inputmode="tel" /></label>
+              </div>
+              <label>Email on the invoice <input name="email" type="email" maxlength="120" /></label>
+              <h3 class="ow-h3">Where payments go</h3>
+              <div class="ow-two">
+                <label>Bank <input name="bankName" maxlength="60" /></label>
+                <label>Account name <input name="accountName" maxlength="120" /></label>
+              </div>
+              <div class="ow-two">
+                <label>Account number <input name="account" maxlength="20" inputmode="numeric" /></label>
+                <label>IFSC <input name="ifsc" maxlength="11" /></label>
+              </div>
+              <label>UPI ID <input name="upi" maxlength="60" /></label>
+              <div class="ow-two">
+                <label>Payment terms (days) <input name="terms" type="number" min="0" max="120" /></label>
+                <label>Invoice prefix <input name="prefix" maxlength="6" /></label>
+              </div>
+              <p class="ow-note">Invoices already sent keep the details they were made with.</p>
+              <button class="ow-btn ow-primary" type="submit">Save company details</button>
+              <p class="ow-msg" id="stCompanyMsg" role="status"></p>
+            </form>
+            <form class="ow-card ow-form" id="stMail">
+              <h2>Email from the system</h2>
+              <p class="ow-lead">
+                Invoices and receipts go out from your own mailbox. Turn on two-step sign-in there and make an
+                <b>app password</b> for MagicTouch; put it below.
+              </p>
+              <label
+                >Provider
+                <select id="stProvider">
+                  <option value="">Choose to fill in the server…</option>
+                  <option value="smtp.gmail.com|587">Google Workspace / Gmail</option>
+                  <option value="smtp.zoho.in|587">Zoho Mail (India)</option>
+                  <option value="smtp.office365.com|587">Microsoft 365 / Outlook</option>
+                  <option value="smtpout.secureserver.net|465">GoDaddy</option>
+                </select></label
+              >
+              <div class="ow-two">
+                <label>Mail server <input name="host" maxlength="120" placeholder="smtp.gmail.com" /></label>
+                <label>Port <input name="port" type="number" placeholder="587" /></label>
+              </div>
+              <label>Mailbox (user name) <input name="user" maxlength="120" autocomplete="off" /></label>
+              <label
+                >App password
+                <input name="pass" type="password" maxlength="200" autocomplete="new-password" id="stPass"
+              /></label>
+              <div class="ow-two">
+                <label>Send as <input name="from" type="email" maxlength="120" placeholder="billing@…" /></label>
+                <label>Sender name <input name="fromName" maxlength="60" placeholder="Maqsusi EduTech" /></label>
+              </div>
+              <div class="ow-two">
+                <label>Replies go to <input name="replyTo" type="email" maxlength="120" /></label>
+                <label>Copy every invoice to <input name="cc" maxlength="200" /></label>
+              </div>
+              <button class="ow-btn ow-primary" type="submit">Save email settings</button>
+              <p class="ow-msg" id="stMailMsg" role="status"></p>
+              <div class="ow-row">
+                <label class="ow-grow">Send a test to <input id="stTestTo" type="email" /></label>
+                <button class="ow-btn" type="button" id="stTest">Send a test email</button>
+              </div>
+            </form>
           </div>
         </section>
 

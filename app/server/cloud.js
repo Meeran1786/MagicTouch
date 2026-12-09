@@ -30,6 +30,9 @@ import path from "node:path";
 import { createApi, hashPassword, verifyPassword, dayKey } from "./api.js";
 import { createFileStore } from "./store-file.js";
 import { createOffice, can, PERMS, AREAS, ROLE_NAMES, PRODUCT_TYPES, SOLD_PER, GST_RATES } from "./office.js";
+import { STATES, inr2 } from "../public/shared/billing.js";
+import { invoicePdf } from "./invoice-pdf.js";
+import { sendMail as realSendMail, emailList } from "./mailer.js";
 import { applyItems } from "./sync.js";
 import { SCHOOL_ID_RE, homeItems, snapshotIndex, slugProblem, slugOfHost } from "../public/shared/online.js";
 
@@ -39,7 +42,14 @@ const PHONE_API = /^\/api\/((student|parent)\/|branding$)/;
 
 // domain: with "magictouch.maqsusi.education", a school with the short name "ms" is also served at
 // https://ms.magictouch.maqsusi.education/tutor/ and /parent/ (wildcard DNS and certificate).
-export function createCloud({ dir, domain = "", now = () => Date.now(), log = console, timeZone = "Asia/Kolkata" }) {
+export function createCloud({
+  dir,
+  domain = "",
+  now = () => Date.now(),
+  log = console,
+  timeZone = "Asia/Kolkata",
+  sendMail = realSendMail,
+}) {
   fs.mkdirSync(path.join(dir, "schools"), { recursive: true });
   const regFile = path.join(dir, "schools.json");
   const readReg = () => {
@@ -253,6 +263,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
           : {}),
         walls: Number(s.walls) || 0,
         startsOn: s.startsOn || "",
+        billing: s.billing || { name: "", address: "", state: "", gstin: "", emails: "" },
         renewals: (s.renewals || []).slice(0, 10),
         ...(s.off ? { wallsUsed: null, students: 0, sections: 0, minutes7: 0, activeDays7: 0 } : await schoolFacts(id)),
       });
@@ -260,6 +271,44 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       x.status = licenceStatus(x);
     }
     return out.sort((a, b) => a.name.localeCompare(b.name));
+  }
+  // the email that carries an invoice or credit note (its PDF is attached)
+  function invoiceMail(inv, company) {
+    const credit = inv.kind === "credit";
+    const day = (ymd) =>
+      new Date(ymd + "T00:00:00Z").toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+    const amount = "₹" + inr2(inv.total);
+    const subject = credit
+      ? `MagicTouch credit note ${inv.no} · ${amount} (cancels ${inv.against})`
+      : `MagicTouch invoice ${inv.no} · ${amount} due ${day(inv.due)}`;
+    const pay = [
+      company.bankName || company.account
+        ? `Bank: ${company.bankName || ""} · A/c ${company.account || ""} · IFSC ${company.ifsc || ""}`
+        : "",
+      company.upi ? `UPI: ${company.upi}` : "",
+    ].filter(Boolean);
+    const esc = (t) =>
+      String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const text = credit
+      ? `Dear ${inv.billTo.name},\n\nPlease find attached credit note ${inv.no} for ${amount}. It cancels invoice ${inv.against}.\nReason: ${inv.reason}\n\nThank you,\n${company.name}`
+      : `Dear ${inv.billTo.name},\n\nPlease find attached MagicTouch invoice ${inv.no} dated ${day(inv.date)} for ${amount}, due on ${day(inv.due)}.\n${pay.join("\n")}\nPlease quote ${inv.no} with your payment.\n\nThank you,\n${company.name}`;
+    const html = `<div style="font-family:Calibri,Carlito,Arial,sans-serif;color:#242430;font-size:15px;line-height:1.5;max-width:560px">
+<p style="font:700 20px Cambria,Georgia,serif;color:#631654;margin:0 0 12px">${esc(company.name)}</p>
+<p>Dear ${esc(inv.billTo.name)},</p>
+${
+  credit
+    ? `<p>Please find attached credit note <b>${esc(inv.no)}</b> for <b>${esc(amount)}</b>. It cancels invoice ${esc(inv.against)}.</p><p>Reason: ${esc(inv.reason)}</p>`
+    : `<p>Please find attached MagicTouch invoice <b>${esc(inv.no)}</b> dated ${esc(day(inv.date))}.</p>
+<table style="border-collapse:collapse;margin:12px 0;background:#F7F1F5;border-radius:10px"><tr><td style="padding:10px 16px">Amount</td><td style="padding:10px 16px;font-weight:700">${esc(amount)}</td></tr><tr><td style="padding:10px 16px">Due on</td><td style="padding:10px 16px;font-weight:700">${esc(day(inv.due))}</td></tr></table>
+${pay.map((x) => `<p style="margin:4px 0">${esc(x)}</p>`).join("")}<p>Please quote <b>${esc(inv.no)}</b> with your payment.</p>`
+}
+<p>Thank you,<br>${esc(company.name)}</p></div>`;
+    return { subject, text, html };
   }
   async function ownerHandle({ method, p, headers, body, query = {}, ip }) {
     if (p === "/api/owner/login" && method === "POST") {
@@ -358,6 +407,110 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       }
     }
 
+    // ── settings: company details on invoices, the mailbox they are sent from (owner only) ──
+    if (p === "/api/owner/settings" && method === "GET") {
+      if (!need("invoices")) return deny();
+      return ok({ ...office.settings(), states: STATES, canEdit: need("team", "full") });
+    }
+    if (p === "/api/owner/settings" && method === "POST") {
+      if (!need("team", "full")) return deny();
+      try {
+        return ok({ ...office.saveSettings(who.username, body), states: STATES, canEdit: true });
+      } catch (e) {
+        return err(400, e.message);
+      }
+    }
+    if (p === "/api/owner/settings/test-email" && method === "POST") {
+      if (!need("team", "full")) return deny();
+      const to = emailList(body.to);
+      if (!to.length) return err(400, "Give an address to send the test to.");
+      const { smtp, company } = office.settings(true);
+      try {
+        await sendMail(smtp, {
+          from: smtp.from || smtp.user,
+          fromName: smtp.fromName || company.name,
+          to,
+          subject: "MagicTouch: test email",
+          text: "This is a test from the MagicTouch owner console. Invoices will be sent like this.",
+          html: "<p>This is a test from the <b>MagicTouch owner console</b>. Invoices will be sent like this.</p>",
+        });
+        office.note(who.username, `sent a test email to ${to.join(", ")}`);
+        return ok({ ok: true });
+      } catch (e) {
+        return err(502, e.message);
+      }
+    }
+
+    // ── billing & invoices (owner, accounts) ──
+    if (p.startsWith("/api/owner/invoice")) {
+      if (!need("invoices", method === "GET" ? "view" : "full")) return deny();
+      const schoolOf = (id) =>
+        id && reg.schools[id] ? { id, name: reg.schools[id].name, billing: reg.schools[id].billing } : null;
+      try {
+        if (p === "/api/owner/invoices" && method === "GET")
+          return ok({ invoices: office.invoices(timeZone), states: STATES, company: office.settings().company });
+        if (p === "/api/owner/invoice" && method === "GET")
+          return ok({ invoice: office.invoice(String(query.id || ""), timeZone) });
+        if (p === "/api/owner/invoices" && method === "POST") {
+          const sc = schoolOf(String(body.schoolId || ""));
+          if (body.schoolId && !sc) return err(404, "No such school.");
+          return ok({ invoice: office.saveDraft(who.username, body, sc, timeZone) });
+        }
+        if (p === "/api/owner/invoice/delete" && method === "POST") {
+          office.deleteDraft(who.username, String(body.id || ""));
+          return ok({ ok: true });
+        }
+        if (p === "/api/owner/invoice/issue" && method === "POST")
+          return ok({ invoice: office.issue(who.username, String(body.id || ""), timeZone) });
+        if (p === "/api/owner/invoice/payment" && method === "POST")
+          return ok({ invoice: office.recordPayment(who.username, String(body.id || ""), body, timeZone) });
+        if (p === "/api/owner/invoice/credit" && method === "POST")
+          return ok({ invoice: office.creditNote(who.username, String(body.id || ""), body.reason, timeZone) });
+        if (p === "/api/owner/invoice/pdf" && method === "GET") {
+          const inv = office.invoice(String(query.id || ""), timeZone);
+          if (inv.status !== "issued") return err(400, "Issue the invoice first.");
+          return ok({
+            file: inv.no.replace(/\//g, "-") + ".pdf",
+            pdf: invoicePdf(inv, inv.company).toString("base64"),
+          });
+        }
+        if (p === "/api/owner/invoice/email" && method === "POST") {
+          const inv = office.invoice(String(body.id || ""), timeZone);
+          if (inv.status !== "issued") return err(400, "Issue the invoice first.");
+          const to = emailList(body.to || inv.billTo.emails);
+          if (!to.length) return err(400, "Add the school's email address to its billing details first.");
+          const { smtp, company } = office.settings(true);
+          const mail = invoiceMail(inv, inv.company || company);
+          const entry = { by: who.username, to, subject: mail.subject };
+          try {
+            await sendMail(smtp, {
+              from: smtp.from || smtp.user,
+              fromName: smtp.fromName || company.name,
+              to,
+              cc: emailList(smtp.cc),
+              replyTo: smtp.replyTo || undefined,
+              ...mail,
+              attachments: [
+                {
+                  filename: inv.no.replace(/\//g, "-") + ".pdf",
+                  contentType: "application/pdf",
+                  content: invoicePdf(inv, inv.company),
+                },
+              ],
+            });
+            office.logEmail(inv.id, { ...entry, ok: true });
+          } catch (e) {
+            office.logEmail(inv.id, { ...entry, ok: false, error: e.message });
+            return err(502, e.message);
+          }
+          return ok({ invoice: office.invoice(inv.id, timeZone) });
+        }
+      } catch (e) {
+        return err(400, e.message);
+      }
+      return err(404, "Not found.");
+    }
+
     // ── team & roles (owner only) ──
     if (p.startsWith("/api/owner/team")) {
       if (!need("team", "full")) return deny();
@@ -431,6 +584,12 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
         en = dates.validUntil ?? s.validUntil;
       if (st && en && st > en) return err(400, "The licence cannot end before it starts.");
       if (body.languages !== undefined && !Array.isArray(body.languages)) return err(400, "Unknown languages.");
+      let billing;
+      try {
+        if (body.billing !== undefined) billing = office.checkBillTo(body.billing);
+      } catch (e) {
+        return err(400, e.message);
+      }
       try {
         if (body.slug !== undefined) cloudApi.setSlug(id, String(body.slug || "").trim());
         if (body.hosting !== undefined) {
@@ -456,6 +615,7 @@ export function createCloud({ dir, domain = "", now = () => Date.now(), log = co
       if (pl !== undefined) s.plan = pl;
       if (body.note !== undefined) s.note = String(body.note || "").slice(0, 300);
       if (w !== undefined) s.walls = w;
+      if (billing) s.billing = billing;
       Object.assign(s, dates);
       writeReg();
       office.note(

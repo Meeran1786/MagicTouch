@@ -8,6 +8,9 @@
 // for it (they reach the school at its next sync), plan, validity and a note; it can add a school
 // (the key is shown once), rotate a key, change a short name, or turn a school off. A school MagicTouch
 // hosts online gets a one-time setup link to send instead of an id and key.
+import { initBilling, initSettings } from "./billing-ui.js";
+import { STATES as STATE_LIST } from "/shared/billing.js";
+
 const TOKEN = "mtOwnerToken";
 const LANGS = [
   ["hi-IN", "हिंदी", "Hindi"],
@@ -186,6 +189,7 @@ function schoolPanel(s) {
             : `<button class="ow-btn" type="button" data-act="setup">${s.setupWaiting ? "New setup link" : "Make the setup link"}</button>`
           : `<button class="ow-btn" type="button" data-act="key">New school key</button>`
       }
+      ${may("invoices", "full") ? '<button class="ow-btn" type="button" data-act="invoice">New invoice</button>' : ""}
       <button class="ow-btn ow-danger" type="button" data-act="off">${s.off ? "Turn the school on" : "Turn the school off"}</button>
     </div>`
     }
@@ -212,6 +216,14 @@ function schoolPanel(s) {
         <label class="ow-lang" title="MagicTeacher's Write with AI: teachers draft questions with Claude. Works only when the cloud has an Anthropic key."><input type="checkbox" data-ai${s.ai ? " checked" : ""} /> Write with AI (add-on)</label>
         <div><span class="ow-label">Second languages</span><span class="ow-hint">English is always on. A language reaches the school at its next sync.</span><div class="ow-langs">${langs}</div></div>
         <label>Note <input data-f="note" value="${esc(s.note)}" maxlength="300" placeholder="Contact person, phone, what was promised …" /></label>
+        <span class="ow-label">Billing details (on its invoices)</span>
+        <label>Legal name <input data-bill="name" value="${esc(s.billing.name)}" maxlength="120" placeholder="${esc(s.name)}" /></label>
+        <label>Address <textarea data-bill="address" rows="2" maxlength="300">${esc(s.billing.address)}</textarea></label>
+        <div class="ow-two">
+          <label>State <select data-bill="state"><option value="">Pick</option>${STATE_LIST.map(([c, n]) => `<option value="${c}"${c === s.billing.state ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
+          <label>GSTIN <input data-bill="gstin" value="${esc(s.billing.gstin)}" maxlength="15" placeholder="if registered" /></label>
+        </div>
+        <label>Invoice emails <input data-bill="emails" value="${esc(s.billing.emails)}" maxlength="300" placeholder="principal@school.in" /></label>
         ${ro ? "" : '<button class="ow-btn ow-primary" type="button" data-act="save">Save changes</button>'}
       </${ro ? "fieldset" : "div"}>
     </details>
@@ -252,7 +264,15 @@ async function load() {
   if (scSel) openSchool(scSel);
 }
 
-const PAGES = { products: loadProducts, schools: load, team: loadTeam };
+const billing = initBilling({ api, $, esc, may, when });
+const settings = initSettings({ api, $, esc });
+const PAGES = {
+  products: loadProducts,
+  schools: load,
+  billing: billing.load,
+  team: loadTeam,
+  settings: settings.load,
+};
 
 async function go(p) {
   const allowed = [...document.querySelectorAll("#owNav a")].filter((a) => !a.hidden).map((a) => a.dataset.page);
@@ -453,6 +473,11 @@ $("scBody").addEventListener("click", async (e) => {
       showLink(s.name, s.home, r.link);
       return;
     }
+    if (b.dataset.act === "invoice") {
+      await go("billing");
+      billing.startFor(id);
+      return;
+    }
     if (b.dataset.act === "renew") {
       const months = Number($("scMonths").value);
       if (!confirm(`Renew ${s.name} for ${months} months?`)) return;
@@ -472,6 +497,9 @@ $("scBody").addEventListener("click", async (e) => {
       const body = { id };
       for (const el of box.querySelectorAll("[data-f]")) body[el.dataset.f] = el.value;
       body.walls = Number(body.walls || 0);
+      body.billing = Object.fromEntries(
+        [...box.querySelectorAll("[data-bill]")].map((el) => [el.dataset.bill, el.value]),
+      );
       body.languages = [...box.querySelectorAll("[data-lang]:checked")].map((i) => i.dataset.lang);
       body.ai = !!box.querySelector("[data-ai]:checked");
       r = await api("/api/owner/school", body);

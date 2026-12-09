@@ -7,6 +7,12 @@
 //   team      username → { name, role, email, phone, salt, hash, off, created, lastLogin, invite }
 //   products  [{ id, name, desc, type, per, price, gst, code, maxDiscount, retired, history }]
 //   log       the newest 500 things people did ({ at, by, text })
+//   settings  { company: what goes on every invoice, smtp: the mailbox invoices are sent from }
+//   invoices  GST invoices and credit notes; counters: the next number per kind and financial year
+//
+// An invoice is a draft until it is issued: then it gets the next number of its financial year
+// (MT/26-27/0001, no gaps) and is never changed again. A mistake is put right with a credit note
+// (MT-CN/26-27/0001) that cancels it, and a new invoice.
 //
 // The owner login stays in owner.json (made with `cloud-index.js set-owner`); team members get a
 // one-time link (/owner/?invite=…) to make their own password, the same way a school gets its
@@ -16,6 +22,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { hashPassword, verifyPassword } from "./api.js";
+import { STATES, GSTIN_RE, PAN_RE, fyOf, invoiceTotals, invoiceStatus, addDaysYmd } from "../public/shared/billing.js";
+import { isEmail, emailList } from "./mailer.js";
 
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
 
@@ -170,6 +178,11 @@ export function createOffice({ dir, now = () => Date.now() }) {
   db.team ||= {};
   db.products ||= [];
   db.log ||= [];
+  db.settings ||= {};
+  db.settings.company ||= { name: "Maqsusi EduTech", state: "36", terms: 15, prefix: "MT" };
+  db.settings.smtp ||= {};
+  db.invoices ||= [];
+  db.counters ||= {};
 
   const log = (by, text) => {
     db.log.unshift({ at: new Date(now()).toISOString(), by, text: clean(text, 240) });
@@ -241,6 +254,78 @@ export function createOffice({ dir, now = () => Date.now() }) {
     return p;
   }
   const inr = (v) => "₹" + Number(v || 0).toLocaleString("en-IN");
+  const todayOf = (timeZone) =>
+    new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(now());
+  const YMD = /^\d{4}-\d{2}-\d{2}$/;
+  const STATE_CODES = new Set(STATES.map((x) => x[0]));
+  function checkBillTo(b = {}) {
+    const out = {
+      name: clean(b.name, 120),
+      address: String(b.address ?? "")
+        .replace(/[ \t]+/g, " ")
+        .trim()
+        .slice(0, 300),
+      state: clean(b.state, 2),
+      gstin: clean(b.gstin, 15).toUpperCase(),
+      emails: emailList(b.emails).slice(0, 5).join(", "),
+    };
+    if (out.state && !STATE_CODES.has(out.state)) throw new Error("Pick the school's state.");
+    if (out.gstin && !GSTIN_RE.test(out.gstin))
+      throw new Error("The school's GSTIN does not look right (15 characters).");
+    if (out.gstin && out.state && out.gstin.slice(0, 2) !== out.state)
+      throw new Error("The GSTIN's first two digits must be the state code.");
+    return out;
+  }
+  function checkLines(lines) {
+    if (!Array.isArray(lines)) throw new Error("No invoice lines.");
+    if (lines.length > 30) throw new Error("At most 30 lines on one invoice.");
+    return lines.map((l, i) => {
+      const p = l.productId ? db.products.find((x) => x.id === l.productId) : null;
+      if (l.productId && !p) throw new Error(`Line ${i + 1}: no such product.`);
+      const name = clean(l.name ?? (p && p.name), 120);
+      if (!name) throw new Error(`Line ${i + 1} needs a name.`);
+      const qty = Number(l.qty);
+      if (!Number.isFinite(qty) || qty <= 0 || qty > 100000) throw new Error(`Line ${i + 1}: give how many.`);
+      const rate = Number(l.rate ?? (p && p.price));
+      if (!Number.isFinite(rate) || rate < 0 || rate > 1e8) throw new Error(`Line ${i + 1}: give the rate before GST.`);
+      const gst = Number(l.gst ?? (p && p.gst) ?? 18);
+      if (![18, 12, 5, 0].includes(gst)) throw new Error(`Line ${i + 1}: GST is 18, 12, 5 or 0 %.`);
+      const discount = Number(l.discount || 0);
+      if (!Number.isFinite(discount) || discount < 0 || discount > 100)
+        throw new Error(`Line ${i + 1}: discount 0 to 100 %.`);
+      const code = clean(l.code ?? (p && p.code), 8);
+      if (code && !/^\d{4,8}$/.test(code)) throw new Error(`Line ${i + 1}: HSN or SAC is 4 to 8 digits.`);
+      return {
+        productId: p ? p.id : null,
+        name,
+        desc: clean(l.desc ?? (p && p.desc), 200),
+        code,
+        qty: Math.round(qty * 100) / 100,
+        unit: clean(l.unit ?? (p && /classroom/.test(p.per) ? "walls" : ""), 12),
+        rate: Math.round(rate * 100) / 100,
+        discount: Math.round(discount * 10) / 10,
+        gst,
+      };
+    });
+  }
+  const findInv = (id) => {
+    const inv = db.invoices.find((x) => x.id === id);
+    if (!inv) throw new Error("No such invoice.");
+    return inv;
+  };
+  const intraOf = (inv) => inv.placeOfSupply === (db.settings.company.state || "36");
+  const withMoney = (inv, today) => {
+    const totals = inv.totals || invoiceTotals(inv.lines, intraOf(inv));
+    const x = { ...inv, totals, total: totals.total };
+    return { ...x, state: invoiceStatus(x, today) };
+  };
+  function nextNumber(kind, date) {
+    const fy = fyOf(date);
+    const key = `${kind}:${fy}`;
+    db.counters[key] = (db.counters[key] || 0) + 1;
+    const pre = (db.settings.company.prefix || "MT") + (kind === "credit" ? "-CN" : "");
+    return { fy, seq: db.counters[key], no: `${pre}/${fy}/${String(db.counters[key]).padStart(4, "0")}` };
+  }
 
   return {
     file,
@@ -364,6 +449,237 @@ export function createOffice({ dir, now = () => Date.now() }) {
       log(by, `made a new sign-in link for ${m.name}`);
       write();
       return code;
+    },
+
+    checkBillTo,
+    // ── settings (owner) ──
+    settings(withSecret = false) {
+      const { pass, ...smtp } = db.settings.smtp;
+      return {
+        company: { ...db.settings.company },
+        smtp: withSecret ? { ...db.settings.smtp } : { ...smtp, passSet: !!pass },
+      };
+    },
+    saveSettings(by, b) {
+      if (b.company) {
+        const c = { ...db.settings.company };
+        for (const k of ["name", "accountName", "bankName", "upi", "phone"])
+          if (b.company[k] !== undefined) c[k] = clean(b.company[k], 120);
+        if (b.company.address !== undefined)
+          c.address = String(b.company.address || "")
+            .replace(/[ \t]+/g, " ")
+            .trim()
+            .slice(0, 300);
+        if (b.company.state !== undefined) {
+          if (!STATE_CODES.has(String(b.company.state))) throw new Error("Pick the company's state.");
+          c.state = String(b.company.state);
+        }
+        if (b.company.gstin !== undefined) {
+          const g = clean(b.company.gstin, 15).toUpperCase();
+          if (g && !GSTIN_RE.test(g)) throw new Error("The GSTIN does not look right (15 characters).");
+          c.gstin = g;
+        }
+        if (b.company.pan !== undefined) {
+          const p = clean(b.company.pan, 10).toUpperCase();
+          if (p && !PAN_RE.test(p)) throw new Error("The PAN does not look right (10 characters).");
+          c.pan = p;
+        }
+        if (c.gstin && c.state && c.gstin.slice(0, 2) !== c.state)
+          throw new Error("The GSTIN's first two digits must be the state code.");
+        if (b.company.email !== undefined) {
+          const e = clean(b.company.email, 120);
+          if (e && !isEmail(e)) throw new Error("The company email does not look right.");
+          c.email = e;
+        }
+        if (b.company.account !== undefined) c.account = clean(b.company.account, 20).replace(/\s/g, "");
+        if (b.company.ifsc !== undefined) {
+          const i = clean(b.company.ifsc, 11).toUpperCase();
+          if (i && !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(i)) throw new Error("The IFSC does not look right (11 characters).");
+          c.ifsc = i;
+        }
+        if (b.company.terms !== undefined) {
+          const t = Number(b.company.terms);
+          if (!Number.isInteger(t) || t < 0 || t > 120) throw new Error("Payment terms: 0 to 120 days.");
+          c.terms = t;
+        }
+        if (b.company.prefix !== undefined) {
+          const p = clean(b.company.prefix, 6).toUpperCase();
+          if (!/^[A-Z]{1,6}$/.test(p)) throw new Error("Invoice prefix: 1 to 6 letters.");
+          c.prefix = p;
+        }
+        db.settings.company = c;
+        log(by, "changed the company details for invoices");
+      }
+      if (b.smtp) {
+        const m = { ...db.settings.smtp };
+        if (b.smtp.host !== undefined) m.host = clean(b.smtp.host, 120);
+        if (b.smtp.port !== undefined && b.smtp.port !== "") {
+          const p = Number(b.smtp.port);
+          if (![25, 465, 587, 2525].includes(p)) throw new Error("The mail port is usually 587 or 465.");
+          m.port = p;
+        }
+        if (b.smtp.user !== undefined) m.user = clean(b.smtp.user, 120);
+        if (b.smtp.pass) m.pass = String(b.smtp.pass).slice(0, 200);
+        for (const k of ["from", "replyTo"])
+          if (b.smtp[k] !== undefined) {
+            const e = clean(b.smtp[k], 120);
+            if (e && !isEmail(e))
+              throw new Error(`The ${k === "from" ? "sender" : "reply-to"} address does not look right.`);
+            m[k] = e;
+          }
+        if (b.smtp.cc !== undefined) m.cc = emailList(b.smtp.cc).slice(0, 3).join(", ");
+        if (b.smtp.fromName !== undefined) m.fromName = clean(b.smtp.fromName, 60);
+        db.settings.smtp = m;
+        log(by, "changed the email settings");
+      }
+      write();
+      return this.settings();
+    },
+
+    // ── invoices ──
+    invoices(timeZone) {
+      const t = todayOf(timeZone);
+      return db.invoices
+        .map((i) => withMoney(i, t))
+        .sort((a, b) => (b.created.at || "").localeCompare(a.created.at || ""));
+    },
+    invoice(id, timeZone) {
+      return withMoney(findInv(id), todayOf(timeZone));
+    },
+    /** Makes or changes a draft. school: { id, name, billing } from the registry. */
+    saveDraft(by, b, school, timeZone) {
+      let inv = b.id ? findInv(b.id) : null;
+      if (inv && inv.status !== "draft")
+        throw new Error("A sent invoice is never changed. Issue a credit note instead.");
+      const billTo = checkBillTo(b.billTo || (school && school.billing) || { name: school && school.name });
+      if (!billTo.name) billTo.name = school ? school.name : "";
+      const pos = clean(b.placeOfSupply || billTo.state || db.settings.company.state || "36", 2);
+      if (!STATE_CODES.has(pos)) throw new Error("Pick the place of supply.");
+      const terms = b.terms !== undefined ? Number(b.terms) : (db.settings.company.terms ?? 15);
+      if (!Number.isInteger(terms) || terms < 0 || terms > 120) throw new Error("Payment terms: 0 to 120 days.");
+      const date = b.date ? String(b.date) : "";
+      if (date && !YMD.test(date)) throw new Error("Give the date as YYYY-MM-DD.");
+      const fields = {
+        schoolId: school ? school.id : null,
+        schoolName: school ? school.name : billTo.name,
+        billTo,
+        placeOfSupply: pos,
+        terms,
+        date,
+        period: clean(b.period, 80),
+        notes: clean(b.notes, 300),
+        lines: checkLines(b.lines || []),
+      };
+      if (inv) Object.assign(inv, fields);
+      else {
+        const n = db.invoices.reduce((a, x) => Math.max(a, Number(x.id.slice(1)) || 0), 0) + 1;
+        inv = {
+          id: "i" + String(n).padStart(5, "0"),
+          kind: "invoice",
+          status: "draft",
+          created: { at: new Date(now()).toISOString(), by },
+          payments: [],
+          emails: [],
+          ...fields,
+        };
+        db.invoices.push(inv);
+        log(by, `started a draft invoice for ${fields.schoolName}`);
+      }
+      write();
+      return withMoney(inv, todayOf(timeZone));
+    },
+    deleteDraft(by, id) {
+      const inv = findInv(id);
+      if (inv.status !== "draft") throw new Error("Only a draft can be deleted.");
+      db.invoices = db.invoices.filter((x) => x !== inv);
+      log(by, `deleted a draft invoice for ${inv.schoolName}`);
+      write();
+    },
+    issue(by, id, timeZone) {
+      const inv = findInv(id);
+      if (inv.status !== "draft") throw new Error("This invoice is already issued.");
+      if (!inv.billTo.name) throw new Error("Give the name the invoice is made out to.");
+      if (!inv.lines.length) throw new Error("Add at least one line.");
+      const date = inv.date || todayOf(timeZone);
+      const totals = invoiceTotals(inv.lines, intraOf(inv));
+      if (totals.total <= 0) throw new Error("The invoice total is zero. Set the prices first.");
+      Object.assign(inv, nextNumber("invoice", date), {
+        status: "issued",
+        date,
+        due: addDaysYmd(date, inv.terms),
+        totals,
+        company: { ...db.settings.company }, // as it was on the day: the PDF stays the same later
+        issued: { at: new Date(now()).toISOString(), by },
+      });
+      log(by, `issued invoice ${inv.no} to ${inv.schoolName} for ${inr(totals.total)}`);
+      write();
+      return withMoney(inv, todayOf(timeZone));
+    },
+    recordPayment(by, id, b, timeZone) {
+      const inv = withMoney(findInv(id), todayOf(timeZone));
+      if (inv.status === "draft" || inv.kind === "credit") throw new Error("Payments are recorded on issued invoices.");
+      if (inv.cancelled) throw new Error("This invoice is cancelled.");
+      const amount = Math.round(Number(b.amount) * 100) / 100;
+      if (!Number.isFinite(amount) || amount <= 0) throw new Error("Give the amount received.");
+      if (amount > inv.state.balance + 0.001)
+        throw new Error(`That is more than the balance (${inr(inv.state.balance)}).`);
+      const mode = ["UPI", "NEFT", "RTGS", "IMPS", "Cheque", "Cash"].includes(b.mode) ? b.mode : null;
+      if (!mode) throw new Error("Pick how it was paid.");
+      const on = b.on ? String(b.on) : todayOf(timeZone);
+      if (!YMD.test(on)) throw new Error("Give the date as YYYY-MM-DD.");
+      const raw = findInv(id);
+      raw.payments.unshift({ on, amount, mode, ref: clean(b.ref, 60), by, at: new Date(now()).toISOString() });
+      log(by, `recorded ${inr(amount)} from ${raw.schoolName} (${mode}) against ${raw.no}`);
+      write();
+      return withMoney(raw, todayOf(timeZone));
+    },
+    /** Cancels an issued invoice with a credit note for its full value. */
+    creditNote(by, id, reason, timeZone) {
+      const inv = findInv(id);
+      if (inv.status !== "issued" || inv.kind !== "invoice")
+        throw new Error("Only an issued invoice gets a credit note.");
+      if (inv.cancelled) throw new Error("This invoice is already cancelled.");
+      const why = clean(reason, 200);
+      if (!why) throw new Error("Say why it is cancelled.");
+      const date = todayOf(timeZone);
+      const n = db.invoices.reduce((a, x) => Math.max(a, Number(x.id.slice(1)) || 0), 0) + 1;
+      const cn = {
+        id: "i" + String(n).padStart(5, "0"),
+        kind: "credit",
+        status: "issued",
+        ...nextNumber("credit", date),
+        against: inv.no,
+        againstId: inv.id,
+        reason: why,
+        schoolId: inv.schoolId,
+        schoolName: inv.schoolName,
+        billTo: { ...inv.billTo },
+        placeOfSupply: inv.placeOfSupply,
+        terms: 0,
+        date,
+        due: date,
+        period: inv.period,
+        notes: "",
+        lines: inv.lines.map((l) => ({ ...l })),
+        totals: inv.totals,
+        company: { ...db.settings.company },
+        created: { at: new Date(now()).toISOString(), by },
+        issued: { at: new Date(now()).toISOString(), by },
+        payments: [],
+        emails: [],
+      };
+      db.invoices.push(cn);
+      inv.cancelled = { no: cn.no, id: cn.id, by, at: cn.created.at };
+      log(by, `cancelled ${inv.no} with credit note ${cn.no}: ${why}`);
+      write();
+      return withMoney(cn, date);
+    },
+    logEmail(id, entry) {
+      const inv = findInv(id);
+      inv.emails.unshift({ at: new Date(now()).toISOString(), ...entry });
+      inv.emails.length = Math.min(inv.emails.length, 30);
+      if (entry.ok) log(entry.by, `emailed ${inv.no} to ${entry.to.join(", ")}`);
+      write();
     },
 
     // ── products & prices ──
