@@ -58,7 +58,10 @@
               <b>Syllabus on the walls</b><span>Chapters taught from MagicTeacher's lesson plans, class by class.</span>
             </li>
             <li><b>Logins</b><span>A login for every classroom wall, and who has not signed in yet.</span></li>
-            <li><b>Reports</b><span>Usage and teaching reports, ready to download for the management.</span></li>
+            <li>
+              <b>Reports</b
+              ><span>A monthly report with every teacher's teaching hours, plus usage and teaching reports.</span>
+            </li>
           </ul>
           <p class="sv-welcome-foot">Usage is counted per wall, never per child.</p>
         </aside>
@@ -96,6 +99,8 @@
           <button type="button" role="tab" data-tab="today" aria-selected="true">Today</button>
           <button type="button" role="tab" data-tab="usage" aria-selected="false">Usage</button>
           <button type="button" role="tab" data-tab="teaching" aria-selected="false">Teaching</button>
+          <button type="button" role="tab" data-tab="report" aria-selected="false">Monthly report</button>
+          <button type="button" role="tab" data-tab="teachers" aria-selected="false">Teachers</button>
           <button type="button" role="tab" data-tab="logins" aria-selected="false">Logins</button>
           <button type="button" role="tab" data-tab="teams" aria-selected="false">Teams and looks</button>
           <button type="button" role="tab" data-tab="online" aria-selected="false">Online</button>
@@ -112,6 +117,7 @@
             <button type="button" class="btn btn-primary" data-go="logins">Add a login</button>
             <button type="button" class="btn btn-line" data-go="usage">Usage report</button>
             <button type="button" class="btn btn-line" data-go="teaching">Teaching report</button>
+            <button type="button" class="btn btn-line" data-go="report">Monthly report</button>
           </div>
         </div>
         <section class="kpis" id="tdKpis"></section>
@@ -219,6 +225,80 @@
           <div id="tcMastery" class="tbl-wrap"></div>
         </section>
         <p class="sv-note">Counted per classroom wall. MagicTouch keeps no names, photos or marks of children.</p>
+      </main>
+
+      <main class="sv-body hidden" id="tabReport">
+        <div class="sv-filters rp-filters">
+          <label class="rp-month"
+            >Month
+            <select id="rpMonth"></select>
+          </label>
+          <span class="sv-range" id="rpState"></span>
+          <span class="sp"></span>
+          <button type="button" class="btn btn-line sv-csv" id="rpCsv">
+            <svg aria-hidden="true"><use href="#i-down" /></svg>Download CSV
+          </button>
+          <button type="button" class="btn btn-primary" id="rpPrint">Print or save as PDF</button>
+        </div>
+        <article class="rp-sheet" id="rpSheet">
+          <header class="rp-head">
+            <div class="rp-school">
+              <img id="rpLogo" alt="" hidden />
+              <div>
+                <small>Monthly principal report</small>
+                <h1 id="rpTitle">Monthly report</h1>
+                <span id="rpSchool" data-no-translate></span>
+              </div>
+            </div>
+            <div class="rp-made" id="rpMade"></div>
+          </header>
+          <section class="kpis rp-kpis" id="rpKpis"></section>
+          <section class="panel">
+            <h2>Teacher hours</h2>
+            <p class="sv-help">
+              Time each teacher's lessons and activities were on the classroom walls. A teacher gets the time of the
+              walls and subjects listed for them under Teachers. "Plan followed" counts the periods planned in My week
+              that were opened on the wall that day.
+            </p>
+            <div id="rpTeachers" class="tbl-wrap"></div>
+          </section>
+          <div class="two rp-two">
+            <section class="panel">
+              <h2>Teaching hours by week</h2>
+              <div id="rpWeeks"></div>
+            </section>
+            <section class="panel">
+              <h2>Needs your attention</h2>
+              <div id="rpAttention" class="td-alerts"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <h2>Classes</h2>
+            <div id="rpClasses" class="tbl-wrap"></div>
+          </section>
+          <footer class="rp-sign"><span>Principal's signature</span><span>Date</span></footer>
+          <p class="sv-note">
+            Counted per classroom wall and per teacher. MagicTouch keeps no names, photos or marks of children in this
+            report. Mastery is the class's level on the day the report was made.
+          </p>
+        </article>
+      </main>
+
+      <main class="sv-body hidden" id="tabTeachers">
+        <section class="panel">
+          <h2>Teachers</h2>
+          <p class="sv-help">
+            List your teachers and the classroom walls and subjects each one teaches. The monthly report then shows
+            every teacher's hours on the walls. Choose "All subjects (class teacher)" for the teacher who has a class
+            for most of the day: they get that wall's time that no subject teacher is listed for.
+          </p>
+          <div id="tchList" class="tch-list"></div>
+          <div class="team-actions">
+            <button type="button" class="btn btn-line" id="tchAdd">Add a teacher</button
+            ><button type="button" class="btn btn-primary" id="tchSave">Save teachers</button>
+          </div>
+          <p id="tchMsg" class="sv-msg" role="status"></p>
+        </section>
       </main>
 
       <main class="sv-body hidden" id="tabLogins">

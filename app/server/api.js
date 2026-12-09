@@ -14,12 +14,20 @@ import { parseLessonRef, quizProblems, masteryLevel, MASTERY_KEEP } from "../pub
 import { paperProblems, PAPERS_KEEP } from "../public/shared/paper-maker.js";
 import { planEditProblems } from "../public/shared/plan-edit.js";
 import { ownQuestionProblems, cleanOwn, chapterIdOk, OWN_KEEP } from "../public/shared/own-questions.js";
-import { scheduleProblems, periodRef, weekDays } from "../public/shared/schedule.js";
+import { scheduleProblems, periodRef, weekDays, mondayOf, shiftWeek as nextWeek } from "../public/shared/schedule.js";
 import { rosterRoutes } from "./roster-api.js";
 import { studentRoutes } from "./student-api.js";
 import { parentRoutes } from "./parent-api.js";
 import { onlineRoutes } from "./sync.js";
 import { aiRoutes } from "./ai-writer.js";
+import {
+  cleanTeachers,
+  isMonth,
+  monthOf,
+  monthRange,
+  shiftMonth,
+  REPORTS_KEEP,
+} from "../public/shared/monthly-report.js";
 
 export const LIMITS = {
   passwordMin: 8,
@@ -686,6 +694,46 @@ export function createApi({
       });
     },
 
+    // ── Monthly principal reports: teachers, and each month's teaching hours ──
+    // The school's teachers and the walls and subjects each one teaches (teacher hours come from them).
+    "GET /api/school/teachers": async ({ user }) => {
+      if (!user) return err(401, "Not logged in.");
+      if (!school(user)) return err(403, "The School view needs a school login.");
+      const st = (await store.getSettings()) || {};
+      return ok({ teachers: st.teachers || [], walls: (await store.listUsers()).map(pubAccount) });
+    },
+    // POST { teachers: [{ id?, name, teaches: [{ wall, subject }] }] } replaces the list.
+    "POST /api/school/teachers": async ({ user, body }) => {
+      if (!user) return err(401, "Not logged in.");
+      if (!school(user)) return err(403, "Only a school login can change the teachers.");
+      const wallIds = (await store.listUsers()).filter((u) => (u.role || "wall") === "wall").map((u) => u.id);
+      const teachers = cleanTeachers(body.teachers, wallIds);
+      if (!teachers)
+        return err(400, "Give every teacher a name (up to 60 letters) and choose a classroom wall and subject.");
+      const st = { ...((await store.getSettings()) || {}), teachers };
+      await store.setSettings(st);
+      return ok({ teachers });
+    },
+    // The months with a report: finished months are frozen on the first look after they end.
+    // → { current: "YYYY-MM", months: [{ month, madeAt }] } (newest first)
+    "GET /api/school/reports": async ({ user }) => {
+      if (!user) return err(401, "Not logged in.");
+      if (!school(user)) return err(403, "The School view needs a school login.");
+      await freezeMonths();
+      const list = await store.listMonthlyReports();
+      return ok({ current: monthOf(dayKey(now(), timeZone)), months: list.reverse() });
+    },
+    // GET ?month=YYYY-MM → that month's figures (frozen once the month is over; this month: so far)
+    "GET /api/school/report": async ({ user, query }) => {
+      if (!user) return err(401, "Not logged in.");
+      if (!school(user)) return err(403, "The School view needs a school login.");
+      const month = String(query.month || "");
+      const current = monthOf(dayKey(now(), timeZone));
+      if (!isMonth(month) || month > current) return err(400, "Choose a month.");
+      const frozen = month < current ? await store.getMonthlyReport(month) : null;
+      return ok({ report: frozen || (await monthData(month)) });
+    },
+
     "GET /api/school/accounts": async ({ user }) => {
       if (!user) return err(401, "Not logged in.");
       if (!school(user)) return err(403, "The School view needs a school login.");
@@ -749,6 +797,112 @@ export function createApi({
       return ok({ account: pubAccount((await store.listUsers()).find((u) => u.id === id)) });
     },
   };
+
+  // ── Monthly principal reports ──
+  // Everything the report needs for one month, per wall (never per child): wall time per day and
+  // activity, class quizzes, practice sets, homework, tests, papers, My week plans, the class's
+  // mastery today, the school's teachers, and last month's totals for the comparison.
+  async function monthData(month) {
+    const [from, to] = monthRange(month);
+    const today = dayKey(now(), timeZone);
+    const accounts = await store.listUsers();
+    const st = (await store.getSettings()) || {};
+    const lic = (typeof licence === "function" ? await licence() : licence) || {};
+    const inMonth = (d) => typeof d === "string" && d >= from && d <= to;
+    const usage = (await store.getUsage(from, to)).map(({ day, userId, app, sessions, seconds }) => ({
+      day,
+      wall: userId,
+      app,
+      sessions,
+      seconds,
+    }));
+    const [pf, pt] = monthRange(shiftMonth(month, -1));
+    const prevRows = await store.getUsage(pf, pt);
+    const prev = {
+      month: shiftMonth(month, -1),
+      seconds: prevRows.reduce((a, r) => a + r.seconds, 0),
+      lessonSeconds: prevRows.filter((r) => String(r.app).startsWith("lesson:")).reduce((a, r) => a + r.seconds, 0),
+      schoolDays: new Set(prevRows.map((r) => r.day)).size,
+    };
+    const quizzes = [],
+      papers = [],
+      planned = [],
+      mastery = {};
+    for (const u of accounts) {
+      if ((u.role || "wall") !== "wall") continue;
+      const all = await store.getQuizzes(u.id, "");
+      const levels = {};
+      for (const [lesson, list] of Object.entries(all)) {
+        levels[lesson] = masteryLevel(list);
+        for (const q of list) if (inMonth(q.day)) quizzes.push({ wall: u.id, lesson, day: q.day });
+      }
+      if (Object.keys(levels).length) mastery[u.id] = levels;
+      for (const p of await store.getPapers(u.id)) {
+        const day = p.savedAt ? dayKey(Date.parse(p.savedAt), timeZone) : "";
+        if (inMonth(day)) papers.push({ wall: u.id, pack: p.pack, day });
+      }
+      for (let wk = mondayOf(from); wk <= to; wk = nextWeek(wk, 1)) {
+        const days = await store.getSchedule(u.id, wk);
+        for (const [day, refs] of Object.entries(days || {}))
+          if (inMonth(day) && day <= today) for (const ref of refs) planned.push({ wall: u.id, day, ref });
+      }
+    }
+    const roster = await store.getRoster();
+    const wallOf = new Map(roster.sections.map((x) => [x.id, x.wall]));
+    const homework = [],
+      tests = [],
+      practice = [];
+    for (const sec of roster.sections) {
+      if (sec.wall === null || sec.wall === undefined) continue;
+      for (const a of await store.getClasswork("assignment", sec.id)) {
+        const day = a.created ? dayKey(Date.parse(a.created), timeZone) : "";
+        if (inMonth(day)) homework.push({ wall: sec.wall, pack: a.pack, day });
+      }
+      for (const t of await store.getClasswork("test", sec.id))
+        if (inMonth(t.date)) tests.push({ wall: sec.wall, day: t.date, marked: Object.keys(t.marks || {}).length });
+    }
+    for (const stu of roster.students) {
+      const wall = wallOf.get(stu.section);
+      if (wall === null || wall === undefined) continue;
+      for (const [key, list] of Object.entries(await store.getStudentWork(stu.id))) {
+        const pack = key.split(".").slice(0, 2).join(".");
+        for (const r of list) if (inMonth(r.day)) practice.push({ wall, pack, day: r.day, where: r.where || "app" });
+      }
+    }
+    return {
+      month,
+      from,
+      to,
+      final: month < monthOf(today),
+      madeAt: new Date(now()).toISOString(),
+      school: (st.branding && st.branding.name) || lic.school || "",
+      walls: accounts.map(pubAccount),
+      teachers: st.teachers || [],
+      usage,
+      quizzes,
+      papers,
+      planned,
+      mastery,
+      homework,
+      tests,
+      practice,
+      prev,
+    };
+  }
+  // Freeze every finished month that had wall time and has no report yet (up to a year back).
+  let frozenUpTo = "";
+  async function freezeMonths() {
+    const last = shiftMonth(monthOf(dayKey(now(), timeZone)), -1);
+    if (frozenUpTo === last) return;
+    const have = new Set((await store.listMonthlyReports()).map((x) => x.month));
+    for (let m = shiftMonth(last, -11); m <= last; m = shiftMonth(m, 1)) {
+      if (have.has(m)) continue;
+      const [f, t] = monthRange(m);
+      if (!(await store.getUsage(f, t)).length) continue;
+      await store.saveMonthlyReport(m, await monthData(m), REPORTS_KEEP);
+    }
+    frozenUpTo = last;
+  }
 
   // the school's four teams are also the students' houses (phase 7)
   const teams = async () => ((await store.getSettings()) || {}).teams || DEFAULT_TEAMS;

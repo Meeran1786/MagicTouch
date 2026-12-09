@@ -21,6 +21,7 @@ const EMPTY = () => ({
   studentWork: {},
   parentSessions: [],
   syncSeen: [],
+  monthlyReports: {},
 });
 
 // Version 1 files had no kinds of login: the first login becomes the school's own.
@@ -42,6 +43,7 @@ function migrate(data) {
   data.studentWork = data.studentWork || {};
   data.parentSessions = data.parentSessions || [];
   data.syncSeen = data.syncSeen || [];
+  data.monthlyReports = data.monthlyReports || {};
   data.version = 2;
   return data;
 }
@@ -520,6 +522,22 @@ export function createFileStore(file) {
       }
       await this.addStudentWork(studentId, key, rec, keep);
       return true;
+    },
+    // Monthly principal reports (School view): each finished month's figures, frozen once ("YYYY-MM").
+    async listMonthlyReports() {
+      return Object.keys(data.monthlyReports)
+        .sort()
+        .map((month) => ({ month, madeAt: data.monthlyReports[month].madeAt || null }));
+    },
+    async getMonthlyReport(month) {
+      const r = data.monthlyReports[month];
+      return r ? structuredClone(r) : null;
+    },
+    async saveMonthlyReport(month, rec, keep) {
+      data.monthlyReports[month] = structuredClone(rec);
+      const months = Object.keys(data.monthlyReports).sort();
+      for (const m of months.slice(0, Math.max(0, months.length - keep))) delete data.monthlyReports[m];
+      await save();
     },
     async getSettings() {
       return data.settings || {};

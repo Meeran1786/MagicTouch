@@ -7,6 +7,7 @@ import { teachingRows, teachingTotals } from "/shared/teaching-report.js";
 import { MASTERY_LEVELS } from "/shared/curriculum-schema.js";
 import { showBranding } from "/shared/branding.js";
 import { MagicAudio } from "/shared/audio-engine.js";
+import { buildMonthlyReport, reportCsv, monthLabel, REPORT_SUBJECTS, NAME_MAX } from "/shared/monthly-report.js";
 // the school's own logo and name on the sign-in page
 showBranding({
   logo: document.getElementById("brandLogo"),
@@ -137,7 +138,7 @@ $("svLogout").addEventListener("click", () => {
 });
 
 // ══ tabs ══
-const TABS = ["today", "usage", "teaching", "logins", "teams", "online"];
+const TABS = ["today", "usage", "teaching", "report", "teachers", "logins", "teams", "online"];
 const tabEl = (t) => $("tab" + t[0].toUpperCase() + t.slice(1));
 function showTab(tab) {
   document
@@ -148,6 +149,8 @@ function showTab(tab) {
   if (tab === "usage") loadUsage();
   if (tab === "online") loadOnline();
   if (tab === "teaching") loadTeaching();
+  if (tab === "report") loadReports();
+  if (tab === "teachers") loadTeachers();
   if (tab === "logins") loadAccounts();
   if (tab === "teams") loadTeams();
   window.scrollTo(0, 0);
@@ -166,8 +169,10 @@ $("tabToday").addEventListener("click", (e) => {
 // ══ today: the admin's first screen ══
 const TODAY_FMT = new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" });
 let tdTeach = null; // the teaching rows change slowly: loaded once a visit
+let tdReports = null; // the months with a frozen report (the first look after a month ends makes it)
 async function loadToday() {
   try {
+    if (!tdReports) tdReports = await api("GET", "/api/school/reports").catch(() => ({ months: [] }));
     const [u] = await Promise.all([
       api("GET", "/api/school/usage?days=14"),
       tdTeach
@@ -309,6 +314,16 @@ function renderToday({ walls, rows, to }) {
         `Valid until ${fmtDay(LIC.validUntil)}. Ask MagicTouch to renew it.`,
       ]);
   }
+  // last month's report, until it has been opened
+  const lastReport = tdReports && tdReports.months[0];
+  if (lastReport && localStorage.getItem(REPORT_SEEN_KEY) !== lastReport.month)
+    alerts.unshift([
+      "ok",
+      `The ${monthLabel(lastReport.month)} report is ready.`,
+      "Every teacher's hours on the walls, classes, syllabus and practice. Print it or save it as a PDF.",
+      "report",
+      "Open the report",
+    ]);
   $("tdAttention").innerHTML = alerts.length
     ? alerts
         .map(
@@ -1034,6 +1049,267 @@ async function start() {
     } else showAuth(e.message);
   }
 })();
+
+// ══ monthly principal report ══
+const REPORT_SEEN_KEY = "mtReportSeen";
+let rpList = null,
+  rpRep = null,
+  rpMonth = "";
+const hrs = (sec) => {
+  const h = sec / 3600;
+  return (h >= 100 ? Math.round(h) : Math.round(h * 10) / 10).toLocaleString("en-IN") + " h";
+};
+async function loadReports() {
+  try {
+    rpList = await api("GET", "/api/school/reports");
+    rpBrand = await api("GET", "/api/branding").catch(() => ({}));
+    rpBrand = rpBrand.branding || rpBrand || {};
+    rpLogo = rpBrand.logo || "";
+    tdReports = rpList;
+    const months = [rpList.current, ...rpList.months.map((m) => m.month).filter((m) => m !== rpList.current)];
+    if (!months.includes(rpMonth)) rpMonth = rpList.months.length ? rpList.months[0].month : rpList.current;
+    $("rpMonth").innerHTML = months
+      .map(
+        (m) =>
+          `<option value="${m}"${m === rpMonth ? " selected" : ""}>${esc(monthLabel(m))}${m === rpList.current ? " (so far)" : ""}</option>`,
+      )
+      .join("");
+    await loadReport();
+  } catch (e) {
+    if (e.status === 401 || e.status === 403) return showAuth(e.status === 403 ? e.message : "");
+    $("rpState").textContent = "Could not load the monthly report: " + e.message;
+  }
+}
+$("rpMonth").addEventListener("change", () => {
+  rpMonth = $("rpMonth").value;
+  loadReport();
+});
+async function loadReport() {
+  $("rpState").textContent = "Loading…";
+  const { report } = await api("GET", "/api/school/report?month=" + rpMonth);
+  rpRep = buildMonthlyReport(report, subjectOf);
+  if (rpRep.final) localStorage.setItem(REPORT_SEEN_KEY, rpRep.month);
+  renderReport();
+}
+function renderReport() {
+  const r = rpRep,
+    t = r.totals;
+  const made = r.madeAt ? new Date(r.madeAt) : new Date();
+  const madeTxt = made.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  $("rpState").textContent = r.final ? `Final · made on ${madeTxt}` : `So far · ${fmtDay(r.from)} to today`;
+  $("rpTitle").textContent = `Monthly report · ${r.label}`;
+  $("rpSchool").textContent = rpBrand.name || r.school || (LIC && !LIC.demo ? LIC.school : "");
+  const logo = $("rpLogo");
+  logo.hidden = !rpLogo;
+  if (rpLogo) logo.src = rpLogo;
+  $("rpMade").innerHTML = r.final
+    ? `<b>Final</b><span>Made on ${esc(madeTxt)}</span>`
+    : `<b>This month so far</b><span>${esc(fmtDay(r.from))} to ${esc(fmtDay(new Date().toISOString().slice(0, 10)))}</span>`;
+
+  const change = (now, before) => {
+    if (!r.prev || !before) return "";
+    const d = Math.round(((now - before) / before) * 100);
+    return d >= 0
+      ? `<em class="up">▲ ${d}%</em> on ${esc(monthLabel(r.prev.month))}`
+      : `▼ ${-d}% on ${esc(monthLabel(r.prev.month))}`;
+  };
+  const pw = t.practiceWhere;
+  $("rpKpis").innerHTML = [
+    [
+      "Teaching hours on the walls",
+      hrs(t.seconds),
+      change(t.seconds, r.prev && r.prev.seconds) || `${plural(t.schoolDays, "school day")} with class time`,
+    ],
+    [
+      "Lesson-plan hours",
+      hrs(t.lessonSeconds),
+      `${plural(t.periodsTaught, "period")} · ${plural(t.chaptersTaught, "chapter")} taught`,
+    ],
+    [
+      "Teachers teaching",
+      `${t.teachersActive}<small> of ${t.teachers}</small>`,
+      t.teachers ? `${hrs(t.teacherSeconds)} linked to teachers` : "list them under Teachers",
+    ],
+    ["Walls used", `${t.wallsUsed}<small> of ${t.walls}</small>`, `on ${plural(t.schoolDays, "school day")}`],
+    [
+      "Plan followed",
+      t.planned ? pct(t.plannedTaught, t.planned) + "%" : "—",
+      t.planned
+        ? `${t.plannedTaught} of ${plural(t.planned, "period")} planned in My week`
+        : "no week planned in My week",
+    ],
+    [
+      "Student practice",
+      t.practice.toLocaleString("en-IN"),
+      t.practice ? `sets: ${pw.wall} on the wall, ${pw.app} in school, ${pw.home} at home` : "no practice set yet",
+    ],
+    [
+      "Class quizzes",
+      t.quizzes.toLocaleString("en-IN"),
+      `${t.homework.toLocaleString("en-IN")} homework set · ${plural(t.tests, "test")} marked`,
+    ],
+    [
+      "Class mastery",
+      t.mastery.checked ? t.mastery.strongPct + "%" : "—",
+      t.mastery.checked
+        ? `Proficient or better in ${t.mastery.strong} of ${plural(t.mastery.checked, "period")}`
+        : "no class quiz yet",
+    ],
+  ]
+    .map(([k, v, sub]) => `<div class="kpi"><small>${k}</small><b>${v}</b><span>${sub}</span></div>`)
+    .join("");
+
+  // teacher hours
+  const rows = [...r.teachers, ...(r.unlinked.seconds || r.unlinked.planned ? [r.unlinked] : [])];
+  const maxS = Math.max(1, ...rows.map((x) => x.seconds));
+  $("rpTeachers").innerHTML = rows.length
+    ? `<table class="t rp-t"><thead><tr><th>Teacher</th><th>Teaching hours</th><th class="num">Lessons</th><th class="num">Activities</th><th class="num">Days</th><th>Classes</th><th class="num">Periods</th><th class="num">Plan followed</th><th class="num">Quizzes</th><th class="num">Homework</th><th class="num">Papers</th><th class="num">Mastery</th></tr></thead><tbody>${rows
+        .map(
+          (x) =>
+            `<tr${x.id ? "" : ' class="rp-unlinked"'}><td><b>${esc(x.name)}</b>${x.subjects.length ? `<br><small>${esc(x.subjects.map((k) => REPORT_SUBJECTS[k] || k).join(", "))}</small>` : ""}</td><td class="rp-hcell"><span class="rp-hbar"><span style="transform:scaleX(${(x.seconds / maxS).toFixed(3)})"></span></span><b>${hrs(x.seconds)}</b></td><td class="num">${hrs(x.lessonSeconds)}</td><td class="num">${hrs(x.activitySeconds)}</td><td class="num">${x.days}</td><td>${esc((x.classes.length ? x.classes : x.listed).join(", ")) || "<small>—</small>"}</td><td class="num">${x.periodsTaught}</td><td class="num">${x.planned ? `${x.plannedPct}%<br><small>${x.plannedTaught} of ${x.planned}</small>` : "<small>—</small>"}</td><td class="num">${fmtN(x.quizzes)}</td><td class="num">${fmtN(x.homework)}</td><td class="num">${fmtN(x.papers)}</td><td class="num">${x.mastery.checked ? `${x.mastery.strongPct}%<br><small>${x.mastery.strong} of ${x.mastery.checked}</small>` : "<small>—</small>"}</td></tr>`,
+        )
+        .join("")}</tbody></table>`
+    : `<p class="empty">No teachers are listed yet. <button type="button" class="link-btn" data-go-tab="teachers">Add your teachers</button> to see each one's hours.</p>`;
+
+  // weeks
+  const maxW = Math.max(1, ...r.weeks.map((w) => w.seconds));
+  $("rpWeeks").innerHTML = `<div class="hbars">${r.weeks
+    .map(
+      (w) =>
+        `<div class="hb" data-tip="${esc(`<b>${esc(w.label)}</b>${hrs(w.seconds)} on the walls · ${hrs(w.lessonSeconds)} of lesson plans`)}"><span>${esc(w.label)}</span><span class="track"><span class="fill" style="width:${((w.seconds / maxW) * 100).toFixed(1)}%"></span></span><span class="v">${hrs(w.seconds)}</span></div>`,
+    )
+    .join("")}</div>`;
+
+  $("rpAttention").innerHTML = r.attention.length
+    ? r.attention
+        .slice(0, 10)
+        .map((a) => `<div class="td-alert ${a.level === "warn" ? "warn" : "info"}"><b>${esc(a.text)}</b></div>`)
+        .join("")
+    : '<div class="td-alert ok"><b>Nothing to flag this month.</b><span>Every wall was used and every teacher taught on the walls.</span></div>';
+
+  $("rpClasses").innerHTML = r.classes.length
+    ? `<table class="t"><thead><tr><th>Class wall</th><th class="num">Hours</th><th class="num">Lesson plans</th><th class="num">Days used</th><th>Teachers</th><th class="num">Chapters</th><th class="num">Practice sets</th><th class="num">Homework</th><th class="num">Tests</th><th class="num">Mastery</th></tr></thead><tbody>${r.classes
+        .map(
+          (c) =>
+            `<tr><td><b>${esc(c.name)}</b></td><td class="num">${hrs(c.seconds)}</td><td class="num">${hrs(c.lessonSeconds)}</td><td class="num">${c.days}</td><td>${esc(c.teachers.join(", ")) || "<small>—</small>"}</td><td class="num">${c.chaptersTaught}</td><td class="num">${c.practice}</td><td class="num">${c.homework}</td><td class="num">${c.tests}</td><td class="num">${c.mastery.checked ? c.mastery.strongPct + "%" : "<small>—</small>"}</td></tr>`,
+        )
+        .join("")}</tbody></table>`
+    : '<p class="empty">No classroom wall login yet. Add one for each classroom under Logins.</p>';
+}
+const fmtN = (n) => (Number.isInteger(n) ? n : n.toFixed(1)).toLocaleString("en-IN");
+let rpLogo = "",
+  rpBrand = {};
+$("tabReport").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-go-tab]");
+  if (b) showTab(b.dataset.goTab);
+});
+$("rpPrint").addEventListener("click", () => {
+  if (rpRep) window.print();
+});
+$("rpCsv").addEventListener("click", () => {
+  if (!rpRep) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + reportCsv(rpRep).replace(/\n/g, "\r\n")], { type: "text/csv" }));
+  a.download = `magictouch-monthly-report-${rpRep.month}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+
+// ══ teachers: who teaches which wall and subject (teacher hours) ══
+let tchList = [],
+  tchWalls = [];
+async function loadTeachers() {
+  try {
+    const d = await api("GET", "/api/school/teachers");
+    tchList = d.teachers.map((t) => ({ ...t, teaches: t.teaches.map((x) => ({ ...x })) }));
+    tchWalls = d.walls.filter((w) => w.role === "wall" && !w.disabled);
+    drawTeachers();
+  } catch (e) {
+    if (e.status === 401 || e.status === 403) return showAuth(e.status === 403 ? e.message : "");
+    tchMsg("Could not load the teachers: " + e.message, true);
+  }
+}
+const tchMsg = (text, bad) => {
+  $("tchMsg").textContent = text;
+  $("tchMsg").classList.toggle("err", !!bad);
+};
+function drawTeachers() {
+  const wallOpts = (sel) =>
+    `<option value="">Choose a classroom wall</option>` +
+    tchWalls
+      .map((w) => `<option value="${w.id}"${w.id === sel ? " selected" : ""}>${esc(wallName(w))}</option>`)
+      .join("");
+  const subjOpts = (sel) =>
+    Object.entries(REPORT_SUBJECTS)
+      .map(([k, v]) => `<option value="${k}"${k === sel ? " selected" : ""}>${esc(v)}</option>`)
+      .join("");
+  if (!tchWalls.length) {
+    $("tchList").innerHTML =
+      '<p class="empty">Add a login for each classroom wall first (under Logins), then list who teaches there.</p>';
+    return;
+  }
+  $("tchList").innerHTML = tchList.length
+    ? tchList
+        .map(
+          (t, i) => `<div class="tch" data-i="${i}">
+        <div class="tch-head"><label>Teacher's name<input data-f="name" maxlength="${NAME_MAX}" value="${esc(t.name)}" placeholder="Mrs. Farah Khan" /></label><button type="button" class="link-btn" data-act="del">Remove teacher</button></div>
+        <div class="tch-rows">${t.teaches
+          .map(
+            (x, j) =>
+              `<div class="tch-row" data-j="${j}"><select data-f="wall" aria-label="Classroom wall">${wallOpts(x.wall)}</select><select data-f="subject" aria-label="Subject">${subjOpts(x.subject)}</select><button type="button" class="btn btn-line tch-x" data-act="drop" aria-label="Remove this class">✕</button></div>`,
+          )
+          .join("")}</div>
+        <button type="button" class="link-btn" data-act="row">+ Add a class and subject</button>
+      </div>`,
+        )
+        .join("")
+    : '<p class="empty">No teachers listed yet. Add each teacher and the classes they teach.</p>';
+}
+$("tchList").addEventListener("input", (e) => {
+  const box = e.target.closest(".tch");
+  if (!box) return;
+  const t = tchList[+box.dataset.i];
+  const f = e.target.dataset.f;
+  if (f === "name") t.name = e.target.value;
+  const row = e.target.closest(".tch-row");
+  if (row) {
+    const x = t.teaches[+row.dataset.j];
+    if (f === "wall") x.wall = e.target.value ? +e.target.value : null;
+    if (f === "subject") x.subject = e.target.value;
+  }
+});
+$("tchList").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const box = b.closest(".tch");
+  const t = tchList[+box.dataset.i];
+  if (b.dataset.act === "del") tchList.splice(+box.dataset.i, 1);
+  if (b.dataset.act === "row") t.teaches.push({ wall: null, subject: "maths" });
+  if (b.dataset.act === "drop") t.teaches.splice(+b.closest(".tch-row").dataset.j, 1);
+  drawTeachers();
+});
+$("tchAdd").addEventListener("click", () => {
+  tchList.push({ name: "", teaches: [{ wall: tchWalls.length === 1 ? tchWalls[0].id : null, subject: "all" }] });
+  drawTeachers();
+  const last = $("tchList").querySelector(".tch:last-child input");
+  if (last) last.focus();
+});
+$("tchSave").addEventListener("click", async () => {
+  const list = tchList
+    .filter((t) => t.name.trim() || t.teaches.some((x) => x.wall))
+    .map((t) => ({ ...(t.id ? { id: t.id } : {}), name: t.name.trim(), teaches: t.teaches.filter((x) => x.wall) }));
+  if (list.some((t) => !t.name)) return tchMsg("Give every teacher a name.", true);
+  try {
+    const d = await api("POST", "/api/school/teachers", { teachers: list });
+    tchList = d.teachers;
+    drawTeachers();
+    tchMsg(`Saved ${plural(d.teachers.length, "teacher")}. The monthly report uses them from now on.`);
+  } catch (e) {
+    tchMsg(e.message, true);
+  }
+});
 
 // ══ online features (student side, phase 6) ══
 const when = (iso) =>
