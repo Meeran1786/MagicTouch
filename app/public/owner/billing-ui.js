@@ -196,6 +196,7 @@ export function initBilling(ctx) {
         <label>State <select data-b="state">${stateOpts(d.billTo.state)}</select></label>
         <label>School GSTIN <input data-b="gstin" value="${esc(d.billTo.gstin)}" maxlength="15" placeholder="if registered" /></label>
       </div>
+      <label>School PAN <input data-b="pan" value="${esc(d.billTo.pan || "")}" maxlength="10" /></label>
       <label>Email the invoice to <input data-b="emails" value="${esc(d.billTo.emails)}" maxlength="300" placeholder="principal@school.in, accounts@school.in" /></label>
       <div class="ow-two">
         <label>Place of supply <select data-d="placeOfSupply">${stateOpts(d.placeOfSupply)}</select></label>
@@ -524,9 +525,10 @@ export function initSettings(ctx) {
     const d = await api("/api/owner/settings");
     $("stState").innerHTML = d.states.map(([c, n]) => `<option value="${c}">${esc(n)} (${c})</option>`).join("");
     fill($("stCompany"), d.company);
-    fill($("stMail"), d.smtp);
+    $("stMail").hidden = !d.canMail;
+    if (d.smtp) fill($("stMail"), d.smtp);
     $("stPass").value = "";
-    $("stPass").placeholder = d.smtp.passSet ? "saved · type a new one to change it" : "";
+    $("stPass").placeholder = d.smtp && d.smtp.passSet ? "saved · type a new one to change it" : "";
   }
   const read = (form) =>
     Object.fromEntries([...form.elements].filter((el) => el.name).map((el) => [el.name, el.value]));

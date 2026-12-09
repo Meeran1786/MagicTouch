@@ -263,7 +263,7 @@ export function createCloud({
           : {}),
         walls: Number(s.walls) || 0,
         startsOn: s.startsOn || "",
-        billing: s.billing || { name: "", address: "", state: "", gstin: "", emails: "" },
+        billing: { name: "", address: "", state: "", gstin: "", pan: "", emails: "", ...(s.billing || {}) },
         renewals: (s.renewals || []).slice(0, 10),
         ...(s.off ? { wallsUsed: null, students: 0, sections: 0, minutes7: 0, activeDays7: 0 } : await schoolFacts(id)),
       });
@@ -410,10 +410,18 @@ ${pay.map((x) => `<p style="margin:4px 0">${esc(x)}</p>`).join("")}<p>Please quo
     // ── settings: company details on invoices, the mailbox they are sent from (owner only) ──
     if (p === "/api/owner/settings" && method === "GET") {
       if (!need("invoices")) return deny();
-      return ok({ ...office.settings(), states: STATES, canEdit: need("team", "full") });
+      const st = office.settings();
+      return ok({
+        company: st.company,
+        ...(need("team", "full") ? { smtp: st.smtp } : {}),
+        states: STATES,
+        canEdit: need("invoices", "full"),
+        canMail: need("team", "full"),
+      });
     }
+    // company details: owner and accounts; the mailbox and its password: owner only
     if (p === "/api/owner/settings" && method === "POST") {
-      if (!need("team", "full")) return deny();
+      if (!need("invoices", "full") || (body.smtp && !need("team", "full"))) return deny();
       try {
         return ok({ ...office.saveSettings(who.username, body), states: STATES, canEdit: true });
       } catch (e) {

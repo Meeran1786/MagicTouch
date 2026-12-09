@@ -70,7 +70,7 @@
               <path d="M2.5 20c.8-3.8 3.4-6 6.5-6s5.7 2.2 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2 .8 3.2 3 3.5 6" /></svg
             >Team &amp; roles</a
           >
-          <a href="#settings" data-page="settings" data-area="team"
+          <a href="#settings" data-page="settings" data-area="invoices"
             ><svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="3" />
               <path
@@ -345,8 +345,8 @@
           <div class="ow-split ow-split-even">
             <form class="ow-card ow-form" id="stCompany">
               <h2>Company details</h2>
-              <label>Legal name <input name="name" maxlength="120" required /></label>
-              <label>Address <textarea name="address" rows="3" maxlength="300"></textarea></label>
+              <label>Legal name (as on the GST certificate) <input name="name" maxlength="120" required /></label>
+              <label>Registered address <textarea name="address" rows="3" maxlength="300"></textarea></label>
               <div class="ow-two">
                 <label
                   >State
@@ -361,9 +361,10 @@
               <label>Email on the invoice <input name="email" type="email" maxlength="120" /></label>
               <h3 class="ow-h3">Where payments go</h3>
               <div class="ow-two">
-                <label>Bank <input name="bankName" maxlength="60" /></label>
-                <label>Account name <input name="accountName" maxlength="120" /></label>
+                <label>Bank <input name="bankName" maxlength="60" placeholder="State Bank of India" /></label>
+                <label>Branch <input name="branch" maxlength="80" /></label>
               </div>
+              <label>Account name <input name="accountName" maxlength="120" /></label>
               <div class="ow-two">
                 <label>Account number <input name="account" maxlength="20" inputmode="numeric" /></label>
                 <label>IFSC <input name="ifsc" maxlength="11" /></label>

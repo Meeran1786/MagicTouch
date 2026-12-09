@@ -9,6 +9,9 @@
 //   log       the newest 500 things people did ({ at, by, text })
 //   settings  { company: what goes on every invoice, smtp: the mailbox invoices are sent from }
 //   invoices  GST invoices and credit notes; counters: the next number per kind and financial year
+//   leads     schools Sales is talking to: stage (lead → demo → proposal → quote → won/lost), the
+//             salesperson who owns it, the next follow-up and a log of calls, visits and messages
+//   quotes    priced from the price list (Q-0001 once sent); a won quote becomes a draft invoice
 //
 // An invoice is a draft until it is issued: then it gets the next number of its financial year
 // (MT/26-27/0001, no gaps) and is never changed again. A mistake is put right with a credit note
@@ -78,6 +81,15 @@ export const SOLD_PER = [
   "school",
 ];
 export const GST_RATES = [18, 12, 5, 0];
+export const LEAD_STAGES = ["lead", "demo", "proposal", "quote", "won", "lost"];
+export const STAGE_NAMES = {
+  lead: "Lead",
+  demo: "Demo booked",
+  proposal: "Proposal sent",
+  quote: "Quote sent",
+  won: "Won",
+  lost: "Lost",
+};
 
 // the first price list, from the sales deck v5 (2026-12-04). A price of 0 is "not set yet".
 // GST, HSN and SAC are to be confirmed with the CA: codes start empty.
@@ -183,6 +195,8 @@ export function createOffice({ dir, now = () => Date.now() }) {
   db.settings.smtp ||= {};
   db.invoices ||= [];
   db.counters ||= {};
+  db.leads ||= [];
+  db.quotes ||= [];
 
   const log = (by, text) => {
     db.log.unshift({ at: new Date(now()).toISOString(), by, text: clean(text, 240) });
@@ -267,9 +281,11 @@ export function createOffice({ dir, now = () => Date.now() }) {
         .slice(0, 300),
       state: clean(b.state, 2),
       gstin: clean(b.gstin, 15).toUpperCase(),
+      pan: clean(b.pan, 10).toUpperCase(),
       emails: emailList(b.emails).slice(0, 5).join(", "),
     };
     if (out.state && !STATE_CODES.has(out.state)) throw new Error("Pick the school's state.");
+    if (out.pan && !PAN_RE.test(out.pan)) throw new Error("The school's PAN does not look right (10 characters).");
     if (out.gstin && !GSTIN_RE.test(out.gstin))
       throw new Error("The school's GSTIN does not look right (15 characters).");
     if (out.gstin && out.state && out.gstin.slice(0, 2) !== out.state)
@@ -463,7 +479,7 @@ export function createOffice({ dir, now = () => Date.now() }) {
     saveSettings(by, b) {
       if (b.company) {
         const c = { ...db.settings.company };
-        for (const k of ["name", "accountName", "bankName", "upi", "phone"])
+        for (const k of ["name", "accountName", "bankName", "branch", "upi", "phone"])
           if (b.company[k] !== undefined) c[k] = clean(b.company[k], 120);
         if (b.company.address !== undefined)
           c.address = String(b.company.address || "")
@@ -681,6 +697,241 @@ export function createOffice({ dir, now = () => Date.now() }) {
       if (entry.ok) log(entry.by, `emailed ${inv.no} to ${entry.to.join(", ")}`);
       write();
     },
+
+    // ── sales: leads, follow-ups, quotes ──
+    leads: (who) =>
+      db.leads
+        .filter((l) => !who || l.owner === who)
+        .map((l) => ({ ...l, quotes: db.quotes.filter((q) => q.leadId === l.id).map((q) => q.id) })),
+    saveLead(by, b, { canAssign }) {
+      let l = b.id ? db.leads.find((x) => x.id === b.id) : null;
+      if (b.id && !l) throw new Error("No such lead.");
+      const school = b.school !== undefined ? clean(b.school, 120) : l && l.school;
+      if (!school) throw new Error("Give the school's name.");
+      const classrooms = b.classrooms !== undefined ? Number(b.classrooms || 0) : (l && l.classrooms) || 0;
+      if (!Number.isInteger(classrooms) || classrooms < 0 || classrooms > 1000)
+        throw new Error("Classrooms: a whole number.");
+      const value = b.value !== undefined ? Number(b.value || 0) : (l && l.value) || 0;
+      if (!Number.isFinite(value) || value < 0 || value > 1e9) throw new Error("Give the deal's value in rupees.");
+      const email = b.email !== undefined ? clean(b.email, 120) : (l && l.email) || "";
+      if (email && !isEmail(email)) throw new Error("That email does not look right.");
+      const nextOn = b.nextOn !== undefined ? String(b.nextOn || "") : (l && l.nextOn) || "";
+      if (nextOn && !YMD.test(nextOn)) throw new Error("Give the follow-up date as YYYY-MM-DD.");
+      let owner = (l && l.owner) || by;
+      if (b.owner !== undefined && b.owner !== owner) {
+        if (!canAssign) throw new Error("Only the owner can hand a lead to someone else.");
+        if (b.owner && !db.team[b.owner] && b.owner !== by) throw new Error("No such salesperson.");
+        owner = b.owner || by;
+      }
+      const fields = {
+        school,
+        city: b.city !== undefined ? clean(b.city, 60) : (l && l.city) || "",
+        contact: b.contact !== undefined ? clean(b.contact, 80) : (l && l.contact) || "",
+        phone: b.phone !== undefined ? clean(b.phone, 20) : (l && l.phone) || "",
+        email,
+        classrooms,
+        value: Math.round(value),
+        source: b.source !== undefined ? clean(b.source, 60) : (l && l.source) || "",
+        interest: b.interest !== undefined ? clean(b.interest, 120) : (l && l.interest) || "",
+        nextOn,
+        nextNote: b.nextNote !== undefined ? clean(b.nextNote, 200) : (l && l.nextNote) || "",
+        owner,
+      };
+      if (l) Object.assign(l, fields);
+      else {
+        const n = db.leads.reduce((a, x) => Math.max(a, Number(x.id.slice(1)) || 0), 0) + 1;
+        l = {
+          id: "l" + String(n).padStart(5, "0"),
+          stage: "lead",
+          created: new Date(now()).toISOString(),
+          log: [],
+          ...fields,
+        };
+        db.leads.push(l);
+        log(by, `added the lead ${school}`);
+      }
+      write();
+      return l;
+    },
+    lead: (id) => db.leads.find((x) => x.id === id) || null,
+    /** A call, visit, message or note; may move the stage and set the next follow-up. */
+    logLead(by, id, b) {
+      const l = db.leads.find((x) => x.id === id);
+      if (!l) throw new Error("No such lead.");
+      const kind = ["call", "visit", "whatsapp", "email", "demo", "note"].includes(b.kind) ? b.kind : "note";
+      const text = clean(b.text, 400);
+      const stage = b.stage && b.stage !== l.stage ? b.stage : null;
+      if (stage && !LEAD_STAGES.includes(stage)) throw new Error("Unknown stage.");
+      if (!text && !stage && b.nextOn === undefined) throw new Error("Say what happened.");
+      if (stage === "lost" && !clean(b.lostReason, 120))
+        throw new Error("Say why it was lost (budget, timing, competitor …).");
+      if (b.nextOn !== undefined) {
+        const d = String(b.nextOn || "");
+        if (d && !YMD.test(d)) throw new Error("Give the follow-up date as YYYY-MM-DD.");
+        l.nextOn = d;
+        l.nextNote = clean(b.nextNote, 200);
+      }
+      const entry = { at: new Date(now()).toISOString(), by, kind, text };
+      if (stage) {
+        entry.from = l.stage;
+        entry.to = stage;
+        l.stage = stage;
+        if (stage === "lost") l.lostReason = clean(b.lostReason, 120);
+        if (stage === "won" || stage === "lost") {
+          l.closed = entry.at;
+          l.nextOn = "";
+        }
+        log(by, `moved ${l.school} to ${STAGE_NAMES[stage]}`);
+      }
+      l.log.unshift(entry);
+      l.log.length = Math.min(l.log.length, 200);
+      write();
+      return l;
+    },
+    quotes: (who) =>
+      db.quotes
+        .filter((q) => !who || q.owner === who)
+        .map((q) => ({
+          ...q,
+          totals: invoiceTotals(q.lines, q.placeOfSupply === (db.settings.company.state || "36")),
+        })),
+    quote(id) {
+      const q = db.quotes.find((x) => x.id === id);
+      if (!q) throw new Error("No such quote.");
+      return { ...q, totals: invoiceTotals(q.lines, q.placeOfSupply === (db.settings.company.state || "36")) };
+    },
+    /** Makes or changes a quote that is not sent yet. capDiscount: a salesperson stays within each product's limit. */
+    saveQuote(by, b, { capDiscount, timeZone }) {
+      let q = b.id ? db.quotes.find((x) => x.id === b.id) : null;
+      if (b.id && !q) throw new Error("No such quote.");
+      if (q && q.status !== "draft") throw new Error("A sent quote is not changed. Make a new one.");
+      const l = db.leads.find((x) => x.id === (b.leadId || (q && q.leadId)));
+      if (!l) throw new Error("Pick the lead this quote is for.");
+      const lines = checkLines(b.lines || []);
+      if (capDiscount)
+        for (const ln of lines) {
+          const p = ln.productId && db.products.find((x) => x.id === ln.productId);
+          const max = p ? p.maxDiscount : 0;
+          if (ln.discount > max)
+            throw new Error(`${ln.name}: you may give up to ${max}% discount. Ask the owner for more.`);
+          if (p && ln.rate !== p.price)
+            throw new Error(`${ln.name}: the price comes from the price list (₹${p.price}).`);
+          if (!p) throw new Error("A salesperson quotes products from the price list only.");
+        }
+      const validUntil = b.validUntil ? String(b.validUntil) : addDaysYmd(todayOf(timeZone), 30);
+      if (!YMD.test(validUntil)) throw new Error("Give the date as YYYY-MM-DD.");
+      const pos = clean(b.placeOfSupply || (q && q.placeOfSupply) || db.settings.company.state || "36", 2);
+      if (!STATE_CODES.has(pos)) throw new Error("Pick the place of supply.");
+      const fields = {
+        leadId: l.id,
+        school: l.school,
+        billTo: {
+          name: clean(b.billToName || l.school, 120),
+          address: clean(b.address ?? l.city, 300),
+          email: l.email || "",
+        },
+        placeOfSupply: pos,
+        validUntil,
+        notes: clean(b.notes, 300),
+        lines,
+      };
+      if (q) Object.assign(q, fields);
+      else {
+        const n = db.quotes.reduce((a, x) => Math.max(a, Number(x.id.slice(1)) || 0), 0) + 1;
+        q = {
+          id: "q" + String(n).padStart(5, "0"),
+          no: null,
+          status: "draft",
+          owner: l.owner,
+          created: { at: new Date(now()).toISOString(), by },
+          emails: [],
+          ...fields,
+        };
+        db.quotes.push(q);
+      }
+      write();
+      return this.quote(q.id);
+    },
+    /** Sends a quote: it gets its number and the lead moves to "Quote sent". */
+    sendQuote(by, id, timeZone) {
+      const q = db.quotes.find((x) => x.id === id);
+      if (!q) throw new Error("No such quote.");
+      if (q.status === "won" || q.status === "lost") throw new Error("This quote is closed.");
+      if (!q.lines.length) throw new Error("Add at least one line.");
+      if (invoiceTotals(q.lines, true).total <= 0) throw new Error("The quote total is zero. Set the prices first.");
+      if (!q.no) {
+        db.counters.quote = (db.counters.quote || 0) + 1;
+        q.no = "Q-" + String(db.counters.quote).padStart(4, "0");
+        q.date = todayOf(timeZone);
+        q.company = { ...db.settings.company };
+      }
+      q.status = "sent";
+      q.sent = { at: new Date(now()).toISOString(), by };
+      const l = db.leads.find((x) => x.id === q.leadId);
+      if (l && ["lead", "demo", "proposal"].includes(l.stage)) {
+        l.log.unshift({ at: q.sent.at, by, kind: "note", text: `Quote ${q.no} sent`, from: l.stage, to: "quote" });
+        l.stage = "quote";
+      }
+      log(by, `sent quote ${q.no} to ${q.school}`);
+      write();
+      return this.quote(q.id);
+    },
+    logQuoteEmail(id, entry) {
+      const q = db.quotes.find((x) => x.id === id);
+      q.emails.unshift({ at: new Date(now()).toISOString(), ...entry });
+      q.emails.length = Math.min(q.emails.length, 30);
+      write();
+    },
+    /** Won: the lead is won, and a draft invoice with the quote's lines waits for Accounts. */
+    winQuote(by, id, timeZone) {
+      const q = db.quotes.find((x) => x.id === id);
+      if (!q) throw new Error("No such quote.");
+      if (q.status !== "sent") throw new Error("Send the quote first.");
+      q.status = "won";
+      q.won = { at: new Date(now()).toISOString(), by };
+      for (const o of db.quotes) if (o !== q && o.leadId === q.leadId && o.status === "sent") o.status = "lost";
+      const l = db.leads.find((x) => x.id === q.leadId);
+      if (l) {
+        l.log.unshift({ at: q.won.at, by, kind: "note", text: `Quote ${q.no} won`, from: l.stage, to: "won" });
+        l.stage = "won";
+        l.closed = q.won.at;
+        l.nextOn = "";
+        l.value = invoiceTotals(q.lines, true).total;
+      }
+      const n = db.invoices.reduce((a, x) => Math.max(a, Number(x.id.slice(1)) || 0), 0) + 1;
+      const inv = {
+        id: "i" + String(n).padStart(5, "0"),
+        kind: "invoice",
+        status: "draft",
+        created: { at: q.won.at, by },
+        payments: [],
+        emails: [],
+        schoolId: (l && l.schoolId) || null,
+        schoolName: q.school,
+        billTo: {
+          name: q.billTo.name,
+          address: q.billTo.address,
+          state: q.placeOfSupply,
+          gstin: "",
+          pan: "",
+          emails: q.billTo.email || "",
+        },
+        placeOfSupply: q.placeOfSupply,
+        terms: db.settings.company.terms ?? 15,
+        date: "",
+        period: "",
+        notes: `As per quote ${q.no}`,
+        lines: q.lines.map((x) => ({ ...x })),
+        fromQuote: q.no,
+      };
+      db.invoices.push(inv);
+      q.invoiceId = inv.id;
+      log(by, `won ${q.school} with quote ${q.no}; a draft invoice waits for Accounts`);
+      write();
+      return { quote: this.quote(q.id), invoiceId: inv.id };
+    },
+    /** For the dashboard and the sales page: what each salesperson is called. */
+    people: () => Object.fromEntries(Object.entries(db.team).map(([u, m]) => [u, { name: m.name, role: m.role }])),
 
     // ── products & prices ──
     products: () => db.products.map((p) => ({ ...p, history: (p.history || []).slice(0, 10) })),

@@ -426,7 +426,13 @@ test("invoices through the owner console: draft, issue, number, email, payment, 
         .status,
       200,
     );
-    assert.equal((await call2("POST", "/api/owner/settings", { company: { name: "X" } }, A)).status, 403);
+    // accounts keeps the company details up to date, but the mailbox and its password are the owner's
+    assert.equal((await call2("POST", "/api/owner/settings", { company: { branch: "Banjara Hills" } }, A)).status, 200);
+    assert.equal((await call2("POST", "/api/owner/settings", { smtp: { host: "evil.test" } }, A)).status, 403);
+    assert.ok(
+      !("smtp" in (await call2("GET", "/api/owner/settings", null, A)).body),
+      "accounts does not see the mail setup",
+    );
     assert.equal((await call2("GET", "/api/owner/invoices", null, S)).status, 403);
     assert.equal((await call2("GET", "/api/owner/settings", null, S)).status, 403);
   } finally {

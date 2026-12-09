@@ -217,12 +217,13 @@ function schoolPanel(s) {
         <div><span class="ow-label">Second languages</span><span class="ow-hint">English is always on. A language reaches the school at its next sync.</span><div class="ow-langs">${langs}</div></div>
         <label>Note <input data-f="note" value="${esc(s.note)}" maxlength="300" placeholder="Contact person, phone, what was promised …" /></label>
         <span class="ow-label">Billing details (on its invoices)</span>
-        <label>Legal name <input data-bill="name" value="${esc(s.billing.name)}" maxlength="120" placeholder="${esc(s.name)}" /></label>
+        <label>Legal name <input data-bill="name" value="${esc(s.billing.name)}" maxlength="120" placeholder="e.g. Little Stars Educational Society, running ${esc(s.name)}" /></label>
         <label>Address <textarea data-bill="address" rows="2" maxlength="300">${esc(s.billing.address)}</textarea></label>
         <div class="ow-two">
           <label>State <select data-bill="state"><option value="">Pick</option>${STATE_LIST.map(([c, n]) => `<option value="${c}"${c === s.billing.state ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
           <label>GSTIN <input data-bill="gstin" value="${esc(s.billing.gstin)}" maxlength="15" placeholder="if registered" /></label>
         </div>
+        <label>PAN <input data-bill="pan" value="${esc(s.billing.pan)}" maxlength="10" /></label>
         <label>Invoice emails <input data-bill="emails" value="${esc(s.billing.emails)}" maxlength="300" placeholder="principal@school.in" /></label>
         ${ro ? "" : '<button class="ow-btn ow-primary" type="button" data-act="save">Save changes</button>'}
       </${ro ? "fieldset" : "div"}>

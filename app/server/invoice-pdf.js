@@ -207,7 +207,15 @@ export function invoicePdf(inv, company) {
     pg.text(L, y, ln, { size: 9, color: INK });
     y -= 11;
   }
-  pg.text(L, y, b.gstin ? `GSTIN ${b.gstin}` : "GSTIN: not registered", { size: 9, color: MUTE });
+  pg.text(
+    L,
+    y,
+    [b.gstin ? `GSTIN ${b.gstin}` : "GSTIN: not registered", b.pan ? `PAN ${b.pan}` : ""].filter(Boolean).join(" · "),
+    {
+      size: 9,
+      color: MUTE,
+    },
+  );
   y -= 11;
   const facts = [
     [credit ? "Credit note No." : "Invoice No.", inv.no],
@@ -294,7 +302,7 @@ export function invoicePdf(inv, company) {
     py -= 14;
     const pay = [
       company.bankName || company.account
-        ? `${company.bankName || "Bank"} · A/c ${company.account || "-"} · IFSC ${company.ifsc || "-"}`
+        ? `${company.bankName || "Bank"}${company.branch ? ", " + company.branch : ""} · A/c ${company.account || "-"} · IFSC ${company.ifsc || "-"}`
         : "Bank details to be added",
       company.accountName ? `Account name: ${company.accountName}` : "",
       company.upi ? `UPI: ${company.upi}` : "",
