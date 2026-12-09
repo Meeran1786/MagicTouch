@@ -937,3 +937,251 @@ table.t {
   color: var(--muted, #6b6070);
   font-weight: 400;
 }
+
+/* ── Monthly principal report ── */
+.rp-month {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.rp-month select,
+.tch select,
+.tch input {
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  color: var(--ink);
+}
+.rp-month select {
+  min-width: 230px;
+}
+#rpPrint,
+#rpCsv {
+  min-height: 52px;
+}
+.rp-sheet {
+  display: grid;
+  gap: 18px;
+}
+.rp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+  background: radial-gradient(120% 140% at 0% 0%, #631654 0, #3d0e37 75%);
+  color: #fff;
+  border-radius: 18px;
+  padding: 22px 26px;
+  box-shadow: 0 16px 36px -24px #3d0e37aa;
+}
+.rp-school {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.rp-school img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 16px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+.rp-school small {
+  display: block;
+  color: var(--yellow, #fbd064);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+}
+.rp-school h1 {
+  margin: 4px 0 2px;
+  font: 700 clamp(26px, 2.6vw, 36px) / 1.15 var(--head);
+}
+.rp-school span {
+  font-size: 17px;
+  opacity: 0.9;
+}
+.rp-made {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  font-size: 15px;
+}
+.rp-made b {
+  font: 700 18px var(--head);
+  color: var(--yellow, #fbd064);
+}
+.rp-kpis .kpi b small {
+  display: inline;
+  font: 700 0.55em var(--head);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--mute);
+}
+.rp-kpis em.up {
+  font-style: normal;
+  color: #1e7a4c;
+  font-weight: 700;
+}
+.rp-t td:first-child {
+  min-width: 150px;
+}
+.rp-hcell {
+  min-width: 170px;
+  white-space: nowrap;
+}
+.rp-hbar {
+  display: inline-block;
+  vertical-align: middle;
+  width: 90px;
+  height: 12px;
+  margin-right: 10px;
+  border-radius: 6px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.rp-hbar span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--plum), var(--accent, #cc3054));
+}
+.rp-unlinked td {
+  background: #fff8ec;
+}
+.td-alert.info {
+  background: #f7f1f5;
+}
+.rp-sign {
+  display: none;
+}
+
+/* ── Teachers ── */
+.tch-list {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.tch {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.tch-head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.tch-head label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  flex: 1 1 320px;
+}
+.tch-rows {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+.tch-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(200px, 1fr) 52px;
+  gap: 8px;
+}
+.tch-x {
+  min-height: 52px;
+  padding: 0;
+}
+.tch .link-btn {
+  min-height: 52px;
+}
+
+@media (max-width: 980px) {
+  .tch-row {
+    grid-template-columns: 1fr 1fr 52px;
+  }
+}
+
+/* ── the monthly report on paper (Print or save as PDF): only the sheet, A4 landscape ── */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+  body.sv {
+    background: #fff;
+  }
+  body.sv .mt-appbar,
+  body.sv .rp-filters,
+  body.sv #tip,
+  body.sv .sv-help {
+    display: none !important;
+  }
+  body.sv {
+    min-height: 0;
+  }
+  #tabReport,
+  .rp-sheet {
+    display: block;
+    padding: 0;
+    max-width: none;
+  }
+  .rp-sheet > * {
+    margin: 0 0 12px;
+  }
+  .rp-head,
+  .rp-hbar span {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .rp-kpis {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .kpi,
+  .td-alert,
+  .rp-two .panel,
+  .t tr {
+    break-inside: avoid;
+  }
+  .panel,
+  .kpi,
+  .rp-head {
+    box-shadow: none;
+  }
+  .panel h2 {
+    break-after: avoid;
+  }
+  .t {
+    font-size: 12px;
+  }
+  .t th {
+    font-size: 10px;
+  }
+  .rp-sign {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    margin-top: 30px;
+  }
+  .rp-sign span {
+    flex: 1;
+    border-top: 1px solid #3d0e37;
+    padding-top: 6px;
+    font-weight: 700;
+  }
+}
