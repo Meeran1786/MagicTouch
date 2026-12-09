@@ -1,0 +1,2245 @@
+{
+  "board": "bse-tg",
+  "level": "class-9",
+  "subject": "maths",
+  "subjectName": "Mathematics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. Chapter names follow the Telangana SCERT Class 9 Mathematics textbook (2026-27). Chapters that match other boards' books share their period plans; the rest are written for Telangana. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "real-numbers",
+      "title": "Real Numbers",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Number systems",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Classify numbers as natural, whole, integers, rational and irrational.",
+              "Locate rational and irrational numbers such as √2 on the number line.",
+              "Write decimal expansions and convert recurring decimals to p/q form.",
+              "Use laws of exponents for real numbers and rationalise denominators."
+            ],
+            "prerequisites": ["Fractions, decimals and square roots."],
+            "keywords": [
+              {
+                "term": "Rational number",
+                "meaning": "A number that can be written as p/q where p and q are integers and q ≠ 0."
+              },
+              {
+                "term": "Irrational number",
+                "meaning": "A number that cannot be written as p/q; its decimal expansion is non-terminating and non-recurring, like √2 or π."
+              },
+              {
+                "term": "Real numbers",
+                "meaning": "All rational and irrational numbers together."
+              },
+              {
+                "term": "Rationalise",
+                "meaning": "Remove a root from the denominator by multiplying by a suitable expression."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "The diagonal puzzle",
+                "steps": ["Draw a square of side 1 unit and its diagonal."],
+                "ask": ["How long is the diagonal? Can you write it as a fraction?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Spiral of roots",
+                "steps": [
+                  "Pairs build the square-root spiral: start with a right triangle of legs 1 and 1, then keep adding a leg of 1 at right angles.",
+                  "They measure each hypotenuse and label √2, √3, √4 ..."
+                ],
+                "ask": ["Which of these lengths are rational?"],
+                "materials": ["Ruler", "Set square", "Chart paper"],
+                "activity": {
+                  "id": "c09-maths-numbers",
+                  "step": "Square root spiral"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Natural numbers N, whole numbers W, integers Z, rational numbers Q. Between any two rational numbers there are infinitely many rational numbers.",
+                  "Irrational numbers like √2, √3, √5 and π cannot be written as p/q. To place √2 on the number line, draw a unit square on 0 to 1, take its diagonal as radius and draw an arc from 0.",
+                  "Decimal expansions: rational numbers terminate (3/8 = 0.375) or repeat (1/3 = 0.333...). Irrational numbers neither terminate nor repeat. To convert 0.4444... to p/q: let x = 0.444..., then 10x = 4.444..., so 9x = 4 and x = 4/9.",
+                  "Operations: rational + irrational is irrational; √a × √b = √(ab); (√a + √b)(√a − √b) = a − b. To rationalise 1/(√7 − 2), multiply top and bottom by √7 + 2 to get (√7 + 2)/3.",
+                  "Laws of exponents: a^m × a^n = a^(m+n), (a^m)^n = a^(mn), a^m ÷ a^n = a^(m−n), a^(1/n) = nth root of a, so 8^(2/3) = 4."
+                ],
+                "ask": ["Is 0.101001000100001... rational?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Number sort",
+                "steps": ["Pairs sort 12 number cards into rational and irrational with a reason for each."],
+                "ask": ["How can you tell from the decimal?"],
+                "activity": {
+                  "id": "c09-maths-numbers",
+                  "step": "Decimals tell the story"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write 0.777... as a fraction."
+                ]
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-numbers",
+                "step": "Rational?"
+              }
+            },
+            "recap": "Real numbers are rational (p/q, terminating or repeating decimals) or irrational (non-terminating, non-repeating, like √2 and π). We can locate √2 on the number line, change recurring decimals to fractions, rationalise denominators and use exponent laws.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which is irrational?",
+                  "options": ["0.25", "1/7", "√5", "−3"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "The decimal 3/8 is",
+                  "options": ["0.375", "0.38", "0.3̄", "3.8"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "0.333... as a fraction is",
+                  "options": ["3/10", "1/3", "33/100", "3/99"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "8^(2/3) equals",
+                  "options": ["4", "16", "2", "6"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Rationalising 1/(√5 + 2) gives",
+                  "options": ["√5 − 2", "√5 + 2", "(√5 − 2)/3", "1/9"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "Give one rational number between 1/2 and 3/4.",
+                  "answer": "5/8 (the average, (1/2 + 3/4) ÷ 2)."
+                },
+                {
+                  "q": "Write 0.2727... as p/q.",
+                  "answer": "x = 0.2727..., 100x = 27.2727..., so 99x = 27 and x = 3/11."
+                },
+                {
+                  "q": "Simplify (3 + √3)(3 − √3).",
+                  "answer": "9 − 3 = 6."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "polynomials-and-factorisation",
+      "title": "Polynomials and Factorisation",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Polynomials",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Identify polynomials, their degree, terms and coefficients.",
+              "Find the value and zeroes of a polynomial.",
+              "Use the Remainder and Factor Theorems.",
+              "Factorise polynomials and use algebraic identities."
+            ],
+            "prerequisites": ["Algebraic expressions and identities."],
+            "keywords": [
+              {
+                "term": "Polynomial",
+                "meaning": "An algebraic expression whose variables have whole-number powers, like 3x² − 2x + 5."
+              },
+              {
+                "term": "Degree",
+                "meaning": "The highest power of the variable in a polynomial."
+              },
+              {
+                "term": "Zero of a polynomial",
+                "meaning": "A value of x for which p(x) = 0."
+              },
+              {
+                "term": "Factor Theorem",
+                "meaning": "If p(a) = 0, then (x − a) is a factor of p(x)."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Area of a garden",
+                "steps": ["A garden has length x + 3 and breadth x + 2."],
+                "ask": ["Write its area. What kind of expression is it?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Zero hunters",
+                "steps": [
+                  "Pairs evaluate p(x) = x² − 5x + 6 for x = 0, 1, 2, 3, 4.",
+                  "They mark where the value is zero."
+                ],
+                "ask": ["What do the zeroes tell you about the factors?"],
+                "materials": ["Worksheet"],
+                "activity": {
+                  "id": "c09-maths-linear-polynomials",
+                  "step": "Graph of ax + b"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Polynomials in one variable have whole-number powers. By degree: linear (1), quadratic (2), cubic (3). By terms: monomial, binomial, trinomial. A non-zero constant has degree 0.",
+                  "Value: for p(x) = 2x² − 3x + 1, p(2) = 8 − 6 + 1 = 3. A zero of p(x) is a number a with p(a) = 0; a linear polynomial ax + b has exactly one zero, −b/a.",
+                  "Remainder Theorem: when p(x) is divided by (x − a), the remainder is p(a). Factor Theorem: (x − a) is a factor if p(a) = 0.",
+                  "Factorise ax² + bx + c by splitting the middle term: 6x² + 17x + 5 = 6x² + 15x + 2x + 5 = (2x + 5)(3x + 1). For cubics, find one zero by trial, then divide.",
+                  "Identities: (x + y)² = x² + 2xy + y²; (x + y)(x − y) = x² − y²; (x + y + z)² = x² + y² + z² + 2xy + 2yz + 2zx; (x + y)³ = x³ + y³ + 3xy(x + y); x³ + y³ + z³ − 3xyz = (x + y + z)(x² + y² + z² − xy − yz − zx)."
+                ],
+                "ask": ["If x + y + z = 0, what is x³ + y³ + z³?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Identity race",
+                "steps": ["Teams use identities to compute 104², 99 × 101 and 103³ mentally."],
+                "ask": ["Which identity saved most time?"],
+                "activity": {
+                  "id": "c09-maths-linear-polynomials",
+                  "step": "Find the zero"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the Factor Theorem."
+                ]
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-linear-polynomials",
+                "step": "Linear or not?"
+              }
+            },
+            "recap": "A polynomial has whole-number powers; its degree is the highest power. A zero makes p(x) = 0. The Remainder Theorem gives the remainder p(a) on dividing by x − a, and the Factor Theorem says x − a is a factor when p(a) = 0. Identities help in factorising and quick calculation.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The degree of 5x³ − 2x + 7 is",
+                  "options": ["1", "2", "3", "7"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "The zero of x − 4 is",
+                  "options": ["−4", "4", "0", "1/4"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The remainder when x² + 2x + 1 is divided by x − 1 is",
+                  "options": ["0", "2", "4", "1"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "(x + 3)(x − 3) =",
+                  "options": ["x² + 9", "x² − 9", "x² − 6x + 9", "x² + 6x − 9"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "If x + y + z = 0, then x³ + y³ + z³ equals",
+                  "options": ["0", "xyz", "3xyz", "x + y + z"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Is √x + 2 a polynomial? Why?",
+                  "answer": "No; √x has power 1/2, which is not a whole number."
+                },
+                {
+                  "q": "Check if x + 1 is a factor of x³ + x² + x + 1.",
+                  "answer": "p(−1) = −1 + 1 − 1 + 1 = 0, so yes."
+                },
+                {
+                  "q": "Expand (2x + 3)².",
+                  "answer": "4x² + 12x + 9."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "the-elements-of-geometry",
+      "title": "The Elements of Geometry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Introduction to Euclid's geometry",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe the origin of geometry in Egypt, Babylon, India and Greece.",
+              "Explain Euclid's definitions, axioms and postulates.",
+              "Distinguish axioms, postulates and theorems.",
+              "State Euclid's fifth postulate and its equivalent form."
+            ],
+            "prerequisites": ["Points, lines and planes."],
+            "keywords": [
+              {
+                "term": "Axiom",
+                "meaning": "A basic truth accepted without proof, used in all of mathematics."
+              },
+              {
+                "term": "Postulate",
+                "meaning": "A basic assumption accepted without proof, specific to geometry."
+              },
+              {
+                "term": "Theorem",
+                "meaning": "A statement proved using definitions, axioms and earlier results."
+              },
+              {
+                "term": "Undefined terms",
+                "meaning": "Terms like point, line and plane that are understood but not formally defined."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Mark a field",
+                "steps": ["Ask how farmers in ancient Egypt might re-mark their fields after the Nile flood."],
+                "ask": ["Why would they need exact rules?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Axiom hunt",
+                "steps": [
+                  "Pairs read 7 of Euclid's axioms and give an everyday example of each.",
+                  "They test 'the whole is greater than the part' with paper strips."
+                ],
+                "ask": ["Can any axiom be false?"],
+                "materials": ["Axiom cards", "Paper strips"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Geometry began with land measurement in Egypt; Indian Sulbasutras (about 800-500 BCE) gave rules for building altars with exact shapes. Thales and Pythagoras in Greece began logical proofs. Euclid (about 300 BCE) collected geometry in his book 'Elements' of 13 books.",
+                  "Euclid defined a point as 'that which has no part' and a line as 'breadthless length', but these use other undefined words, so point, line and plane are treated as undefined terms.",
+                  "Some axioms: things equal to the same thing are equal to one another; if equals are added to equals, the wholes are equal; the whole is greater than the part; things which coincide are equal.",
+                  "Postulates: (1) a straight line can be drawn from any point to any other point; (2) a terminated line can be extended indefinitely; (3) a circle can be drawn with any centre and radius; (4) all right angles are equal; (5) the parallel postulate.",
+                  "An equivalent form of the fifth postulate (Playfair's axiom): through a point not on a line, exactly one line can be drawn parallel to it. Theorems are proved from these, for example: two distinct lines cannot have more than one point in common."
+                ],
+                "ask": ["Why did Euclid need to accept some statements without proof?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Proof chain",
+                "steps": ["Pairs prove that if AB = PQ and PQ = XY then AB = XY, naming the axiom used."],
+                "ask": ["Which axiom did you use?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What is the difference between an axiom and a theorem?"
+                ]
+              }
+            ],
+            "recap": "Geometry grew from practical needs in Egypt and India into logical proof in Greece. Euclid's Elements built geometry on definitions, axioms and five postulates. Theorems are proved from them. The fifth postulate is equivalent to Playfair's axiom about parallel lines.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Euclid's book is called",
+                  "options": ["Sulbasutra", "Elements", "Principia", "Lilavati"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A statement accepted without proof is",
+                  "options": ["a theorem", "an axiom", "a lemma", "a corollary"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Through a given point, how many lines can pass?",
+                  "options": ["one", "two", "infinitely many", "none"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "'All right angles are equal' is Euclid's postulate number",
+                  "options": ["1", "2", "4", "5"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "Playfair's axiom is equivalent to Euclid's",
+                  "options": ["first postulate", "third postulate", "fifth postulate", "first axiom"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Name two undefined terms in geometry.",
+                  "answer": "Point and line (also plane)."
+                },
+                {
+                  "q": "State Euclid's first postulate.",
+                  "answer": "A straight line may be drawn from any one point to any other point."
+                },
+                {
+                  "q": "What were the Sulbasutras?",
+                  "answer": "Ancient Indian manuals with geometric rules for constructing altars."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "lines-and-angles",
+      "title": "Lines and Angles",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Lines and angles",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Name types of angles and angle pairs.",
+              "Use the linear pair and vertically opposite angles theorems.",
+              "Use angle properties of parallel lines cut by a transversal.",
+              "Prove that the angle sum of a triangle is 180°."
+            ],
+            "prerequisites": ["Basic angles and parallel lines."],
+            "keywords": [
+              {
+                "term": "Linear pair",
+                "meaning": "Two adjacent angles whose non-common arms form a straight line; they add to 180°."
+              },
+              {
+                "term": "Vertically opposite angles",
+                "meaning": "Opposite angles formed when two lines intersect; they are equal."
+              },
+              {
+                "term": "Transversal",
+                "meaning": "A line that cuts two or more lines at distinct points."
+              },
+              {
+                "term": "Alternate interior angles",
+                "meaning": "Angles on opposite sides of the transversal between the two lines."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Scissors angles",
+                "steps": ["Open a pair of scissors and point to the angles formed."],
+                "ask": ["What do you notice about opposite angles?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Parallel line lab",
+                "steps": [
+                  "Pairs draw two parallel lines and a transversal, measure all eight angles with a protractor.",
+                  "They group equal angles."
+                ],
+                "ask": ["Which pairs are always equal?"],
+                "materials": ["Protractor", "Ruler"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Types: acute (< 90°), right (90°), obtuse (90°-180°), straight (180°), reflex (> 180°). Complementary angles add to 90°; supplementary angles add to 180°.",
+                  "Axiom: if a ray stands on a line, the two adjacent angles form a linear pair and add to 180°. Theorem: when two lines intersect, vertically opposite angles are equal.",
+                  "When a transversal cuts two parallel lines: corresponding angles are equal, alternate interior angles are equal, and interior angles on the same side add to 180°. The converses are used to prove lines parallel.",
+                  "Lines parallel to the same line are parallel to each other.",
+                  "Angle sum property: draw a line through one vertex parallel to the opposite side; alternate angles show the three angles add to 180°. An exterior angle equals the sum of the two interior opposite angles."
+                ],
+                "ask": ["How can you prove two lines are parallel?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find the angle",
+                "steps": ["Pairs solve five angle puzzles using these properties."],
+                "ask": ["Which property did you use most?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What is the sum of a linear pair?"
+                ]
+              }
+            ],
+            "recap": "A linear pair adds to 180° and vertically opposite angles are equal. With parallel lines and a transversal, corresponding and alternate angles are equal and co-interior angles add to 180°. The angles of a triangle add to 180° and an exterior angle equals the sum of the interior opposite angles.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Supplementary angles add to",
+                  "options": ["90°", "180°", "270°", "360°"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Vertically opposite angles are",
+                  "options": ["equal", "supplementary", "complementary", "always 90°"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If two parallel lines are cut by a transversal, co-interior angles are",
+                  "options": ["equal", "complementary", "supplementary", "reflex"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "An exterior angle of a triangle is 110° and one interior opposite angle is 40°. The other is",
+                  "options": ["70°", "30°", "150°", "40°"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Angles of a triangle are in the ratio 2 : 3 : 4. The largest angle is",
+                  "options": ["60°", "80°", "100°", "90°"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find the complement of 35°.",
+                  "answer": "55°."
+                },
+                {
+                  "q": "If one angle of a linear pair is 70°, find the other.",
+                  "answer": "110°."
+                },
+                {
+                  "q": "State the exterior angle property.",
+                  "answer": "An exterior angle of a triangle equals the sum of the two interior opposite angles."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "coordinate-geometry",
+      "title": "Co-ordinate Geometry",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Coordinate geometry",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the need to locate points with two numbers.",
+              "Describe the Cartesian plane: axes, origin, quadrants.",
+              "Write and plot coordinates of points.",
+              "Identify the quadrant or axis of a point from the signs of its coordinates."
+            ],
+            "prerequisites": ["Number line."],
+            "keywords": [
+              {
+                "term": "Cartesian plane",
+                "meaning": "A plane with two perpendicular number lines (axes) used to locate points."
+              },
+              {
+                "term": "Origin",
+                "meaning": "The point where the x-axis and y-axis meet, (0, 0)."
+              },
+              {
+                "term": "Abscissa",
+                "meaning": "The x-coordinate of a point."
+              },
+              {
+                "term": "Ordinate",
+                "meaning": "The y-coordinate of a point."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Where is my seat?",
+                "steps": ["Ask a student to describe exactly where a friend sits in the class."],
+                "ask": ["Why do you need two numbers?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Classroom grid",
+                "steps": [
+                  "Mark rows and columns on the floor with chalk.",
+                  "Students stand at points like (2, 3) and (−1, 2) called out by the teacher."
+                ],
+                "ask": ["Where would (0, 0) be?"],
+                "materials": ["Chalk", "Number cards"],
+                "activity": {
+                  "id": "c09-maths-coordinates",
+                  "step": "Plot a point"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "René Descartes developed the idea of locating a point using two perpendicular lines. The horizontal line is the x-axis, the vertical line is the y-axis, and they meet at the origin O.",
+                  "A point is written (x, y): x is its distance from the y-axis (abscissa) and y its distance from the x-axis (ordinate). The order matters: (2, 5) and (5, 2) are different points.",
+                  "The axes divide the plane into four quadrants: I (+, +), II (−, +), III (−, −), IV (+, −), numbered anticlockwise from the top right.",
+                  "Points on the x-axis have y = 0, like (4, 0); points on the y-axis have x = 0, like (0, −3).",
+                  "Plotting: move along the x-axis by x, then parallel to the y-axis by y. Coordinates are used in maps, GPS, graphs and computer screens."
+                ],
+                "ask": ["In which quadrant is (−3, −7)?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Plot a picture",
+                "steps": ["Pairs plot given points and join them to reveal a shape."],
+                "ask": ["What shape did you get?"],
+                "activity": {
+                  "id": "c09-maths-coordinates",
+                  "step": "How far apart?"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the quadrant of (4, −2)."
+                ]
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-coordinates",
+                "step": "Which quadrant?"
+              }
+            },
+            "recap": "The Cartesian plane has an x-axis and a y-axis meeting at the origin. Every point has coordinates (x, y), and the signs of x and y tell its quadrant. Points on the axes have one coordinate equal to zero.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The coordinates of the origin are",
+                  "options": ["(1, 1)", "(0, 0)", "(0, 1)", "(1, 0)"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The point (−2, 5) lies in quadrant",
+                  "options": ["I", "II", "III", "IV"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A point on the y-axis has",
+                  "options": ["y = 0", "x = 0", "x = y", "x = 1"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The abscissa of (6, −4) is",
+                  "options": ["6", "−4", "2", "10"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "If (a, b) is in quadrant IV, then (−a, −b) is in quadrant",
+                  "options": ["I", "II", "III", "IV"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the ordinate of (3, −7)?",
+                  "answer": "−7."
+                },
+                {
+                  "q": "Where does (0, −5) lie?",
+                  "answer": "On the negative y-axis."
+                },
+                {
+                  "q": "Are (2, 3) and (3, 2) the same point?",
+                  "answer": "No, the order of coordinates matters."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "linear-equations-in-two-variables",
+      "title": "Linear Equations in Two Variables",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Linear equations in two variables",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Recognise linear equations in two variables and write them as ax + by + c = 0.",
+              "Find solutions of such equations.",
+              "Understand that a linear equation has infinitely many solutions.",
+              "Form equations from real situations."
+            ],
+            "prerequisites": ["Linear equations in one variable."],
+            "keywords": [
+              {
+                "term": "Linear equation in two variables",
+                "meaning": "An equation of the form ax + by + c = 0 where a and b are not both zero."
+              },
+              {
+                "term": "Solution",
+                "meaning": "A pair (x, y) that makes the equation true."
+              },
+              {
+                "term": "Infinitely many",
+                "meaning": "Without end: a linear equation in two variables has unlimited solutions."
+              },
+              {
+                "term": "Variable",
+                "meaning": "A letter that stands for an unknown number."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Pens and pencils",
+                "steps": ["A pen and a pencil together cost ₹20."],
+                "ask": ["How much could each cost? Is there only one answer?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Solution table",
+                "steps": ["Pairs make a table of five solutions of x + 2y = 10.", "They check each by substitution."],
+                "ask": ["How many more solutions could you find?"],
+                "materials": ["Worksheet"],
+                "activity": {
+                  "id": "c09-maths-linear-equations",
+                  "step": "Walk along the line"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "An equation like 2x + 3y = 12 is linear in two variables x and y. In standard form ax + by + c = 0: here a = 2, b = 3, c = −12.",
+                  "Equations like x = 5 can be written as 1·x + 0·y − 5 = 0, so they are also linear equations in two variables.",
+                  "A solution is a pair (x, y): for 2x + 3y = 12, (0, 4), (6, 0) and (3, 2) are solutions. Choose any x, then find y.",
+                  "A linear equation in two variables has infinitely many solutions. All of them lie on a straight line.",
+                  "Forming equations: 'The cost of a notebook is twice the cost of a pen' gives x = 2y, or x − 2y = 0."
+                ],
+                "ask": ["Why does choosing a different x give a new solution?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Write the equation",
+                "steps": ["Pairs turn five word statements into equations."],
+                "ask": ["Which statement was hardest to write?"],
+                "activity": {
+                  "id": "c09-maths-linear-equations",
+                  "step": "Write the equation"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Give two solutions of x + y = 7."
+                ]
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-linear-equations",
+                "step": "Is it a solution of 2x + y = 8?"
+              }
+            },
+            "recap": "A linear equation in two variables has the form ax + by + c = 0. A solution is an ordered pair that satisfies it, and there are infinitely many solutions. Real situations can be written as such equations.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which is a linear equation in two variables?",
+                  "options": ["x² + y = 4", "2x + 3y = 6", "xy = 5", "x + 1/y = 2"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Is (1, 2) a solution of x + y = 3?",
+                  "options": ["Yes", "No", "Only if x = 2", "Cannot say"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "In 3x − 4y + 7 = 0, the value of b is",
+                  "options": ["3", "−4", "7", "4"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A linear equation in two variables has",
+                  "options": ["one solution", "two solutions", "no solution", "infinitely many solutions"],
+                  "answer": 3
+                },
+                {
+                  "level": "hard",
+                  "q": "If (2, k) is a solution of 3x + 2y = 10, then k is",
+                  "options": ["1", "2", "3", "4"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Write 2x = −5y in standard form.",
+                  "answer": "2x + 5y + 0 = 0 (a = 2, b = 5, c = 0)."
+                },
+                {
+                  "q": "Find two solutions of y = 3x.",
+                  "answer": "(0, 0) and (1, 3)."
+                },
+                {
+                  "q": "Write as an equation: the sum of two numbers is 15.",
+                  "answer": "x + y = 15."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "triangles",
+      "title": "Triangles",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Triangles",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State and use the congruence rules SAS, ASA, AAS, SSS and RHS.",
+              "Prove that angles opposite equal sides are equal.",
+              "Use properties of isosceles triangles.",
+              "Solve problems using congruence."
+            ],
+            "prerequisites": ["Lines and angles."],
+            "keywords": [
+              {
+                "term": "Congruent figures",
+                "meaning": "Figures of the same shape and size that cover each other exactly."
+              },
+              {
+                "term": "CPCT",
+                "meaning": "Corresponding parts of congruent triangles are equal."
+              },
+              {
+                "term": "Isosceles triangle",
+                "meaning": "A triangle with two equal sides."
+              },
+              {
+                "term": "RHS",
+                "meaning": "Right angle-Hypotenuse-Side congruence rule for right triangles."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Stamp copies",
+                "steps": ["Show two stamps or coins of the same kind."],
+                "ask": ["What makes them exactly the same?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Triangle copies",
+                "steps": [
+                  "Pairs try to draw a triangle matching given information: three sides; two sides and the included angle; three angles.",
+                  "They cut and compare with their partner's."
+                ],
+                "ask": ["Which information always gave identical triangles?"],
+                "materials": ["Ruler", "Protractor", "Scissors"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Two triangles are congruent if their corresponding sides and angles are equal; we write △ABC ≅ △PQR with the matching order.",
+                  "SAS: two sides and the included angle. ASA: two angles and the included side. AAS: two angles and a non-included side. SSS: three sides. RHS: right angle, hypotenuse and one side. AAA and SSA do not guarantee congruence.",
+                  "After proving congruence, CPCT gives other equal parts.",
+                  "Theorem: angles opposite equal sides of a triangle are equal. Converse: sides opposite equal angles are equal. In an isosceles triangle, the bisector of the vertex angle is the perpendicular bisector of the base.",
+                  "Congruence helps prove that a figure is symmetric and is used in designing parts that must fit exactly."
+                ],
+                "ask": ["Why is AAA not a congruence rule?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Proof puzzle",
+                "steps": ["Pairs fill in the missing steps of a congruence proof."],
+                "ask": ["Which rule did the proof use?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the five congruence rules."
+                ]
+              }
+            ],
+            "recap": "Congruent triangles have equal corresponding sides and angles. The rules SAS, ASA, AAS, SSS and RHS prove congruence, and CPCT gives the other equal parts. Angles opposite equal sides are equal, and the converse holds.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which is NOT a congruence rule?",
+                  "options": ["SAS", "SSS", "AAA", "RHS"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "CPCT stands for",
+                  "options": [
+                    "corresponding parts of congruent triangles",
+                    "common parts of circle triangles",
+                    "central points of congruent triangles",
+                    "complete proof of congruent triangles"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "In △ABC, AB = AC and ∠B = 50°. Then ∠A is",
+                  "options": ["50°", "80°", "100°", "65°"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "RHS applies only to",
+                  "options": ["equilateral triangles", "right triangles", "isosceles triangles", "all triangles"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "In an isosceles triangle, the bisector of the vertex angle",
+                  "options": [
+                    "is parallel to the base",
+                    "is the perpendicular bisector of the base",
+                    "equals the base",
+                    "has no special property"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the SAS rule.",
+                  "answer": "Two triangles are congruent if two sides and the included angle of one equal those of the other."
+                },
+                {
+                  "q": "Why is SSA not a congruence rule?",
+                  "answer": "Two different triangles can have two equal sides and an equal non-included angle."
+                },
+                {
+                  "q": "Each angle of an equilateral triangle measures?",
+                  "answer": "60°."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "quadrilaterals",
+      "title": "Quadrilaterals",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Quadrilaterals",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State the angle sum property of a quadrilateral.",
+              "Prove and use properties of a parallelogram.",
+              "State conditions for a quadrilateral to be a parallelogram.",
+              "Use the mid-point theorem and its converse."
+            ],
+            "prerequisites": ["Triangles and congruence."],
+            "keywords": [
+              {
+                "term": "Parallelogram",
+                "meaning": "A quadrilateral with both pairs of opposite sides parallel."
+              },
+              {
+                "term": "Diagonal",
+                "meaning": "A line segment joining two opposite vertices."
+              },
+              {
+                "term": "Mid-point theorem",
+                "meaning": "The segment joining the mid-points of two sides of a triangle is parallel to the third side and half of it."
+              },
+              {
+                "term": "Rhombus",
+                "meaning": "A parallelogram with all sides equal."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Shape family",
+                "steps": ["Show a square, rectangle, rhombus and parallelogram."],
+                "ask": ["What do they all have in common?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Diagonal check",
+                "steps": [
+                  "Groups draw a parallelogram, rectangle, rhombus and square, draw diagonals and measure.",
+                  "They record whether diagonals bisect each other, are equal, or are perpendicular."
+                ],
+                "ask": ["Which shape has all three properties?"],
+                "materials": ["Ruler", "Protractor"],
+                "activity": {
+                  "id": "c09-maths-quadrilaterals",
+                  "step": "Shape a parallelogram"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "The angles of a quadrilateral add to 360° (a diagonal splits it into two triangles).",
+                  "Properties of a parallelogram: a diagonal divides it into two congruent triangles; opposite sides are equal; opposite angles are equal; diagonals bisect each other; adjacent angles are supplementary.",
+                  "A quadrilateral is a parallelogram if: opposite sides are equal, or opposite angles are equal, or diagonals bisect each other, or one pair of opposite sides is equal and parallel.",
+                  "Special parallelograms: a rectangle has equal diagonals; a rhombus has perpendicular diagonals; a square has equal and perpendicular diagonals.",
+                  "Mid-point theorem: in △ABC, if E and F are mid-points of AB and AC, then EF ∥ BC and EF = BC/2. Converse: a line through the mid-point of one side parallel to another side bisects the third side."
+                ],
+                "ask": ["Is every square a rhombus? Is every rhombus a square?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Mid-point model",
+                "steps": ["Pairs join mid-points of the sides of any quadrilateral and identify the shape formed."],
+                "ask": ["Why is it always a parallelogram?"],
+                "activity": {
+                  "id": "c09-maths-quadrilaterals",
+                  "step": "Know your quadrilaterals"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the mid-point theorem."
+                ]
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-quadrilaterals",
+                "step": "Know your quadrilaterals"
+              }
+            },
+            "recap": "A quadrilateral's angles add to 360°. A parallelogram has equal opposite sides and angles and diagonals that bisect each other; these properties also prove a shape is a parallelogram. The mid-point theorem links mid-points of a triangle's sides with the third side.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The angle sum of a quadrilateral is",
+                  "options": ["180°", "270°", "360°", "540°"],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "Diagonals of a parallelogram",
+                  "options": ["are always equal", "bisect each other", "are always perpendicular", "never meet"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "In a parallelogram one angle is 70°. Its adjacent angle is",
+                  "options": ["70°", "110°", "20°", "290°"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A parallelogram with equal diagonals is a",
+                  "options": ["rhombus", "rectangle", "trapezium", "kite"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "In △ABC, mid-points of AB and AC are joined. If BC = 12 cm, the segment is",
+                  "options": ["12 cm", "24 cm", "6 cm", "3 cm"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Three angles of a quadrilateral are 75°, 90°, 75°. Find the fourth.",
+                  "answer": "120°."
+                },
+                {
+                  "q": "Give two conditions for a quadrilateral to be a parallelogram.",
+                  "answer": "Opposite sides equal; diagonals bisect each other (also one pair equal and parallel)."
+                },
+                {
+                  "q": "What is special about the diagonals of a rhombus?",
+                  "answer": "They bisect each other at right angles."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "statistics",
+      "title": "Statistics",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Statistics",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Collect and organise data in frequency tables.",
+              "Draw bar graphs, histograms and frequency polygons.",
+              "Read and interpret graphs.",
+              "Choose suitable graphs for data."
+            ],
+            "prerequisites": ["Tally marks and bar graphs."],
+            "keywords": [
+              {
+                "term": "Frequency",
+                "meaning": "The number of times a value or class occurs."
+              },
+              {
+                "term": "Class interval",
+                "meaning": "A group of values, such as 10-20, in a grouped frequency table."
+              },
+              {
+                "term": "Histogram",
+                "meaning": "A graph of rectangles touching each other showing grouped data."
+              },
+              {
+                "term": "Frequency polygon",
+                "meaning": "A line graph joining the mid-points of the tops of histogram bars."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Class heights",
+                "steps": ["Ask five students their heights and write them on the board."],
+                "ask": ["How can we show the heights of the whole class clearly?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Data project",
+                "steps": [
+                  "Groups collect data on the number of family members of each classmate.",
+                  "They make a frequency table and bar graph."
+                ],
+                "ask": ["What is the most common family size?"],
+                "materials": ["Graph paper"],
+                "activity": {
+                  "id": "c09-maths-data",
+                  "step": "Mean and median"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Data can be primary (collected by you) or secondary (from other sources). Raw data are organised into frequency tables; large data are grouped into class intervals of equal width, using the upper limit not included.",
+                  "Bar graphs: bars of equal width with gaps, heights show values; used for categories.",
+                  "Histograms: for continuous grouped data; bars touch; with unequal class widths, heights are adjusted so area shows frequency (adjusted frequency = frequency × minimum width ÷ class width).",
+                  "Frequency polygon: join the mid-points (class marks) of histogram tops, extending to zero at both ends; it can also be drawn without the histogram.",
+                  "Class mark = (lower limit + upper limit)/2. Graphs help compare data at a glance."
+                ],
+                "ask": ["Why do histogram bars touch but bar graph bars do not?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Graph match",
+                "steps": ["Pairs match four data sets to the best graph type."],
+                "ask": ["Why did you choose each graph?"],
+                "activity": {
+                  "id": "c09-maths-data",
+                  "step": "Bar graph or histogram?"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: What is a class mark?"]
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-data",
+                "step": "Ways to sum up data"
+              }
+            },
+            "recap": "Data are organised into frequency tables, grouped into class intervals for large sets. Bar graphs show categories, histograms show continuous grouped data with touching bars, and frequency polygons join class marks. Graphs make data easy to read and compare.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Data you collect yourself are",
+                  "options": ["secondary", "primary", "grouped", "raw only"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The class mark of 20-30 is",
+                  "options": ["20", "25", "30", "10"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "In a histogram, bars",
+                  "options": ["have gaps", "touch each other", "are circles", "are lines"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A frequency polygon joins",
+                  "options": ["upper limits", "class marks", "lower limits", "frequencies only"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "With unequal class widths, a histogram must use",
+                  "options": ["raw frequency", "adjusted frequency", "class marks only", "cumulative frequency"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is frequency?",
+                  "answer": "How many times a value or class occurs."
+                },
+                {
+                  "q": "Find the class width of 10-20.",
+                  "answer": "10."
+                },
+                {
+                  "q": "Name two kinds of graphs for grouped data.",
+                  "answer": "Histogram and frequency polygon."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "surface-areas-and-volumes",
+      "title": "Surface Areas and Volumes",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Surface areas and volumes",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find surface areas of a right circular cone, sphere and hemisphere.",
+              "Find volumes of a cone, sphere and hemisphere.",
+              "Use slant height l = √(r² + h²).",
+              "Solve real-life problems on capacity and material."
+            ],
+            "prerequisites": ["Area of a circle; cylinder surface area and volume."],
+            "keywords": [
+              {
+                "term": "Slant height",
+                "meaning": "The length from the tip of a cone to any point on the edge of its base."
+              },
+              {
+                "term": "Curved surface area",
+                "meaning": "The area of the curved part of a solid, not including flat bases."
+              },
+              {
+                "term": "Hemisphere",
+                "meaning": "Half of a sphere."
+              },
+              {
+                "term": "Volume",
+                "meaning": "The space occupied by a solid, in cubic units."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Ice-cream cone",
+                "steps": ["Show a cone and a ball."],
+                "ask": ["Which holds more: a cone or a ball of the same radius?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Cone and cylinder",
+                "steps": [
+                  "Groups fill a paper cone with sand and pour into a cylinder of the same radius and height.",
+                  "They count how many cones fill it."
+                ],
+                "ask": ["What fraction of the cylinder is the cone?"],
+                "materials": ["Paper cone", "Cylinder", "Sand"],
+                "activity": {
+                  "id": "c09-maths-surface-volume",
+                  "step": "Cone, cylinder and sphere"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Cone: slant height l = √(r² + h²); curved surface area = πrl; total surface area = πr(l + r); volume = (1/3)πr²h.",
+                  "Sphere: surface area = 4πr²; volume = (4/3)πr³.",
+                  "Hemisphere: curved surface area = 2πr²; total surface area = 3πr²; volume = (2/3)πr³.",
+                  "Example: a cone with r = 7 cm and h = 24 cm has l = 25 cm, CSA = (22/7) × 7 × 25 = 550 cm², volume = (1/3) × (22/7) × 49 × 24 = 1232 cm³.",
+                  "Units: area in cm² or m²; volume in cm³ or m³; 1 litre = 1000 cm³."
+                ],
+                "ask": ["Why is the volume of a cone one-third of a cylinder?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Tent problem",
+                "steps": ["Pairs find the canvas needed for a conical tent of given radius and height."],
+                "ask": ["Why might extra canvas be needed?"],
+                "activity": {
+                  "id": "c09-maths-surface-volume",
+                  "step": "Which formula?"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the volume of a sphere."
+                ]
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-surface-volume",
+                "step": "A capsule"
+              },
+              "model3d": {
+                "id": "c09-maths-surface-volume",
+                "step": "Cone, cylinder and sphere"
+              }
+            },
+            "recap": "For a cone, l = √(r² + h²), CSA = πrl and volume = ⅓πr²h. A sphere has surface area 4πr² and volume (4/3)πr³; a hemisphere has CSA 2πr², TSA 3πr² and volume (2/3)πr³.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Volume of a sphere is",
+                  "options": ["4πr²", "(4/3)πr³", "πr²h", "(1/3)πr²h"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Total surface area of a hemisphere is",
+                  "options": ["2πr²", "3πr²", "4πr²", "πr²"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A cone has r = 3, h = 4. Its slant height is",
+                  "options": ["5", "7", "12", "25"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Surface area of a sphere of radius 7 cm (π = 22/7) is",
+                  "options": ["154 cm²", "616 cm²", "308 cm²", "1437 cm²"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "If the radius of a sphere is doubled, its volume becomes",
+                  "options": ["2 times", "4 times", "8 times", "6 times"],
+                  "answer": 2
+                }
+              ],
+              "short": [
+                {
+                  "q": "Find the CSA of a cone with r = 7 cm and l = 10 cm.",
+                  "answer": "(22/7) × 7 × 10 = 220 cm²."
+                },
+                {
+                  "q": "Find the volume of a hemisphere of radius 3 cm in terms of π.",
+                  "answer": "(2/3)π × 27 = 18π cm³."
+                },
+                {
+                  "q": "How many litres is 5000 cm³?",
+                  "answer": "5 litres."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "areas",
+      "title": "Areas",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Areas",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Recall area as the measure of a planar region.",
+              "Show that parallelograms on the same base and between the same parallels have equal area.",
+              "Relate the areas of triangles and parallelograms on the same base.",
+              "Use median and diagonal properties to compare areas."
+            ],
+            "prerequisites": ["Triangles and quadrilaterals."],
+            "keywords": [
+              {
+                "term": "Planar region",
+                "meaning": "The part of a plane enclosed by a closed figure."
+              },
+              {
+                "term": "Same parallels",
+                "meaning": "Two figures whose bases lie on one line and opposite sides on a parallel line."
+              },
+              {
+                "term": "Median",
+                "meaning": "A line from a vertex to the midpoint of the opposite side."
+              },
+              {
+                "term": "Congruent figures",
+                "meaning": "Figures with the same shape and size, hence equal areas."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Shear the card",
+                "steps": ["Push the top of a stack of cards sideways."],
+                "ask": ["Does the area of the side face change?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Grid proof",
+                "steps": [
+                  "Groups draw parallelograms on the same base between two parallel lines on grid paper.",
+                  "They count squares to compare areas, then cut and rearrange."
+                ],
+                "ask": ["What stays the same as the slant changes?"],
+                "materials": ["Grid paper", "Scissors", "Ruler"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Congruent figures have equal areas, but equal areas do not mean congruent.",
+                  "Parallelograms on the same base and between the same parallels are equal in area (area = base x height).",
+                  "A triangle and a parallelogram on the same base and between the same parallels: triangle area is half the parallelogram.",
+                  "Triangles on the same base and between the same parallels have equal areas; a median divides a triangle into two of equal area.",
+                  "A diagonal divides a parallelogram into two congruent triangles; these facts help divide land fairly."
+                ],
+                "ask": ["Why does a median split a triangle into equal areas?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Fair plot",
+                "steps": ["Pairs divide a triangular plot into three equal parts using medians."],
+                "ask": ["How can you check your division?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the theorem on parallelograms on the same base and between the same parallels."
+                ]
+              }
+            ],
+            "recap": "Area depends on base and height. Parallelograms or triangles on the same base between the same parallels have equal areas, a triangle is half of such a parallelogram, and a median halves a triangle.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Area of a parallelogram is",
+                  "options": ["base x height", "half base x height", "side x side", "sum of sides"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A median of a triangle divides it into two triangles of",
+                  "options": ["equal perimeter", "equal area", "equal angles", "no relation"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A triangle and a parallelogram on the same base and between the same parallels: triangle area is",
+                  "options": ["equal", "double", "half", "one third"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "Congruent figures always have",
+                  "options": ["equal areas", "different areas", "equal colours", "right angles"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "ABCD is a parallelogram of area 40 sq cm and P is any point on CD. Area of triangle ABP is",
+                  "options": ["10 sq cm", "20 sq cm", "40 sq cm", "80 sq cm"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Do equal areas mean congruent figures?",
+                  "answer": "No."
+                },
+                {
+                  "q": "What does a diagonal do to a parallelogram?",
+                  "answer": "Divides it into two congruent triangles."
+                },
+                {
+                  "q": "Area of triangle with base 10 cm and height 6 cm?",
+                  "answer": "30 sq cm."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "circles",
+      "title": "Circles",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Circles",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use terms: chord, arc, segment, sector, subtended angle.",
+              "Prove that equal chords subtend equal angles at the centre.",
+              "Use the perpendicular from the centre to a chord and equal chords' distances.",
+              "Use angle properties: angle at centre, angles in the same segment, cyclic quadrilaterals."
+            ],
+            "prerequisites": ["Triangles and congruence."],
+            "keywords": [
+              {
+                "term": "Chord",
+                "meaning": "A line segment joining two points on a circle."
+              },
+              {
+                "term": "Arc",
+                "meaning": "A part of the circle between two points."
+              },
+              {
+                "term": "Cyclic quadrilateral",
+                "meaning": "A quadrilateral whose four vertices lie on a circle."
+              },
+              {
+                "term": "Subtended angle",
+                "meaning": "The angle formed at a point by the two ends of a chord or arc."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Bangle geometry",
+                "steps": ["Hold up a bangle and a thread stretched across it."],
+                "ask": ["What is the thread called? Where is the longest such thread?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Fold and find",
+                "steps": [
+                  "Pairs cut a paper circle, fold to make two equal chords, and fold to find the centre.",
+                  "They measure angles at the centre and on the circle for one chord."
+                ],
+                "ask": ["How does the centre angle compare with the circle angle?"],
+                "materials": ["Paper circles", "Protractor"],
+                "activity": {
+                  "id": "c09-maths-circles",
+                  "step": "Angle at the centre"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Terms: centre, radius, diameter (longest chord), chord, arc (minor, major), segment, sector. Equal chords subtend equal angles at the centre, and the converse holds.",
+                  "The perpendicular from the centre to a chord bisects it; the line from the centre to the mid-point of a chord is perpendicular to it. There is exactly one circle through three non-collinear points.",
+                  "Equal chords are equidistant from the centre, and chords equidistant from the centre are equal.",
+                  "The angle subtended by an arc at the centre is double the angle it subtends at any point on the remaining part of the circle. Angles in the same segment are equal; the angle in a semicircle is 90°.",
+                  "In a cyclic quadrilateral, each pair of opposite angles adds to 180°; if opposite angles of a quadrilateral add to 180°, it is cyclic."
+                ],
+                "ask": ["Why is the angle in a semicircle a right angle?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find the angle",
+                "steps": ["Pairs solve angle problems in circles drawn on cards."],
+                "ask": ["Which property did you use most?"],
+                "activity": {
+                  "id": "c09-maths-circles",
+                  "step": "Circle facts"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What is the sum of opposite angles of a cyclic quadrilateral?"
+                ]
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-circles",
+                "step": "Lines & circles"
+              }
+            },
+            "recap": "Equal chords subtend equal angles at the centre and are equidistant from it. The perpendicular from the centre bisects a chord. The angle at the centre is twice the angle on the circle, angles in the same segment are equal, and opposite angles of a cyclic quadrilateral add to 180°.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The longest chord of a circle is the",
+                  "options": ["radius", "diameter", "arc", "tangent"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The angle in a semicircle is",
+                  "options": ["45°", "60°", "90°", "180°"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "An arc subtends 100° at the centre. At a point on the remaining circle it subtends",
+                  "options": ["50°", "100°", "200°", "80°"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "In a cyclic quadrilateral, one angle is 75°. Its opposite angle is",
+                  "options": ["75°", "105°", "15°", "285°"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "A chord of length 8 cm is 3 cm from the centre. The radius is",
+                  "options": ["4 cm", "5 cm", "6 cm", "7 cm"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does the perpendicular from the centre do to a chord?",
+                  "answer": "It bisects the chord."
+                },
+                {
+                  "q": "How many circles pass through three non-collinear points?",
+                  "answer": "Exactly one."
+                },
+                {
+                  "q": "What are angles in the same segment?",
+                  "answer": "Angles subtended by the same chord at points on the same arc; they are equal."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Mathematics"
+    },
+    {
+      "id": "geometrical-constructions",
+      "title": "Geometrical Constructions",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Geometrical Constructions",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use ruler and compass to bisect lines and angles.",
+              "Construct angles of 60, 30, 90 and 45 degrees.",
+              "Construct triangles from given data such as base, angle and sum or difference of sides.",
+              "Justify each construction."
+            ],
+            "prerequisites": ["Lines, angles and triangles."],
+            "keywords": [
+              {
+                "term": "Perpendicular bisector",
+                "meaning": "A line that cuts a segment into two equal parts at 90 degrees."
+              },
+              {
+                "term": "Angle bisector",
+                "meaning": "A ray that divides an angle into two equal angles."
+              },
+              {
+                "term": "Arc",
+                "meaning": "A part of a circle drawn with a compass."
+              },
+              {
+                "term": "Justification",
+                "meaning": "Reasoning that shows why a construction is correct."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Compass only",
+                "steps": ["Draw a 60 degree angle without a protractor."],
+                "ask": ["How can a compass do this?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Construction stations",
+                "steps": [
+                  "Groups bisect a line, bisect an angle and construct 90, 45 and 30 degree angles.",
+                  "They check with a protractor."
+                ],
+                "ask": ["Which step gave the 60 degrees?"],
+                "materials": ["Compass", "Ruler", "Protractor"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Perpendicular bisector: arcs of radius more than half the segment from both ends; join the crossing points.",
+                  "Angle bisector: arc from the vertex cutting both arms, then equal arcs from those points; join to the vertex.",
+                  "Equal arcs on a circle mark an equilateral triangle, giving 60 degrees; bisecting gives 30; 90 and 45 follow.",
+                  "Triangles: given base, a base angle and sum of other two sides; given base, a base angle and their difference; given perimeter and two base angles.",
+                  "Each construction is justified using congruent triangles."
+                ],
+                "ask": ["Why does the arc method give exactly 60 degrees?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Design",
+                "steps": ["Pairs construct a kolam pattern using 60 and 30 degree angles."],
+                "ask": ["Which constructions did you use?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Construct an angle of 45 degrees and justify it."
+                ]
+              }
+            ],
+            "recap": "Using only a ruler and compass we bisect segments and angles, construct standard angles, and build triangles from sum, difference or perimeter data, justifying each with congruence.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A compass is used to draw",
+                  "options": ["straight lines only", "arcs and circles", "angles only", "graphs"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Bisecting a 60 degree angle gives",
+                  "options": ["15", "30", "45", "120"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "To construct 45 degrees we bisect",
+                  "options": ["60", "90", "30", "120"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The perpendicular bisector meets the segment at",
+                  "options": ["any angle", "45 degrees", "90 degrees", "60 degrees"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "Constructing a triangle from base, base angle and sum of other two sides needs a",
+                  "options": ["perpendicular bisector", "circle only", "protractor only", "graph"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does an angle bisector do?",
+                  "answer": "Divides an angle into two equal angles."
+                },
+                {
+                  "q": "How do you get 90 degrees?",
+                  "answer": "Construct a perpendicular, or 60 + half of 60."
+                },
+                {
+                  "q": "Why justify a construction?",
+                  "answer": "To prove it is correct using geometry."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "title": "Probability",
+      "book": "Ganita Manjari, Part 1",
+      "topics": [
+        {
+          "id": "experimental-probability",
+          "title": "The mathematics of maybe: probability from experiments",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe events as impossible, unlikely, even, likely or certain.",
+              "Find the experimental probability of an event as (number of times it happened) ÷ (number of trials).",
+              "Compare experimental results with theoretical probability for coins and dice.",
+              "Explain why results get closer to the expected value as the number of trials grows."
+            ],
+            "prerequisites": ["Fractions and decimals between 0 and 1.", "Tally marks and frequency tables."],
+            "keywords": [
+              {
+                "term": "Trial",
+                "meaning": "One performance of an experiment, such as one toss of a coin."
+              },
+              {
+                "term": "Outcome",
+                "meaning": "A possible result of a trial."
+              },
+              {
+                "term": "Event",
+                "meaning": "A set of outcomes, such as getting an even number on a die."
+              },
+              {
+                "term": "Probability",
+                "meaning": "A number from 0 to 1 that measures how likely an event is."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Will it rain tomorrow?",
+                "steps": [
+                  "Read out: the weather report says 70 % chance of rain. Ask what that means.",
+                  "Students place cards on a line from 'impossible' to 'certain': the sun rises tomorrow, a coin shows heads, you meet a dinosaur, it rains in July."
+                ],
+                "ask": ["Can we ever be sure about a single coin toss?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Toss and roll",
+                "steps": [
+                  "Each pair tosses a coin 20 times and records heads and tails with tally marks. Then they roll a die 30 times and record each face.",
+                  "The class adds all pairs' results on the board."
+                ],
+                "ask": [
+                  "Did every pair get exactly 10 heads?",
+                  "What happened when we added the whole class's tosses?"
+                ],
+                "materials": ["Coins, dice, tally sheets"],
+                "activity": {
+                  "id": "c09-maths-probability",
+                  "step": "From tosses to probability"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Measuring chance",
+                "steps": [
+                  "Experimental probability P(E) = number of trials in which E happened ÷ total number of trials. If 52 heads come in 100 tosses, P(head) = 0.52.",
+                  "Probability is between 0 (impossible) and 1 (certain). P(E) + P(not E) = 1.",
+                  "For a fair coin the expected value is ½; for a die each face is ⅙. With more trials, experimental results come closer to these values.",
+                  "Real data also gives probabilities: if 45 of 300 bulbs were faulty, P(faulty) = 0.15."
+                ],
+                "ask": ["Why did the class total come closer to ½ than one pair's result?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Data problems",
+                "steps": [
+                  "Pairs solve: in 60 days of records it rained on 15 days; find P(rain) and P(no rain).",
+                  "Pairs find P(a six) from the class die data and compare with ⅙."
+                ],
+                "ask": ["Can a probability be 1.2?"],
+                "activity": {
+                  "id": "c09-maths-probability",
+                  "step": "Probability from data"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: A die is rolled 50 times and shows 4 on 11 rolls. Find the experimental probability of a 4."
+                ]
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-probability",
+                "step": "How likely?"
+              }
+            },
+            "recap": "Probability measures chance from 0 (impossible) to 1 (certain). Experimental probability is the number of times an event happens divided by the number of trials. P(E) + P(not E) = 1. As trials increase, results settle near the expected values, such as ½ for heads.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The probability of an impossible event is",
+                  "options": ["1", "0", "½", "−1"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A coin is tossed 40 times and shows heads 22 times. The experimental probability of heads is",
+                  "options": ["22/40", "18/40", "1/2", "22/18"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "If P(E) = 0.35, then P(not E) is",
+                  "options": ["0.35", "0.65", "1.35", "0.5"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Which cannot be a probability?",
+                  "options": ["0.7", "3/4", "1.3", "0"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "In 200 trials a spinner lands on red 46 times. In about how many of the next 1000 spins would you expect red?",
+                  "options": ["46", "230", "460", "200"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the difference between a trial and an event?",
+                  "answer": "A trial is one performance of an experiment, like one toss; an event is a set of outcomes we are interested in, like getting a head."
+                },
+                {
+                  "q": "Out of 500 eggs, 15 were broken. Find the probability that an egg picked at random is not broken.",
+                  "answer": "P(broken) = 15/500 = 0.03, so P(not broken) = 0.97."
+                },
+                {
+                  "q": "Why do more trials give a better estimate of probability?",
+                  "answer": "Chance effects even out over many trials, so the fraction of successes comes closer to the true probability."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "proofs-in-mathematics",
+      "title": "Proofs in Mathematics",
+      "book": "Ganita Manjari, Part 2 (check against the released book)",
+      "topics": [
+        {
+          "id": "statements-proofs-and-converses",
+          "title": "Statements, proofs and converses",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Tell a mathematical statement (true or false) from a sentence that is not one.",
+              "Write the converse of an 'if … then …' statement and decide whether it is true.",
+              "Disprove a statement with a counter-example.",
+              "Prove simple results about angles and isosceles triangles step by step, with reasons."
+            ],
+            "prerequisites": [
+              "Angles on a straight line add to 180°; angles of a triangle add to 180°.",
+              "Congruent triangles (SAS, ASA, SSS)."
+            ],
+            "keywords": [
+              {
+                "term": "Statement",
+                "meaning": "A sentence that is either true or false, but not both."
+              },
+              {
+                "term": "Converse",
+                "meaning": "The statement made by swapping the 'if' part and the 'then' part."
+              },
+              {
+                "term": "Counter-example",
+                "meaning": "One example that shows a statement is false."
+              },
+              {
+                "term": "Theorem",
+                "meaning": "A statement that has been proved using definitions, axioms and earlier results."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "True, false or neither?",
+                "steps": [
+                  "Read out: 'The sum of two odd numbers is even.' 'Close the door.' 'All prime numbers are odd.' 'x + 2 = 7.' Students hold up T, F or N cards."
+                ],
+                "ask": [
+                  "Why is 'Close the door' not a statement?",
+                  "Which example shows 'all primes are odd' is false?"
+                ]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Flip the statement",
+                "steps": [
+                  "Groups get cards: 'If a number ends in 0, it is divisible by 5.' 'If two angles are vertically opposite, they are equal.' 'If a triangle has two equal sides, its base angles are equal.' 'If a shape is a square, it has four equal sides.'",
+                  "Groups write the converse of each and decide whether the converse is true, giving a reason or a counter-example."
+                ],
+                "ask": ["Which converse was false? What was your counter-example?"],
+                "activity": {
+                  "id": "c09-maths-proofs",
+                  "step": "Is it a proposition?"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Proof and converse",
+                "steps": [
+                  "A converse swaps hypothesis and conclusion. A true statement can have a false converse: 'If a number ends in 0, it is divisible by 5' is true; 'If divisible by 5, it ends in 0' is false (15).",
+                  "One counter-example is enough to disprove; many examples do not prove. A proof gives reasons for every step.",
+                  "Proof: vertically opposite angles are equal. ∠1 + ∠2 = 180° and ∠2 + ∠3 = 180° (linear pairs), so ∠1 = ∠3.",
+                  "Proof: in triangle ABC with AB = AC, draw the bisector AD of angle A. Triangles ABD and ACD are congruent by SAS, so ∠B = ∠C. The converse (equal angles give equal sides) is also true.",
+                  "When a statement and its converse are both true we write 'if and only if'."
+                ],
+                "ask": ["Why is checking ten examples not a proof?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Your turn",
+                "steps": [
+                  "Pairs prove: the exterior angle of a triangle equals the sum of the two interior opposite angles.",
+                  "Pairs find a counter-example for 'n² + n + 41 is always prime' (n = 40 gives 41²)."
+                ],
+                "ask": ["Is the converse of the Pythagoras theorem true?"],
+                "activity": {
+                  "id": "c09-maths-proofs",
+                  "step": "Prove it: angles of a triangle"
+                }
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the converse of 'If a quadrilateral is a rectangle, its diagonals are equal' and say whether it is true."
+                ]
+              }
+            ],
+            "wall": {
+              "diagram": {
+                "id": "c09-maths-proofs",
+                "step": "Is the converse true?"
+              }
+            },
+            "recap": "A statement is either true or false. Its converse swaps the 'if' and 'then' parts and may not be true. One counter-example disproves a statement, but a proof needs reasons for every step. Vertically opposite angles are equal, and a triangle has two equal sides if and only if it has two equal base angles.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Which is a mathematical statement?",
+                  "options": [
+                    "Is 7 prime?",
+                    "Add 3 and 4.",
+                    "The sum of the angles of a triangle is 180°.",
+                    "Wow, what a big number!"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "level": "easy",
+                  "q": "The converse of 'If it is raining, the ground is wet' is",
+                  "options": [
+                    "If the ground is wet, it is raining.",
+                    "If it is not raining, the ground is dry.",
+                    "It is raining.",
+                    "The ground is wet."
+                  ],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Which number is a counter-example to 'Every prime number is odd'?",
+                  "options": ["3", "9", "2", "1"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "In triangle PQR, PQ = PR and angle Q = 50°. Angle P is",
+                  "options": ["50°", "80°", "100°", "130°"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Which statement has a TRUE converse?",
+                  "options": [
+                    "If a number is divisible by 4, it is even.",
+                    "If two angles are vertically opposite, they are equal.",
+                    "If a triangle has sides 3, 4, 5, it is right-angled.",
+                    "If a² + b² = c² for the sides of a triangle, it is right-angled."
+                  ],
+                  "answer": 3
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a counter-example? Give one for 'All rectangles are squares'.",
+                  "answer": "One example that shows a statement is false; a 4 cm by 2 cm rectangle is not a square."
+                },
+                {
+                  "q": "Prove that vertically opposite angles are equal.",
+                  "answer": "If lines cross giving angles 1, 2, 3 in order, ∠1 + ∠2 = 180° and ∠2 + ∠3 = 180° (linear pairs), so ∠1 = ∠3."
+                },
+                {
+                  "q": "Write the converse of 'If x = 3, then x² = 9'. Is it true?",
+                  "answer": "If x² = 9, then x = 3. It is false, because x could be −3."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
