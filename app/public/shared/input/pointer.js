@@ -10,6 +10,8 @@
 //           lifts, and a click when it lifts close to where it went down.
 //   Hand    a fingertip hovers (pointermove with no button) and a tap is made by
 //           holding still for DWELL_MS (pointerdown, pointerup, click).
+//   Stick   a stick with a coloured or LED tip, seen by an ordinary webcam
+//           (color-tip-tracker.js): it hovers and taps exactly like a hand.
 //   Mouse   nothing to do: the browser's own events are used.
 //
 // Games that follow several pens or both hands at once also call onPoints(), which
@@ -27,7 +29,7 @@ const CAM_H = 480;
 const PEN_DOWN_FRAMES = 2; // a lit tip must be seen this many frames in a row to count as a press
 const PEN_UP_FRAMES = 6; // and missed this many in a row to count as lifted (pens flicker)
 const CLICK_MOVE_PX = 40; // a press that moves less than this before lifting is also a click
-const DWELL_MS = 700; // hand mode: hold still this long to tap
+const DWELL_MS = 700; // hand and stick modes: hold still this long to tap
 const DWELL_RADIUS = 0.04; // ... within this share of the screen width
 const EDGE = 0.05; // points this far outside the screen still count (calibration wobble)
 const POINTER_ID = 7;
@@ -43,7 +45,7 @@ let normalMaxArea = 2500;
 const LARGE_SPOT_AREA = 80000;
 const pointListeners = new Set();
 
-/** The active input device: "irpen", "hand" or "mouse". */
+/** The active input device: "irpen", "hand", "stick" or "mouse". */
 export function inputMode() {
   return mode;
 }
@@ -252,7 +254,7 @@ function penSample(p) {
   if (!pen.down) cursor.hide();
 }
 
-// Hand: hover, and hold still to tap.
+// Hand and stick: hover, and hold still to tap.
 const dwell = { anchor: null, since: 0, fired: false };
 function handSample(p) {
   if (!p) {

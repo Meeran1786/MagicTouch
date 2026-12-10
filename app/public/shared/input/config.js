@@ -3,6 +3,10 @@
 //
 //    "irpen"           → IR pen seen by an IR webcam (ir-pen-tracker.js)
 //    "hand"            → original MediaPipe fingertip tracking
+//    "stick"           → a stick with a coloured tip (foam ball, tape) or a small LED,
+//                        seen by an ordinary webcam (color-tip-tracker.js); hold still to tap.
+//                        ?input=colortip, ?input=tip and ?input=led mean the same;
+//                        ?tip=green|pink|blue|red|yellow|led picks the tip preset.
 //    "mouse" (default) → no camera: mouse, touch screen or interactive panel
 //                        (input/pointer.js then leaves the browser's own events alone)
 //
@@ -11,11 +15,45 @@
 //  remembered in localStorage and shared by every app, including the
 //  ones running inside the launcher's iframe).
 //
-//  The two modes keep SEPARATE calibrations, because a calibration is
+//  Each camera mode keeps its OWN calibration, because a calibration is
 //  specific to the camera + device it was captured with.
 // ═══════════════════════════════════════════════════════════════
 const MODE_KEY = "wallInputMode";
 const IR_SETTINGS_KEY = "wallIrPenSettings";
+const TIP_SETTINGS_KEY = "wallTipSettings";
+const MODES = ["hand", "irpen", "stick", "mouse"];
+const MODE_ALIASES = {
+  colortip: "stick",
+  colourtip: "stick",
+  tip: "stick",
+  color: "stick",
+  colour: "stick",
+  led: "stick",
+};
+
+// Colour-tip stick presets. Hue in degrees (0-360), saturation and brightness 0-255.
+// "bright" finds a small spot brighter than everything round it (an LED tip).
+export const TIP_PRESETS = {
+  green: { kind: "color", hue: 95, hueRange: 32, minSat: 90, minVal: 70 }, // fluorescent green / lime
+  pink: { kind: "color", hue: 330, hueRange: 22, minSat: 100, minVal: 110 }, // neon pink
+  blue: { kind: "color", hue: 212, hueRange: 24, minSat: 110, minVal: 60 },
+  red: { kind: "color", hue: 356, hueRange: 14, minSat: 140, minVal: 90 },
+  yellow: { kind: "color", hue: 55, hueRange: 14, minSat: 120, minVal: 130 },
+  led: { kind: "bright", threshold: 245 },
+};
+
+export const TIP_DEFAULTS = {
+  preset: "green",
+  ...TIP_PRESETS.green,
+  threshold: 245, // "bright" kind: brightness a pixel must reach
+  minArea: 12, // px in the 640x480 camera picture: smaller is noise
+  maxArea: 3000, // px: bigger is part of the projected picture, a shirt or a poster
+  stillSeconds: 5, // colour that has not moved for this long is part of the room (0 = off)
+  mirror: false,
+  cameraId: "", // "" = the default camera (an ordinary webcam)
+  dimCamera: false, // try a short exposure (helps an LED tip stand out)
+  debug: false, // live camera preview with the tuning panel
+};
 
 export const IR_DEFAULTS = {
   threshold: 220, // pixel brightness (0-255) a pen dot must reach
@@ -47,13 +85,15 @@ function readParam(name) {
 
 export function getInputMode() {
   try {
-    const p = (readParam("input") || "").toLowerCase();
-    if (p === "hand" || p === "irpen" || p === "mouse") {
+    const raw = (readParam("input") || "").toLowerCase();
+    const p = MODE_ALIASES[raw] || raw;
+    if (MODES.includes(p)) {
       localStorage.setItem(MODE_KEY, p);
+      if (raw === "led") saveTipSettings({ preset: "led", ...TIP_PRESETS.led });
       return p;
     }
     const saved = localStorage.getItem(MODE_KEY);
-    if (saved === "hand" || saved === "irpen" || saved === "mouse") return saved;
+    if (MODES.includes(saved)) return saved;
   } catch (e) {
     /* ignore */
   }
@@ -67,7 +107,37 @@ export function calStorageKey() {
     ? "wallSharedCalibration"
     : m === "mouse"
       ? "wallSharedCalibrationMouse"
-      : "wallSharedCalibrationIR";
+      : m === "stick"
+        ? "wallSharedCalibrationStick"
+        : "wallSharedCalibrationIR";
+}
+
+function readJson(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "{}") || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+/** Colour-tip settings: defaults, then what was tuned on this wall, then ?tip= / ?tipdebug=. */
+export function getTipSettings() {
+  const tip = (readParam("tip") || "").toLowerCase();
+  if (TIP_PRESETS[tip]) saveTipSettings({ preset: tip, ...TIP_PRESETS[tip] });
+  const s = { ...TIP_DEFAULTS, ...readJson(TIP_SETTINGS_KEY) };
+  const dbg = readParam("tipdebug");
+  if (dbg !== null) s.debug = dbg === "1" || dbg === "true";
+  const mirror = readParam("mirror");
+  if (mirror !== null) s.mirror = mirror === "1" || mirror === "true";
+  return s;
+}
+
+export function saveTipSettings(patch) {
+  try {
+    localStorage.setItem(TIP_SETTINGS_KEY, JSON.stringify({ ...readJson(TIP_SETTINGS_KEY), ...patch }));
+  } catch (e) {
+    /* ignore */
+  }
 }
 
 export function getIrSettings() {
@@ -98,7 +168,7 @@ export function saveIrSettings(patch) {
 }
 
 /**
- * Builds the tracker for the active mode. Both trackers expose the same contract:
+ * Builds the tracker for the active mode. Every tracker exposes the same contract:
  * init(statusCb), update(), release(), finger_x, finger_y, finger_conf (camera pixels,
  * camW x camH) and fingers[] (every point seen this frame). Imports are dynamic so
  * IR pen mode never downloads MediaPipe.
@@ -110,6 +180,10 @@ export async function createTracker({ camW = 640, camH = 480, maxHands = 1 } = {
   if (getInputMode() === "hand") {
     const { HandTracker } = await import("./hand-tracker.js");
     return new HandTracker({ camW, camH, maxHands });
+  }
+  if (getInputMode() === "stick") {
+    const { ColorTipTracker } = await import("./color-tip-tracker.js");
+    return new ColorTipTracker({ camW, camH, maxHands });
   }
   const { IRPenTracker } = await import("./ir-pen-tracker.js");
   return new IRPenTracker({ camW, camH, maxHands });

@@ -247,12 +247,15 @@ function startWall() {
   // input device + calibration (shared with every activity through localStorage)
   const inputMode = () => {
     const m = localStorage.getItem("wallInputMode");
-    return m === "hand" || m === "irpen" ? m : "mouse";
+    return m === "hand" || m === "irpen" || m === "stick" ? m : "mouse";
   };
   const calKey = () =>
-    ({ hand: "wallSharedCalibration", mouse: "wallSharedCalibrationMouse", irpen: "wallSharedCalibrationIR" })[
-      inputMode()
-    ];
+    ({
+      hand: "wallSharedCalibration",
+      mouse: "wallSharedCalibrationMouse",
+      irpen: "wallSharedCalibrationIR",
+      stick: "wallSharedCalibrationStick",
+    })[inputMode()];
   function isCalibrated() {
     if (inputMode() === "mouse") return true;
     try {
@@ -269,7 +272,7 @@ function startWall() {
     $("penChip").querySelector("span").textContent =
       m === "mouse"
         ? "Mouse or touch"
-        : `${m === "hand" ? "Hand" : "IR pen"} · ${ok ? "calibrated" : "not calibrated"}`;
+        : `${{ hand: "Hand", stick: "Colour stick" }[m] || "IR pen"} · ${ok ? "calibrated" : "not calibrated"}`;
   }
   const tick = () => {
     $("clockChip").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
@@ -502,6 +505,8 @@ function startWall() {
     irpen:
       "Children use the MagicTouch IR pen. The IR camera sees the pen tip; calibrate once after the projector is mounted.",
     hand: "Children point with a finger. Uses a normal webcam; works best in a bright room.",
+    stick:
+      "Children use a stick with a coloured or LED tip and hold it still to tap. Uses a normal webcam. Press Shift+D on the wall to tune the tip colour.",
     mouse: "No camera. Use a mouse, a touch screen or an interactive panel. Good for demos and laptops.",
   };
   function drawSettings() {
