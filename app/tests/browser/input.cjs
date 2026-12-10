@@ -162,6 +162,71 @@ const AT = [((540 + 100) / 1280) * CAM.w, ((300 + 60) / 720) * CAM.h];
     await t.page.close();
   });
 
+  await check("Colour stick: a real webcam picture of a green tip, held still, clicks the button", async () => {
+    // The real colour-tip tracker, fed by a stand-in webcam: a canvas stream showing a white
+    // wall and a fluorescent green ball that the test moves.
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.addInitScript((cam) => {
+      localStorage.setItem("wallInputMode", "stick");
+      localStorage.removeItem("wallTipSettings");
+      localStorage.setItem(
+        "wallSharedCalibrationStick",
+        JSON.stringify({
+          screen: { w: innerWidth, h: innerHeight },
+          homography: [
+            [1 / cam.w, 0, 0],
+            [0, 1 / cam.h, 0],
+            [0, 0, 1],
+          ],
+        }),
+      );
+      window.__ball = null;
+      navigator.mediaDevices.getUserMedia = async () => {
+        const c = document.createElement("canvas");
+        c.width = cam.w;
+        c.height = cam.h;
+        const g = c.getContext("2d");
+        const draw = () => {
+          g.fillStyle = "#ebebe6";
+          g.fillRect(0, 0, cam.w, cam.h);
+          if (window.__ball) {
+            g.fillStyle = "rgb(120,230,40)";
+            g.beginPath();
+            g.arc(window.__ball[0], window.__ball[1], 7, 0, Math.PI * 2);
+            g.fill();
+          }
+          requestAnimationFrame(draw);
+        };
+        draw();
+        return c.captureStream(30);
+      };
+    }, CAM);
+    await page.goto(BASE + "/engine/?a=__none__");
+    await page.evaluate(async () => {
+      document.body.innerHTML =
+        '<button id="b" style="position:fixed;left:540px;top:300px;width:200px;height:120px">target</button>';
+      window.__log = [];
+      for (const t of ["pointermove", "click"])
+        document.getElementById("b").addEventListener(t, (e) => window.__log.push(t + ":" + e.pointerType));
+      const input = await import("/shared/input/pointer.js");
+      await input.startInput();
+    });
+    await page.evaluate((at) => (window.__ball = at), AT);
+    await page.waitForTimeout(2000);
+    const got = await page.evaluate(() => window.__log.splice(0));
+    assert.ok(got.includes("pointermove:touch"), got.join());
+    assert.equal(got.filter((x) => x === "click:touch").length, 1, got.join());
+    // the tuning panel opens with Shift+D
+    await page.keyboard.press("Shift+D");
+    await page.waitForTimeout(400);
+    assert.ok(await page.$(".mt-tip-panel"), "tuning panel");
+    if (process.env.MT_SHOTS) await page.screenshot({ path: process.env.MT_SHOTS + "/stick-panel.png" });
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
   await browser.close();
   console.log(failed ? `${failed} input check(s) failed.` : "All input checks passed.");
   process.exit(failed ? 1 : 0);

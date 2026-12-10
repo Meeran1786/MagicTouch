@@ -184,7 +184,8 @@ async function findCameras() {
     const chosen = getIrSettings().cameraId;
     const ir = cams.filter((c) => /\bir\b|infra/i.test(c.label));
     const list = cams.map((c) => esc(c.label || "Camera")).join(", ");
-    if (!wantIr) return mark("camera", "ok", `Hand mode. Cameras: ${list}.`);
+    if (!wantIr)
+      return mark("camera", "ok", `${getInputMode() === "stick" ? "Colour stick" : "Hand"} mode. Cameras: ${list}.`);
     if (ir.length || chosen)
       return mark("camera", "ok", `Found: ${list}. ${ir.length ? "The IR camera is picked by itself." : ""}`);
     mark(

@@ -19,7 +19,8 @@ const CAL_DROP_MS = 600; // a dropout shorter than this does NOT restart the 2 s
 const CAL_LIFT_MS = 250;
 const CAL_GLITCH_MS = 400; // a jump away from the dot shorter than this is a glitch (reflection/flicker), not a move      // ...lifting the pen off the wall this long also releases it
 
-// "wallSharedCalibration" in hand mode, "wallSharedCalibrationIR" in IR-pen mode
+// "wallSharedCalibration" in hand mode, "wallSharedCalibrationIR" in IR-pen mode,
+// "wallSharedCalibrationStick" in colour-stick mode
 // (see config.js) — a calibration only fits the device it was captured with.
 export const CAL_STORAGE_KEY = calStorageKey();
 
@@ -118,6 +119,7 @@ class Calibrator {
 
     this.hand = hand; // shared, already-initialized tracker (HandTracker or IRPenTracker)
     this.isPen = hand.inputName === "pen";
+    this.isStick = hand.inputName === "stick";
 
     this.calGrid = [];
     this.dotStatus = [];
@@ -318,19 +320,21 @@ class Calibrator {
     const ctx = this.ctx;
     if (status === "active") {
       const p2 = Math.sin(this.pulse) * 0.5 + 0.5;
-      alphaCircle(ctx, `rgba(255,80,140,${(18 + p2 * 22) / 255})`, x, y, DOT_R * 2.75);
-      alphaRing(ctx, `rgba(255,80,140,${(100 + p2 * 120) / 255})`, x, y, DOT_R + 5 + p2 * 6, 2);
+      // Stick mode: a dark plum dot with no coloured glow, so the camera never takes the dot for a pink or red tip.
+      const glow = this.isStick ? "61,14,55" : "255,80,140";
+      alphaCircle(ctx, `rgba(${glow},${(18 + p2 * 22) / 255})`, x, y, DOT_R * 2.75);
+      alphaRing(ctx, `rgba(${glow},${(100 + p2 * 120) / 255})`, x, y, DOT_R + 5 + p2 * 6, 2);
       ctx.save();
       ctx.beginPath();
       ctx.arc(x, y, DOT_R, 0, Math.PI * 2);
-      ctx.fillStyle = this.isPen ? "rgb(150,45,85)" : "rgb(204,48,84)";
+      ctx.fillStyle = this.isPen ? "rgb(150,45,85)" : this.isStick ? "rgb(61,14,55)" : "rgb(204,48,84)";
       ctx.fill();
       ctx.beginPath();
       ctx.arc(x, y, 4, 0, Math.PI * 2);
       ctx.fillStyle = "#fff";
       ctx.fill();
       ctx.restore();
-      text(ctx, "HOLD", x, y + DOT_R + 15, "13px Arial", "rgb(255,200,220)");
+      text(ctx, "HOLD", x, y + DOT_R + 15, "13px Arial", this.isStick ? "rgb(61,14,55)" : "rgb(255,200,220)");
       text(ctx, `${idx + 1} / ${this.calGrid.length}`, x, y - DOT_R - 15, "11px Arial", "rgb(160,140,160)");
     } else if (status === "confirmed") {
       alphaCircle(ctx, "rgba(62,207,140,0.12)", x, y, DOT_R * 1.75);
@@ -415,7 +419,7 @@ class Calibrator {
         const sx = fx * (this.width / CAM_W);
         const sy = fy * (this.height / CAM_H);
         ctx.save();
-        ctx.strokeStyle = "rgb(204,48,84)";
+        ctx.strokeStyle = this.isStick ? "rgb(61,14,55)" : "rgb(204,48,84)";
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(sx - 22, sy);
@@ -427,7 +431,7 @@ class Calibrator {
         ctx.stroke();
         ctx.beginPath();
         ctx.arc(sx, sy, 7, 0, Math.PI * 2);
-        ctx.fillStyle = "rgb(204,48,84)";
+        ctx.fillStyle = this.isStick ? "rgb(61,14,55)" : "rgb(204,48,84)";
         ctx.fill();
         ctx.restore();
       }
@@ -437,11 +441,14 @@ class Calibrator {
       ctx.fillRect(0, 0, this.width, 76);
       ctx.restore();
       const pen = this.isPen;
+      const stick = this.isStick;
       text(
         ctx,
         pen
           ? "AUTO CALIBRATION — touch the IR pen to the pulsing dot and hold it STILL for 2 seconds"
-          : "AUTO CALIBRATION — point at the pulsing dot and hold your finger STILL for 2 seconds",
+          : stick
+            ? "AUTO CALIBRATION — touch the stick's tip to the pulsing dot and hold it STILL for 2 seconds"
+            : "AUTO CALIBRATION — point at the pulsing dot and hold your finger STILL for 2 seconds",
         this.width / 2,
         22,
         "15px Arial",
@@ -450,17 +457,21 @@ class Calibrator {
       if (fx >= 0) {
         const msg =
           this.calDwellProg > 0
-            ? `holding…  ${Math.round(this.calDwellProg * 100)}%  —  keep ${pen ? "the pen" : "your finger"} still`
+            ? `holding…  ${Math.round(this.calDwellProg * 100)}%  —  keep ${pen ? "the pen" : stick ? "the stick" : "your finger"} still`
             : pen
               ? "IR pen detected — touch the pulsing dot and hold still to capture"
-              : "finger detected — point at the pulsing dot and hold still to capture";
+              : stick
+                ? "stick tip detected — touch the pulsing dot and hold still to capture"
+                : "finger detected — point at the pulsing dot and hold still to capture";
         text(ctx, msg, this.width / 2, 52, "13px Arial", "rgb(47,168,106)");
       } else {
         text(
           ctx,
           pen
             ? "IR pen not detected — press the pen tip on the wall (Shift+D shows the camera view)"
-            : "finger not detected — raise your hand so your index finger is in frame",
+            : stick
+              ? "stick tip not seen — hold it up to the camera; Shift+D opens the tuning panel (click the tip there to teach its colour)"
+              : "finger not detected — raise your hand so your index finger is in frame",
           this.width / 2,
           52,
           "13px Arial",
