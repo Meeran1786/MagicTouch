@@ -256,7 +256,10 @@ async function main() {
       await page.goto(BASE + shot.url, { waitUntil: "load" });
     }
     await page.waitForTimeout(shot.wait ?? (shot.card ? 50 : 1800));
-    for (const s of shot.before || []) await step(page, app, s, Infinity);
+    for (const s of shot.before || [])
+      await step(page, app, s, Infinity).catch((e) =>
+        console.warn(`  ${line.id}: before ${JSON.stringify(s).slice(0, 60)} failed: ${e.message.split("\n")[0]}`),
+      );
     if (!shot.card)
       await page.evaluate(
         ([t, d]) => window.__mtCaption && window.__mtCaption(t, d),
