@@ -4,13 +4,13 @@
   "subject": "maths",
   "subjectName": "Mathematics",
   "status": "draft",
-  "note": "Written by the MagicTouch team. Uttar Pradesh government schools (Basic Shiksha Parishad) teach Class 6 Mathematics from NCERT textbooks for 2026-27, so this pack uses the same period plans and questions as CBSE. The UP additions (such as Vedic mathematics) are not included yet. Check the list against the current textbook before approval.",
+  "note": "Written by the MagicTouch team. Uttar Pradesh government schools (Basic Shiksha Parishad) teach Class 6 Mathematics from NCERT textbooks for 2026-27, so the Ganita Prakash chapters use the same period plans and questions as CBSE. The Vedic Mathematics chapters are the UP addition directed by SCERT Uttar Pradesh from 2025-26; SCERT has not published a chapter list, so these chapters and their sutras are chosen and written by the MagicTouch team to match the class's NCERT topics. Check them against the SISE Prayagraj Vedic maths material before approval.",
   "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
   "chapters": [
     {
       "id": "patterns-in-mathematics",
       "title": "Patterns in Mathematics",
-      "book": "Ganita Prakash",
+      "book": "Ganita Prakash (NCERT)",
       "topics": [
         {
           "id": "number-and-shape-patterns",
@@ -150,7 +150,7 @@
     {
       "id": "lines-and-angles",
       "title": "Lines and Angles",
-      "book": "Ganita Prakash",
+      "book": "Ganita Prakash (NCERT)",
       "topics": [
         {
           "id": "points-lines-angles",
@@ -289,7 +289,7 @@
     {
       "id": "number-play",
       "title": "Number Play",
-      "book": "Ganita Prakash",
+      "book": "Ganita Prakash (NCERT)",
       "topics": [
         {
           "id": "number-puzzles-and-games",
@@ -429,7 +429,7 @@
     {
       "id": "data-handling-and-presentation",
       "title": "Data Handling and Presentation",
-      "book": "Ganita Prakash",
+      "book": "Ganita Prakash (NCERT)",
       "topics": [
         {
           "id": "collecting-showing-data",
@@ -568,7 +568,7 @@
     {
       "id": "prime-time",
       "title": "Prime Time",
-      "book": "Ganita Prakash",
+      "book": "Ganita Prakash (NCERT)",
       "topics": [
         {
           "id": "primes-factors-divisibility",
@@ -704,7 +704,7 @@
     {
       "id": "perimeter-and-area",
       "title": "Perimeter and Area",
-      "book": "Ganita Prakash",
+      "book": "Ganita Prakash (NCERT)",
       "topics": [
         {
           "id": "perimeter-area-basics",
@@ -842,7 +842,7 @@
     {
       "id": "fractions",
       "title": "Fractions",
-      "book": "Ganita Prakash",
+      "book": "Ganita Prakash (NCERT)",
       "topics": [
         {
           "id": "understanding-fractions",
@@ -981,7 +981,7 @@
     {
       "id": "playing-with-constructions",
       "title": "Playing with Constructions",
-      "book": "Ganita Prakash",
+      "book": "Ganita Prakash (NCERT)",
       "topics": [
         {
           "id": "compass-ruler-constructions",
@@ -1133,7 +1133,7 @@
     {
       "id": "symmetry",
       "title": "Symmetry",
-      "book": "Ganita Prakash",
+      "book": "Ganita Prakash (NCERT)",
       "topics": [
         {
           "id": "line-and-rotational-symmetry",
@@ -1279,7 +1279,7 @@
     {
       "id": "the-other-side-of-zero",
       "title": "The Other Side of Zero",
-      "book": "Ganita Prakash",
+      "book": "Ganita Prakash (NCERT)",
       "topics": [
         {
           "id": "introducing-integers",
@@ -1416,6 +1416,703 @@
           }
         }
       ]
+    },
+    {
+      "id": "vedic-adding-and-subtracting",
+      "title": "Vedic Addition and Subtraction (Completing the Whole)",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Vedic Addition and Subtraction (Completing the Whole)",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Add numbers mentally by first completing a ten or a hundred.",
+              "Subtract from 100, 1000 and 10000 with the sutra 'All from 9 and the last from 10'.",
+              "Subtract by adding the same number to both numbers to make an easy round number.",
+              "Choose a quick method and check the answer by adding back."
+            ],
+            "prerequisites": ["Place value up to thousands; addition and subtraction with carrying and borrowing."],
+            "keywords": [
+              {
+                "term": "Sutra",
+                "meaning": "A short Sanskrit rule that sums up a calculation method in a few words."
+              },
+              {
+                "term": "Nikhilam Navatashcaramam Dashatah",
+                "meaning": "'All from 9 and the last from 10': each digit is taken from 9 and the last digit from 10 to subtract from a power of 10."
+              },
+              {
+                "term": "Complement",
+                "meaning": "The number that must be added to make the next 10, 100 or 1000; the complement of 64 from 100 is 36."
+              },
+              {
+                "term": "Completing the whole",
+                "meaning": "Making a number into a round number first so that the rest of the sum is easy."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Shopkeeper's change",
+                "steps": [
+                  "A child buys a toy for ₹357 and pays with a ₹1000 note. Ask the class to find the change in their heads in 10 seconds."
+                ],
+                "ask": ["Who found it fast, and how did you think?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Finding the pattern",
+                "steps": [
+                  "Pairs subtract 1000 − 357, 1000 − 472 and 1000 − 128 the usual way.",
+                  "They compare each digit of the answer with the digit above it and look for numbers that add to 9 or 10."
+                ],
+                "ask": ["What do the digits of 357 and 643 add up to, place by place?"],
+                "materials": ["Number cards", "Notebook"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Completing the whole: for 48 + 37, give 2 from 37 to 48 to make 50; then 50 + 35 = 85.",
+                  "From 100 or 1000, use 'All from 9 and the last from 10': 1000 − 357 → 9−3 = 6, 9−5 = 4, 10−7 = 3, so 643.",
+                  "Write as many digits as there are zeros: 1000 − 72 is 1000 − 072 → 928.",
+                  "For 500 − 237, take 1 from the 5 to get 4, then use the rule on 237: 263.",
+                  "Same change: 83 − 47 = 86 − 50 = 36, because adding 3 to both numbers keeps the difference the same. Check every answer by adding back."
+                ],
+                "ask": ["Why does the last digit come from 10 and not from 9?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Change counter",
+                "steps": [
+                  "Teams take turns as shopkeeper and customer with bills of ₹100, ₹500 and ₹1000 and give change using the sutra."
+                ],
+                "ask": ["Which bills are easiest with the sutra, and why?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find 1000 − 586 and 72 + 59 using the quick methods, then check by adding back."
+                ]
+              }
+            ],
+            "recap": "To subtract from 10, 100 or 1000, take every digit from 9 and the last from 10. Completing a ten or hundred, or adding the same number to both parts, turns hard sums into easy ones.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "1000 − 357 by 'All from 9 and the last from 10' is",
+                  "options": ["743", "643", "653", "753"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The complement of 64 from 100 is",
+                  "options": ["46", "36", "34", "44"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "10000 − 2345 is",
+                  "options": ["7765", "8655", "7655", "7665"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "83 − 47 is the same as",
+                  "options": ["80 − 50", "86 − 50", "83 − 50", "87 − 40"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "500 − 237 is",
+                  "options": ["263", "273", "363", "337"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does the sutra 'All from 9 and the last from 10' help us do?",
+                  "answer": "Subtract a number from 10, 100, 1000 and so on quickly."
+                },
+                {
+                  "q": "Find 48 + 37 by completing the ten.",
+                  "answer": "48 + 2 = 50, 50 + 35 = 85."
+                },
+                {
+                  "q": "Find 1000 − 72 and check your answer.",
+                  "answer": "1000 − 072 = 928; 928 + 72 = 1000."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Vedic Mathematics (UP addition)"
+    },
+    {
+      "id": "vedic-multiplying-by-special-numbers",
+      "title": "Multiplying by 11, 5, 25 and 9s",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Multiplying by 11, 5, 25 and 9s",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Multiply a 2- or 3-digit number by 11 by adding neighbouring digits.",
+              "Multiply by 5 and 25 by using 10 ÷ 2 and 100 ÷ 4.",
+              "Multiply by 9, 99 and 999 with the sutra Ekanyunena Purvena.",
+              "Pick the right shortcut for a given product."
+            ],
+            "prerequisites": ["Multiplication tables; place value; halving and division by 2 and 4."],
+            "keywords": [
+              {
+                "term": "Ekanyunena Purvena",
+                "meaning": "'One less than the one before': used to multiply by 9, 99, 999 and so on."
+              },
+              {
+                "term": "Neighbouring digits",
+                "meaning": "Digits that sit next to each other in a number, such as 4 and 3 in 243."
+              },
+              {
+                "term": "Multiplier",
+                "meaning": "The number we multiply by, such as 11 in 52 × 11."
+              },
+              {
+                "term": "Carry",
+                "meaning": "The extra ten passed to the next place when a column total is 10 or more."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Magic 11",
+                "steps": ["Write 52 × 11 = 572, 63 × 11 = 693 and 81 × 11 = 891 on the board without working."],
+                "ask": ["What do you notice about the middle digit?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Testing the shortcut",
+                "steps": [
+                  "Pairs check the three products on the board by long multiplication.",
+                  "They try 78 × 11 and see what happens when the middle total is more than 9."
+                ],
+                "ask": ["How should we handle a middle total of 15?"],
+                "materials": ["Notebook", "Digit cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "×11 for 2 digits: write the first digit, then the sum of the two digits, then the last digit: 52 × 11 → 5, 7, 2 = 572.",
+                  "If the sum is 10 or more, carry 1 to the left: 78 × 11 → 7, 15, 8 → 858.",
+                  "×11 for 3 digits: 243 × 11 → 2, 2+4, 4+3, 3 = 2673.",
+                  "×5 = ×10 ÷ 2: 46 × 5 = 460 ÷ 2 = 230. ×25 = ×100 ÷ 4: 36 × 25 = 3600 ÷ 4 = 900.",
+                  "×9s (same number of digits): left part is one less than the number, right part is its complement: 43 × 99 → 42 | 57 = 4257; 245 × 999 = 244755."
+                ],
+                "ask": ["Why is multiplying by 25 the same as multiplying by 100 and dividing by 4?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Shortcut relay",
+                "steps": [
+                  "Teams race through a card set of ×11, ×5, ×25 and ×99 products, naming the shortcut they used before giving the answer."
+                ],
+                "ask": ["Which shortcut did your team find easiest?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find 64 × 11, 48 × 25 and 37 × 99 using the shortcuts."
+                ]
+              }
+            ],
+            "recap": "To multiply by 11, add neighbouring digits. Multiply by 5 or 25 through 10 ÷ 2 or 100 ÷ 4. For 9, 99 or 999, write one less than the number, then its complement.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "52 × 11 is",
+                  "options": ["562", "572", "582", "527"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "46 × 5 is",
+                  "options": ["203", "230", "320", "460"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "78 × 11 is",
+                  "options": ["758", "848", "858", "868"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "36 × 25 is",
+                  "options": ["900", "800", "960", "720"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "43 × 99 is",
+                  "options": ["4257", "4357", "4247", "4300"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "State the sutra used for multiplying by 9, 99 or 999.",
+                  "answer": "Ekanyunena Purvena: one less than the one before."
+                },
+                {
+                  "q": "Find 243 × 11.",
+                  "answer": "2, 6, 7, 3 → 2673."
+                },
+                {
+                  "q": "Find 245 × 999 and explain the two parts.",
+                  "answer": "Left part 245 − 1 = 244; right part 999 − 244 = 755; answer 244755."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Vedic Mathematics (UP addition)"
+    },
+    {
+      "id": "vedic-squares-ending-in-5",
+      "title": "Squares Ending in 5 (Ekadhikena Purvena)",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Squares Ending in 5 (Ekadhikena Purvena)",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Square numbers ending in 5 with the sutra Ekadhikena Purvena.",
+              "Multiply two numbers with the same tens digit whose units add to 10.",
+              "Explain why the method works using area.",
+              "Use the method to check squares in tables."
+            ],
+            "prerequisites": ["Multiplication tables; the idea of a square number."],
+            "keywords": [
+              {
+                "term": "Ekadhikena Purvena",
+                "meaning": "'By one more than the one before': the number before 5 is multiplied by one more than itself."
+              },
+              {
+                "term": "Square",
+                "meaning": "A number multiplied by itself, such as 35 × 35 = 1225."
+              },
+              {
+                "term": "Left part and right part",
+                "meaning": "The two pieces of a Vedic answer written side by side, such as 12 | 25."
+              },
+              {
+                "term": "Units digit",
+                "meaning": "The digit in the ones place of a number."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Square tiles",
+                "steps": ["Show a 25 × 25 square floor drawing and ask how many tiles cover it."],
+                "ask": ["Can we find 25 × 25 without long multiplication?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Square ending in 5",
+                "steps": [
+                  "Groups find 15², 25², 35² and 45² by long multiplication and list them.",
+                  "They look at the last two digits and at the digits before 25."
+                ],
+                "ask": ["How is 12 in 1225 linked to 3?"],
+                "materials": ["Squared paper", "Notebook"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Every square of a number ending in 5 ends in 25.",
+                  "The left part is the digit(s) before 5 multiplied by one more: 35² → 3 × 4 = 12, so 1225.",
+                  "It works for bigger numbers too: 105² → 10 × 11 = 110, so 11025; 95² = 9025.",
+                  "Same tens, units adding to 10: 43 × 47 → 4 × 5 = 20 and 3 × 7 = 21, so 2021.",
+                  "The right part always has two digits: 21 × 29 → 2 × 3 = 6 and 1 × 9 = 09, so 609."
+                ],
+                "ask": ["Why must the right part be written with two digits?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Squares chart",
+                "steps": [
+                  "The class builds a wall chart of 15² to 125² using the sutra, each pupil adding one row and checking a neighbour's row."
+                ],
+                "ask": ["What pattern do you see in the left parts?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find 65², 85² and 62 × 68 with the sutra."
+                ]
+              }
+            ],
+            "recap": "For a number ending in 5, multiply the part before 5 by one more than itself and write 25 after it. The same idea works for numbers with the same tens whose units make 10.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "35² is",
+                  "options": ["925", "1225", "1025", "1235"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Every square of a number ending in 5 ends in",
+                  "options": ["5", "15", "25", "50"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "85² is",
+                  "options": ["7225", "6425", "7025", "7325"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "43 × 47 is",
+                  "options": ["2021", "2091", "1621", "2001"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "21 × 29 is",
+                  "options": ["69", "609", "629", "619"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does Ekadhikena Purvena mean?",
+                  "answer": "By one more than the one before."
+                },
+                {
+                  "q": "Find 105².",
+                  "answer": "10 × 11 = 110, then 25: 11025."
+                },
+                {
+                  "q": "Can we use the method for 43 × 46? Give a reason.",
+                  "answer": "No; the units 3 and 6 do not add to 10."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Vedic Mathematics (UP addition)"
+    },
+    {
+      "id": "vedic-multiplication-near-base-10",
+      "title": "Multiplying Near 10 and 100 (Nikhilam)",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Multiplying Near 10 and 100 (Nikhilam)",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Multiply numbers close to 10 or 100 using their deficits or surpluses.",
+              "Use the Nikhilam method with carries when the right part is too long.",
+              "Multiply numbers just above a base.",
+              "Explain the method with an area model."
+            ],
+            "prerequisites": ["Tables up to 10; subtraction from 10 and 100."],
+            "keywords": [
+              {
+                "term": "Base",
+                "meaning": "A power of 10, such as 10, 100 or 1000, that both numbers are close to."
+              },
+              {
+                "term": "Deficit",
+                "meaning": "How much a number is below the base; 97 is 3 below 100."
+              },
+              {
+                "term": "Surplus",
+                "meaning": "How much a number is above the base; 104 is 4 above 100."
+              },
+              {
+                "term": "Nikhilam",
+                "meaning": "Short for the sutra 'All from 9 and the last from 10', used to find deficits and to multiply near a base."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Finger table",
+                "steps": ["Ask who finds 8 × 7 or 9 × 6 hard to remember."],
+                "ask": ["Can we multiply big tables without learning them by heart?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Deficit grid",
+                "steps": [
+                  "Pairs write 8 × 7 as 8 and 7 with their deficits 2 and 3 beside them.",
+                  "They try cross-subtracting and multiplying the deficits and compare with the table."
+                ],
+                "ask": ["Which two steps give 5 and 6?"],
+                "materials": ["Grid sheets"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Write each number with its deficit from the base: 8 (−2) and 7 (−3).",
+                  "Left part: cross-subtract, 8 − 3 = 5 (or 7 − 2). Right part: multiply the deficits, 2 × 3 = 6, so 56.",
+                  "With base 10, the right part has one digit; carry the extra: 7 × 6 → 3 | 12 → 42.",
+                  "With base 100, the right part has two digits: 97 × 96 → 93 | 12 = 9312; 98 × 94 → 92 | 12 = 9212.",
+                  "Above the base, add instead: 12 × 13 → 15 | 6 = 156; 104 × 103 → 107 | 12 = 10712."
+                ],
+                "ask": ["Why does the right part have two digits when the base is 100?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Base 100 bingo",
+                "steps": [
+                  "Pupils fill a bingo card with products such as 99 × 98 and 96 × 97 called out by the teacher, using Nikhilam."
+                ],
+                "ask": ["Which products needed a carry?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Find 9 × 8, 96 × 88 and 11 × 14 with Nikhilam."
+                ]
+              }
+            ],
+            "recap": "Near a base, write each number's deficit or surplus. Cross-subtract (or cross-add) for the left part and multiply the deficits for the right part, keeping as many digits as the base has zeros.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The deficit of 97 from 100 is",
+                  "options": ["7", "3", "13", "97"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "8 × 7 by Nikhilam gives left part 5 and right part",
+                  "options": ["5", "6", "10", "15"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "97 × 96 is",
+                  "options": ["9312", "9212", "9332", "9412"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "12 × 13 is",
+                  "options": ["146", "156", "166", "136"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "96 × 88 is",
+                  "options": ["8448", "8548", "8348", "8488"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a base in the Nikhilam method?",
+                  "answer": "A power of 10, such as 10 or 100, close to the numbers being multiplied."
+                },
+                {
+                  "q": "Find 98 × 94.",
+                  "answer": "Deficits 2 and 6: 92 | 12 = 9212."
+                },
+                {
+                  "q": "Find 7 × 6 and show the carry.",
+                  "answer": "Deficits 3 and 4: 3 | 12; carry 1 to make 42."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Vedic Mathematics (UP addition)"
+    },
+    {
+      "id": "vedic-digit-sums-and-checking",
+      "title": "Digit Sums, Divisibility and Checking Answers (Navashesh)",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Digit Sums, Divisibility and Checking Answers (Navashesh)",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Find the digit sum (navashesh) of a number.",
+              "Test divisibility by 3 and 9 using digit sums.",
+              "Check additions and multiplications by digit sums.",
+              "Know that a digit-sum check can miss some mistakes."
+            ],
+            "prerequisites": ["Addition and multiplication; the idea of a remainder."],
+            "keywords": [
+              {
+                "term": "Digit sum",
+                "meaning": "The single digit got by adding the digits of a number again and again; for 4785 it is 6."
+              },
+              {
+                "term": "Navashesh",
+                "meaning": "The remainder left when a number is divided by 9; it equals the digit sum, with 9 counted as 0."
+              },
+              {
+                "term": "Divisible",
+                "meaning": "A number is divisible by another when it divides with remainder 0."
+              },
+              {
+                "term": "Casting out nines",
+                "meaning": "Dropping 9s or digits that add to 9 while finding a digit sum."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Detective maths",
+                "steps": [
+                  "Show three worked sums on the board, one of them wrong: 23 × 14 = 322, 13 × 17 = 211, 345 + 678 = 1023."
+                ],
+                "ask": ["How can we spot the wrong one without redoing all three?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Remainders by 9",
+                "steps": [
+                  "Pairs divide 23, 47, 125 and 4785 by 9 and write the remainders.",
+                  "They add the digits of each number until one digit is left and compare."
+                ],
+                "ask": ["What links the digit sum and the remainder?"],
+                "materials": ["Notebook"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Add the digits until one digit is left: 4785 → 4 + 7 + 8 + 5 = 24 → 2 + 4 = 6. Treat 9 as 0.",
+                  "Cast out nines to save time: in 4785, 4 + 5 = 9 can be dropped first, leaving 7 + 8 = 15 → 6.",
+                  "A number is divisible by 9 when its digit sum is 9, and by 3 when its digit sum is 3, 6 or 9.",
+                  "Checking ×: 23 × 14 = 322 → 5 × 5 = 25 → 7, and 322 → 7. They match, so the answer is likely right.",
+                  "13 × 17 = 211? 4 × 8 = 32 → 5 but 211 → 4, so it is wrong (the answer is 221). A check can miss a mistake such as swapped digits."
+                ],
+                "ask": ["Why can digit sums not catch an answer with two digits swapped?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Answer checker",
+                "steps": ["Pairs swap homework sums and check each other's answers using digit sums only."],
+                "ask": ["Did the check catch every mistake?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Check 345 × 12 = 4140 using digit sums, and test whether 5832 is divisible by 9."
+                ]
+              }
+            ],
+            "recap": "The digit sum of a number is its remainder on division by 9. Digit sums test divisibility by 3 and 9 and give a quick check of sums and products, though a matching check does not prove the answer right.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The digit sum of 4785 is",
+                  "options": ["24", "6", "7", "5"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "A number is divisible by 9 when its digit sum is",
+                  "options": ["3", "6", "9", "0 or 5"],
+                  "answer": 2
+                },
+                {
+                  "level": "medium",
+                  "q": "The remainder when 125 is divided by 9 is",
+                  "options": ["8", "5", "7", "1"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Which number is divisible by 3?",
+                  "options": ["1004", "2311", "5832", "7001"],
+                  "answer": 2
+                },
+                {
+                  "level": "hard",
+                  "q": "The digit-sum check shows that 13 × 17 = 211 is",
+                  "options": ["right", "wrong", "maybe right", "impossible to check"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is navashesh?",
+                  "answer": "The remainder when a number is divided by 9, found from its digit sum."
+                },
+                {
+                  "q": "Find the digit sum of 98765.",
+                  "answer": "Cast out 9: 8 + 7 + 6 + 5 = 26 → 8."
+                },
+                {
+                  "q": "Check 345 + 678 = 1023 using digit sums.",
+                  "answer": "345 → 3, 678 → 3, 3 + 3 = 6; 1023 → 6. They match."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "book": "Vedic Mathematics (UP addition)"
     }
   ]
 }
