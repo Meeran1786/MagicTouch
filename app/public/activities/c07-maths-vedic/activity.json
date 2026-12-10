@@ -1,0 +1,402 @@
+{
+  "id": "c07-maths-vedic",
+  "level": "class-7",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Vedic Maths: fast multiplication",
+  "icon": "🪷",
+  "topic": "Multiplying near a base, vertically and crosswise, and multiplying by 11",
+  "concept": "maths.number.vedic-mathematics",
+  "sfx": "",
+  "doneText": "Chapter complete! You can multiply the Vedic way.",
+  "steps": [
+    {
+      "label": "Near 100",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Pick two numbers close to 100. See how far each is from 100, then cross and multiply.",
+        "intro": "Nikhilam multiplication works for numbers near a base such as 100. Write how far each number is from the base. Cross-add for the left part, and multiply the differences for the right part.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "First number, a",
+            "min": 88,
+            "max": 112,
+            "step": 1,
+            "value": 97,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Second number, b",
+            "min": 88,
+            "max": 112,
+            "step": 1,
+            "value": 96,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "da": "a - 100",
+          "db": "b - 100",
+          "left": "a + b - 100",
+          "right": "(a - 100)*(b - 100)",
+          "p": "a*b"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"vds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".18\"/></filter><linearGradient id=\"vbg\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><marker id=\"varr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#E96E24\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"url(#vbg)\"/><rect x=\"60\" y=\"64\" width=\"300\" height=\"196\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"150\" y=\"120\" font-size=\"50\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{a}</text><text x=\"150\" y=\"210\" font-size=\"50\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{b}</text><text x=\"290\" y=\"120\" font-size=\"40\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{da}</text><text x=\"290\" y=\"210\" font-size=\"40\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{db}</text><line x1=\"80\" y1=\"145\" x2=\"340\" y2=\"145\" stroke=\"#EADBE5\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"100\" x2=\"265\" y2=\"195\" stroke=\"#E96E24\" stroke-width=\"4\" stroke-dasharray=\"7 6\"/><line x1=\"185\" y1=\"195\" x2=\"265\" y2=\"100\" stroke=\"#E96E24\" stroke-width=\"4\" stroke-dasharray=\"7 6\"/><text x=\"210\" y=\"250\" font-size=\"16\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">base 100, differences in pink</text><rect x=\"400\" y=\"64\" width=\"320\" height=\"90\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"560\" y=\"100\" font-size=\"24\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">Cross: {a} + ({db}) = {left}</text><text x=\"560\" y=\"138\" font-size=\"22\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">left part = {left}</text><rect x=\"400\" y=\"170\" width=\"320\" height=\"90\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"560\" y=\"206\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">({da}) × ({db}) = {right}</text><text x=\"560\" y=\"244\" font-size=\"22\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">right part = {right}</text><rect x=\"60\" y=\"290\" width=\"660\" height=\"110\" rx=\"14\" fill=\"#F1FBF5\" stroke=\"#2FA86A\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"390\" y=\"332\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{left} × 100 + ({right})</text><text x=\"390\" y=\"382\" font-size=\"40\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{a} × {b} = {p}</text></svg>",
+        "solution": {
+          "title": "Multiplying near 100",
+          "lines": [
+            "Left: {a} + ({db}) = {left}",
+            "Right: ({da}) × ({db}) = {right}",
+            "{a} × {b} = {left} × 100 + ({right}) = {p}"
+          ],
+          "note": "Both below 100: the right part is positive. One above and one below: the right part is negative, so take it away."
+        },
+        "predict": [
+          {
+            "text": "97 × 96: the differences are −3 and −4. The right part will be…",
+            "set": {
+              "a": 97,
+              "b": 96
+            },
+            "then": {
+              "a": 97,
+              "b": 96
+            },
+            "options": ["12", "−7", "7"],
+            "answer": 0,
+            "explain": "−3 × −4 = 12, so 97 × 96 = 9312."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Multiply 98 by 97.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 98
+              },
+              {
+                "id": "b",
+                "equals": 97
+              }
+            ],
+            "say": "Left 95, right 6: 9506."
+          },
+          {
+            "text": "Make the right part negative.",
+            "outputs": [
+              {
+                "id": "right",
+                "equals": -9
+              }
+            ],
+            "say": "For example 103 × 97 = 10000 − 9 = 9991."
+          },
+          {
+            "text": "Find two numbers whose product is 11021.",
+            "outputs": [
+              {
+                "id": "p",
+                "equals": 11021
+              }
+            ],
+            "say": "103 × 107: left 110, right 21."
+          }
+        ],
+        "doneText": "You can multiply numbers near 100!"
+      }
+    },
+    {
+      "label": "Vertically and crosswise",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Pick two 2-digit numbers. Multiply vertically, then crosswise, then vertically again.",
+        "intro": "Urdhva Tiryagbhyam means vertically and crosswise. It multiplies any two numbers: units times units, then the cross products added, then tens times tens, carrying from right to left.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "First number, a",
+            "min": 11,
+            "max": 99,
+            "step": 1,
+            "value": 23,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Second number, b",
+            "min": 11,
+            "max": 99,
+            "step": 1,
+            "value": 14,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "a1": "floor(a/10)",
+          "a0": "a - 10*floor(a/10)",
+          "b1": "floor(b/10)",
+          "b0": "b - 10*floor(b/10)",
+          "s1": "(a - 10*floor(a/10))*(b - 10*floor(b/10))",
+          "s2": "floor(a/10)*(b - 10*floor(b/10)) + (a - 10*floor(a/10))*floor(b/10)",
+          "s3": "floor(a/10)*floor(b/10)",
+          "U": "(a - 10*floor(a/10))*(b - 10*floor(b/10)) - 10*floor((a - 10*floor(a/10))*(b - 10*floor(b/10))/10)",
+          "k1": "floor((a - 10*floor(a/10))*(b - 10*floor(b/10))/10)",
+          "T2": "floor(a/10)*(b - 10*floor(b/10)) + (a - 10*floor(a/10))*floor(b/10) + floor((a - 10*floor(a/10))*(b - 10*floor(b/10))/10)",
+          "T": "(floor(a/10)*(b - 10*floor(b/10)) + (a - 10*floor(a/10))*floor(b/10) + floor((a - 10*floor(a/10))*(b - 10*floor(b/10))/10)) - 10*floor((floor(a/10)*(b - 10*floor(b/10)) + (a - 10*floor(a/10))*floor(b/10) + floor((a - 10*floor(a/10))*(b - 10*floor(b/10))/10))/10)",
+          "k2": "floor((floor(a/10)*(b - 10*floor(b/10)) + (a - 10*floor(a/10))*floor(b/10) + floor((a - 10*floor(a/10))*(b - 10*floor(b/10))/10))/10)",
+          "H": "floor(a/10)*floor(b/10) + floor((floor(a/10)*(b - 10*floor(b/10)) + (a - 10*floor(a/10))*floor(b/10) + floor((a - 10*floor(a/10))*(b - 10*floor(b/10))/10))/10)",
+          "p": "a*b"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"vds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".18\"/></filter><linearGradient id=\"vbg\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><marker id=\"varr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#E96E24\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"url(#vbg)\"/><rect x=\"40\" y=\"60\" width=\"250\" height=\"200\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"120\" y=\"130\" font-size=\"56\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">{a1}</text><text x=\"210\" y=\"130\" font-size=\"56\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">{a0}</text><text x=\"120\" y=\"230\" font-size=\"56\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">{b1}</text><text x=\"210\" y=\"230\" font-size=\"56\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">{b0}</text><line x1=\"210\" y1=\"145\" x2=\"210\" y2=\"185\" stroke=\"#2FA86A\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"120\" y1=\"145\" x2=\"120\" y2=\"185\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"135\" y1=\"145\" x2=\"195\" y2=\"188\" stroke=\"#F3A328\" stroke-width=\"4\"/><line x1=\"195\" y1=\"145\" x2=\"135\" y2=\"188\" stroke=\"#F3A328\" stroke-width=\"4\"/><rect x=\"320\" y=\"60\" width=\"400\" height=\"62\" rx=\"14\" fill=\"#F1FBF5\" stroke=\"#2FA86A\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"340\" y=\"100\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">① Vertical (units): {a0} × {b0} = {s1}</text><rect x=\"320\" y=\"130\" width=\"400\" height=\"62\" rx=\"14\" fill=\"#FFF8EC\" stroke=\"#F3A328\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"340\" y=\"170\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\">② Crosswise: {a1}×{b0} + {a0}×{b1} = {s2}</text><rect x=\"320\" y=\"200\" width=\"400\" height=\"62\" rx=\"14\" fill=\"#FCEFF3\" stroke=\"#CC3054\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"340\" y=\"240\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">③ Vertical (tens): {a1} × {b1} = {s3}</text><rect x=\"40\" y=\"290\" width=\"680\" height=\"110\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"380\" y=\"328\" font-size=\"17\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">Write units {U}, carry {k1}  →  {s2} + {k1} = {T2}: write {T}, carry {k2}  →  {s3} + {k2} = {H}</text><text x=\"380\" y=\"384\" font-size=\"46\" font-weight=\"900\" text-anchor=\"middle\"><tspan fill=\"#3D0E37\">{a} × {b} = </tspan><tspan fill=\"#CC3054\">{H}</tspan><tspan fill=\"#E96E24\">{T}</tspan><tspan fill=\"#2FA86A\">{U}</tspan></text></svg>",
+        "solution": {
+          "title": "Vertically and crosswise",
+          "lines": [
+            "Units: {a0} × {b0} = {s1}",
+            "Cross: {a1} × {b0} + {a0} × {b1} = {s2}",
+            "Tens: {a1} × {b1} = {s3}",
+            "{a} × {b} = {p}"
+          ],
+          "note": "Carry the tens of each part to the next part on its left."
+        },
+        "predict": [
+          {
+            "text": "23 × 14: the crosswise step is 2 × 4 + 3 × 1. It equals…",
+            "set": {
+              "a": 23,
+              "b": 14
+            },
+            "then": {
+              "a": 23,
+              "b": 14
+            },
+            "options": ["11", "7", "14"],
+            "answer": 0,
+            "explain": "8 + 3 = 11, so 23 × 14 = 322."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Multiply 32 by 21.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 32
+              },
+              {
+                "id": "b",
+                "equals": 21
+              }
+            ],
+            "say": "6, 3 + 4 = 7, 2: so 672."
+          },
+          {
+            "text": "Make the crosswise part 0 with no carry.",
+            "outputs": [
+              {
+                "id": "s2",
+                "equals": 0
+              }
+            ],
+            "say": "For example 20 × 30: both units are 0."
+          },
+          {
+            "text": "Find two numbers whose product is 2021.",
+            "outputs": [
+              {
+                "id": "p",
+                "equals": 2021
+              }
+            ],
+            "say": "43 × 47 = 2021."
+          }
+        ],
+        "doneText": "You can multiply vertically and crosswise!"
+      }
+    },
+    {
+      "label": "Times 11",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Pick a 2-digit number. Put the sum of its digits in the middle to multiply by 11.",
+        "intro": "To multiply a 2-digit number by 11, keep its two digits at the ends and put their sum in the middle. If the sum is 10 or more, carry 1 to the left.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Number, n",
+            "min": 10,
+            "max": 99,
+            "step": 1,
+            "value": 36,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "d1": "floor(n/10)",
+          "d0": "n - 10*floor(n/10)",
+          "s": "floor(n/10) + n - 10*floor(n/10)",
+          "p": "11*n"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"vds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".18\"/></filter><linearGradient id=\"vbg\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><marker id=\"varr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#E96E24\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"url(#vbg)\"/><text x=\"380\" y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Multiply by 11: the digits move apart</text><rect x=\"240\" y=\"60\" width=\"280\" height=\"100\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"330\" y=\"130\" font-size=\"64\" font-weight=\"800\" fill=\"#3D6FD6\" text-anchor=\"middle\">{d1}</text><text x=\"430\" y=\"130\" font-size=\"64\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">{d0}</text><text x=\"560\" y=\"130\" font-size=\"34\" font-weight=\"800\" fill=\"#631654\">× 11</text><path d=\"M330 168 Q380 210 380 228\" stroke=\"#3D6FD6\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#varr)\"/><path d=\"M430 168 Q380 210 380 228\" stroke=\"#E96E24\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#varr)\"/><rect x=\"130\" y=\"236\" width=\"500\" height=\"90\" rx=\"14\" fill=\"#FFF8EC\" stroke=\"#F3A328\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"380\" y=\"294\" font-size=\"34\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{d1}  |  {d1} + {d0} = {s}  |  {d0}</text><text x=\"380\" y=\"384\" font-size=\"46\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{n} × 11 = {p}</text></svg>",
+        "solution": {
+          "title": "Multiplying by 11",
+          "lines": ["Ends: {d1} and {d0}. Middle: {d1} + {d0} = {s}", "{n} × 11 = {p}"],
+          "note": "When the middle sum is 10 or more, keep its units digit and add 1 to the left digit."
+        },
+        "predict": [
+          {
+            "text": "36 × 11 = 396. Change 36 to 37. The middle digit will…",
+            "set": {
+              "n": 36
+            },
+            "then": {
+              "n": 37
+            },
+            "options": ["become 0 and carry 1", "become 10", "stay 9"],
+            "answer": 0,
+            "explain": "3 + 7 = 10: write 0 and carry 1, so 37 × 11 = 407."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the answer 594.",
+            "outputs": [
+              {
+                "id": "p",
+                "equals": 594
+              }
+            ],
+            "say": "54 × 11: 5, 5 + 4 = 9, 4."
+          },
+          {
+            "text": "Find a number whose middle sum needs a carry.",
+            "outputs": [
+              {
+                "id": "s",
+                "equals": 12
+              }
+            ],
+            "say": "For example 75 × 11 = 825."
+          }
+        ],
+        "doneText": "You can multiply by 11 in one line!"
+      }
+    },
+    {
+      "label": "Which method?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Which Vedic method is quickest for each sum?",
+        "intro": "Numbers near 100 suit Nikhilam. Any two numbers can be done vertically and crosswise.",
+        "bins": [
+          {
+            "id": "n",
+            "label": "Near 100: Nikhilam"
+          },
+          {
+            "id": "u",
+            "label": "Vertically and crosswise"
+          }
+        ],
+        "items": [
+          {
+            "text": "98 × 97",
+            "bin": "n",
+            "say": "Both are 2 and 3 below 100: 9506."
+          },
+          {
+            "text": "103 × 104",
+            "bin": "n",
+            "say": "Both are just above 100: 10712."
+          },
+          {
+            "text": "99 × 92",
+            "bin": "n",
+            "say": "Differences 1 and 8: 9108."
+          },
+          {
+            "text": "47 × 38",
+            "bin": "u",
+            "say": "Far from 100: 1786 by vertically and crosswise."
+          },
+          {
+            "text": "63 × 21",
+            "bin": "u",
+            "say": "1323 by vertically and crosswise."
+          },
+          {
+            "text": "52 × 74",
+            "bin": "u",
+            "say": "3848 by vertically and crosswise."
+          }
+        ],
+        "doneText": "You picked the right methods!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on Vedic multiplication.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "96 × 98 is…",
+            "options": ["9408", "9418", "9308", "9508"],
+            "answer": 0,
+            "explain": "Left 96 − 2 = 94, right 4 × 2 = 08."
+          },
+          {
+            "q": "In 21 × 13 by vertically and crosswise, the middle step is…",
+            "options": ["2 × 3 + 1 × 1 = 7", "2 × 1 = 2", "1 × 3 = 3", "2 + 1 + 1 + 3 = 7"],
+            "answer": 0,
+            "explain": "Crosswise: tens of one times units of the other, added."
+          },
+          {
+            "q": "43 × 11 is…",
+            "options": ["473", "443", "483", "433"],
+            "answer": 0,
+            "explain": "4, 4 + 3 = 7, 3."
+          },
+          {
+            "q": "102 × 104 is…",
+            "options": ["10608", "10408", "10806", "10600"],
+            "answer": 0,
+            "explain": "Left 102 + 4 = 106, right 2 × 4 = 08."
+          },
+          {
+            "q": "Urdhva Tiryagbhyam means…",
+            "options": [
+              "Vertically and crosswise",
+              "All from 9 and the last from 10",
+              "By one more than the one before",
+              "Digit sum"
+            ],
+            "answer": 0,
+            "explain": "Urdhva is vertical, tiryak is across."
+          },
+          {
+            "type": "truefalse",
+            "q": "103 × 97 = 9991.",
+            "answer": true,
+            "explain": "Left 100, right +3 × −3 = −9: 10000 − 9 = 9991."
+          },
+          {
+            "type": "truefalse",
+            "q": "Vertically and crosswise works only for numbers near 100.",
+            "answer": false,
+            "explain": "It works for any two numbers."
+          }
+        ]
+      }
+    }
+  ]
+}

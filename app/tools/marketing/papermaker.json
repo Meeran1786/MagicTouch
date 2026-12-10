@@ -1,77 +1,419 @@
 {
   "about": "Voice-over for the MagicTouch question paper maker + AI question writer demo video (marketing kit, 2026-12-09). English only, per Meeran. Locked voice en-IN-Chirp3-HD-Kore.",
+  "title": "MagicTeacher",
   "lines": [
     {
       "id": "hook",
-      "en": "Making a question paper used to take a whole evening. With MagicTeacher, it takes minutes."
+      "en": "Making a question paper used to take a whole evening. With MagicTeacher, it takes minutes.",
+      "shot": {
+        "card": true,
+        "title": "MagicTeacher"
+      }
     },
     {
       "id": "setup",
-      "en": "Start with the basics: board, class, subject, exam name, total marks and time. Your school's name goes on top."
+      "en": "Start with the basics: board, class, subject, exam name, total marks and time. Your school's name goes on top.",
+      "shot": {
+        "url": "/teacher/paper.html",
+        "view": "teacher",
+        "wait": 1500,
+        "before": [
+          {
+            "click": "#ppNew",
+            "after": 600
+          }
+        ],
+        "steps": [
+          {
+            "select": "#ppLevel",
+            "value": "Class 10",
+            "after": 500
+          },
+          {
+            "select": "#ppSubject",
+            "value": "Science",
+            "after": 500
+          },
+          {
+            "fill": "#ppName",
+            "text": "Unit Test 2"
+          },
+          {
+            "fill": "#ppMarks",
+            "text": "80"
+          },
+          {
+            "fill": "#ppMinutes",
+            "text": "180"
+          },
+          {
+            "fill": "#ppSchool",
+            "text": "Sunrise High School"
+          }
+        ]
+      }
     },
     {
       "id": "scope",
-      "en": "Pick one chapter or many, and choose exactly which topics to test."
+      "en": "Pick one chapter or many, and choose exactly which topics to test.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "click": "input[name=ppScope][value=multiple]",
+            "after": 600
+          },
+          {
+            "click": "#ppChapters label:nth-child(10)",
+            "after": 400
+          },
+          {
+            "click": "#ppChapters label:nth-child(11)",
+            "after": 400
+          },
+          {
+            "click": "#ppChapters label:nth-child(12)",
+            "after": 400
+          },
+          {
+            "click": "#ppAllTopics",
+            "after": 800
+          }
+        ]
+      }
     },
     {
       "id": "skills",
-      "en": "Set how much of the paper tests remembering, understanding, applying and analysing."
+      "en": "Set how much of the paper tests remembering, understanding, applying and analysing.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "click": "button[data-w=\"remember\"][data-d=\"-5\"]",
+            "after": 500
+          },
+          {
+            "click": "button[data-w=\"apply\"][data-d=\"5\"]",
+            "after": 600
+          },
+          {
+            "click": "button[data-w=\"apply\"][data-d=\"-5\"]",
+            "after": 400
+          },
+          {
+            "click": "button[data-w=\"remember\"][data-d=\"5\"]",
+            "after": 600
+          }
+        ]
+      }
     },
     {
       "id": "mix",
-      "en": "Choose the difficulty: a balanced paper, an easy one, a hard one, or your own mix."
+      "en": "Choose the difficulty: a balanced paper, an easy one, a hard one, or your own mix.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "click": "#ppMixes [data-mix=\"easy\"]",
+            "after": 1000
+          },
+          {
+            "click": "#ppMixes [data-mix=\"hard\"]",
+            "after": 1000
+          },
+          {
+            "click": "#ppMixes [data-mix=\"balanced\"]",
+            "after": 1000
+          }
+        ]
+      }
     },
     {
       "id": "format",
-      "en": "Then build the format row by row: multiple choice, fill in the blanks, very short, short and long answers, match the following and case studies, with marks and internal choice."
+      "en": "Then build the format row by row: multiple choice, fill in the blanks, very short, short and long answers, match the following and case studies, with marks and internal choice.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "click": "#ppStep1 button[type=submit]",
+            "after": 1200
+          },
+          {
+            "click": "#ppAddRow",
+            "after": 900
+          },
+          {
+            "path": [
+              [500, 400],
+              [900, 420],
+              [1100, 420]
+            ],
+            "ms": 3000
+          }
+        ]
+      }
     },
     {
       "id": "preset",
-      "en": "Or start from a ready format: a unit test, formative assessment, class test, term exam, or a board-style paper with case studies."
+      "en": "Or start from a ready format: a unit test, formative assessment, class test, term exam, or a board-style paper with case studies.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "select": "#ppPreset",
+            "value": "Unit Test (20 marks)",
+            "after": 300
+          },
+          {
+            "click": "#ppUsePreset",
+            "after": 1300
+          },
+          {
+            "select": "#ppPreset",
+            "value": "Board-style paper with case studies (80 marks)",
+            "after": 300
+          },
+          {
+            "click": "#ppUsePreset",
+            "after": 1500
+          }
+        ]
+      }
     },
     {
       "id": "blueprint",
-      "en": "MagicTeacher plans the blueprint: every question's topic, skill and difficulty. Change any of them, or plan again."
+      "en": "MagicTeacher plans the blueprint: every question's topic, skill and difficulty. Change any of them, or plan again.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "click": "#ppStep2 button[type=submit]",
+            "after": 1500
+          },
+          {
+            "scroll": 700,
+            "ms": 3500
+          }
+        ]
+      }
     },
     {
       "id": "paper",
-      "en": "Make the paper, and it's ready to print, with sections, marks and instructions, from our bank of more than fifty thousand questions."
+      "en": "Make the paper, and it's ready to print, with sections, marks and instructions, from our bank of more than fifty thousand questions.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "click": "#ppStep3 button[type=submit]",
+            "after": 1500
+          }
+        ],
+        "idle": "scroll"
+      }
     },
     {
       "id": "case",
-      "en": "Case-based questions come with a passage and several parts, just like the board exam."
+      "en": "Case-based questions come with a passage and several parts, just like the board exam.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "js": "(() => { const h = [...document.querySelectorAll('#ppPaper h3, #ppPaper h4, #ppPaper .sec, #ppPaper div')].find(e => /case/i.test(e.textContent) && e.textContent.length < 120); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); })()"
+          },
+          {
+            "wait": 2500
+          },
+          {
+            "scroll": 300,
+            "ms": 3000
+          }
+        ]
+      }
     },
     {
       "id": "key",
-      "en": "Turn on the answer key to check it, then switch to an easy, balanced or hard version in one tap."
+      "en": "Turn on the answer key to check it, then switch to an easy, balanced or hard version in one tap.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "scroll": -99999,
+            "ms": 1200
+          },
+          {
+            "click": "#ppShowKey",
+            "after": 1200
+          },
+          {
+            "click": "#ppStep4 button:has-text(\"Easy version\")",
+            "after": 1300
+          },
+          {
+            "click": "#ppStep4 button:has-text(\"Hard version\")",
+            "after": 1300
+          },
+          {
+            "click": "#ppStep4 button:has-text(\"Balanced\")",
+            "after": 800
+          }
+        ]
+      }
     },
     {
       "id": "sets",
-      "en": "Make sets A, B and C, so neighbours get different papers. Print or download the paper, the blueprint, or the paper with its answer key, as PDF or Word."
+      "en": "Make sets A, B and C, so neighbours get different papers. Print or download the paper, the blueprint, or the paper with its answer key, as PDF or Word.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "click": "#ppNewSet",
+            "after": 1500
+          },
+          {
+            "path": [
+              [400, 330],
+              [600, 330],
+              [800, 330],
+              [1000, 330],
+              [1200, 330]
+            ],
+            "ms": 4000
+          }
+        ]
+      }
     },
     {
       "id": "saved",
-      "en": "Every paper is saved. Open it again, or edit a copy for the next class."
+      "en": "Every paper is saved. Open it again, or edit a copy for the next class.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "click": "#ppSave",
+            "after": 1500
+          },
+          {
+            "click": "text=All papers >> nth=0",
+            "after": 1500
+          }
+        ]
+      }
     },
     {
       "id": "own",
-      "en": "Have your own questions? Add them once, and they join your papers, worksheets and practice."
+      "en": "Have your own questions? Add them once, and they join your papers, worksheets and practice.",
+      "shot": {
+        "url": "/teacher/questions.html",
+        "view": "teacher",
+        "wait": 2000,
+        "steps": [
+          {
+            "wait": 600
+          },
+          {
+            "js": "(() => { const h = [...document.querySelectorAll('h2,h3')].find(e => /Add a question/.test(e.textContent)); if (h) h.scrollIntoView({ behavior: 'smooth' }); })()"
+          },
+          {
+            "wait": 2500
+          }
+        ]
+      }
     },
     {
       "id": "ai",
-      "en": "With the AI question writer, choose the chapter, question type, level and focus, and AI drafts new questions in seconds."
+      "en": "With the AI question writer, choose the chapter, question type, level and focus, and AI drafts new questions in seconds.",
+      "shot": {
+        "url": "/teacher/questions.html",
+        "view": "teacher",
+        "wait": 2000,
+        "steps": [
+          {
+            "select": "select >> nth=1",
+            "value": "Class 10",
+            "after": 400
+          },
+          {
+            "select": "select >> nth=2",
+            "value": "Science",
+            "after": 600
+          },
+          {
+            "js": "(() => { const h = [...document.querySelectorAll('h2,h3')].find(e => /Write with AI/.test(e.textContent)); if (h) h.scrollIntoView({ behavior: 'smooth' }); })()"
+          },
+          {
+            "wait": 1000
+          },
+          {
+            "fill": "input[placeholder^='For example']",
+            "text": "a fuse in a home circuit"
+          },
+          {
+            "click": "text=Write drafts",
+            "after": 1000
+          }
+        ]
+      }
     },
     {
       "id": "drafts",
-      "en": "Check every draft, change what you like, and keep the good ones. AI writes the questions; you stay in charge of the paper."
+      "en": "Check every draft, change what you like, and keep the good ones. AI writes the questions; you stay in charge of the paper.",
+      "shot": {
+        "keep": true,
+        "wait": 200,
+        "steps": [
+          {
+            "wait": 3000
+          },
+          {
+            "scroll": 400,
+            "ms": 3000
+          }
+        ],
+        "idle": "scroll"
+      }
     },
     {
       "id": "worksheet",
-      "en": "The same questions also make worksheets and exit tickets for any lesson, in one click."
+      "en": "The same questions also make worksheets and exit tickets for any lesson, in one click.",
+      "shot": {
+        "url": "/teacher/worksheet.html?l=cbse.class-10-science.11.1",
+        "view": "teacher",
+        "wait": 2000,
+        "steps": [
+          {
+            "click": "text=Exit ticket >> nth=0",
+            "after": 1500
+          },
+          {
+            "click": "text=Worksheet >> nth=0",
+            "after": 900
+          },
+          {
+            "scroll": 600,
+            "ms": 2500
+          }
+        ],
+        "idle": "scroll"
+      }
     },
     {
       "id": "end",
-      "en": "MagicTeacher: better question papers, in minutes. Book a free demo for your school."
+      "en": "MagicTeacher: better question papers, in minutes. Book a free demo for your school.",
+      "shot": {
+        "card": true,
+        "title": "MagicTeacher"
+      }
     }
   ]
 }

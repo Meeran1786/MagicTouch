@@ -1,61 +1,150 @@
 {
   "about": "Voice-over for the MagicTouch parents role video (marketing kit, 2026-12-08). One line per scene, spoken in the locked voices (English Kore, Hindi Achernar, Telugu Callirrhoe, Urdu Achernar). Hindi, Telugu and Urdu are our own translations, flagged for native-speaker review.",
+  "title": "MagicTouch",
   "lines": [
     {
       "id": "hook",
       "en": "Parents, what did your child learn in school today?",
       "hi": "अभिभावकों, आज आपके बच्चे ने स्कूल में क्या सीखा?",
       "te": "తల్లిదండ్రులారా, ఈరోజు మీ పిల్లలు బడిలో ఏమి నేర్చుకున్నారు?",
-      "ur": "والدین، آج آپ کے بچے نے اسکول میں کیا سیکھا؟"
+      "ur": "والدین، آج آپ کے بچے نے اسکول میں کیا سیکھا؟",
+      "shot": {
+        "card": true
+      }
     },
     {
       "id": "page",
       "en": "The MagicTouch parent page shows you, on your phone.",
       "hi": "मैजिकटच का अभिभावक पेज आपको आपके फ़ोन पर दिखाता है।",
       "te": "మ్యాజిక్‌టచ్ తల్లిదండ్రుల పేజీ మీ ఫోన్‌లో చూపిస్తుంది.",
-      "ur": "میجک ٹچ کا والدین کا صفحہ آپ کو آپ کے فون پر دکھاتا ہے۔"
+      "ur": "میجک ٹچ کا والدین کا صفحہ آپ کو آپ کے فون پر دکھاتا ہے۔",
+      "shot": {
+        "url": "/parent/",
+        "as": "parent",
+        "view": "phone",
+        "wait": 2500,
+        "steps": [
+          {
+            "wait": 700
+          }
+        ],
+        "idle": "scroll"
+      }
     },
     {
       "id": "week",
       "en": "See this week's lessons, the homework, and what was taught in class.",
       "hi": "इस हफ़्ते के पाठ, होमवर्क, और कक्षा में क्या पढ़ाया गया, देखिए।",
       "te": "ఈ వారపు పాఠాలు, హోంవర్క్, తరగతిలో ఏమి బోధించారో చూడండి.",
-      "ur": "اس ہفتے کے سبق، ہوم ورک، اور کلاس میں کیا پڑھایا گیا، دیکھیے۔"
+      "ur": "اس ہفتے کے سبق، ہوم ورک، اور کلاس میں کیا پڑھایا گیا، دیکھیے۔",
+      "shot": {
+        "url": "/parent/",
+        "as": "parent",
+        "view": "phone",
+        "wait": 2500,
+        "steps": [
+          {
+            "scroll": 450,
+            "ms": 3500
+          }
+        ],
+        "idle": "scroll"
+      }
     },
     {
       "id": "progress",
       "en": "See your child's level in every chapter, and test marks next to the class average.",
       "hi": "हर अध्याय में अपने बच्चे का स्तर देखिए, और कक्षा के औसत के साथ टेस्ट के अंक।",
       "te": "ప్రతి అధ్యాయంలో మీ పిల్లల స్థాయిని, తరగతి సగటు పక్కన పరీక్ష మార్కులను చూడండి.",
-      "ur": "ہر باب میں اپنے بچے کی سطح دیکھیے، اور کلاس کی اوسط کے ساتھ ٹیسٹ کے نمبر۔"
+      "ur": "ہر باب میں اپنے بچے کی سطح دیکھیے، اور کلاس کی اوسط کے ساتھ ٹیسٹ کے نمبر۔",
+      "shot": {
+        "url": "/parent/",
+        "as": "parent",
+        "view": "phone",
+        "wait": 2500,
+        "before": [
+          {
+            "scroll": 900,
+            "ms": 50
+          }
+        ],
+        "steps": [
+          {
+            "scroll": 700,
+            "ms": 4000
+          }
+        ],
+        "idle": "scroll"
+      }
     },
     {
       "id": "note",
       "en": "Read the teacher's note, in English, Hindi, Telugu or Urdu.",
       "hi": "शिक्षक का संदेश पढ़िए, अंग्रेज़ी, हिंदी, तेलुगु या उर्दू में।",
       "te": "ఉపాధ్యాయుల సందేశాన్ని చదవండి, ఇంగ్లీష్, హిందీ, తెలుగు లేదా ఉర్దూలో.",
-      "ur": "استاد کا پیغام پڑھیے، انگریزی، ہندی، تیلگو یا اردو میں۔"
+      "ur": "استاد کا پیغام پڑھیے، انگریزی، ہندی، تیلگو یا اردو میں۔",
+      "shot": {
+        "url": "/parent/",
+        "as": "parent",
+        "view": "phone",
+        "wait": 2500,
+        "steps": [
+          {
+            "wait": 800
+          },
+          {
+            "click": "text=हिंदी >> nth=0",
+            "after": 1500
+          },
+          {
+            "click": "text=English >> nth=0",
+            "after": 800
+          }
+        ]
+      }
     },
     {
       "id": "tutor",
       "en": "At home, your child practises on MagicTutor, with hints, chapter tests and house points.",
       "hi": "घर पर, आपका बच्चा मैजिकट्यूटर पर अभ्यास करता है, संकेतों, अध्याय टेस्ट और हाउस अंकों के साथ।",
       "te": "ఇంట్లో, మీ పిల్లలు మ్యాజిక్‌ట్యూటర్‌పై సాధన చేస్తారు, సూచనలు, అధ్యాయ పరీక్షలు, హౌస్ పాయింట్లతో.",
-      "ur": "گھر پر، آپ کا بچہ میجک ٹیوٹر پر مشق کرتا ہے، اشاروں، باب کے ٹیسٹ اور ہاؤس پوائنٹس کے ساتھ۔"
+      "ur": "گھر پر، آپ کا بچہ میجک ٹیوٹر پر مشق کرتا ہے، اشاروں، باب کے ٹیسٹ اور ہاؤس پوائنٹس کے ساتھ۔",
+      "shot": {
+        "url": "/tutor/",
+        "as": "tutor",
+        "view": "phone",
+        "wait": 2500,
+        "steps": [
+          {
+            "wait": 600
+          },
+          {
+            "scroll": 500,
+            "ms": 3500
+          }
+        ],
+        "idle": "scroll"
+      }
     },
     {
       "id": "consent",
       "en": "Your child's data is shared only with your consent, and it stays in India.",
       "hi": "आपके बच्चे का डेटा सिर्फ़ आपकी सहमति से साझा होता है, और भारत में ही रहता है।",
       "te": "మీ పిల్లల డేటా మీ అనుమతితో మాత్రమే పంచుకోబడుతుంది, భారతదేశంలోనే ఉంటుంది.",
-      "ur": "آپ کے بچے کا ڈیٹا صرف آپ کی اجازت سے شیئر ہوتا ہے، اور بھارت میں ہی رہتا ہے۔"
+      "ur": "آپ کے بچے کا ڈیٹا صرف آپ کی اجازت سے شیئر ہوتا ہے، اور بھارت میں ہی رہتا ہے۔",
+      "shot": {
+        "card": true
+      }
     },
     {
       "id": "end",
       "en": "MagicTouch, by Maqsusi EduTech. Ask your school about MagicTouch today.",
       "hi": "मैजिकटच, मक़सूसी एडुटेक की ओर से। आज ही अपने स्कूल से मैजिकटच के बारे में पूछिए।",
       "te": "మ్యాజిక్‌టచ్, మక్సూసీ ఎడ్యుటెక్ నుండి. ఈరోజే మీ పాఠశాలను మ్యాజిక్‌టచ్ గురించి అడగండి.",
-      "ur": "میجک ٹچ، مقصوصی ایڈیوٹیک کی طرف سے۔ آج ہی اپنے اسکول سے میجک ٹچ کے بارے میں پوچھیے۔"
+      "ur": "میجک ٹچ، مقصوصی ایڈیوٹیک کی طرف سے۔ آج ہی اپنے اسکول سے میجک ٹچ کے بارے میں پوچھیے۔",
+      "shot": {
+        "card": true
+      }
     }
   ]
 }
