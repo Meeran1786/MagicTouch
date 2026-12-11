@@ -1,0 +1,840 @@
+{
+  "board": "cbse",
+  "level": "inter-2",
+  "subject": "informatics-practices",
+  "subjectName": "Informatics Practices",
+  "status": "draft",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "note": "Chapter names follow the NCERT textbooks prescribed by CBSE for 2026-27. Check against the textbook before approval.",
+  "chapters": [
+    {
+      "id": "data-handling-with-pandas-series",
+      "title": "Data Handling with Pandas: Series",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Data handling with Pandas: Series",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain Pandas and its data structures.",
+              "Create Series from lists, arrays, dictionaries and scalars.",
+              "Access Series elements by index, label and slicing.",
+              "Use Series attributes, methods and mathematical operations."
+            ],
+            "prerequisites": ["Class 11 Informatics Practices (Python and SQL basics)."],
+            "keywords": [
+              {
+                "term": "Pandas",
+                "meaning": "A Python library for data analysis."
+              },
+              {
+                "term": "Series",
+                "meaning": "A one-dimensional labelled array."
+              },
+              {
+                "term": "Index",
+                "meaning": "The labels of a Series or DataFrame."
+              },
+              {
+                "term": "NaN",
+                "meaning": "Not a Number: marks missing values."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Daily temperatures",
+                "steps": ["Temperatures for Monday to Sunday."],
+                "ask": ["How could we label each value by day?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Series lab",
+                "steps": [
+                  "Pairs create s = pd.Series([30, 32, 31], index=['Mon', 'Tue', 'Wed']) and try s['Tue'], s[0:2], s.head(2), s > 30, s * 2.",
+                  "They also create a Series from a dictionary."
+                ],
+                "ask": ["What do the labels add?"],
+                "materials": ["Computers with Pandas"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Pandas (import pandas as pd) is built on NumPy for data analysis. Main structures: Series (1-D) and DataFrame (2-D).",
+                  "Creating Series: pd.Series(list), with index=[...], from a NumPy array, from a dictionary (keys become index), from a scalar with an index.",
+                  "Accessing: by position s[0], by label s['Mon'], slicing (label slicing includes the end), loc and iloc; boolean filtering s[s > 30].",
+                  "Attributes: index, values, size, name, dtype, shape, empty, hasnans. Methods: head(n), tail(n), count(), sum, mean, max, min, sort_values.",
+                  "Maths: element-wise operations; adding two Series aligns by index, giving NaN where labels do not match."
+                ],
+                "ask": ["Why do NaN values appear when adding two Series with different indexes?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Rainfall series",
+                "steps": ["Pairs create a Series of monthly rainfall and show months above average."],
+                "ask": ["Which method gives the average?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name three ways to create a Series."
+                ]
+              }
+            ],
+            "recap": "Pandas Series are labelled 1-D arrays created from lists, arrays, dictionaries or scalars, accessed by labels or positions, and support filtering and element-wise maths aligned by index.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Pandas is usually imported as",
+                  "options": ["pd", "np", "plt", "sql"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A Series is",
+                  "options": ["one-dimensional", "two-dimensional", "three-dimensional", "a table"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "pd.Series({'a': 1, 'b': 2}) uses keys as",
+                  "options": ["index", "values", "columns", "names"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "s.head(3) returns",
+                  "options": ["the first 3 elements", "the last 3", "3 random", "the sum"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Adding Series with indexes [a, b] and [b, c] gives NaN for",
+                  "options": ["a and c", "b only", "none", "all"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is NaN?",
+                  "answer": "A marker for missing values."
+                },
+                {
+                  "q": "What does s.values return?",
+                  "answer": "The data values as an array."
+                },
+                {
+                  "q": "Distinguish loc and iloc.",
+                  "answer": "loc uses labels; iloc uses integer positions."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "data-handling-with-pandas-dataframes",
+      "title": "Data Handling with Pandas: DataFrames",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Data handling with Pandas: DataFrames",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Create DataFrames from dictionaries, lists and Series.",
+              "Select, add, rename and delete rows and columns.",
+              "Use DataFrame attributes, head, tail and boolean indexing.",
+              "Import and export CSV files."
+            ],
+            "prerequisites": ["Class 11 Informatics Practices (Python and SQL basics)."],
+            "keywords": [
+              {
+                "term": "DataFrame",
+                "meaning": "A two-dimensional labelled table of rows and columns."
+              },
+              {
+                "term": "Column",
+                "meaning": "A Series inside a DataFrame with a label."
+              },
+              {
+                "term": "read_csv()",
+                "meaning": "Reads a CSV file into a DataFrame."
+              },
+              {
+                "term": "to_csv()",
+                "meaning": "Writes a DataFrame to a CSV file."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Class register",
+                "steps": ["Names, marks in three subjects and city for 30 students."],
+                "ask": ["How would we store and analyse this table?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "DataFrame lab",
+                "steps": [
+                  "Pairs create a DataFrame from a dictionary of lists, add a Total column, filter rows with Total > 200 and save to results.csv.",
+                  "They read it back with read_csv."
+                ],
+                "ask": ["What does shape tell you?"],
+                "materials": ["Computers with Pandas"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A DataFrame has row index and column labels; columns can have different types. Create from a dictionary of lists or Series, a list of dictionaries, a NumPy array, or a CSV file.",
+                  "Selecting: df['Name'] or df.Name for a column; df.loc[label] and df.iloc[pos] for rows; df.loc[rows, cols]; boolean indexing df[df.Marks > 80].",
+                  "Changing: add a column df['Total'] = ...; add a row with df.loc[new] = [...]; delete with df.drop(label, axis=0 or 1); rename with df.rename(columns={...}).",
+                  "Attributes: index, columns, dtypes, values, shape, size, T (transpose), empty. head() and tail(). Iteration with iterrows() and items().",
+                  "CSV: pd.read_csv('file.csv', sep=',', header=0, names=...) and df.to_csv('file.csv', index=False)."
+                ],
+                "ask": ["Why is a DataFrame better than separate lists for a class register?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Topper report",
+                "steps": ["Pairs load marks.csv and list the top three students by total."],
+                "ask": ["Which method sorts the DataFrame?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: How do you select one column of a DataFrame?"
+                ]
+              }
+            ],
+            "recap": "DataFrames are labelled tables built from dictionaries, lists or CSV files. We select, add, rename and drop rows and columns, filter with conditions and save results back to CSV.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A DataFrame is",
+                  "options": ["two-dimensional", "one-dimensional", "a single value", "a list"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "To read a CSV file use",
+                  "options": ["pd.read_csv()", "pd.to_csv()", "np.array()", "open_csv()"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "df.shape gives",
+                  "options": ["(rows, columns)", "only rows", "only columns", "data types"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "df.drop('City', axis=1) removes",
+                  "options": ["the City column", "a row named City", "all columns", "nothing"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "df.loc[2:4] with integer labels includes",
+                  "options": ["labels 2, 3 and 4", "labels 2 and 3", "positions 2 and 3", "only 4"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does df.T do?",
+                  "answer": "Transposes rows and columns."
+                },
+                {
+                  "q": "How do you add a column?",
+                  "answer": "df['NewCol'] = values"
+                },
+                {
+                  "q": "What does index=False do in to_csv?",
+                  "answer": "Does not write the row index to the file."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "plotting-data-with-matplotlib",
+      "title": "Plotting Data with Matplotlib",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Plotting data with Matplotlib",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the purpose of data visualisation.",
+              "Draw line, bar and histogram charts with pyplot.",
+              "Customise plots with titles, labels, legends, colours and markers.",
+              "Plot data from Pandas and save figures."
+            ],
+            "prerequisites": ["Class 11 Informatics Practices (Python and SQL basics)."],
+            "keywords": [
+              {
+                "term": "Data visualisation",
+                "meaning": "Showing data as charts to see patterns."
+              },
+              {
+                "term": "pyplot",
+                "meaning": "The Matplotlib module for drawing charts, imported as plt."
+              },
+              {
+                "term": "Histogram",
+                "meaning": "A chart showing the frequency of values in ranges (bins)."
+              },
+              {
+                "term": "Legend",
+                "meaning": "A key that explains what each line or bar represents."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Numbers or picture?",
+                "steps": ["A table of 12 months' sales versus a line chart of the same data."],
+                "ask": ["Which shows the trend faster?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Chart lab",
+                "steps": [
+                  "Pairs draw a line chart of a week's temperatures, a bar chart of marks by subject and a histogram of class heights.",
+                  "They add titles, axis labels and a legend."
+                ],
+                "ask": ["Which chart suits frequency of ranges?"],
+                "materials": ["Computers with Matplotlib"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Visualisation helps find trends, compare values and communicate results.",
+                  "import matplotlib.pyplot as plt. Line chart: plt.plot(x, y) for trends over time. Bar chart: plt.bar(x, height) for comparing categories (barh for horizontal). Histogram: plt.hist(data, bins=...) for distribution.",
+                  "Customising: plt.title, plt.xlabel, plt.ylabel, plt.legend, plt.grid, color, linestyle, linewidth, marker, markersize, plt.xticks.",
+                  "plt.show() displays; plt.savefig('chart.png') saves.",
+                  "Pandas plotting: df.plot(kind='line' or 'bar' or 'hist', x=..., y=...) uses Matplotlib."
+                ],
+                "ask": ["When is a histogram better than a bar chart?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Tell a story",
+                "steps": ["Pairs plot a dataset (e.g. school attendance by month) and write one insight."],
+                "ask": ["What does the chart reveal?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name three chart types in pyplot."
+                ]
+              }
+            ],
+            "recap": "Matplotlib's pyplot draws line, bar and histogram charts that can be customised with titles, labels, legends and markers, and Pandas can plot data directly.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "pyplot is imported as",
+                  "options": ["plt", "pd", "np", "mpl"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A trend over time is best shown by a",
+                  "options": ["line chart", "histogram", "pie of one value", "table"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "plt.bar() draws a",
+                  "options": ["bar chart", "line chart", "histogram", "scatter"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "To save a chart use",
+                  "options": ["plt.savefig()", "plt.show()", "plt.save()", "plt.export()"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The bins parameter belongs to",
+                  "options": ["plt.hist()", "plt.plot()", "plt.title()", "plt.legend()"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does plt.xlabel() do?",
+                  "answer": "Sets the label of the x-axis."
+                },
+                {
+                  "q": "Why use a legend?",
+                  "answer": "To explain what each line or bar represents."
+                },
+                {
+                  "q": "How does Pandas draw a bar chart?",
+                  "answer": "df.plot(kind='bar')."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "querying-and-sql-functions",
+      "title": "Querying and SQL Functions",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Querying and SQL functions",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use single-row maths, text and date functions in SQL.",
+              "Use aggregate functions.",
+              "Use GROUP BY, HAVING and ORDER BY.",
+              "Combine tables using joins."
+            ],
+            "prerequisites": ["Class 11 Informatics Practices (Python and SQL basics)."],
+            "keywords": [
+              {
+                "term": "Single-row function",
+                "meaning": "A function that works on each row and returns one value per row."
+              },
+              {
+                "term": "Aggregate function",
+                "meaning": "A function that works on many rows and returns one value."
+              },
+              {
+                "term": "GROUP BY",
+                "meaning": "Groups rows with the same value for summary."
+              },
+              {
+                "term": "Join",
+                "meaning": "Combining rows from two tables on a related column."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Summary please",
+                "steps": ["The principal wants the average marks of each section, not 200 rows."],
+                "ask": ["Which SQL features give summaries?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Function lab",
+                "steps": [
+                  "Pairs run ROUND, MOD, POWER, UPPER, LENGTH, SUBSTR (MID), INSTR, TRIM, NOW, YEAR, MONTHNAME on sample data.",
+                  "Then they run COUNT, AVG, MAX with GROUP BY Section."
+                ],
+                "ask": ["Which functions work per row and which on groups?"],
+                "materials": ["Computers with MySQL"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Maths functions: POWER(x, y), ROUND(n, d), MOD(a, b). Text functions: UCASE/UPPER, LCASE/LOWER, MID/SUBSTRING/SUBSTR, LENGTH, LEFT, RIGHT, INSTR, LTRIM, RTRIM, TRIM. Date functions: NOW(), DATE(), MONTH(), MONTHNAME(), YEAR(), DAY(), DAYNAME().",
+                  "Aggregate functions: MAX, MIN, AVG, SUM, COUNT (COUNT(*) counts all rows; COUNT(col) skips NULLs).",
+                  "GROUP BY groups rows; HAVING filters groups; ORDER BY sorts ASC or DESC.",
+                  "Joins: Cartesian product; equi-join with a WHERE condition on matching columns, e.g. SELECT S.Name, F.Amount FROM STUDENT S, FEES F WHERE S.Roll = F.Roll;",
+                  "Order of clauses: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY."
+                ],
+                "ask": ["Why does COUNT(col) sometimes give a smaller number than COUNT(*)?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Report queries",
+                "steps": [
+                  "Pairs write queries for: highest salary per department, and departments with more than 3 staff."
+                ],
+                "ask": ["Which needs HAVING?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name three text functions in SQL."
+                ]
+              }
+            ],
+            "recap": "SQL single-row functions handle numbers, text and dates; aggregate functions summarise rows; GROUP BY and HAVING give group summaries; joins combine related tables.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "ROUND(15.678, 1) gives",
+                  "options": ["15.7", "15.6", "16", "15.68"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "UPPER('abc') gives",
+                  "options": ["'ABC'", "'abc'", "'Abc'", "3"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "MOD(17, 5) gives",
+                  "options": ["2", "3", "5", "12"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Filtering groups uses",
+                  "options": ["HAVING", "WHERE", "ORDER BY", "LIKE"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "COUNT(Phone) skips rows where Phone is",
+                  "options": ["NULL", "zero", "text", "duplicate"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does LENGTH('India') return?",
+                  "answer": "5."
+                },
+                {
+                  "q": "What does YEAR(NOW()) give?",
+                  "answer": "The current year."
+                },
+                {
+                  "q": "What is an equi-join?",
+                  "answer": "A join matching rows with equal values in common columns."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "computer-networks-and-the-internet",
+      "title": "Computer Networks and the Internet",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Computer networks and the Internet",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain networks and their types.",
+              "Describe network devices and topologies.",
+              "Explain the Internet, WWW and their applications.",
+              "Describe websites, web pages, web servers, hosting and browsers."
+            ],
+            "prerequisites": ["Class 11 Informatics Practices (Python and SQL basics)."],
+            "keywords": [
+              {
+                "term": "Internet",
+                "meaning": "A worldwide network of networks."
+              },
+              {
+                "term": "Website",
+                "meaning": "A collection of related web pages under one domain."
+              },
+              {
+                "term": "Web server",
+                "meaning": "A computer that stores and delivers web pages."
+              },
+              {
+                "term": "Browser",
+                "meaning": "Software used to view web pages."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "A day online",
+                "steps": ["Students list everything they did online yesterday."],
+                "ask": ["Which used the web, email, chat or video calls?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Network devices",
+                "steps": [
+                  "Groups match modem, hub, switch, router, gateway, repeater with their jobs.",
+                  "They draw a star and bus topology."
+                ],
+                "ask": ["Which device connects a home to the Internet?"],
+                "materials": ["Device cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A network links devices to share data and resources. Types: PAN, LAN, MAN, WAN.",
+                  "Devices: modem, hub, switch, repeater, router, gateway. Topologies: star, bus, tree, mesh.",
+                  "The Internet connects networks worldwide. Applications: WWW, email, chat, VoIP, online banking, e-learning. WWW is a system of linked web pages accessed with HTTP or HTTPS.",
+                  "Website: collection of web pages; static pages show fixed content; dynamic pages change (e.g. results). Web server delivers pages; hosting stores websites on servers. URL and domain names identify sites.",
+                  "Browsers (Chrome, Firefox, Edge, Safari) have settings, add-ons and plug-ins; cookies store small data about browsing and can be managed for privacy."
+                ],
+                "ask": ["Should we accept all cookies on websites?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Website plan",
+                "steps": ["Pairs plan a school club website: pages, static or dynamic, and where to host it."],
+                "ask": ["Which pages are dynamic?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Distinguish static and dynamic web pages."
+                ]
+              }
+            ],
+            "recap": "Networks from PAN to WAN use devices and topologies to connect. The Internet supports the web and many services, delivered by web servers and viewed in browsers.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A school lab network is a",
+                  "options": ["LAN", "WAN", "MAN", "PAN"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Chrome is a",
+                  "options": ["web browser", "web server", "router", "protocol"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "A device that connects a LAN to the Internet is a",
+                  "options": ["router", "hub", "repeater", "NIC"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "A web page showing live cricket scores is",
+                  "options": ["dynamic", "static", "offline", "a cookie"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Small data stored by websites in your browser are",
+                  "options": ["cookies", "plug-ins", "add-ons", "servers"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is web hosting?",
+                  "answer": "Storing a website on a server so it is available online."
+                },
+                {
+                  "q": "Name two Internet applications.",
+                  "answer": "Email, VoIP, chat, e-learning or banking."
+                },
+                {
+                  "q": "What does a switch do?",
+                  "answer": "Sends data only to the correct device on a LAN."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "societal-impacts",
+      "title": "Societal Impacts",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Societal impacts",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain digital footprints and net etiquette.",
+              "Explain data protection and intellectual property rights, plagiarism and licensing.",
+              "Describe cyber crimes and the IT Act.",
+              "Explain e-waste management and health concerns."
+            ],
+            "prerequisites": ["Class 11 Informatics Practices (Python and SQL basics)."],
+            "keywords": [
+              {
+                "term": "Netiquette",
+                "meaning": "Good manners and responsible behaviour online."
+              },
+              {
+                "term": "Plagiarism",
+                "meaning": "Presenting someone else's work as one's own."
+              },
+              {
+                "term": "Open source software",
+                "meaning": "Software whose code can be freely used, changed and shared."
+              },
+              {
+                "term": "Cyber bullying",
+                "meaning": "Harassing someone using digital technology."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "A comment that hurt",
+                "steps": ["A mean comment on a classmate's photo is shared 200 times."],
+                "ask": ["Who is responsible? What could anyone have done?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Digital citizen pledge",
+                "steps": [
+                  "Groups write a pledge with five rules on footprints, respect, copyright, security and health.",
+                  "They present and merge into one class pledge."
+                ],
+                "ask": ["Which rule is hardest to follow?"],
+                "materials": ["Chart paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Digital footprints (active and passive) last long; think before posting. Netiquette: be respectful, ethical, responsible; protect others' privacy; no trolling.",
+                  "Data protection keeps personal data safe (Digital Personal Data Protection Act 2023). Intellectual property rights: copyright, patent, trademark. Violations: plagiarism, copyright and trademark infringement. Licences: GPL, Creative Commons; free and open source software (Linux, LibreOffice, Python).",
+                  "Cyber crimes: hacking, phishing, identity theft, ransomware, cyber bullying, cyber stalking. Safety: strong passwords, 2FA, updated software, antivirus, careful clicking; report at cybercrime.gov.in or 1930. India's IT Act 2000 (amended 2008).",
+                  "E-waste: discarded electronics with toxic materials; reduce, reuse, recycle through authorised recyclers; E-Waste (Management) Rules.",
+                  "Health: eye strain, back and neck pain, sleep loss, gadget addiction; use ergonomics, take breaks (20-20-20 rule), limit screen time."
+                ],
+                "ask": ["Is downloading a movie from an unofficial site a crime? Why?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Credit it right",
+                "steps": ["Pairs rewrite a paragraph in their own words and cite the source."],
+                "ask": ["How is this different from plagiarism?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name three cyber crimes."
+                ]
+              }
+            ],
+            "recap": "Responsible digital citizens manage their footprints, follow netiquette, respect intellectual property, stay safe from cyber crime under the IT Act, dispose e-waste properly and protect their health.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Copying an essay from the web without credit is",
+                  "options": ["plagiarism", "licensing", "netiquette", "encryption"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Python is an example of",
+                  "options": ["open source software", "proprietary software", "a virus", "e-waste"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "India's IT Act was passed in",
+                  "options": ["2000", "1995", "2015", "2023"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The 20-20-20 rule protects the",
+                  "options": ["eyes", "back", "ears", "hands"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Creative Commons licences allow",
+                  "options": [
+                    "sharing with conditions set by the creator",
+                    "no use at all",
+                    "only selling",
+                    "only deleting"
+                  ],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a passive digital footprint?",
+                  "answer": "Data collected without the user actively posting, like cookies."
+                },
+                {
+                  "q": "What is ransomware?",
+                  "answer": "Malware that locks data and demands payment."
+                },
+                {
+                  "q": "How should e-waste be disposed?",
+                  "answer": "Through authorised recyclers or take-back programmes."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
