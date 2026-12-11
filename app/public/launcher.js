@@ -94,7 +94,8 @@ async function loadCurriculum() {
 }
 // the syllabus this wall follows: its own pick, else the licence's board, else CBSE
 const wallBoard = () => pickBoard({ saved: localStorage.getItem(BOARD_KEY), licence: LICENCE && LICENCE.board });
-const chaptersFor = (key) => packsFor(CUR, wallBoard(), key).reduce((n, p) => n + p.chapters.length, 0);
+const chaptersFor = (key) =>
+  packsFor(CUR, wallBoard(), key).reduce((n, p) => n + p.chapters.filter((c) => c.topics.length).length, 0);
 const railOf = (key) =>
   railFor({ index: CUR, board: wallBoard(), level: key, items: itemsFor(key), labelOf: (s) => CAT.subjectLabel(s) });
 const licensed = (key) =>
