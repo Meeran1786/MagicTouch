@@ -1245,27 +1245,28 @@ function drawTeachers() {
     Object.entries(REPORT_SUBJECTS)
       .map(([k, v]) => `<option value="${k}"${k === sel ? " selected" : ""}>${esc(v)}</option>`)
       .join("");
-  if (!tchWalls.length) {
-    $("tchList").innerHTML =
-      '<p class="empty">Add a login for each classroom wall first (under Logins), then list who teaches there.</p>';
-    return;
-  }
-  $("tchList").innerHTML = tchList.length
-    ? tchList
-        .map(
-          (t, i) => `<div class="tch" data-i="${i}">
+  // Without classroom wall logins, teachers can still be listed by name; their classes are added later.
+  const noWalls = tchWalls.length
+    ? ""
+    : `<div class="tch-note"><p>No classroom walls yet. You can list your teachers now and choose their classes once each classroom wall has a login.</p><button type="button" class="btn btn-line" data-go="logins">Add a wall login</button></div>`;
+  $("tchList").innerHTML =
+    noWalls +
+    (tchList.length
+      ? tchList
+          .map(
+            (t, i) => `<div class="tch" data-i="${i}">
         <div class="tch-head"><label>Teacher's name<input data-f="name" maxlength="${NAME_MAX}" value="${esc(t.name)}" placeholder="Mrs. Farah Khan" /></label><button type="button" class="link-btn" data-act="del">Remove teacher</button></div>
-        <div class="tch-rows">${t.teaches
+        <div class="tch-rows">${(tchWalls.length ? t.teaches : [])
           .map(
             (x, j) =>
               `<div class="tch-row" data-j="${j}"><select data-f="wall" aria-label="Classroom wall">${wallOpts(x.wall)}</select><select data-f="subject" aria-label="Subject">${subjOpts(x.subject)}</select><button type="button" class="btn btn-line tch-x" data-act="drop" aria-label="Remove this class">✕</button></div>`,
           )
           .join("")}</div>
-        <button type="button" class="link-btn" data-act="row">+ Add a class and subject</button>
+        ${tchWalls.length ? '<button type="button" class="link-btn" data-act="row">+ Add a class and subject</button>' : ""}
       </div>`,
-        )
-        .join("")
-    : '<p class="empty">No teachers listed yet. Add each teacher and the classes they teach.</p>';
+          )
+          .join("")
+      : '<p class="empty">No teachers listed yet. Add each teacher and the classes they teach.</p>');
 }
 $("tchList").addEventListener("input", (e) => {
   const box = e.target.closest(".tch");
@@ -1281,6 +1282,8 @@ $("tchList").addEventListener("input", (e) => {
   }
 });
 $("tchList").addEventListener("click", (e) => {
+  const go = e.target.closest("[data-go]");
+  if (go) return showTab(go.dataset.go);
   const b = e.target.closest("[data-act]");
   if (!b) return;
   const box = b.closest(".tch");
@@ -1291,7 +1294,9 @@ $("tchList").addEventListener("click", (e) => {
   drawTeachers();
 });
 $("tchAdd").addEventListener("click", () => {
-  tchList.push({ name: "", teaches: [{ wall: tchWalls.length === 1 ? tchWalls[0].id : null, subject: "all" }] });
+  const teaches = tchWalls.length ? [{ wall: tchWalls.length === 1 ? tchWalls[0].id : null, subject: "all" }] : [];
+  tchList.push({ name: "", teaches });
+  tchMsg("");
   drawTeachers();
   const last = $("tchList").querySelector(".tch:last-child input");
   if (last) last.focus();
@@ -1299,7 +1304,12 @@ $("tchAdd").addEventListener("click", () => {
 $("tchSave").addEventListener("click", async () => {
   const list = tchList
     .filter((t) => t.name.trim() || t.teaches.some((x) => x.wall))
-    .map((t) => ({ ...(t.id ? { id: t.id } : {}), name: t.name.trim(), teaches: t.teaches.filter((x) => x.wall) }));
+    .map((t) => ({
+      ...(t.id ? { id: t.id } : {}),
+      name: t.name.trim(),
+      // only walls that still have a login (a removed wall would make the whole save fail)
+      teaches: t.teaches.filter((x) => x.wall && tchWalls.some((w) => w.id === x.wall)),
+    }));
   if (list.some((t) => !t.name)) return tchMsg("Give every teacher a name.", true);
   try {
     const d = await api("POST", "/api/school/teachers", { teachers: list });
