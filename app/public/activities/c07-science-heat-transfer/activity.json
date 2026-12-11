@@ -1,0 +1,222 @@
+{
+  "id": "c07-science-heat-transfer",
+  "level": "class-7",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Heat transfer in nature",
+  "icon": "🌡️",
+  "topic": "Conduction, convection and radiation, sea and land breezes, warm and cool clothing",
+  "concept": "science.physics.heat-transfer",
+  "sfx": "",
+  "doneText": "Chapter complete! You can follow heat on its journey.",
+  "steps": [
+    {
+      "label": "Sea breeze, land breeze",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move through the day. Which way does the wind blow at the seashore?",
+        "intro": "Land heats up and cools down faster than water. Warm air rises by convection, and cooler air rushes in to take its place.",
+        "sliders": [
+          {
+            "id": "t",
+            "label": "Time of day",
+            "min": 0,
+            "max": 23,
+            "step": 1,
+            "value": 4,
+            "unit": "h"
+          }
+        ],
+        "formulas": {
+          "Lr": "round((28 + 8*sin(15*(t - 9))))",
+          "Sr": "round((27 + 1.5*sin(15*(t - 11))))",
+          "sb": "min(1, max(0, ((28 + 8*sin(15*(t - 9))) - (27 + 1.5*sin(15*(t - 11)))) * 10))",
+          "lb": "min(1, max(0, ((27 + 1.5*sin(15*(t - 11))) - (28 + 8*sin(15*(t - 9)))) * 10))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 400\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"htd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"htb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect width=\"760\" height=\"300\" fill=\"rgb({40 + 150*min(1, max(0, sin(15*(t - 6)) * 3))}, {40 + 180*min(1, max(0, sin(15*(t - 6)) * 3))}, {90 + 160*min(1, max(0, sin(15*(t - 6)) * 3))})\"/><circle cx=\"{100 + 560*(t - 6)/12}\" cy=\"{230 - 170*sin(15*(t - 6))}\" r=\"30\" fill=\"#F3A328\" opacity=\"{min(1, max(0, sin(15*(t - 6)) * 3))}\"/><circle cx=\"{100 + 560*(t - 18)/12}\" cy=\"{230 - 170*sin(15*(t - 18))}\" r=\"22\" fill=\"#F7F1F5\" opacity=\"{min(1, max(0, sin(15*(t - 18)) * 3))}\"/><path d=\"M0 300 L380 300 L380 400 L0 400 Z\" fill=\"#B07A47\"/><path d=\"M380 300 L760 300 L760 400 L380 400 Z\" fill=\"#3B8ED0\"/><path d=\"M380 300 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"3\" opacity=\".6\"/><g opacity=\"{min(1, max(0, ((28 + 8*sin(15*(t - 9))) - (27 + 1.5*sin(15*(t - 11)))) * 10))}\"><line x1=\"600\" y1=\"260\" x2=\"218\" y2=\"260\" stroke=\"#631654\" stroke-width=\"8\" stroke-linecap=\"round\"/><polygon points=\"200,260 224,246 224,274\" fill=\"#631654\"/></g><g opacity=\"{0.6 * min(1, max(0, ((28 + 8*sin(15*(t - 9))) - (27 + 1.5*sin(15*(t - 11)))) * 10))}\"><line x1=\"200\" y1=\"80\" x2=\"582\" y2=\"80\" stroke=\"#631654\" stroke-width=\"8\" stroke-linecap=\"round\"/><polygon points=\"600,80 576,66 576,94\" fill=\"#631654\"/></g><g opacity=\"{min(1, max(0, ((27 + 1.5*sin(15*(t - 11))) - (28 + 8*sin(15*(t - 9)))) * 10))}\"><line x1=\"200\" y1=\"260\" x2=\"582\" y2=\"260\" stroke=\"#631654\" stroke-width=\"8\" stroke-linecap=\"round\"/><polygon points=\"600,260 576,246 576,274\" fill=\"#631654\"/></g><g opacity=\"{0.6 * min(1, max(0, ((27 + 1.5*sin(15*(t - 11))) - (28 + 8*sin(15*(t - 9)))) * 10))}\"><line x1=\"600\" y1=\"80\" x2=\"218\" y2=\"80\" stroke=\"#631654\" stroke-width=\"8\" stroke-linecap=\"round\"/><polygon points=\"200,80 224,66 224,94\" fill=\"#631654\"/></g><g opacity=\"{min(1, max(0, ((28 + 8*sin(15*(t - 9))) - (27 + 1.5*sin(15*(t - 11)))) * 10))}\"><path d=\"M180 240 q12 -40 0 -80 q-12 -40 0 -60\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-dasharray=\"8 6\"/></g><g opacity=\"{min(1, max(0, ((27 + 1.5*sin(15*(t - 11))) - (28 + 8*sin(15*(t - 9)))) * 10))}\"><path d=\"M580 240 q12 -40 0 -80 q-12 -40 0 -60\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-dasharray=\"8 6\"/></g><g font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#FFF\"><text x=\"190\" y=\"360\">Land {Lr} °C</text><text x=\"570\" y=\"360\">Sea {Sr} °C</text></g><g font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\"><text x=\"380\" y=\"40\" fill=\"#FFF\" opacity=\"{min(1, max(0, ((28 + 8*sin(15*(t - 9))) - (27 + 1.5*sin(15*(t - 11)))) * 10))}\">Sea breeze</text><text x=\"380\" y=\"40\" fill=\"#FBD064\" opacity=\"{min(1, max(0, ((27 + 1.5*sin(15*(t - 11))) - (28 + 8*sin(15*(t - 9)))) * 10))}\">Land breeze</text></g><rect x=\"300\" y=\"300\" width=\"160\" height=\"40\" rx=\"10\" fill=\"#3D0E37\" opacity=\".8\"/><text x=\"380\" y=\"328\" font-size=\"22\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">{t}:00</text></svg>",
+        "solution": {
+          "title": "Which is warmer?",
+          "lines": ["Land {Lr} °C, sea {Sr} °C", "Wind blows from the cooler side to the warmer side"]
+        },
+        "goals": [
+          {
+            "text": "Find a time when the wind blows from the sea.",
+            "outputs": [
+              {
+                "id": "sb",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "By day the land is warmer, so the sea breeze blows in."
+          },
+          {
+            "text": "Now find a time when the wind blows towards the sea.",
+            "outputs": [
+              {
+                "id": "lb",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "At night the land cools faster, so the land breeze blows out."
+          }
+        ],
+        "doneText": "You can explain the breezes!"
+      }
+    },
+    {
+      "label": "Conduction, convection or radiation?",
+      "activity": {
+        "template": "sort",
+        "instruction": "How does the heat travel here?",
+        "intro": "Conduction passes heat through a solid. Convection carries it with moving liquid or air. Radiation needs no material at all.",
+        "bins": [
+          {
+            "id": "cd",
+            "label": "🍳 Conduction"
+          },
+          {
+            "id": "cv",
+            "label": "🌀 Convection"
+          },
+          {
+            "id": "rd",
+            "label": "☀️ Radiation"
+          }
+        ],
+        "items": [
+          {
+            "text": "A steel spoon gets hot in tea",
+            "bin": "cd",
+            "say": "Heat moves along the metal."
+          },
+          {
+            "text": "The handle of a hot pan",
+            "bin": "cd",
+            "say": "That is why handles are plastic or wood."
+          },
+          {
+            "text": "Water heating in a pot",
+            "bin": "cv",
+            "say": "Hot water rises and cool water sinks."
+          },
+          {
+            "text": "Smoke rising from a fire",
+            "bin": "cv",
+            "say": "Hot air carries it up."
+          },
+          {
+            "text": "Sunlight warming the Earth",
+            "bin": "rd",
+            "say": "It crosses empty space."
+          },
+          {
+            "text": "Warming your hands near a fire",
+            "bin": "rd",
+            "say": "You feel heat without touching."
+          }
+        ],
+        "doneText": "Heat paths sorted!"
+      }
+    },
+    {
+      "label": "Keep warm, keep cool",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each choice onto the reason it works.",
+        "intro": "Colours and materials decide how much heat we take in or keep.",
+        "pairs": [
+          [
+            {
+              "text": "Light-coloured clothes in summer"
+            },
+            {
+              "text": "They reflect sunlight"
+            },
+            "Less heat is taken in."
+          ],
+          [
+            {
+              "text": "Dark clothes in winter"
+            },
+            {
+              "text": "They absorb more heat"
+            },
+            "Dark colours soak up sunlight."
+          ],
+          [
+            {
+              "text": "Woollen sweaters"
+            },
+            {
+              "text": "Trapped air holds heat in"
+            },
+            "Air is a poor conductor."
+          ],
+          [
+            {
+              "text": "White-washed roofs"
+            },
+            {
+              "text": "Homes stay cooler"
+            },
+            "White reflects the hot sun."
+          ],
+          [
+            {
+              "text": "Ventilators high on a wall"
+            },
+            {
+              "text": "Let warm air escape"
+            },
+            "Warm air rises by convection."
+          ]
+        ],
+        "doneText": "Comfort explained!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Heat always flows from",
+            "options": [
+              "a hotter object to a colder one",
+              "a colder object to a hotter one",
+              "a small object to a big one",
+              "nowhere"
+            ],
+            "answer": 0,
+            "explain": "It stops when both are equally warm."
+          },
+          {
+            "q": "Which helps form clouds in the water cycle?",
+            "options": [
+              "Warm moist air rising and cooling",
+              "Rocks heating up",
+              "Wind blowing sideways only",
+              "The Moon's light"
+            ],
+            "answer": 0,
+            "explain": "Water vapour cools high up and becomes droplets."
+          },
+          {
+            "type": "truefalse",
+            "q": "Radiation can carry heat through empty space.",
+            "answer": true,
+            "explain": "That is how the Sun's heat reaches us."
+          }
+        ]
+      }
+    }
+  ]
+}

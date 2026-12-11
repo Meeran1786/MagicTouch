@@ -1,0 +1,230 @@
+{
+  "id": "c08-maths-squares-cubes",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "A square and a cube",
+  "icon": "🧊",
+  "topic": "Squares, cubes, their roots and patterns",
+  "concept": "maths.number.squares-cubes",
+  "sfx": "",
+  "doneText": "Chapter complete! You can work with squares, cubes and roots.",
+  "steps": [
+    {
+      "label": "Odd numbers make squares",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Add one more L-shaped layer at a time. Count the squares.",
+        "intro": "Each new layer has the next odd number of tiles, and together they always make a perfect square.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Number of layers",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "S": "n * n",
+          "last": "2 * n - 1"
+        },
+        "picture": "<svg viewBox=\"0 0 760 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"sqd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"sqb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><g filter=\"url(#sqd)\"><rect x=\"60\" y=\"30\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 0))}\"/><rect x=\"88\" y=\"30\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 1))}\"/><rect x=\"116\" y=\"30\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 2))}\"/><rect x=\"144\" y=\"30\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 3))}\"/><rect x=\"172\" y=\"30\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 4))}\"/><rect x=\"200\" y=\"30\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"228\" y=\"30\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"256\" y=\"30\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"284\" y=\"30\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"312\" y=\"30\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"60\" y=\"58\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 1))}\"/><rect x=\"88\" y=\"58\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 1))}\"/><rect x=\"116\" y=\"58\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 2))}\"/><rect x=\"144\" y=\"58\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 3))}\"/><rect x=\"172\" y=\"58\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 4))}\"/><rect x=\"200\" y=\"58\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"228\" y=\"58\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"256\" y=\"58\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"284\" y=\"58\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"312\" y=\"58\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"60\" y=\"86\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 2))}\"/><rect x=\"88\" y=\"86\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 2))}\"/><rect x=\"116\" y=\"86\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 2))}\"/><rect x=\"144\" y=\"86\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 3))}\"/><rect x=\"172\" y=\"86\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 4))}\"/><rect x=\"200\" y=\"86\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"228\" y=\"86\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"256\" y=\"86\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"284\" y=\"86\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"312\" y=\"86\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"60\" y=\"114\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 3))}\"/><rect x=\"88\" y=\"114\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 3))}\"/><rect x=\"116\" y=\"114\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 3))}\"/><rect x=\"144\" y=\"114\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 3))}\"/><rect x=\"172\" y=\"114\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 4))}\"/><rect x=\"200\" y=\"114\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"228\" y=\"114\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"256\" y=\"114\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"284\" y=\"114\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"312\" y=\"114\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"60\" y=\"142\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 4))}\"/><rect x=\"88\" y=\"142\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 4))}\"/><rect x=\"116\" y=\"142\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 4))}\"/><rect x=\"144\" y=\"142\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 4))}\"/><rect x=\"172\" y=\"142\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 4))}\"/><rect x=\"200\" y=\"142\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"228\" y=\"142\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"256\" y=\"142\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"284\" y=\"142\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"312\" y=\"142\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"60\" y=\"170\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"88\" y=\"170\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"116\" y=\"170\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"144\" y=\"170\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"172\" y=\"170\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"200\" y=\"170\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"228\" y=\"170\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"256\" y=\"170\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"284\" y=\"170\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"312\" y=\"170\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"60\" y=\"198\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"88\" y=\"198\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"116\" y=\"198\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"144\" y=\"198\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"172\" y=\"198\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"200\" y=\"198\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"228\" y=\"198\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"256\" y=\"198\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"284\" y=\"198\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"312\" y=\"198\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"60\" y=\"226\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"88\" y=\"226\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"116\" y=\"226\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"144\" y=\"226\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"172\" y=\"226\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"200\" y=\"226\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"228\" y=\"226\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"256\" y=\"226\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"284\" y=\"226\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"312\" y=\"226\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"60\" y=\"254\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"88\" y=\"254\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"116\" y=\"254\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"144\" y=\"254\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"172\" y=\"254\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"200\" y=\"254\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"228\" y=\"254\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"256\" y=\"254\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"284\" y=\"254\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#CC3054\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"312\" y=\"254\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"60\" y=\"282\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"88\" y=\"282\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"116\" y=\"282\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"144\" y=\"282\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"172\" y=\"282\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"200\" y=\"282\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"228\" y=\"282\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"256\" y=\"282\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"284\" y=\"282\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"312\" y=\"282\" width=\"25\" height=\"25\" rx=\"4\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 9))}\"/></g><g transform=\"translate(560 160)\"><rect x=\"-150\" y=\"-100\" width=\"300\" height=\"200\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#sqd)\"/><text y=\"-50\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{n} odd numbers</text><text y=\"0\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\" text-anchor=\"middle\">1 + 3 + … + {last}</text><text y=\"56\" font-size=\"40\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">= {S} = {n}²</text></g></svg>",
+        "solution": {
+          "title": "Sum of odd numbers",
+          "lines": ["1 + 3 + 5 + … + {last} = {S}", "The first {n} odd numbers add up to {n}²"]
+        },
+        "goals": [
+          {
+            "text": "Build the square 49.",
+            "outputs": [
+              {
+                "id": "S",
+                "equals": 49,
+                "tol": 0.001
+              }
+            ],
+            "say": "7 layers: 1 plus 3 plus 5 and so on up to 13."
+          },
+          {
+            "text": "Make the last layer 15 tiles. What square do you get?",
+            "outputs": [
+              {
+                "id": "last",
+                "equals": 15,
+                "tol": 0.001
+              }
+            ],
+            "say": "15 is the 8th odd number, so the square is 64."
+          }
+        ],
+        "doneText": "You found a hidden pattern in square numbers!"
+      }
+    },
+    {
+      "label": "Square, cube, both or neither?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each number into the right group.",
+        "intro": "A perfect square is a number times itself. A perfect cube is a number times itself three times.",
+        "bins": [
+          {
+            "id": "s",
+            "label": "⬛ Square"
+          },
+          {
+            "id": "c",
+            "label": "🧊 Cube"
+          },
+          {
+            "id": "b",
+            "label": "⭐ Both"
+          },
+          {
+            "id": "n",
+            "label": "❌ Neither"
+          }
+        ],
+        "items": [
+          {
+            "text": "36",
+            "bin": "s",
+            "say": "6 times 6."
+          },
+          {
+            "text": "100",
+            "bin": "s",
+            "say": "10 times 10."
+          },
+          {
+            "text": "125",
+            "bin": "c",
+            "say": "5 times 5 times 5."
+          },
+          {
+            "text": "27",
+            "bin": "c",
+            "say": "3 times 3 times 3."
+          },
+          {
+            "text": "64",
+            "bin": "b",
+            "say": "8 squared and 4 cubed."
+          },
+          {
+            "text": "729",
+            "bin": "b",
+            "say": "27 squared and 9 cubed."
+          },
+          {
+            "text": "50",
+            "bin": "n",
+            "say": "50 is between 49 and 64."
+          },
+          {
+            "text": "72",
+            "bin": "n",
+            "say": "72 is 2 times 36: not a square or a cube."
+          }
+        ],
+        "doneText": "Numbers sorted!"
+      }
+    },
+    {
+      "label": "Find the root",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each root onto its value.",
+        "intro": "Prime factors help: pair them up for a square root, group them in threes for a cube root.",
+        "pairs": [
+          [
+            {
+              "text": "√144"
+            },
+            {
+              "text": "12"
+            },
+            "12 times 12 is 144."
+          ],
+          [
+            {
+              "text": "∛216"
+            },
+            {
+              "text": "6"
+            },
+            "6 times 6 times 6 is 216."
+          ],
+          [
+            {
+              "text": "√625"
+            },
+            {
+              "text": "25"
+            },
+            "25 times 25 is 625."
+          ],
+          [
+            {
+              "text": "∛1000"
+            },
+            {
+              "text": "10"
+            },
+            "10 times 10 times 10 is 1000."
+          ],
+          [
+            {
+              "text": "√2025"
+            },
+            {
+              "text": "45"
+            },
+            "45 times 45 is 2025."
+          ]
+        ],
+        "doneText": "All roots found!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which digit can never be the last digit of a perfect square?",
+            "options": ["7", "1", "6", "9"],
+            "answer": 0,
+            "explain": "Squares end in 0, 1, 4, 5, 6 or 9, never 2, 3, 7 or 8."
+          },
+          {
+            "q": "Between which two whole numbers does the square root of 50 lie?",
+            "options": ["7 and 8", "6 and 7", "8 and 9", "24 and 26"],
+            "answer": 0,
+            "explain": "49 is 7 squared and 64 is 8 squared."
+          },
+          {
+            "type": "truefalse",
+            "q": "The cube of an odd number is always odd.",
+            "answer": true,
+            "explain": "Odd times odd times odd is odd."
+          },
+          {
+            "q": "What is the smallest number to multiply 72 by to get a perfect square?",
+            "options": ["2", "3", "4", "6"],
+            "answer": 0,
+            "explain": "72 is 2 × 2 × 2 × 3 × 3: one 2 has no pair, so multiply by 2 to get 144."
+          }
+        ]
+      }
+    }
+  ]
+}

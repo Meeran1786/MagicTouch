@@ -1,0 +1,253 @@
+{
+  "id": "c08-maths-number-play",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Number play",
+  "icon": "🎲",
+  "topic": "Divisibility rules, why they work, odd and even",
+  "concept": "maths.number.divisibility",
+  "sfx": "",
+  "doneText": "Chapter complete! You can test divisibility in your head.",
+  "steps": [
+    {
+      "label": "Digit sums",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the three digits. Compare the digit sum with the remainders.",
+        "intro": "100 is 99 plus 1 and 10 is 9 plus 1. So a number leaves the same remainder on division by 9 as its digit sum does. That is why the rules for 3 and 9 work.",
+        "sliders": [
+          {
+            "id": "h",
+            "label": "Hundreds digit",
+            "min": 1,
+            "max": 9,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "id": "t",
+            "label": "Tens digit",
+            "min": 0,
+            "max": 9,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "u",
+            "label": "Ones digit",
+            "min": 0,
+            "max": 9,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "N": "100 * h + 10 * t + u",
+          "ds": "h + t + u",
+          "r9": "(100 * h + 10 * t + u) - 9 * floor((100 * h + 10 * t + u) / 9)",
+          "r3": "(100 * h + 10 * t + u) - 3 * floor((100 * h + 10 * t + u) / 3)"
+        },
+        "picture": "<svg viewBox=\"0 0 720 290\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"npd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"npb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><g transform=\"translate(120 110)\" filter=\"url(#npd)\"><rect x=\"-46\" y=\"-56\" width=\"92\" height=\"112\" rx=\"16\" fill=\"#631654\"/><text y=\"22\" font-size=\"64\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">{h}</text></g><g transform=\"translate(230 110)\" filter=\"url(#npd)\"><rect x=\"-46\" y=\"-56\" width=\"92\" height=\"112\" rx=\"16\" fill=\"#CC3054\"/><text y=\"22\" font-size=\"64\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">{t}</text></g><g transform=\"translate(340 110)\" filter=\"url(#npd)\"><rect x=\"-46\" y=\"-56\" width=\"92\" height=\"112\" rx=\"16\" fill=\"#E96E24\"/><text y=\"22\" font-size=\"64\" font-weight=\"800\" fill=\"#FFFFFF\" text-anchor=\"middle\">{u}</text></g><g transform=\"translate(560 110)\"><rect x=\"-140\" y=\"-70\" width=\"280\" height=\"150\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#npd)\"/><text y=\"-26\" font-size=\"20\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">Digit sum = {ds}</text><text y=\"14\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\" text-anchor=\"middle\">{N} ÷ 3 leaves {r3}</text><text y=\"50\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\" text-anchor=\"middle\">{N} ÷ 9 leaves {r9}</text></g><text x=\"230\" y=\"250\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - abs((r9) - 0) * 1000))}\">Divisible by 9 (and so by 3)</text><text x=\"230\" y=\"250\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - abs((r3) - 0) * 1000)) * (1 - min(1, max(0, 1 - abs((r9) - 0) * 1000)))}\">Divisible by 3, not by 9</text></svg>",
+        "solution": {
+          "title": "Why the rule works",
+          "lines": [
+            "{N} = {h} × 99 + {t} × 9 + ({h} + {t} + {u})",
+            "Digit sum {ds} ÷ 9 leaves {r9}, the same as {N} ÷ 9"
+          ]
+        },
+        "goals": [
+          {
+            "text": "Hundreds 1, tens 2: choose the ones digit so the number divides by 3.",
+            "inputs": [
+              {
+                "id": "h",
+                "equals": 1,
+                "tol": 0.001
+              },
+              {
+                "id": "t",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "r3",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "The digit sum is a multiple of 3, so the number is too."
+          },
+          {
+            "text": "Hundreds 7, ones 2: choose the tens digit so the number divides by 9.",
+            "inputs": [
+              {
+                "id": "h",
+                "equals": 7,
+                "tol": 0.001
+              },
+              {
+                "id": "u",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "r9",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "7 plus 2 is 9, so the tens digit must be 0 or 9."
+          }
+        ],
+        "doneText": "You know why the divisibility rules work!"
+      }
+    },
+    {
+      "label": "Divisibility rules",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each divisor onto its test.",
+        "intro": "A quick test tells you if one number divides another, without dividing.",
+        "pairs": [
+          [
+            {
+              "text": "By 2"
+            },
+            {
+              "text": "The last digit is even"
+            },
+            "Like 346."
+          ],
+          [
+            {
+              "text": "By 4"
+            },
+            {
+              "text": "The last two digits divide by 4"
+            },
+            "Like 1,316, because 16 divides by 4."
+          ],
+          [
+            {
+              "text": "By 5"
+            },
+            {
+              "text": "It ends in 0 or 5"
+            },
+            "Like 235."
+          ],
+          [
+            {
+              "text": "By 8"
+            },
+            {
+              "text": "The last three digits divide by 8"
+            },
+            "Like 5,120, because 120 divides by 8."
+          ],
+          [
+            {
+              "text": "By 11"
+            },
+            {
+              "text": "Alternate digit sums differ by a multiple of 11"
+            },
+            "In 2,728: 2 plus 2 and 7 plus 8 differ by 11."
+          ]
+        ],
+        "doneText": "Rules matched!"
+      }
+    },
+    {
+      "label": "Divisible by 3?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Add the digits. Is the number divisible by 3?",
+        "intro": "A number is divisible by 3 when the sum of its digits is divisible by 3.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "✅ Yes"
+          },
+          {
+            "id": "n",
+            "label": "❌ No"
+          }
+        ],
+        "items": [
+          {
+            "text": "123",
+            "bin": "y",
+            "say": "1 plus 2 plus 3 is 6."
+          },
+          {
+            "text": "471",
+            "bin": "y",
+            "say": "4 plus 7 plus 1 is 12."
+          },
+          {
+            "text": "1,002",
+            "bin": "y",
+            "say": "The digits add up to 3."
+          },
+          {
+            "text": "245",
+            "bin": "n",
+            "say": "The digits add up to 11."
+          },
+          {
+            "text": "1,234",
+            "bin": "n",
+            "say": "The digits add up to 10."
+          },
+          {
+            "text": "790",
+            "bin": "n",
+            "say": "The digits add up to 16."
+          }
+        ],
+        "doneText": "Digit sums at work!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which number is divisible by 9?",
+            "options": ["4,518", "4,519", "3,412", "1,001"],
+            "answer": 0,
+            "explain": "4 plus 5 plus 1 plus 8 is 18, a multiple of 9."
+          },
+          {
+            "q": "The sum of two odd numbers is always…",
+            "options": ["Even", "Odd", "A multiple of 3", "Zero"],
+            "answer": 0,
+            "explain": "The two leftover ones join to make a pair."
+          },
+          {
+            "type": "truefalse",
+            "q": "A number divisible by 6 is divisible by both 2 and 3.",
+            "answer": true,
+            "explain": "6 is 2 times 3."
+          }
+        ]
+      }
+    }
+  ]
+}

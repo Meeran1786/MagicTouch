@@ -1,0 +1,143 @@
+{
+  "id": "c07-science-life-animals",
+  "level": "class-7",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Life processes in animals",
+  "icon": "🫁",
+  "topic": "Digestion in humans, feeding in other animals, breathing and respiration",
+  "concept": "science.biology.animal-life-processes",
+  "sfx": "",
+  "doneText": "Chapter complete! You know how animals eat and breathe.",
+  "steps": [
+    {
+      "label": "Journey of food",
+      "ref": "c10-science-digestion-journey"
+    },
+    {
+      "label": "Where does food go?",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the parts of the digestive tract in the order food passes through them.",
+        "intro": "Food is broken down step by step until the body can absorb it.",
+        "items": [
+          {
+            "icon": "👄",
+            "text": "Mouth",
+            "say": "Teeth chew and saliva starts digesting starch."
+          },
+          {
+            "icon": "⬇️",
+            "text": "Food pipe",
+            "say": "Muscles push the food down."
+          },
+          {
+            "icon": "🥣",
+            "text": "Stomach",
+            "say": "Acid and juices churn the food."
+          },
+          {
+            "icon": "🌀",
+            "text": "Small intestine",
+            "say": "Digestion ends and food is absorbed into the blood."
+          },
+          {
+            "icon": "🚽",
+            "text": "Large intestine",
+            "say": "Water is taken back and waste leaves the body."
+          }
+        ],
+        "hintWrong": "Not quite. Start where you take the first bite.",
+        "doneText": "Food's journey in order!"
+      }
+    },
+    {
+      "label": "How do they breathe?",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each animal onto its breathing organ.",
+        "intro": "Breathing takes in oxygen. Respiration uses it inside cells to release energy from food.",
+        "pairs": [
+          [
+            {
+              "text": "Fish"
+            },
+            {
+              "text": "Gills"
+            },
+            "Gills take oxygen from water."
+          ],
+          [
+            {
+              "text": "Earthworm"
+            },
+            {
+              "text": "Moist skin"
+            },
+            "Gases pass through its wet skin."
+          ],
+          [
+            {
+              "text": "Grasshopper"
+            },
+            {
+              "text": "Spiracles and air tubes"
+            },
+            "Tiny holes on its sides lead to air tubes."
+          ],
+          [
+            {
+              "text": "Frog"
+            },
+            {
+              "text": "Lungs and moist skin"
+            },
+            "It uses its skin in water and lungs on land."
+          ],
+          [
+            {
+              "text": "Cow"
+            },
+            {
+              "text": "Lungs"
+            },
+            "Like us, it breathes with lungs."
+          ]
+        ],
+        "doneText": "Breathing organs matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Why does a cow chew the cud?",
+            "options": ["To break down tough grass", "To drink water", "To breathe", "To sleep"],
+            "answer": 0,
+            "explain": "Grass is swallowed, brought back up and chewed again."
+          },
+          {
+            "q": "How does an amoeba take in food?",
+            "options": ["It surrounds it with false feet", "With teeth", "Through gills", "With a tongue"],
+            "answer": 0,
+            "explain": "It wraps the food and digests it in a food vacuole."
+          },
+          {
+            "type": "truefalse",
+            "q": "Breathing and respiration mean exactly the same thing.",
+            "answer": false,
+            "explain": "Breathing moves air; respiration releases energy in cells."
+          }
+        ]
+      }
+    }
+  ]
+}

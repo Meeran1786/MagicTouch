@@ -1,0 +1,204 @@
+{
+  "id": "c07-science-light-shadows",
+  "level": "class-7",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Light: shadows and reflections",
+  "icon": "🔦",
+  "topic": "Light in straight lines, shadows, transparent and opaque materials, plane mirrors and the pinhole camera",
+  "concept": "science.physics.shadows-reflection",
+  "sfx": "",
+  "doneText": "Chapter complete! You can play with light and shadow.",
+  "steps": [
+    {
+      "label": "Make a shadow grow",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move the object between the torch and the screen. Watch the shadow.",
+        "intro": "Light travels in straight lines, so an opaque object blocks it and casts a shadow. The closer the object is to the torch, the bigger its shadow.",
+        "sliders": [
+          {
+            "id": "d",
+            "label": "Distance from the torch",
+            "min": 80,
+            "max": 400,
+            "step": 20,
+            "value": 200,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "Sh": "round(4 * 480 / d * 10) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 780 410\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"lsd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"lsb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"540\" y=\"30\" width=\"24\" height=\"340\" rx=\"6\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\" filter=\"url(#lsd)\"/><polygon points=\"{60 + d},180 540,{200 - (20 * 480 / d)} 540,{200 + (20 * 480 / d)} {60 + d},220\" fill=\"#3D0E37\" opacity=\".18\"/><line x1=\"60\" y1=\"200\" x2=\"540\" y2=\"{200 - (20 * 480 / d)}\" stroke=\"#F3A328\" stroke-width=\"3\"/><line x1=\"60\" y1=\"200\" x2=\"540\" y2=\"{200 + (20 * 480 / d)}\" stroke=\"#F3A328\" stroke-width=\"3\"/><rect x=\"540\" y=\"{200 - (20 * 480 / d)}\" width=\"24\" height=\"{2 * (20 * 480 / d)}\" rx=\"4\" fill=\"#3D0E37\"/><circle cx=\"60\" cy=\"200\" r=\"40\" fill=\"#FBD064\" opacity=\".45\"/><circle cx=\"60\" cy=\"200\" r=\"16\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"3\"/><rect x=\"{52 + d}\" y=\"180\" width=\"16\" height=\"40\" rx=\"4\" fill=\"#CC3054\" filter=\"url(#lsd)\"/><g font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\"><text x=\"60\" y=\"268\" fill=\"#E96E24\">Torch</text><text x=\"{60 + d}\" y=\"250\" fill=\"#CC3054\">Object</text><text x=\"552\" y=\"395\" fill=\"#631654\">Screen</text></g><g transform=\"translate(680 200)\"><rect x=\"-80\" y=\"-80\" width=\"160\" height=\"160\" rx=\"16\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#lsd)\"/><text y=\"-36\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Shadow</text><text y=\"10\" font-size=\"34\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{Sh} cm</text><text y=\"48\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">object 4 cm</text></g></svg>",
+        "solution": {
+          "title": "Similar triangles",
+          "lines": ["Shadow = 4 cm × 480 ÷ {d}", "= {Sh} cm"]
+        },
+        "goals": [
+          {
+            "text": "Make the shadow 16 cm tall, 4 times the object.",
+            "outputs": [
+              {
+                "id": "Sh",
+                "equals": 16,
+                "tol": 0.001
+              }
+            ],
+            "say": "Close to the torch, the object blocks a wide cone of light."
+          },
+          {
+            "text": "Now make the shadow only 8 cm tall.",
+            "outputs": [
+              {
+                "id": "Sh",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "say": "Twice as far from the torch, half as big."
+          }
+        ],
+        "doneText": "You can control a shadow!"
+      }
+    },
+    {
+      "label": "Transparent, translucent or opaque?",
+      "activity": {
+        "template": "sort",
+        "instruction": "How much light passes through?",
+        "intro": "Transparent things let all light through, translucent things let some through, and opaque things block it and make shadows.",
+        "bins": [
+          {
+            "id": "t",
+            "label": "🪟 Transparent"
+          },
+          {
+            "id": "l",
+            "label": "🌫️ Translucent"
+          },
+          {
+            "id": "o",
+            "label": "🧱 Opaque"
+          }
+        ],
+        "items": [
+          {
+            "text": "Clear window glass",
+            "bin": "t",
+            "say": "You can see clearly through it."
+          },
+          {
+            "text": "Clean water",
+            "bin": "t",
+            "say": "Light passes straight through."
+          },
+          {
+            "text": "Butter paper",
+            "bin": "l",
+            "say": "Things look blurry through it."
+          },
+          {
+            "text": "Frosted glass",
+            "bin": "l",
+            "say": "Some light gets through."
+          },
+          {
+            "text": "Wooden door",
+            "bin": "o",
+            "say": "No light gets through."
+          },
+          {
+            "text": "Your hand",
+            "bin": "o",
+            "say": "It casts a shadow."
+          }
+        ],
+        "doneText": "Materials sorted!"
+      }
+    },
+    {
+      "label": "True of a plane mirror?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Is each statement about the image in a plane mirror true or false?",
+        "intro": "Stand in front of a mirror and raise your right hand. Notice what your image does.",
+        "bins": [
+          {
+            "id": "t",
+            "label": "✅ True"
+          },
+          {
+            "id": "f",
+            "label": "❌ False"
+          }
+        ],
+        "items": [
+          {
+            "text": "The image is upright",
+            "bin": "t",
+            "say": "Your head stays at the top."
+          },
+          {
+            "text": "The image is the same size",
+            "bin": "t",
+            "say": "A plane mirror does not enlarge."
+          },
+          {
+            "text": "The image is as far behind as you are in front",
+            "bin": "t",
+            "say": "Step back one metre and the image moves back one metre."
+          },
+          {
+            "text": "Left and right are swapped",
+            "bin": "t",
+            "say": "That is why AMBULANCE is written in reverse."
+          },
+          {
+            "text": "The image can be caught on a screen",
+            "bin": "f",
+            "say": "It is a virtual image: no light really meets behind the mirror."
+          },
+          {
+            "text": "The image is upside down",
+            "bin": "f",
+            "say": "Only left and right swap, not top and bottom."
+          }
+        ],
+        "doneText": "You know your mirror image!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What image does a pinhole camera make?",
+            "options": ["Upside down", "Upright and bigger", "No image at all", "Coloured only blue"],
+            "answer": 0,
+            "explain": "Rays cross at the pinhole, so the image flips."
+          },
+          {
+            "q": "Your shadow is shortest at",
+            "options": ["noon", "sunrise", "sunset", "early morning"],
+            "answer": 0,
+            "explain": "The Sun is highest in the sky at noon."
+          },
+          {
+            "type": "truefalse",
+            "q": "The Moon is a luminous object.",
+            "answer": false,
+            "explain": "The Moon only reflects sunlight."
+          }
+        ]
+      }
+    }
+  ]
+}

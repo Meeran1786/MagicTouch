@@ -1,0 +1,210 @@
+{
+  "id": "c08-maths-powers",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Power play",
+  "icon": "🚀",
+  "topic": "Exponents, laws of exponents, zero and negative powers, standard form",
+  "concept": "maths.number.exponents",
+  "sfx": "",
+  "doneText": "Chapter complete! You can play with powers.",
+  "steps": [
+    {
+      "label": "Fold a sheet of paper",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Fold the paper again and again. Watch the layers double.",
+        "intro": "Each fold doubles the layers. Ten folds give 2 multiplied by itself 10 times. Exponents are a short way to write such repeated multiplication, and standard form writes huge numbers neatly.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Number of folds",
+            "min": 0,
+            "max": 30,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "L": "2 ^ n",
+          "e": "floor(log(2 ^ n) + 0.000001)",
+          "m": "2 ^ n / 10 ^ floor(log(2 ^ n) + 0.000001)",
+          "mm": "0.1 * 2 ^ n"
+        },
+        "picture": "<svg viewBox=\"0 0 760 330\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"pwd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"pwb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><g filter=\"url(#pwd)\"><rect x=\"80\" y=\"280\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 0 + 1))}\"/><rect x=\"84\" y=\"262\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#FBD064\" opacity=\"{min(1, max(0, n - 1 + 1))}\"/><rect x=\"80\" y=\"244\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 2 + 1))}\"/><rect x=\"84\" y=\"226\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#FBD064\" opacity=\"{min(1, max(0, n - 3 + 1))}\"/><rect x=\"80\" y=\"208\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 4 + 1))}\"/><rect x=\"84\" y=\"190\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#FBD064\" opacity=\"{min(1, max(0, n - 5 + 1))}\"/><rect x=\"80\" y=\"172\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 6 + 1))}\"/><rect x=\"84\" y=\"154\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#FBD064\" opacity=\"{min(1, max(0, n - 7 + 1))}\"/><rect x=\"80\" y=\"136\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 8 + 1))}\"/><rect x=\"84\" y=\"118\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#FBD064\" opacity=\"{min(1, max(0, n - 9 + 1))}\"/><rect x=\"80\" y=\"100\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#F3A328\" opacity=\"{min(1, max(0, n - 10 + 1))}\"/><rect x=\"84\" y=\"82\" width=\"200\" height=\"14\" rx=\"3\" fill=\"#FBD064\" opacity=\"{min(1, max(0, n - 11 + 1))}\"/></g><g transform=\"translate(520 150)\"><rect x=\"-190\" y=\"-110\" width=\"380\" height=\"230\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#pwd)\"/><text y=\"-62\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{n} folds</text><text y=\"-16\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Layers = 2<tspan baseline-shift=\"super\" font-size=\"16\">{n}</tspan> = {L}</text><text y=\"30\" font-size=\"20\" font-weight=\"700\" fill=\"#E96E24\" text-anchor=\"middle\">≈ {m:2} × 10<tspan baseline-shift=\"super\" font-size=\"14\">{e}</tspan> layers</text><text y=\"80\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">Thickness ≈ {mm:1} mm</text></g></svg>",
+        "solution": {
+          "title": "Powers of 2",
+          "lines": ["Layers = 2 × 2 × … ({n} times) = {L}", "Thickness = 0.1 mm × {L} = {mm:1} mm"],
+          "note": "A real sheet is hard to fold more than about 7 times."
+        },
+        "goals": [
+          {
+            "text": "Make exactly 1024 layers.",
+            "outputs": [
+              {
+                "id": "L",
+                "equals": 1024,
+                "tol": 0.001
+              }
+            ],
+            "say": "2 to the power 10 is 1024, about a thousand."
+          },
+          {
+            "text": "Fold until the stack would be over 100 metres tall. Find the fewest folds.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 20,
+                "tol": 0.001
+              }
+            ],
+            "say": "20 folds give over a million layers: about 105 metres!"
+          }
+        ],
+        "doneText": "You saw how fast powers grow!"
+      }
+    },
+    {
+      "label": "Which law of exponents?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each example onto the law it uses.",
+        "intro": "With the same base: multiply means add the powers, divide means subtract them, and a power of a power means multiply them.",
+        "bins": [
+          {
+            "id": "a",
+            "label": "➕ Add the powers"
+          },
+          {
+            "id": "s",
+            "label": "➖ Subtract the powers"
+          },
+          {
+            "id": "m",
+            "label": "✖️ Multiply the powers"
+          }
+        ],
+        "items": [
+          {
+            "text": "2³ × 2⁴ = 2⁷",
+            "bin": "a",
+            "say": "3 plus 4 is 7."
+          },
+          {
+            "text": "10² × 10⁵ = 10⁷",
+            "bin": "a",
+            "say": "2 plus 5 is 7."
+          },
+          {
+            "text": "5⁶ ÷ 5² = 5⁴",
+            "bin": "s",
+            "say": "6 minus 2 is 4."
+          },
+          {
+            "text": "3⁴ ÷ 3⁴ = 3⁰ = 1",
+            "bin": "s",
+            "say": "4 minus 4 is 0, and any number to the power 0 is 1."
+          },
+          {
+            "text": "(2³)² = 2⁶",
+            "bin": "m",
+            "say": "3 times 2 is 6."
+          },
+          {
+            "text": "(10²)³ = 10⁶",
+            "bin": "m",
+            "say": "2 times 3 is 6: a million."
+          }
+        ],
+        "doneText": "Laws of exponents sorted!"
+      }
+    },
+    {
+      "label": "Standard form",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each quantity onto its standard form.",
+        "intro": "Standard form is a number from 1 to just under 10, times a power of 10.",
+        "pairs": [
+          [
+            {
+              "text": "Distance to the Sun: 150,000,000 km"
+            },
+            {
+              "text": "1.5 × 10⁸ km"
+            },
+            "Move the point 8 places."
+          ],
+          [
+            {
+              "text": "India's people: about 1,400,000,000"
+            },
+            {
+              "text": "1.4 × 10⁹"
+            },
+            "One point four billion."
+          ],
+          [
+            {
+              "text": "Speed of light: 300,000 km per second"
+            },
+            {
+              "text": "3 × 10⁵ km/s"
+            },
+            "Five zeros after the 3."
+          ],
+          [
+            {
+              "text": "Thickness of a hair: 0.0001 m"
+            },
+            {
+              "text": "1 × 10⁻⁴ m"
+            },
+            "Small numbers use a negative power of 10."
+          ]
+        ],
+        "doneText": "Big and small numbers tamed!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is 5⁰?",
+            "options": ["1", "0", "5", "50"],
+            "answer": 0,
+            "explain": "Any non-zero number to the power 0 is 1."
+          },
+          {
+            "q": "What is 2⁻³?",
+            "options": ["1/8", "−8", "−6", "8"],
+            "answer": 0,
+            "explain": "A negative power means one divided by the positive power: 1 over 8."
+          },
+          {
+            "type": "truefalse",
+            "q": "3⁴ is the same as 4³.",
+            "answer": false,
+            "explain": "3⁴ is 81 but 4³ is 64."
+          },
+          {
+            "q": "Write 45,000 in standard form.",
+            "options": ["4.5 × 10⁴", "45 × 10³", "4.5 × 10³", "0.45 × 10⁵"],
+            "answer": 0,
+            "explain": "The first part must be from 1 to under 10, so 4.5 times 10 to the power 4."
+          }
+        ]
+      }
+    }
+  ]
+}

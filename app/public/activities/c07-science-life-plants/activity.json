@@ -1,0 +1,212 @@
+{
+  "id": "c07-science-life-plants",
+  "level": "class-7",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Life processes in plants",
+  "icon": "🌿",
+  "topic": "Photosynthesis, transport in plants, transpiration, respiration and other modes of nutrition",
+  "concept": "science.biology.plant-life-processes",
+  "sfx": "",
+  "doneText": "Chapter complete! You know how plants live.",
+  "steps": [
+    {
+      "label": "Make the water plant bubble",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the light and the carbon dioxide. Count the oxygen bubbles.",
+        "intro": "Green leaves use light, water and carbon dioxide to make food, and give out oxygen. Whatever is in shortest supply limits the rate.",
+        "sliders": [
+          {
+            "id": "Lt",
+            "label": "Light",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "C",
+            "label": "Carbon dioxide",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 6,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "rate": "min(Lt, C)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"psd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"psb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><circle cx=\"90\" cy=\"110\" r=\"{20 + 6 * Lt}\" fill=\"#FBD064\" opacity=\"{Lt / 12}\"/><path d=\"M60 70 L120 70 L110 120 L70 120 Z\" fill=\"#631654\"/><circle cx=\"90\" cy=\"130\" r=\"16\" fill=\"rgb(255, {200 + 5 * Lt}, {80 + 10 * Lt})\"/><path d=\"M240 80 L240 330 Q240 350 260 350 L440 350 Q460 350 460 330 L460 80\" fill=\"#BFE3F5\" fill-opacity=\".6\" stroke=\"#3D0E37\" stroke-width=\"4\" filter=\"url(#psd)\"/><path d=\"M350 340 C340 290 360 260 350 200 M350 300 q-30 -10 -40 -34 M350 280 q30 -8 42 -30 M350 250 q-26 -8 -34 -30 M350 225 q24 -6 30 -26\" fill=\"none\" stroke=\"#2FA86A\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"328\" cy=\"230\" r=\"6\" fill=\"#DFF1FF\" stroke=\"#4BA3E3\" stroke-width=\"2\" opacity=\"{min(1, max(0, rate - 0))}\"/><circle cx=\"350\" cy=\"212\" r=\"7\" fill=\"#DFF1FF\" stroke=\"#4BA3E3\" stroke-width=\"2\" opacity=\"{min(1, max(0, rate - 1))}\"/><circle cx=\"372\" cy=\"194\" r=\"8\" fill=\"#DFF1FF\" stroke=\"#4BA3E3\" stroke-width=\"2\" opacity=\"{min(1, max(0, rate - 2))}\"/><circle cx=\"328\" cy=\"176\" r=\"6\" fill=\"#DFF1FF\" stroke=\"#4BA3E3\" stroke-width=\"2\" opacity=\"{min(1, max(0, rate - 3))}\"/><circle cx=\"350\" cy=\"158\" r=\"7\" fill=\"#DFF1FF\" stroke=\"#4BA3E3\" stroke-width=\"2\" opacity=\"{min(1, max(0, rate - 4))}\"/><circle cx=\"372\" cy=\"140\" r=\"8\" fill=\"#DFF1FF\" stroke=\"#4BA3E3\" stroke-width=\"2\" opacity=\"{min(1, max(0, rate - 5))}\"/><circle cx=\"328\" cy=\"122\" r=\"6\" fill=\"#DFF1FF\" stroke=\"#4BA3E3\" stroke-width=\"2\" opacity=\"{min(1, max(0, rate - 6))}\"/><circle cx=\"350\" cy=\"104\" r=\"7\" fill=\"#DFF1FF\" stroke=\"#4BA3E3\" stroke-width=\"2\" opacity=\"{min(1, max(0, rate - 7))}\"/><circle cx=\"372\" cy=\"86\" r=\"8\" fill=\"#DFF1FF\" stroke=\"#4BA3E3\" stroke-width=\"2\" opacity=\"{min(1, max(0, rate - 8))}\"/><circle cx=\"328\" cy=\"68\" r=\"6\" fill=\"#DFF1FF\" stroke=\"#4BA3E3\" stroke-width=\"2\" opacity=\"{min(1, max(0, rate - 9))}\"/><g transform=\"translate(600 110)\"><rect x=\"-110\" y=\"-60\" width=\"220\" height=\"120\" rx=\"16\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#psd)\"/><text y=\"-18\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Oxygen bubbles</text><text y=\"30\" font-size=\"36\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{rate} / min</text></g><g transform=\"translate(600 270)\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\"><text y=\"0\" fill=\"#E96E24\">Light {Lt}</text><text y=\"30\" fill=\"#631654\">Carbon dioxide {C}</text></g></svg>",
+        "solution": {
+          "title": "The limiting factor",
+          "lines": ["Rate = the smaller of light {Lt} and carbon dioxide {C}", "= {rate} bubbles a minute"]
+        },
+        "goals": [
+          {
+            "text": "Get 8 bubbles a minute.",
+            "outputs": [
+              {
+                "id": "rate",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "say": "Both light and carbon dioxide had to go up."
+          },
+          {
+            "text": "Turn the light full on, but keep only 4 bubbles a minute.",
+            "inputs": [
+              {
+                "id": "Lt",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "rate",
+                "equals": 4,
+                "tol": 0.001
+              }
+            ],
+            "say": "Now carbon dioxide is the limit."
+          }
+        ],
+        "doneText": "You found the limiting factor!"
+      }
+    },
+    {
+      "label": "Xylem or phloem?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Which pipe carries it?",
+        "intro": "Xylem carries water and minerals up from the roots. Phloem carries food from the leaves to every part.",
+        "bins": [
+          {
+            "id": "x",
+            "label": "💧 Xylem"
+          },
+          {
+            "id": "f",
+            "label": "🍞 Phloem"
+          }
+        ],
+        "items": [
+          {
+            "text": "Water from the roots to the leaves",
+            "bin": "x",
+            "say": "Water goes up in xylem."
+          },
+          {
+            "text": "Minerals from the soil",
+            "bin": "x",
+            "say": "They travel with the water."
+          },
+          {
+            "text": "Sugar from the leaves to the roots",
+            "bin": "f",
+            "say": "Food goes in phloem."
+          },
+          {
+            "text": "Food stored in a potato",
+            "bin": "f",
+            "say": "It came down from the leaves."
+          },
+          {
+            "text": "Food for a growing fruit",
+            "bin": "f",
+            "say": "Phloem feeds every part."
+          }
+        ],
+        "doneText": "Pipes sorted!"
+      }
+    },
+    {
+      "label": "Other ways plants feed",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each plant onto the way it gets food.",
+        "intro": "Not every plant makes all its own food.",
+        "pairs": [
+          [
+            {
+              "text": "Cuscuta (amarbel)"
+            },
+            {
+              "text": "Takes food from a host plant"
+            },
+            "It is a parasite with no green leaves."
+          ],
+          [
+            {
+              "text": "Pitcher plant"
+            },
+            {
+              "text": "Traps and digests insects"
+            },
+            "Insects give it extra nitrogen."
+          ],
+          [
+            {
+              "text": "Mushroom"
+            },
+            {
+              "text": "Feeds on dead and decaying matter"
+            },
+            "It is a saprotroph."
+          ],
+          [
+            {
+              "text": "Lichen"
+            },
+            {
+              "text": "An alga and a fungus share food"
+            },
+            "They live together and help each other."
+          ]
+        ],
+        "doneText": "Feeding ways matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which test shows that a leaf has made starch?",
+            "options": [
+              "It turns blue-black with iodine",
+              "It turns red with litmus",
+              "It floats in water",
+              "It smells sweet"
+            ],
+            "answer": 0,
+            "explain": "Iodine turns starch blue-black."
+          },
+          {
+            "q": "Water lost through leaves is called",
+            "options": ["Transpiration", "Respiration", "Digestion", "Germination"],
+            "answer": 0,
+            "explain": "It also pulls water up the xylem."
+          },
+          {
+            "type": "truefalse",
+            "q": "Plants respire day and night.",
+            "answer": true,
+            "explain": "Photosynthesis needs light, but respiration never stops."
+          }
+        ]
+      }
+    }
+  ]
+}
