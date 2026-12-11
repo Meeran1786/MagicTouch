@@ -32,7 +32,9 @@ const rank = (s) => (ORDER.includes(s) ? ORDER.indexOf(s) : ORDER.length);
 
 /** The packs of one board and class, in rail order. */
 export function packsFor(index, board, level) {
-  const packs = ((index && index.packs) || []).filter((p) => p.board === board && p.level === level);
+  const packs = ((index && index.packs) || []).filter(
+    (p) => p.board === board && p.level === level && p.chapters.some((c) => c.topics.length),
+  );
   return packs.sort((a, b) => rank(a.subject) - rank(b.subject));
 }
 
@@ -90,7 +92,8 @@ export function railFor({ index, board, level, items, labelOf = (s) => s }) {
       key: pack.subject,
       label: pack.subjectName,
       pack,
-      chapters: pack.chapters.map((c, i) => chapterTile(pack, i + 1)),
+      // a chapter whose plans are still being written is left off the wall until it has one
+      chapters: pack.chapters.map((c, i) => chapterTile(pack, i + 1)).filter((c) => c.periods.length),
       items: own,
     };
   });
