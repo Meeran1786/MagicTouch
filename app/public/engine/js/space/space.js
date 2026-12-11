@@ -409,11 +409,16 @@ export function createStage(host, opts = {}) {
   let raf = 0,
     last = performance.now(),
     tick = null,
-    alive = true;
+    alive = true,
+    paused = false; // true while a VR session (shared/vr.js) draws the scene itself
   function frame(now) {
     if (!alive) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    if (paused) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
     if (view.want) {
       const k = 1 - Math.pow(0.02, dt);
       view.target.lerp(view.want.target, k);
@@ -470,6 +475,15 @@ export function createStage(host, opts = {}) {
     onTap: null,
     set tick(f) {
       tick = f;
+    },
+    get tick() {
+      return tick;
+    },
+    set paused(v) {
+      paused = !!v;
+    },
+    get paused() {
+      return paused;
     },
     pick(nx, ny, objs) {
       const rc = new THREE.Raycaster();
