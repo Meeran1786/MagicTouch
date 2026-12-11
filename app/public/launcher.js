@@ -8,6 +8,7 @@ import { cardArt } from "/shared/studio/card-art.js";
 import { teams } from "./teams.js";
 import { MagicAudio } from "/shared/audio-engine.js";
 import { parseLessonRef } from "/shared/curriculum-schema.js";
+import { railFor, boardsFor, pickBoard, boardName, lessonInfo, packsFor, BOARD_KEY } from "/shared/wall-chapters.js";
 import { showBranding } from "/shared/branding.js";
 // the school's own logo and name on the sign-in page
 showBranding({
@@ -81,7 +82,21 @@ function showView(id) {
 // ── catalogue + licence ─────────────────────────────────────────────
 let CAT = null,
   LICENCE = null,
-  TEAMS = null;
+  TEAMS = null,
+  CUR = null; // the curriculum index (/curriculum/index.json): every board's chapters
+async function loadCurriculum() {
+  try {
+    const r = await fetch("/curriculum/index.json", { cache: "no-cache" });
+    return r.ok ? await r.json() : { packs: [] };
+  } catch (e) {
+    return { packs: [] }; // the class pages still show their activities
+  }
+}
+// the syllabus this wall follows: its own pick, else the licence's board, else CBSE
+const wallBoard = () => pickBoard({ saved: localStorage.getItem(BOARD_KEY), licence: LICENCE && LICENCE.board });
+const chaptersFor = (key) => packsFor(CUR, wallBoard(), key).reduce((n, p) => n + p.chapters.length, 0);
+const railOf = (key) =>
+  railFor({ index: CUR, board: wallBoard(), level: key, items: itemsFor(key), labelOf: (s) => CAT.subjectLabel(s) });
 const licensed = (key) =>
   LICENCE && (LICENCE.levels === "all" || (Array.isArray(LICENCE.levels) && LICENCE.levels.includes(key)));
 const levelsShown = () => CAT.levels.filter((l) => licensed(l.key));
@@ -94,27 +109,22 @@ function lessonItem(id) {
   const ref = parseLessonRef(id.slice(7));
   const level = ref && (/^(class-\d+|inter-\d)-/.exec(ref.pack) || [])[1];
   if (!level) return null;
+  const info = lessonInfo(CUR, ref);
   return {
     id,
     lesson: true,
     level,
-    title: `Lesson: ${levelLabel(level)}, chapter ${ref.chapter}, period ${ref.topic}`,
+    subject: info ? info.subject : ref.pack.slice(level.length + 1),
+    title: info
+      ? `${info.n}. ${info.title}` + (info.periods > 1 ? `, period ${info.period}` : "")
+      : `Lesson: ${levelLabel(level)}, chapter ${ref.chapter}, period ${ref.topic}`,
     path: "/teacher/wall.html?l=" + encodeURIComponent(id.slice(7)),
   };
 }
 const itemOf = (id) => CAT.byId[id] || lessonItem(id);
 const itemLabel = (id) => (id === "menu" || !itemOf(id) ? "Menu" : itemOf(id).title);
-function subjectsOf(key) {
-  const order = [],
-    seen = new Set();
-  itemsFor(key).forEach((i) => {
-    if (!seen.has(i.subject)) {
-      seen.add(i.subject);
-      order.push(i.subject);
-    }
-  });
-  return order;
-}
+// what a class page or the remote shows: activities plus the wall board's chapters
+const countFor = (key) => itemsFor(key).length + chaptersFor(key);
 
 // ══════════════════════════ SIGN IN ═════════════════════════════════
 let isSignup = false;
@@ -334,8 +344,13 @@ function startWall() {
       early = shown.filter((l) => l.group === "early"),
       classes = shown.filter((l) => l.group === "classes"),
       inter = shown.filter((l) => l.group === "inter");
-    const count = (k) => itemsFor(k).length;
-    const n = (k) => (count(k) === 1 ? "1 activity" : count(k) + " activities");
+    const count = (k) => countFor(k);
+    const n = (k) => {
+      const c = chaptersFor(k),
+        a = itemsFor(k).length;
+      if (c) return `${c} chapters` + (a ? ` · ${a} activities` : "");
+      return a === 1 ? "1 activity" : a + " activities";
+    };
     const levelBtn = (l, inner, extra = "") =>
       `<button type="button" class="tap ${extra}" data-level="${l.key}" ${count(l.key) ? "" : 'aria-disabled="true"'}>${inner}</button>`;
     body.innerHTML = `<div class="home">
@@ -363,31 +378,83 @@ function startWall() {
   }
 
   function renderLevel(key, subject) {
-    const subs = subjectsOf(key);
-    subject = subs.includes(subject) ? subject : subs[0];
+    const rail = railOf(key);
+    const cur = rail.find((r) => r.key === subject) || rail[0];
     crumb([{ label: "Home", go: { screen: "home" } }, { label: levelLabel(key) }]);
-    if (!subs.length) {
-      body.innerHTML = `<p class="empty-note">Activities for ${esc(levelLabel(key))} are being made. They will appear here after the next content update.</p>`;
+    const boards = boardsFor(CUR, key),
+      board = wallBoard();
+    // the syllabus switch: the board this wall follows, and the others that have this class
+    const boardBar = boards.length
+      ? `<div class="sylb"><span>Syllabus</span><button type="button" class="tap on" data-boards>${esc(boardName(board))}</button>${
+          boardsOpen
+            ? boards
+                .filter((b) => b !== board)
+                .map((b) => `<button type="button" class="tap" data-board="${esc(b)}">${esc(boardName(b))}</button>`)
+                .join("")
+            : ""
+        }</div>`
+      : "";
+    if (!cur) {
+      body.innerHTML = `${boardBar}<p class="empty-note">Chapters and activities for ${esc(levelLabel(key))} are being made. They will appear here after the next content update.</p>`;
+      route = { screen: "level", level: key };
       return;
     }
-    const items = itemsFor(key).filter((i) => i.subject === subject);
-    body.innerHTML = `<div class="subj">
-        <nav class="rail" aria-label="Subjects">${subs.map((s) => `<button type="button" class="tap${s === subject ? " on" : ""}" data-subject="${esc(s)}">${svg(CAT.subjectIcon(s))}${esc(CAT.subjectLabel(s))}<em>${itemsFor(key).filter((i) => i.subject === s).length}</em></button>`).join("")}</nav>
-        <div class="cards">${items
-          .map(
-            (i, n) => `<button type="button" class="tap card" data-open="${esc(i.id)}">
+    const chapters = cur.chapters
+      .map(
+        (c) => `<div class="chap">
+          <button type="button" class="tap chap-go" data-open="${esc(c.periods[0])}"><i>${c.n}</i><b>${esc(c.title)}</b><small>${
+            c.periods.length > 1 ? `${c.periods.length} periods` : "1 period"
+          }${c.activities.length ? ` · ${c.activities.length === 1 ? "1 activity" : c.activities.length + " activities"}` : ""}</small></button>
+          ${
+            c.periods.length > 1
+              ? `<div class="chap-p">${c.periods
+                  .map(
+                    (id, i) =>
+                      `<button type="button" class="tap" data-open="${esc(id)}" aria-label="Period ${i + 1}">${i + 1}</button>`,
+                  )
+                  .join("")}</div>`
+              : ""
+          }</div>`,
+      )
+      .join("");
+    const cards = cur.items
+      .map(
+        (i) => `<button type="button" class="tap card" data-open="${esc(i.id)}">
             ${cardArt.html(i)}
             <div class="tx"><b>${esc(i.title)}</b><small>${esc(i.subtitle)}</small><div class="tags"><em>${esc(i.kind)}</em>${i.draft ? '<em class="draft">Draft</em>' : ""}</div></div>
           </button>`,
+      )
+      .join("");
+    body.innerHTML = `<div class="subj">
+        <nav class="rail" aria-label="Subjects">${rail
+          .map(
+            (r) =>
+              `<button type="button" class="tap${r === cur ? " on" : ""}" data-subject="${esc(r.key)}">${svg(CAT.subjectIcon(r.key))}${esc(r.label)}<em>${r.chapters.length || r.items.length}</em></button>`,
           )
-          .join("")}</div></div>`;
-    route = { screen: "level", level: key, subject };
+          .join("")}</nav>
+        <div class="shelf">${cur.pack ? boardBar : ""}${
+          chapters
+            ? `<p class="grp">Chapters · ${esc(boardName(cur.pack.board))}</p><div class="chaps">${chapters}</div>`
+            : ""
+        }${cards ? `${chapters ? '<p class="grp">Activities</p>' : ""}<div class="cards">${cards}</div>` : ""}</div></div>`;
+    route = { screen: "level", level: key, subject: cur.key };
   }
+  let boardsOpen = false;
 
   body.addEventListener("click", (e) => {
     const lv = e.target.closest("[data-level]"),
       sb = e.target.closest("[data-subject]"),
-      op = e.target.closest("[data-open]");
+      op = e.target.closest("[data-open]"),
+      bd = e.target.closest("[data-board]");
+    if (e.target.closest("[data-boards]")) {
+      boardsOpen = !boardsOpen;
+      return renderLevel(route.level, route.subject);
+    }
+    if (bd) {
+      localStorage.setItem(BOARD_KEY, bd.dataset.board);
+      boardsOpen = false;
+      return renderLevel(route.level, route.subject);
+    }
     if (op) return pick(op.dataset.open);
     if (lv && !lv.hasAttribute("aria-disabled")) return go({ screen: "level", level: lv.dataset.level });
     if (lv) return;
@@ -615,7 +682,7 @@ function startRemote() {
     status = $("remoteStatus");
   let playMode = localStorage.getItem(PLAY_MODE_KEY) === "here" ? "here" : "wall";
   let state = { app: "menu", locked: false },
-    level = (levelsShown().find((l) => itemsFor(l.key).length) || {}).key;
+    level = (levelsShown().find((l) => countFor(l.key)) || {}).key;
 
   let lastGame = null;
   const teamUI = teams.remote({
@@ -650,7 +717,7 @@ function startRemote() {
 
   function drawLevels() {
     $("rLevels").innerHTML = levelsShown()
-      .filter((l) => itemsFor(l.key).length)
+      .filter((l) => countFor(l.key))
       .map(
         (l) => `<button type="button" data-level="${l.key}" aria-pressed="${l.key === level}">${esc(l.label)}</button>`,
       )
@@ -661,12 +728,17 @@ function startRemote() {
       $("rList").innerHTML = '<p class="r-sub">No activities in this school\'s licence yet.</p>';
       return;
     }
-    $("rList").innerHTML = subjectsOf(level)
+    $("rList").innerHTML = railOf(level)
       .map(
-        (s) =>
-          `<p class="r-sub">${esc(CAT.subjectLabel(s))}</p>` +
-          itemsFor(level)
-            .filter((i) => i.subject === s)
+        (r) =>
+          `<p class="r-sub">${esc(r.label)}</p>` +
+          r.chapters
+            .map(
+              (c) =>
+                `<button type="button" class="r-item${c.periods.includes(state.app) ? " cur" : ""}" data-open="${esc(c.periods[0])}"><span class="e r-n">${c.n}</span><span><b>${esc(c.title)}</b><small>Lesson${c.periods.length > 1 ? ` · ${c.periods.length} periods` : ""}</small></span></button>`,
+            )
+            .join("") +
+          r.items
             .map(
               (i) =>
                 `<button type="button" class="r-item${i.id === state.app ? " cur" : ""}" data-open="${esc(i.id)}"><span class="e">${cardArt.img(i.icon)}</span><span><b>${esc(i.title)}</b><small>${esc(i.kind)}${i.draft ? " · Draft" : ""}</small></span></button>`,
@@ -768,7 +840,12 @@ function startRemote() {
 // ══════════════════════════ BOOT ════════════════════════════════════
 const LANG_DAY_KEY = "mtLangDay";
 async function startApp() {
-  [LICENCE, CAT, TEAMS] = await Promise.all([api("GET", "/api/licence"), loadCatalog(), teams.load(api)]);
+  [LICENCE, CAT, TEAMS, CUR] = await Promise.all([
+    api("GET", "/api/licence"),
+    loadCatalog(),
+    teams.load(api),
+    loadCurriculum(),
+  ]);
   // the school's second language (licence "language"): the wall opens in it once each day; a
   // teacher can still switch at any time, and that choice holds for the rest of the day
   const today = new Date().toLocaleDateString("en-CA");
