@@ -1,0 +1,2015 @@
+{
+  "board": "cbse",
+  "level": "inter-2",
+  "subject": "computer-science",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Questions are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "python-revision-tour",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Python revision tour"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "print(2 ** 3 ** 2) gives",
+          "options": ["512", "64", "36", "18"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Which is immutable?",
+          "options": ["tuple", "list", "dict", "set"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "'Python'[-3:] is",
+          "options": ["'hon'", "'Pyt'", "'tho'", "'on'"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "not True or False gives",
+          "options": ["False", "True", "None", "error"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "len({1: 'a', 1: 'b'}) is",
+          "options": ["1", "2", "0", "error"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a literal?",
+          "answer": "A fixed value written directly in code."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Give the output of 17 % 5.",
+          "answer": "2."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does d.get(k, 0) do?",
+          "answer": "Returns the value of key k, or 0 if k is missing."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Token",
+          "right": "The smallest unit of a program: keyword, identifier, literal, operator, punctuator."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Literal",
+          "right": "A fixed value written in code, like 10 or 'hi'."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Mutable type",
+          "right": "A type whose value can change in place: list, dict."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Expression",
+          "right": "A combination of values and operators that gives a result."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "True, False and None are ____ in Python.",
+          "answer": "keywords"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "easy",
+          "q": "What is the output of print('ab' * 2 + 'c')?",
+          "answer": "ababc."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "** is",
+          "options": ["right associative", "left associative", "not an operator", "a comment"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Give the output: L = [1, 2, 3]; L[1:2] = [7, 8]; print(L).",
+          "answer": "[1, 7, 8, 3]."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "understand",
+          "level": "hard",
+          "q": "Explain mutable and immutable types with examples.",
+          "answer": "Mutable: list, dict can change in place (L.append); immutable: int, str, tuple cannot; changing creates a new object; affects aliasing and function arguments."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "// = floor division",
+          "right": "in = membership"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A program does d = {'a': 1}; d['b'] = 2; d['a'] += 5; print(d).",
+          "parts": [
+            {
+              "q": "What is printed?",
+              "answer": "{'a': 6, 'b': 2}."
+            },
+            {
+              "q": "Is a dictionary mutable?",
+              "answer": "Yes."
+            },
+            {
+              "q": "What happens with d['c'] if c is missing?",
+              "answer": "KeyError."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functions-in-python",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Functions in Python"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "def f(a, b=2): return a * b; f(3) returns",
+          "options": ["6", "5", "3", "error"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A function with no return statement returns",
+          "options": ["None", "0", "''", "False"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Which header is invalid?",
+          "options": ["def f(a=1, b):", "def f(a, b=1):", "def f(a, b):", "def f():"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "return 2, 3 returns",
+          "options": ["a tuple", "a list", "only 2", "an error"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "To modify a global variable inside a function you use",
+          "options": ["global", "nonlocal only", "import", "return"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a keyword argument?",
+          "answer": "An argument passed with the parameter name, like f(b=4)."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a local variable?",
+          "answer": "A variable created inside a function and usable only there."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Can a function change a list passed to it?",
+          "answer": "Yes, lists are mutable and changes are seen by the caller."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Positional argument",
+          "right": "An argument matched to a parameter by its position."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Default parameter",
+          "right": "A parameter given a value in the definition, used if no argument is passed."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Global variable",
+          "right": "A variable defined outside all functions."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Flow of execution",
+          "right": "The order in which statements run, including jumps into functions."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Parameters with values in the header are ____ parameters.",
+          "answer": "default"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "easy",
+          "q": "Output: def g(x): x.append(1); L = []; g(L); print(L)",
+          "answer": "[1]."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "math.floor is a",
+          "options": ["function from a module", "user-defined function", "keyword", "loop"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Write a function that returns both the area and perimeter of a rectangle.",
+          "answer": "def rect(l, b): return l * b, 2 * (l + b); a, p = rect(4, 3)."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "understand",
+          "level": "hard",
+          "q": "Explain local and global scope with an example program.",
+          "answer": "x = 5 outside; inside def f(): x = 10 creates a local x; outer x stays 5; with global x inside, the outer x becomes 10."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "def = define function",
+          "right": "return = give back value"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A function total(marks, bonus=0) is called as total(80) for most students and total(80, 5) for sports students.",
+          "parts": [
+            {
+              "q": "What kind of parameter is bonus?",
+              "answer": "Default parameter."
+            },
+            {
+              "q": "What is returned for total(80) if it adds bonus?",
+              "answer": "80."
+            },
+            {
+              "q": "Show a keyword call.",
+              "answer": "total(marks=80, bonus=5)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exception-handling-in-python",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Exception handling in Python"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "int('abc') raises",
+          "options": ["ValueError", "TypeError", "KeyError", "NameError"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "10 / 0 raises",
+          "options": ["ZeroDivisionError", "ValueError", "IndexError", "SyntaxError"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The block that always executes is",
+          "options": ["finally", "else", "except", "try"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The else block runs when",
+          "options": ["no exception occurs", "an exception occurs", "always", "never"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "To throw an exception yourself use",
+          "options": ["raise", "throw", "except", "error"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is the difference between a syntax error and an exception?",
+          "answer": "Syntax errors stop running; exceptions occur during running."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "When does IndexError occur?",
+          "answer": "When a list index is out of range."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why handle exceptions?",
+          "answer": "To prevent crashes and give helpful messages."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Exception",
+          "right": "An error that occurs while a program runs."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "try block",
+          "right": "Code that may raise an exception."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "except block",
+          "right": "Code that handles a specific exception."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "finally block",
+          "right": "Code that always runs, whether or not an exception occurs."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Accessing a missing dictionary key raises ____.",
+          "answer": "KeyError"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "What does a generic except catch?",
+          "answer": "Any exception not caught earlier."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "'a' + 1 raises",
+          "options": ["TypeError", "ValueError", "NameError", "ZeroDivisionError"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Write code to read an integer safely.",
+          "answer": "try: n = int(input()) except ValueError: print('Please enter a number')."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Explain try, except, else and finally with an example.",
+          "answer": "try holds risky code; except handles a named error; else runs if no error; finally always runs; example: dividing user numbers with ZeroDivisionError and ValueError handlers and a closing message in finally."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "try = risky code",
+          "right": "except = handle error"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A marks entry program crashes when a teacher types 'AB' for an absent student.",
+          "parts": [
+            {
+              "q": "Which exception occurs on int('AB')?",
+              "answer": "ValueError."
+            },
+            {
+              "q": "How can it be handled?",
+              "answer": "try-except ValueError that records absent."
+            },
+            {
+              "q": "How can the program reject negative marks?",
+              "answer": "raise ValueError for marks below 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "file-handling-text-files",
+      "topics": [
+        {
+          "id": "main",
+          "title": "File handling: text files"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "The default file mode is",
+          "options": ["r", "w", "a", "r+"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Mode 'a' writes data",
+          "options": ["at the end", "at the start", "nowhere", "in the middle"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "readlines() returns",
+          "options": ["a list of lines", "one string", "one line", "a number"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "tell() returns",
+          "options": ["the file pointer position", "file size", "number of lines", "file name"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Opening an existing file in 'w' mode",
+          "options": ["erases its contents", "appends", "reads it", "gives an error"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a relative path?",
+          "answer": "A path given from the current folder."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does seek(0) do?",
+          "answer": "Moves the file pointer to the start."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why close a file?",
+          "answer": "To save data and free resources."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Text file",
+          "right": "A file of human-readable characters, with lines ending in a newline."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "File mode",
+          "right": "How a file is opened: r, w, a, r+, w+, a+."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "File pointer",
+          "right": "The current read or write position in a file."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Absolute path",
+          "right": "The full path of a file from the root folder."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "writelines() writes a ____ of strings to a file.",
+          "answer": "list"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "What does read(5) do?",
+          "answer": "Reads the next 5 characters."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "with open('a.txt') as f: ensures the file is",
+          "options": ["closed automatically", "deleted", "binary", "encrypted"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Write code to count the lines in story.txt.",
+          "answer": "with open('story.txt') as f: print(len(f.readlines()))."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Write a function to display lines of a text file that start with 'A' and explain it.",
+          "answer": "def show(): with open('notes.txt') as f: for line in f: if line.startswith('A'): print(line, end=''); opens in read mode, loops over lines, checks first character, prints."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "r = read",
+          "right": "w = write and erase"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A library program writes each new book's title to books.txt but every run keeps only the last book.",
+          "parts": [
+            {
+              "q": "Which mode is wrongly used?",
+              "answer": "'w'."
+            },
+            {
+              "q": "Which mode should be used?",
+              "answer": "'a'."
+            },
+            {
+              "q": "Which statement closes the file automatically?",
+              "answer": "with open(...) as f."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "binary-and-csv-files",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Binary and CSV files"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "pickle.dump() is used to",
+          "options": ["write an object to a binary file", "read text", "delete a file", "print output"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "The mode to append to a binary file is",
+          "options": ["ab", "a", "rb", "wb"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "csv.reader returns each row as a",
+          "options": ["list of strings", "tuple of ints", "dictionary", "single string"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Reading past the last pickled object raises",
+          "options": ["EOFError", "KeyError", "IndexError", "ValueError"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "When writing CSV files you should open with",
+          "options": ["newline=''", "mode 'rb'", "pickle", "seek(5)"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is pickling?",
+          "answer": "Converting a Python object to bytes to store it."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Name two methods of csv.writer.",
+          "answer": "writerow and writerows."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why use CSV files?",
+          "answer": "They are simple tables that spreadsheets and databases can open."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Binary file",
+          "right": "A file storing data as bytes, not readable as text."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Pickling",
+          "right": "Converting a Python object into bytes to store it (pickle.dump)."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Unpickling",
+          "right": "Converting bytes back into a Python object (pickle.load)."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "CSV",
+          "right": "Comma separated values: a text format for tables."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "pickle.____ reads an object from a binary file.",
+          "answer": "load"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "What is the mode 'rb'?",
+          "answer": "Read a binary file."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Which module handles comma separated files?",
+          "options": ["csv", "pickle", "os", "math"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Write code to add a record to emp.dat.",
+          "answer": "import pickle; with open('emp.dat', 'ab') as f: pickle.dump([101, 'Asha', 50000], f)."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Write a function to search a binary file for a roll number and explain it.",
+          "answer": "def search(r): open 'stu.dat' in rb; try loop: rec = pickle.load(f); if rec[0] == r: print(rec); except EOFError: pass; reads records one by one until end."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "dump = write object",
+          "right": "load = read object"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A school stores fee records as Python lists in fees.dat and wants to share a copy with the accountant who uses a spreadsheet.",
+          "parts": [
+            {
+              "q": "Which file type is fees.dat?",
+              "answer": "Binary."
+            },
+            {
+              "q": "Which format suits the accountant?",
+              "answer": "CSV."
+            },
+            {
+              "q": "Which module writes it?",
+              "answer": "csv."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-structure-stack",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Data structure: stack"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A stack follows",
+          "options": ["LIFO", "FIFO", "random order", "sorted order"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Adding to a stack is called",
+          "options": ["push", "pop", "peek", "enqueue"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Popping from an empty stack causes",
+          "options": ["underflow", "overflow", "sorting", "nothing"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "In Python, push is done with",
+          "options": ["append()", "insert(0)", "remove()", "sort()"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Which uses a stack?",
+          "options": ["undo in a text editor", "printer queue", "ticket line", "round robin"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is peek?",
+          "answer": "Viewing the top element without removing it."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Give two applications of a stack.",
+          "answer": "Undo, back button, reversing a string, bracket matching."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "How do you check if a list stack is empty?",
+          "answer": "if st == [] or len(st) == 0."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Data structure",
+          "right": "A way to organise data for efficient use."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Stack",
+          "right": "A linear structure where the last item added is the first removed (LIFO)."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Push",
+          "right": "Adding an element to the top of a stack."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Pop",
+          "right": "Removing the element from the top of a stack."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Removing the top element is ____.",
+          "answer": "pop"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "easy",
+          "q": "After push 1, push 2, push 3, pop, what is on top?",
+          "answer": "2."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Python list method that removes the last item is",
+          "options": ["pop()", "remove()", "del()", "clear()"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Write push and pop functions for a stack.",
+          "answer": "def push(s, x): s.append(x); def pop(s): return s.pop() if s else 'Underflow'."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Write a program that pushes all even numbers from a list onto a stack and then pops and prints them.",
+          "answer": "st = []; for n in L: if n % 2 == 0: st.append(n); while st: print(st.pop()); shows LIFO order."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "push = add at top",
+          "right": "pop = remove from top"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A text editor lets a user undo their last action, then the one before it, and so on.",
+          "parts": [
+            {
+              "q": "Which data structure is used?",
+              "answer": "Stack."
+            },
+            {
+              "q": "Which operation undoes the latest action?",
+              "answer": "pop."
+            },
+            {
+              "q": "Which happens when a new action is done?",
+              "answer": "push."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-networks",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Computer networks"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "The first network was",
+          "options": ["ARPANET", "NSFNET", "Internet", "LAN"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A school computer lab network is a",
+          "options": ["LAN", "WAN", "PAN", "MAN"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The fastest wired medium is",
+          "options": ["optical fibre", "twisted pair", "coaxial cable", "infrared"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "In star topology all nodes connect to a",
+          "options": ["central device", "single cable", "ring", "tree root only"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Data rate is measured in",
+          "options": ["bits per second", "hertz", "metres", "bytes per page"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is an IP address?",
+          "answer": "A unique number identifying a device on a network."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Distinguish circuit and packet switching.",
+          "answer": "Circuit: dedicated path; packet: data split into packets taking various routes."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Give one wireless medium.",
+          "answer": "Radio waves, microwaves or infrared."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Network",
+          "right": "Computers and devices connected to share data and resources."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Bandwidth",
+          "right": "The range of frequencies a channel can carry; higher means more data."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Packet switching",
+          "right": "Sending data in small packets along different routes."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Topology",
+          "right": "The layout of connections in a network."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Bluetooth connects devices in a ____.",
+          "answer": "PAN"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "What is bandwidth?",
+          "answer": "The capacity of a channel to carry data, measured in hertz."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Microwave transmission needs",
+          "options": ["line of sight", "copper wires", "infrared", "fibre"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Give one advantage and one disadvantage of bus topology.",
+          "answer": "Cheap and easy to set up; a break in the backbone stops the whole network."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "understand",
+          "level": "hard",
+          "q": "Compare wired transmission media.",
+          "answer": "Twisted pair: cheap, short distance, interference; coaxial: better shielding, cable TV; optical fibre: light signals, very high speed, long distance, immune to interference, costly."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "PAN = personal devices",
+          "right": "LAN = building"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A company connects offices in three cities across India and also links all computers in each office.",
+          "parts": [
+            {
+              "q": "What network links the three cities?",
+              "answer": "WAN."
+            },
+            {
+              "q": "What network is inside each office?",
+              "answer": "LAN."
+            },
+            {
+              "q": "Which medium suits the long links?",
+              "answer": "Optical fibre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-devices-protocols-and-the-web",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Network devices, protocols and the web"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A device that connects different networks and finds paths is a",
+          "options": ["router", "hub", "repeater", "RJ45"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "The protocol for secure web pages is",
+          "options": ["HTTPS", "FTP", "SMTP", "PPP"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Sending email uses",
+          "options": ["SMTP", "POP3", "FTP", "HTTP"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "XML is mainly used to",
+          "options": ["store and carry data", "display pages only", "send email", "boost signals"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A switch differs from a hub because it",
+          "options": [
+            "sends data only to the right port",
+            "sends data to all ports",
+            "boosts signals",
+            "converts analog to digital"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does a repeater do?",
+          "answer": "Regenerates and boosts weak signals."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is DNS?",
+          "answer": "The system that converts domain names to IP addresses."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Who invented the WWW?",
+          "answer": "Tim Berners-Lee."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Router",
+          "right": "A device that forwards data packets between networks."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Protocol",
+          "right": "A set of rules for communication between devices."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "URL",
+          "right": "Uniform Resource Locator: the address of a web resource."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Web hosting",
+          "right": "Storing a website on a server so it is available online."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The protocol used to receive email is ____.",
+          "answer": "POP3"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "What is a MAC address?",
+          "answer": "A unique hardware address of a network card."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Voice calls over the Internet use",
+          "options": ["VoIP", "FTP", "Telnet", "SMTP"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Distinguish HTML and XML.",
+          "answer": "HTML displays data with fixed tags; XML stores and transports data with user-defined tags."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "understand",
+          "level": "hard",
+          "q": "Explain the role of any five network devices.",
+          "answer": "Modem: signal conversion; switch: forwards to correct port; router: connects networks and routes; gateway: links different protocol networks; repeater: boosts signals; NIC: connects a computer."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "HTTP = web pages",
+          "right": "FTP = file transfer"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A small school connects 30 lab computers to one device so data goes only to the right computer, and links the lab to the Internet through another device.",
+          "parts": [
+            {
+              "q": "Which device connects the lab computers?",
+              "answer": "Switch."
+            },
+            {
+              "q": "Which device links to the Internet?",
+              "answer": "Router (with modem)."
+            },
+            {
+              "q": "Which protocol is used to open a website securely?",
+              "answer": "HTTPS."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "database-concepts",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Database concepts"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A row in a relation is a",
+          "options": ["tuple", "attribute", "domain", "degree"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Number of columns in a table is its",
+          "options": ["degree", "cardinality", "domain", "key"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Candidate keys not chosen as primary are",
+          "options": ["alternate keys", "foreign keys", "domains", "tuples"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "MySQL is a",
+          "options": ["DBMS", "programming language", "protocol", "topology"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A table with 5 columns and 30 rows has cardinality",
+          "options": ["30", "5", "150", "35"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is data redundancy?",
+          "answer": "The same data stored in many places."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a domain?",
+          "answer": "The set of allowed values for an attribute."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a foreign key?",
+          "answer": "An attribute that refers to the primary key of another table."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Database",
+          "right": "An organised collection of related data."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "DBMS",
+          "right": "Software to create and manage databases, like MySQL."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Primary key",
+          "right": "An attribute that uniquely identifies each tuple in a relation."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Foreign key",
+          "right": "An attribute that refers to the primary key of another relation."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The relational model was proposed by E.F. ____.",
+          "answer": "Codd"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "What is cardinality?",
+          "answer": "The number of tuples (rows) in a relation."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A primary key must be",
+          "options": ["unique and not null", "repeated", "optional", "always text"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Give two limitations of a file system.",
+          "answer": "Redundancy, inconsistency, poor security, difficult access."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "understand",
+          "level": "hard",
+          "q": "Explain candidate, primary, alternate and foreign keys with an example.",
+          "answer": "STUDENT(RollNo, AdmNo, Name): RollNo and AdmNo are candidate keys; RollNo chosen as primary; AdmNo alternate; FEES(RollNo, Amount) uses RollNo as foreign key."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "Attribute = column",
+          "right": "Tuple = row"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A hospital's PATIENT table has PatientID, Aadhaar and Name; the BILL table stores PatientID with each bill.",
+          "parts": [
+            {
+              "q": "Name two candidate keys in PATIENT.",
+              "answer": "PatientID and Aadhaar."
+            },
+            {
+              "q": "What is PatientID in BILL?",
+              "answer": "A foreign key."
+            },
+            {
+              "q": "Why not use Name as primary key?",
+              "answer": "Names can repeat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structured-query-language-sql",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Structured Query Language (SQL)"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "CREATE TABLE is a",
+          "options": ["DDL command", "DML command", "function", "constraint"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "To remove rows from a table use",
+          "options": ["DELETE", "DROP", "ALTER", "REMOVE"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "LIKE 'A%' matches names",
+          "options": ["starting with A", "ending with A", "with one letter", "without A"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "HAVING is used with",
+          "options": ["GROUP BY", "INSERT", "CREATE", "DROP"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "A Cartesian product of tables with 3 and 4 rows has",
+          "options": ["12 rows", "7 rows", "3 rows", "4 rows"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is the difference between CHAR and VARCHAR?",
+          "answer": "CHAR is fixed length; VARCHAR is variable length."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does DISTINCT do?",
+          "answer": "Removes duplicate values from the result."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is an equi-join?",
+          "answer": "A join that matches rows with equal values in common columns."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "DDL",
+          "right": "Data Definition Language: CREATE, ALTER, DROP."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "DML",
+          "right": "Data Manipulation Language: INSERT, UPDATE, DELETE, SELECT."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Constraint",
+          "right": "A rule on a column: NOT NULL, UNIQUE, PRIMARY KEY."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Join",
+          "right": "Combining rows of two tables based on a related column."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "To sort results in descending order use ORDER BY column ____.",
+          "answer": "DESC"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "easy",
+          "q": "Write a query to show all rows of STUDENT.",
+          "answer": "SELECT * FROM STUDENT;"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "COUNT(*) returns",
+          "options": ["number of rows", "sum of values", "largest value", "average"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Write a query to show names and marks of students with marks between 60 and 80.",
+          "answer": "SELECT Name, Marks FROM STUDENT WHERE Marks BETWEEN 60 AND 80;"
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Write queries using GROUP BY and HAVING on EMP(EmpNo, Name, Dept, Salary).",
+          "answer": "SELECT Dept, AVG(Salary) FROM EMP GROUP BY Dept; SELECT Dept, COUNT(*) FROM EMP GROUP BY Dept HAVING COUNT(*) > 3; groups by department and filters groups."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "CREATE = make table",
+          "right": "INSERT = add row"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A school's STUDENT table has a Phone column with some empty values, and the principal wants names of students whose phone is missing, sorted by name.",
+          "parts": [
+            {
+              "q": "Which condition finds missing phones?",
+              "answer": "Phone IS NULL."
+            },
+            {
+              "q": "Write the query.",
+              "answer": "SELECT Name FROM STUDENT WHERE Phone IS NULL ORDER BY Name;"
+            },
+            {
+              "q": "Why not use Phone = NULL?",
+              "answer": "NULL cannot be compared with =."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interface-of-python-with-mysql",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Interface of Python with MySQL"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "The module to connect Python with MySQL is",
+          "options": ["mysql.connector", "pickle", "csv", "math"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Changes are saved permanently by",
+          "options": ["commit()", "execute()", "fetchall()", "close()"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "fetchone() returns",
+          "options": ["one row as a tuple", "all rows", "a count", "a column name"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The object that runs SQL statements is the",
+          "options": ["cursor", "connector", "table", "router"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "rowcount after fetchall() gives",
+          "options": ["the number of rows fetched", "the number of columns", "the table size in bytes", "the last ID"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does fetchmany(3) return?",
+          "answer": "The next 3 rows as a list of tuples."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why close the connection?",
+          "answer": "To free resources on the server."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a placeholder in a query?",
+          "answer": "%s, replaced safely by values passed separately."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Connector",
+          "right": "A library (mysql.connector) that lets Python talk to MySQL."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Cursor",
+          "right": "An object that executes SQL and holds results."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "commit()",
+          "right": "Saves changes made by INSERT, UPDATE or DELETE."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "rowcount",
+          "right": "Number of rows affected or fetched by the last query."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "cur.____(query) runs an SQL statement.",
+          "answer": "execute"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "What does is_connected() check?",
+          "answer": "Whether the connection to MySQL is active."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "After an INSERT you must call",
+          "options": ["con.commit()", "cur.fetchall()", "con.rollback() only", "nothing"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Write code to display all rows from STUDENT.",
+          "answer": "cur.execute('SELECT * FROM STUDENT'); for row in cur.fetchall(): print(row)."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Write a program to update a student's marks given the roll number, explaining each step.",
+          "answer": "Connect with mysql.connector.connect; create cursor; read roll and marks; cur.execute('UPDATE STUDENT SET Marks=%s WHERE Roll=%s', (m, r)); con.commit(); print cur.rowcount; close."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "connect() = open link to MySQL",
+          "right": "cursor() = create query object"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A student's program inserts new admissions into MySQL without errors, but the rows are missing when checked later.",
+          "parts": [
+            {
+              "q": "What was likely forgotten?",
+              "answer": "con.commit()."
+            },
+            {
+              "q": "Which method shows how many rows were inserted?",
+              "answer": "cur.rowcount."
+            },
+            {
+              "q": "Why use %s placeholders?",
+              "answer": "To pass values safely and avoid SQL injection."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

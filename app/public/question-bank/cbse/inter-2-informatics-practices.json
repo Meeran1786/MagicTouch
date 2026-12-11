@@ -1,0 +1,1100 @@
+{
+  "board": "cbse",
+  "level": "inter-2",
+  "subject": "informatics-practices",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Questions are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "data-handling-with-pandas-series",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Data handling with Pandas: Series"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Pandas is usually imported as",
+          "options": ["pd", "np", "plt", "sql"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A Series is",
+          "options": ["one-dimensional", "two-dimensional", "three-dimensional", "a table"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "pd.Series({'a': 1, 'b': 2}) uses keys as",
+          "options": ["index", "values", "columns", "names"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "s.head(3) returns",
+          "options": ["the first 3 elements", "the last 3", "3 random", "the sum"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Adding Series with indexes [a, b] and [b, c] gives NaN for",
+          "options": ["a and c", "b only", "none", "all"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is NaN?",
+          "answer": "A marker for missing values."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does s.values return?",
+          "answer": "The data values as an array."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Distinguish loc and iloc.",
+          "answer": "loc uses labels; iloc uses integer positions."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Pandas",
+          "right": "A Python library for data analysis."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Series",
+          "right": "A one-dimensional labelled array."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Index",
+          "right": "The labels of a Series or DataFrame."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "NaN",
+          "right": "Not a Number: marks missing values."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "The method that shows the last n elements is ____.",
+          "answer": "tail"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "easy",
+          "q": "What is the size of pd.Series([5, 6, 7, 8])?",
+          "answer": "4."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "s[s > 50] returns",
+          "options": ["elements greater than 50", "True or False only", "the count", "an error"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Create a Series of marks of three students with names as index.",
+          "answer": "import pandas as pd; s = pd.Series([78, 85, 90], index=['Asha', 'Ravi', 'Meena'])."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Explain creating and accessing a Series with examples.",
+          "answer": "pd.Series(list or dict or array or scalar); access with s['label'], s[0], s.loc, s.iloc, slices and boolean filters; attributes size, index, values."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "head() = first rows",
+          "right": "tail() = last rows"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A shop records weekly sales as a Series indexed by day, and the manager wants days with sales over 5000.",
+          "parts": [
+            {
+              "q": "Which expression filters them?",
+              "answer": "sales[sales > 5000]."
+            },
+            {
+              "q": "Which method gives total sales?",
+              "answer": "sales.sum()."
+            },
+            {
+              "q": "What would a missing day show after adding two weeks with different days?",
+              "answer": "NaN."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-handling-with-pandas-dataframes",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Data handling with Pandas: DataFrames"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A DataFrame is",
+          "options": ["two-dimensional", "one-dimensional", "a single value", "a list"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "To read a CSV file use",
+          "options": ["pd.read_csv()", "pd.to_csv()", "np.array()", "open_csv()"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "df.shape gives",
+          "options": ["(rows, columns)", "only rows", "only columns", "data types"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "df.drop('City', axis=1) removes",
+          "options": ["the City column", "a row named City", "all columns", "nothing"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "df.loc[2:4] with integer labels includes",
+          "options": ["labels 2, 3 and 4", "labels 2 and 3", "positions 2 and 3", "only 4"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does df.T do?",
+          "answer": "Transposes rows and columns."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "How do you add a column?",
+          "answer": "df['NewCol'] = values"
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does index=False do in to_csv?",
+          "answer": "Does not write the row index to the file."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "DataFrame",
+          "right": "A two-dimensional labelled table of rows and columns."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Column",
+          "right": "A Series inside a DataFrame with a label."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "read_csv()",
+          "right": "Reads a CSV file into a DataFrame."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "to_csv()",
+          "right": "Writes a DataFrame to a CSV file."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "To write a DataFrame to a CSV file use ____.",
+          "answer": "to_csv()"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "easy",
+          "q": "Write code to show rows where Marks > 80.",
+          "answer": "df[df['Marks'] > 80]"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "df.columns returns",
+          "options": ["column labels", "row labels", "values", "shape"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Create a DataFrame from a dictionary of names and marks.",
+          "answer": "df = pd.DataFrame({'Name': ['Asha', 'Ravi'], 'Marks': [88, 76]})."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Explain adding, deleting and renaming rows and columns in a DataFrame with code.",
+          "answer": "Add column df['Total'] = df.A + df.B; add row df.loc[5] = [...]; delete df.drop('Total', axis=1) or df.drop(5); rename df.rename(columns={'A': 'Maths'})."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "loc = label-based selection",
+          "right": "iloc = position-based selection"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A teacher has marks.csv with Name, Maths, Science and wants a new file with a Total column for students scoring over 150.",
+          "parts": [
+            {
+              "q": "Which function loads the file?",
+              "answer": "pd.read_csv('marks.csv')."
+            },
+            {
+              "q": "How is Total added?",
+              "answer": "df['Total'] = df['Maths'] + df['Science']."
+            },
+            {
+              "q": "How is the result saved?",
+              "answer": "df[df['Total'] > 150].to_csv('toppers.csv', index=False)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plotting-data-with-matplotlib",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Plotting data with Matplotlib"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "pyplot is imported as",
+          "options": ["plt", "pd", "np", "mpl"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A trend over time is best shown by a",
+          "options": ["line chart", "histogram", "pie of one value", "table"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "plt.bar() draws a",
+          "options": ["bar chart", "line chart", "histogram", "scatter"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "To save a chart use",
+          "options": ["plt.savefig()", "plt.show()", "plt.save()", "plt.export()"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "The bins parameter belongs to",
+          "options": ["plt.hist()", "plt.plot()", "plt.title()", "plt.legend()"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does plt.xlabel() do?",
+          "answer": "Sets the label of the x-axis."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Why use a legend?",
+          "answer": "To explain what each line or bar represents."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "How does Pandas draw a bar chart?",
+          "answer": "df.plot(kind='bar')."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Data visualisation",
+          "right": "Showing data as charts to see patterns."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "pyplot",
+          "right": "The Matplotlib module for drawing charts, imported as plt."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Histogram",
+          "right": "A chart showing the frequency of values in ranges (bins)."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Legend",
+          "right": "A key that explains what each line or bar represents."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "plt.____() displays the chart window.",
+          "answer": "show"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "What is a histogram?",
+          "answer": "A chart showing frequency of values within ranges."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "marker='o' in plt.plot shows",
+          "options": ["circles at data points", "a title", "a legend", "a grid"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Write code to draw a line chart of days and temperatures with a title.",
+          "answer": "plt.plot(days, temps); plt.title('Weekly temperature'); plt.show()."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Write code for a bar chart of marks in five subjects with labels, colour and title, and explain it.",
+          "answer": "plt.bar(subjects, marks, color='orange'); plt.xlabel('Subject'); plt.ylabel('Marks'); plt.title('Term marks'); plt.show(); bars compare categories."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "plot = line chart",
+          "right": "bar = bar chart"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A principal wants to see how many students scored in ranges 0-40, 40-60, 60-80 and 80-100 in an exam.",
+          "parts": [
+            {
+              "q": "Which chart suits this?",
+              "answer": "A histogram."
+            },
+            {
+              "q": "Which function draws it?",
+              "answer": "plt.hist(marks, bins=[0, 40, 60, 80, 100])."
+            },
+            {
+              "q": "How is the chart saved for a report?",
+              "answer": "plt.savefig('marks.png')."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "querying-and-sql-functions",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Querying and SQL functions"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "ROUND(15.678, 1) gives",
+          "options": ["15.7", "15.6", "16", "15.68"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "UPPER('abc') gives",
+          "options": ["'ABC'", "'abc'", "'Abc'", "3"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "MOD(17, 5) gives",
+          "options": ["2", "3", "5", "12"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Filtering groups uses",
+          "options": ["HAVING", "WHERE", "ORDER BY", "LIKE"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "COUNT(Phone) skips rows where Phone is",
+          "options": ["NULL", "zero", "text", "duplicate"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does LENGTH('India') return?",
+          "answer": "5."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does YEAR(NOW()) give?",
+          "answer": "The current year."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is an equi-join?",
+          "answer": "A join matching rows with equal values in common columns."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Single-row function",
+          "right": "A function that works on each row and returns one value per row."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Aggregate function",
+          "right": "A function that works on many rows and returns one value."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "GROUP BY",
+          "right": "Groups rows with the same value for summary."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Join",
+          "right": "Combining rows from two tables on a related column."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "MID('COMPUTER', 4, 3) returns ____.",
+          "answer": "PUT"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "easy",
+          "q": "Write a query for average marks per section from STUDENT.",
+          "answer": "SELECT Section, AVG(Marks) FROM STUDENT GROUP BY Section;"
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "POWER(2, 3) returns",
+          "options": ["8", "6", "9", "5"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "Write a query to show names in capital letters with their name length.",
+          "answer": "SELECT UPPER(Name), LENGTH(Name) FROM STUDENT;"
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "apply",
+          "level": "hard",
+          "q": "Write queries on EMP(Id, Name, Dept, Salary, DOJ) using GROUP BY, HAVING and date functions.",
+          "answer": "SELECT Dept, MAX(Salary) FROM EMP GROUP BY Dept; SELECT Dept, COUNT(*) FROM EMP GROUP BY Dept HAVING COUNT(*) > 3; SELECT Name, YEAR(DOJ) FROM EMP ORDER BY DOJ;"
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "SUM = total",
+          "right": "AVG = average"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A school has STUDENT(Roll, Name, Section) and FEES(Roll, Amount) tables and needs each student's name with fees paid.",
+          "parts": [
+            {
+              "q": "What kind of query combines them?",
+              "answer": "An equi-join."
+            },
+            {
+              "q": "Write it.",
+              "answer": "SELECT S.Name, F.Amount FROM STUDENT S, FEES F WHERE S.Roll = F.Roll;"
+            },
+            {
+              "q": "How would you get total fees per section?",
+              "answer": "Add GROUP BY S.Section with SUM(F.Amount)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-networks-and-the-internet",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Computer networks and the Internet"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "A school lab network is a",
+          "options": ["LAN", "WAN", "MAN", "PAN"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Chrome is a",
+          "options": ["web browser", "web server", "router", "protocol"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A device that connects a LAN to the Internet is a",
+          "options": ["router", "hub", "repeater", "NIC"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A web page showing live cricket scores is",
+          "options": ["dynamic", "static", "offline", "a cookie"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Small data stored by websites in your browser are",
+          "options": ["cookies", "plug-ins", "add-ons", "servers"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is web hosting?",
+          "answer": "Storing a website on a server so it is available online."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Name two Internet applications.",
+          "answer": "Email, VoIP, chat, e-learning or banking."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What does a switch do?",
+          "answer": "Sends data only to the correct device on a LAN."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Internet",
+          "right": "A worldwide network of networks."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Website",
+          "right": "A collection of related web pages under one domain."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Web server",
+          "right": "A computer that stores and delivers web pages."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Browser",
+          "right": "Software used to view web pages."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "WWW stands for World Wide ____.",
+          "answer": "Web"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "What is an add-on?",
+          "answer": "A small program that adds features to a browser."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "In star topology devices connect to",
+          "options": ["a central switch or hub", "a single cable", "each other in a ring", "nothing"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is the difference between the Internet and the WWW?",
+          "answer": "The Internet is the global network; the WWW is a service of linked pages that runs on it."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "understand",
+          "level": "hard",
+          "q": "Explain web servers, hosting, websites and browsers and how they work together.",
+          "answer": "Website files are hosted on a web server; a browser sends a request using a URL; the server sends the pages; browser displays them; dynamic pages are built on request."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "Modem = connects to ISP line",
+          "right": "Switch = LAN data to right port"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A school puts its exam results on a page that shows each student's marks after they enter a roll number.",
+          "parts": [
+            {
+              "q": "Is the page static or dynamic?",
+              "answer": "Dynamic."
+            },
+            {
+              "q": "Where are the pages stored?",
+              "answer": "On a web server through hosting."
+            },
+            {
+              "q": "What software do parents use to view it?",
+              "answer": "A web browser."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "societal-impacts",
+      "topics": [
+        {
+          "id": "main",
+          "title": "Societal impacts"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Copying an essay from the web without credit is",
+          "options": ["plagiarism", "licensing", "netiquette", "encryption"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "Python is an example of",
+          "options": ["open source software", "proprietary software", "a virus", "e-waste"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "India's IT Act was passed in",
+          "options": ["2000", "1995", "2015", "2023"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "The 20-20-20 rule protects the",
+          "options": ["eyes", "back", "ears", "hands"],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "analyse",
+          "level": "hard",
+          "q": "Creative Commons licences allow",
+          "options": ["sharing with conditions set by the creator", "no use at all", "only selling", "only deleting"],
+          "answer": 0
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is a passive digital footprint?",
+          "answer": "Data collected without the user actively posting, like cookies."
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "What is ransomware?",
+          "answer": "Malware that locks data and demands payment."
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "How should e-waste be disposed?",
+          "answer": "Through authorised recyclers or take-back programmes."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Netiquette",
+          "right": "Good manners and responsible behaviour online."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Plagiarism",
+          "right": "Presenting someone else's work as one's own."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Open source software",
+          "right": "Software whose code can be freely used, changed and shared."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "left": "Cyber bullying",
+          "right": "Harassing someone using digital technology."
+        },
+        {
+          "type": "blank",
+          "topic": "main",
+          "objective": "remember",
+          "level": "easy",
+          "q": "Harassing someone online is cyber ____.",
+          "answer": "bullying"
+        },
+        {
+          "type": "vsa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "easy",
+          "q": "What is a patent?",
+          "answer": "A right that protects an invention."
+        },
+        {
+          "type": "mcq",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "A strong password has",
+          "options": ["letters, numbers and symbols", "only your name", "1234", "your birthday"],
+          "answer": 0
+        },
+        {
+          "type": "sa",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "q": "Give two health problems of excessive device use and remedies.",
+          "answer": "Eye strain (breaks, 20-20-20) and back pain (good posture, ergonomic chair)."
+        },
+        {
+          "type": "la",
+          "topic": "main",
+          "objective": "understand",
+          "level": "hard",
+          "q": "Explain intellectual property rights and their violations.",
+          "answer": "Copyright for creative work, patent for inventions, trademark for brands; violations: plagiarism, copyright infringement, trademark infringement; licences like GPL and CC allow lawful sharing."
+        },
+        {
+          "type": "match",
+          "topic": "main",
+          "objective": "understand",
+          "level": "medium",
+          "left": "Copyright = protects creative work",
+          "right": "Trademark = protects brand marks"
+        },
+        {
+          "type": "case",
+          "topic": "main",
+          "objective": "apply",
+          "level": "medium",
+          "q": "A student receives threatening messages from a fake account and fears going to school.",
+          "parts": [
+            {
+              "q": "What is happening?",
+              "answer": "Cyber bullying."
+            },
+            {
+              "q": "What should the student do?",
+              "answer": "Not reply, save evidence, tell a trusted adult."
+            },
+            {
+              "q": "Where can it be reported?",
+              "answer": "cybercrime.gov.in or helpline 1930."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
