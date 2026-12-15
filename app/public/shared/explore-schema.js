@@ -147,7 +147,7 @@ export function normalizeTopic(raw) {
 }
 
 // the 3D kits a topic may name (the code-built ones in /shared/scene3d.js that suit exploring)
-export const KITS3D = ["heart", "lungs", "eye", "cell", "atom", "molecule"];
+export const KITS3D = ["heart", "lungs", "eye", "cell", "atom", "molecule", "brain", "eyeball"];
 function cleanModel(m) {
   if (!m || typeof m !== "object" || !KITS3D.includes(m.kind)) return null;
   const parts = {};
@@ -173,7 +173,16 @@ function cleanModel(m) {
 /** The 3D kit for an asked subject ("show me the lungs" → lungs), or null. */
 export function kitFor(text) {
   const w = slug(text).split("-");
-  const pick = { heart: "heart", lung: "lungs", lungs: "lungs", eye: "eye", eyes: "eye", cell: "cell", atom: "atom" };
+  const pick = {
+    brain: "brain",
+    heart: "heart",
+    lung: "lungs",
+    lungs: "lungs",
+    eye: "eye",
+    eyes: "eye",
+    cell: "cell",
+    atom: "atom",
+  };
   for (const x of w) if (pick[x]) return pick[x];
   return null;
 }

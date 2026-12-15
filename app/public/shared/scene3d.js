@@ -319,6 +319,25 @@ function bounds(root, lo, hi) {
   root.add(b);
 }
 
+/** A kit whose picture is a drop-in model: a still group (kit.beat) the model replaces, a plain
+ *  code shape for when the file is missing, and the topic's own parts and labels. */
+function specimen(low, draw, parts) {
+  const root = new THREE.Group(),
+    beat = new THREE.Group();
+  root.add(beat);
+  draw(beat);
+  return {
+    root,
+    beat,
+    fit: { y: 0, scale: 1 },
+    tilt: [0, 0, 0],
+    parts: { ...parts },
+    labels: [],
+    flows: [],
+    tick: () => ({ pulse: 0, speed: 1 }),
+  };
+}
+
 const KITS = {
   heart(low) {
     const root = new THREE.Group(),
@@ -460,6 +479,43 @@ const KITS = {
       // the frozen heartbeat (Meeran, 2026-12-15): a real-sounding lub-dub on every beat
       beatSound: "heart-lubdub",
     };
+  },
+
+  // Real organs and objects for Explore: our own AI-made 3D model ("model": { src }) is the picture;
+  // the code shape below shows only if the file is missing. The topic names the parts (model.parts)
+  // and its labels, so a tapped name turns and zooms the model to it. Nothing turns by itself.
+  brain(low) {
+    return specimen(
+      low,
+      (root) => {
+        const m = glossy(0xe8a3a3, { roughness: 0.55 });
+        const left = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), m);
+        left.scale.set(1.5, 1.1, 0.62);
+        left.position.set(0, 0.25, 0.33);
+        const right = left.clone();
+        right.position.z = -0.33;
+        const cb = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 24), glossy(0xd98f93));
+        cb.scale.set(1, 0.6, 1.4);
+        cb.position.set(-0.95, -0.65, 0);
+        const stem = rod(glossy(0xf0dcc0), 0.2).between(V(-0.35, -0.4, 0), V(-0.25, -1.6, 0));
+        root.add(left, right, cb, stem);
+      },
+      { cerebrum: V(0.2, 1.1, 0.6), cerebellum: V(-1.1, -0.7, 0.5), medulla: V(-0.3, -1.3, 0.25) },
+    );
+  },
+  eyeball(low) {
+    return specimen(
+      low,
+      (root) => {
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(1.2, 48, 32), glossy(0xfbf7f2));
+        const iris = new THREE.Mesh(new THREE.CircleGeometry(0.5, 40), glossy(0x5b7fa6));
+        iris.position.set(-1.19, 0, 0);
+        iris.rotation.y = -Math.PI / 2;
+        const nerve = rod(glossy(0xf1cf8a), 0.17).between(V(1.1, 0, 0), V(1.9, 0, 0));
+        root.add(ball, iris, nerve);
+      },
+      { cornea: V(-1.3, 0, 0.3), iris: V(-1.2, 0.35, 0.2), lens: V(-0.8, -0.3, 0.3), retina: V(0.9, 0.5, 0.6) },
+    );
   },
 
   // Lungs: two spongy lobes (the left one notched for the heart), trachea with cartilage rings,

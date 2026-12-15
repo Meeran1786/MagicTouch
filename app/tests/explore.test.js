@@ -227,6 +227,19 @@ test("a topic may carry a live 3D model, and an asked subject finds its kit", as
   assert.equal(kitFor("kidney"), null);
   const heart = JSON.parse(fs.readFileSync(new URL("../public/explore/topics/heart.json", import.meta.url)));
   assert.equal(normalizeTopic(heart).model3d.kind, "heart");
+  assert.equal(kitFor("the human brain"), "brain");
+  // our own real models: every part they name is a branch of the topic, and the file is there
+  for (const id of ["human-eye", "human-brain", "heart"]) {
+    const t = normalizeTopic(
+      JSON.parse(fs.readFileSync(new URL(`../public/explore/topics/${id}.json`, import.meta.url))),
+    );
+    const m = t.model3d.model;
+    assert.ok(fs.existsSync(new URL("../public" + m.src, import.meta.url)), m.src);
+    if (id !== "heart") {
+      const ids = new Set(t.nodes.map((n) => n.id));
+      for (const k of Object.keys(m.parts)) assert.ok(ids.has(k), `${id}: ${k}`);
+    }
+  }
 });
 
 test("the 3D stage offers focus, where and tappable part names", () => {
