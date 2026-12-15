@@ -1,0 +1,360 @@
+{
+  "id": "c06-maths-vedic",
+  "level": "class-6",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Vedic Maths: quick tricks",
+  "icon": "🪷",
+  "topic": "Squares of numbers ending in 5, subtracting from 1000, the sutras and the digit-sum check",
+  "concept": "maths.number.vedic-mathematics",
+  "sfx": "",
+  "doneText": "Chapter complete! You can square, subtract and check the Vedic way.",
+  "steps": [
+    {
+      "label": "Squares ending in 5",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move the slider to pick a number ending in 5. Watch the square appear in two parts.",
+        "intro": "Ekadhikena Purvena means: by one more than the one before. To square a number ending in 5, multiply the part before the 5 by one more than itself, then write 25.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Part before the 5, n",
+            "min": 1,
+            "max": 19,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "N": "10*n + 5",
+          "m": "n + 1",
+          "left": "n*(n + 1)",
+          "sq": "(10*n + 5)^2"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"vds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".18\"/></filter><linearGradient id=\"vbg\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><marker id=\"varr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#E96E24\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"url(#vbg)\"/><text x=\"380\" y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Ekadhikena Purvena: by one more than the one before</text><rect x=\"40\" y=\"70\" width=\"300\" height=\"130\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"190\" y=\"120\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">The number</text><text x=\"190\" y=\"178\" font-size=\"54\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{N}²</text><rect x=\"400\" y=\"70\" width=\"320\" height=\"130\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"560\" y=\"112\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">one more than {n} is {m}</text><text x=\"560\" y=\"168\" font-size=\"38\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{n} × {m} = {left}</text><rect x=\"40\" y=\"240\" width=\"680\" height=\"150\" rx=\"14\" fill=\"#FFF8EC\" stroke=\"#F3A328\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"250\" y=\"280\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Left part: {left}</text><text x=\"520\" y=\"280\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">Right part: 25</text><text x=\"380\" y=\"356\" font-size=\"64\" font-weight=\"900\" text-anchor=\"middle\"><tspan fill=\"#631654\">{left}</tspan><tspan fill=\"#2FA86A\">25</tspan></text></svg>",
+        "solution": {
+          "title": "Square of a number ending in 5",
+          "lines": ["{N}² → {n} × {m} = {left}", "{N}² = {left} | 25 = {sq}"],
+          "note": "It works because (10n + 5)² = 100 × n(n + 1) + 25."
+        },
+        "predict": [
+          {
+            "text": "35 squared is 1225. What will 45 squared begin with?",
+            "set": {
+              "n": 3
+            },
+            "then": {
+              "n": 4
+            },
+            "options": ["20", "16", "45"],
+            "answer": 0,
+            "explain": "4 × 5 = 20, so 45 squared is 2025."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Find the number whose square is 5625.",
+            "outputs": [
+              {
+                "id": "sq",
+                "equals": 5625
+              }
+            ],
+            "say": "75 squared: 7 × 8 = 56, then 25."
+          },
+          {
+            "text": "Make the left part 110.",
+            "outputs": [
+              {
+                "id": "left",
+                "equals": 110
+              }
+            ],
+            "say": "10 × 11 = 110, so 105 squared is 11025."
+          },
+          {
+            "text": "Square 125 the Vedic way.",
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 125
+              }
+            ],
+            "say": "12 × 13 = 156, so 125 squared is 15625."
+          }
+        ],
+        "doneText": "You can square numbers ending in 5!"
+      }
+    },
+    {
+      "label": "All from 9",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set the three digits. Take each digit from 9, and the last digit from 10.",
+        "intro": "Nikhilam Navatashcaramam Dashatah means: all from 9 and the last from 10. It subtracts any number from 1000 in one line, with no borrowing.",
+        "sliders": [
+          {
+            "id": "h",
+            "label": "Hundreds digit",
+            "min": 0,
+            "max": 9,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "id": "u10",
+            "label": "Tens digit",
+            "min": 0,
+            "max": 9,
+            "step": 1,
+            "value": 7,
+            "unit": ""
+          },
+          {
+            "id": "u",
+            "label": "Units digit",
+            "min": 1,
+            "max": 9,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "x": "100*h + 10*u10 + u",
+          "a": "9 - h",
+          "b": "9 - u10",
+          "c": "10 - u",
+          "r": "1000 - (100*h + 10*u10 + u)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"vds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".18\"/></filter><linearGradient id=\"vbg\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><marker id=\"varr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#E96E24\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"url(#vbg)\"/><text x=\"380\" y=\"86\" font-size=\"40\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">1000 − {x} = ?</text><rect x=\"65\" y=\"120\" width=\"170\" height=\"90\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"150\" y=\"180\" font-size=\"52\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{h}</text><line x1=\"150\" y1=\"214\" x2=\"150\" y2=\"262\" stroke=\"#E96E24\" stroke-width=\"4\" marker-end=\"url(#varr)\"/><text x=\"172\" y=\"246\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">9 −</text><rect x=\"65\" y=\"270\" width=\"170\" height=\"90\" rx=\"14\" fill=\"#F1FBF5\" stroke=\"#2FA86A\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"150\" y=\"332\" font-size=\"52\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{a}</text><rect x=\"295\" y=\"120\" width=\"170\" height=\"90\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"380\" y=\"180\" font-size=\"52\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{u10}</text><line x1=\"380\" y1=\"214\" x2=\"380\" y2=\"262\" stroke=\"#E96E24\" stroke-width=\"4\" marker-end=\"url(#varr)\"/><text x=\"402\" y=\"246\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">9 −</text><rect x=\"295\" y=\"270\" width=\"170\" height=\"90\" rx=\"14\" fill=\"#F1FBF5\" stroke=\"#2FA86A\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"380\" y=\"332\" font-size=\"52\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{b}</text><rect x=\"525\" y=\"120\" width=\"170\" height=\"90\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"610\" y=\"180\" font-size=\"52\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{u}</text><line x1=\"610\" y1=\"214\" x2=\"610\" y2=\"262\" stroke=\"#E96E24\" stroke-width=\"4\" marker-end=\"url(#varr)\"/><text x=\"632\" y=\"246\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\">10 −</text><rect x=\"525\" y=\"270\" width=\"170\" height=\"90\" rx=\"14\" fill=\"#F1FBF5\" stroke=\"#2FA86A\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"610\" y=\"332\" font-size=\"52\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{c}</text><text x=\"380\" y=\"400\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Answer: {r}</text></svg>",
+        "solution": {
+          "title": "All from 9 and the last from 10",
+          "lines": ["9 − {h} = {a},  9 − {u10} = {b},  10 − {u} = {c}", "1000 − {x} = {r}"],
+          "note": "The digits of the number and its answer always add up to 9, 9 and 10."
+        },
+        "predict": [
+          {
+            "text": "1000 − 473 = 527. If the units digit becomes 8, the last answer digit will…",
+            "set": {
+              "h": 4,
+              "u10": 7,
+              "u": 3
+            },
+            "then": {
+              "u": 8
+            },
+            "options": ["fall to 2", "rise to 8", "stay 7"],
+            "answer": 0,
+            "explain": "10 − 8 = 2."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the answer 357.",
+            "outputs": [
+              {
+                "id": "r",
+                "equals": 357
+              }
+            ],
+            "say": "1000 − 643 = 357."
+          },
+          {
+            "text": "Make the answer 1 more than 900.",
+            "outputs": [
+              {
+                "id": "r",
+                "equals": 901
+              }
+            ],
+            "say": "1000 − 99 = 901."
+          },
+          {
+            "text": "Find a number that gives itself back.",
+            "outputs": [
+              {
+                "id": "r",
+                "equals": 500
+              }
+            ],
+            "say": "1000 − 500 = 500."
+          }
+        ],
+        "doneText": "You can subtract from 1000 in one line!"
+      }
+    },
+    {
+      "label": "Sutras",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each sutra onto its meaning.",
+        "intro": "Each Vedic sutra is a short rule that is easy to remember.",
+        "pairs": [
+          [
+            {
+              "text": "Ekadhikena Purvena"
+            },
+            {
+              "text": "By one more than the one before"
+            },
+            "Used to square numbers ending in 5."
+          ],
+          [
+            {
+              "text": "Nikhilam Navatashcaramam Dashatah"
+            },
+            {
+              "text": "All from 9 and the last from 10"
+            },
+            "Used to subtract from 10, 100, 1000."
+          ],
+          [
+            {
+              "text": "Urdhva Tiryagbhyam"
+            },
+            {
+              "text": "Vertically and crosswise"
+            },
+            "A way to multiply any two numbers."
+          ],
+          [
+            {
+              "text": "Ekanyunena Purvena"
+            },
+            {
+              "text": "By one less than the one before"
+            },
+            "Used to multiply by 9, 99, 999."
+          ],
+          [
+            {
+              "text": "Beejank"
+            },
+            {
+              "text": "The digit sum of a number"
+            },
+            "Used to check an answer."
+          ]
+        ],
+        "doneText": "Sutras matched!"
+      }
+    },
+    {
+      "label": "Digit-sum check",
+      "activity": {
+        "template": "sort",
+        "instruction": "Check each answer with digit sums. Is it right or wrong?",
+        "intro": "Beejank is the digit sum of a number, added until one digit is left. For a product, the digit sums of the two numbers multiplied must match the digit sum of the answer.",
+        "bins": [
+          {
+            "id": "t",
+            "label": "✅ Passes the check"
+          },
+          {
+            "id": "f",
+            "label": "❌ Fails the check"
+          }
+        ],
+        "items": [
+          {
+            "text": "23 × 14 = 322",
+            "bin": "t",
+            "say": "5 × 5 = 25, digit sum 7. 3 + 2 + 2 = 7."
+          },
+          {
+            "text": "45 × 11 = 495",
+            "bin": "t",
+            "say": "9 × 2 = 18, digit sum 9. 4 + 9 + 5 = 18, digit sum 9."
+          },
+          {
+            "text": "19 × 19 = 361",
+            "bin": "t",
+            "say": "1 × 1 = 1. 3 + 6 + 1 = 10, digit sum 1."
+          },
+          {
+            "text": "37 × 12 = 434",
+            "bin": "f",
+            "say": "1 × 3 = 3, but 4 + 3 + 4 = 11, digit sum 2. The answer is 444."
+          },
+          {
+            "text": "56 × 21 = 1186",
+            "bin": "f",
+            "say": "2 × 3 = 6, but 1 + 1 + 8 + 6 = 16, digit sum 7. The answer is 1176."
+          },
+          {
+            "text": "25 × 25 = 652",
+            "bin": "t",
+            "say": "Its digit sum passes, but 652 is wrong: 25 squared is 625. A check can miss swapped digits."
+          }
+        ],
+        "doneText": "You can check answers with digit sums!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on Vedic tricks.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "65 squared is…",
+            "options": ["4225", "3625", "4235", "3925"],
+            "answer": 0,
+            "explain": "6 × 7 = 42, then 25."
+          },
+          {
+            "q": "1000 − 268 is…",
+            "options": ["732", "742", "832", "632"],
+            "answer": 0,
+            "explain": "9 − 2 = 7, 9 − 6 = 3, 10 − 8 = 2."
+          },
+          {
+            "q": "Ekadhikena Purvena means…",
+            "options": [
+              "By one more than the one before",
+              "All from 9 and the last from 10",
+              "Vertically and crosswise",
+              "By one less than the one before"
+            ],
+            "answer": 0,
+            "explain": "Ekadhika means one more."
+          },
+          {
+            "q": "The digit sum (Beejank) of 4728 is…",
+            "options": ["3", "21", "7", "9"],
+            "answer": 0,
+            "explain": "4 + 7 + 2 + 8 = 21, and 2 + 1 = 3."
+          },
+          {
+            "q": "100 − 37 by all from 9 and the last from 10 is…",
+            "options": ["63", "73", "67", "53"],
+            "answer": 0,
+            "explain": "9 − 3 = 6, 10 − 7 = 3."
+          },
+          {
+            "type": "truefalse",
+            "q": "Every number ending in 5 has a square ending in 25.",
+            "answer": true,
+            "explain": "The right part is always 5 × 5 = 25."
+          },
+          {
+            "type": "truefalse",
+            "q": "If an answer passes the digit-sum check, it must be right.",
+            "answer": false,
+            "explain": "The check catches many mistakes, but not all, such as swapped digits."
+          }
+        ]
+      }
+    }
+  ]
+}

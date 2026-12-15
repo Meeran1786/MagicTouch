@@ -1,54 +1,129 @@
 {
   "about": "Voice-over for the MagicTouch MagicBook AR and Hologram product video (marketing kit, 2026-12-08). One line per scene, spoken in the locked voices (English Kore, Hindi Achernar, Telugu Callirrhoe, Urdu Achernar). Hindi, Telugu and Urdu are our own translations, flagged for native-speaker review.",
+  "title": "MagicBook",
   "lines": [
     {
       "id": "hook",
       "en": "What if a book could come alive?",
       "hi": "क्या हो अगर किताब जीवित हो उठे?",
       "te": "పుస్తకం ప్రాణం పోసుకుంటే ఎలా ఉంటుంది?",
-      "ur": "کیا ہو اگر کتاب زندہ ہو اٹھے؟"
+      "ur": "کیا ہو اگر کتاب زندہ ہو اٹھے؟",
+      "shot": {
+        "card": true
+      }
     },
     {
       "id": "ar",
       "en": "Point a phone at a MagicBook page, and the animal rises off the paper in 3D.",
       "hi": "मैजिकबुक के पन्ने पर फ़ोन रखिए, और जानवर 3डी में कागज़ से उठ आता है।",
       "te": "మ్యాజిక్‌బుక్ పేజీపై ఫోన్ చూపండి, జంతువు 3డిలో కాగితం నుండి పైకి లేస్తుంది.",
-      "ur": "میجک بُک کے صفحے پر فون رکھیے، اور جانور تھری ڈی میں کاغذ سے اٹھ آتا ہے۔"
+      "ur": "میجک بُک کے صفحے پر فون رکھیے، اور جانور تھری ڈی میں کاغذ سے اٹھ آتا ہے۔",
+      "shot": {
+        "url": "/magicbook/pages.html",
+        "wait": 2000,
+        "steps": [
+          {
+            "path": [
+              [700, 400],
+              [1100, 420],
+              [850, 520]
+            ],
+            "ms": 2500
+          },
+          {
+            "scroll": 500,
+            "ms": 2500
+          }
+        ],
+        "idle": "scroll"
+      }
     },
     {
       "id": "turn",
       "en": "Turn it, look closer, and hear its name and facts.",
       "hi": "उसे घुमाइए, पास से देखिए, और उसका नाम और तथ्य सुनिए।",
       "te": "దాన్ని తిప్పండి, దగ్గరగా చూడండి, దాని పేరు, విశేషాలు వినండి.",
-      "ur": "اسے گھمائیے، قریب سے دیکھیے، اور اس کا نام اور حقائق سنیے۔"
+      "ur": "اسے گھمائیے، قریب سے دیکھیے، اور اس کا نام اور حقائق سنیے۔",
+      "shot": {
+        "url": "/engine/?a=wildanimals3d&wall=1",
+        "wait": 6000,
+        "steps": [
+          {
+            "drag": [800, 470],
+            "by": [300, 0],
+            "ms": 2400
+          },
+          {
+            "tap": [1500, 445],
+            "after": 2500
+          }
+        ]
+      }
     },
     {
       "id": "holo",
       "en": "With the MagicTouch hologram, the solar system, Saturn and the Earth float in the air.",
       "hi": "मैजिकटच होलोग्राम के साथ, सौरमंडल, शनि और पृथ्वी हवा में तैरते हैं।",
       "te": "మ్యాజిక్‌టచ్ హోలోగ్రామ్‌తో, సౌర కుటుంబం, శని, భూమి గాలిలో తేలుతాయి.",
-      "ur": "میجک ٹچ ہولوگرام کے ساتھ، نظامِ شمسی، زحل اور زمین ہوا میں تیرتے ہیں۔"
+      "ur": "میجک ٹچ ہولوگرام کے ساتھ، نظامِ شمسی، زحل اور زمین ہوا میں تیرتے ہیں۔",
+      "shot": {
+        "video": "/hologram/03-saturn.mp4",
+        "label": "MagicTouch hologram"
+      }
     },
     {
       "id": "offline",
       "en": "It all works offline, with the 3D models on the school's own computer.",
       "hi": "यह सब बिना इंटरनेट चलता है, 3डी मॉडल स्कूल के अपने कंप्यूटर पर।",
       "te": "ఇదంతా ఇంటర్నెట్ లేకుండా పనిచేస్తుంది, 3డి నమూనాలు పాఠశాల సొంత కంప్యూటర్‌లోనే.",
-      "ur": "یہ سب انٹرنیٹ کے بغیر چلتا ہے، تھری ڈی ماڈل اسکول کے اپنے کمپیوٹر پر۔"
+      "ur": "یہ سب انٹرنیٹ کے بغیر چلتا ہے، تھری ڈی ماڈل اسکول کے اپنے کمپیوٹر پر۔",
+      "shot": {
+        "url": "/engine/?a=s01-space-solar-system&wall=1",
+        "wait": 5000,
+        "steps": [
+          {
+            "drag": [650, 600],
+            "by": [260, -40],
+            "ms": 2200
+          },
+          {
+            "tap": [615, 445],
+            "after": 2500
+          }
+        ]
+      }
     },
     {
       "id": "wonder",
       "en": "Children remember what they can see, turn and explore.",
       "hi": "बच्चे वह याद रखते हैं जिसे वे देख, घुमा और खोज सकते हैं।",
       "te": "పిల్లలు చూడగలిగినది, తిప్పగలిగినది, అన్వేషించగలిగినది గుర్తుంచుకుంటారు.",
-      "ur": "بچے وہ یاد رکھتے ہیں جسے وہ دیکھ، گھما اور کھوج سکیں۔"
+      "ur": "بچے وہ یاد رکھتے ہیں جسے وہ دیکھ، گھما اور کھوج سکیں۔",
+      "shot": {
+        "url": "/engine/?a=wildanimals3d&wall=1",
+        "wait": 6000,
+        "steps": [
+          {
+            "tap": [870, 850],
+            "after": 3500
+          },
+          {
+            "drag": [800, 470],
+            "by": [-260, 0],
+            "ms": 2000
+          }
+        ]
+      }
     },
     {
       "id": "end",
       "en": "MagicBook and Hologram, by Maqsusi EduTech. Book a free demo for your school today.",
       "hi": "मैजिकबुक और होलोग्राम, मक़सूसी एडुटेक की ओर से। आज ही अपने स्कूल के लिए मुफ़्त डेमो बुक कीजिए।",
       "te": "మ్యాజిక్‌బుక్, హోలోగ్రామ్, మక్సూసీ ఎడ్యుటెక్ నుండి. ఈరోజే మీ పాఠశాల కోసం ఉచిత డెమో బుక్ చేయండి.",
-      "ur": "میجک بُک اور ہولوگرام، مقصوصی ایڈیوٹیک کی طرف سے۔ آج ہی اپنے اسکول کے لیے مفت ڈیمو بک کریں۔"
+      "ur": "میجک بُک اور ہولوگرام، مقصوصی ایڈیوٹیک کی طرف سے۔ آج ہی اپنے اسکول کے لیے مفت ڈیمو بک کریں۔",
+      "shot": {
+        "card": true
+      }
     }
   ]
 }
