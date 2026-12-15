@@ -7,6 +7,10 @@
 //   s.update(values);   // slider values + formula outputs, every time they change
 //   s.show(true|false); // Real 3D ⇄ Diagram (the loop pauses while hidden)
 //   s.stop();           // on cleanup
+//   s.focus("aorta");   // turn that part to the class and move the camera in on it (null: back)
+//   s.closer(0.75);     // the camera this much nearer than the whole-object fit (1 = the fit)
+//   s.where("aorta");   // where that part is on screen now: { x, y, facing } in holder px
+// opts.onPart(part): the label pills become large IR-pen buttons that call it (Explore uses it).
 //
 // spec (activity JSON, decoupled from the renderer):
 //   { "kind": "heart",                         code-built kit (see KITS below)
@@ -453,6 +457,8 @@ const KITS = {
         return { pulse: v, speed: (rate * (inp.stroke || 70)) / 5040 }; // 1 at rest (72 × 70 mL)
       },
       ecg: true,
+      // the frozen heartbeat (Meeran, 2026-12-15): a real-sounding lub-dub on every beat
+      beatSound: "heart-lubdub",
     };
   },
 
@@ -2838,9 +2844,19 @@ function mount(holder, spec, opts) {
 
   // optional drop-in model: replaces the code-built body, keeps the motion and labels
   const mUrl = spec.model && localUrl(spec.model.src, opts.base);
+  let intro = 1; // 0 → 1 while a loaded model makes its entrance
   if (mUrl && kit.beat) {
+    // the code drawing never shows first: the stage waits (a soft glow) for the real model, and
+    // only a missing or broken file brings the drawing back
+    kit.root.visible = false;
+    holder.classList.add("s3d-loading");
+    const reveal = () => {
+      kit.root.visible = true;
+      holder.classList.remove("s3d-loading");
+    };
     loadGltf(mUrl).then((sc) => {
-      if (!sc || !holder.isConnected) return;
+      if (!holder.isConnected) return;
+      if (!sc) return reveal();
       const bb = new THREE.Box3().setFromObject(sc),
         size = bb.getSize(V(0, 0, 0)),
         mid = bb.getCenter(V(0, 0, 0));
@@ -2850,8 +2866,31 @@ function mount(holder, spec, opts) {
       wrap.scale.setScalar(4.2 / Math.max(size.x, size.y, size.z));
       if (spec.model.rotate) wrap.rotation.set(...spec.model.rotate.map((d) => (d * Math.PI) / 180));
       sc.traverse((o) => {
-        if (o.isMesh) o.castShadow = true;
+        if (!o.isMesh) return;
+        o.castShadow = true;
+        // a scanned or AI-made model comes matte: give it the same wet, living sheen as the kit
+        if (spec.model.gloss && o.material && o.material.map) {
+          const m = new THREE.MeshPhysicalMaterial({
+            map: o.material.map,
+            normalMap: o.material.normalMap || null,
+            roughness: 0.42,
+            metalness: 0,
+            clearcoat: spec.model.gloss,
+            clearcoatRoughness: 0.28,
+            sheen: 0.25,
+            sheenColor: new THREE.Color(0xffd0d8),
+          });
+          m.map.colorSpace = THREE.SRGBColorSpace;
+          o.material = m;
+        }
       });
+      // the model's own spots for the labels (in the fitted model's units), moved in place so
+      // every pill and focus that holds them follows
+      if (spec.model.parts)
+        Object.entries(spec.model.parts).forEach(([k, v]) => {
+          if (kit.parts[k] && kit.parts[k].isVector3) kit.parts[k].set(...v);
+          else kit.parts[k] = V(...v);
+        });
       kit.root.clear();
       kit.beat.clear();
       kit.beat.add(wrap);
@@ -2861,6 +2900,8 @@ function mount(holder, spec, opts) {
       pose.position.y = 0;
       box = null; // refit to the new model
       W = 0;
+      reveal();
+      intro = still ? 1 : 0; // a cinematic entrance: it rises into the light and settles
     });
   }
 
@@ -2887,6 +2928,15 @@ function mount(holder, spec, opts) {
     el.appendChild(dot);
     el.appendChild(document.createTextNode(l.name || l.text));
     tags.appendChild(el);
+    if (opts.onPart) {
+      // a pen target of its own: a tap names the part, it does not start a drag
+      el.classList.add("s3d-tap");
+      el.addEventListener("pointerdown", (e) => e.stopPropagation());
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        opts.onPart(l.part);
+      });
+    }
     // the pill sits beside its part, away from the object's middle; a small pin marks the part
     const pin = document.createElement("b");
     pin.className = "s3d-pin";
@@ -2905,6 +2955,7 @@ function mount(holder, spec, opts) {
     pitch = 0,
     dragging = null;
   holder.addEventListener("pointerdown", (e) => {
+    aim = null; // the teacher's hand wins over a focus turn still on its way
     dragging = { x: e.clientX, y: e.clientY, yaw, pitch };
     holder.setPointerCapture(e.pointerId);
     hint.classList.add("s3d-gone");
@@ -2920,6 +2971,17 @@ function mount(holder, spec, opts) {
   holder.addEventListener("pointerup", up);
   holder.addEventListener("pointercancel", up);
 
+  // focus: a tapped part turns to the class and the camera moves in on it (only when asked:
+  // nothing turns by itself)
+  let aim = null, // { yaw, pitch } the turn is easing to
+    focusPart = null,
+    fz = 0, // 0 = the whole object, 1 = close on the part
+    zk = 1; // the host's own closeness (Explore's round mind-map middle sits closer)
+  const camBase = { pos: V(0, 0, 10), look: V(0, 0, 0) };
+  const anchorOf = (part) => {
+    const a = kit.parts[part];
+    return typeof a === "function" ? a() : a || null;
+  };
   let W = 0,
     H = 0,
     RW = -1,
@@ -2980,6 +3042,8 @@ function mount(holder, spec, opts) {
     turn.position.x = side ? -(readPx / 2 / w) * viewH * cam.aspect : 0;
     cam.position.set(0, cy - shiftY + 0.1, d);
     cam.lookAt(0, cy - shiftY, 0);
+    camBase.pos.copy(cam.position);
+    camBase.look.set(0, cy - shiftY, 0);
     cam.updateProjectionMatrix();
     labels.forEach((l) => (l.w = 0)); // re-measure the pills (they may have been hidden)
     if (ecg) {
@@ -3004,12 +3068,45 @@ function mount(holder, spec, opts) {
     if (ecg && !still) {
       const per = 60 / (inputs.rate || 72),
         n = Math.floor((t - 0.205 * per) / per);
-      if (lastBeat !== null && n > lastBeat) MagicAudio.playTheme("ecg-beep", { now: true });
+      if (lastBeat !== null && n > lastBeat)
+        MagicAudio.playTheme(spec.beatSound || kit.beatSound || "ecg-beep", { now: true });
       lastBeat = n;
     }
     // no turning by itself (Meeran, 2026-12-15): the object stays as the teacher left it, and a
     // drag turns it all the way round (360°)
+    if (aim) {
+      const k = still ? 1 : Math.min(1, dt * 3.2);
+      yaw += (aim.yaw - yaw) * k;
+      pitch += (aim.pitch - pitch) * k;
+      if (Math.abs(aim.yaw - yaw) < 0.002 && Math.abs(aim.pitch - pitch) < 0.002) aim = null;
+    }
     turn.rotation.set(pitch, yaw, 0);
+    if (intro < 1) {
+      intro = Math.min(1, intro + dt / 1.6);
+      const e = 1 - Math.pow(1 - intro, 3);
+      pose.scale.setScalar(kit.fit.scale * (0.82 + 0.18 * e));
+      pose.position.y = -0.6 * (1 - e);
+      turn.rotation.y = yaw + 0.5 * (1 - e); // a last quarter-turn into place
+    }
+    // the camera moves in on the focused part (and back out), keeping its viewing direction
+    const ft = focusPart ? 1 : 0;
+    fz += (ft - fz) * (still ? 1 : Math.min(1, dt * 2.6));
+    if (Math.abs(ft - fz) < 0.001) fz = ft;
+    {
+      const look = camBase.look.clone();
+      const a = focusPart && anchorOf(focusPart);
+      if (a && fz > 0) {
+        turn.updateMatrixWorld(true);
+        const wp = kit.root.localToWorld(a.clone());
+        look.lerp(wp, fz);
+      }
+      const back = camBase.pos
+        .clone()
+        .sub(camBase.look)
+        .multiplyScalar((1 - 0.5 * fz) * zk);
+      cam.position.copy(look).add(back);
+      cam.lookAt(look);
+    }
     beads.forEach((b) => {
       const u = b.userData;
       if (!still) u.t = (u.t + dt * (0.12 + 0.5 * m.pulse) * m.speed * (m.dir || 1) + 1) % 1;
@@ -3033,6 +3130,7 @@ function mount(holder, spec, opts) {
       });
     };
     block(hint);
+    block(ecg); // the heartbeat strip along the bottom
     if (readEl && readEl.childElementCount) block(readEl);
     // the object's middle on screen: pills move outwards from it
     tmp.set(0, 0, 0);
@@ -3207,6 +3305,37 @@ function mount(holder, spec, opts) {
     },
     get shown() {
       return shown;
+    },
+    focus(part) {
+      const a = part && anchorOf(part);
+      if (!a) {
+        focusPart = null;
+        labels.forEach((l) => l.el.classList.remove("s3d-on"));
+        return;
+      }
+      focusPart = part;
+      labels.forEach((l) => l.el.classList.toggle("s3d-on", l.part === part));
+      // the turn that brings the part to the front: yaw first (the Euler order is X then Y on
+      // the object, so Y acts first), then a little pitch towards it; the shortest way round
+      pose.updateMatrixWorld(true);
+      const p = turn.worldToLocal(kit.root.localToWorld(a.clone()));
+      let ty = Math.atan2(-p.x, p.z);
+      while (ty - yaw > Math.PI) ty -= 2 * Math.PI;
+      while (ty - yaw < -Math.PI) ty += 2 * Math.PI;
+      const zf = Math.hypot(p.x, p.z) || 1;
+      const tp = Math.max(-0.5, Math.min(0.5, Math.atan2(p.y - (camBase.look.y || 0), zf) * 0.6));
+      aim = { yaw: ty, pitch: tp };
+    },
+    closer(k) {
+      zk = Math.max(0.4, Math.min(1.5, Number(k) || 1));
+    },
+    where(part) {
+      const a = anchorOf(part);
+      if (!a || !W) return null;
+      const w = kit.root.localToWorld(a.clone());
+      const f = cam.position.clone().sub(w).normalize().dot(w.clone().sub(turn.position).normalize());
+      w.project(cam);
+      return { x: (w.x * 0.5 + 0.5) * W, y: (-w.y * 0.5 + 0.5) * H, facing: f };
     },
   };
 }

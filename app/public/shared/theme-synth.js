@@ -557,8 +557,15 @@ const SOUNDS = {
   coin: [1.6, (c) => [0, 0.16, 0.3, 0.52].forEach((t, i) => chime(c, t, [2637, 3520, 4186, 3136][i], 0.35))],
   // a heart monitor's beep on each beat (ECG, cardiac monitor), 0.2 s
   "ecg-beep": [0.2, (c) => beep(c, 0, 0.11, 988, 0.2)],
-  // a heartbeat (stethoscope, heart), 2.4 s
-  heartbeat: [2.4, (c) => [0, 0.28, 1.1, 1.38].forEach((t, i) => thump(c, t, i % 2 ? 0.7 : 1, 60))],
+  // FROZEN (Meeran, 2026-12-15): the one heartbeat of MagicTouch. One real-sounding heartbeat, as through a stethoscope: the deep "lub" (S1, the AV valves
+  // closing as the ventricles squeeze) and the shorter, higher "dub" (S2, the aortic and pulmonary
+  // valves closing) 0.3 s later; low, warm and close, for a beating heart on the stage, 0.75 s
+  "heart-lubdub": [0.75, (c) => (heartSound(c, 0.01, 1, 60, 0.17), heartSound(c, 0.31, 0.62, 80, 0.11))],
+  // a heartbeat (stethoscope, heart), 2.4 s: two of the frozen lub-dubs at 72 a minute
+  heartbeat: [
+    2.4,
+    (c) => [0, 0.83].forEach((t) => (heartSound(c, t + 0.01, 1, 60, 0.17), heartSound(c, t + 0.31, 0.62, 80, 0.11))),
+  ],
   // a mobile phone ringtone, 2.4 s
   ringtone: [
     2.4,
@@ -720,6 +727,33 @@ function tick(c, t, f, level, kind) {
   s.connect(bp).connect(g).connect(c.destination);
   s.start(t);
   if (s.stop) s.stop(t + 0.04);
+}
+// one heart sound: a deep pitch-falling thump with its muffled body (low-passed brown noise)
+// and a sub-bass weight under it, like a chest heard through a stethoscope
+function heartSound(c, t, level, f, len) {
+  const body = filter(c, "lowpass", 260, 0.9),
+    g = gain(c, 0);
+  body.connect(g).connect(c.destination);
+  const o = osc(c, "sine", f * 1.7);
+  o.frequency.setValueAtTime(f * 1.7, t);
+  o.frequency.exponentialRampToValueAtTime(f, t + len * 0.5);
+  o.connect(body);
+  const sub = osc(c, "sine", f * 0.55),
+    sg = gain(c, 0.55);
+  sub.connect(sg).connect(body);
+  const n = noise(c, len + 0.05, "brown"),
+    ng = gain(c, 0.7);
+  n.connect(ng).connect(body);
+  env(g.gain, [
+    [t, 0],
+    [t + 0.012, level],
+    [t + len * 0.45, level * 0.45],
+    [t + len, 0],
+  ]);
+  [o, sub, n].forEach((x) => {
+    x.start(t);
+    x.stop(t + len + 0.05);
+  });
 }
 // a soft low thump (a hop, a heartbeat, a bounce, a knock)
 function thump(c, t, level, f = 90) {
