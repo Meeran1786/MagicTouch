@@ -174,6 +174,45 @@ export async function buildDemo(dir, { today = Date.now(), log = () => {} } = {}
     r.taught = [];
   }
   void office;
+  // the school's teachers: who teaches which subject on each wall (monthly report: teacher hours)
+  const wallId = (u) => walls.find((w) => w.username === u).id;
+  await call(
+    "POST",
+    "/api/school/teachers",
+    {
+      teachers: [
+        {
+          name: "Mrs. Farah Khan",
+          teaches: [
+            { wall: wallId("room-10a"), subject: "science" },
+            { wall: wallId("room-9b"), subject: "science" },
+          ],
+        },
+        {
+          name: "Mr. Ravi Kumar",
+          teaches: [
+            { wall: wallId("room-10a"), subject: "maths" },
+            { wall: wallId("room-9b"), subject: "maths" },
+          ],
+        },
+        {
+          name: "Ms. Lakshmi Rao",
+          teaches: [
+            { wall: wallId("room-10a"), subject: "social" },
+            { wall: wallId("room-10a"), subject: "all" },
+          ],
+        },
+        {
+          name: "Mr. Imran Ali",
+          teaches: [
+            { wall: wallId("room-9b"), subject: "social" },
+            { wall: wallId("room-9b"), subject: "all" },
+          ],
+        },
+      ],
+    },
+    T,
+  );
 
   // four weeks of school days (Monday to Saturday)
   const tokens = new Map();

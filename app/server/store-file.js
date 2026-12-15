@@ -21,6 +21,7 @@ const EMPTY = () => ({
   studentWork: {},
   parentSessions: [],
   syncSeen: [],
+  monthlyReports: {},
 });
 
 // Version 1 files had no kinds of login: the first login becomes the school's own.
@@ -42,6 +43,7 @@ function migrate(data) {
   data.studentWork = data.studentWork || {};
   data.parentSessions = data.parentSessions || [];
   data.syncSeen = data.syncSeen || [];
+  data.monthlyReports = data.monthlyReports || {};
   data.version = 2;
   return data;
 }
@@ -83,6 +85,11 @@ export function createFileStore(file) {
       label: u.label || "",
       disabled: !!u.disabled,
       createdAt: u.createdAt,
+      // when the login last signed in (older stores: its newest session)
+      lastLoginAt:
+        u.lastLoginAt ||
+        data.sessions.reduce((m, x) => (x.userId === u.id && x.createdAt > m ? x.createdAt : m), 0) ||
+        null,
     };
   const view = (u) => ({
     app: u.app,
@@ -124,6 +131,8 @@ export function createFileStore(file) {
     },
     async createSession({ tokenHash, userId, expiresAt }) {
       data.sessions.push({ tokenHash, userId, expiresAt, createdAt: Date.now() });
+      const u = data.users.find((x) => x.id === userId);
+      if (u) u.lastLoginAt = Date.now();
       await save();
     },
     async findSession(tokenHash) {
@@ -513,6 +522,22 @@ export function createFileStore(file) {
       }
       await this.addStudentWork(studentId, key, rec, keep);
       return true;
+    },
+    // Monthly principal reports (School view): each finished month's figures, frozen once ("YYYY-MM").
+    async listMonthlyReports() {
+      return Object.keys(data.monthlyReports)
+        .sort()
+        .map((month) => ({ month, madeAt: data.monthlyReports[month].madeAt || null }));
+    },
+    async getMonthlyReport(month) {
+      const r = data.monthlyReports[month];
+      return r ? structuredClone(r) : null;
+    },
+    async saveMonthlyReport(month, rec, keep) {
+      data.monthlyReports[month] = structuredClone(rec);
+      const months = Object.keys(data.monthlyReports).sort();
+      for (const m of months.slice(0, Math.max(0, months.length - keep))) delete data.monthlyReports[m];
+      await save();
     },
     async getSettings() {
       return data.settings || {};

@@ -37,6 +37,7 @@ export const BOARDS = {
   msbshse: "Maharashtra State Board of Secondary and Higher Secondary Education",
   mpbse: "Board of Secondary Education, Madhya Pradesh",
   bseb: "Bihar School Examination Board",
+  upmsp: "Uttar Pradesh Madhyamik Shiksha Parishad (UP Board)",
 };
 /** Short board names for pickers, lists and paper headers. */
 export const BOARD_SHORT = {
@@ -48,6 +49,7 @@ export const BOARD_SHORT = {
   msbshse: "Maharashtra SSC",
   mpbse: "MP Board",
   bseb: "Bihar Board",
+  upmsp: "UP Board",
 };
 export const boardShort = (b) => BOARD_SHORT[b] || b;
 // What each board calls the two years after Class 10 (the inter-1 / inter-2 levels); Telangana and
@@ -59,6 +61,7 @@ const SENIOR_NAMES = {
   mpbse: ["Class 11", "Class 12"],
   kseab: ["1st PUC", "2nd PUC"],
   bseb: ["Class 11", "Class 12"],
+  upmsp: ["Class 11", "Class 12"],
 };
 /** The board's own name for a level ("Class 11", "1st PUC"), or null to use the default label. */
 export function boardLevelName(board, level) {
@@ -240,12 +243,29 @@ export function indexEntry(pack, file) {
     subject: pack.subject,
     subjectName: pack.subjectName,
     status: pack.status,
-    chapters: pack.chapters.map((c) => ({
-      id: c.id,
-      title: c.title,
-      topics: c.topics.map((t) => ({ id: t.id, title: t.title })),
-    })),
+    chapters: pack.chapters.map((c) => {
+      const acts = chapterActivities(c);
+      return {
+        id: c.id,
+        title: c.title,
+        topics: c.topics.map((t) => ({ id: t.id, title: t.title })),
+        ...(acts.length ? { activities: acts } : {}),
+      };
+    }),
   };
+}
+
+/** Every wall activity a chapter's plans open (phases, Diagram and 3D tabs), each id once. */
+export function chapterActivities(chapter) {
+  const ids = [];
+  (chapter.topics || []).forEach((t) => {
+    const plan = t.plan || {};
+    const wall = plan.wall || {};
+    [...planActivities(plan).map((a) => a.id), wall.diagram && wall.diagram.id, wall.model3d && wall.model3d.id]
+      .filter(Boolean)
+      .forEach((id) => ids.includes(id) || ids.push(id));
+  });
+  return ids;
 }
 
 // ── Class mastery (the wall's Class mastery tab) ──

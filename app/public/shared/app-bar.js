@@ -35,7 +35,7 @@ const MENUS = {
     { id: "questions", label: "Question bank", href: "/teacher/questions.html" },
     { id: "wall", label: "Classroom wall", href: "/wall/" },
   ],
-  owner: [{ id: "schools", label: "All schools", href: "/owner/" }],
+  owner: [], // the owner console has its own side menu
   home: [],
   tutor: [],
   parent: [],

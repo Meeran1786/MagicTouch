@@ -1,0 +1,1983 @@
+{
+  "board": "upmsp",
+  "level": "inter-2",
+  "subject": "economics",
+  "subjectName": "Economics",
+  "status": "draft",
+  "note": "Written by the MagicTouch team. UP Board (UPMSP) Class 12 Economics follows NCERT textbooks for 2026-27, so this pack uses the same period plans and questions as CBSE. Check the list against the current textbook before approval.",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "chapters": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "book": "Introductory Macroeconomics",
+      "topics": [
+        {
+          "id": "macroeconomics-introduction",
+          "title": "What macroeconomics studies",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the difference between micro and macroeconomics.",
+              "Describe the emergence of macroeconomics after the Great Depression.",
+              "Name the four sectors of the economy.",
+              "Explain the main macro questions: output, employment, prices, growth."
+            ],
+            "prerequisites": ["Microeconomics from Class 11.", "Basic idea of markets."],
+            "keywords": [
+              {
+                "term": "Macroeconomics",
+                "meaning": "The study of the whole economy: total output, employment and prices."
+              },
+              {
+                "term": "Great Depression",
+                "meaning": "The worldwide slump of the 1930s with very high unemployment."
+              },
+              {
+                "term": "Aggregate",
+                "meaning": "A total for the whole economy, like total consumption."
+              },
+              {
+                "term": "Sectors",
+                "meaning": "Households, firms, government and the external sector."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "One shop vs a country",
+                "steps": [
+                  "Ask: what decides the price of tomatoes in one market, and what decides whether prices in the whole country rise?"
+                ],
+                "ask": ["Are these the same question?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Sort the questions",
+                "steps": [
+                  "Groups sort questions into micro and macro: price of onions, India's GDP, a firm's cost, unemployment rate, inflation, a consumer's choice."
+                ],
+                "ask": ["Which ones need the whole economy?"],
+                "materials": ["Question cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Micro studies individual units; macro studies aggregates and their links.",
+                  "Classical view: markets clear on their own. The Great Depression (1929) and Keynes' General Theory (1936) gave birth to modern macroeconomics.",
+                  "Capitalist economy features: private ownership, profit, wage labour. Four sectors: households, firms, government, external.",
+                  "Macro questions: why output and employment rise and fall, why prices rise, how government and RBI can help."
+                ],
+                "ask": ["Why couldn't the classical view explain the Great Depression?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Headline hunt",
+                "steps": ["Groups write three macro headlines from recent news and say which sector they involve."],
+                "ask": ["Which sector appears most often?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the four sectors of a macroeconomy."
+                ]
+              }
+            ],
+            "recap": "Macroeconomics looks at the whole economy: total output, employment and the general price level. It grew after the Great Depression, when Keynes showed markets may not fix unemployment by themselves. The economy has four sectors, households, firms, government and the external sector, linked by flows of goods and money.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Macroeconomics studies",
+                  "options": ["one firm", "the whole economy", "one consumer", "one market"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The General Theory was written by",
+                  "options": ["Adam Smith", "J.M. Keynes", "Marshall", "Ricardo"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Which is a macro question?",
+                  "options": [
+                    "Price of rice in a village",
+                    "India's unemployment rate",
+                    "Cost of one firm",
+                    "A family's budget"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The external sector deals with",
+                  "options": ["households", "trade with other countries", "only government", "banks only"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The Great Depression showed that",
+                  "options": [
+                    "markets always clear quickly",
+                    "unemployment can last long without help",
+                    "prices never fall",
+                    "output always rises"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Distinguish micro and macroeconomics.",
+                  "answer": "Micro studies individual units like a consumer or firm; macro studies aggregates like national income and employment."
+                },
+                {
+                  "q": "When did the Great Depression begin?",
+                  "answer": "In 1929."
+                },
+                {
+                  "q": "Give one feature of a capitalist economy.",
+                  "answer": "Private ownership of production (also profit motive and wage labour)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "national-income-accounting",
+      "title": "National Income Accounting",
+      "book": "Introductory Macroeconomics",
+      "topics": [
+        {
+          "id": "national-income-concepts",
+          "title": "National income: concepts and measurement",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain stocks and flows, and the circular flow of income.",
+              "Define GDP, GNP, NDP, NNP and national income.",
+              "Measure national income by the value added, income and expenditure methods.",
+              "Distinguish real and nominal GDP, the GDP deflator, and limits of GDP as welfare."
+            ],
+            "prerequisites": ["Production and costs.", "Index numbers."],
+            "keywords": [
+              {
+                "term": "GDP",
+                "meaning": "Market value of all final goods and services produced within a country in a year."
+              },
+              {
+                "term": "Value added",
+                "meaning": "Value of output minus value of intermediate goods."
+              },
+              {
+                "term": "NFIA",
+                "meaning": "Net factor income from abroad."
+              },
+              {
+                "term": "GDP deflator",
+                "meaning": "Nominal GDP ÷ real GDP × 100."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Bread chain",
+                "steps": [
+                  "A farmer sells wheat for ₹50 to a miller, flour for ₹80 to a baker, bread for ₹120 to a customer. Ask: what is the total output?"
+                ],
+                "ask": ["Should we add 50 + 80 + 120?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Calculate",
+                "steps": [
+                  "Groups compute GDP by the value added method for the bread chain and check that it equals the final sale."
+                ],
+                "ask": ["Why does adding all sales count twice?"],
+                "materials": ["Worksheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Stocks (capital at a point) and flows (income over a period); circular flow between households and firms.",
+                  "Final and intermediate goods; consumption and capital goods; depreciation; GDP, NDP = GDP − depreciation; GNP = GDP + NFIA; NNP at factor cost = national income (NNP at market price − net indirect taxes).",
+                  "Methods: value added (product), income (wages + rent + interest + profit + mixed income), expenditure (C + I + G + X − M). All give the same answer.",
+                  "Real GDP at constant prices, nominal at current prices; deflator. GDP is not welfare: distribution, non-market work, externalities."
+                ],
+                "ask": ["Why is GDP not a perfect measure of welfare?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Real vs nominal",
+                "steps": ["Nominal GDP is ₹200 lakh crore and the deflator is 125. Find real GDP."],
+                "ask": ["Did output really grow as much as nominal GDP?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for GDP by the expenditure method."
+                ]
+              }
+            ],
+            "recap": "National income measures a country's output. GDP counts final goods and services made inside the country; adding NFIA gives GNP, and subtracting depreciation and net indirect taxes gives national income. It is measured by value added, income and expenditure methods, which agree. Real GDP removes price changes, and GDP alone does not measure welfare.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "GDP counts",
+                  "options": [
+                    "intermediate goods",
+                    "final goods and services",
+                    "second-hand goods",
+                    "transfer payments"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "NDP equals GDP minus",
+                  "options": ["taxes", "depreciation", "subsidies", "NFIA"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "GNP equals GDP plus",
+                  "options": ["depreciation", "net factor income from abroad", "indirect taxes", "subsidies"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Old-age pension is",
+                  "options": ["a factor income", "a transfer payment", "a profit", "rent"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Nominal GDP ₹200 lakh crore and deflator 125 give real GDP of",
+                  "options": ["₹250 lakh crore", "₹160 lakh crore", "₹125 lakh crore", "₹200 lakh crore"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is double counting and how is it avoided?",
+                  "answer": "Counting intermediate goods more than once; avoided by counting only final goods or value added."
+                },
+                {
+                  "q": "Why are transfer payments not part of national income?",
+                  "answer": "They are not payments for current production."
+                },
+                {
+                  "q": "Give one reason GDP may not show welfare.",
+                  "answer": "It ignores how income is shared (also non-market work and pollution)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "money-and-banking",
+      "title": "Money and Banking",
+      "book": "Introductory Macroeconomics",
+      "topics": [
+        {
+          "id": "money-credit-rbi",
+          "title": "Money, credit creation and the Reserve Bank",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the functions of money and problems of barter.",
+              "Explain demand for and supply of money (M1, M3).",
+              "Explain how commercial banks create credit.",
+              "Explain the functions of the RBI and its tools of monetary policy."
+            ],
+            "prerequisites": ["National income.", "Interest and banks."],
+            "keywords": [
+              {
+                "term": "Barter",
+                "meaning": "Direct exchange of goods without money."
+              },
+              {
+                "term": "High-powered money",
+                "meaning": "Currency held by the public plus reserves of banks with the RBI."
+              },
+              {
+                "term": "Money multiplier",
+                "meaning": "1/CRR, how much deposits can expand."
+              },
+              {
+                "term": "Repo rate",
+                "meaning": "Rate at which the RBI lends to banks for a short time."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Barter market",
+                "steps": ["Ask a student with a book to trade for a cricket bat with someone who wants rice."],
+                "ask": ["What makes this hard?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Credit game",
+                "steps": [
+                  "Groups model ₹1,000 deposited with CRR 20%: each bank keeps 20% and lends the rest; track deposits for five rounds."
+                ],
+                "ask": ["What total will deposits reach?"],
+                "materials": ["Worksheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Barter problems: double coincidence of wants, no common measure, indivisibility, storage. Functions of money: medium of exchange, unit of account, store of value, standard of deferred payment.",
+                  "Demand for money: transaction and speculative. Supply: M1 = currency + demand deposits + other deposits with RBI; M3 = M1 + time deposits.",
+                  "Credit creation by commercial banks: total deposits = initial deposit × 1/CRR.",
+                  "RBI: currency issue, banker to government and banks, lender of last resort, controller of credit. Tools: repo, reverse repo, CRR, SLR, bank rate, open market operations; demonetisation (2016) as an example."
+                ],
+                "ask": ["Why does a higher CRR reduce lending?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Policy choice",
+                "steps": ["Inflation is high. Groups decide which RBI tools to change and in which direction."],
+                "ask": ["Why might the RBI raise the repo rate?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: List the four functions of money."
+                ]
+              }
+            ],
+            "recap": "Money solves the problems of barter by serving as a medium of exchange, unit of account and store of value. Money supply is measured as M1 and M3. Commercial banks create credit by lending most of their deposits, limited by the reserve ratio. The RBI issues currency and controls credit with tools like the repo rate, CRR, SLR and open market operations.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Barter requires",
+                  "options": ["a bank", "double coincidence of wants", "currency", "credit cards"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "India's central bank is the",
+                  "options": ["SBI", "RBI", "SEBI", "NABARD"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "With CRR 20%, a deposit of ₹1,000 can create total deposits of",
+                  "options": ["₹2,000", "₹5,000", "₹1,200", "₹10,000"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "To control inflation the RBI will usually",
+                  "options": ["cut the repo rate", "raise the repo rate", "print more money", "lower CRR"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Buying government securities in the open market by the RBI",
+                  "options": ["reduces money supply", "increases money supply", "has no effect", "raises CRR"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the money multiplier?",
+                  "answer": "1/CRR; it shows how many times deposits can grow from an initial deposit."
+                },
+                {
+                  "q": "What is the repo rate?",
+                  "answer": "The rate at which the RBI lends short-term to commercial banks."
+                },
+                {
+                  "q": "Why is the RBI called the lender of last resort?",
+                  "answer": "It lends to banks in a crisis when no one else will."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "determination-of-income-and-employment",
+      "title": "Determination of Income and Employment",
+      "book": "Introductory Macroeconomics",
+      "topics": [
+        {
+          "id": "aggregate-demand-multiplier",
+          "title": "Aggregate demand, equilibrium income and the multiplier",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain aggregate demand and its parts.",
+              "Explain the consumption function, MPC and MPS.",
+              "Find equilibrium income where AD = AS (or S = I).",
+              "Explain the investment multiplier and excess and deficient demand."
+            ],
+            "prerequisites": ["National income.", "Graphs and slopes."],
+            "keywords": [
+              {
+                "term": "Aggregate demand",
+                "meaning": "Total planned spending: C + I (+ G + X − M)."
+              },
+              {
+                "term": "MPC",
+                "meaning": "Change in consumption ÷ change in income."
+              },
+              {
+                "term": "Multiplier",
+                "meaning": "k = 1/(1 − MPC), how much income rises per rupee of new investment."
+              },
+              {
+                "term": "Deficient demand",
+                "meaning": "AD falls short of AS at full employment, causing unemployment."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Ripple",
+                "steps": [
+                  "A new factory pays ₹100 crore in wages. Workers spend some at shops, shopkeepers spend some more…"
+                ],
+                "ask": ["Will total income rise by just ₹100 crore?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Multiplier rounds",
+                "steps": [
+                  "Groups trace five rounds of spending with MPC 0.8 starting from ₹100 of investment and add them up."
+                ],
+                "ask": ["What total does it approach?"],
+                "materials": ["Worksheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "AD = C + I in a two-sector model; consumption function C = C̄ + bY; APC, MPC, APS, MPS; MPC + MPS = 1.",
+                  "Equilibrium where AD = AS (Y = C + I) or S = I; graphical 45° line.",
+                  "Multiplier k = 1/(1 − MPC) = 1/MPS; ΔY = kΔI.",
+                  "Excess demand (inflationary gap) and deficient demand (deflationary gap); fixes through fiscal and monetary policy; paradox of thrift."
+                ],
+                "ask": ["Why does a higher MPC give a bigger multiplier?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find Y",
+                "steps": [
+                  "C = 100 + 0.75Y and I = 200. Find equilibrium income and the effect of investment rising by 50."
+                ],
+                "ask": ["What is the multiplier here?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Write the formula for the investment multiplier."
+                ]
+              }
+            ],
+            "recap": "Aggregate demand is total planned spending. Households consume a fraction of extra income, the MPC, and save the rest. Income settles where aggregate demand equals output, or saving equals investment. New investment raises income by a multiple, k = 1/(1 − MPC). Excess or deficient demand causes inflation or unemployment, which policy can correct.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "MPC + MPS equals",
+                  "options": ["0", "1", "2", "MPC"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "In a two-sector model AD equals",
+                  "options": ["C + S", "C + I", "S + I", "Y − C"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If MPC = 0.8, the multiplier is",
+                  "options": ["0.8", "5", "8", "1.25"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Deficient demand leads to",
+                  "options": ["inflation", "unemployment", "excess output", "higher prices"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "C = 100 + 0.75Y, I = 200. Equilibrium income is",
+                  "options": ["800", "1200", "400", "1000"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the paradox of thrift?",
+                  "answer": "If everyone saves more, income may fall and total saving may not rise."
+                },
+                {
+                  "q": "Define MPS.",
+                  "answer": "Change in saving divided by change in income."
+                },
+                {
+                  "q": "What is an inflationary gap?",
+                  "answer": "The excess of AD over AS at full employment."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "government-budget-and-the-economy",
+      "title": "Government Budget and the Economy",
+      "book": "Introductory Macroeconomics",
+      "topics": [
+        {
+          "id": "budget-and-deficits",
+          "title": "Government budget and deficits",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "State the objectives of a government budget.",
+              "Classify receipts and expenditure (revenue and capital).",
+              "Explain types of budget and the three deficits.",
+              "Explain fiscal policy and the implications of deficits."
+            ],
+            "prerequisites": ["National income and multiplier.", "Taxes."],
+            "keywords": [
+              {
+                "term": "Budget",
+                "meaning": "A yearly statement of the government's estimated receipts and expenditure."
+              },
+              {
+                "term": "Revenue receipt",
+                "meaning": "Receipt that creates no liability and reduces no asset, like taxes."
+              },
+              {
+                "term": "Fiscal deficit",
+                "meaning": "Total expenditure − total receipts excluding borrowing."
+              },
+              {
+                "term": "Primary deficit",
+                "meaning": "Fiscal deficit − interest payments."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Household budget",
+                "steps": [
+                  "Ask students how a family plans its monthly income and spending, and what happens if spending exceeds income."
+                ],
+                "ask": ["How is a government like a family? How is it different?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Classify",
+                "steps": [
+                  "Groups classify items: income tax, loan from World Bank, salaries, building a dam, disinvestment, interest payment, grants to states."
+                ],
+                "ask": ["Which ones are capital items?"],
+                "materials": ["Item cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Objectives: reallocate resources, redistribute income, stabilise the economy, manage public enterprises.",
+                  "Revenue receipts (tax and non-tax), capital receipts (borrowing, recovery of loans, disinvestment); revenue and capital expenditure; direct and indirect taxes, GST.",
+                  "Balanced, surplus and deficit budgets. Revenue deficit = revenue expenditure − revenue receipts; fiscal deficit; primary deficit.",
+                  "Fiscal policy uses taxes and spending; deficits fund growth but raise debt and interest burden; FRBM Act."
+                ],
+                "ask": ["Why does the primary deficit matter?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find the deficits",
+                "steps": [
+                  "Revenue expenditure 80, revenue receipts 60, capital expenditure 40, non-debt capital receipts 10, interest 15 (₹ thousand crore). Find the three deficits."
+                ],
+                "ask": ["What does a large revenue deficit mean?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: Define fiscal deficit."]
+              }
+            ],
+            "recap": "A government budget states expected receipts and spending to allocate resources, reduce inequality and stabilise the economy. Receipts and spending are revenue or capital. A budget may be balanced, surplus or deficit; revenue, fiscal and primary deficits show different strains. Fiscal policy uses taxes and spending, and large deficits increase public debt.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Income tax is a",
+                  "options": ["capital receipt", "direct tax", "indirect tax", "non-tax receipt"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "GST is a",
+                  "options": ["direct tax", "indirect tax", "capital receipt", "subsidy"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Borrowing by the government is a",
+                  "options": ["revenue receipt", "capital receipt", "revenue expenditure", "tax"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Primary deficit equals fiscal deficit minus",
+                  "options": ["revenue deficit", "interest payments", "subsidies", "taxes"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Rev. exp. 80, rev. rec. 60, cap. exp. 40, non-debt cap. rec. 10. Fiscal deficit is",
+                  "options": ["20", "50", "30", "70"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Give two objectives of a government budget.",
+                  "answer": "Reallocating resources and reducing inequality of income (also economic stability)."
+                },
+                {
+                  "q": "What is revenue deficit?",
+                  "answer": "Revenue expenditure minus revenue receipts."
+                },
+                {
+                  "q": "Why is disinvestment a capital receipt?",
+                  "answer": "It reduces the government's assets (its share in companies)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-economy-macroeconomics",
+      "title": "Open Economy Macroeconomics",
+      "book": "Introductory Macroeconomics",
+      "topics": [
+        {
+          "id": "bop-and-exchange-rates",
+          "title": "Balance of payments and exchange rates",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain an open economy and its links.",
+              "Describe the balance of payments: current and capital accounts.",
+              "Explain how the exchange rate is fixed in flexible, fixed and managed systems.",
+              "Explain depreciation and appreciation and their effects."
+            ],
+            "prerequisites": ["National income.", "Demand and supply."],
+            "keywords": [
+              {
+                "term": "Balance of payments",
+                "meaning": "A record of a country's transactions with the rest of the world."
+              },
+              {
+                "term": "Current account",
+                "meaning": "Trade in goods and services, income and transfers."
+              },
+              {
+                "term": "Exchange rate",
+                "meaning": "Price of one currency in terms of another."
+              },
+              {
+                "term": "Depreciation",
+                "meaning": "Fall in the value of a currency under a flexible system."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Phone price",
+                "steps": [
+                  "Ask: if the rupee falls from ₹80 to ₹90 per dollar, what happens to the price of an imported phone and to our exports?"
+                ],
+                "ask": ["Who gains and who loses?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Sort entries",
+                "steps": [
+                  "Open the supply and demand activity on the wall to see how a price settles.",
+                  "Groups sort items into current and capital accounts: software export, remittances, FDI, loan from abroad, import of oil."
+                ],
+                "ask": ["Which ones are capital account?"],
+                "activity": {
+                  "id": "c12-social-supply-demand"
+                }
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Open economy: trade in goods, services, assets; links through markets.",
+                  "BoP: current account (visible trade, invisibles), capital account (FDI, FPI, loans); BoP surplus and deficit; autonomous and accommodating items; foreign exchange reserves.",
+                  "Flexible exchange rate set by demand and supply of foreign currency; fixed rate set by the government; managed floating (India).",
+                  "Depreciation makes exports cheaper and imports dearer; appreciation the opposite; devaluation and revaluation under fixed rates."
+                ],
+                "ask": ["Why does a rise in demand for dollars raise their price?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Trade balance",
+                "steps": [
+                  "Exports ₹500 crore, imports ₹650 crore, net invisibles +₹100 crore. Find the trade balance and current account balance."
+                ],
+                "ask": ["Is there a deficit?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the two main accounts of the balance of payments."
+                ]
+              }
+            ],
+            "recap": "An open economy trades goods, services and assets with the world. The balance of payments records these in the current and capital accounts. Exchange rates are set by demand and supply of foreign exchange in a flexible system, by the government in a fixed system, or with central bank help in a managed float. A depreciating currency makes exports cheaper and imports dearer.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Trade in goods is recorded in the",
+                  "options": ["capital account", "current account", "reserve account", "budget"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "FDI is recorded in the",
+                  "options": ["current account", "capital account", "trade balance", "invisibles"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "If the rupee depreciates, Indian exports become",
+                  "options": ["dearer abroad", "cheaper abroad", "unchanged", "banned"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "India follows a",
+                  "options": ["fixed exchange rate", "managed floating rate", "gold standard", "barter system"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Exports 500, imports 650, net invisibles +100. The current account balance is",
+                  "options": ["−150", "−50", "+50", "−250"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the difference between depreciation and devaluation?",
+                  "answer": "Depreciation is a market-driven fall under flexible rates; devaluation is a deliberate cut by the government under fixed rates."
+                },
+                {
+                  "q": "Give two items of invisibles.",
+                  "answer": "Services like software exports and remittances from workers abroad."
+                },
+                {
+                  "q": "What is balance of trade?",
+                  "answer": "Exports of goods minus imports of goods."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "indian-economy-on-the-eve-of-independence",
+      "title": "Indian Economy on the Eve of Independence",
+      "book": "Indian Economic Development",
+      "topics": [
+        {
+          "id": "colonial-economy",
+          "title": "The Indian economy on the eve of independence",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe the state of agriculture under colonial rule.",
+              "Explain the decline of handicrafts and the slow growth of modern industry.",
+              "Describe foreign trade, demographic conditions and occupational structure.",
+              "Describe infrastructure built by the British and its purpose."
+            ],
+            "prerequisites": ["History of colonial rule.", "Sectors of the economy."],
+            "keywords": [
+              {
+                "term": "Zamindari system",
+                "meaning": "Land revenue system where landlords collected rent from cultivators for the British."
+              },
+              {
+                "term": "Deindustrialisation",
+                "meaning": "Decline of traditional handicraft industries."
+              },
+              {
+                "term": "Drain of wealth",
+                "meaning": "Transfer of India's resources to Britain without return."
+              },
+              {
+                "term": "Occupational structure",
+                "meaning": "Distribution of workers across sectors."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Then and now",
+                "steps": [
+                  "Show figures (rounded, as estimated by economists): about 70–75% of workers in farming in 1947, life expectancy about 32 years."
+                ],
+                "ask": ["What do these numbers tell us?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Cause and effect",
+                "steps": [
+                  "Groups make a cause-effect chart: British policy → effect on Indian farmers, artisans or trade."
+                ],
+                "ask": ["Which policy harmed most people?"],
+                "materials": ["Chart paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Agriculture: stagnation, low productivity, zamindari, commercialisation of crops, little irrigation or technology.",
+                  "Handicrafts ruined by cheap British goods and tariffs; modern industry slow (cotton, jute, TISCO 1907); no capital goods industry.",
+                  "Trade: India exported raw materials and imported finished goods; export surplus used for the drain of wealth; Suez Canal.",
+                  "Demography: high birth and death rates, low literacy, short life; occupations mostly agriculture. Infrastructure (railways, ports, telegraph) mainly served colonial interests."
+                ],
+                "ask": ["Why did railways help the British more than Indians?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Report card",
+                "steps": ["Groups write a short report card on the Indian economy in 1947 under five heads."],
+                "ask": ["What were the biggest challenges for the new government?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Give two reasons for the stagnation of agriculture under colonial rule."
+                ]
+              }
+            ],
+            "recap": "At independence India's economy was poor and stagnant. Agriculture suffered under the zamindari system with low productivity, traditional handicrafts had declined, and modern industry was small. Trade served Britain, draining wealth. Most people worked in farming, with low literacy and short lives, and infrastructure mainly served colonial needs.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "At independence most Indians worked in",
+                  "options": ["industry", "agriculture", "services", "trade"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "TISCO was set up in",
+                  "options": ["1854", "1907", "1947", "1950"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "India's export surplus under British rule was used for",
+                  "options": ["building schools", "the drain of wealth", "industrial growth", "farm loans"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Decline of Indian handicrafts is called",
+                  "options": ["industrialisation", "deindustrialisation", "liberalisation", "globalisation"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Railways under the British mainly helped to",
+                  "options": [
+                    "develop villages",
+                    "move raw materials and British goods",
+                    "reduce poverty",
+                    "boost handicrafts"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What was the zamindari system?",
+                  "answer": "A land system where zamindars collected rent from farmers for the British, with little interest in improving farming."
+                },
+                {
+                  "q": "Why was there little capital goods industry?",
+                  "answer": "British policy discouraged it, and India depended on imported machines."
+                },
+                {
+                  "q": "Give one positive side effect of British railways.",
+                  "answer": "They broke barriers of distance and helped commercialise agriculture and spread ideas."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "indian-economy-1950-1990",
+      "title": "Indian Economy 1950-1990",
+      "book": "Indian Economic Development",
+      "topics": [
+        {
+          "id": "five-year-plans",
+          "title": "The Indian economy from 1950 to 1990",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the goals of five-year plans: growth, modernisation, self-reliance, equity.",
+              "Describe land reforms and the Green Revolution.",
+              "Explain industrial policy, the public sector and small-scale industries.",
+              "Explain trade policy of import substitution and its effects."
+            ],
+            "prerequisites": ["Colonial economy.", "Sectors of the economy."],
+            "keywords": [
+              {
+                "term": "Planning Commission",
+                "meaning": "Body set up in 1950 to make five-year plans."
+              },
+              {
+                "term": "Green Revolution",
+                "meaning": "Large rise in food grain output using high-yielding seeds, fertilisers and irrigation."
+              },
+              {
+                "term": "Import substitution",
+                "meaning": "Making at home what was imported, protected by tariffs and quotas."
+              },
+              {
+                "term": "Licensing",
+                "meaning": "Government permission needed to start or expand industries."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Self-reliance",
+                "steps": [
+                  "Ask: after 200 years of colonial rule, why would a new nation want to make its own steel and grow its own food?"
+                ],
+                "ask": ["What could go wrong?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Timeline",
+                "steps": [
+                  "Groups make a timeline: 1950 Planning Commission, 1956 industrial policy, mid-1960s Green Revolution, 1969 bank nationalisation."
+                ],
+                "ask": ["Which event changed farming most?"],
+                "materials": ["Chart paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Mixed economy; goals: growth, modernisation, self-reliance, equity; Mahalanobis plan (second plan).",
+                  "Agriculture: land reforms (abolition of intermediaries, ceilings), Green Revolution (HYV seeds in wheat, later rice), marketed surplus; debate on subsidies.",
+                  "Industry: Industrial Policy Resolution 1956, public sector commanding heights, licensing, small-scale industry reservation.",
+                  "Trade: inward-looking import substitution, tariffs and quotas; protection helped some industries but caused inefficiency and red tape."
+                ],
+                "ask": ["Why did the Green Revolution at first help richer farmers more?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Weigh it",
+                "steps": ["Groups list two achievements and two problems of 1950-1990 planning."],
+                "ask": ["Was planning a success overall?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: State the four goals of five-year plans."
+                ]
+              }
+            ],
+            "recap": "From 1950 India followed planned development in a mixed economy, aiming at growth, modernisation, self-reliance and equity. Land reforms and the Green Revolution raised food output. The public sector led heavy industry under licensing, and small industries were protected. Import substitution built domestic industry but also caused inefficiency, setting the stage for reforms in 1991.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The Planning Commission was set up in",
+                  "options": ["1947", "1950", "1956", "1991"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "HYV seeds are linked with the",
+                  "options": ["White Revolution", "Green Revolution", "Blue Revolution", "industrial policy"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Import substitution means",
+                  "options": ["importing more", "making at home what was imported", "exporting less", "free trade"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The Green Revolution first benefited mainly",
+                  "options": ["rice", "wheat", "pulses", "cotton"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Land ceiling means",
+                  "options": [
+                    "minimum land a farmer must own",
+                    "maximum land one person can own",
+                    "tax on land",
+                    "land for industry"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is marketed surplus?",
+                  "answer": "The part of farm output sold in the market by farmers."
+                },
+                {
+                  "q": "Why was the public sector given a big role?",
+                  "answer": "Private firms lacked capital for heavy industry, and the state aimed at self-reliance and equity."
+                },
+                {
+                  "q": "Give one drawback of licensing.",
+                  "answer": "It caused delays, corruption and kept out competition."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "liberalisation-privatisation-and-globalisation-an-appraisal",
+      "title": "Liberalisation, Privatisation and Globalisation: An Appraisal",
+      "book": "Indian Economic Development",
+      "topics": [
+        {
+          "id": "lpg-reforms-1991",
+          "title": "Liberalisation, privatisation and globalisation since 1991",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the 1991 crisis and why reforms were needed.",
+              "Describe liberalisation of industry, finance, tax and trade.",
+              "Explain privatisation and globalisation (outsourcing, WTO).",
+              "Evaluate the effects of the reforms."
+            ],
+            "prerequisites": ["Indian economy 1950-1990.", "Balance of payments."],
+            "keywords": [
+              {
+                "term": "Liberalisation",
+                "meaning": "Removing government controls on economic activity."
+              },
+              {
+                "term": "Privatisation",
+                "meaning": "Transferring ownership or management of public enterprises to private firms."
+              },
+              {
+                "term": "Globalisation",
+                "meaning": "Integrating the economy with the world economy."
+              },
+              {
+                "term": "Outsourcing",
+                "meaning": "Firms hiring outside service providers, often in other countries."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "1991 crisis",
+                "steps": [
+                  "Tell the story: in 1991 India had foreign exchange for only about two weeks of imports and pledged gold."
+                ],
+                "ask": ["How could a country run so short?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "For and against",
+                "steps": [
+                  "Groups list two gains and two problems of reforms for farmers, industrial workers, IT workers and consumers."
+                ],
+                "ask": ["Who gained most?"],
+                "materials": ["Chart paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "1991 crisis: fiscal deficit, BoP crisis, inflation; loans from IMF and World Bank with conditions; New Economic Policy.",
+                  "Liberalisation: industrial delicensing, financial sector reforms, tax reforms, rupee devaluation, trade reforms (lower tariffs).",
+                  "Privatisation and disinvestment; Navratnas. Globalisation: outsourcing (BPOs, IT), WTO and its agreements.",
+                  "Assessment: faster growth, more foreign investment and reserves, services boom; concerns about agriculture, jobs, small industry and inequality."
+                ],
+                "ask": ["Why did services grow faster than agriculture after 1991?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Verdict",
+                "steps": ["Each group writes a two-sentence verdict on the reforms with one fact for support."],
+                "ask": ["Do the groups agree?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Expand LPG and give one example of each."
+                ]
+              }
+            ],
+            "recap": "In 1991 a fiscal and balance-of-payments crisis led India to reform. Liberalisation removed licences and lowered tariffs, privatisation reduced the government's role in business, and globalisation linked India to world markets through trade, investment and outsourcing. Growth and the service sector boomed, but farming, jobs and inequality remain concerns.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The New Economic Policy was introduced in",
+                  "options": ["1980", "1991", "2000", "1966"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Selling government shares in public enterprises is",
+                  "options": ["nationalisation", "disinvestment", "licensing", "subsidy"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "The WTO replaced",
+                  "options": ["IMF", "GATT", "World Bank", "UNO"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "A BPO serving foreign firms is an example of",
+                  "options": ["licensing", "outsourcing", "import substitution", "land reform"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "One major cause of the 1991 crisis was",
+                  "options": [
+                    "too much forex",
+                    "a large balance of payments deficit",
+                    "a budget surplus",
+                    "low imports"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is liberalisation?",
+                  "answer": "Removing unnecessary government controls on trade, industry and finance."
+                },
+                {
+                  "q": "Name one benefit of globalisation for India.",
+                  "answer": "Growth of IT and service exports (also more foreign investment)."
+                },
+                {
+                  "q": "Give one criticism of the reforms.",
+                  "answer": "Agriculture and small industries were neglected, and inequality rose."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "human-capital-formation-in-india",
+      "title": "Human Capital Formation in India",
+      "book": "Indian Economic Development",
+      "topics": [
+        {
+          "id": "human-capital",
+          "title": "Human capital formation in India",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain human capital and its sources.",
+              "Distinguish human capital and human development.",
+              "Explain the role of education and health in growth.",
+              "Describe the state of education in India and its problems."
+            ],
+            "prerequisites": ["National income and growth.", "Education and health."],
+            "keywords": [
+              {
+                "term": "Human capital",
+                "meaning": "The stock of skills, knowledge and health in people."
+              },
+              {
+                "term": "On-the-job training",
+                "meaning": "Learning skills while working."
+              },
+              {
+                "term": "Migration",
+                "meaning": "Moving for better jobs, which also builds human capital."
+              },
+              {
+                "term": "Human development",
+                "meaning": "Expanding people's choices and well-being."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Two farmers",
+                "steps": ["Compare a farmer who knows soil testing and drip irrigation with one who does not."],
+                "ask": ["Who earns more, and why?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Sources",
+                "steps": [
+                  "Groups match examples to sources: school, vaccination, job training, migration, information on jobs."
+                ],
+                "ask": ["Which source costs the government most?"],
+                "materials": ["Example cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Physical capital vs human capital; sources: education, health, on-the-job training, migration, information.",
+                  "Human capital raises productivity, innovation and growth; human development sees people as ends, not just means.",
+                  "Education spending in India; growth of literacy; RTE Act 2009 (6–14 years); higher education issues.",
+                  "Problems: low spending, quality gaps, brain drain, gender gaps; health spending and its role."
+                ],
+                "ask": ["Why is education called an investment, not just spending?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Brain drain",
+                "steps": ["Groups discuss: is the migration of Indian doctors and engineers abroad a loss or a gain?"],
+                "ask": ["What could keep talent in India?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name three sources of human capital."
+                ]
+              }
+            ],
+            "recap": "Human capital is the knowledge, skills and health of people, built through education, health care, training, migration and information. It raises productivity and growth, while human development values people's well-being for its own sake. India has expanded literacy and passed the Right to Education Act but still faces low spending, quality gaps and brain drain.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Human capital means",
+                  "options": ["machines", "skills and health of people", "money in banks", "land"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The RTE Act makes education free and compulsory for ages",
+                  "options": ["3–6", "6–14", "14–18", "5–10"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Which is a source of human capital?",
+                  "options": ["Buying a tractor", "On-the-job training", "Building a road", "Importing oil"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Brain drain refers to",
+                  "options": ["poor schools", "skilled people leaving the country", "farm migration", "low literacy"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Human development differs from human capital because it",
+                  "options": [
+                    "ignores health",
+                    "treats people as ends, not only means of production",
+                    "only counts income",
+                    "is the same"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why is health a source of human capital?",
+                  "answer": "Healthy people work better and longer, raising productivity."
+                },
+                {
+                  "q": "Give one problem of education in India.",
+                  "answer": "Low quality and high dropout rates (also low spending)."
+                },
+                {
+                  "q": "What is on-the-job training?",
+                  "answer": "Learning skills at the workplace, often from experienced workers."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rural-development",
+      "title": "Rural Development",
+      "book": "Indian Economic Development",
+      "topics": [
+        {
+          "id": "rural-credit-marketing-diversification",
+          "title": "Rural development: credit, marketing and diversification",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the meaning and key issues of rural development.",
+              "Describe rural credit sources and self-help groups.",
+              "Explain agricultural marketing and its reforms.",
+              "Explain diversification, animal husbandry, fisheries and organic farming."
+            ],
+            "prerequisites": ["Indian economy 1950-1990.", "Sectors."],
+            "keywords": [
+              {
+                "term": "Rural credit",
+                "meaning": "Loans for farming and rural needs."
+              },
+              {
+                "term": "Self-help group",
+                "meaning": "A small group pooling savings and giving small loans to members."
+              },
+              {
+                "term": "Regulated market",
+                "meaning": "A market where rules protect farmers in sales."
+              },
+              {
+                "term": "Organic farming",
+                "meaning": "Farming without chemical fertilisers and pesticides."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Moneylender trap",
+                "steps": [
+                  "Tell the story of a farmer borrowing from a moneylender at very high interest and losing land."
+                ],
+                "ask": ["What could have helped her?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "SHG role-play",
+                "steps": [
+                  "Groups role-play a self-help group meeting: saving ₹50 a week and deciding who gets a loan."
+                ],
+                "ask": ["Why do SHG loans get repaid well?"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Rural development: human resources, land reforms, infrastructure, poverty reduction, productive resources.",
+                  "Credit: moneylenders, cooperatives, commercial banks, RRBs, NABARD (1982); microcredit and SHGs.",
+                  "Marketing: regulated markets, cooperative marketing, storage, minimum support price, Rythu Bazaars and similar farmers' markets.",
+                  "Diversification into dairy (Operation Flood), poultry, fisheries, horticulture; IT in rural areas; organic farming and its benefits."
+                ],
+                "ask": ["Why is diversification needed?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Village plan",
+                "steps": ["Groups plan how a drought-hit village could raise income through two non-farm activities."],
+                "ask": ["What support would they need?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the apex bank for rural credit in India."
+                ]
+              }
+            ],
+            "recap": "Rural development aims to improve life in villages through land reforms, infrastructure, credit and markets. Institutional credit from cooperatives, banks, RRBs and NABARD, and microcredit through self-help groups, reduce dependence on moneylenders. Regulated markets and support prices help farmers sell fairly, and diversification into dairy, fisheries, horticulture and organic farming raises incomes.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "NABARD was set up in",
+                  "options": ["1969", "1982", "1991", "1947"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Operation Flood is linked with",
+                  "options": ["fisheries", "dairy", "poultry", "cotton"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Self-help groups mainly provide",
+                  "options": ["large loans", "microcredit", "insurance only", "seeds"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Organic farming avoids",
+                  "options": ["manure", "chemical fertilisers and pesticides", "water", "seeds"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "The main purpose of regulated markets is to",
+                  "options": [
+                    "fix all prices",
+                    "protect farmers from unfair trade practices",
+                    "ban middlemen completely",
+                    "export crops"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Why do farmers need credit?",
+                  "answer": "Farm income comes after harvest, so they borrow for seeds, fertiliser and tools."
+                },
+                {
+                  "q": "What is diversification in agriculture?",
+                  "answer": "Growing a variety of crops and taking up allied activities like dairy and fisheries."
+                },
+                {
+                  "q": "Give one benefit of organic farming.",
+                  "answer": "Healthier food and better soil (also less cost for chemicals)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "employment-growth-informalisation-and-other-issues",
+      "title": "Employment: Growth, Informalisation and Other Issues",
+      "book": "Indian Economic Development",
+      "topics": [
+        {
+          "id": "employment-and-informalisation",
+          "title": "Employment, informalisation and related issues",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Define workers, labour force and participation rate.",
+              "Describe the distribution of workers by sector and status.",
+              "Explain informalisation of the workforce.",
+              "Explain types of unemployment and government schemes."
+            ],
+            "prerequisites": ["Sectors of the economy.", "Rural development."],
+            "keywords": [
+              {
+                "term": "Worker",
+                "meaning": "A person engaged in activities that add to GDP."
+              },
+              {
+                "term": "Worker-population ratio",
+                "meaning": "Workers as a percentage of the population."
+              },
+              {
+                "term": "Informal sector",
+                "meaning": "Small units without regular contracts or social security."
+              },
+              {
+                "term": "Disguised unemployment",
+                "meaning": "More people working than needed, so some add nothing to output."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Who works?",
+                "steps": [
+                  "Ask: is a mother cooking at home a worker? A farmer's son helping on the farm? A shopkeeper?"
+                ],
+                "ask": ["What counts as work in GDP?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Classify",
+                "steps": [
+                  "Groups classify jobs as self-employed, regular salaried or casual wage, and formal or informal."
+                ],
+                "ask": ["Which kind is most common in India?"],
+                "materials": ["Job cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Workers and labour force; worker-population ratio; participation by gender and rural/urban.",
+                  "Self-employed (largest share), regular salaried, casual; sectoral shift from primary to secondary and tertiary (jobless growth).",
+                  "Informalisation: most workers in the informal sector with no security; formal sector small.",
+                  "Unemployment: open, disguised, seasonal, educated. Schemes: MGNREGA (100 days of work), skill programmes."
+                ],
+                "ask": ["Why is disguised unemployment hard to see?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Fix it",
+                "steps": ["Groups suggest two ways to create jobs in a small town."],
+                "ask": ["Which needs the least money?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Define disguised unemployment with an example."
+                ]
+              }
+            ],
+            "recap": "Workers are those adding to national output. Most Indian workers are self-employed or casual, and many are in the informal sector with no social security. The workforce is shifting from farming to services, though growth has not created enough jobs. India faces disguised, seasonal and educated unemployment, and schemes like MGNREGA provide work.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "MGNREGA guarantees up to how many days of work a year?",
+                  "options": ["50", "100", "200", "365"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "Most workers in India are",
+                  "options": ["regular salaried", "self-employed", "government employees", "unemployed"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Farm workers idle for some months a year face",
+                  "options": [
+                    "disguised unemployment",
+                    "seasonal unemployment",
+                    "educated unemployment",
+                    "frictional unemployment"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "Growth of GDP without enough new jobs is",
+                  "options": ["jobless growth", "inflation", "full employment", "recession"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Five family members work on a farm that needs three. This shows",
+                  "options": [
+                    "seasonal unemployment",
+                    "disguised unemployment",
+                    "open unemployment",
+                    "full employment"
+                  ],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the informal sector?",
+                  "answer": "Small enterprises and workers without regular contracts, fixed wages or social security."
+                },
+                {
+                  "q": "Define worker-population ratio.",
+                  "answer": "Number of workers divided by population, times 100."
+                },
+                {
+                  "q": "Give one way the government creates jobs.",
+                  "answer": "MGNREGA public works (also skill development and self-employment schemes)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "environment-and-sustainable-development",
+      "title": "Environment and Sustainable Development",
+      "book": "Indian Economic Development",
+      "topics": [
+        {
+          "id": "environment-sustainable-development",
+          "title": "Environment and sustainable development",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the functions of the environment.",
+              "Describe India's environmental problems.",
+              "Explain sustainable development.",
+              "Describe strategies for sustainable development."
+            ],
+            "prerequisites": ["Rural development.", "Ecosystems."],
+            "keywords": [
+              {
+                "term": "Carrying capacity",
+                "meaning": "The environment's ability to support activity without damage."
+              },
+              {
+                "term": "Absorptive capacity",
+                "meaning": "The environment's ability to absorb waste."
+              },
+              {
+                "term": "Sustainable development",
+                "meaning": "Meeting present needs without harming the ability of future generations to meet theirs."
+              },
+              {
+                "term": "Renewable resource",
+                "meaning": "A resource that can be replaced naturally, like solar energy."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Grandchildren",
+                "steps": ["Ask: if we use up groundwater and forests today, what will be left for your grandchildren?"],
+                "ask": ["Is there a fair way to share resources across generations?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Problems map",
+                "steps": [
+                  "Groups list one environmental problem for air, water, land and forests in their state, with a cause."
+                ],
+                "ask": ["Which problem affects your town most?"],
+                "materials": ["Chart paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Functions: supplies resources, absorbs waste, sustains life, gives beauty. Overuse exceeds carrying and absorptive capacity.",
+                  "India's problems: land degradation, biodiversity loss, air and water pollution, deforestation; global warming and ozone depletion.",
+                  "Sustainable development (Brundtland); Herman Daly's rules on renewable and non-renewable resources.",
+                  "Strategies: solar and wind energy, LPG and CNG, biogas, mini-hydel, traditional knowledge, biocomposting, biopest control."
+                ],
+                "ask": ["Why can't growth ignore the environment?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Our pledge",
+                "steps": ["Each group writes three actions the school can take to save water and energy."],
+                "ask": ["Which is easiest to start tomorrow?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Define sustainable development."
+                ]
+              }
+            ],
+            "recap": "The environment supplies resources, absorbs waste, supports life and gives beauty, but overuse is damaging land, water, air and forests in India and the world. Sustainable development meets today's needs without harming future generations, using strategies like renewable energy, cleaner fuels, traditional knowledge and organic methods.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Solar energy is",
+                  "options": ["non-renewable", "renewable", "polluting", "fossil"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The ozone layer is damaged by",
+                  "options": ["CO₂", "CFCs", "oxygen", "water vapour"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "When waste exceeds the environment's absorptive capacity, the result is",
+                  "options": ["growth", "pollution", "conservation", "renewal"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "CNG in Delhi buses was introduced mainly to reduce",
+                  "options": ["noise", "air pollution", "traffic", "fares"],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Sustainable development was defined by the",
+                  "options": ["Planning Commission", "Brundtland Commission", "RBI", "WTO"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "Give two functions of the environment.",
+                  "answer": "It supplies resources and absorbs waste (also sustains life and gives beauty)."
+                },
+                {
+                  "q": "Name two renewable energy sources.",
+                  "answer": "Solar and wind energy."
+                },
+                {
+                  "q": "What is biocomposting?",
+                  "answer": "Turning organic waste into compost using earthworms and microbes."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "comparative-development-experiences-of-india-and-its-neighbo",
+      "title": "Comparative Development Experiences of India and its Neighbours",
+      "book": "Indian Economic Development",
+      "topics": [
+        {
+          "id": "india-china-pakistan",
+          "title": "Comparing India with China and Pakistan",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe the development paths of India, China and Pakistan.",
+              "Compare demographic indicators.",
+              "Compare GDP growth and sectoral structure.",
+              "Compare human development indicators and assess strategies."
+            ],
+            "prerequisites": ["Indian economy since 1950.", "Human development."],
+            "keywords": [
+              {
+                "term": "Great Leap Forward",
+                "meaning": "China's 1958 campaign to industrialise quickly."
+              },
+              {
+                "term": "Commune system",
+                "meaning": "Collective farming in China."
+              },
+              {
+                "term": "One-child policy",
+                "meaning": "China's population control policy from 1979."
+              },
+              {
+                "term": "Human Development Index",
+                "meaning": "A measure combining health, education and income."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Three neighbours",
+                "steps": [
+                  "Ask: India, China and Pakistan started their journeys at about the same time. Which grew fastest and why?"
+                ],
+                "ask": ["What would you need to compare?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Compare table",
+                "steps": [
+                  "Groups fill a table: population growth, sex ratio, urbanisation, GDP growth, share of sectors, life expectancy, literacy (using rounded figures given by the teacher)."
+                ],
+                "ask": ["Where is India ahead? Behind?"],
+                "materials": ["Data sheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Paths: India mixed economy with planning (1951); China command economy (Great Leap Forward, Cultural Revolution), reforms from 1978; Pakistan mixed economy with swings between public and private sectors.",
+                  "Demography: China's one-child policy and ageing; India and Pakistan with faster population growth; sex ratios; urbanisation.",
+                  "Growth: China's very fast growth led by manufacturing; India's by services; Pakistan slower and unstable.",
+                  "Human development: China ahead in HDI, literacy and health; lessons: reforms with social investment."
+                ],
+                "ask": ["Why did China's reforms in 1978 succeed?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Lessons",
+                "steps": ["Groups write two lessons India can learn from China's experience."],
+                "ask": ["Is everything worth copying?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name one reform China started in 1978."
+                ]
+              }
+            ],
+            "recap": "India, China and Pakistan began planned development around the same time. China moved from a command economy to market reforms in 1978, growing fastest through manufacturing and investing in health and education. India grew through services, and Pakistan's growth was slower and less steady. Comparing them shows the value of reforms combined with human development.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "China began economic reforms in",
+                  "options": ["1949", "1978", "1991", "1958"],
+                  "answer": 1
+                },
+                {
+                  "level": "easy",
+                  "q": "The Great Leap Forward was a campaign in",
+                  "options": ["India", "China", "Pakistan", "Japan"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "India's recent growth has been led mainly by",
+                  "options": ["agriculture", "services", "mining", "manufacturing only"],
+                  "answer": 1
+                },
+                {
+                  "level": "medium",
+                  "q": "China's one-child policy led to",
+                  "options": [
+                    "more young people",
+                    "an ageing population",
+                    "faster population growth",
+                    "higher fertility"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "level": "hard",
+                  "q": "Of the three countries, the highest HDI is generally found in",
+                  "options": ["India", "China", "Pakistan", "all equal"],
+                  "answer": 1
+                }
+              ],
+              "short": [
+                {
+                  "q": "What was the commune system?",
+                  "answer": "Collective farming where peasants worked land together under state control in China."
+                },
+                {
+                  "q": "Give one reason for China's fast growth.",
+                  "answer": "Market reforms with heavy investment in manufacturing, infrastructure, health and education."
+                },
+                {
+                  "q": "Name one problem in Pakistan's growth.",
+                  "answer": "Political instability and reliance on foreign aid (also slow industrial growth)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
