@@ -1,0 +1,145 @@
+{
+  "id": "heart",
+  "title": "The human heart",
+  "subject": "Biology",
+  "level": "Class 10",
+  "goal": "Tap a part of the heart to zoom in, or open the mind map.",
+  "intro": "This is a real-looking human heart. It is about the size of your fist and beats about 72 times a minute.",
+  "hero": {
+    "src": "/assets/explore/heart/heart.webp",
+    "alt": "A human heart, front view",
+    "kind": "cutout"
+  },
+  "nodes": [
+    {
+      "id": "aorta",
+      "label": "Aorta",
+      "at": [56, 12],
+      "img": "/assets/explore/heart/aorta.webp",
+      "fact": "The aorta is the largest artery. It carries oxygen-rich blood from the left ventricle to the whole body.",
+      "facts": ["Its thick, elastic wall takes the high pressure of each beat.", "In an adult it is about 2.5 cm wide."]
+    },
+    {
+      "id": "vena-cava",
+      "label": "Vena cava",
+      "at": [20, 15],
+      "img": "/assets/explore/heart/vena-cava.webp",
+      "fact": "The two venae cavae are the biggest veins. They bring blood that has used up its oxygen back into the right atrium.",
+      "facts": [
+        "The superior vena cava brings blood from the head and arms.",
+        "The inferior vena cava brings blood from the lower body."
+      ]
+    },
+    {
+      "id": "pulmonary-artery",
+      "label": "Pulmonary artery",
+      "at": [70, 25],
+      "img": "/assets/explore/heart/pulmonary-artery.webp",
+      "fact": "The pulmonary artery carries deoxygenated blood from the right ventricle to the lungs.",
+      "facts": [
+        "It is the only artery in an adult that carries deoxygenated blood.",
+        "It splits into two branches, one for each lung."
+      ]
+    },
+    {
+      "id": "chambers",
+      "label": "Four chambers",
+      "img": "/assets/explore/heart/heart-chambers.webp",
+      "fact": "Inside, the heart has four chambers: two atria on top that receive blood, and two ventricles below that pump it out.",
+      "facts": ["A wall called the septum keeps oxygen-rich and oxygen-poor blood apart."],
+      "children": [
+        {
+          "id": "right-atrium",
+          "label": "Right atrium",
+          "img": {
+            "src": "/assets/explore/heart/heart-chambers.webp",
+            "focus": [22, 32],
+            "zoom": 2.6
+          },
+          "fact": "The right atrium receives deoxygenated blood from the whole body."
+        },
+        {
+          "id": "right-ventricle",
+          "label": "Right ventricle",
+          "at": [34, 62],
+          "img": {
+            "src": "/assets/explore/heart/heart-chambers.webp",
+            "focus": [24, 66],
+            "zoom": 2.6
+          },
+          "fact": "The right ventricle pumps deoxygenated blood to the lungs."
+        },
+        {
+          "id": "left-atrium",
+          "label": "Left atrium",
+          "img": {
+            "src": "/assets/explore/heart/heart-chambers.webp",
+            "focus": [66, 32],
+            "zoom": 2.6
+          },
+          "fact": "The left atrium receives oxygen-rich blood from the lungs through the pulmonary veins."
+        },
+        {
+          "id": "left-ventricle",
+          "label": "Left ventricle",
+          "at": [80, 68],
+          "img": {
+            "src": "/assets/explore/heart/heart-chambers.webp",
+            "focus": [70, 70],
+            "zoom": 2.4
+          },
+          "fact": "The left ventricle has the thickest wall, because it pumps blood to the whole body."
+        }
+      ]
+    },
+    {
+      "id": "valves",
+      "label": "Valves",
+      "img": {
+        "src": "/assets/explore/heart/heart-valve.webp",
+        "fit": "cover"
+      },
+      "fact": "Valves are flaps that let blood flow only one way, so it never flows back.",
+      "facts": ["The lub-dub sound of a heartbeat is the valves closing."]
+    },
+    {
+      "id": "coronary",
+      "label": "Coronary arteries",
+      "at": [55, 56],
+      "img": {
+        "src": "/assets/explore/heart/heart.webp",
+        "focus": [55, 58],
+        "zoom": 2.6
+      },
+      "fact": "The coronary arteries on the surface bring oxygen to the heart muscle itself.",
+      "facts": ["A blocked coronary artery causes a heart attack."]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NCERT Class 10 Science, Life Processes (syllabus reference)",
+      "url": "https://ncert.nic.in/textbook.php"
+    }
+  ],
+  "credit": "Pictures: original MagicTouch images made with AI for Maqsusi EduTech (2026). Facts written by MagicTouch; check before approval.",
+  "model3d": {
+    "kind": "heart",
+    "parts": {
+      "coronary": "coronary-artery"
+    },
+    "model": {
+      "src": "/assets/explore/heart/heart-3d.glb",
+      "gloss": 0.6,
+      "credit": "3D heart: original MagicTouch model made with AI from our own heart pictures (Maqsusi EduTech, 2026).",
+      "parts": {
+        "aorta": [0, 1.54, 0.26],
+        "vena-cava": [-0.91, 1.38, 0.18],
+        "pulmonary-artery": [0.71, 1.13, 0.43],
+        "right-ventricle": [-0.55, -0.44, 1.26],
+        "left-ventricle": [0.88, -0.66, 1.17],
+        "coronary-artery": [0.29, -0.39, 1.21],
+        "right-atrium": [-1.1, 0.39, 0.52]
+      }
+    }
+  }
+}

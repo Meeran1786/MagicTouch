@@ -1,0 +1,1119 @@
+{
+  "board": "cbse",
+  "level": "inter-1",
+  "subject": "informatics-practices",
+  "subjectName": "Informatics Practices",
+  "status": "draft",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "note": "Chapter names follow the NCERT textbooks prescribed by CBSE for 2026-27. Check against the textbook before approval.",
+  "chapters": [
+    {
+      "id": "computer-system",
+      "title": "Computer System",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Computer system",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe the evolution of computing devices.",
+              "Describe components, input and output devices.",
+              "Explain memory units, types, data deletion and recovery.",
+              "Classify software."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Hardware",
+                "meaning": "The physical parts of a computer."
+              },
+              {
+                "term": "Software",
+                "meaning": "Programs and instructions that run on hardware."
+              },
+              {
+                "term": "Secondary memory",
+                "meaning": "Non-volatile storage like hard disks and SSDs."
+              },
+              {
+                "term": "Data recovery",
+                "meaning": "Getting back deleted or lost data from storage."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Then and now",
+                "steps": ["Pictures of an abacus, ENIAC and a smartphone."],
+                "ask": ["What changed? What stayed the same?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Device hunt",
+                "steps": [
+                  "Groups list every input, output and storage device in the school.",
+                  "They classify each and note its use."
+                ],
+                "ask": ["Is a touchscreen input or output?"],
+                "materials": ["Survey sheet"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Computing evolved from the abacus, Pascaline and Babbage's Analytical Engine to ENIAC, transistors, integrated circuits, microprocessors and today's mobile and cloud devices.",
+                  "Components: input (keyboard, mouse, scanner, microphone, sensors), CPU (ALU, control unit, registers), memory, output (monitor, printer, speaker, projector), storage.",
+                  "Memory units: bit, byte, KB, MB, GB, TB. Primary memory: RAM (volatile), ROM, cache. Secondary: HDD, SSD, pen drive, memory card, optical discs.",
+                  "Deleting a file usually only marks its space free, so it can often be recovered with tools; secure deletion overwrites data. Old devices should be wiped before disposal to protect privacy.",
+                  "Software: system software (operating system, device drivers, utilities), programming tools and language translators, application software (general purpose like spreadsheets; specific purpose like a school ERP). Open source and proprietary software."
+                ],
+                "ask": ["Why can deleted data sometimes be recovered?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Wipe before you give",
+                "steps": ["Pairs write steps to safely give away an old phone."],
+                "ask": ["Which data is most sensitive?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name two input and two output devices."
+                ]
+              }
+            ],
+            "recap": "Computers evolved from simple aids to modern devices. They have input, CPU, memory and output units, store data in primary and secondary memory, and run system and application software.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A scanner is an",
+                  "options": ["input device", "output device", "storage device", "CPU"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "RAM is",
+                  "options": ["volatile", "non-volatile", "secondary", "optical"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "1 GB equals",
+                  "options": ["1024 MB", "1000 KB", "1024 KB", "8 MB"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "An operating system is",
+                  "options": ["system software", "application software", "hardware", "a virus"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Secure deletion of data means",
+                  "options": [
+                    "overwriting the storage",
+                    "only emptying recycle bin",
+                    "renaming files",
+                    "closing the file"
+                  ],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is an SSD?",
+                  "answer": "A solid state drive, fast secondary storage with no moving parts."
+                },
+                {
+                  "q": "Give an example of specific-purpose software.",
+                  "answer": "A school fee or railway booking program."
+                },
+                {
+                  "q": "Why is cache used?",
+                  "answer": "To speed up access to frequently used data."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "getting-started-with-python",
+      "title": "Getting Started with Python",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Getting started with Python",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Run Python in interactive and script modes.",
+              "Use identifiers, keywords, variables, constants and comments.",
+              "Use data types, operators, precedence and expressions.",
+              "Use input, output, type conversion and debugging."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Variable",
+                "meaning": "A name that refers to a value in memory."
+              },
+              {
+                "term": "Expression",
+                "meaning": "A combination of values and operators that is evaluated."
+              },
+              {
+                "term": "Type conversion",
+                "meaning": "Changing a value's type, like int('5')."
+              },
+              {
+                "term": "Debugging",
+                "meaning": "Finding and fixing errors in a program."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Python as calculator",
+                "steps": ["Type 25 * 4 + 10 in the Python shell."],
+                "ask": ["What does Python do? What else could it do?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Operator trials",
+                "steps": [
+                  "Pairs try / // % ** and relational and logical operators in the shell.",
+                  "They record results and explain precedence in 3 + 4 * 2."
+                ],
+                "ask": ["Which operator gives the remainder?"],
+                "materials": ["Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Python is simple, free, interpreted and widely used in data science. Interactive mode (shell) and script mode (.py files).",
+                  "Program structure: statements, indentation for blocks. Identifiers follow naming rules; keywords are reserved; variables hold values; comments start with #.",
+                  "Data types: int, float, complex, bool, str, list, tuple, dict, None. Mutable (list, dict) and immutable (int, str, tuple).",
+                  "Operators: arithmetic, relational, logical, assignment, identity, membership. Precedence: ** then * / // % then + - then relational then not, and, or.",
+                  "input() returns a string; int() and float() convert. print() displays output. Errors: syntax, logical and runtime; debugging finds and fixes them."
+                ],
+                "ask": ["Why does input() need conversion for maths?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Bill calculator",
+                "steps": [
+                  "Pairs write a program that reads price and quantity and prints the total with 5 per cent GST."
+                ],
+                "ask": ["Which types are used?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What is the output of 3 + 4 * 2?"
+                ]
+              }
+            ],
+            "recap": "Python programs use variables, data types and operators with precedence, take input as strings and need debugging to fix syntax, logical and runtime errors.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The # symbol begins a",
+                  "options": ["comment", "string", "loop", "list"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "3 + 4 * 2 equals",
+                  "options": ["11", "14", "10", "9"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "type(5.0) is",
+                  "options": ["float", "int", "str", "bool"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Which is a keyword?",
+                  "options": ["while", "total", "marks", "name1"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "'5' + '5' gives",
+                  "options": ["'55'", "10", "error", "'10'"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is script mode?",
+                  "answer": "Writing a program in a .py file and running it."
+                },
+                {
+                  "q": "Name two immutable types.",
+                  "answer": "int, float, str or tuple."
+                },
+                {
+                  "q": "What is a runtime error?",
+                  "answer": "An error that occurs while the program runs."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flow-of-control-in-python",
+      "title": "Flow of Control in Python",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Flow of control in Python",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Use if, if-else and if-elif-else.",
+              "Use for and while loops with range.",
+              "Write programs with decisions and repetition.",
+              "Trace loops and avoid infinite loops."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Condition",
+                "meaning": "An expression that is True or False."
+              },
+              {
+                "term": "Selection",
+                "meaning": "Choosing which statements run based on a condition."
+              },
+              {
+                "term": "Iteration",
+                "meaning": "Repeating statements with a loop."
+              },
+              {
+                "term": "range()",
+                "meaning": "Generates a sequence of numbers for loops."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Grade machine",
+                "steps": ["Marks 92, 76, 45: what grade does each get?"],
+                "ask": ["How would a program decide?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Loop practice",
+                "steps": [
+                  "Pairs write loops to print 1 to 10, even numbers up to 20, and a multiplication table.",
+                  "They trace the variable values."
+                ],
+                "ask": ["Which loop suits counting?"],
+                "materials": ["Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Decisions: if condition: block; if-else; if-elif-else for many conditions. Indentation marks blocks.",
+                  "for loops iterate over sequences or range(start, stop, step); stop is excluded.",
+                  "while loops repeat while a condition is True; update the variable to avoid infinite loops.",
+                  "Programs: largest of three numbers, grade calculator, sum of first n numbers, factorial, table of a number, even or odd.",
+                  "Tracing: write the value of each variable after each step to predict output."
+                ],
+                "ask": ["Why does a while loop need its variable updated?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Number guessing",
+                "steps": ["Pairs write a loop that keeps asking for a guess until it matches a secret number."],
+                "ask": ["Which loop is better here?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What does range(1, 10, 2) give?"
+                ]
+              }
+            ],
+            "recap": "Programs make decisions with if-elif-else and repeat work with for and while loops; tracing helps predict output and avoid infinite loops.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "range(1, 6) gives",
+                  "options": ["1 to 5", "1 to 6", "0 to 5", "0 to 6"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "For many conditions we use",
+                  "options": ["if-elif-else", "for", "while", "range"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "list(range(1, 10, 2)) is",
+                  "options": ["[1, 3, 5, 7, 9]", "[2, 4, 6, 8]", "[1, 2, ... 10]", "[1, 10, 2]"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "A loop that never stops is",
+                  "options": ["infinite", "nested", "finite", "selection"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "for i in range(5, 0, -1): prints",
+                  "options": ["5 4 3 2 1", "1 2 3 4 5", "5 4 3 2 1 0", "nothing"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is iteration?",
+                  "answer": "Repeating statements with a loop."
+                },
+                {
+                  "q": "Write code for sum of 1 to n.",
+                  "answer": "s = 0; for i in range(1, n + 1): s += i"
+                },
+                {
+                  "q": "Why is indentation important?",
+                  "answer": "It marks which statements belong to a block."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lists-and-dictionaries",
+      "title": "Lists and Dictionaries",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Lists and dictionaries",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Create lists and use indexing, slicing and operations.",
+              "Use list methods and built-in functions.",
+              "Create dictionaries and access, add and update items.",
+              "Use dictionary methods in programs."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "List",
+                "meaning": "An ordered, mutable collection in square brackets."
+              },
+              {
+                "term": "Dictionary",
+                "meaning": "A mutable collection of key-value pairs in curly braces."
+              },
+              {
+                "term": "Slicing",
+                "meaning": "Getting part of a list with [start:end]."
+              },
+              {
+                "term": "Key",
+                "meaning": "A unique identifier in a dictionary."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Marks register",
+                "steps": ["Store five students' marks: as a list or as names with marks?"],
+                "ask": ["Which is easier to search by name?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "List and dict lab",
+                "steps": [
+                  "Pairs make marks = [78, 92, 65] and use append, sort, max, sum.",
+                  "Then they make d = {'Asha': 78} and add, update and loop through items."
+                ],
+                "ask": ["When is a dictionary better?"],
+                "materials": ["Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Lists: L = [10, 20, 30]; indexing L[0], L[-1]; slicing L[1:3]; operations + * in; traversal with for.",
+                  "List methods: append, extend, insert, remove, pop, index, count, sort, reverse; functions len, max, min, sum, sorted, list().",
+                  "Dictionaries: d = {'name': 'Asha', 'marks': 90}; access d['name']; add or update d['city'] = 'Pune'; delete del d['city']; in checks keys.",
+                  "Dictionary methods: keys(), values(), items(), get(), update(), pop(), clear(), len().",
+                  "Programs: average marks from a list, count frequency of items, store and search phone numbers."
+                ],
+                "ask": ["Why are dictionaries faster for searching by name?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Phone book",
+                "steps": ["Pairs build a phone book dictionary and look up a name entered by the user."],
+                "ask": ["What if the name is missing?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Give one difference between a list and a dictionary."
+                ]
+              }
+            ],
+            "recap": "Lists store ordered items accessed by index; dictionaries store key-value pairs accessed by key. Both are mutable and have many useful methods.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "L = [5, 3, 8]; L[1] is",
+                  "options": ["3", "5", "8", "error"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Dictionaries store",
+                  "options": ["key-value pairs", "only numbers", "only lists", "rows"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "L.sort() on [5, 3, 8] gives",
+                  "options": ["[3, 5, 8]", "[8, 5, 3]", "[5, 3, 8]", "error"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "d.keys() returns",
+                  "options": ["all keys", "all values", "pairs", "length"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "d.get('x', 'NA') returns 'NA' when",
+                  "options": ["'x' is missing", "'x' exists", "always", "never"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does append() do?",
+                  "answer": "Adds an item at the end of a list."
+                },
+                {
+                  "q": "How do you update a dictionary value?",
+                  "answer": "d[key] = new value"
+                },
+                {
+                  "q": "What does items() return?",
+                  "answer": "All key-value pairs."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "introduction-to-numpy",
+      "title": "Introduction to NumPy",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Introduction to NumPy",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain what NumPy is and why arrays are useful.",
+              "Create NumPy arrays from lists.",
+              "Describe array attributes.",
+              "Perform simple operations on arrays."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "NumPy",
+                "meaning": "Numerical Python: a library for fast work with arrays."
+              },
+              {
+                "term": "Array",
+                "meaning": "A grid of values of the same type."
+              },
+              {
+                "term": "ndim",
+                "meaning": "The number of dimensions of an array."
+              },
+              {
+                "term": "shape",
+                "meaning": "The size of an array along each dimension."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "A million numbers",
+                "steps": ["Adding 1 to each of a million marks with a loop is slow."],
+                "ask": ["Is there a faster way?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Array lab",
+                "steps": [
+                  "Pairs import numpy as np, create a = np.array([10, 20, 30]) and a 2-D array of marks.",
+                  "They print a.ndim, a.shape, a.size, a.dtype and a + 5."
+                ],
+                "ask": ["How is a + 5 different for a list?"],
+                "materials": ["Computers with Python and NumPy"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "NumPy is a Python library for numerical computing; it is the base of data science tools like Pandas. Arrays are faster and use less memory than lists for numbers.",
+                  "Creating arrays: import numpy as np; np.array([1, 2, 3]) from a list; 2-D arrays from nested lists: np.array([[1, 2], [3, 4]]).",
+                  "Attributes: ndim (dimensions), shape (rows, columns), size (total elements), dtype (data type), itemsize.",
+                  "All elements of an array have the same type; mixed lists are converted (e.g. to strings or floats).",
+                  "Operations work element-wise: a + 5, a * 2, a + b; list + adds lists together instead."
+                ],
+                "ask": ["Why must all NumPy array elements have the same type?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Marks array",
+                "steps": ["Pairs store marks of 4 students in 3 subjects as a 2-D array and find its shape."],
+                "ask": ["What does each number in the shape mean?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name three attributes of a NumPy array."
+                ]
+              }
+            ],
+            "recap": "NumPy arrays store same-type numbers efficiently, are created from lists, have attributes like ndim, shape and size, and support fast element-wise operations.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "NumPy is usually imported as",
+                  "options": ["np", "pd", "plt", "nm"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "np.array([1, 2, 3]) creates",
+                  "options": ["a 1-D array", "a 2-D array", "a list", "a dictionary"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "For np.array([[1, 2, 3], [4, 5, 6]]), shape is",
+                  "options": ["(2, 3)", "(3, 2)", "6", "(1, 6)"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "a = np.array([1, 2]); a * 2 gives",
+                  "options": ["[2 4]", "[1 2 1 2]", "error", "[1 2 2]"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "size of a 3 by 4 array is",
+                  "options": ["12", "7", "3", "4"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is ndim?",
+                  "answer": "The number of dimensions."
+                },
+                {
+                  "q": "Why use arrays over lists for numbers?",
+                  "answer": "Faster and use less memory."
+                },
+                {
+                  "q": "What is dtype?",
+                  "answer": "The data type of array elements."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "database-concepts",
+      "title": "Database Concepts",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Database concepts",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the need for databases.",
+              "Describe DBMS and its advantages.",
+              "Explain the relational model terms.",
+              "Explain candidate, primary and alternate keys."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Database",
+                "meaning": "An organised collection of related data."
+              },
+              {
+                "term": "DBMS",
+                "meaning": "Software to store, manage and retrieve data in databases."
+              },
+              {
+                "term": "Relation",
+                "meaning": "A table in the relational model."
+              },
+              {
+                "term": "Primary key",
+                "meaning": "A column that uniquely identifies each row."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Many registers",
+                "steps": ["A school stores the same student's address in three registers, and they don't match."],
+                "ask": ["How can one source of truth help?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Design a table",
+                "steps": [
+                  "Groups design a BOOK table for the library with columns and sample rows.",
+                  "They identify keys."
+                ],
+                "ask": ["Which column uniquely identifies each book?"],
+                "materials": ["Chart paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "File-based storage leads to redundancy, inconsistency, difficult access, poor security and sharing problems.",
+                  "A DBMS (MySQL, Oracle, MS Access) stores data centrally, controls access, reduces redundancy and keeps data consistent. Uses: banking, railways, schools, hospitals.",
+                  "Relational model: data in relations (tables). Attribute = column; tuple = row; domain = allowed values; degree = number of columns; cardinality = number of rows.",
+                  "Keys: candidate keys can uniquely identify rows; the primary key is the chosen one (unique, not null); alternate keys are the remaining candidates.",
+                  "Database schema describes structure; an instance is the data at a moment."
+                ],
+                "ask": ["Why must a primary key never be empty?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Key quiz",
+                "steps": ["Pairs pick keys for a table of mobile customers (Mobile, Aadhaar, Name, City)."],
+                "ask": ["Which would you choose and why?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Define degree and cardinality."
+                ]
+              }
+            ],
+            "recap": "Databases replace scattered files. A DBMS keeps data consistent and secure, and the relational model stores data in tables with keys that identify each row.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A column in a table is an",
+                  "options": ["attribute", "tuple", "relation", "instance"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "MySQL is a",
+                  "options": ["DBMS", "spreadsheet", "browser", "language only"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Number of rows is",
+                  "options": ["cardinality", "degree", "domain", "key"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "A primary key must be",
+                  "options": ["unique and not null", "repeated", "text only", "optional"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Candidate keys not chosen as primary are",
+                  "options": ["alternate keys", "foreign keys", "domains", "schemas"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is data redundancy?",
+                  "answer": "The same data stored many times."
+                },
+                {
+                  "q": "What is a tuple?",
+                  "answer": "A row of a table."
+                },
+                {
+                  "q": "Give two advantages of DBMS.",
+                  "answer": "Less redundancy, consistency, security, easy sharing."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "introduction-to-sql",
+      "title": "Introduction to SQL",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Introduction to SQL",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain SQL and its sublanguages DDL, DML and DQL.",
+              "Use MySQL data types and create, alter and drop tables.",
+              "Insert, update and delete data.",
+              "Query data with SELECT, WHERE, operators, BETWEEN and NULL."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "SQL",
+                "meaning": "Structured Query Language for relational databases."
+              },
+              {
+                "term": "DDL",
+                "meaning": "Commands that define structure: CREATE, ALTER, DROP."
+              },
+              {
+                "term": "DML",
+                "meaning": "Commands that change data: INSERT, UPDATE, DELETE."
+              },
+              {
+                "term": "DQL",
+                "meaning": "Command to query data: SELECT."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Ask precisely",
+                "steps": ["Show me students from Pune with marks over 80."],
+                "ask": ["How do we write this so a computer understands?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "SQL lab",
+                "steps": [
+                  "Pairs create a STUDENT table, insert rows, update one mark and delete a row.",
+                  "They run SELECT queries with WHERE, AND, BETWEEN and IS NULL."
+                ],
+                "ask": ["What happens if DELETE has no WHERE?"],
+                "materials": ["Computers with MySQL"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "SQL is easy, standard and works with many DBMSs. MySQL is a free, open-source DBMS.",
+                  "Data types: CHAR(n), VARCHAR(n), INT, FLOAT, DATE.",
+                  "DDL: CREATE DATABASE school; USE school; CREATE TABLE STUDENT (Roll INT PRIMARY KEY, Name VARCHAR(30), Marks INT); ALTER TABLE to add or drop columns; DROP TABLE; DESCRIBE STUDENT.",
+                  "DML: INSERT INTO STUDENT VALUES (1, 'Asha', 88); UPDATE STUDENT SET Marks = 90 WHERE Roll = 1; DELETE FROM STUDENT WHERE Roll = 3.",
+                  "DQL: SELECT * or columns FROM table WHERE condition; relational operators (= < > <= >= <>), logical operators (AND, OR, NOT), BETWEEN, IS NULL and IS NOT NULL."
+                ],
+                "ask": ["Why is a WHERE clause important with UPDATE and DELETE?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Query writing",
+                "steps": ["Pairs write five queries for a BOOK table."],
+                "ask": ["Which query uses BETWEEN?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Give one DDL, one DML and one DQL command."
+                ]
+              }
+            ],
+            "recap": "SQL creates and changes table structure with DDL, changes data with DML and queries data with SELECT, using conditions with WHERE, operators, BETWEEN and NULL checks.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "SELECT belongs to",
+                  "options": ["DQL", "DDL", "DML", "none"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "ALTER TABLE is a",
+                  "options": ["DDL command", "DML command", "DQL command", "function"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "To change existing values use",
+                  "options": ["UPDATE", "ALTER", "INSERT", "CREATE"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Marks BETWEEN 50 AND 60 includes",
+                  "options": ["50 and 60", "only 51 to 59", "only 50", "none"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "To find rows with no phone number use",
+                  "options": ["Phone IS NULL", "Phone = NULL", "Phone == ''", "NOT Phone"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does DESCRIBE do?",
+                  "answer": "Shows the structure of a table."
+                },
+                {
+                  "q": "Write a query to show all students.",
+                  "answer": "SELECT * FROM STUDENT;"
+                },
+                {
+                  "q": "What does DROP TABLE do?",
+                  "answer": "Deletes the table and its data."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "emerging-trends",
+      "title": "Emerging Trends",
+      "book": "Informatics Practices",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Emerging trends",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain AI, machine learning and NLP.",
+              "Describe AR, VR and robotics.",
+              "Explain big data, IoT, sensors and smart cities.",
+              "Explain cloud computing models, grid computing and blockchain."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Machine learning",
+                "meaning": "Computers learning patterns from data."
+              },
+              {
+                "term": "Sensor",
+                "meaning": "A device that detects changes like heat, light or motion."
+              },
+              {
+                "term": "Cloud computing",
+                "meaning": "Using computing resources over the Internet."
+              },
+              {
+                "term": "Grid computing",
+                "meaning": "Many computers working together on one large task."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Smart helpers",
+                "steps": ["A phone unlocks by face, maps predict traffic, a fridge orders milk."],
+                "ask": ["Which technologies are at work?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Tech cards",
+                "steps": [
+                  "Groups match 10 real examples to AI, ML, NLP, AR, VR, robotics, big data, IoT, cloud, blockchain.",
+                  "They state one benefit and one risk for two of them."
+                ],
+                "ask": ["Which trend will matter most in 10 years?"],
+                "materials": ["Example cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "AI makes machines act intelligently; machine learning learns from data; NLP lets machines understand language (voice assistants, translation).",
+                  "AR adds digital information to the real view; VR creates a full virtual world; robotics builds machines that sense and act (industrial robots, drones).",
+                  "Big data: volume, velocity, variety, veracity and value; analytics finds patterns. IoT connects devices; sensors collect data; smart cities manage traffic, water and energy.",
+                  "Cloud computing: SaaS (ready software), PaaS (platform to build apps), IaaS (virtual hardware). Grid computing pools many computers.",
+                  "Blockchain is a shared, secure, decentralised ledger used for cryptocurrency, records and supply chains."
+                ],
+                "ask": ["What privacy risks come with IoT devices?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Future job",
+                "steps": ["Pairs describe a job in 2035 that uses two of these technologies."],
+                "ask": ["What skills does it need?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the three cloud service models."
+                ]
+              }
+            ],
+            "recap": "AI, ML, NLP, AR, VR, robotics, big data, IoT, cloud and blockchain are changing industries and daily life, with benefits and risks to manage.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A voice assistant uses",
+                  "options": ["NLP", "blockchain", "grid computing", "ROM"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Smart cities depend on",
+                  "options": ["sensors and IoT", "typewriters", "punch cards", "fax"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Google Docs is an example of",
+                  "options": ["SaaS", "IaaS", "PaaS", "grid computing"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "A fully computer-generated 3D world is",
+                  "options": ["VR", "AR", "IoT", "NLP"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Blockchain records are hard to change because they are",
+                  "options": [
+                    "linked and shared across many computers",
+                    "stored on one PC",
+                    "written on paper",
+                    "deleted daily"
+                  ],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is AR?",
+                  "answer": "Digital information added to the real-world view."
+                },
+                {
+                  "q": "What is big data?",
+                  "answer": "Very large, fast and varied data."
+                },
+                {
+                  "q": "What is IaaS?",
+                  "answer": "Renting virtual hardware like servers over the Internet."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

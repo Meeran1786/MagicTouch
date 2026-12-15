@@ -8,19 +8,28 @@
 //   node server/cloud-index.js short-name <id> <short>    → gives a school its own address (short.<domain>)
 //   node server/cloud-index.js schools                    → lists the schools and when each last synced
 //   node server/cloud-index.js set-owner <name>           → makes the owner console's login (/owner/)
+//   node server/cloud-index.js hosting <id> online|school → MagicTouch hosts the school (online) or not
+//   node server/cloud-index.js setup-link <id>            → a new one-time setup link for an online school
+//
+// A school MagicTouch hosts online (server/cloud.js) is served in full at https://<short>.<domain>/:
+// the school home at "/" (School admin, Teacher, Student, Parent, Wall), from its own store.
 //
 // Settings: PORT=8095, HOST=0.0.0.0, MT_CLOUD_DIR=./cloud-data, MT_CLOUD_DOMAIN (such as
 // magictouch.maqsusi.education: each school with a short name is then served at
 // https://<short>.magictouch.maqsusi.education/tutor/ and /parent/ too; needs wildcard DNS and a
 // wildcard certificate, or Caddy's on-demand certificates asking GET /tls-check?domain=…). Put it behind https (a reverse proxy with a certificate) before schools use it.
+// ANTHROPIC_API_KEY (in app/.env or the environment) lets an online school whose owner-console entry
+// has "AI question writer" ticked use MagicTeacher's Write with AI (server/ai-writer.js).
 // MT_CLOUD_HOSTED=demo also lets demo.<domain> (served by the online demo school) get a certificate.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createCloud } from "./cloud.js";
-import { MIME, SECURITY_HEADERS } from "./index.js";
-import { ONLINE, RESERVED_SLUGS } from "../public/shared/online.js";
+import { createAiWriter, readEnvFiles } from "./ai-writer.js";
+import { MIME, SECURITY_HEADERS, createServer } from "./index.js";
+import { USAGE, dayKey } from "./api.js";
+import { ONLINE, RESERVED_SLUGS, slugOfHost } from "../public/shared/online.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.resolve(HERE, "..", "public");
@@ -39,6 +48,48 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
     res.writeHead(status, { ...SECURITY_HEADERS, ...headers });
     res.end(body);
   };
+  // the schools MagicTouch hosts online: one full school server each (the same one a school PC runs),
+  // made when its address is first opened; the store is the school's own
+  const hostedServers = new Map(); // id → request handler
+  function hostedHandler(id) {
+    const h = cloud.hosted && cloud.hosted(id);
+    if (!h) return null;
+    if (!hostedServers.has(id)) {
+      const srv = createServer({
+        store: h.store,
+        publicDir,
+        signup: "never",
+        licence: h.licence,
+        activation: h.activation,
+        behindProxy: true,
+        // the AI writer is there for every hosted school; the owner console's tick (the licence) turns it on
+        ai: createAiWriter({ usageFile: h.aiUsageFile }),
+      });
+      hostedServers.set(id, { handle: srv.listeners("request")[0], store: h.store });
+    }
+    return hostedServers.get(id).handle;
+  }
+  // tidy the hosted schools once an hour, as a school PC does: expired sign-ins, old usage totals
+  const tidy = setInterval(
+    () => {
+      for (const { store } of hostedServers.values())
+        store
+          .purgeExpired(Date.now(), dayKey(Date.now() - USAGE.keepDays * 864e5))
+          .catch((e) => console.error("[tidy]", e.message));
+    },
+    60 * 60 * 1000,
+  );
+  tidy.unref();
+  // payment reminders: checked every hour, sent once a day from 9 am (see cloud.runReminders)
+  const remind = setInterval(
+    () =>
+      cloud
+        .runReminders()
+        .then((r) => r.sent + r.failed && console.log(`[reminders] sent ${r.sent}, failed ${r.failed}`))
+        .catch((e) => console.error("[reminders]", e.message)),
+    60 * 60 * 1000,
+  );
+  remind.unref();
   function fileFor(urlPath) {
     let p;
     try {
@@ -98,6 +149,18 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
     }
     // ms.magictouch.maqsusi.education/… is the same as /s/<that school's id>/…
     const own = cloud.schoolOfHost && cloud.schoolOfHost(req.headers.host);
+    // a school's address that is not (or no longer) on MagicTouch: never the owner console
+    if (!own && cloud.domain && slugOfHost(req.headers.host, cloud.domain))
+      return send(res, 404, { "Content-Type": "text/plain; charset=utf-8" }, "This school is not on MagicTouch.");
+    // a school MagicTouch hosts online: its whole school server (school home at "/", every role)
+    if (own && url.pathname !== "/api/cloud/sync") {
+      const full = hostedHandler(own);
+      if (full) {
+        if (/^\/(owner|api\/owner)(\/|$)/.test(url.pathname))
+          return send(res, 404, { "Content-Type": "text/plain; charset=utf-8" }, "Not found");
+        return full(req, res);
+      }
+    }
     if (own && url.pathname !== "/api/cloud/sync" && !url.pathname.startsWith("/s/")) {
       if (url.pathname === "/") return send(res, 302, { Location: "/tutor/" }, "");
       if (/^\/(tutor|parent|api)(\/|$)/.test(url.pathname)) url.pathname = `/s/${own}${url.pathname}`;
@@ -144,6 +207,7 @@ export function createCloudServer({ cloud, publicDir = PUBLIC }) {
 }
 
 async function main() {
+  readEnvFiles([path.join(HERE, "..", ".env"), path.join(HERE, "..", "..", ".env")]);
   const dir = path.resolve(process.env.MT_CLOUD_DIR || path.join(HERE, "..", "cloud-data"));
   const cloud = createCloud({ dir, domain: process.env.MT_CLOUD_DOMAIN || "" });
   const [cmd, arg, arg2] = process.argv.slice(2);
@@ -155,6 +219,16 @@ async function main() {
           (home ? `  Address:    ${home}/tutor/ and ${home}/parent/\n` : "") +
           "Type both into the school's School view → Online. The key is shown only now.",
       );
+      return;
+    }
+    if (cmd === "hosting") {
+      if (!["online", "school"].includes(arg2)) throw new Error("Say online or school.");
+      const home = cloud.setHosting(arg, arg2);
+      console.log(`Done: the school runs ${arg2 === "online" ? "online at " + home : "on its own computer"}.`);
+      return;
+    }
+    if (cmd === "setup-link") {
+      console.log(`Setup link (works once; send it to the school admin):\n  ${await cloud.newSetupLink(arg)}`);
       return;
     }
     if (cmd === "short-name") {

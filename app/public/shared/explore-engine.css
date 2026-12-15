@@ -1,0 +1,698 @@
+/* MagicTouch Explore (/shared/explore-engine.js): real pictures with zoom, and a mind map.
+   Studio palette and the Gold Standard split; transform and opacity only; IR-pen targets ≥ 56 px. */
+
+.xp .st-stage-holder {
+  align-items: stretch;
+}
+.xp-stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  background: radial-gradient(70% 60% at 50% 42%, #ffffff 0%, #fbf7fa 55%, #f1e6ee 100%), var(--mt-white);
+}
+.xp-stage::after {
+  /* a soft studio vignette, so a cut-out picture stands in light, not on a white box */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 120px rgba(99, 22, 84, 0.08);
+  border-radius: inherit;
+}
+.xp-stage.xp-swap .xp-world {
+  animation: xp-swap 0.5s ease;
+}
+@keyframes xp-swap {
+  from {
+    opacity: 0;
+  }
+}
+.xp-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  transition: transform 0.95s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+.xp-pic,
+.xp-mind {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.45s;
+}
+.xp-stage.xp-mapmode .xp-pic,
+.xp-stage:not(.xp-mapmode) .xp-mind {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- the real picture ---------- */
+.xp-hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.xp-hero > img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+.xp-hero.xp-cutout > img {
+  filter: drop-shadow(0 18px 22px rgba(61, 14, 55, 0.22)) drop-shadow(0 2px 4px rgba(61, 14, 55, 0.18));
+}
+.xp-hero.xp-map > img {
+  border-radius: 14px;
+  box-shadow: var(--mt-shadow);
+}
+.xp-ground {
+  /* contact shadow under a cut-out */
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -3%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(61, 14, 55, 0.22), rgba(61, 14, 55, 0));
+}
+.xp-route {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.xp-route-case {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.xp-route-line {
+  fill: none;
+  stroke: #2b7fd0;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* hotspots: a pulsing ring the pen can hit, with its name */
+.xp-spot {
+  position: absolute;
+  z-index: 3;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.xp-spot i {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: var(--mt-white);
+  border: 6px solid var(--mt-magenta);
+  box-shadow: 0 3px 10px rgba(61, 14, 55, 0.35);
+}
+.xp-spot::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 3px solid rgba(204, 48, 84, 0.6);
+  animation: xp-ping 2.2s ease-out infinite;
+}
+@keyframes xp-ping {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.xp-spot-tag {
+  position: absolute;
+  left: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font: 700 20px var(--mt-body);
+  color: var(--mt-plum-dark);
+  background: rgba(255, 255, 255, 0.94);
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(61, 14, 55, 0.16);
+}
+.xp-spot.xp-left .xp-spot-tag {
+  left: auto;
+  right: 50px;
+}
+.xp-spot.xp-on i {
+  background: var(--mt-magenta);
+  border-color: #fff;
+}
+.xp-spot.xp-on .xp-spot-tag {
+  background: var(--mt-plum);
+  color: #fff;
+}
+/* zoomed in, the camera scales the world: the pins and names keep about their own size */
+.xp-spot {
+  transform: scale(var(--inv, 1));
+  transition: transform 0.95s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* the part's own real picture, in a window that pops up beside the zoomed point */
+.xp-inset {
+  position: absolute;
+  z-index: 5;
+  right: 22px;
+  bottom: 22px;
+  width: min(34%, 320px);
+  padding: 12px 12px 10px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 40px rgba(61, 14, 55, 0.22);
+}
+.xp-inset.xp-inset-left {
+  right: auto;
+  left: 22px;
+}
+.xp-inset.xp-pop {
+  animation: xp-pop 0.55s var(--mt-spring) 0.45s both;
+}
+@keyframes xp-pop {
+  from {
+    transform: scale(0.6) translateY(20px);
+    opacity: 0;
+  }
+}
+.xp-inset-pic {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #fff 0%, #f5edf2 70%, #ead9e4 100%) center / cover no-repeat;
+}
+.xp-inset-pic > img,
+.xp-disc > img,
+.xp-card-pic > img {
+  position: absolute;
+  inset: 8%;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 10px rgba(61, 14, 55, 0.2));
+}
+.xp-cover > img {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  filter: none !important;
+}
+.xp-crop {
+  background-repeat: no-repeat !important;
+}
+.xp-inset-name {
+  margin-top: 8px;
+  text-align: center;
+  font: 700 28px var(--mt-head);
+  color: var(--mt-plum-dark);
+}
+
+.xp-back {
+  position: absolute;
+  z-index: 6;
+  left: 18px;
+  top: 16px;
+  min-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mt-plum);
+  color: #fff;
+  font: 700 22px var(--mt-body);
+  box-shadow: 0 8px 20px rgba(61, 14, 55, 0.3);
+  cursor: pointer;
+}
+.xp-back svg {
+  width: 26px;
+  height: 26px;
+}
+.xp-busy {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 18px 28px;
+  border-radius: 18px;
+  background: var(--mt-plum-dark);
+  color: #fff;
+  font: 700 24px var(--mt-body);
+  box-shadow: 0 18px 40px rgba(61, 14, 55, 0.3);
+  animation: xp-breathe 1.4s ease-in-out infinite alternate;
+}
+@keyframes xp-breathe {
+  to {
+    opacity: 0.75;
+  }
+}
+.xp-credit {
+  position: absolute;
+  z-index: 4;
+  left: 18px;
+  bottom: 8px;
+  right: 40%;
+  font: 500 12px var(--mt-body);
+  color: rgba(61, 14, 55, 0.5);
+  pointer-events: none;
+}
+
+/* ---------- the mind map ---------- */
+.xp-links {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.xp-link {
+  fill: none;
+  stroke: var(--mt-plum);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.55;
+  stroke-dasharray: var(--len, 1000);
+  stroke-dashoffset: 0;
+  animation: xp-draw 0.7s ease-out both;
+  transition: opacity 0.3s;
+}
+.xp-kid-link {
+  stroke: var(--mt-orange);
+  stroke-width: 4;
+  opacity: 0.8;
+}
+@keyframes xp-draw {
+  from {
+    stroke-dashoffset: var(--len, 1000);
+  }
+}
+.xp-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  transform: translate(var(--x), var(--y));
+  animation: xp-grow 0.7s var(--mt-spring) both;
+  transition:
+    opacity 0.3s,
+    transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes xp-grow {
+  from {
+    transform: translate(var(--fx), var(--fy)) scale(0.2);
+    opacity: 0;
+  }
+}
+.xp-mid {
+  z-index: 3;
+  animation: none;
+  cursor: pointer;
+}
+.xp-hide {
+  opacity: 0 !important;
+  pointer-events: none;
+  animation: none !important;
+}
+/* a branch opened: everything else steps back, so the branch and its parts read on their own */
+.xp-mind.xp-focus .xp-node:not(.xp-kid):not(.xp-open) {
+  opacity: 0.12;
+}
+.xp-mind.xp-focus .xp-link:not(.xp-kid-link):not(.xp-open-link) {
+  opacity: 0.1;
+}
+.xp-node.xp-open {
+  z-index: 4;
+}
+.xp-kid {
+  z-index: 5;
+}
+.xp-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, #ffffff 0%, #f6eef3 65%, #e9d8e3 100%) center / cover no-repeat;
+  border: 6px solid #fff;
+  box-shadow:
+    0 14px 28px rgba(61, 14, 55, 0.2),
+    0 0 0 3px rgba(99, 22, 84, 0.18);
+}
+.xp-mid .xp-disc {
+  border-width: 8px;
+  box-shadow:
+    0 22px 44px rgba(61, 14, 55, 0.26),
+    0 0 0 5px var(--mt-plum);
+}
+.xp-node.xp-on .xp-disc,
+.xp-node.xp-open .xp-disc {
+  box-shadow:
+    0 14px 28px rgba(61, 14, 55, 0.25),
+    0 0 0 5px var(--mt-magenta);
+}
+.xp-disc.xp-noimg,
+.xp-card-pic.xp-noimg,
+.xp-inset-pic.xp-noimg {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, var(--mt-plum), var(--mt-magenta));
+}
+.xp-initial {
+  padding: 0 12%;
+  text-align: center;
+  font: 700 24px/1.15 var(--mt-head);
+  color: #fff;
+}
+.xp-mid .xp-initial {
+  font-size: 34px;
+}
+.xp-card-pic .xp-initial {
+  font-size: 20px;
+}
+.xp-node:has(.xp-noimg) > .xp-name {
+  display: none;
+}
+.xp-name {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 700 20px var(--mt-body);
+  color: var(--mt-plum-dark);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 4px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(61, 14, 55, 0.14);
+}
+.xp-name-mid {
+  font: 700 26px var(--mt-head);
+  background: var(--mt-plum);
+  color: #fff;
+}
+.xp-kid .xp-name {
+  font-size: 17px;
+}
+.xp-more {
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  min-width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: var(--mt-orange);
+  color: #fff;
+  font: 700 18px var(--mt-body);
+  box-shadow: 0 4px 10px rgba(61, 14, 55, 0.25);
+}
+
+/* ---------- the panel ---------- */
+.xp-title {
+  margin: 0;
+  font: 700 40px var(--mt-head);
+  color: var(--mt-plum-dark);
+}
+.xp-view button {
+  min-height: 56px;
+  font-size: 20px;
+}
+.xp-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--mt-radius);
+  background: var(--mt-tint);
+}
+.xp-ask-k {
+  font: 700 15px var(--mt-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mt-plum);
+}
+.xp-ask-row {
+  display: flex;
+  gap: 8px;
+}
+.xp-ask input {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 2px solid var(--mt-line);
+  border-radius: 14px;
+  font: 600 22px var(--mt-body);
+  color: var(--mt-ink);
+  background: #fff;
+}
+.xp-mic,
+.xp-go {
+  min-width: 56px;
+  min-height: 56px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  font: 700 22px var(--mt-body);
+}
+.xp-mic {
+  background: #fff;
+  color: var(--mt-plum);
+  box-shadow: inset 0 0 0 2px var(--mt-line);
+}
+.xp-mic svg {
+  width: 28px;
+  height: 28px;
+}
+.xp-mic.xp-listening {
+  background: var(--mt-magenta);
+  color: #fff;
+}
+.xp-go {
+  padding: 0 22px;
+  background: var(--mt-plum);
+  color: #fff;
+}
+.xp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.xp-chip {
+  min-height: 52px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mt-plum);
+  font: 700 19px var(--mt-body);
+  box-shadow: 0 2px 8px rgba(61, 14, 55, 0.1);
+  cursor: pointer;
+}
+.xp-ask-note:empty {
+  display: none;
+}
+.xp-ask-note {
+  font: 600 16px var(--mt-body);
+  color: var(--mt-mute);
+}
+.xp-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.xp-card-pic {
+  position: relative;
+  flex: none;
+  width: 132px;
+  height: 132px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #fff 0%, #f5edf2 70%, #ead9e4 100%) center / cover no-repeat;
+}
+.xp-card-k {
+  font: 700 14px var(--mt-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mt-magenta);
+}
+.xp-card-name {
+  margin: 2px 0 6px;
+  font: 700 30px var(--mt-head);
+  color: var(--mt-plum-dark);
+}
+.xp-card-fact {
+  margin: 0;
+  font: 600 21px/1.35 var(--mt-body);
+  color: var(--mt-ink);
+}
+.xp-card-facts {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  font: 500 18px/1.35 var(--mt-body);
+  color: var(--mt-mute);
+}
+.xp-card-facts:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-world,
+  .xp-node,
+  .xp-link,
+  .xp-inset.xp-pop {
+    transition: none !important;
+    animation: none !important;
+  }
+  .xp-spot::before {
+    animation: none;
+  }
+}
+
+.xp-back[hidden],
+.xp-inset[hidden],
+.xp-busy[hidden],
+.xp-mic[hidden] {
+  display: none;
+}
+.xp-zoomed .xp-credit {
+  opacity: 0;
+}
+.xp-mapmode .xp-inset {
+  width: min(25%, 220px);
+}
+.xp-mapmode .xp-inset-name {
+  font-size: 24px;
+}
+
+/* ---------- the live 3D model (scene3d kit) ---------- */
+.xp-view button[hidden] {
+  display: none;
+}
+.xp-3d {
+  position: absolute;
+  inset: 0;
+}
+.xp-3d[hidden] {
+  display: none;
+}
+/* the 3D view: the picture flies forward and fades as the model comes in */
+.xp-stage .xp-world {
+  transition-property: transform, opacity;
+}
+.xp-stage.xp-3dmode .xp-world {
+  opacity: 0;
+  pointer-events: none;
+}
+.xp-3d.xp-3d-full {
+  z-index: 2;
+  border-radius: inherit;
+  animation: xp-3din 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes xp-3din {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+}
+/* the middle of the mind map: the model turns inside the round frame; its own name pills give
+   way to the branches (the tie shows the part instead) */
+.xp-3d.xp-3d-mid {
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: grab;
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f6eef3 70%, #ead9e4 100%);
+}
+.xp-3d.xp-3d-mid .s3d-tags,
+.xp-3d.xp-3d-mid .s3d-ecg,
+.xp-3d.xp-3d-mid .s3d-hint {
+  display: none;
+}
+.xp-mind.xp-focus .xp-node.xp-3dmid {
+  opacity: 1;
+}
+.xp-3dmid .xp-disc {
+  overflow: hidden;
+}
+/* the tie from a branch to its spot on the model */
+.xp-ties {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: visible;
+  transition: opacity 0.3s;
+}
+.xp-tie {
+  fill: none;
+  stroke: var(--mt-magenta, #cc3054);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+  filter: drop-shadow(0 0 4px rgba(204, 48, 84, 0.55));
+  vector-effect: non-scaling-stroke;
+}
+.xp-tie-dot {
+  fill: var(--mt-magenta, #cc3054);
+  stroke: #fff;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px rgba(204, 48, 84, 0.7));
+}
+.xp-ties.xp-tie-on .xp-tie-dot {
+  animation: xp-tie-ping 1.4s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes xp-tie-ping {
+  50% {
+    transform: scale(1.45);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xp-3d.xp-3d-full,
+  .xp-ties.xp-tie-on .xp-tie-dot {
+    animation: none;
+  }
+}
+/* the stage's own "canvas fills the card" rule must not stretch the heartbeat strip */
+.xp-3d .s3d-ecg {
+  height: 64px;
+}
+/* the 3D view keeps the heartbeat strip clear: the part's window sits above it, the credit
+   (shown with the picture) steps aside */
+.xp-stage.xp-3dmode .xp-inset {
+  bottom: 96px;
+}
+.xp-stage.xp-3dmode .xp-credit {
+  display: none;
+}
