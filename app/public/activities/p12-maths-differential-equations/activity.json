@@ -1,0 +1,212 @@
+{
+  "id": "p12-maths-differential-equations",
+  "level": "inter-2",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Differential equations",
+  "icon": "⏳",
+  "topic": "Order, degree, forming and solving first-order equations, growth and decay",
+  "concept": "maths.m12.differential-equations",
+  "sfx": "",
+  "doneText": "Chapter complete! You can model change.",
+  "steps": [
+    {
+      "label": "Radioactive decay",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the half-life and the time. Watch 100 grams decay.",
+        "intro": "The rate of decay is proportional to the amount left: d N by d t equals minus k N. Solving this differential equation gives an exponential curve that halves every half-life.",
+        "sliders": [
+          {
+            "id": "h",
+            "label": "Half-life, years",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 5,
+            "unit": ""
+          },
+          {
+            "id": "t",
+            "label": "Time, years",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "N": "round(100 * 0.5 ^ (t / h) * 10) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ded\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"deb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#ded)\"/><polyline points=\"60,{320 - 2.7 * 100 * 0.5 ^ (0 / h)} 77,{320 - 2.7 * 100 * 0.5 ^ (1 / h)} 94,{320 - 2.7 * 100 * 0.5 ^ (2 / h)} 111,{320 - 2.7 * 100 * 0.5 ^ (3 / h)} 128,{320 - 2.7 * 100 * 0.5 ^ (4 / h)} 145,{320 - 2.7 * 100 * 0.5 ^ (5 / h)} 162,{320 - 2.7 * 100 * 0.5 ^ (6 / h)} 179,{320 - 2.7 * 100 * 0.5 ^ (7 / h)} 196,{320 - 2.7 * 100 * 0.5 ^ (8 / h)} 213,{320 - 2.7 * 100 * 0.5 ^ (9 / h)} 230,{320 - 2.7 * 100 * 0.5 ^ (10 / h)} 247,{320 - 2.7 * 100 * 0.5 ^ (11 / h)} 264,{320 - 2.7 * 100 * 0.5 ^ (12 / h)} 281,{320 - 2.7 * 100 * 0.5 ^ (13 / h)} 298,{320 - 2.7 * 100 * 0.5 ^ (14 / h)} 315,{320 - 2.7 * 100 * 0.5 ^ (15 / h)} 332,{320 - 2.7 * 100 * 0.5 ^ (16 / h)} 349,{320 - 2.7 * 100 * 0.5 ^ (17 / h)} 366,{320 - 2.7 * 100 * 0.5 ^ (18 / h)} 383,{320 - 2.7 * 100 * 0.5 ^ (19 / h)} 400,{320 - 2.7 * 100 * 0.5 ^ (20 / h)}\" fill=\"none\" stroke=\"#631654\" stroke-width=\"5\"/><line x1=\"60\" y1=\"320\" x2=\"420\" y2=\"320\" stroke=\"#631654\" stroke-width=\"3\"/><line x1=\"60\" y1=\"320\" x2=\"60\" y2=\"30\" stroke=\"#631654\" stroke-width=\"3\"/><line x1=\"60\" y1=\"185.0\" x2=\"420\" y2=\"185.0\" stroke=\"#E2D6DE\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><text x=\"415\" y=\"177.0\" font-size=\"16\" fill=\"#6E6170\" text-anchor=\"end\">half</text><line x1=\"{60 + 17 * t}\" y1=\"320\" x2=\"{60 + 17 * t}\" y2=\"{320 - 2.7 * N}\" stroke=\"#F3A328\" stroke-width=\"3\" stroke-dasharray=\"5 5\"/><circle cx=\"{60 + 17 * t}\" cy=\"{320 - 2.7 * N}\" r=\"11\" fill=\"#F3A328\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"145\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">5</text><text x=\"230\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">10</text><text x=\"315\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">15</text><text x=\"400\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">20</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-110.0\" width=\"270\" height=\"220\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#ded)\"/><text y=\"-60\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">dN/dt = −kN</text><text y=\"-24\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">half-life {h} years</text><text y=\"22\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">after {t} years</text><text y=\"66\" font-size=\"34\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{N} g</text></g></svg>",
+        "solution": {
+          "title": "Amount left",
+          "lines": ["N = 100 × (1/2)^({t} ÷ {h}) = {N} g"]
+        },
+        "goals": [
+          {
+            "text": "Find the time when only a quarter is left.",
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 25,
+                "tol": 0.001
+              }
+            ],
+            "say": "Two half-lives: half of a half."
+          },
+          {
+            "text": "With a half-life of 4 years, when is 12.5 grams left?",
+            "inputs": [
+              {
+                "id": "h",
+                "equals": 4,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 12.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Three half-lives: 12 years."
+          }
+        ],
+        "doneText": "You solved a differential equation by eye!"
+      }
+    },
+    {
+      "label": "Order and degree",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each equation by its order.",
+        "intro": "The order is the highest derivative in the equation.",
+        "bins": [
+          {
+            "id": "1",
+            "label": "1️⃣ First order"
+          },
+          {
+            "id": "2",
+            "label": "2️⃣ Second order"
+          }
+        ],
+        "items": [
+          {
+            "text": "Growth: dN by dt equals k N",
+            "bin": "1",
+            "say": "Only the first derivative."
+          },
+          {
+            "text": "Cooling: dT by dt equals minus k times T minus room temperature",
+            "bin": "1",
+            "say": "Newton's law of cooling."
+          },
+          {
+            "text": "A slope field: dy by dx equals x plus y",
+            "bin": "1",
+            "say": "A linear first-order equation."
+          },
+          {
+            "text": "A spring: second derivative of x equals minus k x",
+            "bin": "2",
+            "say": "Acceleration is the second derivative."
+          },
+          {
+            "text": "A falling stone: second derivative of height equals minus g",
+            "bin": "2",
+            "say": "Gravity sets the acceleration."
+          },
+          {
+            "text": "A pendulum swing",
+            "bin": "2",
+            "say": "Like a spring, for small swings."
+          }
+        ],
+        "doneText": "Equations sorted!"
+      }
+    },
+    {
+      "label": "Methods of solving",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each kind of equation onto its method.",
+        "intro": "Each kind of first-order equation has its own way to solve it.",
+        "pairs": [
+          [
+            {
+              "text": "Variables separable"
+            },
+            {
+              "text": "Put all y on one side and all x on the other"
+            },
+            "Then integrate both sides."
+          ],
+          [
+            {
+              "text": "Homogeneous equation"
+            },
+            {
+              "text": "Put y equal to v times x"
+            },
+            "It becomes separable."
+          ],
+          [
+            {
+              "text": "Linear first-order equation"
+            },
+            {
+              "text": "Multiply by the integrating factor"
+            },
+            "e to the integral of P."
+          ],
+          [
+            {
+              "text": "General solution"
+            },
+            {
+              "text": "Has as many constants as the order"
+            },
+            "A particular solution fixes them."
+          ]
+        ],
+        "doneText": "Every method matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is the order of the equation: second derivative of y plus the cube of the first derivative equals 0?",
+            "options": ["2", "3", "1", "6"],
+            "answer": 0,
+            "explain": "The highest derivative is the second."
+          },
+          {
+            "q": "Solving dy by dx equals y gives",
+            "options": ["y = C eˣ", "y = x + C", "y = C sin x", "y = x²"],
+            "answer": 0,
+            "explain": "The exponential is its own derivative."
+          },
+          {
+            "type": "truefalse",
+            "q": "A general solution of a first-order equation has one arbitrary constant.",
+            "answer": true,
+            "explain": "One integration gives one constant."
+          }
+        ]
+      }
+    }
+  ]
+}
