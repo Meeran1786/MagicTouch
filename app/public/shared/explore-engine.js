@@ -165,8 +165,12 @@ function mount(host, opts) {
         stage.appendChild(h3);
         s3d = mod.Scene3D.mount(
           h3,
-          // the heartbeat stays: the monitor beeps in time with the beat (the global mute silences it)
-          { kind: m.kind, ...(m.model ? { model: m.model } : {}) },
+          // a real-sounding heartbeat ("lub-dub") in time with each beat (the global mute silences it)
+          {
+            kind: m.kind,
+            beatSound: m.kind === "heart" ? "heart-lubdub" : undefined,
+            ...(m.model ? { model: m.model } : {}),
+          },
           {
             onPart: (part) => {
               const f = flatNodes(topic).find((x) => partOf(x.node) === part);

@@ -2842,9 +2842,19 @@ function mount(holder, spec, opts) {
 
   // optional drop-in model: replaces the code-built body, keeps the motion and labels
   const mUrl = spec.model && localUrl(spec.model.src, opts.base);
+  let intro = 1; // 0 → 1 while a loaded model makes its entrance
   if (mUrl && kit.beat) {
+    // the code drawing never shows first: the stage waits (a soft glow) for the real model, and
+    // only a missing or broken file brings the drawing back
+    kit.root.visible = false;
+    holder.classList.add("s3d-loading");
+    const reveal = () => {
+      kit.root.visible = true;
+      holder.classList.remove("s3d-loading");
+    };
     loadGltf(mUrl).then((sc) => {
-      if (!sc || !holder.isConnected) return;
+      if (!holder.isConnected) return;
+      if (!sc) return reveal();
       const bb = new THREE.Box3().setFromObject(sc),
         size = bb.getSize(V(0, 0, 0)),
         mid = bb.getCenter(V(0, 0, 0));
@@ -2888,6 +2898,8 @@ function mount(holder, spec, opts) {
       pose.position.y = 0;
       box = null; // refit to the new model
       W = 0;
+      reveal();
+      intro = still ? 1 : 0; // a cinematic entrance: it rises into the light and settles
     });
   }
 
@@ -3054,7 +3066,7 @@ function mount(holder, spec, opts) {
     if (ecg && !still) {
       const per = 60 / (inputs.rate || 72),
         n = Math.floor((t - 0.205 * per) / per);
-      if (lastBeat !== null && n > lastBeat) MagicAudio.playTheme("ecg-beep", { now: true });
+      if (lastBeat !== null && n > lastBeat) MagicAudio.playTheme(spec.beatSound || "ecg-beep", { now: true });
       lastBeat = n;
     }
     // no turning by itself (Meeran, 2026-12-15): the object stays as the teacher left it, and a
@@ -3066,6 +3078,13 @@ function mount(holder, spec, opts) {
       if (Math.abs(aim.yaw - yaw) < 0.002 && Math.abs(aim.pitch - pitch) < 0.002) aim = null;
     }
     turn.rotation.set(pitch, yaw, 0);
+    if (intro < 1) {
+      intro = Math.min(1, intro + dt / 1.6);
+      const e = 1 - Math.pow(1 - intro, 3);
+      pose.scale.setScalar(kit.fit.scale * (0.82 + 0.18 * e));
+      pose.position.y = -0.6 * (1 - e);
+      turn.rotation.y = yaw + 0.5 * (1 - e); // a last quarter-turn into place
+    }
     // the camera moves in on the focused part (and back out), keeping its viewing direction
     const ft = focusPart ? 1 : 0;
     fz += (ft - fz) * (still ? 1 : Math.min(1, dt * 2.6));
