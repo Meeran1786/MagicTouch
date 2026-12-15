@@ -2788,6 +2788,7 @@ function mount(holder, spec, opts) {
   hint.className = "s3d-hint";
   hint.textContent = "Drag to turn";
   holder.appendChild(hint);
+  setTimeout(() => hint.classList.add("s3d-gone"), 8000); // a hint, not a fixture
   let readEl = null;
   if (spec.readouts && spec.readouts.length) {
     readEl = document.createElement("div");
@@ -2808,7 +2809,8 @@ function mount(holder, spec, opts) {
   S.environmentIntensity = 0.55;
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   const key = new THREE.DirectionalLight(0xfff3ea, 2.6);
-  key.position.set(-3, 5, 6);
+  // high and a little forward: the shadow falls under the object, not far behind it
+  key.position.set(-1.6, 8, 3.2);
   key.castShadow = !low;
   key.shadow.mapSize.set(2048, 2048);
   key.shadow.radius = 8;
@@ -2885,7 +2887,12 @@ function mount(holder, spec, opts) {
     el.appendChild(dot);
     el.appendChild(document.createTextNode(l.name || l.text));
     tags.appendChild(el);
-    return { el, part: l.part, at: kit.parts[l.part] || V(...(l.at || [0, 0, 0])) };
+    // the pill sits beside its part, away from the object's middle; a small pin marks the part
+    const pin = document.createElement("b");
+    pin.className = "s3d-pin";
+    pin.style.background = l.color || "#631654";
+    tags.appendChild(pin);
+    return { el, pin, part: l.part, at: kit.parts[l.part] || V(...(l.at || [0, 0, 0])) };
   });
   if (kit.ecg && spec.ecg !== false) {
     ecg = document.createElement("canvas");
@@ -2915,17 +2922,25 @@ function mount(holder, spec, opts) {
 
   let W = 0,
     H = 0,
+    RW = -1,
     box = null;
+  // the read-out stack's footprint (it fills in after mount, so the fit is redone when it changes)
+  const readBox = () => (readEl && readEl.childElementCount ? { w: readEl.offsetWidth, h: readEl.offsetHeight } : null);
   function size() {
     const w = holder.clientWidth,
-      h = holder.clientHeight;
-    if (!w || !h || (w === W && h === H)) return;
+      h = holder.clientHeight,
+      rb = readBox(),
+      rw = rb ? rb.w : 0;
+    if (!w || !h || (w === W && h === H && rw === RW)) return;
     W = w;
     H = h;
+    RW = rw;
     R.setSize(w, h, false);
     cam.aspect = w / h;
     // Fit the object (its box, measured once) into the free part of the stage: below the top
-    // margin, above the ECG strip, left of the read-outs on wide stages, so nothing overlaps (§10).
+    // margin, above the ECG strip, beside the read-outs on wide stages (below them on narrow
+    // ones), centred in what is left, so nothing overlaps (§10) and the object is as large as
+    // the room allows.
     if (!box) {
       box = new THREE.Box3().setFromObject(pose);
       // the flow beads run along their curves, which may reach past the meshes
@@ -2936,26 +2951,37 @@ function mount(holder, spec, opts) {
       });
       floor.position.y = box.min.y - 0.04; // the shadow lies right under the object
     }
+    // read-outs sit top right: the object goes beside them or below them, whichever lets it
+    // be larger
     const tan = Math.tan((cam.fov * Math.PI) / 360),
-      bottomPx = ecg ? 64 + 14 + 10 : 12,
-      topPx = 12,
-      freeH = Math.max(0.3, (h - bottomPx - topPx) / h),
-      wide = readEl && cam.aspect > 1.3,
-      freeW = wide ? 0.62 : 0.94,
+      bottomPx = ecg ? 64 + 14 + 10 : 14,
+      readPx = rb ? rb.w + 18 + 12 : 0,
       bh = (box.max.y - box.min.y) * 1.04,
       bw = Math.max(box.max.x - box.min.x, box.max.z - box.min.z) * 1.04,
-      // the near face is closer than the centre, so pull back by the depth too (and 6 % for motion)
-      d =
-        Math.max((bh * 1.06) / (2 * tan * freeH), bw / (2 * tan * cam.aspect * freeW)) +
-        0.5 * Math.max(box.max.z, -box.min.z),
+      // camera distance that fits the box into a free band (the near face is closer than the
+      // centre, so pull back by the depth too, and 6 % for motion)
+      fit = (topPx, sidePx) => {
+        const freeH = Math.max(0.2, (h - bottomPx - topPx) / h),
+          freeW = Math.max(0.3, (w - sidePx - 24) / w);
+        return (
+          Math.max((bh * 1.06) / (2 * tan * freeH), bw / (2 * tan * cam.aspect * freeW)) +
+          0.5 * Math.max(box.max.z, -box.min.z)
+        );
+      },
+      dSide = fit(14, readPx),
+      dBelow = rb ? fit(rb.h + 16 + 8, 0) : dSide,
+      side = !!rb && dSide <= dBelow,
+      topPx = rb && !side ? rb.h + 16 + 8 : 14,
+      d = side || !rb ? dSide : dBelow,
       viewH = 2 * tan * d,
-      // world y at the middle of the free band, and the world x at 32 % of the width
+      // world y at the middle of the free band, and the world x at the middle of the free width
       cy = (box.max.y + box.min.y) / 2,
       shiftY = ((bottomPx - topPx) / 2 / h) * viewH;
-    turn.position.x = wide ? -(0.5 - 0.33) * viewH * cam.aspect : 0;
+    turn.position.x = side ? -(readPx / 2 / w) * viewH * cam.aspect : 0;
     cam.position.set(0, cy - shiftY + 0.1, d);
     cam.lookAt(0, cy - shiftY, 0);
     cam.updateProjectionMatrix();
+    labels.forEach((l) => (l.w = 0)); // re-measure the pills (they may have been hidden)
     if (ecg) {
       ecg.width = ecg.clientWidth * R.getPixelRatio();
       ecg.height = ecg.clientHeight * R.getPixelRatio();
@@ -3001,7 +3027,25 @@ function mount(holder, spec, opts) {
     S.updateMatrixWorld();
     // labels follow their anchors; anchors on the far side fade; a pill that would touch one
     // placed before it slides down just clear of it (zero overlap, §10)
+    // the hint and the read-outs are fixed boxes no pill may cover
     const placed = [];
+    const hr = holder.getBoundingClientRect();
+    const block = (el) => {
+      if (!el || el.classList.contains("s3d-gone") || !el.offsetWidth) return;
+      const r = el.getBoundingClientRect();
+      placed.push({
+        x: r.left - hr.left + r.width / 2,
+        y: r.top - hr.top + r.height / 2,
+        l: { w: r.width, h: r.height },
+      });
+    };
+    block(hint);
+    if (readEl && readEl.childElementCount) block(readEl);
+    // the object's middle on screen: pills move outwards from it
+    tmp.set(0, 0, 0);
+    pose.localToWorld(tmp);
+    tmp.project(cam);
+    const midX = (tmp.x * 0.5 + 0.5) * W;
     labels
       .map((l) => {
         // a part may move (a function) or be gone for now (null: its pill hides)
@@ -3012,28 +3056,50 @@ function mount(holder, spec, opts) {
         toCam.copy(cam.position).sub(tmp);
         const facing = toCam.normalize().dot(tmp.clone().sub(turn.position).normalize());
         tmp.project(cam);
+        // measured while shown: a pill measured inside a hidden stage reads 0 wide
         if (!l.w) {
           l.w = l.el.offsetWidth;
           l.h = l.el.offsetHeight;
         }
-        return { l, facing, x: (tmp.x * 0.5 + 0.5) * W, y: (-tmp.y * 0.5 + 0.5) * H };
+        const ax = (tmp.x * 0.5 + 0.5) * W,
+          ay = (-tmp.y * 0.5 + 0.5) * H,
+          out = ax < midX ? -1 : 1;
+        let x = ax + out * (l.w / 2 + 12);
+        // no room on the outer side (the stage edge would push the pill over its pin): go inside
+        if (x - l.w / 2 < 8 || x + l.w / 2 > W - 8) x = ax - out * (l.w / 2 + 12);
+        return { l, facing, ax, ay, x, y: ay };
       })
       .filter((p) => {
-        if (p.gone) p.l.el.style.opacity = 0;
+        if (p.gone) p.l.el.style.opacity = p.l.pin.style.opacity = 0;
         return !p.gone;
       })
       .sort((a, b) => a.y - b.y)
       .forEach((p) => {
         const { l } = p;
-        for (const q of placed)
-          if (Math.abs(p.x - q.x) < (l.w + q.l.w) / 2 + 6 && Math.abs(p.y - q.y) < (l.h + q.l.h) / 2 + 4)
-            p.y = q.y + (l.h + q.l.h) / 2 + 4;
-        // never cut off by the edge of the stage (§10)
-        p.x = Math.max(l.w / 2 + 8, Math.min(W - l.w / 2 - 8, p.x));
-        p.y = Math.max(l.h / 2 + 8, Math.min(H - l.h / 2 - 8, p.y));
+        const clamp = () => {
+          // never cut off by the edge of the stage (§10)
+          p.x = Math.max(l.w / 2 + 8, Math.min(W - l.w / 2 - 8, p.x));
+          p.y = Math.max(l.h / 2 + 8, Math.min(H - l.h / 2 - 8, p.y));
+        };
+        clamp();
+        // a pill that touches one placed before it (or the hint or read-outs) slides just clear
+        // of it: down first, then up when the stage ends, until it touches nothing
+        for (let n = 0, hit = true; hit && n < 12; n++) {
+          hit = false;
+          for (const q of placed) {
+            if (Math.abs(p.x - q.x) < (l.w + q.l.w) / 2 + 6 && Math.abs(p.y - q.y) < (l.h + q.l.h) / 2 + 4) {
+              const down = q.y + (l.h + q.l.h) / 2 + 4;
+              p.y = down + l.h / 2 + 8 <= H ? down : q.y - (l.h + q.l.h) / 2 - 4;
+              clamp();
+              hit = true;
+            }
+          }
+        }
         placed.push(p);
         l.el.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -50%)`;
         l.el.style.opacity = p.facing > -0.25 ? 1 : 0;
+        l.pin.style.transform = `translate(${Math.round(p.ax)}px, ${Math.round(p.ay)}px) translate(-50%, -50%)`;
+        l.pin.style.opacity = p.facing > -0.25 ? 1 : 0;
       });
     if (ecg) drawEcg(m);
   }
