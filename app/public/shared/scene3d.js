@@ -457,6 +457,8 @@ const KITS = {
         return { pulse: v, speed: (rate * (inp.stroke || 70)) / 5040 }; // 1 at rest (72 × 70 mL)
       },
       ecg: true,
+      // the frozen heartbeat (Meeran, 2026-12-15): a real-sounding lub-dub on every beat
+      beatSound: "heart-lubdub",
     };
   },
 
@@ -3066,7 +3068,8 @@ function mount(holder, spec, opts) {
     if (ecg && !still) {
       const per = 60 / (inputs.rate || 72),
         n = Math.floor((t - 0.205 * per) / per);
-      if (lastBeat !== null && n > lastBeat) MagicAudio.playTheme(spec.beatSound || "ecg-beep", { now: true });
+      if (lastBeat !== null && n > lastBeat)
+        MagicAudio.playTheme(spec.beatSound || kit.beatSound || "ecg-beep", { now: true });
       lastBeat = n;
     }
     // no turning by itself (Meeran, 2026-12-15): the object stays as the teacher left it, and a

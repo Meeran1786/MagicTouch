@@ -227,3 +227,14 @@ test("the 3D stage offers focus, where and tappable part names", () => {
   const src = fs.readFileSync(new URL("../public/shared/scene3d.js", import.meta.url), "utf8");
   for (const k of ["focus(part)", "where(part)", "closer(k)", "opts.onPart"]) assert.ok(src.includes(k), k);
 });
+
+test("the frozen heartbeat: every heart beats with the lub-dub", () => {
+  const synth = fs.readFileSync(new URL("../public/shared/theme-synth.js", import.meta.url), "utf8");
+  const s3d = fs.readFileSync(new URL("../public/shared/scene3d.js", import.meta.url), "utf8");
+  assert.ok(
+    /"heart-lubdub": \[0\.75, \(c\) => \(heartSound\(c, 0\.01, 1, 60, 0\.17\), heartSound\(c, 0\.31, 0\.62, 80, 0\.11\)\)\]/.test(
+      synth,
+    ),
+  );
+  assert.ok(s3d.includes('beatSound: "heart-lubdub"'));
+});

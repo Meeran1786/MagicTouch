@@ -165,10 +165,9 @@ function mount(host, opts) {
         stage.appendChild(h3);
         s3d = mod.Scene3D.mount(
           h3,
-          // a real-sounding heartbeat ("lub-dub") in time with each beat (the global mute silences it)
+          // the heart kit brings the frozen lub-dub heartbeat (the global mute silences it)
           {
             kind: m.kind,
-            beatSound: m.kind === "heart" ? "heart-lubdub" : undefined,
             ...(m.model ? { model: m.model } : {}),
           },
           {
