@@ -1,0 +1,229 @@
+{
+  "id": "p12-maths-continuity",
+  "level": "inter-2",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Continuity and differentiability",
+  "icon": "📈",
+  "topic": "Continuity, the chain rule, derivatives of special functions, mean value theorems",
+  "concept": "maths.m12.continuity",
+  "sfx": "",
+  "doneText": "Chapter complete! Smooth work.",
+  "steps": [
+    {
+      "label": "Join the two pieces",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the slope k and the lift m. Close the gap at x equals 2.",
+        "intro": "A function is continuous at a point when the left limit, the right limit and the value there are all equal: you can draw it without lifting the pen.",
+        "sliders": [
+          {
+            "id": "k",
+            "label": "Slope k of the left piece",
+            "min": 0,
+            "max": 4,
+            "step": 0.5,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "m",
+            "label": "Lift m of the right piece",
+            "min": 0,
+            "max": 6,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "J": "2 + m - 2 * k",
+          "Ja": "abs(2 + m - 2 * k)"
+        },
+        "picture": "<svg viewBox=\"0 0 780 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ctd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"ctb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"390\" height=\"330\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#ctd)\"/><line x1=\"60\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#631654\" stroke-width=\"3\"/><line x1=\"60\" y1=\"320\" x2=\"60\" y2=\"30\" stroke=\"#631654\" stroke-width=\"3\"/><line x1=\"220\" y1=\"30\" x2=\"220\" y2=\"320\" stroke=\"#E2D6DE\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><text x=\"220\" y=\"342\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2</text><line x1=\"60\" y1=\"320\" x2=\"220\" y2=\"{320 - 17 * 2 * k}\" stroke=\"#CC3054\" stroke-width=\"5\"/><circle cx=\"220\" cy=\"{320 - 17 * 2 * k}\" r=\"8\" fill=\"#FFFFFF\" stroke=\"#CC3054\" stroke-width=\"4\"/><polyline points=\"220.0,{320 - 17 * (2.0 + m)} 240.0,{320 - 17 * (2.53125 + m)} 260.0,{320 - 17 * (3.125 + m)} 280.0,{320 - 17 * (3.78125 + m)} 300.0,{320 - 17 * (4.5 + m)} 320.0,{320 - 17 * (5.28125 + m)} 340.0,{320 - 17 * (6.125 + m)} 360.0,{320 - 17 * (7.03125 + m)} 380.0,{320 - 17 * (8.0 + m)}\" fill=\"none\" stroke=\"#631654\" stroke-width=\"5\"/><circle cx=\"220\" cy=\"{320 - 17 * (2 + m)}\" r=\"8\" fill=\"#631654\"/><g transform=\"translate(600 180)\"><rect x=\"-150.0\" y=\"-115.0\" width=\"300\" height=\"230\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#ctd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#CC3054\" text-anchor=\"middle\">x &lt; 2:  f(x) = {k}x</text><text y=\"-36\" font-size=\"20\" fill=\"#631654\" text-anchor=\"middle\">x ≥ 2:  f(x) = x²/2 + {m}</text><text y=\"10\" font-size=\"22\" fill=\"#3D0E37\" text-anchor=\"middle\">jump at 2 = {Ja}</text><text y=\"60\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - abs((J) - 0) * 1000))}\">continuous!</text></g></svg>",
+        "solution": {
+          "title": "Left and right limits at 2",
+          "lines": [
+            "left = 2 × {k}, right = 2 + {m}, jump = {Ja}"
+          ]
+        },
+        "goals": [
+          {
+            "text": "Make the function continuous at 2.",
+            "outputs": [
+              {
+                "id": "J",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Two k must equal 2 plus m."
+          },
+          {
+            "text": "Now lift the right piece to m equals 4 and join them again.",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 4,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "J",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Two k equals 6, so k is 3."
+          }
+        ],
+        "doneText": "No gap, no jump!"
+      }
+    },
+    {
+      "label": "Continuous everywhere?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each function.",
+        "intro": "Polynomials, sine, cosine and exponentials are continuous everywhere. A function can be continuous but have a corner where it is not differentiable.",
+        "bins": [
+          {
+            "id": "d",
+            "label": "✅ Smooth everywhere"
+          },
+          {
+            "id": "c",
+            "label": "📐 Continuous with a corner"
+          },
+          {
+            "id": "j",
+            "label": "⛔ Has a break"
+          }
+        ],
+        "items": [
+          {
+            "text": "A polynomial",
+            "bin": "d",
+            "say": "Smooth everywhere."
+          },
+          {
+            "text": "The sine function",
+            "bin": "d",
+            "say": "A smooth wave."
+          },
+          {
+            "text": "The absolute value function",
+            "bin": "c",
+            "say": "A sharp corner at zero."
+          },
+          {
+            "text": "The greatest integer function",
+            "bin": "j",
+            "say": "It jumps at every integer."
+          },
+          {
+            "text": "One divided by x",
+            "bin": "j",
+            "say": "It breaks at zero."
+          },
+          {
+            "text": "The exponential function",
+            "bin": "d",
+            "say": "It is its own derivative."
+          }
+        ],
+        "doneText": "Functions sorted!"
+      }
+    },
+    {
+      "label": "Rules of differentiation",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each function onto its derivative.",
+        "intro": "The chain rule differentiates a function inside a function: outside first, then times the inside.",
+        "pairs": [
+          [
+            {
+              "text": "Sine of 2x"
+            },
+            {
+              "text": "2 times cosine of 2x"
+            },
+            "Chain rule: times 2."
+          ],
+          [
+            {
+              "text": "e to the power 3x"
+            },
+            {
+              "text": "3 times e to the 3x"
+            },
+            "The exponential keeps itself."
+          ],
+          [
+            {
+              "text": "Log of x"
+            },
+            {
+              "text": "One by x"
+            },
+            "For x greater than zero."
+          ],
+          [
+            {
+              "text": "x squared plus 1, all cubed"
+            },
+            {
+              "text": "6x times x squared plus 1, squared"
+            },
+            "3 times the square, times 2x."
+          ]
+        ],
+        "doneText": "Every derivative matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Every differentiable function is",
+            "options": [
+              "Continuous",
+              "A polynomial",
+              "Periodic",
+              "Constant"
+            ],
+            "answer": 0,
+            "explain": "But a continuous function need not be differentiable."
+          },
+          {
+            "q": "Rolle's theorem needs equal values at the ends. What does it promise?",
+            "options": [
+              "A point where the slope is zero",
+              "A point where the function is zero",
+              "A jump",
+              "A corner"
+            ],
+            "answer": 0,
+            "explain": "Somewhere between, the tangent is flat."
+          },
+          {
+            "type": "truefalse",
+            "q": "The absolute value function is continuous at zero but not differentiable there.",
+            "answer": true,
+            "explain": "The left slope is minus 1 and the right slope is 1."
+          }
+        ]
+      }
+    }
+  ]
+}
