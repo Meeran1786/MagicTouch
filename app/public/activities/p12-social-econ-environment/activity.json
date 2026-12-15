@@ -1,0 +1,196 @@
+{
+  "id": "p12-social-econ-environment",
+  "level": "inter-2",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Environment and sustainable development",
+  "icon": "🌱",
+  "topic": "Resources, carrying capacity, pollution and sustainability",
+  "concept": "social.economics.e12-environment",
+  "sfx": "",
+  "doneText": "Chapter complete! Growth that lasts is the goal.",
+  "steps": [
+    {
+      "label": "Using a forest sustainably",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "A village forest regrows 50 units of wood a year. Choose how much is cut each year and see how much forest is left after 50 years.",
+        "intro": "The environment supplies resources and absorbs waste. If we take out more than nature can renew, the stock runs down and future generations lose it. Sustainable development meets today's needs without harming the future. The numbers are an illustration.",
+        "sliders": [
+          {
+            "id": "e",
+            "label": "Wood cut each year",
+            "min": 0,
+            "max": 150,
+            "step": 10,
+            "value": 100,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "S": "max(0, 1000 + 50 * (50 - e))"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"end\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"enb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#end)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"70\" y=\"{320 - min(280, max(0, 1.4 * (e)))}\" width=\"80\" height=\"{min(280, max(0, 1.4 * (e)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"110.0\" y=\"{320 - min(280, max(0, 1.4 * (e))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{e}</text><text x=\"110.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">taken a year</text><rect x=\"185\" y=\"{320 - min(280, max(0, 1.4 * (50)))}\" width=\"80\" height=\"{min(280, max(0, 1.4 * (50)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"225.0\" y=\"{320 - min(280, max(0, 1.4 * (50))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{50}</text><text x=\"225.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">regrows a year</text><rect x=\"300\" y=\"{320 - min(280, max(0, 0.18 * (S)))}\" width=\"80\" height=\"{min(280, max(0, 0.18 * (S)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"340.0\" y=\"{320 - min(280, max(0, 0.18 * (S))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{S}</text><text x=\"340.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">forest left</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#end)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{e} units cut a year</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">50 units regrow a year</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">forest after 50 years</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{S}</text></g></svg>",
+        "solution": {
+          "title": "Forest left",
+          "lines": ["1000 + 50 × (50 − {e}) → {S}"]
+        },
+        "goals": [
+          {
+            "text": "Cut only as much as regrows, so the forest stays at 1000.",
+            "outputs": [
+              {
+                "id": "S",
+                "equals": 1000,
+                "tol": 0.001
+              }
+            ],
+            "say": "50 a year: the forest lasts for ever. That is sustainable."
+          },
+          {
+            "text": "Now find the yearly cut that wipes the forest out in 50 years.",
+            "outputs": [
+              {
+                "id": "S",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "From 70 a year, just 20 more than regrows, nothing is left for our grandchildren."
+          }
+        ],
+        "doneText": "You protected the forest!"
+      }
+    },
+    {
+      "label": "Renewable or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each resource.",
+        "intro": "Renewable resources come back if we use them with care; non-renewable ones run out.",
+        "bins": [
+          {
+            "id": "re",
+            "label": "🌱 Renewable"
+          },
+          {
+            "id": "nr",
+            "label": "⛔ Non-renewable"
+          }
+        ],
+        "items": [
+          {
+            "text": "Sunlight",
+            "bin": "re",
+            "say": "Never runs out."
+          },
+          {
+            "text": "Forests",
+            "bin": "re",
+            "say": "Regrow if not over-cut."
+          },
+          {
+            "text": "Fish in the sea",
+            "bin": "re",
+            "say": "Breed again if not over-fished."
+          },
+          {
+            "text": "Coal",
+            "bin": "nr",
+            "say": "Took millions of years to form."
+          },
+          {
+            "text": "Petroleum",
+            "bin": "nr",
+            "say": "Once burnt, it is gone."
+          }
+        ],
+        "doneText": "Resources sorted!"
+      }
+    },
+    {
+      "label": "Words for a greener economy",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "Carrying capacity is the limit the environment can bear.",
+        "pairs": [
+          [
+            {
+              "text": "Carrying capacity"
+            },
+            {
+              "text": "What the environment can supply and absorb"
+            },
+            "Cross it and the environment is harmed."
+          ],
+          [
+            {
+              "text": "Global warming"
+            },
+            {
+              "text": "Earth heating up from greenhouse gases"
+            },
+            "Mostly from burning fossil fuels."
+          ],
+          [
+            {
+              "text": "Solar and wind power"
+            },
+            {
+              "text": "Clean energy that does not run out"
+            },
+            "Cuts air pollution."
+          ],
+          [
+            {
+              "text": "Opportunity cost of pollution"
+            },
+            {
+              "text": "Money spent treating illness and cleaning up"
+            },
+            "Pollution has a real price."
+          ]
+        ],
+        "doneText": "Every word matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Sustainable development means",
+            "options": [
+              "Meeting today's needs without harming future generations",
+              "Growing as fast as possible",
+              "Stopping all industry",
+              "Using only imported goods"
+            ],
+            "answer": 0,
+            "explain": "The classic definition from the Brundtland report."
+          },
+          {
+            "q": "Which is a clean, renewable source of energy?",
+            "options": ["Wind", "Coal", "Diesel", "Natural gas"],
+            "answer": 0,
+            "explain": "Wind never runs out and burns nothing."
+          },
+          {
+            "type": "truefalse",
+            "q": "Taking out more than nature can renew harms future generations.",
+            "answer": true,
+            "explain": "The stock runs down and is lost."
+          }
+        ]
+      }
+    }
+  ]
+}

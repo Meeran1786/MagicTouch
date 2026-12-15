@@ -1,0 +1,191 @@
+{
+  "id": "p12-social-econ-eve-of-independence",
+  "level": "inter-2",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Indian economy on the eve of independence",
+  "icon": "🌾",
+  "topic": "Colonial agriculture, industry, trade and the drain of wealth",
+  "concept": "social.economics.e12-eve-of-independence",
+  "sfx": "",
+  "doneText": "Chapter complete! You know where India started.",
+  "steps": [
+    {
+      "label": "Growth under colonial rule",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose a yearly growth rate for income per person and see where 100 rupees reaches after 50 years.",
+        "intro": "In the first half of the twentieth century India's income per person grew by less than half a percent a year. Agriculture stagnated, handicrafts declined and wealth was drained to Britain. Small differences in growth add up to huge differences over time.",
+        "sliders": [
+          {
+            "id": "g",
+            "label": "Growth a year, %",
+            "min": 0,
+            "max": 5,
+            "step": 0.1,
+            "value": 3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "Y": "round(100 * (1 + g / 100) ^ 50)"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"evd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"evb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#evd)\"/><line x1=\"70\" y1=\"320\" x2=\"415\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><line x1=\"70\" y1=\"320\" x2=\"70\" y2=\"35\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"242.5\" y=\"350\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\">years</text><text x=\"52\" y=\"177.5\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\" transform=\"rotate(-90 52 177.5)\">income per person</text><polyline points=\"70.0,260.0 83.2,259.4 96.4,258.8 109.6,258.2 122.8,257.6 136.0,256.9 149.2,256.3 162.4,255.7 175.6,255.0 188.8,254.4 202.0,253.7 215.2,253.0 228.4,252.4 241.6,251.7 254.8,251.0 268.0,250.3 281.2,249.6 294.4,248.9 307.6,248.2 320.8,247.5 334.0,246.8 347.2,246.0 360.4,245.3 373.6,244.5 386.8,243.8 400.0,243.0\" fill=\"none\" stroke=\"#D9CCD6\" stroke-width=\"4\" stroke-dasharray=\"6 5\"/><circle cx=\"70.0\" cy=\"{max(40, 320 - 0.6 * 100 * (1 + g / 100) ^ 0)}\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"103.0\" cy=\"{max(40, 320 - 0.6 * 100 * (1 + g / 100) ^ 5)}\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"136.0\" cy=\"{max(40, 320 - 0.6 * 100 * (1 + g / 100) ^ 10)}\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"169.0\" cy=\"{max(40, 320 - 0.6 * 100 * (1 + g / 100) ^ 15)}\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"202.0\" cy=\"{max(40, 320 - 0.6 * 100 * (1 + g / 100) ^ 20)}\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"235.0\" cy=\"{max(40, 320 - 0.6 * 100 * (1 + g / 100) ^ 25)}\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"268.0\" cy=\"{max(40, 320 - 0.6 * 100 * (1 + g / 100) ^ 30)}\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"301.0\" cy=\"{max(40, 320 - 0.6 * 100 * (1 + g / 100) ^ 35)}\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"334.0\" cy=\"{max(40, 320 - 0.6 * 100 * (1 + g / 100) ^ 40)}\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"367.0\" cy=\"{max(40, 320 - 0.6 * 100 * (1 + g / 100) ^ 45)}\" r=\"6\" fill=\"#E96E24\"/><circle cx=\"400.0\" cy=\"{max(40, 320 - 0.6 * 100 * (1 + g / 100) ^ 50)}\" r=\"6\" fill=\"#E96E24\"/><text x=\"330\" y=\"232\" font-size=\"15\" fill=\"#9A8A96\">colonial rate</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#evd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">growth {g}% a year</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">income of 100 after</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">50 years becomes</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{Y}</text></g></svg>",
+        "solution": {
+          "title": "Compound growth",
+          "lines": ["100 × (1 + {g}%)⁵⁰ = {Y}"]
+        },
+        "goals": [
+          {
+            "text": "Set growth to the colonial rate of about half a percent.",
+            "inputs": [
+              {
+                "id": "g",
+                "equals": 0.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "After 50 years, 100 becomes only 128."
+          },
+          {
+            "text": "What growth rate would double income in 50 years?",
+            "outputs": [
+              {
+                "id": "Y",
+                "equals": 200,
+                "tol": 0.001
+              }
+            ],
+            "say": "Only about 1.4 percent, almost three times the colonial rate."
+          }
+        ],
+        "doneText": "You saw the cost of slow growth!"
+      }
+    },
+    {
+      "label": "Colonial rule: what happened?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each change into the sector it hit.",
+        "intro": "British policy hurt both farming and industry in India.",
+        "bins": [
+          {
+            "id": "ag",
+            "label": "🌾 Agriculture"
+          },
+          {
+            "id": "in",
+            "label": "⚙️ Industry and trade"
+          }
+        ],
+        "items": [
+          {
+            "text": "Zamindars collected rent but did not improve the land",
+            "bin": "ag",
+            "say": "The zamindari system."
+          },
+          {
+            "text": "Farmers were pushed to grow cash crops like indigo",
+            "bin": "ag",
+            "say": "Commercialisation of agriculture."
+          },
+          {
+            "text": "Very little irrigation and fertiliser",
+            "bin": "ag",
+            "say": "Yields stayed low."
+          },
+          {
+            "text": "Weavers lost work to cheap British cloth",
+            "bin": "in",
+            "say": "Decline of handicrafts."
+          },
+          {
+            "text": "Raw cotton went out, finished cloth came in",
+            "bin": "in",
+            "say": "A colonial pattern of trade."
+          }
+        ],
+        "doneText": "Changes sorted!"
+      }
+    },
+    {
+      "label": "India in 1947",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each fact onto what it tells us.",
+        "intro": "These were the starting conditions for independent India.",
+        "pairs": [
+          [
+            {
+              "text": "About 70 to 75 percent of workers on farms"
+            },
+            {
+              "text": "An agrarian economy"
+            },
+            "Most people lived from the land."
+          ],
+          [
+            {
+              "text": "Railways built across the country"
+            },
+            {
+              "text": "Helped move raw materials to ports"
+            },
+            "Built mainly for British trade."
+          ],
+          [
+            {
+              "text": "Exports bigger than imports, yet no gain"
+            },
+            {
+              "text": "Drain of wealth"
+            },
+            "The surplus paid for British costs."
+          ],
+          [
+            {
+              "text": "Very few steel and machine factories"
+            },
+            {
+              "text": "Weak capital goods industry"
+            },
+            "India had to import machines."
+          ]
+        ],
+        "doneText": "Every fact matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Under colonial rule, India's income per person grew by about",
+            "options": ["Less than 0.5% a year", "5% a year", "10% a year", "3% a year"],
+            "answer": 0,
+            "explain": "Almost no growth for decades."
+          },
+          {
+            "q": "Why did Indian handicrafts decline?",
+            "options": ["Cheap machine-made British goods", "Too much demand", "Good roads", "High rainfall"],
+            "answer": 0,
+            "explain": "Indian weavers could not compete."
+          },
+          {
+            "type": "truefalse",
+            "q": "At independence, most Indian workers were in factories.",
+            "answer": false,
+            "explain": "About three quarters were in agriculture."
+          }
+        ]
+      }
+    }
+  ]
+}

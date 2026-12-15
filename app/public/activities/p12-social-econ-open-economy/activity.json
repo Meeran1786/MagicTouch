@@ -1,0 +1,216 @@
+{
+  "id": "p12-social-econ-open-economy",
+  "level": "inter-2",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Open economy macroeconomics",
+  "icon": "💵",
+  "topic": "Balance of payments and the foreign exchange rate",
+  "concept": "social.economics.e12-open-economy",
+  "sfx": "",
+  "doneText": "Chapter complete! You understand the rupee.",
+  "steps": [
+    {
+      "label": "The rupee–dollar market",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Importers want dollars; exporters and foreign investors offer them. Change the exchange rate and the demand for imports.",
+        "intro": "Under a flexible exchange rate the price of a dollar settles where demand for dollars equals supply. If demand for imports rises, the rupee falls in value: we say it depreciates.",
+        "sliders": [
+          {
+            "id": "e",
+            "label": "Rupees per dollar",
+            "min": 70,
+            "max": 110,
+            "step": 1,
+            "value": 80,
+            "unit": ""
+          },
+          {
+            "id": "m",
+            "label": "Extra demand for imports",
+            "min": 0,
+            "max": 40,
+            "step": 10,
+            "value": 0,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "Dd": "200 + m - 2 * (e - 70)",
+          "Ss": "100 + 2 * (e - 70)",
+          "gap": "200 + m - 2 * (e - 70) - (100 + 2 * (e - 70))"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"oed\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"oeb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#oed)\"/><line x1=\"70\" y1=\"320\" x2=\"415\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><line x1=\"70\" y1=\"320\" x2=\"70\" y2=\"35\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"242.5\" y=\"350\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\">dollars traded</text><text x=\"52\" y=\"177.5\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\" transform=\"rotate(-90 52 177.5)\">₹ per $</text><line x1=\"134.0\" y1=\"320.0\" x2=\"262.0\" y2=\"60.0\" stroke=\"#2FA86A\" stroke-width=\"5\"/><line x1=\"{70 + (200 + m - 60) * 1.6}\" y1=\"320.0\" x2=\"{70 + (200 + m - 80 - 60) * 1.6}\" y2=\"60.0\" stroke=\"#CC3054\" stroke-width=\"5\"/><line x1=\"70\" y1=\"{320 - (e - 70) * 6.5}\" x2=\"410\" y2=\"{320 - (e - 70) * 6.5}\" stroke=\"#F3A328\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/><circle cx=\"{70 + (100 + 2 * (e - 70) - 60) * 1.6}\" cy=\"{320 - (e - 70) * 6.5}\" r=\"10\" fill=\"#2FA86A\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"{70 + (200 + m - 2 * (e - 70) - 60) * 1.6}\" cy=\"{320 - (e - 70) * 6.5}\" r=\"10\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"330\" y=\"60\" font-size=\"16\" font-weight=\"700\" fill=\"#2FA86A\">supply of $</text><text x=\"330\" y=\"82\" font-size=\"16\" font-weight=\"700\" fill=\"#CC3054\">demand for $</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#oed)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">$1 = ₹{e}</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">wanted {Dd} · offered {Ss}</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">shortage of dollars</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{gap}</text></g></svg>",
+        "solution": {
+          "title": "Foreign exchange market",
+          "lines": ["demand {Dd} − supply {Ss} = {gap}"]
+        },
+        "goals": [
+          {
+            "text": "Find the exchange rate where demand for dollars equals supply.",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "gap",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "95 rupees to the dollar clears the market."
+          },
+          {
+            "text": "Imports jump by 40. Find the new rate.",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 40,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "gap",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "105 rupees: the rupee has depreciated."
+          }
+        ],
+        "doneText": "You found the exchange rate!"
+      }
+    },
+    {
+      "label": "Current or capital account?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each item in India's balance of payments.",
+        "intro": "The current account records trade and transfers; the capital account records loans and investment.",
+        "bins": [
+          {
+            "id": "cur",
+            "label": "🔁 Current account"
+          },
+          {
+            "id": "cap",
+            "label": "🏦 Capital account"
+          }
+        ],
+        "items": [
+          {
+            "text": "Exports of software services",
+            "bin": "cur",
+            "say": "Trade in services."
+          },
+          {
+            "text": "Crude oil imports",
+            "bin": "cur",
+            "say": "Trade in goods."
+          },
+          {
+            "text": "Money sent home by workers in the Gulf",
+            "bin": "cur",
+            "say": "Remittances are transfers."
+          },
+          {
+            "text": "A foreign company builds a factory in India",
+            "bin": "cap",
+            "say": "Foreign direct investment."
+          },
+          {
+            "text": "An Indian firm borrows from a foreign bank",
+            "bin": "cap",
+            "say": "A loan from abroad."
+          }
+        ],
+        "doneText": "Items sorted!"
+      }
+    },
+    {
+      "label": "Exchange rate systems",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "Countries fix, float or manage the value of their money.",
+        "pairs": [
+          [
+            {
+              "text": "Fixed exchange rate"
+            },
+            {
+              "text": "Set by the government"
+            },
+            "Lowering it is devaluation."
+          ],
+          [
+            {
+              "text": "Flexible exchange rate"
+            },
+            {
+              "text": "Set by demand and supply"
+            },
+            "A fall is depreciation."
+          ],
+          [
+            {
+              "text": "Managed floating"
+            },
+            {
+              "text": "Market rate, with central bank help"
+            },
+            "Roughly how India works today."
+          ],
+          [
+            {
+              "text": "Trade deficit"
+            },
+            {
+              "text": "Imports bigger than exports"
+            },
+            "India often has one in goods."
+          ]
+        ],
+        "doneText": "Every word matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "If the dollar goes from ₹80 to ₹90, the rupee has",
+            "options": ["Depreciated", "Appreciated", "Stayed the same", "Been devalued by law"],
+            "answer": 0,
+            "explain": "More rupees are needed for one dollar."
+          },
+          {
+            "q": "A weaker rupee makes Indian exports",
+            "options": ["Cheaper for foreigners", "Dearer for foreigners", "Illegal", "Unchanged"],
+            "answer": 0,
+            "explain": "So exports tend to rise."
+          },
+          {
+            "type": "truefalse",
+            "q": "Money sent home by Indians working abroad is part of the current account.",
+            "answer": true,
+            "explain": "Remittances are current transfers."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "p11-social-econ-correlation",
+  "level": "inter-1",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Correlation",
+  "icon": "🔗",
+  "topic": "Scatter diagrams, Karl Pearson's and Spearman's correlation",
+  "concept": "social.economics.e11-correlation",
+  "sfx": "",
+  "doneText": "Chapter complete! You see links in data.",
+  "steps": [
+    {
+      "label": "Scatter and correlation",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Each dot is a student: hours of study and marks. Change r and watch the cloud of dots.",
+        "intro": "The correlation coefficient r runs from minus 1 to plus 1. Near plus 1 the dots rise in a tight line, near minus 1 they fall, and near 0 there is no straight-line link. Correlation does not prove that one thing causes the other.",
+        "sliders": [
+          {
+            "id": "r",
+            "label": "Correlation r",
+            "min": -1,
+            "max": 1,
+            "step": 0.1,
+            "value": 0.3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "R2": "round(r * r * 100)"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"crd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"crb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#crd)\"/><line x1=\"60\" y1=\"330\" x2=\"410\" y2=\"330\" stroke=\"#3D0E37\" stroke-width=\"3\"/><line x1=\"60\" y1=\"330\" x2=\"60\" y2=\"40\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"235\" y=\"354\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\">hours of study →</text><text x=\"46\" y=\"190\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\" transform=\"rotate(-90 46 190)\">marks →</text><line x1=\"60\" y1=\"{190 + 55 * r * 1.7}\" x2=\"400\" y2=\"{190 - 55 * r * 1.7}\" stroke=\"#E96E24\" stroke-width=\"4\" stroke-dasharray=\"8 6\" opacity=\".8\"/><circle cx=\"70.0\" cy=\"{190 - 55 * (r * -1.600 + sqrt(max(0, 1 - r * r)) * -0.489)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"83.9\" cy=\"{190 - 55 * (r * -1.461 + sqrt(max(0, 1 - r * r)) * 0.471)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"97.8\" cy=\"{190 - 55 * (r * -1.322 + sqrt(max(0, 1 - r * r)) * -0.400)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"111.7\" cy=\"{190 - 55 * (r * -1.183 + sqrt(max(0, 1 - r * r)) * -0.482)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"125.7\" cy=\"{190 - 55 * (r * -1.043 + sqrt(max(0, 1 - r * r)) * -1.204)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"139.6\" cy=\"{190 - 55 * (r * -0.904 + sqrt(max(0, 1 - r * r)) * -0.305)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"153.5\" cy=\"{190 - 55 * (r * -0.765 + sqrt(max(0, 1 - r * r)) * 1.334)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"167.4\" cy=\"{190 - 55 * (r * -0.626 + sqrt(max(0, 1 - r * r)) * 0.523)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"181.3\" cy=\"{190 - 55 * (r * -0.487 + sqrt(max(0, 1 - r * r)) * 1.295)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"195.2\" cy=\"{190 - 55 * (r * -0.348 + sqrt(max(0, 1 - r * r)) * 0.363)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"209.1\" cy=\"{190 - 55 * (r * -0.209 + sqrt(max(0, 1 - r * r)) * 0.567)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"223.0\" cy=\"{190 - 55 * (r * -0.070 + sqrt(max(0, 1 - r * r)) * 0.338)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"237.0\" cy=\"{190 - 55 * (r * 0.070 + sqrt(max(0, 1 - r * r)) * -1.888)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"250.9\" cy=\"{190 - 55 * (r * 0.209 + sqrt(max(0, 1 - r * r)) * 1.206)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"264.8\" cy=\"{190 - 55 * (r * 0.348 + sqrt(max(0, 1 - r * r)) * 0.808)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"278.7\" cy=\"{190 - 55 * (r * 0.487 + sqrt(max(0, 1 - r * r)) * 0.826)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"292.6\" cy=\"{190 - 55 * (r * 0.626 + sqrt(max(0, 1 - r * r)) * -1.813)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"306.5\" cy=\"{190 - 55 * (r * 0.765 + sqrt(max(0, 1 - r * r)) * -1.850)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"320.4\" cy=\"{190 - 55 * (r * 0.904 + sqrt(max(0, 1 - r * r)) * -0.785)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"334.3\" cy=\"{190 - 55 * (r * 1.043 + sqrt(max(0, 1 - r * r)) * -0.245)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"348.3\" cy=\"{190 - 55 * (r * 1.183 + sqrt(max(0, 1 - r * r)) * 0.723)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"362.2\" cy=\"{190 - 55 * (r * 1.322 + sqrt(max(0, 1 - r * r)) * 0.321)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"376.1\" cy=\"{190 - 55 * (r * 1.461 + sqrt(max(0, 1 - r * r)) * 1.038)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"390.0\" cy=\"{190 - 55 * (r * 1.600 + sqrt(max(0, 1 - r * r)) * -0.351)}\" r=\"9\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#crd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">correlation</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">coefficient r</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\"></text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{r}</text></g></svg>",
+        "solution": {
+          "title": "Strength of the link",
+          "lines": ["r = {r}, r² = {R2}%"]
+        },
+        "goals": [
+          {
+            "text": "Make a perfect positive correlation.",
+            "inputs": [
+              {
+                "id": "r",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "All the dots sit on one rising line."
+          },
+          {
+            "text": "Now show a strong negative link, like price and how much people buy.",
+            "inputs": [
+              {
+                "id": "r",
+                "equals": -0.8,
+                "tol": 0.001
+              }
+            ],
+            "say": "As one rises, the other falls."
+          }
+        ],
+        "doneText": "You can read a scatter diagram!"
+      }
+    },
+    {
+      "label": "Positive or negative?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each pair of things.",
+        "intro": "Positive: both rise together. Negative: one rises as the other falls.",
+        "bins": [
+          {
+            "id": "pos",
+            "label": "📈 Positive"
+          },
+          {
+            "id": "neg",
+            "label": "🔁 Negative"
+          }
+        ],
+        "items": [
+          {
+            "text": "Family income and spending on food",
+            "bin": "pos",
+            "say": "More income, more spending."
+          },
+          {
+            "text": "Temperature and ice cream sales",
+            "bin": "pos",
+            "say": "Hot days, more ice cream."
+          },
+          {
+            "text": "Price of tomatoes and kilos bought",
+            "bin": "neg",
+            "say": "The law of demand."
+          },
+          {
+            "text": "Hours of television and hours of sleep",
+            "bin": "neg",
+            "say": "One eats into the other."
+          },
+          {
+            "text": "Rainfall and crop output, up to a point",
+            "bin": "pos",
+            "say": "Too much rain floods the fields."
+          }
+        ],
+        "doneText": "Pairs sorted!"
+      }
+    },
+    {
+      "label": "Measuring correlation",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each tool onto what it does.",
+        "intro": "Three tools measure how closely two variables move together.",
+        "pairs": [
+          [
+            {
+              "text": "Scatter diagram"
+            },
+            {
+              "text": "A picture of the dots"
+            },
+            "Look before you calculate."
+          ],
+          [
+            {
+              "text": "Karl Pearson's coefficient"
+            },
+            {
+              "text": "Uses the actual values"
+            },
+            "Covariance divided by both spreads."
+          ],
+          [
+            {
+              "text": "Spearman's rank correlation"
+            },
+            {
+              "text": "Uses only the ranks"
+            },
+            "Good for beauty contests and judges."
+          ],
+          [
+            {
+              "text": "r equal to 0"
+            },
+            {
+              "text": "No straight-line link"
+            },
+            "There may still be a curved link."
+          ]
+        ],
+        "doneText": "Every tool matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The value of r always lies between",
+            "options": ["−1 and +1", "0 and 1", "0 and 100", "−10 and +10"],
+            "answer": 0,
+            "explain": "Minus 1 is perfect negative, plus 1 perfect positive."
+          },
+          {
+            "q": "Ice cream sales and drowning cases both rise in summer. This shows",
+            "options": [
+              "Correlation, not cause",
+              "Ice cream causes drowning",
+              "No link at all",
+              "Negative correlation"
+            ],
+            "answer": 0,
+            "explain": "Hot weather drives both."
+          },
+          {
+            "type": "truefalse",
+            "q": "If r is 0.9, then one variable must cause the other.",
+            "answer": false,
+            "explain": "Correlation is not causation."
+          }
+        ]
+      }
+    }
+  ]
+}

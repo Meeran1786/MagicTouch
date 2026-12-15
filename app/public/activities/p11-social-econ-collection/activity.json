@@ -1,0 +1,188 @@
+{
+  "id": "p11-social-econ-collection",
+  "level": "inter-1",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Collection of data",
+  "icon": "📝",
+  "topic": "Primary and secondary data, questionnaires, census and samples",
+  "concept": "social.economics.e11-collection",
+  "sfx": "",
+  "doneText": "Chapter complete! You can gather good data.",
+  "steps": [
+    {
+      "label": "How big a sample?",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "You survey a town of 10,000 people. Choose how many to ask. Watch how sure the answer becomes.",
+        "intro": "A census asks everyone; a sample asks a few chosen at random. The error of a random sample shrinks with the square root of its size: four times the people, half the error.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "People asked",
+            "min": 100,
+            "max": 10000,
+            "step": 100,
+            "value": 200,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "E": "round(100 / sqrt(n) * 10) / 10",
+          "P": "round(n / 100)"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ecd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"ecb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#ecd)\"/><circle cx=\"66\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"46\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 0))}\"/><circle cx=\"102\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"46\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 1))}\"/><circle cx=\"138\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"46\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 2))}\"/><circle cx=\"174\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"46\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 3))}\"/><circle cx=\"210\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"46\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 4))}\"/><circle cx=\"246\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"46\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 5))}\"/><circle cx=\"282\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"46\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 6))}\"/><circle cx=\"318\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"46\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 7))}\"/><circle cx=\"354\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"46\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 8))}\"/><circle cx=\"390\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"46\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 9))}\"/><circle cx=\"66\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"76\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 10))}\"/><circle cx=\"102\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"76\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 11))}\"/><circle cx=\"138\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"76\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 12))}\"/><circle cx=\"174\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"76\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 13))}\"/><circle cx=\"210\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"76\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 14))}\"/><circle cx=\"246\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"76\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 15))}\"/><circle cx=\"282\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"76\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 16))}\"/><circle cx=\"318\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"76\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 17))}\"/><circle cx=\"354\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"76\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 18))}\"/><circle cx=\"390\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"76\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 19))}\"/><circle cx=\"66\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"106\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 20))}\"/><circle cx=\"102\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"106\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 21))}\"/><circle cx=\"138\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"106\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 22))}\"/><circle cx=\"174\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"106\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 23))}\"/><circle cx=\"210\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"106\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 24))}\"/><circle cx=\"246\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"106\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 25))}\"/><circle cx=\"282\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"106\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 26))}\"/><circle cx=\"318\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"106\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 27))}\"/><circle cx=\"354\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"106\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 28))}\"/><circle cx=\"390\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"106\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 29))}\"/><circle cx=\"66\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"136\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 30))}\"/><circle cx=\"102\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"136\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 31))}\"/><circle cx=\"138\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"136\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 32))}\"/><circle cx=\"174\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"136\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 33))}\"/><circle cx=\"210\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"136\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 34))}\"/><circle cx=\"246\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"136\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 35))}\"/><circle cx=\"282\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"136\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 36))}\"/><circle cx=\"318\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"136\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 37))}\"/><circle cx=\"354\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"136\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 38))}\"/><circle cx=\"390\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"136\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 39))}\"/><circle cx=\"66\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"166\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 40))}\"/><circle cx=\"102\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"166\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 41))}\"/><circle cx=\"138\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"166\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 42))}\"/><circle cx=\"174\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"166\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 43))}\"/><circle cx=\"210\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"166\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 44))}\"/><circle cx=\"246\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"166\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 45))}\"/><circle cx=\"282\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"166\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 46))}\"/><circle cx=\"318\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"166\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 47))}\"/><circle cx=\"354\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"166\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 48))}\"/><circle cx=\"390\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"166\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 49))}\"/><circle cx=\"66\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"196\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 50))}\"/><circle cx=\"102\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"196\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 51))}\"/><circle cx=\"138\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"196\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 52))}\"/><circle cx=\"174\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"196\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 53))}\"/><circle cx=\"210\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"196\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 54))}\"/><circle cx=\"246\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"196\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 55))}\"/><circle cx=\"282\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"196\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 56))}\"/><circle cx=\"318\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"196\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 57))}\"/><circle cx=\"354\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"196\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 58))}\"/><circle cx=\"390\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"196\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 59))}\"/><circle cx=\"66\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"226\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 60))}\"/><circle cx=\"102\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"226\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 61))}\"/><circle cx=\"138\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"226\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 62))}\"/><circle cx=\"174\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"226\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 63))}\"/><circle cx=\"210\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"226\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 64))}\"/><circle cx=\"246\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"226\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 65))}\"/><circle cx=\"282\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"226\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 66))}\"/><circle cx=\"318\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"226\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 67))}\"/><circle cx=\"354\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"226\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 68))}\"/><circle cx=\"390\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"226\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 69))}\"/><circle cx=\"66\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"256\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 70))}\"/><circle cx=\"102\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"256\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 71))}\"/><circle cx=\"138\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"256\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 72))}\"/><circle cx=\"174\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"256\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 73))}\"/><circle cx=\"210\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"256\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 74))}\"/><circle cx=\"246\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"256\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 75))}\"/><circle cx=\"282\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"256\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 76))}\"/><circle cx=\"318\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"256\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 77))}\"/><circle cx=\"354\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"256\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 78))}\"/><circle cx=\"390\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"256\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 79))}\"/><circle cx=\"66\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"286\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 80))}\"/><circle cx=\"102\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"286\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 81))}\"/><circle cx=\"138\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"286\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 82))}\"/><circle cx=\"174\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"286\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 83))}\"/><circle cx=\"210\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"286\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 84))}\"/><circle cx=\"246\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"286\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 85))}\"/><circle cx=\"282\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"286\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 86))}\"/><circle cx=\"318\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"286\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 87))}\"/><circle cx=\"354\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"286\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 88))}\"/><circle cx=\"390\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"286\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 89))}\"/><circle cx=\"66\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"316\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 90))}\"/><circle cx=\"102\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"316\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 91))}\"/><circle cx=\"138\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"316\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 92))}\"/><circle cx=\"174\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"316\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 93))}\"/><circle cx=\"210\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"316\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 94))}\"/><circle cx=\"246\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"316\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 95))}\"/><circle cx=\"282\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"316\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 96))}\"/><circle cx=\"318\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"316\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 97))}\"/><circle cx=\"354\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"316\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 98))}\"/><circle cx=\"390\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"316\" r=\"11\" fill=\"#E96E24\" opacity=\"{min(1, max(0, n / 100 - 99))}\"/><text x=\"230\" y=\"350\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\">10,000 people · each dot = 100 people</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#ecd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">town of 10,000 people</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">asked: {n} people</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">answer is within about</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">± {E}%</text></g></svg>",
+        "solution": {
+          "title": "Margin of error",
+          "lines": ["error ≈ 100 ÷ √{n} = ± {E}%", "{P}% of the town asked"]
+        },
+        "goals": [
+          {
+            "text": "Make the answer good to within 5 percent.",
+            "outputs": [
+              {
+                "id": "E",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "say": "400 people are enough: only 4 in every 100."
+          },
+          {
+            "text": "Now halve the error again, to 2.5 percent.",
+            "outputs": [
+              {
+                "id": "E",
+                "equals": 2.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "1600 people: four times as many for half the error."
+          }
+        ],
+        "doneText": "You planned a sample survey!"
+      }
+    },
+    {
+      "label": "Primary or secondary data?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each source of data.",
+        "intro": "Primary data you collect yourself; secondary data someone else has already collected.",
+        "bins": [
+          {
+            "id": "pri",
+            "label": "📝 Primary"
+          },
+          {
+            "id": "sec",
+            "label": "📊 Secondary"
+          }
+        ],
+        "items": [
+          {
+            "text": "You interview 50 shopkeepers in your town",
+            "bin": "pri",
+            "say": "Fresh, first-hand data."
+          },
+          {
+            "text": "Your class fills in your own questionnaire",
+            "bin": "pri",
+            "say": "You collected it."
+          },
+          {
+            "text": "Census of India population tables",
+            "bin": "sec",
+            "say": "Collected by the government."
+          },
+          {
+            "text": "Prices printed in yesterday's newspaper",
+            "bin": "sec",
+            "say": "Someone else gathered them."
+          },
+          {
+            "text": "A national sample survey report",
+            "bin": "sec",
+            "say": "Published survey results."
+          }
+        ],
+        "doneText": "Sources sorted!"
+      }
+    },
+    {
+      "label": "Running a survey",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps in order.",
+        "intro": "A good survey starts with a clear question and ends with careful analysis.",
+        "items": [
+          {
+            "icon": "🎯",
+            "text": "Decide what you want to know",
+            "say": "The purpose comes first."
+          },
+          {
+            "icon": "🔍",
+            "text": "Choose a random sample",
+            "say": "Everyone has a fair chance."
+          },
+          {
+            "icon": "📝",
+            "text": "Write short, clear questions",
+            "say": "No leading questions."
+          },
+          {
+            "icon": "✏️",
+            "text": "Try a pilot survey",
+            "say": "Fix problems before the real one."
+          },
+          {
+            "icon": "📊",
+            "text": "Collect and study the answers",
+            "say": "Now the data can speak."
+          }
+        ],
+        "hintWrong": "Plan before you ask.",
+        "doneText": "Survey planned!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Asking every household in India is called",
+            "options": ["A census", "A sample", "A pilot survey", "Secondary data"],
+            "answer": 0,
+            "explain": "A census covers the whole population."
+          },
+          {
+            "q": "Which question is best for a questionnaire?",
+            "options": [
+              "How many people live in your house?",
+              "Don't you agree prices are too high?",
+              "Why is your income so low?",
+              "Tell me everything about your life."
+            ],
+            "answer": 0,
+            "explain": "Short, clear, neutral and easy to answer."
+          },
+          {
+            "type": "truefalse",
+            "q": "In a random sample, every person has an equal chance of being chosen.",
+            "answer": true,
+            "explain": "That is what makes it fair."
+          }
+        ]
+      }
+    }
+  ]
+}

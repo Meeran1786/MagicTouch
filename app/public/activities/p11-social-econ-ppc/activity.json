@@ -1,0 +1,202 @@
+{
+  "id": "p11-social-econ-ppc",
+  "level": "inter-1",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Introduction to microeconomics",
+  "icon": "🌽",
+  "topic": "Central problems, the production possibility curve and opportunity cost",
+  "concept": "social.economics.e11-ppc",
+  "sfx": "",
+  "doneText": "Chapter complete! You can read the frontier.",
+  "steps": [
+    {
+      "label": "The production possibility curve",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "A small economy makes rice and cloth with all its land and workers. Move along the curve.",
+        "intro": "The curve shows the most cloth the economy can make for each amount of rice. To get more rice it must give up cloth: that is opportunity cost, and it grows as we make more rice, so the curve bows outward.",
+        "sliders": [
+          {
+            "id": "w",
+            "label": "Rice, tonnes",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "c": "round(10 * sqrt(max(0, 1 - (w / 10) ^ 2)) * 10) / 10",
+          "oc": "round((10 * sqrt(max(0, 1 - (w / 10) ^ 2)) - 10 * sqrt(max(0, 1 - (min(10, w + 1) / 10) ^ 2))) * 10) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ppd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"ppb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#ppd)\"/><line x1=\"70\" y1=\"320\" x2=\"415\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><line x1=\"70\" y1=\"320\" x2=\"70\" y2=\"35\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"242.5\" y=\"350\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\">rice (tonnes)</text><text x=\"52\" y=\"177.5\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\" transform=\"rotate(-90 52 177.5)\">cloth (bales)</text><polygon points=\"70,320 70.0,60.0 83.0,60.3 96.0,61.3 109.0,62.9 122.0,65.3 135.0,68.3 148.0,72.0 161.0,76.4 174.0,81.7 187.0,87.8 200.0,94.8 213.0,102.9 226.0,112.0 239.0,122.4 252.0,134.3 265.0,148.0 278.0,164.0 291.0,183.0 304.0,206.7 317.0,238.8 330.0,320.0 330,320\" fill=\"#2FA86A\" opacity=\".14\"/><polyline points=\"70.0,60.0 83.0,60.3 96.0,61.3 109.0,62.9 122.0,65.3 135.0,68.3 148.0,72.0 161.0,76.4 174.0,81.7 187.0,87.8 200.0,94.8 213.0,102.9 226.0,112.0 239.0,122.4 252.0,134.3 265.0,148.0 278.0,164.0 291.0,183.0 304.0,206.7 317.0,238.8 330.0,320.0\" fill=\"none\" stroke=\"#631654\" stroke-width=\"5\"/><line x1=\"{70 + 26 * w}\" y1=\"320\" x2=\"{70 + 26 * w}\" y2=\"{320 - 26 * c}\" stroke=\"#F3A328\" stroke-width=\"3\" stroke-dasharray=\"5 5\"/><line x1=\"70\" y1=\"{320 - 26 * c}\" x2=\"{70 + 26 * w}\" y2=\"{320 - 26 * c}\" stroke=\"#F3A328\" stroke-width=\"3\" stroke-dasharray=\"5 5\"/><circle cx=\"{70 + 26 * w}\" cy=\"{320 - 26 * c}\" r=\"12\" fill=\"#CC3054\" stroke=\"#3D0E37\" stroke-width=\"3\"/><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#ppd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">rice {w} t · cloth {c} bales</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">one more tonne of rice</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">costs this much cloth</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{oc}</text></g></svg>",
+        "solution": {
+          "title": "On the frontier",
+          "lines": ["rice {w}, cloth {c}; next tonne costs {oc} bales"]
+        },
+        "goals": [
+          {
+            "text": "Make 6 tonnes of rice. How much cloth is left?",
+            "outputs": [
+              {
+                "id": "c",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "say": "8 bales: a point on the frontier."
+          },
+          {
+            "text": "Push rice to 9 tonnes. See how costly the next tonne becomes.",
+            "inputs": [
+              {
+                "id": "w",
+                "equals": 9,
+                "tol": 0.001
+              }
+            ],
+            "say": "The last tonne costs over 4 bales: rising opportunity cost."
+          }
+        ],
+        "doneText": "You walked the frontier!"
+      }
+    },
+    {
+      "label": "Central problems of an economy",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each question into the problem it belongs to.",
+        "intro": "Every economy must decide what to produce, how to produce it and for whom.",
+        "bins": [
+          {
+            "id": "what",
+            "label": "🌽 What to produce"
+          },
+          {
+            "id": "how",
+            "label": "🧱 How to produce"
+          }
+        ],
+        "items": [
+          {
+            "text": "More wheat or more cotton this year?",
+            "bin": "what",
+            "say": "Choosing the goods."
+          },
+          {
+            "text": "Build schools or build roads?",
+            "bin": "what",
+            "say": "Choosing between uses."
+          },
+          {
+            "text": "Harvest by hand or by machine?",
+            "bin": "how",
+            "say": "Labour or capital."
+          },
+          {
+            "text": "Use solar power or coal in the factory?",
+            "bin": "how",
+            "say": "Choosing a technique."
+          },
+          {
+            "text": "Grow more food crops or more cash crops?",
+            "bin": "what",
+            "say": "Which goods, again."
+          }
+        ],
+        "doneText": "Problems sorted!"
+      }
+    },
+    {
+      "label": "Points on the PPC",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each point onto what it means.",
+        "intro": "Where a point lies tells us how well the economy uses its resources.",
+        "pairs": [
+          [
+            {
+              "text": "A point on the curve"
+            },
+            {
+              "text": "Full and efficient use"
+            },
+            "Nothing is wasted."
+          ],
+          [
+            {
+              "text": "A point inside the curve"
+            },
+            {
+              "text": "Unemployment or waste"
+            },
+            "Some resources are idle."
+          ],
+          [
+            {
+              "text": "A point outside the curve"
+            },
+            {
+              "text": "Not possible today"
+            },
+            "Needs more resources."
+          ],
+          [
+            {
+              "text": "The whole curve moves out"
+            },
+            {
+              "text": "Growth: new technology or resources"
+            },
+            "Like better seeds."
+          ]
+        ],
+        "doneText": "Every point matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The PPC bows outward because",
+            "options": [
+              "Opportunity cost keeps rising",
+              "Prices fall",
+              "Resources are unlimited",
+              "Everyone is unemployed"
+            ],
+            "answer": 0,
+            "explain": "Resources are not equally good at making both goods."
+          },
+          {
+            "q": "Which is studied in microeconomics?",
+            "options": [
+              "The price of tea in a market",
+              "India's national income",
+              "Total unemployment",
+              "The general price level"
+            ],
+            "answer": 0,
+            "explain": "One market, not the whole economy."
+          },
+          {
+            "type": "truefalse",
+            "q": "A point inside the PPC shows that some resources are not being used.",
+            "answer": true,
+            "explain": "The economy could make more of both."
+          }
+        ]
+      }
+    }
+  ]
+}
