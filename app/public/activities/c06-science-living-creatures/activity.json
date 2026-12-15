@@ -1,0 +1,181 @@
+{
+  "id": "c06-science-living-creatures",
+  "level": "class-6",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Living creatures: exploring their characteristics",
+  "icon": "🌱",
+  "topic": "Living and non-living, characteristics of life, life cycles, germination",
+  "concept": "science.life.characteristics",
+  "sfx": "",
+  "doneText": "Chapter complete! You know what makes life.",
+  "steps": [
+    {
+      "label": "Living or non-living?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each thing.",
+        "intro": "Living things grow, need food, breathe, respond, reproduce and die. A thing that only moves is not alive.",
+        "bins": [
+          {
+            "id": "l",
+            "label": "🌱 Living"
+          },
+          {
+            "id": "n",
+            "label": "🪨 Non-living"
+          }
+        ],
+        "items": [
+          {
+            "text": "Mushroom",
+            "bin": "l",
+            "say": "It grows and reproduces."
+          },
+          {
+            "text": "Seed in a packet",
+            "bin": "l",
+            "say": "It is alive but resting; it grows when sown."
+          },
+          {
+            "text": "Earthworm",
+            "bin": "l",
+            "say": "It eats, breathes and grows."
+          },
+          {
+            "text": "Car",
+            "bin": "n",
+            "say": "It moves, but it does not grow or reproduce."
+          },
+          {
+            "text": "Cloud",
+            "bin": "n",
+            "say": "It changes shape but is not alive."
+          },
+          {
+            "text": "Candle flame",
+            "bin": "n",
+            "say": "It uses air but is not alive."
+          }
+        ],
+        "doneText": "Life spotted!"
+      }
+    },
+    {
+      "label": "From seed to fruit",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the life cycle of a plant in order.",
+        "intro": "Every living thing goes through a life cycle: it is born, grows, reproduces and dies.",
+        "items": [
+          {
+            "icon": "🌰",
+            "text": "Seed",
+            "say": "It holds a baby plant."
+          },
+          {
+            "icon": "🌱",
+            "text": "Seedling",
+            "say": "Water and warmth make it sprout."
+          },
+          {
+            "icon": "🌿",
+            "text": "Young plant",
+            "say": "It grows leaves and makes food."
+          },
+          {
+            "icon": "🌸",
+            "text": "Flowering plant",
+            "say": "Flowers make seeds."
+          },
+          {
+            "icon": "🍎",
+            "text": "Fruit with new seeds",
+            "say": "The cycle begins again."
+          }
+        ],
+        "hintWrong": "Not quite. What must come before a flower?",
+        "doneText": "A full life cycle!"
+      }
+    },
+    {
+      "label": "Signs of life",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each example onto the sign of life it shows.",
+        "intro": "All living things share some common characteristics.",
+        "pairs": [
+          [
+            {
+              "text": "A touch-me-not plant folds its leaves"
+            },
+            {
+              "text": "Responds to touch"
+            },
+            "It reacts to its surroundings."
+          ],
+          [
+            {
+              "text": "A puppy becomes a dog"
+            },
+            {
+              "text": "Grows"
+            },
+            "Living things grow bigger."
+          ],
+          [
+            {
+              "text": "A hen lays eggs"
+            },
+            {
+              "text": "Reproduces"
+            },
+            "Living things make more of their kind."
+          ],
+          [
+            {
+              "text": "A fish takes in water through its gills"
+            },
+            {
+              "text": "Breathes"
+            },
+            "It takes oxygen from the water."
+          ]
+        ],
+        "doneText": "All signs of life found!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which is NOT a sign of life?",
+            "options": ["Being made of metal", "Growing", "Breathing", "Reproducing"],
+            "answer": 0,
+            "explain": "Living things are not made of metal."
+          },
+          {
+            "q": "What does a seed need to germinate?",
+            "options": ["Water, air and warmth", "Only darkness", "Only salt", "Only cold"],
+            "answer": 0,
+            "explain": "Seeds need water, air and the right warmth."
+          },
+          {
+            "type": "truefalse",
+            "q": "Plants also respond to their surroundings.",
+            "answer": true,
+            "explain": "They bend towards light and some fold when touched."
+          }
+        ]
+      }
+    }
+  ]
+}

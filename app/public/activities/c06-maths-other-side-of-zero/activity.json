@@ -1,0 +1,208 @@
+{
+  "id": "c06-maths-other-side-of-zero",
+  "level": "class-6",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "The other side of zero",
+  "icon": "❄️",
+  "topic": "Negative numbers, integers on a number line, adding positive and negative numbers",
+  "concept": "maths.number.integers-6",
+  "sfx": "",
+  "doneText": "Chapter complete! You have been to the other side of zero.",
+  "steps": [
+    {
+      "label": "Ride the lift",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Start on a floor and press up or down. Floors below the ground are negative.",
+        "intro": "Zero is the ground floor. Numbers above zero are positive, numbers below zero are negative.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "Start floor",
+            "min": -3,
+            "max": 6,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Move: up is plus, down is minus",
+            "min": -9,
+            "max": 9,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "s": "max(-3, min(6, a + b))"
+        },
+        "picture": "<svg viewBox=\"0 0 720 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ozd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"ozb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"40\" y=\"0\" width=\"360\" height=\"230\" fill=\"#EAF4FB\"/><rect x=\"40\" y=\"230\" width=\"360\" height=\"110\" fill=\"#C9A27C\"/><rect x=\"120\" y=\"286\" width=\"200\" height=\"26\" fill=\"#E8DCE4\" stroke=\"#D8C6D2\" stroke-width=\"1\"/><text x=\"108\" y=\"306\" font-size=\"16\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"end\">-3</text><rect x=\"120\" y=\"258\" width=\"200\" height=\"26\" fill=\"#E8DCE4\" stroke=\"#D8C6D2\" stroke-width=\"1\"/><text x=\"108\" y=\"278\" font-size=\"16\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"end\">-2</text><rect x=\"120\" y=\"230\" width=\"200\" height=\"26\" fill=\"#E8DCE4\" stroke=\"#D8C6D2\" stroke-width=\"1\"/><text x=\"108\" y=\"250\" font-size=\"16\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"end\">-1</text><rect x=\"120\" y=\"202\" width=\"200\" height=\"26\" fill=\"#F7F1F5\" stroke=\"#D8C6D2\" stroke-width=\"1\"/><text x=\"108\" y=\"222\" font-size=\"16\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"end\">0</text><rect x=\"120\" y=\"174\" width=\"200\" height=\"26\" fill=\"#F7F1F5\" stroke=\"#D8C6D2\" stroke-width=\"1\"/><text x=\"108\" y=\"194\" font-size=\"16\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"end\">1</text><rect x=\"120\" y=\"146\" width=\"200\" height=\"26\" fill=\"#F7F1F5\" stroke=\"#D8C6D2\" stroke-width=\"1\"/><text x=\"108\" y=\"166\" font-size=\"16\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"end\">2</text><rect x=\"120\" y=\"118\" width=\"200\" height=\"26\" fill=\"#F7F1F5\" stroke=\"#D8C6D2\" stroke-width=\"1\"/><text x=\"108\" y=\"138\" font-size=\"16\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"end\">3</text><rect x=\"120\" y=\"90\" width=\"200\" height=\"26\" fill=\"#F7F1F5\" stroke=\"#D8C6D2\" stroke-width=\"1\"/><text x=\"108\" y=\"110\" font-size=\"16\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"end\">4</text><rect x=\"120\" y=\"62\" width=\"200\" height=\"26\" fill=\"#F7F1F5\" stroke=\"#D8C6D2\" stroke-width=\"1\"/><text x=\"108\" y=\"82\" font-size=\"16\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"end\">5</text><rect x=\"120\" y=\"34\" width=\"200\" height=\"26\" fill=\"#F7F1F5\" stroke=\"#D8C6D2\" stroke-width=\"1\"/><text x=\"108\" y=\"54\" font-size=\"16\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"end\">6</text><line x1=\"40\" y1=\"230\" x2=\"400\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"4\"/><rect x=\"250\" y=\"{230 - (28 * s) - 28 + 2}\" width=\"50\" height=\"24\" rx=\"4\" fill=\"#E96E24\" stroke=\"#631654\" stroke-width=\"2\"/><g transform=\"translate(570 170)\"><rect x=\"-120.0\" y=\"-110.0\" width=\"240\" height=\"220\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#ozd)\"/><text y=\"-60\" font-size=\"20\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">({a}) + ({b})</text><text y=\"-10\" font-size=\"44\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">= {s}</text><text y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1000 * (0 - s) - 0.5))}\">Below ground</text><text y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - abs((s) - 0) * 1000))}\">Ground floor</text><text y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1000 * s - 0.5))}\">Above ground</text></g></svg>",
+        "solution": {
+          "title": "Where the lift stops",
+          "lines": ["({a}) + ({b}) = {s}"]
+        },
+        "goals": [
+          {
+            "text": "Start on floor 4 and go down 6 floors.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 4,
+                "tol": 0.001
+              },
+              {
+                "id": "b",
+                "equals": -6,
+                "tol": 0.001
+              }
+            ],
+            "say": "You reach floor minus 2, two floors below the ground."
+          },
+          {
+            "text": "From the lowest basement, reach the ground floor.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": -3,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "s",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Minus 3 plus 3 is zero."
+          }
+        ],
+        "doneText": "You can travel below zero!"
+      }
+    },
+    {
+      "label": "Positive or negative?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Would you write each one as a positive or a negative number?",
+        "intro": "Gains, heights above sea level and temperatures above zero are positive. Losses, depths and temperatures below zero are negative.",
+        "bins": [
+          {
+            "id": "p",
+            "label": "➕ Positive"
+          },
+          {
+            "id": "n",
+            "label": "Negative"
+          }
+        ],
+        "items": [
+          {
+            "text": "A profit of ₹50",
+            "bin": "p",
+            "say": "Plus 50."
+          },
+          {
+            "text": "A loss of ₹20",
+            "bin": "n",
+            "say": "Minus 20."
+          },
+          {
+            "text": "Shimla, 2200 m above sea level",
+            "bin": "p",
+            "say": "Above sea level."
+          },
+          {
+            "text": "A submarine 300 m below sea level",
+            "bin": "n",
+            "say": "Below sea level."
+          },
+          {
+            "text": "Ladakh winter night, 15 degrees below zero",
+            "bin": "n",
+            "say": "Minus 15 degrees."
+          },
+          {
+            "text": "Chennai afternoon, 34 degrees",
+            "bin": "p",
+            "say": "Above zero."
+          }
+        ],
+        "doneText": "Signs sorted!"
+      }
+    },
+    {
+      "label": "Smallest to largest",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put these temperatures in order, coldest first.",
+        "intro": "On a number line, numbers get bigger as you move right. Minus 10 is smaller than minus 2.",
+        "items": [
+          {
+            "icon": "🧊",
+            "text": "Minus 10 degrees",
+            "say": "The coldest."
+          },
+          {
+            "icon": "❄️",
+            "text": "Minus 2 degrees",
+            "say": "Still below zero."
+          },
+          {
+            "icon": "💧",
+            "text": "0 degrees",
+            "say": "Ice melts here."
+          },
+          {
+            "icon": "⛅",
+            "text": "8 degrees",
+            "say": "A cool morning."
+          },
+          {
+            "icon": "☀️",
+            "text": "30 degrees",
+            "say": "A warm day."
+          }
+        ],
+        "hintWrong": "Not quite. Remember: minus 10 is colder than minus 2.",
+        "doneText": "From freezing to warm!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which is the greatest?",
+            "options": ["−1", "−5", "−8", "−12"],
+            "answer": 0,
+            "explain": "Minus 1 is closest to zero, so it is the greatest."
+          },
+          {
+            "q": "A diver is 5 metres below the surface and goes 3 metres deeper. Where is she?",
+            "options": ["−8 m", "−2 m", "8 m", "2 m"],
+            "answer": 0,
+            "explain": "Minus 5 minus 3 is minus 8."
+          },
+          {
+            "type": "truefalse",
+            "q": "Zero is neither positive nor negative.",
+            "answer": true,
+            "explain": "Zero sits between them on the number line."
+          }
+        ]
+      }
+    }
+  ]
+}

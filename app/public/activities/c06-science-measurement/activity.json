@@ -1,0 +1,227 @@
+{
+  "id": "c06-science-measurement",
+  "level": "class-6",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Measurement of length and motion",
+  "icon": "📏",
+  "topic": "Measuring length correctly, standard units, types of motion",
+  "concept": "science.physics.measurement",
+  "sfx": "",
+  "doneText": "Chapter complete! You measure like a scientist.",
+  "steps": [
+    {
+      "label": "Measure the pencil",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Slide the pencil along the ruler. Read where it starts and ends.",
+        "intro": "If the pencil does not start at zero, subtract the start reading from the end reading.",
+        "sliders": [
+          {
+            "id": "s",
+            "label": "Pencil starts at",
+            "min": 0,
+            "max": 7,
+            "step": 0.5,
+            "value": 2,
+            "unit": "cm"
+          },
+          {
+            "id": "L",
+            "label": "Pencil length",
+            "min": 4,
+            "max": 8,
+            "step": 0.5,
+            "value": 6,
+            "unit": "cm"
+          }
+        ],
+        "formulas": {
+          "e": "s + L"
+        },
+        "picture": "<svg viewBox=\"0 0 720 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"msd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"msb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"40\" y=\"196\" width=\"640\" height=\"70\" rx=\"8\" fill=\"#FBD064\" filter=\"url(#msd)\"/><line x1=\"60.0\" y1=\"200\" x2=\"60.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"60.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">0</text><line x1=\"80.0\" y1=\"200\" x2=\"80.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"100.0\" y1=\"200\" x2=\"100.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"100.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">1</text><line x1=\"120.0\" y1=\"200\" x2=\"120.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"140.0\" y1=\"200\" x2=\"140.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"140.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">2</text><line x1=\"160.0\" y1=\"200\" x2=\"160.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"180.0\" y1=\"200\" x2=\"180.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"180.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">3</text><line x1=\"200.0\" y1=\"200\" x2=\"200.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"220.0\" y1=\"200\" x2=\"220.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"220.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">4</text><line x1=\"240.0\" y1=\"200\" x2=\"240.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"260.0\" y1=\"200\" x2=\"260.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"260.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">5</text><line x1=\"280.0\" y1=\"200\" x2=\"280.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"300.0\" y1=\"200\" x2=\"300.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"300.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">6</text><line x1=\"320.0\" y1=\"200\" x2=\"320.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"340.0\" y1=\"200\" x2=\"340.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"340.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">7</text><line x1=\"360.0\" y1=\"200\" x2=\"360.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"380.0\" y1=\"200\" x2=\"380.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"380.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">8</text><line x1=\"400.0\" y1=\"200\" x2=\"400.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"420.0\" y1=\"200\" x2=\"420.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"420.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">9</text><line x1=\"440.0\" y1=\"200\" x2=\"440.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"460.0\" y1=\"200\" x2=\"460.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"460.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">10</text><line x1=\"480.0\" y1=\"200\" x2=\"480.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"500.0\" y1=\"200\" x2=\"500.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"500.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">11</text><line x1=\"520.0\" y1=\"200\" x2=\"520.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"540.0\" y1=\"200\" x2=\"540.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"540.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">12</text><line x1=\"560.0\" y1=\"200\" x2=\"560.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"580.0\" y1=\"200\" x2=\"580.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"580.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">13</text><line x1=\"600.0\" y1=\"200\" x2=\"600.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"620.0\" y1=\"200\" x2=\"620.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"620.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">14</text><line x1=\"640.0\" y1=\"200\" x2=\"640.0\" y2=\"218\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"660.0\" y1=\"200\" x2=\"660.0\" y2=\"230\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"660.0\" y=\"254\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">15</text><g transform=\"translate({60 + 40 * s} 150)\"><rect x=\"0\" y=\"-18\" width=\"{40 * L - 40}\" height=\"36\" rx=\"6\" fill=\"#E96E24\"/><rect x=\"0\" y=\"-18\" width=\"30\" height=\"36\" rx=\"6\" fill=\"#CC3054\"/><path d=\"M{40 * L - 40} -18 L{40 * L} 0 L{40 * L - 40} 18 Z\" fill=\"#F7D9B5\"/><path d=\"M{40 * L - 10} -6 L{40 * L} 0 L{40 * L - 10} 6 Z\" fill=\"#3D0E37\"/></g><line x1=\"{60 + 40 * s}\" y1=\"120\" x2=\"{60 + 40 * s}\" y2=\"200\" stroke=\"#631654\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"{60 + 40 * e}\" y1=\"120\" x2=\"{60 + 40 * e}\" y2=\"200\" stroke=\"#631654\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><g transform=\"translate(360 330)\"><rect x=\"-260.0\" y=\"-35.0\" width=\"520\" height=\"70\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#msd)\"/><text y=\"10\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{e} cm − {s} cm = {L} cm</text></g></svg>",
+        "solution": {
+          "title": "Length = end − start",
+          "lines": ["{e} cm − {s} cm = {L} cm"],
+          "note": "Look straight down at the mark, not from the side."
+        },
+        "goals": [
+          {
+            "text": "A pencil starts at 3 centimetres and ends at 10.5. Show it.",
+            "inputs": [
+              {
+                "id": "s",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "e",
+                "equals": 10.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Its length is 7.5 centimetres."
+          },
+          {
+            "text": "Now start the same pencil at zero.",
+            "inputs": [
+              {
+                "id": "s",
+                "equals": 0,
+                "tol": 0.001
+              },
+              {
+                "id": "L",
+                "equals": 7.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Starting at zero, the end reading is the length."
+          }
+        ],
+        "doneText": "You can measure correctly!"
+      }
+    },
+    {
+      "label": "What kind of motion?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each moving thing.",
+        "intro": "Linear motion is along a straight line, circular motion goes round a circle, and periodic motion repeats after equal times.",
+        "bins": [
+          {
+            "id": "l",
+            "label": "➡️ Linear"
+          },
+          {
+            "id": "c",
+            "label": "🔄 Circular"
+          },
+          {
+            "id": "p",
+            "label": "🔁 Periodic"
+          }
+        ],
+        "items": [
+          {
+            "text": "A train on a straight track",
+            "bin": "l",
+            "say": "Along a straight line."
+          },
+          {
+            "text": "An apple falling from a tree",
+            "bin": "l",
+            "say": "Straight down."
+          },
+          {
+            "text": "The tip of a ceiling fan blade",
+            "bin": "c",
+            "say": "It goes round in a circle."
+          },
+          {
+            "text": "A giant wheel at a fair",
+            "bin": "c",
+            "say": "Seats move round a circle."
+          },
+          {
+            "text": "A swinging pendulum",
+            "bin": "p",
+            "say": "It repeats its swing."
+          },
+          {
+            "text": "A child on a swing",
+            "bin": "p",
+            "say": "To and fro again and again."
+          }
+        ],
+        "doneText": "Motions sorted!"
+      }
+    },
+    {
+      "label": "The right unit",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each length onto the best unit to measure it.",
+        "intro": "The metre is the standard unit of length. Small lengths use centimetres or millimetres, and long distances use kilometres.",
+        "pairs": [
+          [
+            {
+              "text": "Thickness of a coin"
+            },
+            {
+              "text": "Millimetre"
+            },
+            "A coin is only about 2 millimetres thick."
+          ],
+          [
+            {
+              "text": "Length of a pencil"
+            },
+            {
+              "text": "Centimetre"
+            },
+            "About 15 centimetres."
+          ],
+          [
+            {
+              "text": "Length of a classroom"
+            },
+            {
+              "text": "Metre"
+            },
+            "About 8 metres."
+          ],
+          [
+            {
+              "text": "Distance from Delhi to Agra"
+            },
+            {
+              "text": "Kilometre"
+            },
+            "About 200 kilometres by road."
+          ]
+        ],
+        "doneText": "Every length has its unit!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "How many centimetres make 1 metre?",
+            "options": ["100", "10", "1000", "60"],
+            "answer": 0,
+            "explain": "1 metre is 100 centimetres."
+          },
+          {
+            "q": "Why are hand spans not good units?",
+            "options": [
+              "Different people have different spans",
+              "They are too long",
+              "They cannot be counted",
+              "They change with weather"
+            ],
+            "answer": 0,
+            "explain": "Standard units give the same answer for everyone."
+          },
+          {
+            "type": "truefalse",
+            "q": "The motion of a pendulum is periodic.",
+            "answer": true,
+            "explain": "It repeats after equal intervals of time."
+          }
+        ]
+      }
+    }
+  ]
+}

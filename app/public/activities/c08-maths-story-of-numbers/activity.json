@@ -1,0 +1,188 @@
+{
+  "id": "c08-maths-story-of-numbers",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "A story of numbers",
+  "icon": "🔢",
+  "topic": "Tallies, Egyptian, Roman, Mayan, Babylonian and Indian numbers",
+  "concept": "maths.number.history",
+  "sfx": "",
+  "doneText": "Chapter complete! You know how numbers were written through history.",
+  "steps": [
+    {
+      "label": "Roman numerals",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the number. Watch how the Romans would write it.",
+        "intro": "Romans used letters for values: I is 1, V is 5, X is 10. A smaller letter before a bigger one is taken away, so IV is 4. There is no zero and no place value.",
+        "sliders": [
+          {
+            "id": "N",
+            "label": "Number",
+            "min": 1,
+            "max": 39,
+            "step": 1,
+            "value": 12,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "t": "floor(N / 10)",
+          "u": "N - 10 * floor(N / 10)"
+        },
+        "picture": "<svg viewBox=\"0 0 720 330\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"rnd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"rnb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"60\" y=\"30\" width=\"600\" height=\"160\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#rnd)\"/><text x=\"352\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\" opacity=\"{min(1, max(0, 1 - abs((t) - 1) * 1000))}\">X</text><text x=\"352\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\" opacity=\"{min(1, max(0, 1 - abs((t) - 2) * 1000))}\">XX</text><text x=\"352\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\" opacity=\"{min(1, max(0, 1 - abs((t) - 3) * 1000))}\">XXX</text><text x=\"358\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 1 - abs((u) - 1) * 1000))}\">I</text><text x=\"358\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 1 - abs((u) - 2) * 1000))}\">II</text><text x=\"358\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 1 - abs((u) - 3) * 1000))}\">III</text><text x=\"358\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 1 - abs((u) - 4) * 1000))}\">IV</text><text x=\"358\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 1 - abs((u) - 5) * 1000))}\">V</text><text x=\"358\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 1 - abs((u) - 6) * 1000))}\">VI</text><text x=\"358\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 1 - abs((u) - 7) * 1000))}\">VII</text><text x=\"358\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 1 - abs((u) - 8) * 1000))}\">VIII</text><text x=\"358\" y=\"150\" font-size=\"96\" font-weight=\"800\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 1 - abs((u) - 9) * 1000))}\">IX</text><rect x=\"110\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 0))}\"/><rect x=\"124\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 1))}\"/><rect x=\"138\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 2))}\"/><rect x=\"152\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 3))}\"/><rect x=\"166\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 4))}\"/><rect x=\"198\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 5))}\"/><rect x=\"212\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 6))}\"/><rect x=\"226\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 7))}\"/><rect x=\"240\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 8))}\"/><rect x=\"254\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 9))}\"/><rect x=\"286\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 10))}\"/><rect x=\"300\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 11))}\"/><rect x=\"314\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 12))}\"/><rect x=\"328\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 13))}\"/><rect x=\"342\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 14))}\"/><rect x=\"374\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 15))}\"/><rect x=\"388\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 16))}\"/><rect x=\"402\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 17))}\"/><rect x=\"416\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 18))}\"/><rect x=\"430\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 19))}\"/><rect x=\"462\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 20))}\"/><rect x=\"476\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 21))}\"/><rect x=\"490\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 22))}\"/><rect x=\"504\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 23))}\"/><rect x=\"518\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 24))}\"/><rect x=\"550\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 25))}\"/><rect x=\"564\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 26))}\"/><rect x=\"578\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 27))}\"/><rect x=\"592\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 28))}\"/><rect x=\"606\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 29))}\"/><rect x=\"638\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 30))}\"/><rect x=\"652\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 31))}\"/><rect x=\"666\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 32))}\"/><rect x=\"680\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 33))}\"/><rect x=\"694\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 34))}\"/><rect x=\"726\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 35))}\"/><rect x=\"740\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 36))}\"/><rect x=\"754\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 37))}\"/><rect x=\"768\" y=\"230\" width=\"6\" height=\"46\" rx=\"3\" fill=\"#8E8A99\" opacity=\"{min(1, max(0, N - 38))}\"/><text x=\"680\" y=\"120\" font-size=\"40\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"end\">= {N}</text><text x=\"110\" y=\"310\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\">Tally marks</text></svg>",
+        "solution": {
+          "title": "Tens and ones",
+          "lines": ["{N} = {t} tens and {u} ones"]
+        },
+        "goals": [
+          {
+            "text": "Show 24.",
+            "inputs": [
+              {
+                "id": "N",
+                "equals": 24,
+                "tol": 0.001
+              }
+            ],
+            "say": "Two tens and four ones: X X I V."
+          },
+          {
+            "text": "Show the biggest number you can with three X's.",
+            "inputs": [
+              {
+                "id": "N",
+                "equals": 39,
+                "tol": 0.001
+              }
+            ],
+            "say": "39 is X X X I X: thirty, then one before ten."
+          }
+        ],
+        "doneText": "You can read Roman numerals!"
+      }
+    },
+    {
+      "label": "Place value or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Does each way of writing numbers use place value?",
+        "intro": "With place value, the same digit means more in a higher place, like the 2 in 20 and 200.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "🔢 Uses place value"
+          },
+          {
+            "id": "n",
+            "label": "🪨 No place value"
+          }
+        ],
+        "items": [
+          {
+            "text": "Indian numerals with zero",
+            "bin": "y",
+            "say": "Ten digits and zero can write any number."
+          },
+          {
+            "text": "Babylonian numbers",
+            "bin": "y",
+            "say": "They used place value in groups of 60."
+          },
+          {
+            "text": "Mayan numbers",
+            "bin": "y",
+            "say": "They used place value in twenties, with a shell for zero."
+          },
+          {
+            "text": "Roman numerals",
+            "bin": "n",
+            "say": "Each letter has one fixed value wherever it stands."
+          },
+          {
+            "text": "Egyptian hieroglyph numbers",
+            "bin": "n",
+            "say": "A different picture for each power of ten, repeated."
+          },
+          {
+            "text": "Tally marks",
+            "bin": "n",
+            "say": "One stroke for each thing counted."
+          }
+        ],
+        "doneText": "Number systems sorted!"
+      }
+    },
+    {
+      "label": "How numbers were written",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put these ways of writing numbers in order, oldest first.",
+        "intro": "People counted with marks long before they had place value. Dates are approximate.",
+        "items": [
+          {
+            "icon": "🦴",
+            "text": "Tally marks cut on bones",
+            "say": "Over 20,000 years ago."
+          },
+          {
+            "icon": "🔺",
+            "text": "Egyptian picture numerals",
+            "say": "About 5,000 years ago."
+          },
+          {
+            "icon": "🧱",
+            "text": "Babylonian numbers in base 60",
+            "say": "About 4,000 years ago."
+          },
+          {
+            "icon": "🔢",
+            "text": "Roman numerals",
+            "say": "About 2,500 years ago."
+          },
+          {
+            "icon": "0️⃣",
+            "text": "Indian place value with zero",
+            "say": "About 1,500 years ago, and used all over the world today."
+          }
+        ],
+        "hintWrong": "Not quite. Think about which came first.",
+        "doneText": "From tally marks to zero!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which idea made the Indian number system so powerful?",
+            "options": ["Place value with a zero", "Using letters", "Tally marks", "Pictures of animals"],
+            "answer": 0,
+            "explain": "Ten symbols and place value can write any number, and sums become easy."
+          },
+          {
+            "q": "What number is XL?",
+            "options": ["40", "60", "90", "15"],
+            "answer": 0,
+            "explain": "L is 50 and X before it takes away 10."
+          },
+          {
+            "type": "truefalse",
+            "q": "The Roman system has a symbol for zero.",
+            "answer": false,
+            "explain": "Roman numerals have no zero."
+          }
+        ]
+      }
+    }
+  ]
+}

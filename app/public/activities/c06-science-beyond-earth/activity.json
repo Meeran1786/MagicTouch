@@ -1,0 +1,189 @@
+{
+  "id": "c06-science-beyond-earth",
+  "level": "class-6",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Beyond Earth",
+  "icon": "🔭",
+  "topic": "Stars, planets and moons, the solar system, constellations",
+  "concept": "science.space.solar-system-6",
+  "sfx": "",
+  "doneText": "Chapter complete! The sky is full of wonders.",
+  "steps": [
+    {
+      "label": "Our solar system in 3D",
+      "ref": "s01-space-solar-system"
+    },
+    {
+      "label": "Star, planet or moon?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each object in the sky.",
+        "intro": "Stars make their own light. Planets go round a star. Moons go round a planet.",
+        "bins": [
+          {
+            "id": "s",
+            "label": "⭐ Star"
+          },
+          {
+            "id": "p",
+            "label": "🪐 Planet"
+          },
+          {
+            "id": "m",
+            "label": "🌙 Moon"
+          }
+        ],
+        "items": [
+          {
+            "text": "The Sun",
+            "bin": "s",
+            "say": "Our nearest star."
+          },
+          {
+            "text": "Pole Star",
+            "bin": "s",
+            "say": "It shines from very far away."
+          },
+          {
+            "text": "Mars",
+            "bin": "p",
+            "say": "The red planet."
+          },
+          {
+            "text": "Jupiter",
+            "bin": "p",
+            "say": "The biggest planet."
+          },
+          {
+            "text": "Our Moon",
+            "bin": "m",
+            "say": "It goes round the Earth."
+          },
+          {
+            "text": "Titan",
+            "bin": "m",
+            "say": "A large moon of Saturn."
+          }
+        ],
+        "doneText": "Sky objects sorted!"
+      }
+    },
+    {
+      "label": "Planets from the Sun",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the first five planets in order, nearest to the Sun first.",
+        "intro": "Eight planets go round the Sun. The four nearest are rocky; the four outer ones are giants.",
+        "items": [
+          {
+            "icon": "🔥",
+            "text": "Mercury",
+            "say": "Closest and fastest."
+          },
+          {
+            "icon": "☁️",
+            "text": "Venus",
+            "say": "The brightest planet in our sky."
+          },
+          {
+            "icon": "🌍",
+            "text": "Earth",
+            "say": "Our home."
+          },
+          {
+            "icon": "🔴",
+            "text": "Mars",
+            "say": "The red planet."
+          },
+          {
+            "icon": "🪐",
+            "text": "Jupiter",
+            "say": "The first giant."
+          }
+        ],
+        "hintWrong": "Not quite. Earth is third from the Sun.",
+        "doneText": "You know the neighbourhood!"
+      }
+    },
+    {
+      "label": "Patterns in the night sky",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each sky pattern onto its description.",
+        "intro": "Groups of stars that form patterns are called constellations.",
+        "pairs": [
+          [
+            {
+              "text": "Saptarishi"
+            },
+            {
+              "text": "Seven stars like a big ladle"
+            },
+            "Also called the Big Dipper."
+          ],
+          [
+            {
+              "text": "Orion"
+            },
+            {
+              "text": "A hunter with three stars in his belt"
+            },
+            "Easy to see on winter evenings."
+          ],
+          [
+            {
+              "text": "Pole Star"
+            },
+            {
+              "text": "Stays almost still in the north"
+            },
+            "Travellers used it to find north."
+          ],
+          [
+            {
+              "text": "Milky Way"
+            },
+            {
+              "text": "A band of countless faint stars"
+            },
+            "Our own galaxy, seen from inside."
+          ]
+        ],
+        "doneText": "Sky patterns matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Why does the Moon shine?",
+            "options": ["It reflects sunlight", "It makes its own light", "It is on fire", "Stars light it up"],
+            "answer": 0,
+            "explain": "The Moon has no light of its own."
+          },
+          {
+            "q": "How many planets go round the Sun?",
+            "options": ["8", "9", "7", "12"],
+            "answer": 0,
+            "explain": "Mercury to Neptune: eight planets."
+          },
+          {
+            "type": "truefalse",
+            "q": "Stars appear to move across the sky because the Earth rotates.",
+            "answer": true,
+            "explain": "The Earth spins from west to east."
+          }
+        ]
+      }
+    }
+  ]
+}

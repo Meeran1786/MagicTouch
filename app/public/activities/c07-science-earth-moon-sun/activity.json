@@ -1,0 +1,220 @@
+{
+  "id": "c07-science-earth-moon-sun",
+  "level": "class-7",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Earth, Moon and the Sun",
+  "icon": "🌍",
+  "topic": "Rotation and revolution, phases of the Moon, and solar and lunar eclipses",
+  "concept": "science.earth.eclipses",
+  "sfx": "",
+  "doneText": "Chapter complete! You can explain eclipses.",
+  "steps": [
+    {
+      "label": "Phases of the Moon",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move through the days of the lunar month. Watch the Moon's shape change.",
+        "intro": "The Sun always lights half of the Moon. As the Moon goes round the Earth, we see more or less of that lit half. A full cycle, new moon to new moon, takes about 29 and a half days.",
+        "sliders": [
+          {
+            "id": "d",
+            "label": "Day of the lunar month",
+            "min": 0,
+            "max": 29,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "lit": "round((1 - cos(360 * d / 29.5)) / 2 * 100)"
+        },
+        "picture": "<svg viewBox=\"0 0 700 320\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"mnl\" cx=\".45\" cy=\".4\"><stop offset=\"0\" stop-color=\"#FFF8E1\"/><stop offset=\"1\" stop-color=\"#E9D9A8\"/></radialGradient><radialGradient id=\"mne\" cx=\".4\" cy=\".35\"><stop offset=\"0\" stop-color=\"#7EC8F0\"/><stop offset=\"1\" stop-color=\"#2E6FA8\"/></radialGradient><filter id=\"mng\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\"><feGaussianBlur stdDeviation=\"6\"/></filter></defs><rect x=\"0\" y=\"0\" width=\"700\" height=\"320\" rx=\"18\" fill=\"#2A0B26\"/><g transform=\"translate(170 160)\"><circle r=\"110\" fill=\"none\" stroke=\"#8E8A99\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><circle r=\"26\" fill=\"url(#mne)\"/><path d=\"M0 -26 A26 26 0 0 0 0 26 Z\" fill=\"#000\" opacity=\".45\"/><g transform=\"translate({110 * cos((360 * d / 29.5))} {-110 * sin((360 * d / 29.5))})\"><circle r=\"13\" fill=\"#3A3346\"/><path d=\"M0 -13 A13 13 0 0 1 0 13 Z\" fill=\"url(#mnl)\"/></g><text x=\"140\" y=\"-120\" font-size=\"16\" font-weight=\"700\" fill=\"#FBD064\" text-anchor=\"end\">Sunlight →</text></g><g transform=\"translate(500 150)\"><circle r=\"104\" fill=\"#F3A328\" opacity=\".12\" filter=\"url(#mng)\"/><circle r=\"90\" fill=\"#3A3346\"/><path d=\"M0 -90 A90 90 0 0 1 0 90 Z\" fill=\"url(#mnl)\" opacity=\"{min(1, max(0, (sin(360 * d / 29.5)) * 1000))}\"/><path d=\"M0 -90 A90 90 0 0 0 0 90 Z\" fill=\"url(#mnl)\" opacity=\"{min(1, max(0, (-sin(360 * d / 29.5)) * 1000))}\"/><ellipse rx=\"{90 * abs(cos(360 * d / 29.5))}\" ry=\"90\" fill=\"url(#mnl)\" opacity=\"{min(1, max(0, (-cos(360 * d / 29.5)) * 1000))}\"/><ellipse rx=\"{90 * abs(cos(360 * d / 29.5))}\" ry=\"90\" fill=\"#3A3346\" opacity=\"{min(1, max(0, (cos(360 * d / 29.5)) * 1000))}\"/></g><text x=\"500\" y=\"282\" font-size=\"22\" font-weight=\"800\" fill=\"#FBD064\" text-anchor=\"middle\">Day {d} · {lit}% lit</text></svg>",
+        "solution": {
+          "title": "How much is lit?",
+          "lines": ["Day {d} of about 29.5", "The face we see is {lit}% lit"]
+        },
+        "goals": [
+          {
+            "text": "Show a full moon.",
+            "outputs": [
+              {
+                "id": "lit",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "say": "At full moon the Earth is between the Sun and the Moon."
+          },
+          {
+            "text": "Now show a new moon, after the full moon.",
+            "inputs": [
+              {
+                "id": "d",
+                "equals": 29,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "lit",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "The Moon is between the Earth and the Sun, so its dark side faces us."
+          }
+        ],
+        "doneText": "You can explain the phases of the Moon!"
+      }
+    },
+    {
+      "label": "Make an eclipse",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move the Moon around the Earth. Line up the Sun, Earth and Moon.",
+        "intro": "An eclipse happens when one body moves into another's shadow. Never look straight at the Sun, even during an eclipse.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "Moon's place in its orbit",
+            "min": 0,
+            "max": 345,
+            "step": 15,
+            "value": 90,
+            "unit": "°"
+          }
+        ],
+        "formulas": {
+          "sol": "min(1, max(0, 1 - abs((a) - 180) * 1000))",
+          "lun": "min(1, max(0, 1 - abs((a) - 0) * 1000))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 400\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ecd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"ecb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect width=\"760\" height=\"400\" fill=\"#1C0A1A\"/><circle cx=\"0\" cy=\"0\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"97\" cy=\"53\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"194\" cy=\"106\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"291\" cy=\"159\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"388\" cy=\"212\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"485\" cy=\"265\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"582\" cy=\"318\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"679\" cy=\"371\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"16\" cy=\"24\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"113\" cy=\"77\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"210\" cy=\"130\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"307\" cy=\"183\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"404\" cy=\"236\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"501\" cy=\"289\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"598\" cy=\"342\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"695\" cy=\"395\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"32\" cy=\"48\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"129\" cy=\"101\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"226\" cy=\"154\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"323\" cy=\"207\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"420\" cy=\"260\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"517\" cy=\"313\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"614\" cy=\"366\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"711\" cy=\"19\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"48\" cy=\"72\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"145\" cy=\"125\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"242\" cy=\"178\" r=\"1\" fill=\"#FFF\" opacity=\".7\"/><circle cx=\"339\" cy=\"231\" r=\"2\" fill=\"#FFF\" opacity=\".7\"/><radialGradient id=\"ecs\"><stop offset=\"0\" stop-color=\"#FFF3B0\"/><stop offset=\"1\" stop-color=\"#F3A328\"/></radialGradient><circle cx=\"40\" cy=\"200\" r=\"90\" fill=\"#F3A328\" opacity=\".25\"/><circle cx=\"40\" cy=\"200\" r=\"70\" fill=\"url(#ecs)\"/><polygon points=\"400,160 740,185 740,215 400,240\" fill=\"#000\" opacity=\".45\"/><circle cx=\"400\" cy=\"200\" r=\"140\" fill=\"none\" stroke=\"#FFF\" stroke-opacity=\".25\" stroke-width=\"2\" stroke-dasharray=\"6 8\"/><circle cx=\"400\" cy=\"200\" r=\"40\" fill=\"#2F7FD0\"/><path d=\"M372 190 q14 -16 28 -4 q10 14 26 6 q-4 20 -22 22 q-18 -2 -32 -24 Z\" fill=\"#2FA86A\"/><path d=\"M400 160 A40 40 0 0 1 400 240 Z\" fill=\"#000\" opacity=\".35\"/><polygon points=\"{(400 + 140*cos(a))},{(200 - 140*sin(a)) - 16} 400,200 {(400 + 140*cos(a))},{(200 - 140*sin(a)) + 16}\" fill=\"#000\" opacity=\"{0.6 * min(1, max(0, 1 - abs((a) - 180) * 1000))}\"/><circle cx=\"{(400 + 140*cos(a))}\" cy=\"{(200 - 140*sin(a))}\" r=\"16\" fill=\"rgb({220 - 20 * min(1, max(0, 1 - abs((a) - 0) * 1000))}, {220 - 130 * min(1, max(0, 1 - abs((a) - 0) * 1000))}, {220 - 160 * min(1, max(0, 1 - abs((a) - 0) * 1000))})\"/><path d=\"M{(400 + 140*cos(a))} {(200 - 140*sin(a)) - 16} A16 16 0 0 1 {(400 + 140*cos(a))} {(200 - 140*sin(a)) + 16} Z\" fill=\"#000\" opacity=\".45\"/><g font-size=\"20\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\"><text x=\"60\" y=\"310\">Sun</text><text x=\"400\" y=\"270\">Earth</text></g><g font-size=\"28\" font-weight=\"800\" text-anchor=\"middle\"><text x=\"400\" y=\"380\" fill=\"#FBD064\" opacity=\"{min(1, max(0, 1 - abs((a) - 180) * 1000))}\">Solar eclipse: the Moon hides the Sun</text><text x=\"400\" y=\"380\" fill=\"#FF9A7A\" opacity=\"{min(1, max(0, 1 - abs((a) - 0) * 1000))}\">Lunar eclipse: the Moon is in Earth's shadow</text></g></svg>",
+        "solution": {
+          "title": "Lining up",
+          "lines": ["Sun → Moon → Earth: solar eclipse", "Sun → Earth → Moon: lunar eclipse"]
+        },
+        "goals": [
+          {
+            "text": "Make a solar eclipse.",
+            "outputs": [
+              {
+                "id": "sol",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "The Moon is between the Sun and the Earth. It can only happen on a new moon day."
+          },
+          {
+            "text": "Now make a lunar eclipse.",
+            "outputs": [
+              {
+                "id": "lun",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "The Earth's shadow falls on the full moon, which turns a coppery red."
+          }
+        ],
+        "doneText": "You made both eclipses!"
+      }
+    },
+    {
+      "label": "Rotation or revolution?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Which movement of the Earth causes each thing?",
+        "intro": "The Earth spins on its axis once a day: that is rotation. It goes round the Sun once a year: that is revolution.",
+        "bins": [
+          {
+            "id": "ro",
+            "label": "🌍 Rotation"
+          },
+          {
+            "id": "re",
+            "label": "☀️ Revolution"
+          }
+        ],
+        "items": [
+          {
+            "text": "Day and night",
+            "bin": "ro",
+            "say": "The side facing the Sun has day."
+          },
+          {
+            "text": "The Sun seems to rise in the east",
+            "bin": "ro",
+            "say": "The Earth spins from west to east."
+          },
+          {
+            "text": "Stars seem to move across the night sky",
+            "bin": "ro",
+            "say": "We are spinning under them."
+          },
+          {
+            "text": "One year",
+            "bin": "re",
+            "say": "One trip round the Sun takes about 365 and a quarter days."
+          },
+          {
+            "text": "Seasons",
+            "bin": "re",
+            "say": "The tilted Earth leans towards and away from the Sun during the year."
+          },
+          {
+            "text": "Different stars in different months",
+            "bin": "re",
+            "say": "As we go round the Sun, the night side faces a new part of space."
+          }
+        ],
+        "doneText": "Spins and orbits sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Why do we always see the same side of the Moon?",
+            "options": [
+              "It spins once in each trip round the Earth",
+              "It does not move",
+              "The other side is dark forever",
+              "Clouds hide the other side"
+            ],
+            "answer": 0,
+            "explain": "Its spin and its orbit take the same time, about 27 days."
+          },
+          {
+            "q": "What causes day and night?",
+            "options": [
+              "The Earth spinning on its axis",
+              "The Earth going round the Sun",
+              "The Moon's phases",
+              "Clouds covering the Sun"
+            ],
+            "answer": 0,
+            "explain": "One spin takes about 24 hours."
+          },
+          {
+            "type": "truefalse",
+            "q": "A lunar eclipse can happen only on a full moon night.",
+            "answer": true,
+            "explain": "Only then is the Moon behind the Earth."
+          }
+        ]
+      }
+    }
+  ]
+}

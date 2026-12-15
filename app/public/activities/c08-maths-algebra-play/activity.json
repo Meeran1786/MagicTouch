@@ -1,0 +1,230 @@
+{
+  "id": "c08-maths-algebra-play",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Algebra play: equations",
+  "icon": "🧩",
+  "topic": "Number tricks, writing and solving linear equations, checking solutions",
+  "concept": "maths.algebra.linear-equations",
+  "sfx": "",
+  "doneText": "Chapter complete! You can balance and solve equations.",
+  "steps": [
+    {
+      "label": "Balance the scale",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Each bag holds x coins. Change x until both pans weigh the same.",
+        "intro": "An equation is a balance. The value of x that makes both sides equal is its solution.",
+        "sliders": [
+          {
+            "id": "x",
+            "label": "Coins in each bag, x",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Loose coins on the right",
+            "min": 5,
+            "max": 15,
+            "step": 1,
+            "value": 9,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "left": "3*x + 5",
+          "right": "2*x + c",
+          "diff": "3*x + 5 - (2*x + c)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"apd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"apb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><polygon points=\"380,330 350,380 410,380\" fill=\"#3D0E37\"/><rect x=\"250\" y=\"380\" width=\"260\" height=\"14\" rx=\"7\" fill=\"#3D0E37\"/><g transform=\"rotate({max(-12, min(12, (right - left) * 2))} 380 330)\"><rect x=\"120\" y=\"322\" width=\"520\" height=\"14\" rx=\"7\" fill=\"#8A5A2B\" filter=\"url(#apd)\"/><g transform=\"translate(170 336)\"><line x1=\"-60\" y1=\"0\" x2=\"-60\" y2=\"-6\" stroke=\"#6E6170\"/><path d=\"M-80 0 L80 0 L60 22 L-60 22 Z\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><g transform=\"translate(0 0)\"><g transform=\"translate(-50 -36)\"><path d=\"M-16 -2 Q-18 26 0 26 Q18 26 16 -2 Z\" fill=\"#631654\"/><rect x=\"-9\" y=\"-10\" width=\"18\" height=\"9\" rx=\"3\" fill=\"#CC3054\"/><text y=\"17\" font-size=\"16\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">x</text></g><g transform=\"translate(-12 -36)\"><path d=\"M-16 -2 Q-18 26 0 26 Q18 26 16 -2 Z\" fill=\"#631654\"/><rect x=\"-9\" y=\"-10\" width=\"18\" height=\"9\" rx=\"3\" fill=\"#CC3054\"/><text y=\"17\" font-size=\"16\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">x</text></g><g transform=\"translate(26 -36)\"><path d=\"M-16 -2 Q-18 26 0 26 Q18 26 16 -2 Z\" fill=\"#631654\"/><rect x=\"-9\" y=\"-10\" width=\"18\" height=\"9\" rx=\"3\" fill=\"#CC3054\"/><text y=\"17\" font-size=\"16\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">x</text></g><circle cx=\"-60\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/><circle cx=\"-36\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/><circle cx=\"-12\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/><circle cx=\"36\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g></g><g transform=\"translate(590 336)\"><path d=\"M-90 0 L90 0 L70 22 L-70 22 Z\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"3\"/><g transform=\"translate(-30 -36)\"><path d=\"M-16 -2 Q-18 26 0 26 Q18 26 16 -2 Z\" fill=\"#631654\"/><rect x=\"-9\" y=\"-10\" width=\"18\" height=\"9\" rx=\"3\" fill=\"#CC3054\"/><text y=\"17\" font-size=\"16\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">x</text></g><g transform=\"translate(8 -36)\"><path d=\"M-16 -2 Q-18 26 0 26 Q18 26 16 -2 Z\" fill=\"#631654\"/><rect x=\"-9\" y=\"-10\" width=\"18\" height=\"9\" rx=\"3\" fill=\"#CC3054\"/><text y=\"17\" font-size=\"16\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">x</text></g><g opacity=\"{min(1, max(0, c - 0))}\"><circle cx=\"-80\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 1))}\"><circle cx=\"-57\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 2))}\"><circle cx=\"-34\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 3))}\"><circle cx=\"-11\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 4))}\"><circle cx=\"12\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 5))}\"><circle cx=\"35\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 6))}\"><circle cx=\"58\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 7))}\"><circle cx=\"81\" cy=\"-64\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 8))}\"><circle cx=\"-80\" cy=\"-86\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 9))}\"><circle cx=\"-57\" cy=\"-86\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 10))}\"><circle cx=\"-34\" cy=\"-86\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 11))}\"><circle cx=\"-11\" cy=\"-86\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 12))}\"><circle cx=\"12\" cy=\"-86\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 13))}\"><circle cx=\"35\" cy=\"-86\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g><g opacity=\"{min(1, max(0, c - 14))}\"><circle cx=\"58\" cy=\"-86\" r=\"11\" fill=\"#F3A328\" stroke=\"#E96E24\" stroke-width=\"2\"/></g></g></g><g font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\"><text x=\"170\" y=\"60\" fill=\"#631654\">3x + 5 = {left}</text><text x=\"590\" y=\"60\" fill=\"#631654\">2x + {c} = {right}</text></g><text x=\"380\" y=\"140\" font-size=\"30\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{1 - min(1, abs(diff))}\">Balanced! x = {x}</text><text x=\"380\" y=\"140\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{min(1, abs(diff))}\">Not balanced yet</text></svg>",
+        "solution": {
+          "title": "Solve by taking the same from both sides",
+          "lines": ["3x + 5 = 2x + {c}", "Take away 2x and 5: x = {c - 5}"]
+        },
+        "goals": [
+          {
+            "text": "Balance 3x + 5 = 2x + 9.",
+            "inputs": [
+              {
+                "id": "c",
+                "equals": 9,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "diff",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "x is 4: 17 on each side."
+          },
+          {
+            "text": "Put 12 loose coins on the right, then balance again.",
+            "inputs": [
+              {
+                "id": "c",
+                "equals": 12,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "diff",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "x is 7: 26 on each side."
+          }
+        ],
+        "doneText": "You solved the equations!"
+      }
+    },
+    {
+      "label": "Is x = 3 a solution?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Put 3 in place of x. Does the equation balance?",
+        "intro": "Checking by substitution: if both sides give the same number, x = 3 is a solution.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "✅ Yes, x = 3"
+          },
+          {
+            "id": "n",
+            "label": "❌ No"
+          }
+        ],
+        "items": [
+          {
+            "text": "2x + 1 = 7",
+            "bin": "y",
+            "say": "6 plus 1 is 7."
+          },
+          {
+            "text": "5x = 15",
+            "bin": "y",
+            "say": "5 times 3 is 15."
+          },
+          {
+            "text": "4x + 1 = 3x + 4",
+            "bin": "y",
+            "say": "13 on each side."
+          },
+          {
+            "text": "3x − 2 = 10",
+            "bin": "n",
+            "say": "9 minus 2 is 7, not 10."
+          },
+          {
+            "text": "x/3 = 3",
+            "bin": "n",
+            "say": "3 divided by 3 is 1."
+          },
+          {
+            "text": "2x = x + 6",
+            "bin": "n",
+            "say": "6 on the left, 9 on the right."
+          }
+        ],
+        "doneText": "Solutions checked!"
+      }
+    },
+    {
+      "label": "Words to equations",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each sentence onto its equation.",
+        "intro": "Let x be the unknown number, then write what the sentence says.",
+        "pairs": [
+          [
+            {
+              "text": "A number plus 7 is 15"
+            },
+            {
+              "text": "x + 7 = 15"
+            },
+            "So x is 8."
+          ],
+          [
+            {
+              "text": "Twice a number is 18"
+            },
+            {
+              "text": "2x = 18"
+            },
+            "So x is 9."
+          ],
+          [
+            {
+              "text": "5 less than a number is 9"
+            },
+            {
+              "text": "x − 5 = 9"
+            },
+            "So x is 14."
+          ],
+          [
+            {
+              "text": "Three times a number, plus 2, is 20"
+            },
+            {
+              "text": "3x + 2 = 20"
+            },
+            "So x is 6."
+          ],
+          [
+            {
+              "text": "Half a number is 6"
+            },
+            {
+              "text": "x/2 = 6"
+            },
+            "So x is 12."
+          ]
+        ],
+        "doneText": "Words turned into algebra!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Solve 5x − 3 = 2x + 9.",
+            "options": ["x = 4", "x = 2", "x = 6", "x = 12"],
+            "answer": 0,
+            "explain": "3x equals 12, so x is 4."
+          },
+          {
+            "q": "Think of a number, double it, add 10, halve it, and take away the number. What is left?",
+            "options": ["Always 5", "Always 10", "The number itself", "It depends on the number"],
+            "answer": 0,
+            "explain": "2x plus 10, halved, is x plus 5. Take away x and 5 is left."
+          },
+          {
+            "type": "truefalse",
+            "q": "Adding the same number to both sides keeps an equation balanced.",
+            "answer": true,
+            "explain": "Like adding the same weight to both pans."
+          }
+        ]
+      }
+    }
+  ]
+}

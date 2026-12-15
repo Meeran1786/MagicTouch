@@ -1,0 +1,241 @@
+{
+  "id": "c07-maths-fractions",
+  "level": "class-7",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Working with fractions",
+  "icon": "🍕",
+  "topic": "Multiplying and dividing fractions, reciprocals",
+  "concept": "maths.number.fraction-operations",
+  "sfx": "",
+  "doneText": "Chapter complete! Fractions are your friends.",
+  "steps": [
+    {
+      "label": "Multiply fractions with a grid",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change both fractions. The dark part is their product.",
+        "intro": "To find a fraction of a fraction, multiply the tops and multiply the bottoms.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "First fraction: top",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "First fraction: bottom",
+            "min": 2,
+            "max": 6,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Second fraction: top",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "d",
+            "label": "Second fraction: bottom",
+            "min": 2,
+            "max": 6,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "P": "a * c",
+          "Q": "b * d",
+          "v": "round(1000 * a * c / (b * d)) / 1000"
+        },
+        "picture": "<svg viewBox=\"0 0 720 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"frd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"frb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><g opacity=\"{min(1, max(0, b - 0)) * min(1, max(0, d - 0))}\"><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 0))}\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 0)) * min(1, max(0, c - 0))}\"/></g><g opacity=\"{min(1, max(0, b - 0)) * min(1, max(0, d - 1))}\"><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 0))}\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 0)) * min(1, max(0, c - 1))}\"/></g><g opacity=\"{min(1, max(0, b - 0)) * min(1, max(0, d - 2))}\"><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 0))}\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 0)) * min(1, max(0, c - 2))}\"/></g><g opacity=\"{min(1, max(0, b - 0)) * min(1, max(0, d - 3))}\"><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 0))}\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 0)) * min(1, max(0, c - 3))}\"/></g><g opacity=\"{min(1, max(0, b - 0)) * min(1, max(0, d - 4))}\"><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 0))}\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 0)) * min(1, max(0, c - 4))}\"/></g><g opacity=\"{min(1, max(0, b - 0)) * min(1, max(0, d - 5))}\"><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 0))}\"/><rect x=\"{60 + 0 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 0)) * min(1, max(0, c - 5))}\"/></g><g opacity=\"{min(1, max(0, b - 1)) * min(1, max(0, d - 0))}\"><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 1))}\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 1)) * min(1, max(0, c - 0))}\"/></g><g opacity=\"{min(1, max(0, b - 1)) * min(1, max(0, d - 1))}\"><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 1))}\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 1)) * min(1, max(0, c - 1))}\"/></g><g opacity=\"{min(1, max(0, b - 1)) * min(1, max(0, d - 2))}\"><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 1))}\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 1)) * min(1, max(0, c - 2))}\"/></g><g opacity=\"{min(1, max(0, b - 1)) * min(1, max(0, d - 3))}\"><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 1))}\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 1)) * min(1, max(0, c - 3))}\"/></g><g opacity=\"{min(1, max(0, b - 1)) * min(1, max(0, d - 4))}\"><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 1))}\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 1)) * min(1, max(0, c - 4))}\"/></g><g opacity=\"{min(1, max(0, b - 1)) * min(1, max(0, d - 5))}\"><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 1))}\"/><rect x=\"{60 + 1 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 1)) * min(1, max(0, c - 5))}\"/></g><g opacity=\"{min(1, max(0, b - 2)) * min(1, max(0, d - 0))}\"><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 2))}\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 2)) * min(1, max(0, c - 0))}\"/></g><g opacity=\"{min(1, max(0, b - 2)) * min(1, max(0, d - 1))}\"><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 2))}\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 2)) * min(1, max(0, c - 1))}\"/></g><g opacity=\"{min(1, max(0, b - 2)) * min(1, max(0, d - 2))}\"><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 2))}\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 2)) * min(1, max(0, c - 2))}\"/></g><g opacity=\"{min(1, max(0, b - 2)) * min(1, max(0, d - 3))}\"><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 2))}\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 2)) * min(1, max(0, c - 3))}\"/></g><g opacity=\"{min(1, max(0, b - 2)) * min(1, max(0, d - 4))}\"><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 2))}\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 2)) * min(1, max(0, c - 4))}\"/></g><g opacity=\"{min(1, max(0, b - 2)) * min(1, max(0, d - 5))}\"><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 2))}\"/><rect x=\"{60 + 2 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 2)) * min(1, max(0, c - 5))}\"/></g><g opacity=\"{min(1, max(0, b - 3)) * min(1, max(0, d - 0))}\"><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 3))}\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 3)) * min(1, max(0, c - 0))}\"/></g><g opacity=\"{min(1, max(0, b - 3)) * min(1, max(0, d - 1))}\"><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 3))}\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 3)) * min(1, max(0, c - 1))}\"/></g><g opacity=\"{min(1, max(0, b - 3)) * min(1, max(0, d - 2))}\"><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 3))}\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 3)) * min(1, max(0, c - 2))}\"/></g><g opacity=\"{min(1, max(0, b - 3)) * min(1, max(0, d - 3))}\"><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 3))}\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 3)) * min(1, max(0, c - 3))}\"/></g><g opacity=\"{min(1, max(0, b - 3)) * min(1, max(0, d - 4))}\"><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 3))}\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 3)) * min(1, max(0, c - 4))}\"/></g><g opacity=\"{min(1, max(0, b - 3)) * min(1, max(0, d - 5))}\"><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 3))}\"/><rect x=\"{60 + 3 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 3)) * min(1, max(0, c - 5))}\"/></g><g opacity=\"{min(1, max(0, b - 4)) * min(1, max(0, d - 0))}\"><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 4))}\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 4)) * min(1, max(0, c - 0))}\"/></g><g opacity=\"{min(1, max(0, b - 4)) * min(1, max(0, d - 1))}\"><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 4))}\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 4)) * min(1, max(0, c - 1))}\"/></g><g opacity=\"{min(1, max(0, b - 4)) * min(1, max(0, d - 2))}\"><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 4))}\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 4)) * min(1, max(0, c - 2))}\"/></g><g opacity=\"{min(1, max(0, b - 4)) * min(1, max(0, d - 3))}\"><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 4))}\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 4)) * min(1, max(0, c - 3))}\"/></g><g opacity=\"{min(1, max(0, b - 4)) * min(1, max(0, d - 4))}\"><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 4))}\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 4)) * min(1, max(0, c - 4))}\"/></g><g opacity=\"{min(1, max(0, b - 4)) * min(1, max(0, d - 5))}\"><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 4))}\"/><rect x=\"{60 + 4 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 4)) * min(1, max(0, c - 5))}\"/></g><g opacity=\"{min(1, max(0, b - 5)) * min(1, max(0, d - 0))}\"><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 5))}\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 0 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 5)) * min(1, max(0, c - 0))}\"/></g><g opacity=\"{min(1, max(0, b - 5)) * min(1, max(0, d - 1))}\"><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 5))}\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 1 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 5)) * min(1, max(0, c - 1))}\"/></g><g opacity=\"{min(1, max(0, b - 5)) * min(1, max(0, d - 2))}\"><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 5))}\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 2 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 5)) * min(1, max(0, c - 2))}\"/></g><g opacity=\"{min(1, max(0, b - 5)) * min(1, max(0, d - 3))}\"><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 5))}\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 3 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 5)) * min(1, max(0, c - 3))}\"/></g><g opacity=\"{min(1, max(0, b - 5)) * min(1, max(0, d - 4))}\"><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 5))}\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 4 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 5)) * min(1, max(0, c - 4))}\"/></g><g opacity=\"{min(1, max(0, b - 5)) * min(1, max(0, d - 5))}\"><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#FFFFFF\" stroke=\"#3D0E37\" stroke-width=\"2\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#E96E24\" opacity=\"{0.35 * min(1, max(0, a - 5))}\"/><rect x=\"{60 + 5 * 300 / b}\" y=\"{40 + 5 * 300 / d}\" width=\"{300 / b}\" height=\"{300 / d}\" fill=\"#631654\" opacity=\"{0.75 * min(1, max(0, a - 5)) * min(1, max(0, c - 5))}\"/></g><g transform=\"translate(560 190)\"><rect x=\"-140.0\" y=\"-100.0\" width=\"280\" height=\"200\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#frd)\"/><text y=\"-50\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a}/{b} × {c}/{d}</text><text y=\"0\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">= {P}/{Q}</text><text y=\"48\" font-size=\"24\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">≈ {v}</text></g></svg>",
+        "solution": {
+          "title": "Fraction of a fraction",
+          "lines": ["{a}/{b} × {c}/{d} = ({a} × {c}) / ({b} × {d}) = {P}/{Q}"]
+        },
+        "goals": [
+          {
+            "text": "Make the product exactly one quarter.",
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 0.25,
+                "tol": 0.001
+              }
+            ],
+            "say": "For example, half of a half is a quarter."
+          },
+          {
+            "text": "Now make the product one half, with thirds in the first fraction.",
+            "inputs": [
+              {
+                "id": "b",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 0.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Two thirds of three quarters is one half."
+          }
+        ],
+        "doneText": "You can see fraction products!"
+      }
+    },
+    {
+      "label": "Work it out",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each sum onto its answer.",
+        "intro": "To divide by a fraction, multiply by its reciprocal.",
+        "pairs": [
+          [
+            {
+              "text": "1/2 × 1/3"
+            },
+            {
+              "text": "1/6"
+            },
+            "One times one over two times three."
+          ],
+          [
+            {
+              "text": "2/3 × 3/4"
+            },
+            {
+              "text": "1/2"
+            },
+            "Six twelfths is one half."
+          ],
+          [
+            {
+              "text": "3/4 ÷ 1/4"
+            },
+            {
+              "text": "3"
+            },
+            "Three quarters hold three quarters."
+          ],
+          [
+            {
+              "text": "1/2 ÷ 2"
+            },
+            {
+              "text": "1/4"
+            },
+            "Half shared between two is a quarter each."
+          ],
+          [
+            {
+              "text": "2 × 3/5"
+            },
+            {
+              "text": "6/5"
+            },
+            "Six fifths, more than one whole."
+          ]
+        ],
+        "doneText": "All worked out!"
+      }
+    },
+    {
+      "label": "Bigger or smaller?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Is the answer bigger or smaller than the first number?",
+        "intro": "Multiplying by a fraction less than 1 makes a number smaller. Multiplying by more than 1 makes it bigger.",
+        "bins": [
+          {
+            "id": "s",
+            "label": "⬇️ Smaller"
+          },
+          {
+            "id": "b",
+            "label": "⬆️ Bigger"
+          }
+        ],
+        "items": [
+          {
+            "text": "12 × 1/2",
+            "bin": "s",
+            "say": "Half of 12 is 6."
+          },
+          {
+            "text": "12 × 3/2",
+            "bin": "b",
+            "say": "One and a half times 12 is 18."
+          },
+          {
+            "text": "10 × 4/5",
+            "bin": "s",
+            "say": "Four fifths of 10 is 8."
+          },
+          {
+            "text": "10 × 5/4",
+            "bin": "b",
+            "say": "It is 12 and a half."
+          },
+          {
+            "text": "8 ÷ 1/2",
+            "bin": "b",
+            "say": "Dividing by a half doubles: 16."
+          },
+          {
+            "text": "8 ÷ 4/3",
+            "bin": "s",
+            "say": "It is 6."
+          }
+        ],
+        "doneText": "Great fraction sense!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A recipe needs three quarters of a cup of rice. How much for half the recipe?",
+            "options": ["3/8 cup", "3/2 cup", "1/4 cup", "1/2 cup"],
+            "answer": 0,
+            "explain": "Half of three quarters is three eighths."
+          },
+          {
+            "q": "How many quarter-litre glasses fill from 3 litres?",
+            "options": ["12", "3/4", "7", "4"],
+            "answer": 0,
+            "explain": "3 divided by one quarter is 3 times 4."
+          },
+          {
+            "type": "truefalse",
+            "q": "The reciprocal of 2/5 is 5/2.",
+            "answer": true,
+            "explain": "Flip the fraction: their product is 1."
+          }
+        ]
+      }
+    }
+  ]
+}

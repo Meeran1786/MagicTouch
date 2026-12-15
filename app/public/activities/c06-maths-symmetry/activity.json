@@ -1,0 +1,200 @@
+{
+  "id": "c06-maths-symmetry",
+  "level": "class-6",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Symmetry",
+  "icon": "🦋",
+  "topic": "Lines of symmetry, rotational symmetry, symmetry in nature and art",
+  "concept": "maths.geometry.symmetry-6",
+  "sfx": "",
+  "doneText": "Chapter complete! You see symmetry everywhere.",
+  "steps": [
+    {
+      "label": "Symmetry of regular shapes",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the number of sides. Count the lines of symmetry.",
+        "intro": "A line of symmetry folds a shape into two matching halves. A regular shape with n sides has n lines of symmetry.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Number of sides",
+            "min": 3,
+            "max": 12,
+            "step": 1,
+            "value": 5,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "A": "360 / n"
+        },
+        "picture": "<svg viewBox=\"0 0 720 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"syd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"syb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><polygon points=\"{220 + 130 * cos(90 + 360 * min(0, n) / n)},{190 - 130 * sin(90 + 360 * min(0, n) / n)} {220 + 130 * cos(90 + 360 * min(1, n) / n)},{190 - 130 * sin(90 + 360 * min(1, n) / n)} {220 + 130 * cos(90 + 360 * min(2, n) / n)},{190 - 130 * sin(90 + 360 * min(2, n) / n)} {220 + 130 * cos(90 + 360 * min(3, n) / n)},{190 - 130 * sin(90 + 360 * min(3, n) / n)} {220 + 130 * cos(90 + 360 * min(4, n) / n)},{190 - 130 * sin(90 + 360 * min(4, n) / n)} {220 + 130 * cos(90 + 360 * min(5, n) / n)},{190 - 130 * sin(90 + 360 * min(5, n) / n)} {220 + 130 * cos(90 + 360 * min(6, n) / n)},{190 - 130 * sin(90 + 360 * min(6, n) / n)} {220 + 130 * cos(90 + 360 * min(7, n) / n)},{190 - 130 * sin(90 + 360 * min(7, n) / n)} {220 + 130 * cos(90 + 360 * min(8, n) / n)},{190 - 130 * sin(90 + 360 * min(8, n) / n)} {220 + 130 * cos(90 + 360 * min(9, n) / n)},{190 - 130 * sin(90 + 360 * min(9, n) / n)} {220 + 130 * cos(90 + 360 * min(10, n) / n)},{190 - 130 * sin(90 + 360 * min(10, n) / n)} {220 + 130 * cos(90 + 360 * min(11, n) / n)},{190 - 130 * sin(90 + 360 * min(11, n) / n)} {220 + 130 * cos(90 + 360 * min(12, n) / n)},{190 - 130 * sin(90 + 360 * min(12, n) / n)}\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"5\" stroke-linejoin=\"round\" filter=\"url(#syd)\"/><line x1=\"{220 + 160 * cos(90 + 180 * 0 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 0 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 0 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 0 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 0))}\"/><line x1=\"{220 + 160 * cos(90 + 180 * 1 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 1 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 1 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 1 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 1))}\"/><line x1=\"{220 + 160 * cos(90 + 180 * 2 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 2 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 2 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 2 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 2))}\"/><line x1=\"{220 + 160 * cos(90 + 180 * 3 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 3 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 3 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 3 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 3))}\"/><line x1=\"{220 + 160 * cos(90 + 180 * 4 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 4 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 4 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 4 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 4))}\"/><line x1=\"{220 + 160 * cos(90 + 180 * 5 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 5 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 5 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 5 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 5))}\"/><line x1=\"{220 + 160 * cos(90 + 180 * 6 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 6 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 6 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 6 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 6))}\"/><line x1=\"{220 + 160 * cos(90 + 180 * 7 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 7 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 7 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 7 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 7))}\"/><line x1=\"{220 + 160 * cos(90 + 180 * 8 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 8 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 8 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 8 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 8))}\"/><line x1=\"{220 + 160 * cos(90 + 180 * 9 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 9 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 9 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 9 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 9))}\"/><line x1=\"{220 + 160 * cos(90 + 180 * 10 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 10 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 10 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 10 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 10))}\"/><line x1=\"{220 + 160 * cos(90 + 180 * 11 / n)}\" y1=\"{190 - 160 * sin(90 + 180 * 11 / n)}\" x2=\"{220 - 160 * cos(90 + 180 * 11 / n)}\" y2=\"{190 + 160 * sin(90 + 180 * 11 / n)}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"8 6\" opacity=\"{min(1, max(0, n - 11))}\"/><g transform=\"translate(560 190)\"><rect x=\"-120.0\" y=\"-100.0\" width=\"240\" height=\"200\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#syd)\"/><text y=\"-50\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">lines of symmetry</text><text y=\"-8\" font-size=\"40\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">{n}</text><text y=\"34\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">turns to look the same</text><text y=\"74\" font-size=\"34\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{A}°</text></g></svg>",
+        "solution": {
+          "title": "Lines and turns",
+          "lines": ["{n} sides: {n} lines of symmetry", "It looks the same after turning {A}°"]
+        },
+        "goals": [
+          {
+            "text": "Find the shape with 6 lines of symmetry.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 6,
+                "tol": 0.001
+              }
+            ],
+            "say": "A regular hexagon, like a honeycomb cell."
+          },
+          {
+            "text": "Now find the shape that looks the same after a quarter turn.",
+            "outputs": [
+              {
+                "id": "A",
+                "equals": 90,
+                "tol": 0.001
+              }
+            ],
+            "say": "A square looks the same after every 90 degree turn."
+          }
+        ],
+        "doneText": "Symmetry spotted!"
+      }
+    },
+    {
+      "label": "How many lines of symmetry?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each capital letter.",
+        "intro": "Imagine folding the letter. If the two halves match, the fold is a line of symmetry.",
+        "bins": [
+          {
+            "id": "0",
+            "label": "None"
+          },
+          {
+            "id": "1",
+            "label": "One"
+          },
+          {
+            "id": "2",
+            "label": "Two"
+          }
+        ],
+        "items": [
+          {
+            "text": "A",
+            "bin": "1",
+            "say": "A fold straight down the middle."
+          },
+          {
+            "text": "B",
+            "bin": "1",
+            "say": "A fold across the middle."
+          },
+          {
+            "text": "H",
+            "bin": "2",
+            "say": "Both down and across."
+          },
+          {
+            "text": "X",
+            "bin": "2",
+            "say": "Both down and across."
+          },
+          {
+            "text": "F",
+            "bin": "0",
+            "say": "No fold makes the halves match."
+          },
+          {
+            "text": "S",
+            "bin": "0",
+            "say": "It has turn symmetry, but no line."
+          }
+        ],
+        "doneText": "Letters sorted!"
+      }
+    },
+    {
+      "label": "Symmetry in nature and art",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each object onto its symmetry.",
+        "intro": "Symmetry is all around us, in living things and in what people make.",
+        "pairs": [
+          [
+            {
+              "text": "Butterfly"
+            },
+            {
+              "text": "One line, down its body"
+            },
+            "The two wings are mirror images."
+          ],
+          [
+            {
+              "text": "Taj Mahal front"
+            },
+            {
+              "text": "One line, through the dome"
+            },
+            "Its left and right match."
+          ],
+          [
+            {
+              "text": "Rangoli with 8 petals"
+            },
+            {
+              "text": "Eight lines"
+            },
+            "One through each petal."
+          ],
+          [
+            {
+              "text": "Square tile"
+            },
+            {
+              "text": "Four lines"
+            },
+            "Two through the middles and two diagonals."
+          ]
+        ],
+        "doneText": "Symmetry everywhere!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "How many lines of symmetry does an equilateral triangle have?",
+            "options": ["3", "1", "0", "6"],
+            "answer": 0,
+            "explain": "One from each corner to the middle of the opposite side."
+          },
+          {
+            "q": "How many lines of symmetry does a circle have?",
+            "options": ["Endless", "1", "2", "4"],
+            "answer": 0,
+            "explain": "Every diameter is a line of symmetry."
+          },
+          {
+            "type": "truefalse",
+            "q": "A rectangle that is not a square has 2 lines of symmetry.",
+            "answer": true,
+            "explain": "Through the middles of opposite sides; the diagonals are not lines of symmetry."
+          }
+        ]
+      }
+    }
+  ]
+}
