@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  MagicTouch Explore (pilot): real pictures you zoom into, and a mind map that grows out of them.
+    /explore/?t=heart        open a topic from /explore/topics/ (heart, kidney, elephant, ganga)
+    /explore/?q=show+me+the+kidney   the same request a teacher types or says
+  The engine is /shared/explore-engine.js; topics are data (/shared/explore-schema.js).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Explore · MagicTouch</title>
+    <link rel="stylesheet" href="/vendor/fonts/fonts.css" />
+    <link rel="stylesheet" href="/shared/studio/tokens.css" />
+    <link rel="stylesheet" href="/shared/studio-base.css" />
+    <link rel="stylesheet" href="/shared/explore-engine.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--mt-white);
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      .xp-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 22px;
+        border-bottom: 1px solid var(--mt-line);
+        font: 600 17px var(--mt-body);
+        color: var(--mt-mute);
+      }
+      .xp-top b {
+        font: 700 22px var(--mt-head);
+        color: var(--mt-plum);
+      }
+      .xp-top a {
+        margin-left: auto;
+        min-height: 52px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 20px;
+        border-radius: 999px;
+        border: 2px solid var(--mt-line);
+        color: var(--mt-plum);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      #app {
+        flex: 1;
+        min-height: 0;
+        padding: 18px 22px 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="xp-top"><b>MagicTouch</b> — Explore · real pictures and mind maps <a href="/wall/">← Back</a></div>
+    <div id="app"></div>
+    <script type="module">
+      import { Explore } from "/shared/explore-engine.js";
+      const q = new URLSearchParams(location.search);
+      const x = Explore.mount(document.getElementById("app"), { level: q.get("level") || "" });
+      window.__explore = x;
+      if (q.get("q")) x.ask(q.get("q"));
+      else x.open(q.get("t") || "heart");
+    </script>
+  </body>
+</html>

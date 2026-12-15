@@ -23,6 +23,14 @@ import { fileURLToPath } from "node:url";
 import { QTYPE, objectivesOf, LEVELS, CASE_PARTS } from "../public/shared/question-bank.js";
 import { BOARDS } from "../public/shared/curriculum-schema.js";
 import { ownQuestionProblems, cleanOwn, OWN_TEXT_MAX } from "../public/shared/own-questions.js";
+import {
+  EXPLORE,
+  askSubject,
+  aiExplorePrompt,
+  aiExploreSchema,
+  aiToTopic,
+  flatNodes,
+} from "../public/shared/explore-schema.js";
 
 const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
 export const AI_ADDON = "ai-writer";
@@ -313,32 +321,22 @@ export function createAiWriter({
     return sdk;
   };
 
-  async function write(userId, req) {
-    const problems = aiRequestProblems(req);
-    if (problems.length) return { status: 400, error: "Request: " + problems.join("; ") };
-    const used = usage.used(userId);
-    if (used.today >= perDay)
-      return { status: 429, error: `This wall has used its ${perDay} AI drafts for today. Try again tomorrow.` };
-    if (used.month >= perMonth)
-      return { status: 429, error: "The school's AI drafts for this month are used up. Ask the school office." };
-    const ctx = chapterContext(req.pack, req.chapter, req.type, publicDir);
-    if (!ctx) return { status: 400, error: "Unknown chapter." };
+  // one request to Claude with a JSON-schema answer; errors come back as plain messages
+  async function send(system, user, schema, maxTokens) {
     const { client: c, Anthropic } = await getClient();
     if (!c) return { status: 503, error: "The AI writer is not installed on this wall server (run npm install)." };
-    const count = Number(req.count);
-    const { system, user } = aiPrompt(ctx, { ...req, count });
     const params = {
       model,
-      max_tokens: 16000,
+      max_tokens: maxTokens,
       system,
       messages: [{ role: "user", content: user }],
-      output_config: { effort: "medium", format: { type: "json_schema", schema: aiSchema(req.type, ctx.board) } },
+      output_config: { effort: "medium", format: { type: "json_schema", schema } },
     };
-    let msg;
     try {
-      msg = FALLBACK_MODELS.test(model)
+      const msg = FALLBACK_MODELS.test(model)
         ? await c.beta.messages.create({ ...params, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" })
         : await c.messages.create(params);
+      return { msg };
     } catch (e) {
       const A = Anthropic || {};
       if (A.AuthenticationError && e instanceof A.AuthenticationError) {
@@ -352,13 +350,85 @@ export function createAiWriter({
       log.error("[ai-writer]", e && e.message);
       return { status: 502, error: "The AI writer could not answer. Try again." };
     }
-    usage.add(userId, msg.usage);
-    if (msg.stop_reason === "refusal")
-      return { status: 422, error: "The AI writer would not write these. Try a different focus." };
-    const text = (msg.content || [])
+  }
+  const textOf = (msg) =>
+    (msg.content || [])
       .filter((b) => b.type === "text")
       .map((b) => b.text)
       .join("");
+  const limited = (userId) => {
+    const used = usage.used(userId);
+    if (used.today >= perDay)
+      return { status: 429, error: `This wall has used its ${perDay} AI drafts for today. Try again tomorrow.` };
+    if (used.month >= perMonth)
+      return { status: 429, error: "The school's AI drafts for this month are used up. Ask the school office." };
+    return null;
+  };
+
+  // our own pictures, by part name, so an AI mind map shows real pictures wherever we have one
+  let pictures = null;
+  function libraryPictures() {
+    if (pictures) return pictures;
+    pictures = [];
+    const dir = path.join(publicDir, "explore", "topics");
+    let files = [];
+    try {
+      files = fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json");
+    } catch {
+      files = [];
+    }
+    for (const f of files) {
+      try {
+        const t = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+        if (t.hero && t.hero.kind !== "map") pictures.push({ label: t.title, img: t.hero.src });
+        for (const { node } of flatNodes(t)) if (node.img) pictures.push({ label: node.label, img: node.img });
+      } catch {
+        /* a broken topic file is skipped */
+      }
+    }
+    return pictures;
+  }
+
+  /** "Show me the kidney" for a topic the wall's library does not have: Claude writes the mind map. */
+  async function explore(userId, req) {
+    const q = String((req && req.q) || "").trim();
+    const subject = askSubject(q);
+    if (!subject || q.length > EXPLORE.askMax)
+      return { status: 400, error: "Say or type what to show, for example: show me the kidney." };
+    const over = limited(userId);
+    if (over) return over;
+    const { system, user } = aiExplorePrompt(subject, req.level);
+    const sent = await send(system, user, aiExploreSchema(), 6000);
+    if (sent.error) return sent;
+    usage.add(userId, sent.msg.usage);
+    if (sent.msg.stop_reason === "refusal") return { status: 422, error: "The AI would not make this mind map." };
+    let parsed = null;
+    try {
+      parsed = JSON.parse(textOf(sent.msg));
+    } catch {
+      parsed = null;
+    }
+    const topic = parsed && aiToTopic(parsed, subject, libraryPictures());
+    if (!topic) return { status: 422, error: `“${subject}” is not a school topic the AI could map. Try another.` };
+    return { status: 200, body: { topic, model: sent.msg.model || model } };
+  }
+
+  async function write(userId, req) {
+    const problems = aiRequestProblems(req);
+    if (problems.length) return { status: 400, error: "Request: " + problems.join("; ") };
+    const over = limited(userId);
+    if (over) return over;
+    const ctx = chapterContext(req.pack, req.chapter, req.type, publicDir);
+    if (!ctx) return { status: 400, error: "Unknown chapter." };
+    const count = Number(req.count);
+    const { system, user } = aiPrompt(ctx, { ...req, count });
+    const sent = await send(system, user, aiSchema(req.type, ctx.board), 16000);
+    if (sent.error) return sent;
+    const msg = sent.msg;
+    usage.add(userId, msg.usage);
+    if (msg.stop_reason === "refusal")
+      return { status: 422, error: "The AI writer would not write these. Try a different focus." };
+    const text = textOf(msg);
     let parsed = null;
     try {
       parsed = JSON.parse(text);
@@ -384,6 +454,7 @@ export function createAiWriter({
     used: (userId) => usage.used(userId),
     month: () => usage.month(),
     write,
+    explore,
   };
 }
 
@@ -420,6 +491,21 @@ export function aiRoutes({ ai, licence, ok, err }) {
             : "The AI writer is not part of this school's plan.",
         );
       const r = await ai.write(user.id, body);
+      return r.status === 200 ? ok(r.body) : err(r.status, r.error);
+    },
+    // POST { q, level? } → { topic, model }: a mind map for the Explore screen ("Show me the kidney")
+    // when the wall's own library has no such topic. Same add-on, key and limits as the writer.
+    "POST /api/ai/explore": async ({ user, body }) => {
+      if (!user) return err(401, "Log in on the wall to ask the AI for a new mind map.");
+      const s = await state(user);
+      if (!s.available)
+        return err(
+          403,
+          s.reason === "no-key"
+            ? "The AI is not set up on this wall server."
+            : "The AI add-on is not part of this school's plan.",
+        );
+      const r = await ai.explore(user.id, body || {});
       return r.status === 200 ? ok(r.body) : err(r.status, r.error);
     },
   };

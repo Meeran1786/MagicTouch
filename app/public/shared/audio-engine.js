@@ -48,7 +48,7 @@
 //   quiet loop). A one-shot waits until the voice has finished the word, then plays.
 //   MagicAudio.playSound(url, { loop, volume }) plays any recorded file the same way.
 //
-// Sound effects: tap, toggle, tick, success, wrong, pop
+// Sound effects: tap, toggle, tick, success, wrong, pop, zoom-in, zoom-out (camera moves)
 //   MagicAudio.playSfx(name, { volume, pitch })   pitch 0…1 raises the note (slider ticks)
 //   Plays /assets/sfx/<name>.ogg or .mp3 (listed in /assets/sfx/index.json; Kenney CC0). Without a
 //   file it synthesizes a warm, low-pass filtered sound: soft marimba and wood plucks, gentle chimes.
@@ -83,8 +83,17 @@ const SFX_ROOT = "/assets/sfx/";
 const MISS_KEY = "mtVoiceMisses";
 const LANG_KEY = "mtVoiceLang";
 const UAT_KEY = "mtUat";
-export const CUES = ["tap", "toggle", "tick", "success", "wrong", "pop"];
-const LEVEL = { tap: 0.5, toggle: 0.55, tick: 0.32, success: 0.6, wrong: 0.6, pop: 0.55 };
+export const CUES = ["tap", "toggle", "tick", "success", "wrong", "pop", "zoom-in", "zoom-out"];
+const LEVEL = {
+  tap: 0.5,
+  toggle: 0.55,
+  tick: 0.32,
+  success: 0.6,
+  wrong: 0.6,
+  pop: 0.55,
+  "zoom-in": 0.5,
+  "zoom-out": 0.5,
+};
 const VOICE_CACHE = 80; // decoded clips kept (≈ 100 KB each at 24 kHz)
 const ITEM_GAP_MS = 120; // speakSequence: the pause after each item (a letter) ends
 const PART_GAP_MS = 70; // speak: between the parts of one line ("Yes!" … "Ambulance")
@@ -1024,6 +1033,31 @@ function chime(c, dest, f, t, level) {
   note(c, dest, { f, t, len: 1.1, level, attack: 0.008 });
   note(c, dest, { f: f * 2.76, t, len: 0.5, level: level * 0.12, attack: 0.008 });
 }
+// a soft air whoosh: filtered noise whose band sweeps up (zoom in) or down (zoom out), with a faint
+// gliding tone under it, so a camera move is heard as well as seen
+let air = null;
+function whoosh(c, dest, t, level, from, to, len) {
+  if (!air) {
+    air = c.createBuffer(1, Math.floor(c.sampleRate * 1), c.sampleRate);
+    const d = air.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const s = c.createBufferSource(),
+    bp = c.createBiquadFilter(),
+    g = c.createGain();
+  s.buffer = air;
+  bp.type = "bandpass";
+  bp.Q.value = 2.2;
+  bp.frequency.setValueAtTime(from, t);
+  bp.frequency.exponentialRampToValueAtTime(to, t + len);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(level, t + len * 0.45);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  s.connect(bp).connect(g).connect(dest);
+  s.start(t);
+  s.stop(t + len + 0.05);
+  note(c, dest, { f: from / 6, to: to / 6, t, len, level: level * 0.12, attack: len * 0.4 });
+}
 const SYNTH = {
   tap: (c, t, v) => marimba(c, chain(c, 2600), 660, t, 0.3 * v, 0.18),
   toggle: (c, t, v) => {
@@ -1043,9 +1077,11 @@ const SYNTH = {
     knock(c, d, t, 0.3 * v, 260);
   },
   pop: (c, t, v) => note(c, chain(c, 2400), { f: 360, to: 940, t, len: 0.1, level: 0.32 * v }),
+  "zoom-in": (c, t, v) => whoosh(c, chain(c, 4200), t, 0.5 * v, 420, 2600, 0.5),
+  "zoom-out": (c, t, v) => whoosh(c, chain(c, 4200), t, 0.5 * v, 2600, 380, 0.5),
 };
 
-/** Plays one of the six classroom cues. opt: { volume 0…1, pitch 0…1 (tick: higher slider, higher note) } */
+/** Plays one of the classroom cues (CUES). opt: { volume 0…1, pitch 0…1 (tick: higher slider, higher note) } */
 function playSfx(name, opt = {}) {
   if (!on || !SYNTH[name]) return;
   try {

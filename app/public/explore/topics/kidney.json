@@ -1,0 +1,144 @@
+{
+  "id": "kidney",
+  "title": "The kidney",
+  "subject": "Biology",
+  "level": "Class 10",
+  "keywords": ["kidneys", "excretion", "excretory system", "nephron", "urinary system"],
+  "goal": "Tap a part of the kidney to zoom in, or open the mind map.",
+  "intro": "The kidneys are two bean-shaped organs that clean our blood and make urine. Each one is about the size of a fist.",
+  "hero": {
+    "src": "/assets/explore/kidney/kidney.webp",
+    "alt": "A human kidney with its blood vessels and ureter",
+    "kind": "cutout"
+  },
+  "nodes": [
+    {
+      "id": "renal-artery",
+      "label": "Renal artery",
+      "at": [76, 40],
+      "img": {
+        "src": "/assets/explore/kidney/renal-vessels.webp",
+        "focus": [18, 42],
+        "zoom": 1.8
+      },
+      "fact": "The renal artery brings blood, with its wastes, into the kidney.",
+      "facts": ["About a fifth of the blood the heart pumps goes to the kidneys."]
+    },
+    {
+      "id": "renal-vein",
+      "label": "Renal vein",
+      "at": [78, 52],
+      "img": {
+        "src": "/assets/explore/kidney/renal-vessels.webp",
+        "focus": [18, 58],
+        "zoom": 1.8
+      },
+      "fact": "The renal vein takes the cleaned blood back towards the heart."
+    },
+    {
+      "id": "ureter",
+      "label": "Ureter",
+      "at": [70, 84],
+      "img": {
+        "src": "/assets/explore/kidney/urinary-system.webp",
+        "focus": [28, 60],
+        "zoom": 2
+      },
+      "fact": "The ureter is a thin tube that carries urine from the kidney down to the urinary bladder."
+    },
+    {
+      "id": "inside",
+      "label": "Inside the kidney",
+      "at": [32, 45],
+      "img": "/assets/explore/kidney/kidney-section.webp",
+      "fact": "Cut open, a kidney shows an outer cortex, an inner medulla and a funnel called the renal pelvis.",
+      "children": [
+        {
+          "id": "cortex",
+          "label": "Cortex",
+          "img": {
+            "src": "/assets/explore/kidney/kidney-section.webp",
+            "focus": [90, 40],
+            "zoom": 3
+          },
+          "fact": "The cortex is the outer layer, where the blood is filtered."
+        },
+        {
+          "id": "medulla",
+          "label": "Medulla",
+          "img": {
+            "src": "/assets/explore/kidney/kidney-section.webp",
+            "focus": [68, 22],
+            "zoom": 2.6
+          },
+          "fact": "The medulla has cone-shaped pyramids full of tiny tubes that carry urine."
+        },
+        {
+          "id": "pelvis",
+          "label": "Renal pelvis",
+          "img": {
+            "src": "/assets/explore/kidney/kidney-section.webp",
+            "focus": [46, 46],
+            "zoom": 2.4
+          },
+          "fact": "The renal pelvis collects the urine and passes it into the ureter."
+        }
+      ]
+    },
+    {
+      "id": "nephron",
+      "label": "Nephron",
+      "img": {
+        "src": "/assets/explore/kidney/nephron.webp",
+        "fit": "contain"
+      },
+      "fact": "Each kidney has about a million tiny filtering units called nephrons.",
+      "children": [
+        {
+          "id": "glomerulus",
+          "label": "Glomerulus",
+          "img": {
+            "src": "/assets/explore/kidney/nephron.webp",
+            "focus": [14, 24],
+            "zoom": 3.2
+          },
+          "fact": "A tiny ball of capillaries where water and small molecules are pressed out of the blood."
+        },
+        {
+          "id": "tubule",
+          "label": "Tubule",
+          "img": {
+            "src": "/assets/explore/kidney/nephron.webp",
+            "focus": [40, 28],
+            "zoom": 2.6
+          },
+          "fact": "In the tubule, useful substances such as glucose and much of the water go back into the blood."
+        },
+        {
+          "id": "collecting-duct",
+          "label": "Collecting duct",
+          "img": {
+            "src": "/assets/explore/kidney/nephron.webp",
+            "focus": [90, 55],
+            "zoom": 2.6
+          },
+          "fact": "The collecting duct carries the urine on to the renal pelvis."
+        }
+      ]
+    },
+    {
+      "id": "urinary-system",
+      "label": "Excretory system",
+      "img": "/assets/explore/kidney/urinary-system.webp",
+      "fact": "Two kidneys, two ureters, the urinary bladder and the urethra make up the human excretory system.",
+      "facts": ["The bladder stores urine until we pass it out through the urethra."]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NCERT Class 10 Science, Life Processes (syllabus reference)",
+      "url": "https://ncert.nic.in/textbook.php"
+    }
+  ],
+  "credit": "Pictures: original MagicTouch images made with AI for Maqsusi EduTech (2026). Facts written by MagicTouch; check before approval."
+}
