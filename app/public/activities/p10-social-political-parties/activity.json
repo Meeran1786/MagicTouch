@@ -1,0 +1,213 @@
+{
+  "id": "p10-social-political-parties",
+  "level": "class-10",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Political parties",
+  "icon": "🤝",
+  "topic": "What parties do, party systems and coalitions",
+  "concept": "social.civics.political-parties",
+  "sfx": "",
+  "doneText": "Chapter complete! Parties give voters a real choice.",
+  "steps": [
+    {
+      "label": "Forming a government",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "A government needs the support of a majority: at least 272 of the 543 Lok Sabha seats. Change the seats of the largest party and its allies.",
+        "intro": "India has a multi-party system. When no party wins a majority on its own, parties join hands in an alliance or coalition to form the government.",
+        "sliders": [
+          {
+            "id": "s",
+            "label": "Seats of the largest party",
+            "min": 150,
+            "max": 350,
+            "step": 1,
+            "value": 200,
+            "unit": ""
+          },
+          {
+            "id": "a",
+            "label": "Seats of its allies",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 20,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "M": "s + a"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ppd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"ppb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#ppd)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"70\" y=\"{320 - min(280, max(0, 0.75 * (s)))}\" width=\"80\" height=\"{min(280, max(0, 0.75 * (s)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"110.0\" y=\"{320 - min(280, max(0, 0.75 * (s))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{s}</text><text x=\"110.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">largest party</text><rect x=\"185\" y=\"{320 - min(280, max(0, 0.75 * (a)))}\" width=\"80\" height=\"{min(280, max(0, 0.75 * (a)))}\" rx=\"6\" fill=\"#F3A328\"/><text x=\"225.0\" y=\"{320 - min(280, max(0, 0.75 * (a))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a}</text><text x=\"225.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">allies</text><rect x=\"300\" y=\"{320 - min(280, max(0, 0.75 * (M)))}\" width=\"80\" height=\"{min(280, max(0, 0.75 * (M)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"340.0\" y=\"{320 - min(280, max(0, 0.75 * (M))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{M}</text><text x=\"340.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">together</text><line x1=\"50\" y1=\"116\" x2=\"410\" y2=\"116\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/><text x=\"405\" y=\"106\" font-size=\"16\" font-weight=\"700\" fill=\"#CC3054\" text-anchor=\"end\">majority 272</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#ppd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{s} seats + {a} allies</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">majority mark 272</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">seats together</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{M}</text></g></svg>",
+        "solution": {
+          "title": "Seats together",
+          "lines": ["{s} + {a} = {M}"]
+        },
+        "goals": [
+          {
+            "text": "The largest party has 240 seats. How many allies' seats reach exactly 272?",
+            "inputs": [
+              {
+                "id": "s",
+                "equals": 240,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 272,
+                "tol": 0.001
+              }
+            ],
+            "say": "32 seats from allies: a coalition government."
+          },
+          {
+            "text": "Now let one party win a majority on its own, 303 seats, with no allies.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 303,
+                "tol": 0.001
+              }
+            ],
+            "say": "A single-party majority, as happened in 2019."
+          }
+        ],
+        "doneText": "You formed a government!"
+      }
+    },
+    {
+      "label": "Party systems of the world",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each country by its party system.",
+        "intro": "Some countries allow only one party, some have two main parties, and some have many.",
+        "bins": [
+          {
+            "id": "on",
+            "label": "1️⃣ One-party"
+          },
+          {
+            "id": "tw",
+            "label": "2️⃣ Two-party"
+          },
+          {
+            "id": "mu",
+            "label": "🔢 Multi-party"
+          }
+        ],
+        "items": [
+          {
+            "text": "China",
+            "bin": "on",
+            "say": "Only the Communist Party may rule."
+          },
+          {
+            "text": "United States",
+            "bin": "tw",
+            "say": "Power moves between two main parties."
+          },
+          {
+            "text": "United Kingdom",
+            "bin": "tw",
+            "say": "Mainly two big parties."
+          },
+          {
+            "text": "India",
+            "bin": "mu",
+            "say": "Many national and state parties."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "What parties do",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "A political party is a group of people who come together to contest elections and hold power.",
+        "pairs": [
+          [
+            {
+              "text": "Contest elections"
+            },
+            {
+              "text": "Put up candidates for voters to choose"
+            },
+            "The first job of a party."
+          ],
+          [
+            {
+              "text": "Put forward policies"
+            },
+            {
+              "text": "Offer a programme in a manifesto"
+            },
+            "Voters choose between ideas."
+          ],
+          [
+            {
+              "text": "Play the opposition"
+            },
+            {
+              "text": "Criticise the government and hold it to account"
+            },
+            "Parties that lose still matter."
+          ],
+          [
+            {
+              "text": "Recognised by the Election Commission"
+            },
+            {
+              "text": "A fixed election symbol"
+            },
+            "Recognised parties get special symbols."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Rival parties joining hands to form a government is called",
+            "options": ["A coalition", "A dictatorship", "A boycott", "A referendum"],
+            "answer": 0,
+            "explain": "Common in India since 1989."
+          },
+          {
+            "q": "Which body recognises political parties in India?",
+            "options": ["The Election Commission", "The Supreme Court", "The Reserve Bank", "The Planning Commission"],
+            "answer": 0,
+            "explain": "It also runs elections."
+          },
+          {
+            "type": "truefalse",
+            "q": "Candidates must file an affidavit giving details of their property and criminal cases.",
+            "answer": true,
+            "explain": "Voters can then judge them."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "p10-social-agriculture",
+  "level": "class-10",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Agriculture",
+  "icon": "🌾",
+  "topic": "Types of farming, crop seasons and major crops",
+  "concept": "social.geography.agriculture",
+  "sfx": "",
+  "doneText": "Chapter complete! You know how India grows its food.",
+  "steps": [
+    {
+      "label": "India's three crop seasons",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each crop into the season it is mainly grown in.",
+        "intro": "Kharif crops are sown with the monsoon, rabi crops in winter, and zaid crops in the short summer season between them.",
+        "bins": [
+          {
+            "id": "kh",
+            "label": "🌧️ Kharif"
+          },
+          {
+            "id": "ra",
+            "label": "❄️ Rabi"
+          },
+          {
+            "id": "za",
+            "label": "☀️ Zaid"
+          }
+        ],
+        "items": [
+          {
+            "text": "Rice",
+            "bin": "kh",
+            "say": "Needs monsoon rain."
+          },
+          {
+            "text": "Cotton",
+            "bin": "kh",
+            "say": "Sown in June and July."
+          },
+          {
+            "text": "Wheat",
+            "bin": "ra",
+            "say": "Grows in the cool winter."
+          },
+          {
+            "text": "Mustard",
+            "bin": "ra",
+            "say": "Yellow fields in winter."
+          },
+          {
+            "text": "Watermelon",
+            "bin": "za",
+            "say": "A summer fruit."
+          }
+        ],
+        "doneText": "Crops sorted!"
+      }
+    },
+    {
+      "label": "Follow the monsoon",
+      "ref": "c09-social-monsoon-journey"
+    },
+    {
+      "label": "What each crop needs",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "Each crop grows best with its own temperature, rain and soil.",
+        "pairs": [
+          [
+            {
+              "text": "Rice"
+            },
+            {
+              "text": "High heat and more than 100 centimetres of rain"
+            },
+            "Or irrigation in drier areas."
+          ],
+          [
+            {
+              "text": "Tea"
+            },
+            {
+              "text": "Warm, wet, frost-free hill slopes"
+            },
+            "Assam and Darjeeling are famous for it."
+          ],
+          [
+            {
+              "text": "Cotton"
+            },
+            {
+              "text": "Black soil and 210 frost-free days"
+            },
+            "Grown on the Deccan plateau."
+          ],
+          [
+            {
+              "text": "Jute"
+            },
+            {
+              "text": "Flood plains with new soil each year"
+            },
+            "Called the golden fibre."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The Green Revolution mainly raised the output of",
+            "options": ["Wheat and rice", "Tea and coffee", "Jute", "Rubber"],
+            "answer": 0,
+            "explain": "Using high-yielding seeds, fertiliser and irrigation."
+          },
+          {
+            "q": "Farming on a small plot with simple tools, using family labour, is called",
+            "options": ["Primitive subsistence farming", "Commercial farming", "Plantation farming", "Factory farming"],
+            "answer": 0,
+            "explain": "Slash and burn farming is one kind."
+          },
+          {
+            "type": "truefalse",
+            "q": "Rabi crops are sown in winter and harvested in summer.",
+            "answer": true,
+            "explain": "Sown from October, harvested from April."
+          }
+        ]
+      }
+    }
+  ]
+}
