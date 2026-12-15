@@ -1,0 +1,1528 @@
+{
+  "board": "cbse",
+  "level": "inter-2",
+  "subject": "computer-science",
+  "subjectName": "Computer Science",
+  "status": "draft",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "note": "Chapter names follow the NCERT textbooks prescribed by CBSE for 2026-27. Check against the textbook before approval.",
+  "chapters": [
+    {
+      "id": "python-revision-tour",
+      "title": "Python Revision Tour",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Python revision tour",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Recall Python tokens, data types and operators.",
+              "Recall flow of control statements.",
+              "Recall strings, lists, tuples and dictionaries.",
+              "Predict the output of short programs."
+            ],
+            "prerequisites": ["Class 11 Computer Science (Python basics)."],
+            "keywords": [
+              {
+                "term": "Token",
+                "meaning": "The smallest unit of a program: keyword, identifier, literal, operator, punctuator."
+              },
+              {
+                "term": "Literal",
+                "meaning": "A fixed value written in code, like 10 or 'hi'."
+              },
+              {
+                "term": "Mutable type",
+                "meaning": "A type whose value can change in place: list, dict."
+              },
+              {
+                "term": "Expression",
+                "meaning": "A combination of values and operators that gives a result."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Output puzzle",
+                "steps": ["x = [1, 2]; y = x; y.append(3); print(x)."],
+                "ask": ["What prints? Why?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Revision stations",
+                "steps": [
+                  "Groups rotate through stations: tokens and types, operators, if and loops, strings, lists, tuples and dictionaries.",
+                  "Each station has three output questions."
+                ],
+                "ask": ["Which station was hardest?"],
+                "materials": ["Station cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Tokens: keywords, identifiers, literals (string, numeric, boolean, None), operators and punctuators.",
+                  "Data types: int, float, complex, bool, str, list, tuple, dict; mutable (list, dict) and immutable (int, float, str, tuple). Operators with precedence: ** before * / // % before + - before relational before not, and, or.",
+                  "Flow of control: if, if-elif-else; for with range(); while; break, continue.",
+                  "Strings: indexing, slicing, methods (upper, find, split, replace, join). Lists: append, extend, insert, pop, remove, sort. Tuples: immutable, packing and unpacking. Dictionaries: keys, values, items, get, update.",
+                  "Typical output questions test slicing, list aliasing, loop counts and dictionary updates."
+                ],
+                "ask": ["Why does changing y also change x when y = x for lists?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Write and swap",
+                "steps": ["Pairs write four output questions for each other."],
+                "ask": ["Which concept did your partner miss?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the five kinds of tokens."
+                ]
+              }
+            ],
+            "recap": "Class 12 builds on Class 11 Python: tokens, data types, operators, control flow and the four core collections. Careful tracing of code is key.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "print(2 ** 3 ** 2) gives",
+                  "options": ["512", "64", "36", "18"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Which is immutable?",
+                  "options": ["tuple", "list", "dict", "set"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "'Python'[-3:] is",
+                  "options": ["'hon'", "'Pyt'", "'tho'", "'on'"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "not True or False gives",
+                  "options": ["False", "True", "None", "error"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "len({1: 'a', 1: 'b'}) is",
+                  "options": ["1", "2", "0", "error"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a literal?",
+                  "answer": "A fixed value written directly in code."
+                },
+                {
+                  "q": "Give the output of 17 % 5.",
+                  "answer": "2."
+                },
+                {
+                  "q": "What does d.get(k, 0) do?",
+                  "answer": "Returns the value of key k, or 0 if k is missing."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "functions-in-python",
+      "title": "Functions in Python",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Functions in Python",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Distinguish built-in, module and user-defined functions.",
+              "Use positional, default and keyword arguments.",
+              "Return one or more values.",
+              "Explain flow of execution and scope (local and global)."
+            ],
+            "prerequisites": ["Class 11 Computer Science (Python basics)."],
+            "keywords": [
+              {
+                "term": "Positional argument",
+                "meaning": "An argument matched to a parameter by its position."
+              },
+              {
+                "term": "Default parameter",
+                "meaning": "A parameter given a value in the definition, used if no argument is passed."
+              },
+              {
+                "term": "Global variable",
+                "meaning": "A variable defined outside all functions."
+              },
+              {
+                "term": "Flow of execution",
+                "meaning": "The order in which statements run, including jumps into functions."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Mystery function",
+                "steps": ["def f(a, b=2): return a * b; print(f(3), f(3, 4))."],
+                "ask": ["What prints? How does b get its value?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Scope trace",
+                "steps": [
+                  "Pairs trace a program with a global x = 5 and a function that sets x = 10 with and without the global keyword.",
+                  "They predict the final value of x."
+                ],
+                "ask": ["When does the global x change?"],
+                "materials": ["Code sheets"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Functions: built-in (len, max), defined in modules (math.sqrt after import) and user-defined with def.",
+                  "Parameters receive arguments. Positional arguments match by order; default parameters must come after non-default ones; keyword arguments name the parameter: f(b=4, a=3).",
+                  "return sends back a value; returning many values gives a tuple: return s, p. A function without return gives None.",
+                  "Flow of execution: Python executes top to bottom; a call jumps to the function body and returns to the caller.",
+                  "Scope: local variables exist only inside the function; global variables are visible everywhere but can be changed in a function only with the global statement. Mutable objects (lists) passed to a function can be changed in place."
+                ],
+                "ask": ["Why must default parameters come after non-default ones?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Stats function",
+                "steps": ["Pairs write a function that returns the sum, mean and maximum of a list."],
+                "ask": ["How does the caller receive three values?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What does a function return if there is no return statement?"
+                ]
+              }
+            ],
+            "recap": "Functions can be built-in, from modules or user-defined. They take positional, default and keyword arguments, can return several values and follow local and global scope rules.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "def f(a, b=2): return a * b; f(3) returns",
+                  "options": ["6", "5", "3", "error"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A function with no return statement returns",
+                  "options": ["None", "0", "''", "False"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Which header is invalid?",
+                  "options": ["def f(a=1, b):", "def f(a, b=1):", "def f(a, b):", "def f():"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "return 2, 3 returns",
+                  "options": ["a tuple", "a list", "only 2", "an error"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "To modify a global variable inside a function you use",
+                  "options": ["global", "nonlocal only", "import", "return"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a keyword argument?",
+                  "answer": "An argument passed with the parameter name, like f(b=4)."
+                },
+                {
+                  "q": "What is a local variable?",
+                  "answer": "A variable created inside a function and usable only there."
+                },
+                {
+                  "q": "Can a function change a list passed to it?",
+                  "answer": "Yes, lists are mutable and changes are seen by the caller."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "exception-handling-in-python",
+      "title": "Exception Handling in Python",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Exception handling in Python",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Distinguish syntax errors and exceptions.",
+              "Name common built-in exceptions.",
+              "Handle exceptions using try, except, else and finally.",
+              "Raise exceptions where needed."
+            ],
+            "prerequisites": ["Class 11 Computer Science (Python basics)."],
+            "keywords": [
+              {
+                "term": "Exception",
+                "meaning": "An error that occurs while a program runs."
+              },
+              {
+                "term": "try block",
+                "meaning": "Code that may raise an exception."
+              },
+              {
+                "term": "except block",
+                "meaning": "Code that handles a specific exception."
+              },
+              {
+                "term": "finally block",
+                "meaning": "Code that always runs, whether or not an exception occurs."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Crash!",
+                "steps": ["A calculator program crashes when a user types 'ten' instead of 10."],
+                "ask": ["How could the program respond politely instead?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Exception hunt",
+                "steps": [
+                  "Pairs run short codes that cause ZeroDivisionError, ValueError, TypeError, IndexError, KeyError, NameError.",
+                  "They note the message and cause."
+                ],
+                "ask": ["Which happened because of user input?"],
+                "materials": ["Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Syntax errors stop a program before it runs; exceptions occur during execution.",
+                  "Built-in exceptions: ZeroDivisionError, ValueError (int('abc')), TypeError ('a' + 1), NameError, IndexError, KeyError, ImportError, IOError, EOFError, OverflowError.",
+                  "Handling: try: risky code; except ZeroDivisionError: handle; multiple except blocks; a generic except catches others; else runs if no exception; finally always runs (used to close files).",
+                  "raise lets a program throw an exception: raise ValueError('Marks cannot be negative'). assert checks a condition.",
+                  "Handling exceptions makes programs robust and user-friendly."
+                ],
+                "ask": ["Why put file closing code in finally?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Safe divider",
+                "steps": [
+                  "Pairs write a program that divides two numbers typed by the user and handles bad input and division by zero."
+                ],
+                "ask": ["What message is shown to the user?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name three built-in exceptions."
+                ]
+              }
+            ],
+            "recap": "Exceptions are runtime errors. Python handles them with try, except, else and finally, and programs can raise their own exceptions to signal problems.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "int('abc') raises",
+                  "options": ["ValueError", "TypeError", "KeyError", "NameError"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "10 / 0 raises",
+                  "options": ["ZeroDivisionError", "ValueError", "IndexError", "SyntaxError"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The block that always executes is",
+                  "options": ["finally", "else", "except", "try"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The else block runs when",
+                  "options": ["no exception occurs", "an exception occurs", "always", "never"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "To throw an exception yourself use",
+                  "options": ["raise", "throw", "except", "error"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the difference between a syntax error and an exception?",
+                  "answer": "Syntax errors stop running; exceptions occur during running."
+                },
+                {
+                  "q": "When does IndexError occur?",
+                  "answer": "When a list index is out of range."
+                },
+                {
+                  "q": "Why handle exceptions?",
+                  "answer": "To prevent crashes and give helpful messages."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "file-handling-text-files",
+      "title": "File Handling: Text Files",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "File handling: text files",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the need for files and types of files.",
+              "Open and close files with modes and the with statement.",
+              "Write and read text files using write, writelines, read, readline, readlines.",
+              "Use seek and tell and manipulate file data."
+            ],
+            "prerequisites": ["Class 11 Computer Science (Python basics)."],
+            "keywords": [
+              {
+                "term": "Text file",
+                "meaning": "A file of human-readable characters, with lines ending in a newline."
+              },
+              {
+                "term": "File mode",
+                "meaning": "How a file is opened: r, w, a, r+, w+, a+."
+              },
+              {
+                "term": "File pointer",
+                "meaning": "The current read or write position in a file."
+              },
+              {
+                "term": "Absolute path",
+                "meaning": "The full path of a file from the root folder."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Lost data",
+                "steps": ["A program stores marks in variables; when the computer restarts, all marks are gone."],
+                "ask": ["How can data be kept permanently?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Diary program",
+                "steps": [
+                  "Pairs write a program that appends a line to diary.txt each run and then prints the whole file.",
+                  "They compare 'w' and 'a' modes."
+                ],
+                "ask": ["What happens to old entries with 'w'?"],
+                "materials": ["Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Files store data permanently. Types: text files (readable characters), binary files (bytes, like images), CSV files (comma separated values). Paths: absolute (C:/data/a.txt) and relative (data/a.txt).",
+                  "open(name, mode) returns a file object; close() saves and frees it. with open(...) as f: closes automatically. Modes: r (read, default), w (write, erases), a (append), r+, w+, a+.",
+                  "Writing: write(string) and writelines(list of strings); add newline characters yourself.",
+                  "Reading: read() whole file or read(n) n characters; readline() one line; readlines() list of lines; iterate for line in f.",
+                  "seek(offset) moves the file pointer; tell() returns its position. Programs: count lines, words, vowels; copy lines starting with a letter; display lines containing a word."
+                ],
+                "ask": ["Why is the with statement safer than open and close?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Word counter",
+                "steps": ["Pairs write a function that counts how many times 'the' appears in a text file."],
+                "ask": ["How do you split the file into words?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What is the difference between w and a modes?"
+                ]
+              }
+            ],
+            "recap": "Text files keep data permanently. We open them in a mode, write or read with methods like write, read and readlines, use with to close safely, and move the pointer with seek and tell.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The default file mode is",
+                  "options": ["r", "w", "a", "r+"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Mode 'a' writes data",
+                  "options": ["at the end", "at the start", "nowhere", "in the middle"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "readlines() returns",
+                  "options": ["a list of lines", "one string", "one line", "a number"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "tell() returns",
+                  "options": ["the file pointer position", "file size", "number of lines", "file name"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Opening an existing file in 'w' mode",
+                  "options": ["erases its contents", "appends", "reads it", "gives an error"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a relative path?",
+                  "answer": "A path given from the current folder."
+                },
+                {
+                  "q": "What does seek(0) do?",
+                  "answer": "Moves the file pointer to the start."
+                },
+                {
+                  "q": "Why close a file?",
+                  "answer": "To save data and free resources."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "binary-and-csv-files",
+      "title": "Binary and CSV Files",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Binary and CSV files",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Work with binary files using the pickle module.",
+              "Search, append and update records in a binary file.",
+              "Read and write CSV files using the csv module.",
+              "Choose the right file type for a task."
+            ],
+            "prerequisites": ["Class 11 Computer Science (Python basics)."],
+            "keywords": [
+              {
+                "term": "Binary file",
+                "meaning": "A file storing data as bytes, not readable as text."
+              },
+              {
+                "term": "Pickling",
+                "meaning": "Converting a Python object into bytes to store it (pickle.dump)."
+              },
+              {
+                "term": "Unpickling",
+                "meaning": "Converting bytes back into a Python object (pickle.load)."
+              },
+              {
+                "term": "CSV",
+                "meaning": "Comma separated values: a text format for tables."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Save a list",
+                "steps": ["We want to save a list of student records exactly as Python objects and load them later."],
+                "ask": ["Can we just write it as text? What is lost?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Record keeper",
+                "steps": [
+                  "Pairs use pickle to dump three student dictionaries to students.dat, then load and search by roll number.",
+                  "They then write the same records to students.csv and open it in a spreadsheet."
+                ],
+                "ask": ["Which file can a spreadsheet open?"],
+                "materials": ["Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Binary files store data in bytes. Modes: rb, wb, ab, rb+, wb+, ab+.",
+                  "import pickle; pickle.dump(obj, f) writes an object; pickle.load(f) reads one object; reading all records uses a loop until EOFError.",
+                  "Search: load each record and compare. Append: open in ab and dump. Update: read all records, change them, rewrite the file (or use seek with rb+).",
+                  "CSV: import csv. Writing: w = csv.writer(f); w.writerow(row); w.writerows(rows); open with newline=''. Reading: r = csv.reader(f); for row in r: each row is a list of strings.",
+                  "Text files suit plain notes, binary files suit Python objects, CSV suits tables shared with spreadsheets and databases."
+                ],
+                "ask": ["Why does reading a binary file need a try-except for EOFError?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Topper finder",
+                "steps": ["Pairs read marks.csv and print the student with the highest marks."],
+                "ask": ["What type are values read from CSV?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What do dump and load do?"
+                ]
+              }
+            ],
+            "recap": "Binary files store Python objects with pickle's dump and load, allowing search, append and update. CSV files store tables as text and are read and written with the csv module.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "pickle.dump() is used to",
+                  "options": ["write an object to a binary file", "read text", "delete a file", "print output"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The mode to append to a binary file is",
+                  "options": ["ab", "a", "rb", "wb"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "csv.reader returns each row as a",
+                  "options": ["list of strings", "tuple of ints", "dictionary", "single string"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Reading past the last pickled object raises",
+                  "options": ["EOFError", "KeyError", "IndexError", "ValueError"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "When writing CSV files you should open with",
+                  "options": ["newline=''", "mode 'rb'", "pickle", "seek(5)"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is pickling?",
+                  "answer": "Converting a Python object to bytes to store it."
+                },
+                {
+                  "q": "Name two methods of csv.writer.",
+                  "answer": "writerow and writerows."
+                },
+                {
+                  "q": "Why use CSV files?",
+                  "answer": "They are simple tables that spreadsheets and databases can open."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "data-structure-stack",
+      "title": "Data Structure: Stack",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Data structure: stack",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain data structures and the stack.",
+              "Describe stack operations push and pop.",
+              "Implement a stack using a list in Python.",
+              "Describe applications of stacks."
+            ],
+            "prerequisites": ["Class 11 Computer Science (Python basics)."],
+            "keywords": [
+              {
+                "term": "Data structure",
+                "meaning": "A way to organise data for efficient use."
+              },
+              {
+                "term": "Stack",
+                "meaning": "A linear structure where the last item added is the first removed (LIFO)."
+              },
+              {
+                "term": "Push",
+                "meaning": "Adding an element to the top of a stack."
+              },
+              {
+                "term": "Pop",
+                "meaning": "Removing the element from the top of a stack."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Plate pile",
+                "steps": ["In a canteen, plates are put on top and taken from the top."],
+                "ask": ["Which plate comes off first? Why?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Stack simulation",
+                "steps": [
+                  "Pairs use books to act out push and pop, tracking the top.",
+                  "Then they write push and pop functions with a Python list."
+                ],
+                "ask": ["What happens if you pop an empty stack?"],
+                "materials": ["Books", "Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Data structures organise data: linear (stack, queue, list) and non-linear (tree, graph).",
+                  "Stack: LIFO (last in, first out). Operations: push (add at top), pop (remove from top), peek or top (view top), isEmpty. Overflow when full (fixed size), underflow when popping an empty stack.",
+                  "Python implementation with a list: def push(st, x): st.append(x); def pop(st): if st == []: return 'Underflow' else: return st.pop(); top = st[-1].",
+                  "Applications: undo in editors, browser back button, reversing a string, checking balanced brackets, function calls, evaluating postfix expressions.",
+                  "Programs often push items meeting a condition (e.g. even numbers or records over a mark) and then pop to display them."
+                ],
+                "ask": ["How does a browser's back button use a stack?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Reverse a word",
+                "steps": ["Pairs use a stack to reverse a word letter by letter."],
+                "ask": ["Why does the stack reverse order?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: What does LIFO mean?"]
+              }
+            ],
+            "recap": "A stack is a LIFO data structure with push and pop at the top. In Python it is easily made with a list using append and pop, and it powers undo, back buttons and bracket checking.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A stack follows",
+                  "options": ["LIFO", "FIFO", "random order", "sorted order"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Adding to a stack is called",
+                  "options": ["push", "pop", "peek", "enqueue"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Popping from an empty stack causes",
+                  "options": ["underflow", "overflow", "sorting", "nothing"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "In Python, push is done with",
+                  "options": ["append()", "insert(0)", "remove()", "sort()"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Which uses a stack?",
+                  "options": ["undo in a text editor", "printer queue", "ticket line", "round robin"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is peek?",
+                  "answer": "Viewing the top element without removing it."
+                },
+                {
+                  "q": "Give two applications of a stack.",
+                  "answer": "Undo, back button, reversing a string, bracket matching."
+                },
+                {
+                  "q": "How do you check if a list stack is empty?",
+                  "answer": "if st == [] or len(st) == 0."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "computer-networks",
+      "title": "Computer Networks",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Computer networks",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe the evolution of networking.",
+              "Explain data communication terms.",
+              "Describe transmission media.",
+              "Describe types of networks and topologies."
+            ],
+            "prerequisites": ["Class 11 Computer Science (Python basics)."],
+            "keywords": [
+              {
+                "term": "Network",
+                "meaning": "Computers and devices connected to share data and resources."
+              },
+              {
+                "term": "Bandwidth",
+                "meaning": "The range of frequencies a channel can carry; higher means more data."
+              },
+              {
+                "term": "Packet switching",
+                "meaning": "Sending data in small packets along different routes."
+              },
+              {
+                "term": "Topology",
+                "meaning": "The layout of connections in a network."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "One message, many paths",
+                "steps": ["A WhatsApp photo from Hyderabad reaches Delhi in a second."],
+                "ask": ["How does it travel?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Topology models",
+                "steps": [
+                  "Groups build bus, star and tree topologies with string and cards.",
+                  "They test what happens when one link breaks."
+                ],
+                "ask": ["Which topology fails if the central device fails?"],
+                "materials": ["String", "Cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Evolution: ARPANET (1969) connected US research centres; NSFNET (1980s) for universities; the Internet is a network of networks.",
+                  "Data communication terms: sender, receiver, message, medium, protocol; bandwidth (Hz), data transfer rate (bps, Kbps, Mbps, Gbps); IP address identifies a device; circuit switching (dedicated path, like old phone calls) and packet switching (packets take different routes).",
+                  "Wired media: twisted pair (cheap, LAN), coaxial cable (cable TV), optical fibre (light, very fast, long distance, no interference). Wireless: radio waves, microwaves (line of sight, towers, satellites), infrared (short range, remote controls).",
+                  "Network types: PAN (personal, Bluetooth), LAN (building, school lab), MAN (city), WAN (country or world, the Internet).",
+                  "Topologies: bus (single backbone; cheap; whole network fails if backbone breaks), star (central hub or switch; easy to manage; hub failure stops all), tree (hierarchy of stars)."
+                ],
+                "ask": ["Why is optical fibre preferred for long-distance internet?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "School network plan",
+                "steps": ["Pairs design a network for the school's labs and office with media and topology."],
+                "ask": ["Why did you choose it?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the four types of networks by area."
+                ]
+              }
+            ],
+            "recap": "Networks grew from ARPANET to the Internet. Data travels by packet switching over wired or wireless media, in networks from PAN to WAN arranged in bus, star or tree topologies.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The first network was",
+                  "options": ["ARPANET", "NSFNET", "Internet", "LAN"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A school computer lab network is a",
+                  "options": ["LAN", "WAN", "PAN", "MAN"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The fastest wired medium is",
+                  "options": ["optical fibre", "twisted pair", "coaxial cable", "infrared"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "In star topology all nodes connect to a",
+                  "options": ["central device", "single cable", "ring", "tree root only"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Data rate is measured in",
+                  "options": ["bits per second", "hertz", "metres", "bytes per page"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is an IP address?",
+                  "answer": "A unique number identifying a device on a network."
+                },
+                {
+                  "q": "Distinguish circuit and packet switching.",
+                  "answer": "Circuit: dedicated path; packet: data split into packets taking various routes."
+                },
+                {
+                  "q": "Give one wireless medium.",
+                  "answer": "Radio waves, microwaves or infrared."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "network-devices-protocols-and-the-web",
+      "title": "Network Devices, Protocols and the Web",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Network devices, protocols and the web",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe network devices and their roles.",
+              "Explain common network protocols.",
+              "Explain web terms: WWW, HTML, XML, URL, domain names.",
+              "Describe browsers, web servers and web hosting."
+            ],
+            "prerequisites": ["Class 11 Computer Science (Python basics)."],
+            "keywords": [
+              {
+                "term": "Router",
+                "meaning": "A device that forwards data packets between networks."
+              },
+              {
+                "term": "Protocol",
+                "meaning": "A set of rules for communication between devices."
+              },
+              {
+                "term": "URL",
+                "meaning": "Uniform Resource Locator: the address of a web resource."
+              },
+              {
+                "term": "Web hosting",
+                "meaning": "Storing a website on a server so it is available online."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Typing an address",
+                "steps": ["You type www.example.in and a page appears."],
+                "ask": ["What happens between typing and seeing?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Device and protocol match",
+                "steps": [
+                  "Groups match devices (modem, NIC, RJ45, repeater, hub, switch, router, gateway, WiFi card) with roles.",
+                  "Then they match protocols (HTTP, HTTPS, FTP, SMTP, POP3, PPP, TCP/IP, Telnet, VoIP) with uses."
+                ],
+                "ask": ["Which protocol keeps shopping safe?"],
+                "materials": ["Matching cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Devices: modem (converts digital and analog signals), Ethernet card or NIC (connects a computer to a network; has a MAC address), RJ45 connector, repeater (boosts signal), hub (sends data to all ports), switch (sends data only to the right port), router (connects networks and finds paths), gateway (connects networks with different protocols), WiFi card.",
+                  "Protocols: HTTP (web pages), HTTPS (secure web), FTP (file transfer), SMTP (sending email), POP3 (receiving email), PPP (point to point link), TCP/IP (basic Internet rules), Telnet (remote login), VoIP (voice calls over the Internet).",
+                  "WWW (Tim Berners-Lee, 1989) is a system of linked web pages on the Internet. HTML is for displaying content (fixed tags); XML is for storing and carrying data (user-defined tags).",
+                  "Domain names (example.in) are mapped to IP addresses by DNS. URL parts: protocol, domain, path. Websites can be static or dynamic.",
+                  "Web browser (Chrome, Firefox, Edge) shows pages; settings include cookies, add-ons and privacy. Web server delivers pages. Web hosting stores the site on a server."
+                ],
+                "ask": ["Why is a switch better than a hub?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "URL dissection",
+                "steps": ["Pairs break three URLs into protocol, domain and path."],
+                "ask": ["Which part tells the protocol?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name two protocols used for email."
+                ]
+              }
+            ],
+            "recap": "Devices like modems, switches and routers connect networks, protocols such as HTTP, SMTP and TCP/IP set the rules, and the web uses HTML, URLs, domain names, browsers and servers.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A device that connects different networks and finds paths is a",
+                  "options": ["router", "hub", "repeater", "RJ45"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The protocol for secure web pages is",
+                  "options": ["HTTPS", "FTP", "SMTP", "PPP"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Sending email uses",
+                  "options": ["SMTP", "POP3", "FTP", "HTTP"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "XML is mainly used to",
+                  "options": ["store and carry data", "display pages only", "send email", "boost signals"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "A switch differs from a hub because it",
+                  "options": [
+                    "sends data only to the right port",
+                    "sends data to all ports",
+                    "boosts signals",
+                    "converts analog to digital"
+                  ],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does a repeater do?",
+                  "answer": "Regenerates and boosts weak signals."
+                },
+                {
+                  "q": "What is DNS?",
+                  "answer": "The system that converts domain names to IP addresses."
+                },
+                {
+                  "q": "Who invented the WWW?",
+                  "answer": "Tim Berners-Lee."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "database-concepts",
+      "title": "Database Concepts",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Database concepts",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the need for databases over file systems.",
+              "Describe DBMS and the relational data model.",
+              "Explain relation, attribute, tuple, domain, degree and cardinality.",
+              "Explain candidate, primary, alternate and foreign keys."
+            ],
+            "prerequisites": ["Class 11 Computer Science (Python basics)."],
+            "keywords": [
+              {
+                "term": "Database",
+                "meaning": "An organised collection of related data."
+              },
+              {
+                "term": "DBMS",
+                "meaning": "Software to create and manage databases, like MySQL."
+              },
+              {
+                "term": "Primary key",
+                "meaning": "An attribute that uniquely identifies each tuple in a relation."
+              },
+              {
+                "term": "Foreign key",
+                "meaning": "An attribute that refers to the primary key of another relation."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Messy registers",
+                "steps": [
+                  "A school keeps student details in separate registers for fees, library and exams; one student's address differs in each."
+                ],
+                "ask": ["What problems does this cause?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Table builder",
+                "steps": [
+                  "Groups design a STUDENT table and a FEES table on paper.",
+                  "They mark the primary key and the foreign key linking them."
+                ],
+                "ask": ["Why can't Name be the primary key?"],
+                "materials": ["Chart paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "File systems cause data redundancy, inconsistency, poor sharing, difficulty in access and weak security. A DBMS (MySQL, Oracle, PostgreSQL) solves these.",
+                  "Relational model (E.F. Codd): data in tables called relations. Terms: attribute (column), tuple (row), domain (allowed values of an attribute), degree (number of attributes), cardinality (number of tuples).",
+                  "Keys: candidate key (any attribute set that can uniquely identify a tuple), primary key (the chosen one), alternate key (the other candidate keys), foreign key (refers to a primary key in another table, keeps referential integrity).",
+                  "Properties of a relation: unique attribute names, distinct tuples, no ordering of rows needed, atomic values."
+                ],
+                "ask": ["Why does using a foreign key reduce inconsistency?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Find the keys",
+                "steps": ["Pairs list candidate keys in a table with RollNo, AdmissionNo, Name and Phone."],
+                "ask": ["Which would you choose as primary?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Define degree and cardinality."
+                ]
+              }
+            ],
+            "recap": "Databases avoid the problems of separate files. The relational model stores data in tables with attributes and tuples, and keys identify rows and link tables.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A row in a relation is a",
+                  "options": ["tuple", "attribute", "domain", "degree"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Number of columns in a table is its",
+                  "options": ["degree", "cardinality", "domain", "key"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Candidate keys not chosen as primary are",
+                  "options": ["alternate keys", "foreign keys", "domains", "tuples"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "MySQL is a",
+                  "options": ["DBMS", "programming language", "protocol", "topology"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "A table with 5 columns and 30 rows has cardinality",
+                  "options": ["30", "5", "150", "35"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is data redundancy?",
+                  "answer": "The same data stored in many places."
+                },
+                {
+                  "q": "What is a domain?",
+                  "answer": "The set of allowed values for an attribute."
+                },
+                {
+                  "q": "What is a foreign key?",
+                  "answer": "An attribute that refers to the primary key of another table."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "structured-query-language-sql",
+      "title": "Structured Query Language (SQL)",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Structured Query Language (SQL)",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Classify SQL commands into DDL and DML.",
+              "Use data types, constraints and table commands.",
+              "Write SELECT queries with WHERE, operators, ORDER BY, LIKE and NULL.",
+              "Use aggregate functions, GROUP BY, HAVING and joins."
+            ],
+            "prerequisites": ["Class 11 Computer Science (Python basics)."],
+            "keywords": [
+              {
+                "term": "DDL",
+                "meaning": "Data Definition Language: CREATE, ALTER, DROP."
+              },
+              {
+                "term": "DML",
+                "meaning": "Data Manipulation Language: INSERT, UPDATE, DELETE, SELECT."
+              },
+              {
+                "term": "Constraint",
+                "meaning": "A rule on a column: NOT NULL, UNIQUE, PRIMARY KEY."
+              },
+              {
+                "term": "Join",
+                "meaning": "Combining rows of two tables based on a related column."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Ask the database",
+                "steps": ["Which students in Class 12 scored above 90 in maths?"],
+                "ask": ["How would you ask a computer this exactly?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Query lab",
+                "steps": [
+                  "Pairs create a STUDENT table in MySQL, insert five rows and run SELECT queries with WHERE, BETWEEN, IN, LIKE and ORDER BY.",
+                  "They then use COUNT, AVG and GROUP BY."
+                ],
+                "ask": ["What is the difference between WHERE and HAVING?"],
+                "materials": ["Computers with MySQL"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "SQL is the standard language for relational databases. DDL: CREATE DATABASE, CREATE TABLE, DROP, ALTER TABLE (add or drop a column, add primary key). DML: INSERT, UPDATE, DELETE. SHOW DATABASES, USE, SHOW TABLES, DESCRIBE.",
+                  "Data types: CHAR(n) fixed length, VARCHAR(n) variable length, INT, FLOAT, DATE. Constraints: NOT NULL, UNIQUE, PRIMARY KEY.",
+                  "SELECT columns FROM table WHERE condition; operators: mathematical, relational, logical (AND, OR, NOT); aliasing with AS; DISTINCT; IN; BETWEEN; ORDER BY ASC or DESC; IS NULL and IS NOT NULL; LIKE with % (any characters) and _ (one character).",
+                  "Aggregate functions: MAX, MIN, AVG, SUM, COUNT. GROUP BY groups rows; HAVING filters groups (WHERE filters rows).",
+                  "Joins: Cartesian product (all combinations), equi-join (matching values with =), natural join (equi-join without repeating the common column)."
+                ],
+                "ask": ["Why can't WHERE be used with aggregate functions?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Query challenge",
+                "steps": ["Pairs write queries: count students per city, and list names starting with 'A'."],
+                "ask": ["Which query needs GROUP BY?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name three DDL and three DML commands."
+                ]
+              }
+            ],
+            "recap": "SQL defines tables with DDL and manages data with DML. SELECT queries filter, sort and pattern-match rows; aggregates with GROUP BY and HAVING summarise data; joins combine tables.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "CREATE TABLE is a",
+                  "options": ["DDL command", "DML command", "function", "constraint"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "To remove rows from a table use",
+                  "options": ["DELETE", "DROP", "ALTER", "REMOVE"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "LIKE 'A%' matches names",
+                  "options": ["starting with A", "ending with A", "with one letter", "without A"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "HAVING is used with",
+                  "options": ["GROUP BY", "INSERT", "CREATE", "DROP"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "A Cartesian product of tables with 3 and 4 rows has",
+                  "options": ["12 rows", "7 rows", "3 rows", "4 rows"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is the difference between CHAR and VARCHAR?",
+                  "answer": "CHAR is fixed length; VARCHAR is variable length."
+                },
+                {
+                  "q": "What does DISTINCT do?",
+                  "answer": "Removes duplicate values from the result."
+                },
+                {
+                  "q": "What is an equi-join?",
+                  "answer": "A join that matches rows with equal values in common columns."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "interface-of-python-with-mysql",
+      "title": "Interface of Python with MySQL",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Interface of Python with MySQL",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain why Python programs connect to databases.",
+              "Connect Python to MySQL using a connector.",
+              "Execute queries with a cursor and fetch results.",
+              "Insert, update and delete records with commit and parameterised queries."
+            ],
+            "prerequisites": ["Class 11 Computer Science (Python basics)."],
+            "keywords": [
+              {
+                "term": "Connector",
+                "meaning": "A library (mysql.connector) that lets Python talk to MySQL."
+              },
+              {
+                "term": "Cursor",
+                "meaning": "An object that executes SQL and holds results."
+              },
+              {
+                "term": "commit()",
+                "meaning": "Saves changes made by INSERT, UPDATE or DELETE."
+              },
+              {
+                "term": "rowcount",
+                "meaning": "Number of rows affected or fetched by the last query."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "App and database",
+                "steps": ["A school app shows a student's marks stored in MySQL."],
+                "ask": ["How does the app's code reach the database?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Connect and query",
+                "steps": [
+                  "Pairs write a Python program to connect to the school database and print all rows of STUDENT.",
+                  "Then they insert a new student using a parameterised query and commit."
+                ],
+                "ask": ["What happens if commit is forgotten?"],
+                "materials": ["Computers with Python and MySQL"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Front-end programs (Python) work with back-end databases (MySQL) to store and retrieve data.",
+                  "Steps: import mysql.connector; con = mysql.connector.connect(host='localhost', user='root', password='...', database='school'); check con.is_connected(); cur = con.cursor().",
+                  "cur.execute('SELECT * FROM STUDENT'); fetch results with fetchone() (one row as a tuple), fetchmany(n), fetchall() (list of tuples); cur.rowcount gives the number of rows.",
+                  "Changes: cur.execute('INSERT INTO STUDENT VALUES (%s, %s, %s)', (1, 'Asha', 90)) or using format() or f-strings; parameterised queries with %s are safer. con.commit() saves INSERT, UPDATE and DELETE.",
+                  "Close with cur.close() and con.close(). Programs usually read input, run a query and display results in a menu."
+                ],
+                "ask": ["Why are parameterised queries safer than building SQL strings from input?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Menu program",
+                "steps": ["Pairs write a menu: 1 Add student, 2 Show all, 3 Search by roll, 4 Exit."],
+                "ask": ["Where is commit needed?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What does fetchall() return?"
+                ]
+              }
+            ],
+            "recap": "Python connects to MySQL with mysql.connector, runs SQL through a cursor, fetches results with fetchone, fetchmany and fetchall, and saves changes with commit.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The module to connect Python with MySQL is",
+                  "options": ["mysql.connector", "pickle", "csv", "math"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Changes are saved permanently by",
+                  "options": ["commit()", "execute()", "fetchall()", "close()"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "fetchone() returns",
+                  "options": ["one row as a tuple", "all rows", "a count", "a column name"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "The object that runs SQL statements is the",
+                  "options": ["cursor", "connector", "table", "router"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "rowcount after fetchall() gives",
+                  "options": [
+                    "the number of rows fetched",
+                    "the number of columns",
+                    "the table size in bytes",
+                    "the last ID"
+                  ],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What does fetchmany(3) return?",
+                  "answer": "The next 3 rows as a list of tuples."
+                },
+                {
+                  "q": "Why close the connection?",
+                  "answer": "To free resources on the server."
+                },
+                {
+                  "q": "What is a placeholder in a query?",
+                  "answer": "%s, replaced safely by values passed separately."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

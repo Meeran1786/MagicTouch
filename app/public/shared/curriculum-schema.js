@@ -243,12 +243,29 @@ export function indexEntry(pack, file) {
     subject: pack.subject,
     subjectName: pack.subjectName,
     status: pack.status,
-    chapters: pack.chapters.map((c) => ({
-      id: c.id,
-      title: c.title,
-      topics: c.topics.map((t) => ({ id: t.id, title: t.title })),
-    })),
+    chapters: pack.chapters.map((c) => {
+      const acts = chapterActivities(c);
+      return {
+        id: c.id,
+        title: c.title,
+        topics: c.topics.map((t) => ({ id: t.id, title: t.title })),
+        ...(acts.length ? { activities: acts } : {}),
+      };
+    }),
   };
+}
+
+/** Every wall activity a chapter's plans open (phases, Diagram and 3D tabs), each id once. */
+export function chapterActivities(chapter) {
+  const ids = [];
+  (chapter.topics || []).forEach((t) => {
+    const plan = t.plan || {};
+    const wall = plan.wall || {};
+    [...planActivities(plan).map((a) => a.id), wall.diagram && wall.diagram.id, wall.model3d && wall.model3d.id]
+      .filter(Boolean)
+      .forEach((id) => ids.includes(id) || ids.push(id));
+  });
+  return ids;
 }
 
 // ── Class mastery (the wall's Class mastery tab) ──

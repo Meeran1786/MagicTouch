@@ -1,0 +1,1519 @@
+{
+  "board": "cbse",
+  "level": "inter-1",
+  "subject": "computer-science",
+  "subjectName": "Computer Science",
+  "status": "draft",
+  "copyright": "© 2026 Maqsusi EduTech. All rights reserved. Lesson plans, questions and pictures are original MagicTouch work.",
+  "note": "Chapter names follow the NCERT textbooks prescribed by CBSE for 2026-27. Check against the textbook before approval.",
+  "chapters": [
+    {
+      "id": "computer-system",
+      "title": "Computer System",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Computer system",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe the components of a computer system.",
+              "Explain units of memory and types of memory.",
+              "Describe data transfer between memory and CPU.",
+              "Classify software and explain the operating system."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "CPU",
+                "meaning": "Central Processing Unit: the ALU and control unit that process instructions."
+              },
+              {
+                "term": "Primary memory",
+                "meaning": "Main memory (RAM and ROM) directly used by the CPU."
+              },
+              {
+                "term": "Operating system",
+                "meaning": "System software that manages hardware and provides an interface to users."
+              },
+              {
+                "term": "Bus",
+                "meaning": "A set of wires that carries data, addresses and control signals."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Inside the box",
+                "steps": ["An opened computer: motherboard, RAM sticks, hard disk, fan."],
+                "ask": ["Which part does the thinking? Which part remembers?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Build a computer map",
+                "steps": [
+                  "Groups label a block diagram: input, CPU (ALU, CU, registers), memory, output, storage, buses.",
+                  "They trace what happens when a key is pressed."
+                ],
+                "ask": ["Why is cache memory faster than RAM?"],
+                "materials": ["Block diagram cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A computer takes input, processes it, stores it and gives output. Components: input devices (keyboard, mouse, scanner, microphone), CPU (ALU for arithmetic and logic, control unit, registers), memory, output devices (monitor, printer, speakers). Computers evolved from the abacus and Pascaline to Babbage's Analytical Engine, ENIAC, transistors, ICs and microprocessors.",
+                  "Memory units: bit, nibble (4 bits), byte (8 bits), KB (1024 bytes), MB, GB, TB, PB. Primary memory: RAM (volatile) and ROM (non-volatile). Cache memory is a small fast memory between CPU and RAM. Secondary memory: HDD, SSD, pen drive, CD/DVD.",
+                  "Data moves between CPU and memory through the system bus: data bus, address bus and control bus.",
+                  "Microprocessors have evolved in word size and speed; microcontrollers are used in embedded systems like washing machines.",
+                  "Software: system software (OS, device drivers, utilities, language translators: assembler, compiler, interpreter), programming tools and application software (general purpose like word processors; customised like a school fees app). Free and open source software (Linux, LibreOffice) and proprietary software. The OS manages processes, memory, files and devices and gives a user interface (CLI, GUI, touch, voice)."
+                ],
+                "ask": ["Why is RAM called volatile memory?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Software sort",
+                "steps": ["Pairs sort 12 programs as system, application or utility software."],
+                "ask": ["Where does a compiler fit?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the three parts of the CPU."
+                ]
+              }
+            ],
+            "recap": "A computer has input, CPU, memory and output units connected by buses. Memory ranges from fast cache and RAM to large secondary storage, and software runs on top under the operating system's control.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The part of the CPU that does calculations is the",
+                  "options": ["ALU", "control unit", "RAM", "bus"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "1 byte equals",
+                  "options": ["8 bits", "4 bits", "16 bits", "1024 bits"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Which memory loses data when power is off?",
+                  "options": ["RAM", "ROM", "hard disk", "SSD"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "A program that translates a whole program at once is a",
+                  "options": ["compiler", "interpreter", "assembler", "driver"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "The bus that carries the location of data is the",
+                  "options": ["address bus", "data bus", "control bus", "USB"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is cache memory?",
+                  "answer": "A small, very fast memory between the CPU and RAM."
+                },
+                {
+                  "q": "Give two examples of system software.",
+                  "answer": "Operating system, device driver, compiler or utility."
+                },
+                {
+                  "q": "What is open source software?",
+                  "answer": "Software whose source code is freely available to use and change."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "encoding-schemes-and-number-system",
+      "title": "Encoding Schemes and Number System",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Encoding schemes and number system",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain why encoding is needed and describe ASCII, ISCII and Unicode.",
+              "Describe binary, octal, decimal and hexadecimal systems.",
+              "Convert numbers between systems.",
+              "Convert fractional numbers."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Encoding",
+                "meaning": "Representing characters as numbers so computers can store them."
+              },
+              {
+                "term": "Unicode",
+                "meaning": "A universal encoding standard covering scripts of all languages."
+              },
+              {
+                "term": "Base",
+                "meaning": "The number of digits used in a number system."
+              },
+              {
+                "term": "Binary",
+                "meaning": "Base-2 number system using digits 0 and 1."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Hello in binary",
+                "steps": ["A screen shows 01001000 01101001."],
+                "ask": ["What could these 0s and 1s mean?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Conversion relay",
+                "steps": [
+                  "Teams convert a decimal number to binary, then to octal and hexadecimal, passing it along.",
+                  "The last member converts back to decimal to check."
+                ],
+                "ask": ["Why is grouping 3 or 4 bits useful?"],
+                "materials": ["Conversion cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Computers store everything as binary. Encoding maps characters to codes: ASCII (7 bits, 128 characters, 'A' = 65), ISCII (8 bits for Indian scripts), Unicode (UTF-8, UTF-16, UTF-32; covers all scripts including Devanagari and Telugu).",
+                  "Number systems: decimal (base 10), binary (base 2), octal (base 8, digits 0 to 7), hexadecimal (base 16, digits 0 to 9 and A to F). Each digit has a positional value as a power of the base.",
+                  "Decimal to another base: divide repeatedly by the base and read remainders from bottom up. Another base to decimal: multiply each digit by its positional value and add.",
+                  "Binary to octal: group 3 bits from the right; binary to hexadecimal: group 4 bits. Reverse by expanding each digit.",
+                  "Fractions: decimal fraction to binary by repeated multiplication by 2 taking the integer parts; binary fraction to decimal using negative powers of 2. Example: 10.25 = 1010.01 in binary."
+                ],
+                "ask": ["Why do programmers prefer hexadecimal to long binary numbers?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Secret message",
+                "steps": ["Pairs encode their names in ASCII decimal and binary and swap to decode."],
+                "ask": ["What code is 'a'?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: Convert 13 to binary."]
+              }
+            ],
+            "recap": "Encoding schemes such as ASCII, ISCII and Unicode turn characters into numbers. Numbers can be written in binary, octal, decimal or hexadecimal, and converted by division, expansion or grouping bits.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Binary uses the digits",
+                  "options": ["0 and 1", "0 to 7", "0 to 9", "0 to F"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The ASCII code of 'A' is",
+                  "options": ["65", "97", "48", "1"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Decimal 13 in binary is",
+                  "options": ["1101", "1011", "1110", "1001"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Hexadecimal digit F stands for",
+                  "options": ["15", "16", "14", "10"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Binary 101101 in octal is",
+                  "options": ["55", "45", "53", "65"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is Unicode?",
+                  "answer": "A universal encoding standard for characters of all languages."
+                },
+                {
+                  "q": "Convert binary 1010 to decimal.",
+                  "answer": "10."
+                },
+                {
+                  "q": "Why is encoding needed?",
+                  "answer": "Computers store only numbers, so characters must be given numeric codes."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "emerging-trends",
+      "title": "Emerging Trends",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Emerging trends",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain artificial intelligence, machine learning and NLP.",
+              "Describe immersive experiences, robotics and big data.",
+              "Explain IoT, sensors and smart cities.",
+              "Describe cloud computing, grid computing and blockchain."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Artificial intelligence",
+                "meaning": "Machines performing tasks that need human-like intelligence."
+              },
+              {
+                "term": "Big data",
+                "meaning": "Very large, fast and varied data sets that need special tools."
+              },
+              {
+                "term": "Internet of Things",
+                "meaning": "Everyday devices connected to the internet and to each other."
+              },
+              {
+                "term": "Blockchain",
+                "meaning": "A shared, tamper-resistant digital ledger of records."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Talking to machines",
+                "steps": ["A voice assistant answers a question, a car parks itself, a watch counts steps."],
+                "ask": ["What technologies make these possible?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Trend expo",
+                "steps": [
+                  "Groups take one trend: AI and ML, NLP, AR and VR, robotics, big data, IoT and smart cities, cloud, blockchain.",
+                  "They make a poster with meaning, one use in India and one risk."
+                ],
+                "ask": ["Which trend affects students most?"],
+                "materials": ["Chart paper"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "AI lets machines learn, reason and act. Machine learning learns patterns from data. Natural language processing lets computers understand human language (chatbots, translation).",
+                  "Immersive experiences: virtual reality (fully computer-made world) and augmented reality (digital layers on the real world). Robotics: machines that sense and act (drones, surgical robots, Mars rovers).",
+                  "Big data has five Vs: volume, velocity, variety, veracity and value; data analytics finds patterns.",
+                  "IoT connects devices with sensors (smart homes, wearables); web of things; smart cities use sensors for traffic, water, power and waste.",
+                  "Cloud computing gives computing services over the internet: SaaS (email), PaaS (platforms for developers), IaaS (virtual servers); public and private clouds. Grid computing joins many computers for one big task. Blockchain keeps a decentralised ledger used in digital currency, land records and supply chains."
+                ],
+                "ask": ["What are the risks of AI for jobs and privacy?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Smart school",
+                "steps": ["Pairs design one IoT idea to make the school smarter."],
+                "ask": ["What data would it collect, and who should see it?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name three emerging technologies."
+                ]
+              }
+            ],
+            "recap": "AI, NLP, AR and VR, robotics, big data, IoT, cloud computing and blockchain are changing how we live and work, bringing benefits and new risks.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Chatbots mainly use",
+                  "options": ["natural language processing", "grid computing", "blockchain", "ROM"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A smart watch counting steps uses",
+                  "options": ["sensors", "punch cards", "only ROM", "printers"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Gmail is an example of",
+                  "options": ["SaaS", "IaaS", "PaaS", "grid computing"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Adding digital objects to a live camera view is",
+                  "options": ["augmented reality", "virtual reality", "big data", "blockchain"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Veracity in big data refers to",
+                  "options": ["trustworthiness of data", "speed", "size", "price"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is machine learning?",
+                  "answer": "Computers learning patterns from data without explicit rules."
+                },
+                {
+                  "q": "Name the three cloud service models.",
+                  "answer": "SaaS, PaaS, IaaS."
+                },
+                {
+                  "q": "Give one use of blockchain.",
+                  "answer": "Digital currency, land records or supply chains."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "introduction-to-problem-solving",
+      "title": "Introduction to Problem Solving",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Introduction to problem solving",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Describe the steps of problem solving.",
+              "Write algorithms for simple problems.",
+              "Represent algorithms using flowcharts and pseudocode.",
+              "Explain flow of control, verification and decomposition."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Algorithm",
+                "meaning": "A finite set of clear steps to solve a problem."
+              },
+              {
+                "term": "Flowchart",
+                "meaning": "A diagram of an algorithm using standard symbols."
+              },
+              {
+                "term": "Pseudocode",
+                "meaning": "An algorithm written in plain language close to code."
+              },
+              {
+                "term": "Decomposition",
+                "meaning": "Breaking a complex problem into smaller parts."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Make tea",
+                "steps": ["Write the steps to make a cup of tea."],
+                "ask": ["Did everyone write the same steps? What happens if a step is missing?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Flowchart lab",
+                "steps": [
+                  "Groups draw a flowchart to find the larger of two numbers and one to check if a number is even.",
+                  "They test it with sample values."
+                ],
+                "ask": ["Which symbol shows a decision?"],
+                "materials": ["Flowchart symbol cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Steps of problem solving: analyse the problem, develop an algorithm, code it, test and debug.",
+                  "A good algorithm has precise steps, defined input and output, finiteness and correctness. Example: find the sum of two numbers: input a and b, compute s = a + b, output s.",
+                  "Flowchart symbols: oval (start or end), parallelogram (input or output), rectangle (process), diamond (decision), arrows (flow). Pseudocode uses words like INPUT, COMPUTE, PRINT, IF, ELSE, WHILE.",
+                  "Flow of control: sequence, selection (if-else) and repetition (loops). Verification: dry run with test values to check correctness. Comparing algorithms by time and space.",
+                  "Decomposition: break large problems (like a railway reservation system) into modules that can be solved separately."
+                ],
+                "ask": ["Why test an algorithm with several different inputs?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Algorithm swap",
+                "steps": [
+                  "Pairs write an algorithm to find the largest of three numbers and dry run a partner's version."
+                ],
+                "ask": ["Did it work for equal numbers?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name the four main flowchart symbols."
+                ]
+              }
+            ],
+            "recap": "Problem solving means analysing, designing an algorithm, coding and testing. Algorithms are shown as flowcharts or pseudocode using sequence, selection and repetition, and big problems are decomposed.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A diamond in a flowchart shows",
+                  "options": ["a decision", "input", "start", "a process"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "An algorithm must be",
+                  "options": ["finite", "infinite", "random", "unclear"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Repeating steps is called",
+                  "options": ["repetition", "selection", "sequence", "decomposition"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Checking an algorithm by hand with sample values is a",
+                  "options": ["dry run", "compile", "crash", "loop"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Breaking a big problem into modules is",
+                  "options": ["decomposition", "encoding", "compilation", "abstraction only"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is pseudocode?",
+                  "answer": "An algorithm written in plain language close to code."
+                },
+                {
+                  "q": "List the steps of problem solving.",
+                  "answer": "Analyse, design algorithm, code, test and debug."
+                },
+                {
+                  "q": "What does a parallelogram show in a flowchart?",
+                  "answer": "Input or output."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "getting-started-with-python",
+      "title": "Getting Started with Python",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Getting started with Python",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Run Python in interactive and script modes.",
+              "Use keywords, identifiers, variables and comments.",
+              "Use data types, operators and expressions with precedence.",
+              "Use input, output, type conversion and debug errors."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Identifier",
+                "meaning": "A name given to a variable, function or other object."
+              },
+              {
+                "term": "Data type",
+                "meaning": "The kind of value: int, float, complex, bool, str, list, tuple, dict and others."
+              },
+              {
+                "term": "Mutable",
+                "meaning": "A value that can be changed in place, like a list."
+              },
+              {
+                "term": "Type conversion",
+                "meaning": "Changing a value from one type to another, explicitly or implicitly."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Hello, Python",
+                "steps": ["Type print('Namaste') in the Python shell."],
+                "ask": ["What happened? How is this different from a calculator?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Shell experiments",
+                "steps": [
+                  "Pairs try expressions in the shell: 7 / 2, 7 // 2, 7 % 2, 2 ** 3, 'Hi' * 3, type(3.0).",
+                  "They record outputs and explain each."
+                ],
+                "ask": ["Why is 7 / 2 not 3?"],
+                "materials": ["Computers with Python (IDLE)"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Python is a free, high-level, interpreted, case-sensitive language. Modes: interactive (shell, >>> prompt) and script (.py files).",
+                  "Keywords (if, for, while, True, None, def) cannot be used as names. Identifiers start with a letter or underscore, have no spaces or special symbols. Variables refer to objects; comments start with #.",
+                  "Data types: numbers (int, float, complex), bool, sequences (str, list, tuple), None, mappings (dict). Mutable: list, dict; immutable: int, float, str, tuple.",
+                  "Operators: arithmetic (+ - * / // % **), relational (== != < > <= >=), assignment (= += -=), logical (and, or, not), identity (is, is not), membership (in, not in). Precedence: ** highest, then unary minus, then * / // %, then + -, then relational, then not, and, or. Example: 2 + 3 * 4 = 14.",
+                  "input() returns a string; int() and float() convert it. print() with sep and end. Errors: syntax errors, logical errors and runtime errors (like division by zero)."
+                ],
+                "ask": ["Why does input() need int() when reading numbers?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Mini program",
+                "steps": ["Pairs write a program that reads the radius and prints the area of a circle."],
+                "ask": ["What type does input return?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Name four Python data types."
+                ]
+              }
+            ],
+            "recap": "Python runs in interactive or script mode. Programs use identifiers, variables, data types and operators following precedence, read input as strings and must be debugged for syntax, logical and runtime errors.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "The output of 7 // 2 is",
+                  "options": ["3", "3.5", "1", "4"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Comments in Python start with",
+                  "options": ["#", "//", "/*", "--"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Which is mutable?",
+                  "options": ["list", "tuple", "str", "int"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "2 + 3 * 4 evaluates to",
+                  "options": ["14", "20", "24", "9"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Dividing by zero causes a",
+                  "options": ["runtime error", "syntax error", "logical error only", "no error"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a keyword?",
+                  "answer": "A reserved word with special meaning, like if or while."
+                },
+                {
+                  "q": "What does input() return?",
+                  "answer": "A string."
+                },
+                {
+                  "q": "What is a logical error?",
+                  "answer": "An error that gives wrong output without crashing."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flow-of-control",
+      "title": "Flow of Control",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Flow of control",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain sequence, selection and repetition.",
+              "Use if, if-else and if-elif-else statements.",
+              "Use for and while loops with range().",
+              "Use break, continue and nested loops."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Indentation",
+                "meaning": "Spaces that mark blocks of code in Python."
+              },
+              {
+                "term": "Loop",
+                "meaning": "A statement that repeats a block of code."
+              },
+              {
+                "term": "range()",
+                "meaning": "A function that generates a sequence of integers."
+              },
+              {
+                "term": "break",
+                "meaning": "A statement that exits a loop immediately."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Traffic light",
+                "steps": ["If red stop, if yellow slow, if green go."],
+                "ask": ["How would a computer decide what to do?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Loop tracing",
+                "steps": [
+                  "Pairs trace for i in range(1, 6, 2): print(i) and a while loop counting down from 5.",
+                  "They predict output before running."
+                ],
+                "ask": ["What does the third argument of range do?"],
+                "materials": ["Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Programs run in sequence unless control statements change the order. Python uses indentation (usually 4 spaces) to mark blocks.",
+                  "Selection: if, if-else, if-elif-else. Example: grading marks into A, B, C using elif.",
+                  "Repetition: for loop over a sequence or range(start, stop, step), where stop is excluded; while loop repeats as long as a condition is true (beware of infinite loops).",
+                  "break exits the loop; continue skips to the next iteration; pass does nothing. Loops may have an else part that runs if no break occurred.",
+                  "Nested loops: a loop inside another, used for patterns and tables. Programs: sum of digits, factorial, prime check, Fibonacci, multiplication table, patterns."
+                ],
+                "ask": ["When is a while loop better than a for loop?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Pattern program",
+                "steps": ["Pairs write a nested loop to print a right triangle of stars of 5 rows."],
+                "ask": ["How many times does the inner loop run in total?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What does range(2, 10, 3) give?"
+                ]
+              }
+            ],
+            "recap": "Flow of control uses sequence, selection with if-elif-else and repetition with for and while loops; break and continue change loop flow, and nested loops make patterns and tables.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "range(5) gives",
+                  "options": ["0 to 4", "1 to 5", "0 to 5", "1 to 4"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "Python marks blocks using",
+                  "options": ["indentation", "curly braces", "semicolons", "brackets"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "continue in a loop",
+                  "options": ["skips to the next iteration", "ends the loop", "ends the program", "does nothing"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "list(range(2, 10, 3)) is",
+                  "options": ["[2, 5, 8]", "[2, 4, 6, 8]", "[3, 6, 9]", "[2, 5, 8, 11]"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "A loop's else block runs when",
+                  "options": ["the loop ends without break", "break happens", "an error occurs", "never"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is an infinite loop?",
+                  "answer": "A loop whose condition never becomes false."
+                },
+                {
+                  "q": "What does pass do?",
+                  "answer": "Nothing; it is a placeholder."
+                },
+                {
+                  "q": "Write a for loop to print 1 to 10.",
+                  "answer": "for i in range(1, 11): print(i)"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Functions",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain the need for functions.",
+              "Define user-defined functions with parameters and return values.",
+              "Explain scope of variables.",
+              "Use built-in functions and modules such as math, random and statistics."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Function",
+                "meaning": "A named block of code that does a specific task."
+              },
+              {
+                "term": "Parameter",
+                "meaning": "A variable in a function definition that receives a value."
+              },
+              {
+                "term": "Argument",
+                "meaning": "The value passed to a function when it is called."
+              },
+              {
+                "term": "Scope",
+                "meaning": "The part of a program where a variable can be used."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Repeat yourself?",
+                "steps": ["A program computes the area of a rectangle in five different places with the same code."],
+                "ask": ["How could we write it once and reuse it?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Function factory",
+                "steps": [
+                  "Pairs write def area(l, b): return l * b and call it with three pairs of values.",
+                  "They add a default parameter b = 1 and test it."
+                ],
+                "ask": ["What does return do that print does not?"],
+                "materials": ["Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Functions make programs modular, reusable, shorter and easier to debug.",
+                  "Defining: def name(parameters): followed by an indented body; calling: name(arguments). Arguments may be positional or keyword; parameters may have default values. A function may return a value with return; without return it returns None. A function can return many values as a tuple.",
+                  "Flow of execution: the program jumps to the function on a call and returns after it ends.",
+                  "Scope: local variables exist inside a function; global variables outside; the global keyword lets a function change a global variable.",
+                  "Built-in functions (len, max, min, abs, type, int, input, print, round). Modules: import math (sqrt, ceil, floor, pi, pow), random (random, randint, randrange), statistics (mean, median, mode). from module import name. Programmers can create their own modules."
+                ],
+                "ask": ["Why is it better to return a value than to print it inside a function?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Dice game",
+                "steps": ["Pairs use random.randint(1, 6) to simulate rolling two dice ten times."],
+                "ask": ["Is every result equally likely?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What is the difference between a parameter and an argument?"
+                ]
+              }
+            ],
+            "recap": "Functions divide programs into reusable blocks with parameters and return values. Variables have local or global scope, and Python offers built-in functions and modules like math, random and statistics.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A function is defined with the keyword",
+                  "options": ["def", "func", "function", "define"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "math.sqrt(16) returns",
+                  "options": ["4.0", "16", "8", "2"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "A function without return returns",
+                  "options": ["None", "0", "False", "an error"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "random.randint(1, 6) can return",
+                  "options": ["any integer from 1 to 6", "only 1 or 6", "a float", "0"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "To change a global variable inside a function use",
+                  "options": ["global", "local", "static", "return"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is a default parameter?",
+                  "answer": "A parameter with a value used when no argument is given."
+                },
+                {
+                  "q": "Name two functions of the statistics module.",
+                  "answer": "mean, median or mode."
+                },
+                {
+                  "q": "What is local scope?",
+                  "answer": "A variable defined inside a function can be used only there."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "Strings",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Strings",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Create strings and access characters by index.",
+              "Use string operations: concatenation, repetition, membership, slicing.",
+              "Traverse strings using loops.",
+              "Use string methods and built-in functions."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "String",
+                "meaning": "An immutable sequence of characters."
+              },
+              {
+                "term": "Index",
+                "meaning": "The position of a character, starting at 0 (negative from the end)."
+              },
+              {
+                "term": "Slicing",
+                "meaning": "Taking a part of a string with [start:end:step]."
+              },
+              {
+                "term": "Immutable",
+                "meaning": "Cannot be changed after creation."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Name game",
+                "steps": ["Write your name and number each letter from 0."],
+                "ask": ["Which number is your first letter? Your last?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Slice it",
+                "steps": [
+                  "Pairs try s = 'MAGICTOUCH' and print s[0], s[-1], s[2:5], s[::-1], s.lower(), s.count('C').",
+                  "They predict first, then check."
+                ],
+                "ask": ["What does s[::-1] do?"],
+                "materials": ["Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A string is a sequence of characters in single, double or triple quotes. Indexing from 0 (forward) and -1 (backward). Strings are immutable: s[0] = 'x' gives an error.",
+                  "Operations: + (concatenation), * (repetition), in and not in (membership), slicing s[start:end:step] where end is excluded.",
+                  "Traversal: for ch in s: or for i in range(len(s)):",
+                  "Methods: len(), title(), lower(), upper(), count(), find(), index(), endswith(), startswith(), isalnum(), isalpha(), isdigit(), islower(), isupper(), isspace(), lstrip(), rstrip(), strip(), replace(), join(), partition(), split().",
+                  "Programs: count vowels, check palindrome, reverse a string, count words."
+                ],
+                "ask": ["Why does s[0] = 'x' give an error?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Palindrome check",
+                "steps": ["Pairs write a program that checks if a word is a palindrome."],
+                "ask": ["Does it work for 'Madam'?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What is the output of 'Hello'[1:4]?"
+                ]
+              }
+            ],
+            "recap": "Strings are immutable sequences accessed by index and slices. Python offers operators, traversal and many methods for working with text.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "'Hi' * 3 gives",
+                  "options": ["'HiHiHi'", "'Hi3'", "error", "'3Hi'"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "The index of the first character is",
+                  "options": ["0", "1", "-1", "len"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "'Hello'[1:4] is",
+                  "options": ["'ell'", "'Hel'", "'ello'", "'llo'"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "'python'.upper() gives",
+                  "options": ["'PYTHON'", "'Python'", "'python'", "error"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "'a,b,c'.split(',') gives",
+                  "options": ["['a', 'b', 'c']", "'abc'", "('a', 'b', 'c')", "['a,b,c']"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is string slicing?",
+                  "answer": "Taking part of a string using [start:end:step]."
+                },
+                {
+                  "q": "What does strip() do?",
+                  "answer": "Removes spaces from both ends."
+                },
+                {
+                  "q": "How do you reverse a string?",
+                  "answer": "Use s[::-1]."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lists",
+      "title": "Lists",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Lists",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Create lists and access elements.",
+              "Use list operations: concatenation, repetition, membership, slicing.",
+              "Use list methods and built-in functions.",
+              "Write programs to manipulate lists, including nested lists and copying."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "List",
+                "meaning": "An ordered, mutable sequence of items in square brackets."
+              },
+              {
+                "term": "Nested list",
+                "meaning": "A list that contains other lists."
+              },
+              {
+                "term": "append()",
+                "meaning": "A method that adds one item at the end of a list."
+              },
+              {
+                "term": "Aliasing",
+                "meaning": "Two names referring to the same list object."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Shopping list",
+                "steps": ["A list: rice, dal, milk, eggs. Then add bread, remove eggs."],
+                "ask": ["How would Python store and change it?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "List lab",
+                "steps": [
+                  "Pairs try L = [3, 8, 1, 6]; L.append(5); L.sort(); L.pop(); L.insert(0, 9); print(L).",
+                  "They predict each step."
+                ],
+                "ask": ["Which methods change the list itself?"],
+                "materials": ["Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "A list holds items of any types in order: L = [10, 'a', 3.5]. Lists are mutable: L[0] = 20 works.",
+                  "Operations: + (join), * (repeat), in (membership), slicing L[1:3], traversal with for loops.",
+                  "Methods and functions: len, list(), append, extend, insert, count, index, remove, pop, reverse, sort, sorted, min, max, sum.",
+                  "Nested lists: M = [[1, 2], [3, 4]]; M[1][0] is 3.",
+                  "Copying: B = A makes an alias (both change together); B = A[:] or list(A) or A.copy() makes a new list. Lists passed to functions can be changed inside them.",
+                  "Programs: find max and min, mean of numbers, linear search, count frequency of elements."
+                ],
+                "ask": ["Why does changing B also change A after B = A?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Marks analyser",
+                "steps": ["Pairs store five marks in a list and print the highest, lowest and average."],
+                "ask": ["Which built-in functions help?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: Name four list methods."]
+              }
+            ],
+            "recap": "Lists are ordered, mutable sequences supporting indexing, slicing and many methods. Nested lists store tables, and copying needs care to avoid aliasing.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Lists are written in",
+                  "options": ["square brackets", "round brackets", "curly braces", "quotes"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "L.append(5) adds 5",
+                  "options": ["at the end", "at the start", "in the middle", "nowhere"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "For L = [4, 2, 9], max(L) is",
+                  "options": ["9", "4", "2", "15"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "L.pop() removes",
+                  "options": ["the last item", "the first item", "all items", "the largest item"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "After A = [1, 2]; B = A; B.append(3), A is",
+                  "options": ["[1, 2, 3]", "[1, 2]", "[3]", "error"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "How do you make a true copy of a list?",
+                  "answer": "Use A[:], list(A) or A.copy()."
+                },
+                {
+                  "q": "What is the difference between append and extend?",
+                  "answer": "append adds one item; extend adds each item of another sequence."
+                },
+                {
+                  "q": "What is a nested list?",
+                  "answer": "A list containing other lists."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuples-and-dictionaries",
+      "title": "Tuples and Dictionaries",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Tuples and dictionaries",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Create and use tuples, their operations and functions.",
+              "Explain tuple assignment and nested tuples.",
+              "Create dictionaries and access, add and modify items.",
+              "Use dictionary methods and write programs with dictionaries."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Tuple",
+                "meaning": "An ordered, immutable sequence of items in round brackets."
+              },
+              {
+                "term": "Dictionary",
+                "meaning": "A mutable mapping of unique keys to values in curly braces."
+              },
+              {
+                "term": "Key",
+                "meaning": "The unique, immutable identifier used to look up a value."
+              },
+              {
+                "term": "Tuple assignment",
+                "meaning": "Assigning several variables at once from a tuple."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Phone book",
+                "steps": ["Finding a friend's number by name rather than by position."],
+                "ask": ["Which Python structure works like a phone book?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Dictionary lab",
+                "steps": [
+                  "Pairs build d = {'Asha': 85, 'Ravi': 72}, add a student, update a mark, delete one, and print keys, values and items.",
+                  "They loop through items to print a report."
+                ],
+                "ask": ["Can two students have the same key?"],
+                "materials": ["Computers with Python"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Tuples: T = (1, 2, 3); a single-item tuple needs a comma (5,). Immutable: elements cannot be changed. Operations: +, *, in, slicing. Functions and methods: len, tuple(), count, index, sorted, min, max, sum.",
+                  "Tuple assignment: (a, b) = (10, 20); swap with a, b = b, a. Nested tuples. Tuples are faster and safer for fixed data.",
+                  "Dictionaries: d = {key: value}; keys are unique and immutable (str, number, tuple); values may be anything. Access d[key]; add or change with d[key] = value; delete with del d[key]; in checks keys.",
+                  "Methods: len, dict(), keys(), values(), items(), get(), update(), del, clear(), fromkeys(), copy(), pop(), popitem(), setdefault(), max, min, sorted.",
+                  "Programs: count frequency of characters in a string, store employee names and salaries, find highest scorer."
+                ],
+                "ask": ["Why must dictionary keys be immutable?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Character counter",
+                "steps": [
+                  "Pairs write a program that counts how often each letter appears in a word using a dictionary."
+                ],
+                "ask": ["Which method avoids errors for missing keys?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: Give one difference between a list and a tuple."
+                ]
+              }
+            ],
+            "recap": "Tuples are ordered and immutable, useful for fixed data and multiple assignment. Dictionaries map unique keys to values and support fast lookup with many methods.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "A tuple is written in",
+                  "options": ["round brackets", "square brackets", "curly braces", "quotes"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "A dictionary stores",
+                  "options": ["key-value pairs", "only numbers", "only strings", "nothing"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "d.get('x', 0) returns 0 when",
+                  "options": ["'x' is not a key", "'x' is a key", "always", "never"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "A tuple with one item is written as",
+                  "options": ["(5,)", "(5)", "[5]", "{5}"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Which can be a dictionary key?",
+                  "options": ["a tuple", "a list", "a dictionary", "a set of lists"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "How do you swap a and b in Python?",
+                  "answer": "a, b = b, a"
+                },
+                {
+                  "q": "What does items() return?",
+                  "answer": "Key-value pairs of a dictionary."
+                },
+                {
+                  "q": "How do you delete a key?",
+                  "answer": "del d[key] or d.pop(key)."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "societal-impact",
+      "title": "Societal Impact",
+      "book": "Computer Science",
+      "topics": [
+        {
+          "id": "main-ideas",
+          "title": "Societal impact",
+          "plan": {
+            "minutes": 40,
+            "outcomes": [
+              "Explain digital footprints and net etiquettes.",
+              "Explain data protection and intellectual property rights.",
+              "Describe cyber crimes and cyber safety.",
+              "Explain the IT Act, e-waste and health concerns of technology."
+            ],
+            "prerequisites": ["Class 10 Mathematics and basic computer use."],
+            "keywords": [
+              {
+                "term": "Digital footprint",
+                "meaning": "The trail of data a person leaves online."
+              },
+              {
+                "term": "Intellectual property",
+                "meaning": "Creations of the mind protected by law, like software and songs."
+              },
+              {
+                "term": "Phishing",
+                "meaning": "Tricking people into giving passwords or bank details through fake messages."
+              },
+              {
+                "term": "E-waste",
+                "meaning": "Discarded electronic devices."
+              }
+            ],
+            "phases": [
+              {
+                "phase": "engage",
+                "minutes": 5,
+                "title": "Can it be deleted?",
+                "steps": ["A photo posted at 14 resurfaces when a student applies for a job at 22."],
+                "ask": ["Is anything ever truly deleted online?"]
+              },
+              {
+                "phase": "explore",
+                "minutes": 10,
+                "title": "Cyber safety drill",
+                "steps": [
+                  "Groups examine 6 sample messages and mark which are phishing, cyber bullying or safe.",
+                  "They write one rule for each."
+                ],
+                "ask": ["What signs show a message is fake?"],
+                "materials": ["Message cards"]
+              },
+              {
+                "phase": "explain",
+                "minutes": 12,
+                "title": "Key ideas",
+                "steps": [
+                  "Digital footprints: active (posts, comments) and passive (cookies, location data). Net etiquette: be ethical, respectful and responsible; communication etiquette for email and social media.",
+                  "Data protection: personal data must be kept safe (India's Digital Personal Data Protection Act 2023). Intellectual property rights: copyright, patent, trademark. Violations: plagiarism, copyright infringement, trademark infringement. Licences: public access and open source (GPL, Creative Commons).",
+                  "Cyber crime: hacking, phishing, identity theft, ransomware, cyber bullying, online fraud. Prevention: strong passwords, two-factor authentication, updates, antivirus, avoiding unknown links, reporting at cybercrime.gov.in or 1930.",
+                  "Indian Information Technology Act 2000 (amended 2008) covers e-commerce, digital signatures and cyber crimes.",
+                  "E-waste must be recycled responsibly; e-waste rules make producers responsible. Health: eye strain, posture problems, internet addiction; follow ergonomics and screen breaks."
+                ],
+                "ask": ["Should students share their location on social media?"]
+              },
+              {
+                "phase": "elaborate",
+                "minutes": 8,
+                "title": "Password strength",
+                "steps": [
+                  "Pairs design three strong passwords and explain why they are strong (without using real ones)."
+                ],
+                "ask": ["What makes a password weak?"]
+              },
+              {
+                "phase": "evaluate",
+                "minutes": 5,
+                "title": "Exit check",
+                "steps": [
+                  "Run the class quiz on the wall (Class mastery tab).",
+                  "Exit ticket: What is a digital footprint?"
+                ]
+              }
+            ],
+            "recap": "Our online actions leave footprints, so we must follow net etiquette, respect intellectual property and protect data. Cyber crimes are tackled by safe habits and the IT Act, and e-waste and health need care.",
+            "homework": {
+              "mcq": [
+                {
+                  "level": "easy",
+                  "q": "Fake emails asking for bank passwords are",
+                  "options": ["phishing", "plagiarism", "patents", "firewalls"],
+                  "answer": 0
+                },
+                {
+                  "level": "easy",
+                  "q": "India's IT Act was passed in",
+                  "options": ["2000", "1990", "2010", "2023"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "Copying someone's work as your own is",
+                  "options": ["plagiarism", "licensing", "encryption", "netiquette"],
+                  "answer": 0
+                },
+                {
+                  "level": "medium",
+                  "q": "GPL is a type of",
+                  "options": ["open source licence", "virus", "browser", "e-waste"],
+                  "answer": 0
+                },
+                {
+                  "level": "hard",
+                  "q": "Cookies storing browsing data are part of a",
+                  "options": ["passive digital footprint", "active digital footprint", "patent", "trademark"],
+                  "answer": 0
+                }
+              ],
+              "short": [
+                {
+                  "q": "What is cyber bullying?",
+                  "answer": "Harassing or threatening someone using digital technology."
+                },
+                {
+                  "q": "Name two ways to stay safe online.",
+                  "answer": "Strong passwords, two-factor authentication, avoiding unknown links."
+                },
+                {
+                  "q": "Why is e-waste harmful?",
+                  "answer": "It contains toxic metals that pollute soil and water."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

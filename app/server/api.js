@@ -10,7 +10,13 @@
 //            every wall, and managing the logins. It can also drive a wall itself.
 // Usage is counted per wall and per activity (how often, how long), never per child.
 import crypto from "node:crypto";
-import { parseLessonRef, quizProblems, masteryLevel, MASTERY_KEEP } from "../public/shared/curriculum-schema.js";
+import {
+  BOARDS,
+  parseLessonRef,
+  quizProblems,
+  masteryLevel,
+  MASTERY_KEEP,
+} from "../public/shared/curriculum-schema.js";
 import { paperProblems, PAPERS_KEEP } from "../public/shared/paper-maker.js";
 import { planEditProblems } from "../public/shared/plan-edit.js";
 import { ownQuestionProblems, cleanOwn, chapterIdOk, OWN_KEEP } from "../public/shared/own-questions.js";
@@ -395,6 +401,8 @@ export function createApi({
         demo: !!l.demo,
         validUntil: l.validUntil || null,
         language,
+        // the syllabus the wall's class pages show chapters from (licence "board", e.g. "cbse")
+        board: BOARDS[l.board] ? l.board : null,
       });
     },
 

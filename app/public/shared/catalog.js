@@ -15,6 +15,21 @@ const SUBJECTS = {
   science: ["Science", "atom"],
   social: ["Social", "globe"],
   evs: ["EVS", "leaf"],
+  // the board subjects of Classes 6 to 12 (their chapters show on the wall's class page)
+  physics: ["Physics", "atom"],
+  chemistry: ["Chemistry", "flask"],
+  biology: ["Biology", "leaf"],
+  economics: ["Economics", "grid"],
+  english: ["English", "abc"],
+  accountancy: ["Accountancy", "grid"],
+  "business-studies": ["Business Studies", "target"],
+  history: ["History", "globe"],
+  "political-science": ["Political Science", "home"],
+  geography: ["Geography", "globe"],
+  sociology: ["Sociology", "home"],
+  psychology: ["Psychology", "star"],
+  "computer-science": ["Computer Science", "grid"],
+  "informatics-practices": ["Informatics Practices", "grid"],
 };
 export const EARLY_SUBJECTS = ["letters", "numbers", "colours", "nature", "play", "world"];
 

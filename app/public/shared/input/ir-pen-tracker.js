@@ -117,6 +117,7 @@ export class IRPenTracker {
     this.camH = camH;
     this.maxPoints = Math.max(1, maxHands | 0);
     this.inputName = "pen"; // lets the UI say "IR pen" instead of "finger"
+    this.cameraKind = "IR camera";
 
     this.finger_x = -1;
     this.finger_y = -1;
@@ -181,7 +182,7 @@ export class IRPenTracker {
 
   async init(statusCb = () => {}) {
     try {
-      statusCb("Requesting IR webcam access…");
+      statusCb("Requesting " + this.cameraKind + " access…");
       this._stream = await this._openStream();
       this.cameraLabel = this._stream.getVideoTracks()[0].label || "camera";
 
@@ -196,6 +197,7 @@ export class IRPenTracker {
       this._canvas.height = this.camH;
       this._ctx = this._canvas.getContext("2d", { willReadFrequently: true });
 
+      await this._afterOpen();
       this._installKeys();
       if (this.settings.debug) this._showDebug(true);
 
@@ -203,10 +205,13 @@ export class IRPenTracker {
       statusCb("");
     } catch (err) {
       this.error = err;
-      statusCb("Could not start the IR camera: " + (err && err.message ? err.message : err));
+      statusCb("Could not start the " + this.cameraKind + ": " + (err && err.message ? err.message : err));
       throw err;
     }
   }
+
+  /** Hook for subclasses once the camera is running. */
+  async _afterOpen() {}
 
   /** Grabs the latest frame, finds the pen dot(s), updates finger_x/y/conf + fingers[]. */
   update() {
@@ -216,13 +221,7 @@ export class IRPenTracker {
 
     this._ctx.drawImage(this._video, 0, 0, this.camW, this.camH);
     const img = this._ctx.getImageData(0, 0, this.camW, this.camH);
-    const res = detectBlobs(
-      img.data,
-      this.camW,
-      this.camH,
-      { ...this.settings, maxBlobs: this.maxPoints + 2 },
-      this._scratch,
-    );
+    const res = this._detect(img.data);
     this._lastResult = res;
 
     const blobs = res.blobs.map((b) => ({ ...b, x: this.settings.mirror ? this.camW - b.x : b.x }));
@@ -268,6 +267,11 @@ export class IRPenTracker {
     }
 
     if (this._dbg) this._drawDebug();
+  }
+
+  /** Finds the pen dot(s) in one RGBA frame (the colour-tip tracker overrides this). */
+  _detect(data) {
+    return detectBlobs(data, this.camW, this.camH, { ...this.settings, maxBlobs: this.maxPoints + 2 }, this._scratch);
   }
 
   // Keep each pen in its own slot across frames; new blobs fill free slots.
