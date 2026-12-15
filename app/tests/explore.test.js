@@ -204,3 +204,26 @@ test("POST /api/ai/explore: logged-in wall, AI add-on, mind map with library pic
   assert.match(client.calls[0].messages[0].content, /"human eye"/);
   assert.equal((await call("/api/ai/explore", { q: "   " }, token)).status, 400);
 });
+
+test("a topic may carry a live 3D model, and an asked subject finds its kit", async () => {
+  const { normalizeTopic, kitFor } = await import("../public/shared/explore-schema.js");
+  const base = { title: "T", nodes: [{ label: "Aorta", fact: "x" }] };
+  assert.deepEqual(
+    normalizeTopic({ ...base, model3d: { kind: "heart", parts: { Coronary: "coronary-artery" } } }).model3d,
+    {
+      kind: "heart",
+      parts: { coronary: "coronary-artery" },
+    },
+  );
+  assert.equal(normalizeTopic({ ...base, model3d: { kind: "dragon" } }).model3d, null);
+  assert.equal(kitFor("Show me the lungs"), "lungs");
+  assert.equal(kitFor("the human eye"), "eye");
+  assert.equal(kitFor("kidney"), null);
+  const heart = JSON.parse(fs.readFileSync(new URL("../public/explore/topics/heart.json", import.meta.url)));
+  assert.equal(normalizeTopic(heart).model3d.kind, "heart");
+});
+
+test("the 3D stage offers focus, where and tappable part names", () => {
+  const src = fs.readFileSync(new URL("../public/shared/scene3d.js", import.meta.url), "utf8");
+  for (const k of ["focus(part)", "where(part)", "closer(k)", "opts.onPart"]) assert.ok(src.includes(k), k);
+});

@@ -12,6 +12,11 @@
 // one line are spoken, and the panel shows its facts. Zoom out returns with the zoom-out whoosh.
 // Mind map: the picture shrinks to the middle and branches grow to every part, each with its real
 // picture; tap a branch to zoom in and open its smaller parts.
+// 3D model (a topic with model3d): the live 3D kit (/shared/scene3d.js) fills the stage; drag turns
+// it all the way round (it never turns by itself); tap a part's name and the model turns that part
+// to the class as the camera moves in (zoom-in whoosh) and its real picture pops up. In the mind
+// map the live model is the middle: a branch tapped turns the model to its part and a glowing tie
+// runs from the branch to the very spot on the model.
 // Motion is transform and opacity only; prefers-reduced-motion cuts straight to each view; sounds
 // and voice go through MagicAudio (CLAUDE.md §8); IR-pen targets are 56 px or more.
 import { ME } from "/shared/motion-engine.js";
@@ -103,6 +108,7 @@ function mount(host, opts) {
     ui.panel,
     [
       { id: "picture", label: "Real picture" },
+      { id: "3d", label: "3D model" },
       { id: "map", label: "Mind map" },
     ],
     "picture",
@@ -129,6 +135,120 @@ function mount(host, opts) {
     cardName = card.querySelector(".xp-card-name"),
     cardFact = card.querySelector(".xp-card-fact"),
     cardFacts = card.querySelector(".xp-card-facts");
+
+  // ---------- the live 3D model: the 3D view, and the middle of the mind map ----------
+  let h3 = null,
+    s3d = null,
+    s3dKind = null,
+    mid3d = null, // the mind map's middle disc, where the model sits in map mode
+    stopTie = null;
+  const tieSvg = document.createElementNS(SVG, "svg");
+  tieSvg.setAttribute("class", "xp-ties");
+  const tiePath = document.createElementNS(SVG, "path");
+  tiePath.setAttribute("class", "xp-tie");
+  const tieDot = document.createElementNS(SVG, "circle");
+  tieDot.setAttribute("class", "xp-tie-dot");
+  tieDot.setAttribute("r", "9");
+  tieSvg.append(tiePath, tieDot);
+  const partOf = (node) => (node && topic && topic.model3d ? topic.model3d.parts[node.id] || node.id : null);
+  function ensure3d() {
+    const m = topic && topic.model3d;
+    if (!m) return Promise.resolve(null);
+    if (s3d && s3dKind === m.kind) return Promise.resolve(s3d);
+    drop3d();
+    s3dKind = m.kind;
+    const my = token;
+    return import("/shared/scene3d.js")
+      .then((mod) => {
+        if (my !== token || !topic.model3d || s3dKind !== topic.model3d.kind) return null;
+        h3 = el("div", "xp-3d");
+        stage.appendChild(h3);
+        s3d = mod.Scene3D.mount(
+          h3,
+          { kind: m.kind, ecg: false },
+          {
+            onPart: (part) => {
+              const f = flatNodes(topic).find((x) => partOf(x.node) === part);
+              if (f) focus3d(f.node, f.parent);
+            },
+          },
+        );
+        if (!s3d) {
+          h3.remove();
+          h3 = null;
+        } else s3d.show(false);
+        return s3d;
+      })
+      .catch(() => null);
+  }
+  function drop3d() {
+    untie();
+    if (s3d) s3d.stop();
+    if (h3) h3.remove();
+    s3d = h3 = s3dKind = null;
+  }
+  // where: "full" (the 3D view), "mid" (the middle of the mind map) or null (put away)
+  function place3d(where) {
+    if (!s3d) return;
+    untie();
+    s3d.focus(null);
+    s3d.show(false);
+    if (!where) return;
+    h3.classList.toggle("xp-3d-full", where === "full");
+    h3.classList.toggle("xp-3d-mid", where === "mid");
+    (where === "full" ? stage : mid3d).appendChild(h3);
+    s3d.closer(where === "mid" ? 0.74 : 1);
+    s3d.show(true);
+  }
+  function focus3d(node, parentId) {
+    const part = partOf(node);
+    if (s3d && part) s3d.focus(part);
+    MagicAudio.playSfx("zoom-in");
+    back.hidden = false;
+    stage.classList.add("xp-zoomed");
+    paint(insetPic, node.img, node.label);
+    insetName.textContent = node.label;
+    inset.classList.add("xp-inset-left");
+    inset.hidden = false;
+    inset.classList.remove("xp-pop");
+    void inset.offsetWidth;
+    inset.classList.add("xp-pop");
+    mark(node.id);
+    const parent = parentId && flatNodes(topic).find((f) => f.node.id === parentId);
+    tell(node, parent ? parent.node.label : topic.title);
+  }
+  // the tie: a glowing line from a branch to its part on the turning model, kept on the spot
+  function tie(id) {
+    untie();
+    tieSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    tieSvg.setAttribute("width", W);
+    tieSvg.setAttribute("height", H);
+    mind.appendChild(tieSvg);
+    tieSvg.classList.remove("xp-tie-on");
+    void tieSvg.offsetWidth;
+    tieSvg.classList.add("xp-tie-on");
+    const node = flatNodes(topic).find((f) => f.node.id === id).node;
+    stopTie = ME.loop(tieSvg, () => {
+      const w = s3d && h3 && h3.isConnected && s3d.where(partOf(node));
+      const p = layout && (layout.pos[id] || null);
+      if (!w || !p) return;
+      const wr = world.getBoundingClientRect(),
+        hr = h3.getBoundingClientRect(),
+        k = wr.width / W || 1;
+      const x = (hr.left - wr.left) / k + w.x,
+        y = (hr.top - wr.top) / k + w.y;
+      const at = open === id && p.open ? p.open : p;
+      tiePath.setAttribute("d", curve(at, { x, y }, 0.12));
+      tieDot.setAttribute("cx", x);
+      tieDot.setAttribute("cy", y);
+      tieSvg.style.opacity = w.facing > -0.25 ? 1 : 0.25;
+    });
+  }
+  function untie() {
+    if (stopTie) stopTie();
+    stopTie = null;
+    tieSvg.remove();
+  }
 
   let topic = null,
     mode = "picture",
@@ -168,6 +288,17 @@ function mount(host, opts) {
     stage.classList.add("xp-zoomed");
   }
   function zoomOut(all) {
+    if (mode === "3d") {
+      // the model's own camera moves back out; it stays turned as the teacher left it
+      if (back.hidden) return;
+      if (s3d) s3d.focus(null);
+      MagicAudio.playSfx("zoom-out");
+      back.hidden = true;
+      inset.hidden = true;
+      stage.classList.remove("xp-zoomed");
+      mark(null);
+      return;
+    }
     if (!stack.length) return;
     cam = all ? stack[0] : stack.pop();
     if (all) stack = [];
@@ -179,6 +310,8 @@ function mount(host, opts) {
       inset.hidden = true;
       mark(null);
       if (mode === "map") collapse();
+      if (s3d && mode === "map") s3d.focus(null);
+      untie();
     }
   }
   back.addEventListener("click", () => zoomOut(false));
@@ -311,6 +444,8 @@ function mount(host, opts) {
 
   // ---------- mind-map mode ----------
   function buildMind() {
+    if (s3d) s3d.show(false); // the model may sit in the old middle: stop it before it goes
+    untie();
     [...mind.querySelectorAll(".xp-node")].forEach((n) => n.remove());
     links.replaceChildren();
     nodeEls = {};
@@ -329,10 +464,23 @@ function mount(host, opts) {
     mid.appendChild(mp);
     mid.appendChild(el("div", "xp-name xp-name-mid", topic.title));
     mind.appendChild(mid);
-    mid.addEventListener("click", () => {
+    let down = null;
+    mid.addEventListener("pointerdown", (e) => (down = { x: e.clientX, y: e.clientY }), true);
+    mid.addEventListener("click", (e) => {
+      // a drag turned the model: not a tap
+      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) return;
       zoomOut(true);
       tell(null);
     });
+    mid3d = null;
+    if (topic.model3d) {
+      // the live model takes the middle (the picture stays under it until the model is ready)
+      mid.classList.add("xp-3dmid");
+      mid3d = mp;
+      ensure3d().then(() => {
+        if (mode === "map" && mid3d === mp) place3d("mid");
+      });
+    }
     flatNodes(topic).forEach(({ node, parent }, i) => {
       const p = layout.pos[node.id];
       const n = el("button", "xp-node" + (parent ? " xp-kid" : ""));
@@ -448,7 +596,20 @@ function mount(host, opts) {
         inset.classList.remove("xp-pop");
         void inset.offsetWidth;
         inset.classList.add("xp-pop");
+      } else if (s3d && mid3d && s3d.where(partOf(node))) {
+        // a part the model has: the camera takes in both the branch and the model's middle
+        zoomTo((p.x + layout.cx) / 2, (p.y + layout.cy) / 2, 1.3);
       } else zoomTo(p.x, p.y, 1.9);
+    }
+    if (s3d && mid3d) {
+      const part = partOf(node);
+      if (s3d.where(part)) {
+        s3d.focus(part);
+        tie(node.id);
+      } else if (!parentId) {
+        s3d.focus(null);
+        untie();
+      }
     }
     mark(node.id);
     const parent = parentId && flatNodes(topic).find((f) => f.node.id === parentId);
@@ -457,8 +618,16 @@ function mount(host, opts) {
 
   // ---------- modes and topics ----------
   function setMode(m) {
+    if (m === "3d" && !(topic && topic.model3d)) m = "picture";
+    const from = mode;
     mode = m;
     view.set(m);
+    untie();
+    stage.classList.toggle("xp-3dmode", m === "3d");
+    if (m === "3d") {
+      if (from === "picture") MagicAudio.playSfx("zoom-in"); // the picture flies into the model
+      ensure3d().then(() => mode === "3d" && place3d("full"));
+    } else if (m === "picture") place3d(null);
     stack = [];
     cam = { x: 0, y: 0, s: 1 };
     apply(true);
@@ -470,8 +639,12 @@ function mount(host, opts) {
     if (m === "map") buildMind();
     ui.goal.textContent =
       m === "map"
-        ? "Tap a branch to zoom in. A branch with + opens into smaller parts."
-        : topic.goal || "Tap a part to zoom in.";
+        ? topic.model3d
+          ? "Tap a branch: the model turns to that part. Drag the model to turn it all the way round."
+          : "Tap a branch to zoom in. A branch with + opens into smaller parts."
+        : m === "3d"
+          ? "Drag to turn it all the way round. Tap a name to zoom in on that part."
+          : topic.goal || "Tap a part to zoom in.";
   }
   function show(t) {
     topic = normalizeTopic(t);
@@ -484,7 +657,10 @@ function mount(host, opts) {
     size();
     buildPicture();
     const hasPicture = !!topic.hero && flatNodes(topic).some((f) => f.node.at);
-    view.el.style.display = hasPicture ? "" : "none";
+    if (!topic.model3d || (s3dKind && s3dKind !== topic.model3d.kind)) drop3d();
+    view.el.querySelector('[data-id="picture"]').hidden = !hasPicture;
+    view.el.querySelector('[data-id="3d"]').hidden = !topic.model3d;
+    view.el.style.display = hasPicture || topic.model3d ? "" : "none";
     setMode(hasPicture ? "picture" : "map");
     tell(null);
   }

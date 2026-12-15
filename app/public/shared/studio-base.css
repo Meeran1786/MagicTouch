@@ -2033,6 +2033,21 @@ html.st-low .jr-pick {
   margin-right: 7px;
   vertical-align: middle;
 }
+.s3d-tag.s3d-tap {
+  /* Explore: a label is a pen button (≥ 52 px tall) */
+  pointer-events: auto;
+  cursor: pointer;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 22px;
+  border: 2px solid rgba(99, 22, 84, 0.18);
+}
+.s3d-tag.s3d-tap.s3d-on {
+  background: var(--mt-plum, #631654);
+  color: #fff;
+}
 .s3d-pin {
   position: absolute;
   left: 0;

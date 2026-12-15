@@ -9,7 +9,10 @@
 //               img?: "/assets/explore/…webp" | { src, focus: [x%, y%], zoom, fit: "cover" | "contain" },
 //               at?: [x%, y%],                  where the part is on the hero picture (a hotspot)
 //               sfx?, children?: [ … ] }],      a node may open into smaller parts
+//     model3d?: { kind: "heart", parts?: { nodeId: kitPart } },   a live 3D model (/shared/scene3d.js kit)
 //     sources: [{ title, url }], credit }
+// With model3d the topic also has a 3D view, and the middle of its mind map is the live model: a
+// branch tapped turns the model to that part (a node's id is its kit part unless parts says else).
 // Pictures are our own (AI-made for MagicTouch, owned by Maqsusi EduTech) or CC0, logged in the
 // credits; every fact is checked and the topic is reviewed before it is approved for schools.
 
@@ -134,10 +137,30 @@ export function normalizeTopic(raw) {
         }
       : null,
     nodes,
+    model3d: cleanModel(raw.model3d),
     sources: (Array.isArray(raw.sources) ? raw.sources : []).slice(0, 8),
     credit: clip(raw.credit, 200),
     ai: !!raw.ai,
   };
+}
+
+// the 3D kits a topic may name (the code-built ones in /shared/scene3d.js that suit exploring)
+export const KITS3D = ["heart", "lungs", "eye", "cell", "atom", "molecule"];
+function cleanModel(m) {
+  if (!m || typeof m !== "object" || !KITS3D.includes(m.kind)) return null;
+  const parts = {};
+  if (m.parts && typeof m.parts === "object")
+    Object.entries(m.parts).forEach(([k, v]) => {
+      if (typeof v === "string" && slug(k)) parts[slug(k)] = slug(v);
+    });
+  return { kind: m.kind, parts };
+}
+/** The 3D kit for an asked subject ("show me the lungs" → lungs), or null. */
+export function kitFor(text) {
+  const w = slug(text).split("-");
+  const pick = { heart: "heart", lung: "lungs", lungs: "lungs", eye: "eye", eyes: "eye", cell: "cell", atom: "atom" };
+  for (const x of w) if (pick[x]) return pick[x];
+  return null;
 }
 
 /** Every node, depth first, with its parent's id. */
@@ -271,6 +294,7 @@ export function aiToTopic(parsed, subject, library = []) {
       img: pic(n.label),
       children: (n.children || []).map((c) => ({ label: c.label, fact: c.fact, img: pic(c.label) })),
     })),
+    model3d: kitFor(parsed.title) || kitFor(subject) ? { kind: kitFor(parsed.title) || kitFor(subject) } : null,
     ai: true,
     credit: "Mind map written by AI for this class. Check it before teaching from it.",
   });

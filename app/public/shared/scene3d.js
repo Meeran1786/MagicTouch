@@ -7,6 +7,10 @@
 //   s.update(values);   // slider values + formula outputs, every time they change
 //   s.show(true|false); // Real 3D ⇄ Diagram (the loop pauses while hidden)
 //   s.stop();           // on cleanup
+//   s.focus("aorta");   // turn that part to the class and move the camera in on it (null: back)
+//   s.closer(0.75);     // the camera this much nearer than the whole-object fit (1 = the fit)
+//   s.where("aorta");   // where that part is on screen now: { x, y, facing } in holder px
+// opts.onPart(part): the label pills become large IR-pen buttons that call it (Explore uses it).
 //
 // spec (activity JSON, decoupled from the renderer):
 //   { "kind": "heart",                         code-built kit (see KITS below)
@@ -2887,6 +2891,15 @@ function mount(holder, spec, opts) {
     el.appendChild(dot);
     el.appendChild(document.createTextNode(l.name || l.text));
     tags.appendChild(el);
+    if (opts.onPart) {
+      // a pen target of its own: a tap names the part, it does not start a drag
+      el.classList.add("s3d-tap");
+      el.addEventListener("pointerdown", (e) => e.stopPropagation());
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        opts.onPart(l.part);
+      });
+    }
     // the pill sits beside its part, away from the object's middle; a small pin marks the part
     const pin = document.createElement("b");
     pin.className = "s3d-pin";
@@ -2905,6 +2918,7 @@ function mount(holder, spec, opts) {
     pitch = 0,
     dragging = null;
   holder.addEventListener("pointerdown", (e) => {
+    aim = null; // the teacher's hand wins over a focus turn still on its way
     dragging = { x: e.clientX, y: e.clientY, yaw, pitch };
     holder.setPointerCapture(e.pointerId);
     hint.classList.add("s3d-gone");
@@ -2920,6 +2934,17 @@ function mount(holder, spec, opts) {
   holder.addEventListener("pointerup", up);
   holder.addEventListener("pointercancel", up);
 
+  // focus: a tapped part turns to the class and the camera moves in on it (only when asked:
+  // nothing turns by itself)
+  let aim = null, // { yaw, pitch } the turn is easing to
+    focusPart = null,
+    fz = 0, // 0 = the whole object, 1 = close on the part
+    zk = 1; // the host's own closeness (Explore's round mind-map middle sits closer)
+  const camBase = { pos: V(0, 0, 10), look: V(0, 0, 0) };
+  const anchorOf = (part) => {
+    const a = kit.parts[part];
+    return typeof a === "function" ? a() : a || null;
+  };
   let W = 0,
     H = 0,
     RW = -1,
@@ -2980,6 +3005,8 @@ function mount(holder, spec, opts) {
     turn.position.x = side ? -(readPx / 2 / w) * viewH * cam.aspect : 0;
     cam.position.set(0, cy - shiftY + 0.1, d);
     cam.lookAt(0, cy - shiftY, 0);
+    camBase.pos.copy(cam.position);
+    camBase.look.set(0, cy - shiftY, 0);
     cam.updateProjectionMatrix();
     labels.forEach((l) => (l.w = 0)); // re-measure the pills (they may have been hidden)
     if (ecg) {
@@ -3009,7 +3036,32 @@ function mount(holder, spec, opts) {
     }
     // no turning by itself (Meeran, 2026-12-15): the object stays as the teacher left it, and a
     // drag turns it all the way round (360°)
+    if (aim) {
+      const k = still ? 1 : Math.min(1, dt * 3.2);
+      yaw += (aim.yaw - yaw) * k;
+      pitch += (aim.pitch - pitch) * k;
+      if (Math.abs(aim.yaw - yaw) < 0.002 && Math.abs(aim.pitch - pitch) < 0.002) aim = null;
+    }
     turn.rotation.set(pitch, yaw, 0);
+    // the camera moves in on the focused part (and back out), keeping its viewing direction
+    const ft = focusPart ? 1 : 0;
+    fz += (ft - fz) * (still ? 1 : Math.min(1, dt * 2.6));
+    if (Math.abs(ft - fz) < 0.001) fz = ft;
+    {
+      const look = camBase.look.clone();
+      const a = focusPart && anchorOf(focusPart);
+      if (a && fz > 0) {
+        turn.updateMatrixWorld(true);
+        const wp = kit.root.localToWorld(a.clone());
+        look.lerp(wp, fz);
+      }
+      const back = camBase.pos
+        .clone()
+        .sub(camBase.look)
+        .multiplyScalar((1 - 0.5 * fz) * zk);
+      cam.position.copy(look).add(back);
+      cam.lookAt(look);
+    }
     beads.forEach((b) => {
       const u = b.userData;
       if (!still) u.t = (u.t + dt * (0.12 + 0.5 * m.pulse) * m.speed * (m.dir || 1) + 1) % 1;
@@ -3207,6 +3259,37 @@ function mount(holder, spec, opts) {
     },
     get shown() {
       return shown;
+    },
+    focus(part) {
+      const a = part && anchorOf(part);
+      if (!a) {
+        focusPart = null;
+        labels.forEach((l) => l.el.classList.remove("s3d-on"));
+        return;
+      }
+      focusPart = part;
+      labels.forEach((l) => l.el.classList.toggle("s3d-on", l.part === part));
+      // the turn that brings the part to the front: yaw first (the Euler order is X then Y on
+      // the object, so Y acts first), then a little pitch towards it; the shortest way round
+      pose.updateMatrixWorld(true);
+      const p = turn.worldToLocal(kit.root.localToWorld(a.clone()));
+      let ty = Math.atan2(-p.x, p.z);
+      while (ty - yaw > Math.PI) ty -= 2 * Math.PI;
+      while (ty - yaw < -Math.PI) ty += 2 * Math.PI;
+      const zf = Math.hypot(p.x, p.z) || 1;
+      const tp = Math.max(-0.5, Math.min(0.5, Math.atan2(p.y - (camBase.look.y || 0), zf) * 0.6));
+      aim = { yaw: ty, pitch: tp };
+    },
+    closer(k) {
+      zk = Math.max(0.4, Math.min(1.5, Number(k) || 1));
+    },
+    where(part) {
+      const a = anchorOf(part);
+      if (!a || !W) return null;
+      const w = kit.root.localToWorld(a.clone());
+      const f = cam.position.clone().sub(w).normalize().dot(w.clone().sub(turn.position).normalize());
+      w.project(cam);
+      return { x: (w.x * 0.5 + 0.5) * W, y: (-w.y * 0.5 + 0.5) * H, facing: f };
     },
   };
 }
