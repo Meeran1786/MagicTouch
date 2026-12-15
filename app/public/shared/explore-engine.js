@@ -662,6 +662,10 @@ function mount(host, opts) {
     ui.goal.hidden = false;
     size();
     buildPicture();
+    if (index.length) {
+      chipSubject = topic.subject || chipSubject;
+      drawChips();
+    }
     const hasPicture = !!topic.hero && flatNodes(topic).some((f) => f.node.at);
     if (!topic.model3d || (s3dKind && s3dKind !== topic.model3d.kind)) drop3d();
     view.el.querySelector('[data-id="picture"]').hidden = !hasPicture;
@@ -669,6 +673,48 @@ function mount(host, opts) {
     view.el.style.display = hasPicture || topic.model3d ? "" : "none";
     setMode(hasPicture ? "picture" : "map");
     tell(null);
+  }
+  // the library grows chapter by chapter, so its chips come one subject at a time: a row of
+  // subjects, then that subject's topics (the open topic's subject first)
+  let chipSubject = null;
+  function drawChips() {
+    const subjects = [...new Set(index.map((t) => t.subject || "More"))];
+    if (!subjects.includes(chipSubject)) chipSubject = (topic && topic.subject) || subjects[0];
+    const chip = (label, cls, on, fn) => {
+      const b = el("button", "xp-chip" + cls + (on ? " xp-on" : ""), label);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        MagicAudio.playSfx("tap");
+        fn();
+      });
+      return b;
+    };
+    const row = (kids, cls) => {
+      const r = el("div", "xp-chip-row" + cls);
+      r.replaceChildren(...kids);
+      return r;
+    };
+    chips.replaceChildren(
+      ...(subjects.length > 1
+        ? [
+            row(
+              subjects.map((sj) =>
+                chip(sj, " xp-subject", sj === chipSubject, () => {
+                  chipSubject = sj;
+                  drawChips();
+                }),
+              ),
+              " xp-subjects",
+            ),
+          ]
+        : []),
+      row(
+        index
+          .filter((t) => (t.subject || "More") === chipSubject)
+          .map((t) => chip(t.short || t.title, "", topic && topic.id === t.id, () => openTopic(t.id))),
+        "",
+      ),
+    );
   }
   async function loadIndex() {
     if (index.length) return index;
@@ -678,17 +724,7 @@ function mount(host, opts) {
     } catch {
       index = [];
     }
-    chips.replaceChildren(
-      ...index.map((t) => {
-        const b = el("button", "xp-chip", t.short || t.title);
-        b.type = "button";
-        b.addEventListener("click", () => {
-          MagicAudio.playSfx("tap");
-          openTopic(t.id);
-        });
-        return b;
-      }),
-    );
+    drawChips();
     return index;
   }
   async function openTopic(id) {
