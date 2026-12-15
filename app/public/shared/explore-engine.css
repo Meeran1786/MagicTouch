@@ -633,6 +633,7 @@
   background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f6eef3 70%, #ead9e4 100%);
 }
 .xp-3d.xp-3d-mid .s3d-tags,
+.xp-3d.xp-3d-mid .s3d-ecg,
 .xp-3d.xp-3d-mid .s3d-hint {
   display: none;
 }
@@ -682,4 +683,16 @@
   .xp-ties.xp-tie-on .xp-tie-dot {
     animation: none;
   }
+}
+/* the stage's own "canvas fills the card" rule must not stretch the heartbeat strip */
+.xp-3d .s3d-ecg {
+  height: 64px;
+}
+/* the 3D view keeps the heartbeat strip clear: the part's window sits above it, the credit
+   (shown with the picture) steps aside */
+.xp-stage.xp-3dmode .xp-inset {
+  bottom: 96px;
+}
+.xp-stage.xp-3dmode .xp-credit {
+  display: none;
 }

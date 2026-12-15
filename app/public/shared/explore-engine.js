@@ -165,7 +165,8 @@ function mount(host, opts) {
         stage.appendChild(h3);
         s3d = mod.Scene3D.mount(
           h3,
-          { kind: m.kind, ecg: false },
+          // the heartbeat stays: the monitor beeps in time with the beat (the global mute silences it)
+          { kind: m.kind, ...(m.model ? { model: m.model } : {}) },
           {
             onPart: (part) => {
               const f = flatNodes(topic).find((x) => partOf(x.node) === part);
@@ -652,7 +653,9 @@ function mount(host, opts) {
     stage.classList.add("xp-swap");
     setTimeout(() => stage.classList.remove("xp-swap"), 500);
     title.textContent = topic.title;
-    credit.textContent = topic.credit || "";
+    credit.textContent = [topic.credit, topic.model3d && topic.model3d.model && topic.model3d.model.credit]
+      .filter(Boolean)
+      .join(" ");
     ui.goal.hidden = false;
     size();
     buildPicture();

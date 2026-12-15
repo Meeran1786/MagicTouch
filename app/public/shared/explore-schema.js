@@ -9,7 +9,9 @@
 //               img?: "/assets/explore/…webp" | { src, focus: [x%, y%], zoom, fit: "cover" | "contain" },
 //               at?: [x%, y%],                  where the part is on the hero picture (a hotspot)
 //               sfx?, children?: [ … ] }],      a node may open into smaller parts
-//     model3d?: { kind: "heart", parts?: { nodeId: kitPart } },   a live 3D model (/shared/scene3d.js kit)
+//     model3d?: { kind: "heart", parts?: { nodeId: kitPart },      a live 3D model (/shared/scene3d.js kit)
+//                 model?: { src: "/assets/….glb", gloss, parts: { kitPart: [x, y, z] }, credit } },
+//                 our own model of the real thing: it replaces the kit's drawing and keeps its motion
 //     sources: [{ title, url }], credit }
 // With model3d the topic also has a 3D view, and the middle of its mind map is the live model: a
 // branch tapped turns the model to that part (a node's id is its kit part unless parts says else).
@@ -153,7 +155,20 @@ function cleanModel(m) {
     Object.entries(m.parts).forEach(([k, v]) => {
       if (typeof v === "string" && slug(k)) parts[slug(k)] = slug(v);
     });
-  return { kind: m.kind, parts };
+  const out = { kind: m.kind, parts };
+  // our own 3D model of the real thing (a GLB under /assets/), with its label spots
+  const g = m.model;
+  if (g && typeof g === "object" && typeof g.src === "string" && /^\/assets\/[\w/.-]+\.glb$/.test(g.src)) {
+    out.model = { src: g.src, credit: clip(g.credit, 160) };
+    if (Number(g.gloss) > 0) out.model.gloss = Math.min(1, Number(g.gloss));
+    if (g.parts && typeof g.parts === "object") {
+      out.model.parts = {};
+      Object.entries(g.parts).forEach(([k, v]) => {
+        if (Array.isArray(v) && v.length === 3 && v.every((n) => Number.isFinite(n))) out.model.parts[slug(k)] = v;
+      });
+    }
+  }
+  return out;
 }
 /** The 3D kit for an asked subject ("show me the lungs" → lungs), or null. */
 export function kitFor(text) {

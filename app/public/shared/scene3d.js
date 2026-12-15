@@ -2854,8 +2854,31 @@ function mount(holder, spec, opts) {
       wrap.scale.setScalar(4.2 / Math.max(size.x, size.y, size.z));
       if (spec.model.rotate) wrap.rotation.set(...spec.model.rotate.map((d) => (d * Math.PI) / 180));
       sc.traverse((o) => {
-        if (o.isMesh) o.castShadow = true;
+        if (!o.isMesh) return;
+        o.castShadow = true;
+        // a scanned or AI-made model comes matte: give it the same wet, living sheen as the kit
+        if (spec.model.gloss && o.material && o.material.map) {
+          const m = new THREE.MeshPhysicalMaterial({
+            map: o.material.map,
+            normalMap: o.material.normalMap || null,
+            roughness: 0.42,
+            metalness: 0,
+            clearcoat: spec.model.gloss,
+            clearcoatRoughness: 0.28,
+            sheen: 0.25,
+            sheenColor: new THREE.Color(0xffd0d8),
+          });
+          m.map.colorSpace = THREE.SRGBColorSpace;
+          o.material = m;
+        }
       });
+      // the model's own spots for the labels (in the fitted model's units), moved in place so
+      // every pill and focus that holds them follows
+      if (spec.model.parts)
+        Object.entries(spec.model.parts).forEach(([k, v]) => {
+          if (kit.parts[k] && kit.parts[k].isVector3) kit.parts[k].set(...v);
+          else kit.parts[k] = V(...v);
+        });
       kit.root.clear();
       kit.beat.clear();
       kit.beat.add(wrap);
@@ -3085,6 +3108,7 @@ function mount(holder, spec, opts) {
       });
     };
     block(hint);
+    block(ecg); // the heartbeat strip along the bottom
     if (readEl && readEl.childElementCount) block(readEl);
     // the object's middle on screen: pills move outwards from it
     tmp.set(0, 0, 0);
