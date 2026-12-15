@@ -1,0 +1,361 @@
+{
+  "id": "c08-maths-vedic",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Vedic Maths: squares, cubes and nines",
+  "icon": "🪷",
+  "topic": "Squares near 100, multiplying by 99 and cube roots of perfect cubes at sight",
+  "concept": "maths.number.vedic-mathematics",
+  "sfx": "",
+  "doneText": "Chapter complete! You can square, multiply by 99 and find cube roots the Vedic way.",
+  "steps": [
+    {
+      "label": "Squares near 100",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Pick a number near 100. Find how far it is from 100, then square it in two parts.",
+        "intro": "Yavadunam means: whatever the difference. To square a number near 100, add its difference to it for the left part, and square the difference for the right part.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Number, n",
+            "min": 88,
+            "max": 112,
+            "step": 1,
+            "value": 96,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "d": "n - 100",
+          "left": "2*n - 100",
+          "right": "(n - 100)^2",
+          "sq": "n^2"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"vds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".18\"/></filter><linearGradient id=\"vbg\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><marker id=\"varr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#E96E24\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"url(#vbg)\"/><rect x=\"40\" y=\"64\" width=\"300\" height=\"150\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"190\" y=\"118\" font-size=\"56\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{n}²</text><text x=\"190\" y=\"180\" font-size=\"20\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">difference from 100: {d}</text><rect x=\"380\" y=\"64\" width=\"340\" height=\"70\" rx=\"14\" fill=\"#FFF8EC\" stroke=\"#F3A328\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"550\" y=\"108\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">Left: {n} + ({d}) = {left}</text><rect x=\"380\" y=\"144\" width=\"340\" height=\"70\" rx=\"14\" fill=\"#FCEFF3\" stroke=\"#CC3054\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"550\" y=\"188\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">Right: ({d})² = {right}</text><rect x=\"40\" y=\"250\" width=\"680\" height=\"140\" rx=\"14\" fill=\"#F1FBF5\" stroke=\"#2FA86A\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"380\" y=\"296\" font-size=\"28\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{left} × 100 + {right}</text><text x=\"380\" y=\"360\" font-size=\"50\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{n}² = {sq}</text></svg>",
+        "solution": {
+          "title": "Squares near 100",
+          "lines": ["Left: {n} + ({d}) = {left}", "Right: ({d})² = {right}", "{n}² = {left} × 100 + {right} = {sq}"],
+          "note": "The right part has two places. If the square of the difference is 100 or more, carry its hundreds to the left part."
+        },
+        "predict": [
+          {
+            "text": "96 squared is 9216. What will 104 squared be?",
+            "set": {
+              "n": 96
+            },
+            "then": {
+              "n": 104
+            },
+            "options": ["10816", "10416", "9816"],
+            "answer": 0,
+            "explain": "Left 104 + 4 = 108, right 4 squared = 16."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Square 93 the Vedic way.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 93
+              }
+            ],
+            "say": "Left 86, right 49: 8649."
+          },
+          {
+            "text": "Make the right part 100 or more.",
+            "outputs": [
+              {
+                "id": "right",
+                "equals": 121
+              }
+            ],
+            "say": "89 or 111: 11 squared is 121, so carry 1."
+          },
+          {
+            "text": "Find the number whose square is 11236.",
+            "outputs": [
+              {
+                "id": "sq",
+                "equals": 11236
+              }
+            ],
+            "say": "106: left 112, right 36."
+          }
+        ],
+        "doneText": "You can square numbers near 100!"
+      }
+    },
+    {
+      "label": "Times 99",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Pick a 2-digit number and multiply it by 99 the Vedic way.",
+        "intro": "Ekanyunena Purvena means: by one less than the one before. To multiply by 99, the left part is one less than the number, and the right part is what that left part needs to make 99.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Number, n",
+            "min": 11,
+            "max": 90,
+            "step": 1,
+            "value": 47,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "left": "n - 1",
+          "right": "100 - n",
+          "p": "99*n"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"vds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".18\"/></filter><linearGradient id=\"vbg\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><marker id=\"varr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#E96E24\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"url(#vbg)\"/><text x=\"380\" y=\"40\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Ekanyunena Purvena: by one less than the one before</text><text x=\"380\" y=\"100\" font-size=\"56\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{n} × 99</text><rect x=\"70\" y=\"140\" width=\"290\" height=\"120\" rx=\"14\" fill=\"#FFF8EC\" stroke=\"#F3A328\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"215\" y=\"186\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">one less than {n}</text><text x=\"215\" y=\"240\" font-size=\"52\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">{left}</text><rect x=\"400\" y=\"140\" width=\"290\" height=\"120\" rx=\"14\" fill=\"#FCEFF3\" stroke=\"#CC3054\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"545\" y=\"186\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">99 − {left}</text><text x=\"545\" y=\"240\" font-size=\"52\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{right}</text><text x=\"380\" y=\"356\" font-size=\"54\" font-weight=\"900\" text-anchor=\"middle\"><tspan fill=\"#3D0E37\">= </tspan><tspan fill=\"#E96E24\">{left}</tspan><tspan fill=\"#CC3054\">{right}</tspan></text><text x=\"380\" y=\"396\" font-size=\"22\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">{n} × 99 = {p}</text></svg>",
+        "solution": {
+          "title": "Multiplying by 99",
+          "lines": ["Left: {n} − 1 = {left}", "Right: 99 − {left} = {right}", "{n} × 99 = {p}"],
+          "note": "The same idea works for 9 with 1-digit numbers and for 999 with 3-digit numbers. A right part below 10 is written with two digits, like 07."
+        },
+        "predict": [
+          {
+            "text": "47 × 99 = 4653. What will 48 × 99 begin with?",
+            "set": {
+              "n": 47
+            },
+            "then": {
+              "n": 48
+            },
+            "options": ["47", "48", "46"],
+            "answer": 0,
+            "explain": "One less than 48 is 47, so 48 × 99 = 4752."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make the answer 6237.",
+            "outputs": [
+              {
+                "id": "p",
+                "equals": 6237
+              }
+            ],
+            "say": "63 × 99: left 62, right 37."
+          },
+          {
+            "text": "Find where the left part and the right part are equal.",
+            "outputs": [
+              {
+                "id": "right",
+                "equals": 50
+              },
+              {
+                "id": "left",
+                "equals": 49
+              }
+            ],
+            "say": "50 × 99 = 4950: nearly equal parts, 49 and 50."
+          }
+        ],
+        "doneText": "You can multiply by 99 in one line!"
+      }
+    },
+    {
+      "label": "Cube roots",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Pick a number to cube. Then find the cube root back from the cube using two clues.",
+        "intro": "The cube root of a perfect cube up to 6 digits can be found at sight. The last digit of the cube gives the last digit of the root. The thousands part gives the first digit.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Root, n",
+            "min": 11,
+            "max": 99,
+            "step": 1,
+            "value": 37,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "c": "n^3",
+          "cu": "n^3 - 10*floor(n^3/10)",
+          "n0": "n - 10*floor(n/10)",
+          "fp": "floor(n^3/1000)",
+          "n1": "floor(n/10)",
+          "lo": "floor(n/10)^3",
+          "hi": "(floor(n/10) + 1)^3"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"vds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".18\"/></filter><linearGradient id=\"vbg\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#F7F1F5\"/></linearGradient><marker id=\"varr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#E96E24\"/></marker></defs><rect width=\"760\" height=\"420\" fill=\"url(#vbg)\"/><rect x=\"40\" y=\"60\" width=\"680\" height=\"90\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#EADBE5\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"380\" y=\"122\" font-size=\"50\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">∛ {c} = ?</text><rect x=\"40\" y=\"172\" width=\"330\" height=\"150\" rx=\"14\" fill=\"#FFF8EC\" stroke=\"#F3A328\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"205\" y=\"210\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">Clue 1: last digit</text><text x=\"205\" y=\"260\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">cube ends in {cu}</text><text x=\"205\" y=\"302\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">→ root ends in {n0}</text><rect x=\"390\" y=\"172\" width=\"330\" height=\"150\" rx=\"14\" fill=\"#FCEFF3\" stroke=\"#CC3054\" stroke-width=\"2\" filter=\"url(#vds)\"/><text x=\"555\" y=\"210\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">Clue 2: thousands part</text><text x=\"555\" y=\"260\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{lo} ≤ {fp} &lt; {hi}</text><text x=\"555\" y=\"302\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">→ first digit {n1}</text><text x=\"380\" y=\"380\" font-size=\"46\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">∛ {c} = {n}</text></svg>",
+        "solution": {
+          "title": "Cube root at sight",
+          "lines": [
+            "Last digit {cu} → units digit {n0}",
+            "{fp} lies between {n1}³ = {lo} and {hi} → tens digit {n1}",
+            "∛{c} = {n}"
+          ],
+          "note": "Cubes ending in 1, 4, 5, 6, 9 or 0 keep the same last digit. 2 and 8 swap, and so do 3 and 7."
+        },
+        "predict": [
+          {
+            "text": "A cube ends in 3. Its cube root ends in…",
+            "set": {
+              "n": 37
+            },
+            "then": {
+              "n": 37
+            },
+            "options": ["7", "3", "9"],
+            "answer": 0,
+            "explain": "7 × 7 × 7 = 343 ends in 3: 3 and 7 swap."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Show the cube 39304.",
+            "outputs": [
+              {
+                "id": "c",
+                "equals": 39304
+              }
+            ],
+            "say": "It ends in 4 → 4; 39 lies between 27 and 64 → 3. The root is 34."
+          },
+          {
+            "text": "Find a cube root whose cube ends in 8.",
+            "outputs": [
+              {
+                "id": "cu",
+                "equals": 8
+              }
+            ],
+            "say": "Roots ending in 2 have cubes ending in 8."
+          },
+          {
+            "text": "Find the cube root of 262144.",
+            "outputs": [
+              {
+                "id": "c",
+                "equals": 262144
+              }
+            ],
+            "say": "Ends in 4 → 4; 262 lies between 216 and 343 → 6. The root is 64."
+          }
+        ],
+        "doneText": "You can find cube roots at sight!"
+      }
+    },
+    {
+      "label": "Which sutra?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Which sutra fits each sum best?",
+        "intro": "Pick the method that makes each sum quickest.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "Yavadunam (near 100)"
+          },
+          {
+            "id": "e",
+            "label": "Ekanyunena (× 99)"
+          },
+          {
+            "id": "p",
+            "label": "Ekadhikena (ends in 5)"
+          }
+        ],
+        "items": [
+          {
+            "text": "97²",
+            "bin": "y",
+            "say": "Left 94, right 09: 9409."
+          },
+          {
+            "text": "108²",
+            "bin": "y",
+            "say": "Left 116, right 64: 11664."
+          },
+          {
+            "text": "72 × 99",
+            "bin": "e",
+            "say": "Left 71, right 28: 7128."
+          },
+          {
+            "text": "35 × 99",
+            "bin": "e",
+            "say": "Left 34, right 65: 3465."
+          },
+          {
+            "text": "85²",
+            "bin": "p",
+            "say": "8 × 9 = 72, then 25: 7225."
+          },
+          {
+            "text": "115²",
+            "bin": "p",
+            "say": "11 × 12 = 132, then 25: 13225."
+          }
+        ],
+        "doneText": "You picked the right sutras!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on Vedic squares, cubes and nines.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "94 squared is…",
+            "options": ["8836", "8826", "8936", "9036"],
+            "answer": 0,
+            "explain": "Left 94 − 6 = 88, right 6 squared = 36."
+          },
+          {
+            "q": "103 squared is…",
+            "options": ["10609", "10906", "10309", "10619"],
+            "answer": 0,
+            "explain": "Left 106, right 09."
+          },
+          {
+            "q": "64 × 99 is…",
+            "options": ["6336", "6436", "6346", "6364"],
+            "answer": 0,
+            "explain": "Left 63, right 99 − 63 = 36."
+          },
+          {
+            "q": "The cube root of 13824 is…",
+            "options": ["24", "26", "34", "22"],
+            "answer": 0,
+            "explain": "Ends in 4 → 4; 13 lies between 8 and 27 → 2."
+          },
+          {
+            "q": "A cube ends in 7. Its cube root ends in…",
+            "options": ["3", "7", "9", "1"],
+            "answer": 0,
+            "explain": "3 × 3 × 3 = 27."
+          },
+          {
+            "type": "truefalse",
+            "q": "Ekanyunena Purvena means by one less than the one before.",
+            "answer": true,
+            "explain": "Ekanyuna means one less."
+          },
+          {
+            "type": "truefalse",
+            "q": "The cube root of 50653 is 33.",
+            "answer": false,
+            "explain": "It ends in 3 → 7; 50 lies between 27 and 64 → 3. The root is 37."
+          }
+        ]
+      }
+    }
+  ]
+}
