@@ -2900,7 +2900,7 @@ function mount(holder, spec, opts) {
     holder.appendChild(ecg);
   }
 
-  // pen / mouse / touch drag turns the object; let go, it carries on its slow turn
+  // pen / mouse / touch drag turns the object (all the way round); let go, it stays there
   let yaw = 0,
     pitch = 0,
     dragging = null;
@@ -2988,8 +2988,7 @@ function mount(holder, spec, opts) {
     }
   }
 
-  let lastBeat = null,
-    swayT = 0;
+  let lastBeat = null;
   let inputs = {},
     t = 0,
     shown = true,
@@ -3008,14 +3007,8 @@ function mount(holder, spec, opts) {
       if (lastBeat !== null && n > lastBeat) MagicAudio.playTheme("ecg-beep", { now: true });
       lastBeat = n;
     }
-    if (!dragging) {
-      // a slow, full turn every 40 s (or the kit's own pace); "sway" keeps the front in view
-      if (!still && kit.spin === "sway") {
-        swayT += dt;
-        yaw += (Math.sin(swayT * 0.3) * (kit.sway || 0.45) - yaw) * Math.min(1, dt * 0.8);
-      } else if (!still) yaw += dt * ((Math.PI * 2) / (kit.spin || 40));
-      pitch += (0 - pitch) * Math.min(1, dt * 1.5);
-    }
+    // no turning by itself (Meeran, 2026-12-15): the object stays as the teacher left it, and a
+    // drag turns it all the way round (360°)
     turn.rotation.set(pitch, yaw, 0);
     beads.forEach((b) => {
       const u = b.userData;
