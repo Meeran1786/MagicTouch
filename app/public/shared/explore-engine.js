@@ -150,6 +150,9 @@ function mount(host, opts) {
   tieDot.setAttribute("class", "xp-tie-dot");
   tieDot.setAttribute("r", "9");
   tieSvg.append(tiePath, tieDot);
+  // kits that bring their own labels (the heart); the others take the topic's branch names
+  const KIT_LABELS = ["heart", "lungs", "eye", "cell", "atom", "molecule"];
+  const TAG_COLORS = ["#631654", "#CC3054", "#E96E24", "#2FA86A", "#4D6FD0", "#9A6A1E"];
   const partOf = (node) => (node && topic && topic.model3d ? topic.model3d.parts[node.id] || node.id : null);
   function ensure3d() {
     const m = topic && topic.model3d;
@@ -169,6 +172,18 @@ function mount(host, opts) {
           {
             kind: m.kind,
             ...(m.model ? { model: m.model } : {}),
+            // our own model names its parts: its labels are the topic's own branch names
+            ...(m.model && m.model.parts && !KIT_LABELS.includes(m.kind)
+              ? {
+                  labels: flatNodes(topic)
+                    .filter((f) => m.model.parts[partOf(f.node)])
+                    .map((f, i) => ({
+                      text: f.node.label,
+                      part: partOf(f.node),
+                      color: TAG_COLORS[i % TAG_COLORS.length],
+                    })),
+                }
+              : {}),
           },
           {
             onPart: (part) => {
