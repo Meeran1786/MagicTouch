@@ -1,0 +1,241 @@
+{
+  "id": "p12-science-microbes",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Microbes in human welfare",
+  "icon": "🦠",
+  "topic": "Microbes in food, industry, sewage, biogas, pest control and fertilisers",
+  "concept": "science.bio12.microbes",
+  "sfx": "",
+  "doneText": "Chapter complete! Tiny helpers, big jobs.",
+  "steps": [
+    {
+      "label": "Bacteria multiply",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the doubling time and the hours. Watch one bacterium become many.",
+        "intro": "Bacteria split in two again and again. That is why warm milk with a little curd sets in a few hours: Lactobacillus multiplies and turns it sour.",
+        "sliders": [
+          {
+            "id": "g",
+            "label": "Doubling time, minutes",
+            "min": 20,
+            "max": 60,
+            "step": 10,
+            "value": 60,
+            "unit": "min"
+          },
+          {
+            "id": "t",
+            "label": "Hours",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 2,
+            "unit": "h"
+          }
+        ],
+        "formulas": {
+          "Dbl": "round(60 * t / g * 10) / 10",
+          "N": "round(2 ^ (60 * t / g))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 360\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"mwd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"mwb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"20\" y=\"30\" width=\"320\" height=\"300\" rx=\"160\" fill=\"#FFF8EE\" stroke=\"#E2D6DE\" stroke-width=\"3\" filter=\"url(#mwd)\"/><circle cx=\"62\" cy=\"72\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 0))}\"/><circle cx=\"95\" cy=\"72\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 1))}\"/><circle cx=\"128\" cy=\"72\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 2))}\"/><circle cx=\"161\" cy=\"72\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 3))}\"/><circle cx=\"194\" cy=\"72\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 4))}\"/><circle cx=\"227\" cy=\"72\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 5))}\"/><circle cx=\"260\" cy=\"72\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 6))}\"/><circle cx=\"293\" cy=\"72\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 7))}\"/><circle cx=\"62\" cy=\"105\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 8))}\"/><circle cx=\"95\" cy=\"105\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 9))}\"/><circle cx=\"128\" cy=\"105\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 10))}\"/><circle cx=\"161\" cy=\"105\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 11))}\"/><circle cx=\"194\" cy=\"105\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 12))}\"/><circle cx=\"227\" cy=\"105\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 13))}\"/><circle cx=\"260\" cy=\"105\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 14))}\"/><circle cx=\"293\" cy=\"105\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 15))}\"/><circle cx=\"62\" cy=\"138\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 16))}\"/><circle cx=\"95\" cy=\"138\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 17))}\"/><circle cx=\"128\" cy=\"138\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 18))}\"/><circle cx=\"161\" cy=\"138\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 19))}\"/><circle cx=\"194\" cy=\"138\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 20))}\"/><circle cx=\"227\" cy=\"138\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 21))}\"/><circle cx=\"260\" cy=\"138\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 22))}\"/><circle cx=\"293\" cy=\"138\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 23))}\"/><circle cx=\"62\" cy=\"171\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 24))}\"/><circle cx=\"95\" cy=\"171\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 25))}\"/><circle cx=\"128\" cy=\"171\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 26))}\"/><circle cx=\"161\" cy=\"171\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 27))}\"/><circle cx=\"194\" cy=\"171\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 28))}\"/><circle cx=\"227\" cy=\"171\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 29))}\"/><circle cx=\"260\" cy=\"171\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 30))}\"/><circle cx=\"293\" cy=\"171\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 31))}\"/><circle cx=\"62\" cy=\"204\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 32))}\"/><circle cx=\"95\" cy=\"204\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 33))}\"/><circle cx=\"128\" cy=\"204\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 34))}\"/><circle cx=\"161\" cy=\"204\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 35))}\"/><circle cx=\"194\" cy=\"204\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 36))}\"/><circle cx=\"227\" cy=\"204\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 37))}\"/><circle cx=\"260\" cy=\"204\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 38))}\"/><circle cx=\"293\" cy=\"204\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 39))}\"/><circle cx=\"62\" cy=\"237\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 40))}\"/><circle cx=\"95\" cy=\"237\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 41))}\"/><circle cx=\"128\" cy=\"237\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 42))}\"/><circle cx=\"161\" cy=\"237\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 43))}\"/><circle cx=\"194\" cy=\"237\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 44))}\"/><circle cx=\"227\" cy=\"237\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 45))}\"/><circle cx=\"260\" cy=\"237\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 46))}\"/><circle cx=\"293\" cy=\"237\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 47))}\"/><circle cx=\"62\" cy=\"270\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 48))}\"/><circle cx=\"95\" cy=\"270\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 49))}\"/><circle cx=\"128\" cy=\"270\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 50))}\"/><circle cx=\"161\" cy=\"270\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 51))}\"/><circle cx=\"194\" cy=\"270\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 52))}\"/><circle cx=\"227\" cy=\"270\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 53))}\"/><circle cx=\"260\" cy=\"270\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 54))}\"/><circle cx=\"293\" cy=\"270\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 55))}\"/><circle cx=\"62\" cy=\"303\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 56))}\"/><circle cx=\"95\" cy=\"303\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 57))}\"/><circle cx=\"128\" cy=\"303\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 58))}\"/><circle cx=\"161\" cy=\"303\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 59))}\"/><circle cx=\"194\" cy=\"303\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 60))}\"/><circle cx=\"227\" cy=\"303\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 61))}\"/><circle cx=\"260\" cy=\"303\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 62))}\"/><circle cx=\"293\" cy=\"303\" r=\"10\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, N - 63))}\"/><text x=\"180\" y=\"350\" font-size=\"16\" fill=\"#3D0E37\" text-anchor=\"middle\">each dot = one bacterium (up to 64 shown)</text><g transform=\"translate(570 180)\"><rect x=\"-150.0\" y=\"-120.0\" width=\"300\" height=\"240\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#mwd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">doublings</text><text y=\"-30\" font-size=\"34\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{Dbl}</text><text y=\"20\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">bacteria</text><text y=\"62\" font-size=\"34\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{N}</text></g></svg>",
+        "solution": {
+          "title": "Growth",
+          "lines": ["N = 2^(60 × {t} ÷ {g}) = {N}"]
+        },
+        "goals": [
+          {
+            "text": "Grow one bacterium into 4096.",
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 4096,
+                "tol": 0.001
+              }
+            ],
+            "say": "4096 is 12 doublings: for example 20 minutes for 4 hours."
+          },
+          {
+            "text": "With a slow 60-minute doubling, how many hours give 256?",
+            "inputs": [
+              {
+                "id": "g",
+                "equals": 60,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 256,
+                "tol": 0.001
+              }
+            ],
+            "say": "256 is 8 doublings, so 8 hours."
+          }
+        ],
+        "doneText": "Microbes grow fast!"
+      }
+    },
+    {
+      "label": "Microbes and what they make",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each microbe onto its product.",
+        "intro": "Microbes make food, medicines and chemicals for us in homes and factories.",
+        "pairs": [
+          [
+            {
+              "text": "Lactobacillus"
+            },
+            {
+              "text": "Curd"
+            },
+            "It also adds vitamin B12."
+          ],
+          [
+            {
+              "text": "Baker's yeast"
+            },
+            {
+              "text": "Bread and idli batter rise"
+            },
+            "Carbon dioxide puffs the dough."
+          ],
+          [
+            {
+              "text": "Penicillium"
+            },
+            {
+              "text": "Penicillin, the first antibiotic"
+            },
+            "Found by Alexander Fleming."
+          ],
+          [
+            {
+              "text": "Trichoderma"
+            },
+            {
+              "text": "Cyclosporin for organ transplants"
+            },
+            "It calms the immune system."
+          ],
+          [
+            {
+              "text": "Streptococcus"
+            },
+            {
+              "text": "Streptokinase, a clot buster"
+            },
+            "Used after a heart attack."
+          ]
+        ],
+        "doneText": "Every microbe matched!"
+      }
+    },
+    {
+      "label": "Microbes at work",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each helper into its job.",
+        "intro": "Microbes feed crops, fight pests and clean sewage while making biogas.",
+        "bins": [
+          {
+            "id": "f",
+            "label": "🌾 Biofertiliser"
+          },
+          {
+            "id": "c",
+            "label": "🐞 Pest control"
+          },
+          {
+            "id": "s",
+            "label": "💧 Sewage and biogas"
+          }
+        ],
+        "items": [
+          {
+            "text": "Rhizobium in root nodules",
+            "bin": "f",
+            "say": "It fixes nitrogen for pulses."
+          },
+          {
+            "text": "Blue-green algae in paddy fields",
+            "bin": "f",
+            "say": "They add nitrogen to the soil."
+          },
+          {
+            "text": "Mycorrhiza fungi",
+            "bin": "f",
+            "say": "They help roots take up phosphorus."
+          },
+          {
+            "text": "Bacillus thuringiensis spray",
+            "bin": "c",
+            "say": "It kills caterpillars only."
+          },
+          {
+            "text": "Ladybird beetles",
+            "bin": "c",
+            "say": "They eat aphids."
+          },
+          {
+            "text": "Baculoviruses",
+            "bin": "c",
+            "say": "They attack insects, not plants."
+          },
+          {
+            "text": "Activated sludge flocs",
+            "bin": "s",
+            "say": "They eat the organic matter in sewage."
+          },
+          {
+            "text": "Methanogens in cattle dung",
+            "bin": "s",
+            "say": "They make methane for biogas."
+          }
+        ],
+        "doneText": "Microbes sorted by their jobs!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The large holes in Swiss cheese come from",
+            "options": [
+              "Carbon dioxide made by a bacterium",
+              "Air beaten into milk",
+              "Yeast making alcohol",
+              "Mould eating the cheese"
+            ],
+            "answer": 0,
+            "explain": "Propionibacterium makes the gas."
+          },
+          {
+            "q": "In a biogas plant, which gas is made most?",
+            "options": ["Methane", "Oxygen", "Nitrogen", "Hydrogen"],
+            "answer": 0,
+            "explain": "Methanogens in the slurry make methane, a fuel."
+          },
+          {
+            "type": "truefalse",
+            "q": "Antibiotics kill viruses that cause the common cold.",
+            "answer": false,
+            "explain": "Antibiotics work on bacteria, not viruses."
+          }
+        ]
+      }
+    }
+  ]
+}

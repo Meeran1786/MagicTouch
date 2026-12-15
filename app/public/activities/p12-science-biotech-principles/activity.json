@@ -1,0 +1,225 @@
+{
+  "id": "p12-science-biotech-principles",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Biotechnology: principles and processes",
+  "icon": "🧪",
+  "topic": "Restriction enzymes, vectors, cloning, PCR, gel electrophoresis and bioreactors",
+  "concept": "science.bio12.biotech-principles",
+  "sfx": "",
+  "doneText": "Chapter complete! You can engineer genes.",
+  "steps": [
+    {
+      "label": "Copy DNA with PCR",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the starting copies and the number of cycles.",
+        "intro": "Each PCR cycle heats the DNA apart, lets primers bind, and a heat-proof polymerase copies it. Every cycle doubles the DNA.",
+        "sliders": [
+          {
+            "id": "s",
+            "label": "Starting copies",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "n",
+            "label": "Cycles",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "C": "s * 2 ^ n"
+        },
+        "picture": "<svg viewBox=\"0 0 780 350\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"bpd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"bpb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"20\" y=\"30\" width=\"330\" height=\"300\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#E2D6DE\" stroke-width=\"3\" filter=\"url(#bpd)\"/><circle cx=\"70\" cy=\"70\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 0))}\"/><circle cx=\"101\" cy=\"70\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 1))}\"/><circle cx=\"132\" cy=\"70\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 2))}\"/><circle cx=\"163\" cy=\"70\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 3))}\"/><circle cx=\"194\" cy=\"70\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 4))}\"/><circle cx=\"225\" cy=\"70\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 5))}\"/><circle cx=\"256\" cy=\"70\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 6))}\"/><circle cx=\"287\" cy=\"70\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 7))}\"/><circle cx=\"70\" cy=\"101\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 8))}\"/><circle cx=\"101\" cy=\"101\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 9))}\"/><circle cx=\"132\" cy=\"101\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 10))}\"/><circle cx=\"163\" cy=\"101\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 11))}\"/><circle cx=\"194\" cy=\"101\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 12))}\"/><circle cx=\"225\" cy=\"101\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 13))}\"/><circle cx=\"256\" cy=\"101\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 14))}\"/><circle cx=\"287\" cy=\"101\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 15))}\"/><circle cx=\"70\" cy=\"132\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 16))}\"/><circle cx=\"101\" cy=\"132\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 17))}\"/><circle cx=\"132\" cy=\"132\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 18))}\"/><circle cx=\"163\" cy=\"132\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 19))}\"/><circle cx=\"194\" cy=\"132\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 20))}\"/><circle cx=\"225\" cy=\"132\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 21))}\"/><circle cx=\"256\" cy=\"132\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 22))}\"/><circle cx=\"287\" cy=\"132\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 23))}\"/><circle cx=\"70\" cy=\"163\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 24))}\"/><circle cx=\"101\" cy=\"163\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 25))}\"/><circle cx=\"132\" cy=\"163\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 26))}\"/><circle cx=\"163\" cy=\"163\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 27))}\"/><circle cx=\"194\" cy=\"163\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 28))}\"/><circle cx=\"225\" cy=\"163\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 29))}\"/><circle cx=\"256\" cy=\"163\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 30))}\"/><circle cx=\"287\" cy=\"163\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 31))}\"/><circle cx=\"70\" cy=\"194\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 32))}\"/><circle cx=\"101\" cy=\"194\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 33))}\"/><circle cx=\"132\" cy=\"194\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 34))}\"/><circle cx=\"163\" cy=\"194\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 35))}\"/><circle cx=\"194\" cy=\"194\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 36))}\"/><circle cx=\"225\" cy=\"194\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 37))}\"/><circle cx=\"256\" cy=\"194\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 38))}\"/><circle cx=\"287\" cy=\"194\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 39))}\"/><circle cx=\"70\" cy=\"225\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 40))}\"/><circle cx=\"101\" cy=\"225\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 41))}\"/><circle cx=\"132\" cy=\"225\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 42))}\"/><circle cx=\"163\" cy=\"225\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 43))}\"/><circle cx=\"194\" cy=\"225\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 44))}\"/><circle cx=\"225\" cy=\"225\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 45))}\"/><circle cx=\"256\" cy=\"225\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 46))}\"/><circle cx=\"287\" cy=\"225\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 47))}\"/><circle cx=\"70\" cy=\"256\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 48))}\"/><circle cx=\"101\" cy=\"256\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 49))}\"/><circle cx=\"132\" cy=\"256\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 50))}\"/><circle cx=\"163\" cy=\"256\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 51))}\"/><circle cx=\"194\" cy=\"256\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 52))}\"/><circle cx=\"225\" cy=\"256\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 53))}\"/><circle cx=\"256\" cy=\"256\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 54))}\"/><circle cx=\"287\" cy=\"256\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 55))}\"/><circle cx=\"70\" cy=\"287\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 56))}\"/><circle cx=\"101\" cy=\"287\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 57))}\"/><circle cx=\"132\" cy=\"287\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 58))}\"/><circle cx=\"163\" cy=\"287\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 59))}\"/><circle cx=\"194\" cy=\"287\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 60))}\"/><circle cx=\"225\" cy=\"287\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 61))}\"/><circle cx=\"256\" cy=\"287\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 62))}\"/><circle cx=\"287\" cy=\"287\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, C - 63))}\"/><text x=\"185\" y=\"320\" font-size=\"16\" fill=\"#3D0E37\" text-anchor=\"middle\">each mark = one DNA copy (up to 64 shown)</text><g transform=\"translate(580 180)\"><rect x=\"-165.0\" y=\"-135.0\" width=\"330\" height=\"270\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#bpd)\"/><text y=\"-90\" font-size=\"18\" fill=\"#3D0E37\" text-anchor=\"middle\">94 °C split · 55 °C prime · 72 °C copy</text><text y=\"-40\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">after {n} cycles</text><text y=\"10\" font-size=\"38\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{C}</text><text y=\"50\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">copies</text></g></svg>",
+        "solution": {
+          "title": "Copies made",
+          "lines": ["{s} × 2^{n} = {C}"]
+        },
+        "goals": [
+          {
+            "text": "From one copy, make 1024 copies.",
+            "inputs": [
+              {
+                "id": "s",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "C",
+                "equals": 1024,
+                "tol": 0.001
+              }
+            ],
+            "say": "Ten cycles: 2 to the power 10 is 1024."
+          },
+          {
+            "text": "Start with 8 copies and reach 8192.",
+            "inputs": [
+              {
+                "id": "s",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "C",
+                "equals": 8192,
+                "tol": 0.001
+              }
+            ],
+            "say": "8192 divided by 8 is 1024, so ten cycles again."
+          }
+        ],
+        "doneText": "You can amplify DNA!"
+      }
+    },
+    {
+      "label": "Making recombinant DNA",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps of genetic engineering in order.",
+        "intro": "A gene is cut out, joined into a vector, put into a host, and the host makes the product.",
+        "items": [
+          {
+            "icon": "🧬",
+            "text": "Isolate the DNA",
+            "say": "Break the cells and remove proteins and RNA."
+          },
+          {
+            "icon": "✂️",
+            "text": "Cut it with a restriction enzyme",
+            "say": "The enzyme cuts at a set sequence."
+          },
+          {
+            "icon": "🔗",
+            "text": "Join the gene into a plasmid with ligase",
+            "say": "Sticky ends help them join."
+          },
+          {
+            "icon": "🦠",
+            "text": "Put the plasmid into bacteria",
+            "say": "This is transformation."
+          },
+          {
+            "icon": "🧫",
+            "text": "Pick the recombinants on an antibiotic plate",
+            "say": "Only cells with the plasmid survive."
+          },
+          {
+            "icon": "⚙️",
+            "text": "Grow them in a bioreactor and purify the product",
+            "say": "This last part is downstream processing."
+          }
+        ],
+        "hintWrong": "Cut, join, insert, select, grow.",
+        "doneText": "A gene is cloned!"
+      }
+    },
+    {
+      "label": "Tools of biotechnology",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each tool onto what it does.",
+        "intro": "Enzymes, vectors and machines let us cut, paste, copy and sort DNA.",
+        "pairs": [
+          [
+            {
+              "text": "Restriction enzyme"
+            },
+            {
+              "text": "Molecular scissors"
+            },
+            "It cuts at palindromic sites."
+          ],
+          [
+            {
+              "text": "DNA ligase"
+            },
+            {
+              "text": "Molecular glue"
+            },
+            "It seals the cut ends."
+          ],
+          [
+            {
+              "text": "Plasmid"
+            },
+            {
+              "text": "A vector that carries the gene"
+            },
+            "A small ring of DNA in bacteria."
+          ],
+          [
+            {
+              "text": "Taq polymerase"
+            },
+            {
+              "text": "Copies DNA at high heat"
+            },
+            "It comes from a hot-spring bacterium."
+          ],
+          [
+            {
+              "text": "Gel electrophoresis"
+            },
+            {
+              "text": "Sorts DNA pieces by size"
+            },
+            "Small pieces run farther."
+          ]
+        ],
+        "doneText": "Every tool matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Why is an antibiotic resistance gene put in a vector?",
+            "options": [
+              "To select the cells that took it up",
+              "To kill the host",
+              "To cut the DNA",
+              "To make the product"
+            ],
+            "answer": 0,
+            "explain": "It is a selectable marker."
+          },
+          {
+            "q": "In gel electrophoresis DNA moves towards",
+            "options": ["The positive electrode", "The negative electrode", "Neither", "The top of the gel"],
+            "answer": 0,
+            "explain": "DNA is negatively charged."
+          },
+          {
+            "type": "truefalse",
+            "q": "Taq polymerase is used in PCR because it survives high temperatures.",
+            "answer": true,
+            "explain": "It does not break down in each heating step."
+          }
+        ]
+      }
+    }
+  ]
+}

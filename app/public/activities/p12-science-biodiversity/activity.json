@@ -1,0 +1,227 @@
+{
+  "id": "p12-science-biodiversity",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Biodiversity and conservation",
+  "icon": "🐅",
+  "topic": "Patterns of biodiversity, species–area relation, causes of loss and conservation",
+  "concept": "science.bio12.biodiversity",
+  "sfx": "",
+  "doneText": "Chapter complete! Every species counts.",
+  "steps": [
+    {
+      "label": "Species and area",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the area of the habitat and the slope Z. Count the species.",
+        "intro": "Humboldt found that species richness rises with area, but more and more slowly: S equals C times A to the power Z. Cutting a forest loses species.",
+        "sliders": [
+          {
+            "id": "A",
+            "label": "Area, km²",
+            "min": 10,
+            "max": 1000,
+            "step": 10,
+            "value": 10,
+            "unit": ""
+          },
+          {
+            "id": "Z",
+            "label": "Slope Z",
+            "min": 0.1,
+            "max": 0.4,
+            "step": 0.05,
+            "value": 0.3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "S": "round(10 * A ^ Z)"
+        },
+        "picture": "<svg viewBox=\"0 0 780 350\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"bdd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"bdb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"20\" y=\"30\" width=\"360\" height=\"300\" rx=\"18\" fill=\"#EAF5E4\" stroke=\"#E2D6DE\" stroke-width=\"3\" filter=\"url(#bdd)\"/><rect x=\"200\" y=\"180\" width=\"{340 * sqrt(A / 1000)}\" height=\"{280 * sqrt(A / 1000)}\" rx=\"12\" fill=\"#2FA86A\" opacity=\".18\" transform=\"translate({-170 * sqrt(A / 1000)} {-130 * sqrt(A / 1000)})\"/><circle cx=\"60\" cy=\"80\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 0))}\"/><circle cx=\"90\" cy=\"80\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 1))}\"/><circle cx=\"120\" cy=\"80\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 2))}\"/><circle cx=\"150\" cy=\"80\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 3))}\"/><circle cx=\"180\" cy=\"80\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 4))}\"/><circle cx=\"210\" cy=\"80\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 5))}\"/><circle cx=\"240\" cy=\"80\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 6))}\"/><circle cx=\"270\" cy=\"80\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 7))}\"/><circle cx=\"300\" cy=\"80\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 8))}\"/><circle cx=\"330\" cy=\"80\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 9))}\"/><circle cx=\"72\" cy=\"118\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 10))}\"/><circle cx=\"102\" cy=\"118\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 11))}\"/><circle cx=\"132\" cy=\"118\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 12))}\"/><circle cx=\"162\" cy=\"118\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 13))}\"/><circle cx=\"192\" cy=\"118\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 14))}\"/><circle cx=\"222\" cy=\"118\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 15))}\"/><circle cx=\"252\" cy=\"118\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 16))}\"/><circle cx=\"282\" cy=\"118\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 17))}\"/><circle cx=\"312\" cy=\"118\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 18))}\"/><circle cx=\"342\" cy=\"118\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 19))}\"/><circle cx=\"60\" cy=\"156\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 20))}\"/><circle cx=\"90\" cy=\"156\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 21))}\"/><circle cx=\"120\" cy=\"156\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 22))}\"/><circle cx=\"150\" cy=\"156\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 23))}\"/><circle cx=\"180\" cy=\"156\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 24))}\"/><circle cx=\"210\" cy=\"156\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 25))}\"/><circle cx=\"240\" cy=\"156\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 26))}\"/><circle cx=\"270\" cy=\"156\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 27))}\"/><circle cx=\"300\" cy=\"156\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 28))}\"/><circle cx=\"330\" cy=\"156\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 29))}\"/><circle cx=\"72\" cy=\"194\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 30))}\"/><circle cx=\"102\" cy=\"194\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 31))}\"/><circle cx=\"132\" cy=\"194\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 32))}\"/><circle cx=\"162\" cy=\"194\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 33))}\"/><circle cx=\"192\" cy=\"194\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 34))}\"/><circle cx=\"222\" cy=\"194\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 35))}\"/><circle cx=\"252\" cy=\"194\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 36))}\"/><circle cx=\"282\" cy=\"194\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 37))}\"/><circle cx=\"312\" cy=\"194\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 38))}\"/><circle cx=\"342\" cy=\"194\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 39))}\"/><circle cx=\"60\" cy=\"232\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 40))}\"/><circle cx=\"90\" cy=\"232\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 41))}\"/><circle cx=\"120\" cy=\"232\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 42))}\"/><circle cx=\"150\" cy=\"232\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 43))}\"/><circle cx=\"180\" cy=\"232\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 44))}\"/><circle cx=\"210\" cy=\"232\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 45))}\"/><circle cx=\"240\" cy=\"232\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 46))}\"/><circle cx=\"270\" cy=\"232\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 47))}\"/><circle cx=\"300\" cy=\"232\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 48))}\"/><circle cx=\"330\" cy=\"232\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 49))}\"/><circle cx=\"72\" cy=\"270\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 50))}\"/><circle cx=\"102\" cy=\"270\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 51))}\"/><circle cx=\"132\" cy=\"270\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 52))}\"/><circle cx=\"162\" cy=\"270\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 53))}\"/><circle cx=\"192\" cy=\"270\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 54))}\"/><circle cx=\"222\" cy=\"270\" r=\"9\" fill=\"#CC3054\" opacity=\"{min(1, max(0, S - 55))}\"/><circle cx=\"252\" cy=\"270\" r=\"9\" fill=\"#F3A328\" opacity=\"{min(1, max(0, S - 56))}\"/><circle cx=\"282\" cy=\"270\" r=\"9\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, S - 57))}\"/><circle cx=\"312\" cy=\"270\" r=\"9\" fill=\"#631654\" opacity=\"{min(1, max(0, S - 58))}\"/><circle cx=\"342\" cy=\"270\" r=\"9\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 59))}\"/><g transform=\"translate(600 180)\"><rect x=\"-150.0\" y=\"-125.0\" width=\"300\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#bdd)\"/><text y=\"-80\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">area {A} km²</text><text y=\"-40\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">Z = {Z}</text><text y=\"20\" font-size=\"40\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{S}</text><text y=\"60\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">species</text></g></svg>",
+        "solution": {
+          "title": "Species–area relation",
+          "lines": ["S = 10 × {A}^{Z} = {S}"]
+        },
+        "goals": [
+          {
+            "text": "With Z = 0.2, find the area that holds 40 species.",
+            "inputs": [
+              {
+                "id": "Z",
+                "equals": 0.2,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "S",
+                "equals": 40,
+                "tol": 0.001
+              }
+            ],
+            "say": "1000 square kilometres hold about 40 species."
+          },
+          {
+            "text": "Now cut the forest to a tenth: 100 square kilometres. How many species stay?",
+            "inputs": [
+              {
+                "id": "Z",
+                "equals": 0.2,
+                "tol": 0.001
+              },
+              {
+                "id": "A",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "say": "Only 25: losing nine tenths of the area lost over a third of the species."
+          }
+        ],
+        "doneText": "You see why habitats matter!"
+      }
+    },
+    {
+      "label": "In situ or ex situ?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each way of protecting life.",
+        "intro": "In situ conservation protects species in their own home. Ex situ conservation keeps them safe somewhere else.",
+        "bins": [
+          {
+            "id": "i",
+            "label": "🌳 In situ: in the wild"
+          },
+          {
+            "id": "e",
+            "label": "🧪 Ex situ: away from home"
+          }
+        ],
+        "items": [
+          {
+            "text": "National park",
+            "bin": "i",
+            "say": "Like Kaziranga."
+          },
+          {
+            "text": "Biosphere reserve",
+            "bin": "i",
+            "say": "Like the Nilgiris."
+          },
+          {
+            "text": "Sacred grove",
+            "bin": "i",
+            "say": "Protected by local communities."
+          },
+          {
+            "text": "Wildlife sanctuary",
+            "bin": "i",
+            "say": "Animals protected where they live."
+          },
+          {
+            "text": "Zoo",
+            "bin": "e",
+            "say": "Animals kept outside the wild."
+          },
+          {
+            "text": "Botanical garden",
+            "bin": "e",
+            "say": "Plants from many places."
+          },
+          {
+            "text": "Seed bank",
+            "bin": "e",
+            "say": "Seeds stored for the future."
+          },
+          {
+            "text": "Cryopreservation of gametes",
+            "bin": "e",
+            "say": "Kept alive at very low temperature."
+          }
+        ],
+        "doneText": "Conservation sorted!"
+      }
+    },
+    {
+      "label": "The evil quartet",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each cause of biodiversity loss onto its example.",
+        "intro": "Four main causes drive species to extinction.",
+        "pairs": [
+          [
+            {
+              "text": "Habitat loss"
+            },
+            {
+              "text": "Rainforest cleared for farms and cattle"
+            },
+            "The biggest cause of all."
+          ],
+          [
+            {
+              "text": "Over-exploitation"
+            },
+            {
+              "text": "Steller's sea cow and the passenger pigeon"
+            },
+            "Hunted until none were left."
+          ],
+          [
+            {
+              "text": "Alien species"
+            },
+            {
+              "text": "Nile perch in Lake Victoria"
+            },
+            "Over 200 cichlid fish species were lost."
+          ],
+          [
+            {
+              "text": "Co-extinction"
+            },
+            {
+              "text": "A parasite dies out with its host"
+            },
+            "Partners that depend on each other fall together."
+          ]
+        ],
+        "doneText": "All four causes matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which region of India is a biodiversity hotspot?",
+            "options": ["The Western Ghats", "The Thar desert", "The Deccan plateau", "The Indo-Gangetic plain"],
+            "answer": 0,
+            "explain": "The Western Ghats and Sri Lanka, the Himalaya and Indo-Burma are hotspots."
+          },
+          {
+            "q": "India has 2.4 percent of the world's land. About how much of its species does it hold?",
+            "options": ["About 8 percent", "About 1 percent", "About 25 percent", "About 50 percent"],
+            "answer": 0,
+            "explain": "India is one of the 12 megadiversity countries."
+          },
+          {
+            "type": "truefalse",
+            "q": "Species diversity is usually greater near the equator than near the poles.",
+            "answer": true,
+            "explain": "This is the latitudinal gradient."
+          }
+        ]
+      }
+    }
+  ]
+}

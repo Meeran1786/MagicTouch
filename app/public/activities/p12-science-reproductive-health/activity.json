@@ -1,0 +1,235 @@
+{
+  "id": "p12-science-reproductive-health",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Reproductive health",
+  "icon": "🩺",
+  "topic": "Population growth, contraception, safe health care and help for infertility",
+  "concept": "science.bio12.reproductive-health",
+  "sfx": "",
+  "doneText": "Chapter complete! Health is a right for everyone.",
+  "steps": [
+    {
+      "label": "Births, deaths and growth",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the birth rate and death rate. Watch the population after 20 years.",
+        "intro": "When births per thousand people stay higher than deaths, the population keeps growing. Better health care cut deaths, so family planning matters.",
+        "sliders": [
+          {
+            "id": "b",
+            "label": "Births per 1000 a year",
+            "min": 5,
+            "max": 40,
+            "step": 1,
+            "value": 30,
+            "unit": ""
+          },
+          {
+            "id": "m",
+            "label": "Deaths per 1000 a year",
+            "min": 5,
+            "max": 20,
+            "step": 1,
+            "value": 8,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "g": "b - m",
+          "G": "(b - m) / 10",
+          "P": "round(100 * (1 + (b - m) / 1000) ^ 20)"
+        },
+        "picture": "<svg viewBox=\"0 0 780 350\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"rhd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"rhb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"20\" y=\"30\" width=\"440\" height=\"300\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#E2D6DE\" stroke-width=\"3\" filter=\"url(#rhd)\"/><line x1=\"60\" y1=\"290\" x2=\"430\" y2=\"290\" stroke=\"#631654\" stroke-width=\"3\"/><rect x=\"90\" y=\"{290 - 100}\" width=\"110\" height=\"100\" rx=\"10\" fill=\"#C9B3C3\"/><text x=\"145\" y=\"315\" font-size=\"18\" font-weight=\"700\" fill=\"#3D0E37\" text-anchor=\"middle\">Today</text><rect x=\"270\" y=\"{290 - min(230, P)}\" width=\"110\" height=\"{min(230, P)}\" rx=\"10\" fill=\"#CC3054\"/><text x=\"325\" y=\"315\" font-size=\"18\" font-weight=\"700\" fill=\"#3D0E37\" text-anchor=\"middle\">In 20 years</text><text x=\"325\" y=\"{280 - min(230, P)}\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{P}</text><text x=\"145\" y=\"180\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">100</text><g transform=\"translate(620 180)\"><rect x=\"-130.0\" y=\"-100.0\" width=\"260\" height=\"200\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#rhd)\"/><text y=\"-50\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">growth per year</text><text y=\"0\" font-size=\"38\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{G}%</text><text y=\"50\" font-size=\"20\" fill=\"#2FA86A\" font-weight=\"800\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - abs((g) - 0) * 1000))}\">Zero growth</text></g></svg>",
+        "solution": {
+          "title": "Population in 20 years",
+          "lines": ["100 today becomes {P}"]
+        },
+        "goals": [
+          {
+            "text": "Bring the growth to zero.",
+            "outputs": [
+              {
+                "id": "g",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "When births equal deaths, the population stays steady."
+          },
+          {
+            "text": "Now set 20 births and 10 deaths per thousand.",
+            "inputs": [
+              {
+                "id": "b",
+                "equals": 20,
+                "tol": 0.001
+              },
+              {
+                "id": "m",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "say": "Just one percent a year still adds over a fifth in 20 years."
+          }
+        ],
+        "doneText": "You see why small rates matter!"
+      }
+    },
+    {
+      "label": "Kinds of contraception",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each method into its kind.",
+        "intro": "Natural methods avoid meeting of sperm and egg. Barriers block them. Medical methods use devices, pills or surgery.",
+        "bins": [
+          {
+            "id": "n",
+            "label": "🌿 Natural"
+          },
+          {
+            "id": "b",
+            "label": "🧱 Barrier"
+          },
+          {
+            "id": "m",
+            "label": "🩺 Medical"
+          }
+        ],
+        "items": [
+          {
+            "text": "Periodic abstinence",
+            "bin": "n",
+            "say": "Avoiding the fertile days."
+          },
+          {
+            "text": "Lactational amenorrhoea",
+            "bin": "n",
+            "say": "No ovulation while breastfeeding fully, for up to six months."
+          },
+          {
+            "text": "Condom",
+            "bin": "b",
+            "say": "It also protects from sexually spread infections."
+          },
+          {
+            "text": "Diaphragm or cervical cap",
+            "bin": "b",
+            "say": "It covers the cervix."
+          },
+          {
+            "text": "Copper intrauterine device",
+            "bin": "m",
+            "say": "Copper ions slow the sperm."
+          },
+          {
+            "text": "Oral pills",
+            "bin": "m",
+            "say": "Hormones stop ovulation."
+          },
+          {
+            "text": "Vasectomy or tubectomy",
+            "bin": "m",
+            "say": "A permanent surgical method."
+          }
+        ],
+        "doneText": "Methods sorted!"
+      }
+    },
+    {
+      "label": "Help for childless couples",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each assisted reproductive technique onto what it does.",
+        "intro": "Assisted reproductive technologies help couples who cannot conceive.",
+        "pairs": [
+          [
+            {
+              "text": "In vitro fertilisation"
+            },
+            {
+              "text": "Egg and sperm meet in a lab dish"
+            },
+            "Often called a test-tube baby."
+          ],
+          [
+            {
+              "text": "Zygote intra fallopian transfer"
+            },
+            {
+              "text": "An early embryo goes into the fallopian tube"
+            },
+            "Up to eight cells."
+          ],
+          [
+            {
+              "text": "Gamete intra fallopian transfer"
+            },
+            {
+              "text": "A donor egg goes into the fallopian tube"
+            },
+            "For women who cannot make eggs."
+          ],
+          [
+            {
+              "text": "Intra cytoplasmic sperm injection"
+            },
+            {
+              "text": "A sperm is injected into the egg"
+            },
+            "Used when sperm are few."
+          ],
+          [
+            {
+              "text": "Artificial insemination"
+            },
+            {
+              "text": "Semen is placed in the uterus"
+            },
+            "From the husband or a donor."
+          ]
+        ],
+        "doneText": "Every technique matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Medical termination of pregnancy is considered relatively safe in",
+            "options": ["The first trimester", "The second trimester", "The third trimester", "At any time"],
+            "answer": 0,
+            "explain": "That is up to about twelve weeks."
+          },
+          {
+            "q": "Why is testing the sex of a foetus by amniocentesis banned in India?",
+            "options": [
+              "To stop female foeticide",
+              "It is always unsafe",
+              "It costs too much",
+              "It cannot find any disorder"
+            ],
+            "answer": 0,
+            "explain": "It is meant to find genetic disorders, not the sex."
+          },
+          {
+            "type": "truefalse",
+            "q": "Condoms also protect against sexually transmitted infections.",
+            "answer": true,
+            "explain": "That is why they are widely promoted."
+          }
+        ]
+      }
+    }
+  ]
+}
