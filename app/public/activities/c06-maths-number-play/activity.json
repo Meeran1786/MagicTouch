@@ -1,0 +1,176 @@
+{
+  "id": "c06-maths-number-play",
+  "level": "class-6",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Number play",
+  "icon": "🔢",
+  "topic": "Palindromes, the Kaprekar constant, estimation",
+  "concept": "maths.number.play-6",
+  "sfx": "",
+  "doneText": "Chapter complete! Numbers are full of surprises.",
+  "steps": [
+    {
+      "label": "Palindrome or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "A palindrome reads the same forwards and backwards. Sort each number.",
+        "intro": "Read the digits from left to right, then from right to left.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "🔁 Palindrome"
+          },
+          {
+            "id": "n",
+            "label": "➡️ Not a palindrome"
+          }
+        ],
+        "items": [
+          {
+            "text": "121",
+            "bin": "y",
+            "say": "1, 2, 1 both ways."
+          },
+          {
+            "text": "4554",
+            "bin": "y",
+            "say": "4, 5, 5, 4 both ways."
+          },
+          {
+            "text": "70707",
+            "bin": "y",
+            "say": "The same from either end."
+          },
+          {
+            "text": "123",
+            "bin": "n",
+            "say": "Backwards it is 321."
+          },
+          {
+            "text": "1001",
+            "bin": "y",
+            "say": "1, 0, 0, 1 both ways."
+          },
+          {
+            "text": "2020",
+            "bin": "n",
+            "say": "Backwards it is 0202."
+          }
+        ],
+        "doneText": "Palindromes found!"
+      }
+    },
+    {
+      "label": "The magic number 6174",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps of the Kaprekar routine for 3524 in order.",
+        "intro": "Arrange the digits from biggest to smallest and smallest to biggest, then subtract. Repeat, and you always reach 6174. Indian mathematician D. R. Kaprekar found this.",
+        "items": [
+          {
+            "icon": "🔢",
+            "text": "Start with 3524",
+            "say": "Any four digits, not all the same."
+          },
+          {
+            "icon": "⬇️",
+            "text": "5432 − 2345 = 3087",
+            "say": "Biggest minus smallest."
+          },
+          {
+            "icon": "🔁",
+            "text": "8730 − 0378 = 8352",
+            "say": "Do it again with 3087."
+          },
+          {
+            "icon": "🎯",
+            "text": "8532 − 2358 = 6174",
+            "say": "We reached 6174!"
+          }
+        ],
+        "hintWrong": "Not quite. Each subtraction uses the answer of the one before.",
+        "doneText": "Kaprekar's magic works!"
+      }
+    },
+    {
+      "label": "Estimate it",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each question onto its best estimate.",
+        "intro": "Estimates do not need to be exact, just sensible.",
+        "pairs": [
+          [
+            {
+              "text": "Students in your school"
+            },
+            {
+              "text": "Hundreds"
+            },
+            "Most schools have a few hundred children."
+          ],
+          [
+            {
+              "text": "Steps you walk in a day"
+            },
+            {
+              "text": "Thousands"
+            },
+            "A few thousand steps."
+          ],
+          [
+            {
+              "text": "Hairs on your head"
+            },
+            {
+              "text": "About a lakh"
+            },
+            "Roughly one lakh hairs."
+          ],
+          [
+            {
+              "text": "Children in your class"
+            },
+            {
+              "text": "Tens"
+            },
+            "Usually between 20 and 50."
+          ]
+        ],
+        "doneText": "Sensible estimates!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which is a palindrome?",
+            "options": ["5665", "5656", "5566", "65566"],
+            "answer": 0,
+            "explain": "5665 reads the same both ways."
+          },
+          {
+            "q": "The Kaprekar routine on four digits always ends at",
+            "options": ["6174", "1000", "9999", "1234"],
+            "answer": 0,
+            "explain": "6174 is called Kaprekar's constant."
+          },
+          {
+            "type": "truefalse",
+            "q": "Adding a number to its reverse sometimes gives a palindrome.",
+            "answer": true,
+            "explain": "Like 23 plus 32 is 55."
+          }
+        ]
+      }
+    }
+  ]
+}

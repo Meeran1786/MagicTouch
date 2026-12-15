@@ -1,0 +1,202 @@
+{
+  "id": "c06-science-separation",
+  "level": "class-6",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Methods of separation in everyday life",
+  "icon": "🥣",
+  "topic": "Handpicking, winnowing, sieving, sedimentation, filtration, evaporation",
+  "concept": "science.chemistry.separation-6",
+  "sfx": "",
+  "doneText": "Chapter complete! You can separate anything.",
+  "steps": [
+    {
+      "label": "Which method?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each everyday job by the way we separate things.",
+        "intro": "We pick by hand, blow away with wind, sieve by size, or filter out solids from liquids.",
+        "bins": [
+          {
+            "id": "h",
+            "label": "✋ Handpicking"
+          },
+          {
+            "id": "w",
+            "label": "🌬️ Winnowing"
+          },
+          {
+            "id": "s",
+            "label": "🥣 Sieving"
+          },
+          {
+            "id": "f",
+            "label": "🫖 Filtration"
+          }
+        ],
+        "items": [
+          {
+            "text": "Removing small stones from rice",
+            "bin": "h",
+            "say": "The stones are few and easy to see."
+          },
+          {
+            "text": "Separating husk from grain",
+            "bin": "w",
+            "say": "Wind blows the light husk away."
+          },
+          {
+            "text": "Removing bran from flour",
+            "bin": "s",
+            "say": "Fine flour passes through the holes."
+          },
+          {
+            "text": "Separating sand from gravel at a building site",
+            "bin": "s",
+            "say": "A big sieve sorts by size."
+          },
+          {
+            "text": "Making tea: removing the leaves",
+            "bin": "f",
+            "say": "A strainer filters the leaves out."
+          },
+          {
+            "text": "Cleaning muddy water",
+            "bin": "f",
+            "say": "A cloth or filter paper holds back the mud."
+          }
+        ],
+        "doneText": "Every job has its method!"
+      }
+    },
+    {
+      "label": "Get salt from sea water",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps of a salt pan in order.",
+        "intro": "Sea water is let into shallow pans and the Sun's heat evaporates the water, leaving salt behind.",
+        "items": [
+          {
+            "icon": "🌊",
+            "text": "Let sea water into shallow pans",
+            "say": "Shallow pans spread the water out."
+          },
+          {
+            "icon": "☀️",
+            "text": "Leave it in the sun for days",
+            "say": "The water evaporates."
+          },
+          {
+            "icon": "🧂",
+            "text": "Collect the salt crystals left behind",
+            "say": "Salt does not evaporate."
+          },
+          {
+            "icon": "💧",
+            "text": "Wash and dry it to make it pure",
+            "say": "Then it is packed and sold."
+          }
+        ],
+        "hintWrong": "Not quite. What must happen before the salt appears?",
+        "doneText": "Salt from the sea!"
+      }
+    },
+    {
+      "label": "Separate it",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each mixture onto the best way to separate it.",
+        "intro": "Each method uses a difference between the parts: size, boiling point, density or how fast they move on paper.",
+        "pairs": [
+          [
+            {
+              "text": "Ink dyes"
+            },
+            {
+              "text": "Chromatography"
+            },
+            "The dyes climb the paper at different speeds."
+          ],
+          [
+            {
+              "text": "Acetone and water"
+            },
+            {
+              "text": "Distillation"
+            },
+            "They boil at very different temperatures."
+          ],
+          [
+            {
+              "text": "Cream from milk"
+            },
+            {
+              "text": "Centrifugation"
+            },
+            "Spinning fast pushes the heavier part out and leaves the light cream."
+          ],
+          [
+            {
+              "text": "Oil and water"
+            },
+            {
+              "text": "Separating funnel"
+            },
+            "Oil floats on water; open the tap to let the water out first."
+          ],
+          [
+            {
+              "text": "Salt from sea water"
+            },
+            {
+              "text": "Evaporation"
+            },
+            "The water goes off as vapour and the salt stays behind."
+          ],
+          [
+            {
+              "text": "Camphor and salt"
+            },
+            {
+              "text": "Sublimation"
+            },
+            "Camphor turns straight into vapour when heated; salt does not."
+          ]
+        ],
+        "doneText": "Every mixture separated!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which method separates butter from curd?",
+            "options": ["Churning", "Sieving", "Winnowing", "Handpicking"],
+            "answer": 0,
+            "explain": "Churning makes the lighter butter collect on top."
+          },
+          {
+            "q": "Muddy water is left still; the mud settles at the bottom. This is",
+            "options": ["sedimentation", "evaporation", "winnowing", "churning"],
+            "answer": 0,
+            "explain": "Heavy particles sink and settle."
+          },
+          {
+            "type": "truefalse",
+            "q": "We separate things to remove what we do not want or to collect what we need.",
+            "answer": true,
+            "explain": "Like removing stones from rice, or getting salt from sea water."
+          }
+        ]
+      }
+    }
+  ]
+}

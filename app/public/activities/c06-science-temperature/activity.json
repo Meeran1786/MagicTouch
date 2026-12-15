@@ -1,0 +1,186 @@
+{
+  "id": "c06-science-temperature",
+  "level": "class-6",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Temperature and its measurement",
+  "icon": "🌡️",
+  "topic": "Hot and cold, the Celsius scale, clinical and laboratory thermometers",
+  "concept": "science.physics.temperature",
+  "sfx": "",
+  "doneText": "Chapter complete! You can take the temperature.",
+  "steps": [
+    {
+      "label": "Read a laboratory thermometer",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Warm or cool the water. Watch the red liquid rise and fall.",
+        "intro": "Temperature tells how hot or cold something is. A laboratory thermometer reads from about minus 10 to 110 degrees Celsius.",
+        "sliders": [
+          {
+            "id": "c",
+            "label": "Temperature of the water",
+            "min": -10,
+            "max": 110,
+            "step": 1,
+            "value": 25,
+            "unit": "°C"
+          }
+        ],
+        "formulas": {},
+        "picture": "<svg viewBox=\"0 0 720 400\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"tpd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"tpb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"250\" y=\"40\" width=\"50\" height=\"300\" rx=\"25\" fill=\"#FFFFFF\" stroke=\"#631654\" stroke-width=\"4\" filter=\"url(#tpd)\"/><circle cx=\"275\" cy=\"346\" r=\"30\" fill=\"#CC3054\" stroke=\"#631654\" stroke-width=\"4\"/><rect x=\"266\" y=\"{320 - (260) * ((c) + 10) / 120}\" width=\"18\" height=\"{350 - (320 - (260) * ((c) + 10) / 120)}\" fill=\"#CC3054\"/><line x1=\"300\" y1=\"320.0\" x2=\"318\" y2=\"320.0\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"300\" y1=\"298.3\" x2=\"326\" y2=\"298.3\" stroke=\"#3D0E37\" stroke-width=\"2\"/><text x=\"334\" y=\"304.3\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">0</text><line x1=\"300\" y1=\"276.7\" x2=\"318\" y2=\"276.7\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"300\" y1=\"255.0\" x2=\"318\" y2=\"255.0\" stroke=\"#3D0E37\" stroke-width=\"2\"/><text x=\"334\" y=\"261.0\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">20</text><line x1=\"300\" y1=\"233.3\" x2=\"318\" y2=\"233.3\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"300\" y1=\"211.7\" x2=\"318\" y2=\"211.7\" stroke=\"#3D0E37\" stroke-width=\"2\"/><text x=\"334\" y=\"217.7\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">40</text><line x1=\"300\" y1=\"190.0\" x2=\"326\" y2=\"190.0\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"300\" y1=\"168.3\" x2=\"318\" y2=\"168.3\" stroke=\"#3D0E37\" stroke-width=\"2\"/><text x=\"334\" y=\"174.3\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">60</text><line x1=\"300\" y1=\"146.7\" x2=\"318\" y2=\"146.7\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"300\" y1=\"125.0\" x2=\"318\" y2=\"125.0\" stroke=\"#3D0E37\" stroke-width=\"2\"/><text x=\"334\" y=\"131.0\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">80</text><line x1=\"300\" y1=\"103.3\" x2=\"318\" y2=\"103.3\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"300\" y1=\"81.7\" x2=\"326\" y2=\"81.7\" stroke=\"#3D0E37\" stroke-width=\"2\"/><text x=\"334\" y=\"87.7\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\">100</text><line x1=\"300\" y1=\"60.0\" x2=\"318\" y2=\"60.0\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"240\" y1=\"{320 - (260) * ((c) + 10) / 120}\" x2=\"380\" y2=\"{320 - (260) * ((c) + 10) / 120}\" stroke=\"#E96E24\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><text x=\"200\" y=\"{320 - (260) * ((c) + 10) / 120 + 8}\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"end\">{c} °C</text><g transform=\"translate(560 190)\"><rect x=\"-120.0\" y=\"-100.0\" width=\"240\" height=\"200\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#tpd)\"/><text y=\"-20\" font-size=\"40\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{c} °C</text><text y=\"40\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - 1000 * max(0, c)))}\">Ice</text><text y=\"40\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\" opacity=\"{min(1, max(0, min(1000 * c, 1000 * (100 - c))))}\">Liquid water</text><text y=\"40\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - 1000 * max(0, 100 - c)))}\">Boiling water</text></g></svg>",
+        "solution": {
+          "title": "Reading",
+          "lines": ["The thermometer reads {c} °C"],
+          "note": "Hold the thermometer upright and keep your eye level with the top of the liquid."
+        },
+        "goals": [
+          {
+            "text": "Show the temperature at which ice melts.",
+            "inputs": [
+              {
+                "id": "c",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Pure ice melts at 0 degrees Celsius."
+          },
+          {
+            "text": "Now show where pure water boils at sea level.",
+            "inputs": [
+              {
+                "id": "c",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "say": "Water boils at 100 degrees Celsius."
+          }
+        ],
+        "doneText": "You can read a thermometer!"
+      }
+    },
+    {
+      "label": "Clinical or laboratory?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Which thermometer does each sentence describe?",
+        "intro": "A clinical thermometer measures body temperature. A laboratory thermometer measures other things over a wider range.",
+        "bins": [
+          {
+            "id": "c",
+            "label": "🩺 Clinical"
+          },
+          {
+            "id": "l",
+            "label": "🧪 Laboratory"
+          }
+        ],
+        "items": [
+          {
+            "text": "Reads from 35 to 42 degrees",
+            "bin": "c",
+            "say": "Body temperature stays in this range."
+          },
+          {
+            "text": "Has a kink so the reading stays",
+            "bin": "c",
+            "say": "Shake it down before use."
+          },
+          {
+            "text": "Checks if you have a fever",
+            "bin": "c",
+            "say": "Normal is about 37 degrees."
+          },
+          {
+            "text": "Reads from minus 10 to 110 degrees",
+            "bin": "l",
+            "say": "A wide range for experiments."
+          },
+          {
+            "text": "Measures boiling water",
+            "bin": "l",
+            "say": "A clinical thermometer would break."
+          },
+          {
+            "text": "Read while still in the liquid",
+            "bin": "l",
+            "say": "Its reading falls once taken out."
+          }
+        ],
+        "doneText": "Thermometers sorted!"
+      }
+    },
+    {
+      "label": "Coldest to hottest",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put these in order of temperature, coldest first.",
+        "intro": "All temperatures are approximate.",
+        "items": [
+          {
+            "icon": "🧊",
+            "text": "Melting ice: 0 °C",
+            "say": "The coldest here."
+          },
+          {
+            "icon": "💧",
+            "text": "Tap water: about 25 °C",
+            "say": "About room temperature."
+          },
+          {
+            "icon": "🌡️",
+            "text": "Healthy body: about 37 °C",
+            "say": "Normal body temperature."
+          },
+          {
+            "icon": "☕",
+            "text": "Hot tea: about 70 °C",
+            "say": "Hot enough to burn your tongue."
+          },
+          {
+            "icon": "🔥",
+            "text": "Boiling water: 100 °C",
+            "say": "The hottest here."
+          }
+        ],
+        "hintWrong": "Not quite. Think about touching each one, carefully!",
+        "doneText": "From ice to steam!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is the normal temperature of the human body?",
+            "options": ["About 37 °C", "About 27 °C", "About 47 °C", "100 °C"],
+            "answer": 0,
+            "explain": "About 37 degrees Celsius."
+          },
+          {
+            "q": "Why can't a clinical thermometer measure boiling water?",
+            "options": ["Its scale only goes up to 42 °C", "It is too long", "It has no liquid", "It reads in metres"],
+            "answer": 0,
+            "explain": "Boiling water is far hotter than 42 degrees."
+          },
+          {
+            "type": "truefalse",
+            "q": "Touch is a reliable way to measure temperature.",
+            "answer": false,
+            "explain": "Our skin can be fooled; a thermometer cannot."
+          }
+        ]
+      }
+    }
+  ]
+}

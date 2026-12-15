@@ -1,0 +1,207 @@
+{
+  "id": "c06-science-materials",
+  "level": "class-6",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Materials around us",
+  "icon": "🧱",
+  "topic": "Objects and materials, properties: lustre, transparency, floating and sinking, solubility",
+  "concept": "science.chemistry.materials-6",
+  "sfx": "",
+  "doneText": "Chapter complete! You know your materials.",
+  "steps": [
+    {
+      "label": "What is it made of?",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each object onto the material it is usually made of.",
+        "intro": "We choose a material for its properties: hard or soft, shiny, transparent, or easy to shape.",
+        "pairs": [
+          [
+            {
+              "text": "Window pane"
+            },
+            {
+              "text": "Glass"
+            },
+            "Glass lets light through."
+          ],
+          [
+            {
+              "text": "Cooking pot"
+            },
+            {
+              "text": "Metal"
+            },
+            "Metals let heat through and do not burn."
+          ],
+          [
+            {
+              "text": "School desk"
+            },
+            {
+              "text": "Wood"
+            },
+            "Wood is strong and easy to shape."
+          ],
+          [
+            {
+              "text": "Shirt"
+            },
+            {
+              "text": "Cotton"
+            },
+            "Cotton is soft and lets the skin breathe."
+          ],
+          [
+            {
+              "text": "Bucket"
+            },
+            {
+              "text": "Plastic"
+            },
+            "Plastic is light and waterproof."
+          ]
+        ],
+        "doneText": "Every object matched!"
+      }
+    },
+    {
+      "label": "Transparent, translucent or opaque?",
+      "activity": {
+        "template": "sort",
+        "instruction": "How much light passes through?",
+        "intro": "Transparent things let all light through, translucent things let some through, and opaque things block it and make shadows.",
+        "bins": [
+          {
+            "id": "t",
+            "label": "🪟 Transparent"
+          },
+          {
+            "id": "l",
+            "label": "🌫️ Translucent"
+          },
+          {
+            "id": "o",
+            "label": "🧱 Opaque"
+          }
+        ],
+        "items": [
+          {
+            "text": "Clear window glass",
+            "bin": "t",
+            "say": "You can see clearly through it."
+          },
+          {
+            "text": "Clean water",
+            "bin": "t",
+            "say": "Light passes straight through."
+          },
+          {
+            "text": "Butter paper",
+            "bin": "l",
+            "say": "Things look blurry through it."
+          },
+          {
+            "text": "Frosted glass",
+            "bin": "l",
+            "say": "Some light gets through."
+          },
+          {
+            "text": "Wooden door",
+            "bin": "o",
+            "say": "No light gets through."
+          },
+          {
+            "text": "Your hand",
+            "bin": "o",
+            "say": "It casts a shadow."
+          }
+        ],
+        "doneText": "Materials sorted!"
+      }
+    },
+    {
+      "label": "Sinks or floats?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each object put into a bucket of water.",
+        "intro": "Objects lighter than the same volume of water float. Heavier ones sink.",
+        "bins": [
+          {
+            "id": "f",
+            "label": "🛟 Floats"
+          },
+          {
+            "id": "s",
+            "label": "⬇️ Sinks"
+          }
+        ],
+        "items": [
+          {
+            "text": "Dry leaf",
+            "bin": "f",
+            "say": "Light and flat."
+          },
+          {
+            "text": "Wooden block",
+            "bin": "f",
+            "say": "Most wood floats."
+          },
+          {
+            "text": "Plastic bottle cap",
+            "bin": "f",
+            "say": "It is light and holds air."
+          },
+          {
+            "text": "Stone",
+            "bin": "s",
+            "say": "Stone is heavy for its size."
+          },
+          {
+            "text": "Iron key",
+            "bin": "s",
+            "say": "Iron is heavier than water."
+          },
+          {
+            "text": "Glass marble",
+            "bin": "s",
+            "say": "Glass sinks."
+          }
+        ],
+        "doneText": "Float and sink sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which material is lustrous, or shiny?",
+            "options": ["Copper", "Wood", "Cotton", "Paper"],
+            "answer": 0,
+            "explain": "Metals shine."
+          },
+          {
+            "q": "Which of these dissolves in water?",
+            "options": ["Salt", "Sand", "Chalk powder", "Sawdust"],
+            "answer": 0,
+            "explain": "Salt disappears into water."
+          },
+          {
+            "type": "truefalse",
+            "q": "Frosted glass is translucent.",
+            "answer": true,
+            "explain": "Some light passes, but you cannot see clearly through it."
+          }
+        ]
+      }
+    }
+  ]
+}
