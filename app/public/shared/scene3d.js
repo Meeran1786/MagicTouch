@@ -503,6 +503,19 @@ const KITS = {
       { cerebrum: V(0.2, 1.1, 0.6), cerebellum: V(-1.1, -0.7, 0.5), medulla: V(-0.3, -1.3, 0.25) },
     );
   },
+  // any other real object of ours (a flower, the digestive organs, a motor): its own model is the
+  // picture, and a soft plum pebble only holds its place if the file is missing
+  real(low) {
+    return specimen(
+      low,
+      (root) => {
+        const pebble = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), glossy(0xf7f1f5, { roughness: 0.6 }));
+        pebble.scale.set(1.4, 1, 1);
+        root.add(pebble);
+      },
+      {},
+    );
+  },
   eyeball(low) {
     return specimen(
       low,
@@ -2998,7 +3011,9 @@ function mount(holder, spec, opts) {
     pin.className = "s3d-pin";
     pin.style.background = l.color || "#631654";
     tags.appendChild(pin);
-    return { el, pin, part: l.part, at: kit.parts[l.part] || V(...(l.at || [0, 0, 0])) };
+    // a part the kit does not know yet gets its spot now, so a drop-in model can move it in place
+    if (!kit.parts[l.part]) kit.parts[l.part] = V(...(l.at || [0, 0, 0]));
+    return { el, pin, part: l.part, at: kit.parts[l.part] };
   });
   if (kit.ecg && spec.ecg !== false) {
     ecg = document.createElement("canvas");

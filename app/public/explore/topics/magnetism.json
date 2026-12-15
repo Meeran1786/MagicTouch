@@ -43,7 +43,59 @@
       "label": "Electric motor",
       "img": "/assets/explore/magnetism/motor.webp",
       "fact": "In a motor, a current-carrying coil in a magnetic field turns: electricity becomes motion.",
-      "facts": ["Fleming's left-hand rule gives the force's direction."]
+      "facts": ["Fleming's left-hand rule gives the force's direction."],
+      "children": [
+        {
+          "id": "armature",
+          "label": "Armature coil",
+          "img": {
+            "src": "/assets/explore/magnetism/motor.webp",
+            "focus": [51, 48],
+            "zoom": 2.2
+          },
+          "fact": "The armature is a coil of copper wire on an iron core; the current in it feels a force in the magnet's field and it turns."
+        },
+        {
+          "id": "field-magnets",
+          "label": "Field magnets",
+          "img": {
+            "src": "/assets/explore/magnetism/motor.webp",
+            "focus": [65, 70],
+            "zoom": 2.4
+          },
+          "fact": "The magnets round the coil give the magnetic field that pushes on the current."
+        },
+        {
+          "id": "commutator",
+          "label": "Commutator",
+          "img": {
+            "src": "/assets/explore/magnetism/motor.webp",
+            "focus": [29, 48],
+            "zoom": 2.6
+          },
+          "fact": "The split-ring commutator reverses the current in the coil every half turn, so it keeps turning the same way."
+        },
+        {
+          "id": "brushes",
+          "label": "Carbon brushes",
+          "img": {
+            "src": "/assets/explore/magnetism/motor.webp",
+            "focus": [19, 30],
+            "zoom": 2.6
+          },
+          "fact": "Brushes press on the commutator and carry the current from the battery into the turning coil."
+        },
+        {
+          "id": "shaft",
+          "label": "Shaft",
+          "img": {
+            "src": "/assets/explore/magnetism/motor.webp",
+            "focus": [91, 54],
+            "zoom": 2.4
+          },
+          "fact": "The shaft turns with the coil and drives a fan, a pump or a wheel."
+        }
+      ]
     },
     {
       "id": "mcb",
@@ -59,5 +111,20 @@
       "url": "https://ncert.nic.in/textbook.php"
     }
   ],
-  "credit": "Pictures: original MagicTouch images made with AI for Maqsusi EduTech (2026). Facts written by MagicTouch; check before approval."
+  "credit": "Pictures: original MagicTouch images made with AI for Maqsusi EduTech (2026). Facts written by MagicTouch; check before approval.",
+  "model3d": {
+    "kind": "real",
+    "model": {
+      "src": "/assets/explore/magnetism/motor-3d.glb",
+      "gloss": 0.3,
+      "credit": "3D motor: original MagicTouch model made with AI from our own motor picture (Maqsusi EduTech, 2026).",
+      "parts": {
+        "armature": [0, 0, 0.6],
+        "field-magnets": [0.5, -0.5, 0.6],
+        "commutator": [-0.7, 0, 0.6],
+        "brushes": [-1.0, 0.4, 0.6],
+        "shaft": [1.8, 0, 0]
+      }
+    }
+  }
 }
