@@ -1,0 +1,233 @@
+{
+  "id": "c07-maths-data",
+  "level": "class-7",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Connecting the dots",
+  "icon": "📊",
+  "topic": "Mean, median and mode, choosing a graph",
+  "concept": "maths.data.averages",
+  "sfx": "",
+  "doneText": "Chapter complete! Data tells you stories.",
+  "steps": [
+    {
+      "label": "Mean and median",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change your own mark and add a bonus to everyone. Watch the mean and the median.",
+        "intro": "Five friends took a test out of 10. The mean shares the total equally; the median is the middle mark when the marks are in order.",
+        "sliders": [
+          {
+            "id": "x",
+            "label": "Your mark, x",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Bonus for everyone",
+            "min": 0,
+            "max": 3,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "M": "(30 + x) / 5 + b",
+          "Md": "max(7, min(8, x)) + b"
+        },
+        "picture": "<svg viewBox=\"0 0 780 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"dad\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"dab\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><line x1=\"50\" y1=\"370\" x2=\"480\" y2=\"370\" stroke=\"#631654\" stroke-width=\"3\"/><rect x=\"70\" y=\"{370 - 26*(6 + b)}\" width=\"56\" height=\"{26*(6 + b) + 0.5}\" rx=\"6\" fill=\"#631654\" opacity=\".85\" filter=\"url(#dad)\"/><text x=\"98\" y=\"{370 - 26*(6 + b) - 8}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{6 + b}</text><text x=\"98\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Asha</text><rect x=\"152\" y=\"{370 - 26*(8 + b)}\" width=\"56\" height=\"{26*(8 + b) + 0.5}\" rx=\"6\" fill=\"#631654\" opacity=\".85\" filter=\"url(#dad)\"/><text x=\"180\" y=\"{370 - 26*(8 + b) - 8}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{8 + b}</text><text x=\"180\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Ravi</text><rect x=\"234\" y=\"{370 - 26*(9 + b)}\" width=\"56\" height=\"{26*(9 + b) + 0.5}\" rx=\"6\" fill=\"#631654\" opacity=\".85\" filter=\"url(#dad)\"/><text x=\"262\" y=\"{370 - 26*(9 + b) - 8}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{9 + b}</text><text x=\"262\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Meena</text><rect x=\"316\" y=\"{370 - 26*(7 + b)}\" width=\"56\" height=\"{26*(7 + b) + 0.5}\" rx=\"6\" fill=\"#631654\" opacity=\".85\" filter=\"url(#dad)\"/><text x=\"344\" y=\"{370 - 26*(7 + b) - 8}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{7 + b}</text><text x=\"344\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Arjun</text><rect x=\"398\" y=\"{370 - 26*(x + b)}\" width=\"56\" height=\"{26*(x + b) + 0.5}\" rx=\"6\" fill=\"#CC3054\" opacity=\".85\" filter=\"url(#dad)\"/><text x=\"426\" y=\"{370 - 26*(x + b) - 8}\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{x + b}</text><text x=\"426\" y=\"396\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">You</text><line x1=\"50\" y1=\"{370 - 26*M}\" x2=\"480\" y2=\"{370 - 26*M}\" stroke=\"#2FA86A\" stroke-width=\"4\" stroke-dasharray=\"10 7\"/><text x=\"486\" y=\"{370 - 26*M + 6}\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\">mean</text><g transform=\"translate(650 170)\"><rect x=\"-110\" y=\"-90\" width=\"220\" height=\"180\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#dad)\"/><text y=\"-30\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">Mean {M:1}</text><text y=\"20\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">Median {Md}</text><text y=\"64\" font-size=\"20\" font-weight=\"700\" fill=\"#631654\" text-anchor=\"middle\">Range {max(9, x) - min(6, x)}</text></g></svg>",
+        "solution": {
+          "title": "Working it out",
+          "lines": ["Mean = (6 + 8 + 9 + 7 + {x}) ÷ 5 + {b} = {M:1}", "Median = middle of the five marks = {Md}"]
+        },
+        "goals": [
+          {
+            "text": "With no bonus, make the mean exactly 7.",
+            "inputs": [
+              {
+                "id": "b",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 7,
+                "tol": 0.001
+              }
+            ],
+            "say": "The total must be 35, so your mark is 5."
+          },
+          {
+            "text": "Now give everyone a bonus of 2.",
+            "inputs": [
+              {
+                "id": "x",
+                "equals": 5,
+                "tol": 0.001
+              },
+              {
+                "id": "b",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "Every mark goes up by 2, so the mean and the median both go up by 2."
+          },
+          {
+            "text": "Make the median 10.",
+            "outputs": [
+              {
+                "id": "Md",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "say": "With a bonus of 2, any mark of 8 or more puts 8 plus 2 in the middle."
+          }
+        ],
+        "doneText": "Mean and median under control!"
+      }
+    },
+    {
+      "label": "Mean, median or mode?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Which one answers each question best?",
+        "intro": "The mean shares the total equally. The median is the middle value. The mode is the most common value.",
+        "bins": [
+          {
+            "id": "a",
+            "label": "➗ Mean"
+          },
+          {
+            "id": "m",
+            "label": "📍 Median"
+          },
+          {
+            "id": "o",
+            "label": "👟 Mode"
+          }
+        ],
+        "items": [
+          {
+            "text": "Which shoe size should a shop stock most?",
+            "bin": "o",
+            "say": "The most common size sells most."
+          },
+          {
+            "text": "Sharing the class's total marks equally",
+            "bin": "a",
+            "say": "That is the mean."
+          },
+          {
+            "text": "Typical house price when one house is a palace",
+            "bin": "m",
+            "say": "One huge value does not pull the median."
+          },
+          {
+            "text": "Favourite colour of the class",
+            "bin": "o",
+            "say": "Colours have no middle or average."
+          },
+          {
+            "text": "Average rainfall per day in a month",
+            "bin": "a",
+            "say": "Total rain divided by the days."
+          },
+          {
+            "text": "Middle height in a line of students",
+            "bin": "m",
+            "say": "Line them up by height and take the middle."
+          }
+        ],
+        "doneText": "Right tool every time!"
+      }
+    },
+    {
+      "label": "Which graph?",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each set of data onto the best way to show it.",
+        "intro": "Bar graphs compare groups, line graphs show change over time, pie charts show parts of a whole.",
+        "pairs": [
+          [
+            {
+              "text": "Marks of 5 friends in maths"
+            },
+            {
+              "text": "Bar graph"
+            },
+            "Each friend gets a bar."
+          ],
+          [
+            {
+              "text": "A child's height every year"
+            },
+            {
+              "text": "Line graph"
+            },
+            "It shows change over time."
+          ],
+          [
+            {
+              "text": "How a family spends its money"
+            },
+            {
+              "text": "Pie chart"
+            },
+            "Parts of one whole."
+          ],
+          [
+            {
+              "text": "Tally of birds seen in a park"
+            },
+            {
+              "text": "Pictograph"
+            },
+            "One bird picture for every few birds."
+          ]
+        ],
+        "doneText": "Every graph in its place!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is the mean of 4, 6, 8, 10 and 12?",
+            "options": ["8", "10", "40", "6"],
+            "answer": 0,
+            "explain": "The total is 40, shared among 5 numbers."
+          },
+          {
+            "q": "What is the median of 3, 9, 1, 7, 5?",
+            "options": ["5", "1", "7", "9"],
+            "answer": 0,
+            "explain": "In order: 1, 3, 5, 7, 9. The middle one is 5."
+          },
+          {
+            "type": "truefalse",
+            "q": "Adding one very large value changes the mean more than the median.",
+            "answer": true,
+            "explain": "The mean uses every value; the median only the middle."
+          }
+        ]
+      }
+    }
+  ]
+}

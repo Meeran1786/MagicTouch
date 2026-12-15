@@ -1,0 +1,223 @@
+{
+  "id": "c07-maths-triangles",
+  "level": "class-7",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "A tale of three intersecting lines",
+  "icon": "🔺",
+  "topic": "Triangles: angle sum, triangle inequality, kinds of triangles",
+  "concept": "maths.geometry.triangle-angles",
+  "sfx": "",
+  "doneText": "Chapter complete! You know your triangles.",
+  "steps": [
+    {
+      "label": "Angles of a triangle",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change two angles. See what the third angle must be.",
+        "intro": "Three lines that meet in pairs make a triangle. Its three angles always add up to 180 degrees.",
+        "sliders": [
+          {
+            "id": "A",
+            "label": "Left angle",
+            "min": 20,
+            "max": 120,
+            "step": 5,
+            "value": 50,
+            "unit": "°"
+          },
+          {
+            "id": "B",
+            "label": "Right angle of the base",
+            "min": 20,
+            "max": 120,
+            "step": 5,
+            "value": 70,
+            "unit": "°"
+          }
+        ],
+        "formulas": {
+          "C": "180 - A - B",
+          "L": "max(0, min(380, 210 * sin(A + B) / (sin(A) * sin(B))))",
+          "X0": "360 - max(0, min(380, 210 * sin(A + B) / (sin(A) * sin(B)))) / 2",
+          "PX": "360 - L / 2 + L * sin(B) * cos(A) / max(0.01, sin(A + B))",
+          "PY": "300 - L * sin(A) * sin(B) / max(0.01, sin(A + B))"
+        },
+        "picture": "<svg viewBox=\"0 0 720 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"trd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"trb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><polygon points=\"{X0},300 {X0 + L},300 {PX},{PY}\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"5\" stroke-linejoin=\"round\" opacity=\"{min(1, max(0, C))}\" filter=\"url(#trd)\"/><text x=\"{X0 + 34}\" y=\"288\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">{A}°</text><text x=\"{X0 + L - 34}\" y=\"288\" font-size=\"22\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"end\">{B}°</text><text x=\"{PX}\" y=\"{PY + 36}\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(1, max(0, C))}\">{C}°</text><text x=\"360\" y=\"200\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - C))}\">No triangle: the lines never meet</text><g transform=\"translate(360 345)\"><rect x=\"-210.0\" y=\"-26.0\" width=\"420\" height=\"52\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#trd)\"/><text y=\"9\" font-size=\"24\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{A}° + {B}° + {C}° = 180°</text></g></svg>",
+        "solution": {
+          "title": "Angle sum",
+          "lines": ["Third angle = 180° − {A}° − {B}° = {C}°"]
+        },
+        "goals": [
+          {
+            "text": "Make an equilateral triangle: all angles equal.",
+            "inputs": [
+              {
+                "id": "A",
+                "equals": 60,
+                "tol": 0.001
+              },
+              {
+                "id": "B",
+                "equals": 60,
+                "tol": 0.001
+              }
+            ],
+            "say": "Each angle is 60 degrees."
+          },
+          {
+            "text": "Make the top angle a right angle.",
+            "outputs": [
+              {
+                "id": "C",
+                "equals": 90,
+                "tol": 0.001
+              }
+            ],
+            "say": "The other two angles add up to 90 degrees."
+          }
+        ],
+        "doneText": "Every triangle adds up to 180 degrees!"
+      }
+    },
+    {
+      "label": "Can these sides make a triangle?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each set of three sticks.",
+        "intro": "Any two sides of a triangle together must be longer than the third side.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "🔺 Triangle"
+          },
+          {
+            "id": "n",
+            "label": "🚫 No triangle"
+          }
+        ],
+        "items": [
+          {
+            "text": "3, 4, 5",
+            "bin": "y",
+            "say": "3 plus 4 is more than 5."
+          },
+          {
+            "text": "2, 3, 6",
+            "bin": "n",
+            "say": "2 plus 3 is only 5, less than 6."
+          },
+          {
+            "text": "5, 5, 5",
+            "bin": "y",
+            "say": "An equilateral triangle."
+          },
+          {
+            "text": "4, 4, 8",
+            "bin": "n",
+            "say": "4 plus 4 is exactly 8: the sticks lie flat."
+          },
+          {
+            "text": "6, 7, 12",
+            "bin": "y",
+            "say": "6 plus 7 is 13, just more than 12."
+          },
+          {
+            "text": "1, 2, 10",
+            "bin": "n",
+            "say": "The short sticks can never reach."
+          }
+        ],
+        "doneText": "You know the triangle rule!"
+      }
+    },
+    {
+      "label": "Kinds of triangles",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each name onto its description.",
+        "intro": "Triangles are named by their sides and by their angles.",
+        "pairs": [
+          [
+            {
+              "text": "Equilateral"
+            },
+            {
+              "text": "All three sides equal"
+            },
+            "Its angles are all 60 degrees too."
+          ],
+          [
+            {
+              "text": "Isosceles"
+            },
+            {
+              "text": "Two sides equal"
+            },
+            "The angles opposite them are equal."
+          ],
+          [
+            {
+              "text": "Scalene"
+            },
+            {
+              "text": "No sides equal"
+            },
+            "All three sides differ."
+          ],
+          [
+            {
+              "text": "Right-angled"
+            },
+            {
+              "text": "One angle is 90°"
+            },
+            "Like the corner of a book."
+          ],
+          [
+            {
+              "text": "Obtuse-angled"
+            },
+            {
+              "text": "One angle more than 90°"
+            },
+            "Only one angle can be that big."
+          ]
+        ],
+        "doneText": "Every triangle named!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Two angles of a triangle are 45 and 65 degrees. The third angle is",
+            "options": ["70°", "80°", "110°", "60°"],
+            "answer": 0,
+            "explain": "180 minus 110 is 70."
+          },
+          {
+            "q": "Which can be the sides of a triangle?",
+            "options": ["5, 6, 10", "2, 2, 5", "3, 4, 8", "1, 5, 7"],
+            "answer": 0,
+            "explain": "5 plus 6 is 11, more than 10."
+          },
+          {
+            "type": "truefalse",
+            "q": "A triangle can have two right angles.",
+            "answer": false,
+            "explain": "Two right angles already make 180 degrees, leaving nothing for the third."
+          }
+        ]
+      }
+    }
+  ]
+}

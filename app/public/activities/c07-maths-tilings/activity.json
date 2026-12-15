@@ -1,0 +1,183 @@
+{
+  "id": "c07-maths-tilings",
+  "level": "class-7",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Constructions and tilings",
+  "icon": "🐝",
+  "topic": "Ruler and compass constructions, regular polygons, tiling patterns",
+  "concept": "maths.geometry.tilings",
+  "sfx": "",
+  "doneText": "Chapter complete! You can build and tile like an artisan.",
+  "steps": [
+    {
+      "label": "Which shapes tile a floor?",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the number of sides. See how many corners fit around a point.",
+        "intro": "A regular polygon tiles a floor on its own when its corner angle divides 360 degrees exactly.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Number of sides",
+            "min": 3,
+            "max": 12,
+            "step": 1,
+            "value": 5,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "I": "180 * (n - 2) / n",
+          "t": "360 / (180 * (n - 2) / n)"
+        },
+        "picture": "<svg viewBox=\"0 0 720 360\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"tld\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"tlb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><polygon points=\"{170 + 120 * cos(90 + 360 * min(0, n) / n)},{180 - 120 * sin(90 + 360 * min(0, n) / n)} {170 + 120 * cos(90 + 360 * min(1, n) / n)},{180 - 120 * sin(90 + 360 * min(1, n) / n)} {170 + 120 * cos(90 + 360 * min(2, n) / n)},{180 - 120 * sin(90 + 360 * min(2, n) / n)} {170 + 120 * cos(90 + 360 * min(3, n) / n)},{180 - 120 * sin(90 + 360 * min(3, n) / n)} {170 + 120 * cos(90 + 360 * min(4, n) / n)},{180 - 120 * sin(90 + 360 * min(4, n) / n)} {170 + 120 * cos(90 + 360 * min(5, n) / n)},{180 - 120 * sin(90 + 360 * min(5, n) / n)} {170 + 120 * cos(90 + 360 * min(6, n) / n)},{180 - 120 * sin(90 + 360 * min(6, n) / n)} {170 + 120 * cos(90 + 360 * min(7, n) / n)},{180 - 120 * sin(90 + 360 * min(7, n) / n)} {170 + 120 * cos(90 + 360 * min(8, n) / n)},{180 - 120 * sin(90 + 360 * min(8, n) / n)} {170 + 120 * cos(90 + 360 * min(9, n) / n)},{180 - 120 * sin(90 + 360 * min(9, n) / n)} {170 + 120 * cos(90 + 360 * min(10, n) / n)},{180 - 120 * sin(90 + 360 * min(10, n) / n)} {170 + 120 * cos(90 + 360 * min(11, n) / n)},{180 - 120 * sin(90 + 360 * min(11, n) / n)} {170 + 120 * cos(90 + 360 * min(12, n) / n)},{180 - 120 * sin(90 + 360 * min(12, n) / n)}\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"5\" stroke-linejoin=\"round\" filter=\"url(#tld)\"/><text x=\"170\" y=\"190\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{I}°</text><g transform=\"translate(500 180) rotate({-0 * I})\" opacity=\"{min(1, max(0, t - 0))}\"><path d=\"M0 0 L120 0 A120 120 0 0 0 {120 * cos(I)} {-120 * sin(I)} Z\" fill=\"#631654\" fill-opacity=\".8\" stroke=\"#FFFFFF\" stroke-width=\"3\"/></g><g transform=\"translate(500 180) rotate({-1 * I})\" opacity=\"{min(1, max(0, t - 1))}\"><path d=\"M0 0 L120 0 A120 120 0 0 0 {120 * cos(I)} {-120 * sin(I)} Z\" fill=\"#E96E24\" fill-opacity=\".8\" stroke=\"#FFFFFF\" stroke-width=\"3\"/></g><g transform=\"translate(500 180) rotate({-2 * I})\" opacity=\"{min(1, max(0, t - 2))}\"><path d=\"M0 0 L120 0 A120 120 0 0 0 {120 * cos(I)} {-120 * sin(I)} Z\" fill=\"#CC3054\" fill-opacity=\".8\" stroke=\"#FFFFFF\" stroke-width=\"3\"/></g><g transform=\"translate(500 180) rotate({-3 * I})\" opacity=\"{min(1, max(0, t - 3))}\"><path d=\"M0 0 L120 0 A120 120 0 0 0 {120 * cos(I)} {-120 * sin(I)} Z\" fill=\"#F3A328\" fill-opacity=\".8\" stroke=\"#FFFFFF\" stroke-width=\"3\"/></g><g transform=\"translate(500 180) rotate({-4 * I})\" opacity=\"{min(1, max(0, t - 4))}\"><path d=\"M0 0 L120 0 A120 120 0 0 0 {120 * cos(I)} {-120 * sin(I)} Z\" fill=\"#2FA86A\" fill-opacity=\".8\" stroke=\"#FFFFFF\" stroke-width=\"3\"/></g><g transform=\"translate(500 180) rotate({-5 * I})\" opacity=\"{min(1, max(0, t - 5))}\"><path d=\"M0 0 L120 0 A120 120 0 0 0 {120 * cos(I)} {-120 * sin(I)} Z\" fill=\"#3D0E37\" fill-opacity=\".8\" stroke=\"#FFFFFF\" stroke-width=\"3\"/></g><circle cx=\"500\" cy=\"180\" r=\"124\" fill=\"none\" stroke=\"#3D0E37\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><text x=\"500\" y=\"340\" font-size=\"24\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - abs((t - round(t)) - 0) * 1000))}\">Tiles with no gaps!</text><text x=\"500\" y=\"340\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1000 * abs(t - round(t))))}\">Gap left at the corner</text></svg>",
+        "solution": {
+          "title": "Corner angle",
+          "lines": ["Each angle = 180° × ({n} − 2) ÷ {n} = {I}°", "360° ÷ {I}° = {t}"]
+        },
+        "goals": [
+          {
+            "text": "Find the shape where exactly 3 corners meet at a point.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 6,
+                "tol": 0.001
+              }
+            ],
+            "say": "Hexagons, like a honeycomb, 120 degrees each."
+          },
+          {
+            "text": "Now find the shape where exactly 6 meet.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "say": "Equilateral triangles, 60 degrees each."
+          }
+        ],
+        "doneText": "Only triangles, squares and hexagons tile on their own!"
+      }
+    },
+    {
+      "label": "Tiles on its own?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Can copies of this regular shape cover a floor with no gaps?",
+        "intro": "Check whether the corner angle divides 360 degrees.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "✅ Yes"
+          },
+          {
+            "id": "n",
+            "label": "🚫 No"
+          }
+        ],
+        "items": [
+          {
+            "text": "Equilateral triangle, 60°",
+            "bin": "y",
+            "say": "Six of them fit around a point."
+          },
+          {
+            "text": "Square, 90°",
+            "bin": "y",
+            "say": "Four of them fit."
+          },
+          {
+            "text": "Regular hexagon, 120°",
+            "bin": "y",
+            "say": "Three of them fit."
+          },
+          {
+            "text": "Regular pentagon, 108°",
+            "bin": "n",
+            "say": "Three leave a gap of 36 degrees."
+          },
+          {
+            "text": "Regular octagon, 135°",
+            "bin": "n",
+            "say": "Octagons need small squares to fill the gaps."
+          },
+          {
+            "text": "Regular decagon, 144°",
+            "bin": "n",
+            "say": "Two make 288, three make too much."
+          }
+        ],
+        "doneText": "Tiling rules found!"
+      }
+    },
+    {
+      "label": "Draw a perpendicular bisector",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the compass steps in order.",
+        "intro": "With a ruler and compass you can cut a line exactly in half at a right angle.",
+        "items": [
+          {
+            "icon": "📏",
+            "text": "Draw the line segment AB",
+            "say": "First the line to be cut."
+          },
+          {
+            "icon": "🧭",
+            "text": "Open the compass more than half of AB",
+            "say": "Otherwise the arcs will not meet."
+          },
+          {
+            "icon": "⭕",
+            "text": "Draw arcs above and below from A and from B",
+            "say": "Same opening both times."
+          },
+          {
+            "icon": "✏️",
+            "text": "Join the two crossing points",
+            "say": "This line cuts AB in half at 90 degrees."
+          }
+        ],
+        "hintWrong": "Not quite. Think about what you need before each step.",
+        "doneText": "A perfect construction!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is each angle of a regular hexagon?",
+            "options": ["120°", "60°", "108°", "135°"],
+            "answer": 0,
+            "explain": "720 degrees shared by 6 corners."
+          },
+          {
+            "q": "Which regular shape cannot tile a floor on its own?",
+            "options": ["Pentagon", "Square", "Triangle", "Hexagon"],
+            "answer": 0,
+            "explain": "108 degrees does not divide 360."
+          },
+          {
+            "type": "truefalse",
+            "q": "Every point on the perpendicular bisector of AB is the same distance from A and B.",
+            "answer": true,
+            "explain": "That is why the compass arcs meet on it."
+          }
+        ]
+      }
+    }
+  ]
+}

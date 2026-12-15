@@ -1,0 +1,220 @@
+{
+  "id": "c07-maths-large-numbers",
+  "level": "class-7",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Large numbers around us",
+  "icon": "🔟",
+  "topic": "Lakhs and crores, millions and billions, comparing and rounding",
+  "concept": "maths.number.large-numbers",
+  "sfx": "",
+  "doneText": "Chapter complete! Big numbers hold no fear.",
+  "steps": [
+    {
+      "label": "Lakhs, crores and millions",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Build a number from crores, lakhs, thousands and ones. Read it in millions too.",
+        "intro": "In the Indian system we group digits as thousands, lakhs and crores. In the international system we use thousands, millions and billions.",
+        "sliders": [
+          {
+            "id": "c",
+            "label": "Crores",
+            "min": 0,
+            "max": 9,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          },
+          {
+            "id": "l",
+            "label": "Lakhs",
+            "min": 0,
+            "max": 99,
+            "step": 1,
+            "value": 5,
+            "unit": ""
+          },
+          {
+            "id": "k",
+            "label": "Thousands",
+            "min": 0,
+            "max": 99,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          },
+          {
+            "id": "o",
+            "label": "Ones",
+            "min": 0,
+            "max": 999,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "N": "c * 10000000 + l * 100000 + k * 1000 + o",
+          "M": "(c * 10000000 + l * 100000 + k * 1000 + o) / 1000000"
+        },
+        "picture": "<svg viewBox=\"0 0 660 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"lnd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"lnb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><g transform=\"translate(90 120)\"><rect x=\"-70\" y=\"-50\" width=\"140\" height=\"100\" rx=\"14\" fill=\"#631654\" filter=\"url(#lnd)\"/><text y=\"10\" font-size=\"38\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">{c}</text><text y=\"78\" font-size=\"18\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Crore</text></g><g transform=\"translate(250 120)\"><rect x=\"-70\" y=\"-50\" width=\"140\" height=\"100\" rx=\"14\" fill=\"#CC3054\" filter=\"url(#lnd)\"/><text y=\"10\" font-size=\"38\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">{l}</text><text y=\"78\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">Lakh</text></g><g transform=\"translate(410 120)\"><rect x=\"-70\" y=\"-50\" width=\"140\" height=\"100\" rx=\"14\" fill=\"#E96E24\" filter=\"url(#lnd)\"/><text y=\"10\" font-size=\"38\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">{k}</text><text y=\"78\" font-size=\"18\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">Thousand</text></g><g transform=\"translate(570 120)\"><rect x=\"-70\" y=\"-50\" width=\"140\" height=\"100\" rx=\"14\" fill=\"#2FA86A\" filter=\"url(#lnd)\"/><text y=\"10\" font-size=\"38\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\">{o}</text><text y=\"78\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">Ones</text></g><g transform=\"translate(330 300)\"><rect x=\"-300.0\" y=\"-55.0\" width=\"600\" height=\"110\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#lnd)\"/><text y=\"-12\" font-size=\"22\" font-weight=\"700\" fill=\"#3D0E37\" text-anchor=\"middle\">= {N} </text><text y=\"30\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">= {M} million</text></g></svg>",
+        "solution": {
+          "title": "Two ways to read it",
+          "lines": ["{c} crore {l} lakh {k} thousand {o}", "= {M} million"]
+        },
+        "goals": [
+          {
+            "text": "Make 1 crore. How many millions is it?",
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 10000000,
+                "tol": 0.001
+              }
+            ],
+            "say": "1 crore is 10 million."
+          },
+          {
+            "text": "Make two and a half million.",
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 2500000,
+                "tol": 0.001
+              }
+            ],
+            "say": "25 lakh is two and a half million."
+          }
+        ],
+        "doneText": "You can read big numbers both ways!"
+      }
+    },
+    {
+      "label": "Indian and international",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each Indian amount onto the same amount in the international system.",
+        "intro": "The digits are the same; only the commas and names change.",
+        "pairs": [
+          [
+            {
+              "text": "1 lakh"
+            },
+            {
+              "text": "100 thousand"
+            },
+            "1,00,000 is 100,000."
+          ],
+          [
+            {
+              "text": "10 lakh"
+            },
+            {
+              "text": "1 million"
+            },
+            "Ten lakh is one million."
+          ],
+          [
+            {
+              "text": "1 crore"
+            },
+            {
+              "text": "10 million"
+            },
+            "A crore has seven zeros."
+          ],
+          [
+            {
+              "text": "100 crore"
+            },
+            {
+              "text": "1 billion"
+            },
+            "Nine zeros."
+          ],
+          [
+            {
+              "text": "50 thousand"
+            },
+            {
+              "text": "Half a lakh"
+            },
+            "50,000 is half of 1,00,000."
+          ]
+        ],
+        "doneText": "Both systems matched!"
+      }
+    },
+    {
+      "label": "Smallest to largest",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put these real numbers in order, smallest first.",
+        "intro": "Compare the number of digits first, then the biggest place. All amounts are approximate.",
+        "items": [
+          {
+            "icon": "🏫",
+            "text": "Students in a big school: about 2 thousand",
+            "say": "Four digits."
+          },
+          {
+            "icon": "🏟️",
+            "text": "Seats in a big cricket stadium: about 1 lakh",
+            "say": "Six digits."
+          },
+          {
+            "icon": "🌃",
+            "text": "People in a big city: about 1 crore",
+            "say": "Eight digits."
+          },
+          {
+            "icon": "🇮🇳",
+            "text": "People in India: about 140 crore",
+            "say": "Ten digits."
+          },
+          {
+            "icon": "🌍",
+            "text": "People on Earth: about 800 crore",
+            "say": "That is about 8 billion."
+          }
+        ],
+        "hintWrong": "Not quite. Count the digits in each number.",
+        "doneText": "From a school to the whole world!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Round 4,67,382 to the nearest lakh.",
+            "options": ["5,00,000", "4,00,000", "4,70,000", "4,60,000"],
+            "answer": 0,
+            "explain": "67 thousand is more than half a lakh, so round up."
+          },
+          {
+            "q": "How many zeros are in 1 crore?",
+            "options": ["7", "5", "6", "9"],
+            "answer": 0,
+            "explain": "1 crore is 1 followed by 7 zeros."
+          },
+          {
+            "type": "truefalse",
+            "q": "1 million is the same as 10 lakh.",
+            "answer": true,
+            "explain": "Both are 1 followed by 6 zeros."
+          }
+        ]
+      }
+    }
+  ]
+}
