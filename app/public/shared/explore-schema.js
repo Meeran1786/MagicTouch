@@ -147,7 +147,7 @@ export function normalizeTopic(raw) {
 }
 
 // the 3D kits a topic may name (the code-built ones in /shared/scene3d.js that suit exploring)
-export const KITS3D = ["heart", "lungs", "eye", "cell", "atom", "molecule", "brain", "eyeball"];
+export const KITS3D = ["heart", "lungs", "eye", "cell", "atom", "molecule", "brain", "eyeball", "real"];
 function cleanModel(m) {
   if (!m || typeof m !== "object" || !KITS3D.includes(m.kind)) return null;
   const parts = {};

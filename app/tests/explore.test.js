@@ -212,7 +212,7 @@ test("POST /api/ai/explore: logged-in wall, AI add-on, mind map with library pic
 });
 
 test("a topic may carry a live 3D model, and an asked subject finds its kit", async () => {
-  const { normalizeTopic, kitFor } = await import("../public/shared/explore-schema.js");
+  const { normalizeTopic, kitFor, flatNodes } = await import("../public/shared/explore-schema.js");
   const base = { title: "T", nodes: [{ label: "Aorta", fact: "x" }] };
   assert.deepEqual(
     normalizeTopic({ ...base, model3d: { kind: "heart", parts: { Coronary: "coronary-artery" } } }).model3d,
@@ -229,14 +229,14 @@ test("a topic may carry a live 3D model, and an asked subject finds its kit", as
   assert.equal(normalizeTopic(heart).model3d.kind, "heart");
   assert.equal(kitFor("the human brain"), "brain");
   // our own real models: every part they name is a branch of the topic, and the file is there
-  for (const id of ["human-eye", "human-brain", "heart"]) {
+  for (const id of ["human-eye", "human-brain", "heart", "flower-reproduction", "digestive-system", "magnetism"]) {
     const t = normalizeTopic(
       JSON.parse(fs.readFileSync(new URL(`../public/explore/topics/${id}.json`, import.meta.url))),
     );
     const m = t.model3d.model;
     assert.ok(fs.existsSync(new URL("../public" + m.src, import.meta.url)), m.src);
     if (id !== "heart") {
-      const ids = new Set(t.nodes.map((n) => n.id));
+      const ids = new Set(flatNodes(t).map((f) => f.node.id));
       for (const k of Object.keys(m.parts)) assert.ok(ids.has(k), `${id}: ${k}`);
     }
   }
