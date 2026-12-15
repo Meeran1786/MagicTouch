@@ -229,7 +229,18 @@ test("a topic may carry a live 3D model, and an asked subject finds its kit", as
   assert.equal(normalizeTopic(heart).model3d.kind, "heart");
   assert.equal(kitFor("the human brain"), "brain");
   // our own real models: every part they name is a branch of the topic, and the file is there
-  for (const id of ["human-eye", "human-brain", "heart", "flower-reproduction", "digestive-system", "magnetism"]) {
+  for (const id of [
+    "human-eye",
+    "human-brain",
+    "heart",
+    "flower-reproduction",
+    "digestive-system",
+    "magnetism",
+    "kidney",
+    "elephant",
+    "mendel-peas",
+    "electric-circuit",
+  ]) {
     const t = normalizeTopic(
       JSON.parse(fs.readFileSync(new URL(`../public/explore/topics/${id}.json`, import.meta.url))),
     );
