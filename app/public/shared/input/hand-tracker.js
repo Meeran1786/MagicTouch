@@ -13,7 +13,7 @@ const INDEX_FINGER_TIP = 8;
 export class HandTracker {
   static FINGER_GRACE_FRAMES = 3;
   // 1€ filter on the fingertip (camera px): steady when the hand holds still, quick when it moves
-  static FILTER = { minCutoff: 1.2, beta: 0.02, dCutoff: 1.0 };
+  static FILTER = { minCutoff: 0.8, beta: 0.02, dCutoff: 1.0 }; // steadier at rest, still quick on the move
 
   constructor({ camW = 640, camH = 480, maxHands = 1 } = {}) {
     this.camW = camW;
@@ -63,7 +63,7 @@ export class HandTracker {
       this._video.muted = true;
 
       this._stream = await navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: this.camW }, height: { ideal: this.camH } },
+        video: { width: { ideal: this.camW }, height: { ideal: this.camH }, frameRate: { ideal: 30 } },
         audio: false,
       });
       this._video.srcObject = this._stream;

@@ -347,14 +347,50 @@ function createCursor() {
     '<circle class="ring" cx="22" cy="22" r="19" transform="rotate(-90 22 22)" stroke-dasharray="119.4" stroke-dashoffset="119.4"/></svg>';
   document.body.appendChild(el);
   const ring = el.querySelector(".ring");
+  // The camera gives a new point 15-30 times a second; the cursor glides to it every screen frame
+  // (60 a second), so it moves smoothly instead of hopping. Reduced motion: no glide.
+  const GLIDE_MS = 35;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let shown = false,
+    tx = 0,
+    ty = 0,
+    cx = 0,
+    cy = 0,
+    last = 0,
+    raf = 0;
+  const draw = () => {
+    el.style.transform = `translate(${cx}px, ${cy}px)`;
+  };
+  const glide = (t) => {
+    raf = 0;
+    if (!shown) return;
+    const k = 1 - Math.exp(-Math.min(64, t - last) / GLIDE_MS);
+    last = t;
+    cx += (tx - cx) * k;
+    cy += (ty - cy) * k;
+    draw();
+    if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) raf = requestAnimationFrame(glide);
+  };
   return {
     show(p, down, progress = 0) {
       el.style.display = "block";
-      el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+      tx = p.x;
+      ty = p.y;
+      // first sight, or a jump across the screen: go straight there
+      if (!shown || still || Math.hypot(tx - cx, ty - cy) > 400) {
+        cx = tx;
+        cy = ty;
+        draw();
+      } else if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(glide);
+      }
+      shown = true;
       el.classList.toggle("down", !!down);
       ring.style.strokeDashoffset = String(119.4 * (1 - progress));
     },
     hide() {
+      shown = false;
       el.style.display = "none";
     },
     pulse(p) {
