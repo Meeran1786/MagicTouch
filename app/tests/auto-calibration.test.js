@@ -68,3 +68,20 @@ test("fitCalibration: a wrong dot (a reflection) is dropped; too few dots is no 
   assert.ok(fit && fit.used === 24, "used " + (fit && fit.used));
   assert.equal(fitCalibration(pairs.slice(0, 8)), null);
 });
+
+test("findSpot: a dim dot on a noisy, brighter picture (webcam raised its exposure) is still found", async () => {
+  const { blur3, medianOf } = await import("../public/shared/input/auto-calibration.js");
+  const w = 320,
+    h = 240,
+    raw = new Float32Array(w * h);
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++)
+      raw[y * w + x] = 30 + 12 * rnd() + Math.max(0, 40 - 14 * Math.hypot(x + 0.5 - 210.4, y + 0.5 - 60.2));
+  const off = medianOf(raw);
+  const diff = raw.map((v) => Math.max(0, v - off));
+  const s = findSpot(blur3(diff, w, h), w, h);
+  assert.ok(s, "spot found");
+  assert.ok(Math.hypot(s.x - 210.4, s.y - 60.2) < 1.5, JSON.stringify(s));
+});
