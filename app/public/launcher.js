@@ -10,6 +10,12 @@ import { MagicAudio } from "/shared/audio-engine.js";
 import { parseLessonRef } from "/shared/curriculum-schema.js";
 import { railFor, boardsFor, pickBoard, boardName, lessonInfo, packsFor, BOARD_KEY } from "/shared/wall-chapters.js";
 import { showBranding } from "/shared/branding.js";
+import { getInputMode, getTipSettings } from "/shared/input/config.js";
+
+// A link such as /wall/?input=hand&tip=red sets the input device once: save it now and take it out
+// of the address bar, so a reload keeps what is chosen later in Wall settings.
+getInputMode();
+getTipSettings();
 // the school's own logo and name on the sign-in page
 showBranding({
   logo: document.getElementById("brandLogo"),
