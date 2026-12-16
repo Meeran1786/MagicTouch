@@ -18,7 +18,9 @@ export const AUTO_COLS = 5;
 export const AUTO_ROWS = 5;
 const MIN_FOUND = 12; // fewer dots seen than this: the camera cannot see the screen well enough
 const SETTLE_MS = 700; // black screen: let the camera's exposure settle
-const DOT_MS = 320; // per dot: projector + camera delay before the picture shows it
+const GAP_MS = 120; // black between dots
+const STEP_MS = 70; // how often the camera picture is looked at while waiting
+const MAX_WAIT_MS = 1500; // longest wait for a dot to show (or the last one to go): camera + projector lag
 
 /** Screen positions (0-1 of the window) of the auto-calibration dots. pad: share of the edge left free. */
 export function autoGrid(cols = AUTO_COLS, rows = AUTO_ROWS, padX = 0.06, padY = 0.08) {
@@ -33,12 +35,22 @@ export function autoGrid(cols = AUTO_COLS, rows = AUTO_ROWS, padX = 0.06, padY =
  * The brightest new spot: diff is a Float32Array/Array of (frame - black frame) brightness, w x h.
  * Returns {x, y, strength} (sub-pixel centroid of the pixels above half the peak) or null.
  */
-export function findSpot(diff, w, h, { minPeak = 35, maxShare = 0.05 } = {}) {
-  let peak = 0;
-  for (let i = 0; i < diff.length; i++) if (diff[i] > peak) peak = diff[i];
+export function findSpot(diff, w, h, { minPeak = 20, maxShare = 0.05 } = {}) {
+  let peak = 0,
+    pi = 0;
+  for (let i = 0; i < diff.length; i++)
+    if (diff[i] > peak) {
+      peak = diff[i];
+      pi = i;
+    }
   if (peak < minPeak) return null;
   const t = peak * 0.5;
+  const px = (pi % w) + 0.5,
+    py = Math.floor(pi / w) + 0.5;
+  const win = Math.max(10, w * 0.05); // the dot itself: pixels this close to the brightest one
   let n = 0,
+    near = 0,
+    far = 0,
     sw = 0,
     sx = 0,
     sy = 0;
@@ -46,21 +58,51 @@ export function findSpot(diff, w, h, { minPeak = 35, maxShare = 0.05 } = {}) {
     for (let x = 0; x < w; x++) {
       const v = diff[y * w + x];
       if (v < t) continue;
-      const wgt = v - t;
       n++;
+      if (Math.hypot(x + 0.5 - px, y + 0.5 - py) > win) {
+        far++;
+        continue;
+      }
+      const wgt = v - t;
+      near++;
       sw += wgt;
       sx += (x + 0.5) * wgt;
       sy += (y + 0.5) * wgt;
     }
   if (!sw || n > w * h * maxShare) return null; // a big area changed: a person, or the room light
-  const cx = sx / sw,
-    cy = sy / sw;
-  // the lit pixels must sit together round the centroid (one dot, not two reflections)
-  let far = 0;
+  // somewhere else lit up nearly as much as the dot itself: two reflections, or a person moving
+  if (far > near) return null;
+  return { x: sx / sw, y: sy / sw, strength: peak };
+}
+
+/** Median of an array, from every 7th value (fast; the dot is far too small to move it). */
+export function medianOf(arr) {
+  const sample = [];
+  for (let i = 0; i < arr.length; i += 7) sample.push(arr[i]);
+  sample.sort((x, y) => x - y);
+  return sample.length ? sample[sample.length >> 1] : 0;
+}
+
+/** 3 x 3 box blur, in place of camera noise: a single hot pixel no longer looks like a dot. */
+export function blur3(src, w, h) {
+  const out = new Float32Array(src.length);
   for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) if (diff[y * w + x] >= t && Math.hypot(x + 0.5 - cx, y + 0.5 - cy) > 40) far++;
-  if (far > n * 0.1) return null;
-  return { x: cx, y: cy, strength: peak };
+    for (let x = 0; x < w; x++) {
+      let s = 0,
+        n = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        const yy = y + dy;
+        if (yy < 0 || yy >= h) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx;
+          if (xx < 0 || xx >= w) continue;
+          s += src[yy * w + xx];
+          n++;
+        }
+      }
+      out[y * w + x] = s / n;
+    }
+  return out;
 }
 
 /**
@@ -147,7 +189,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
  * Runs the automatic calibration on a full-window canvas with a running tracker.
  * tracker must expose its <video> as _video; camW/camH and mirroring follow the tracker, so the camera
  * points match what the tracker reports for a finger or pen.
- * Returns the fitted calibration ({homography, correction, error, used, pairs}) or null.
+ * Returns the fitted calibration ({homography, correction, error, used, pairs}), or
+ * { failed: true, found, total } when the camera saw too few dots, or null with no camera picture.
  */
 export async function runAutoCalibration({ canvas, tracker, onStatus = () => {} }) {
   const video = tracker && tracker._video;
@@ -187,7 +230,7 @@ export async function runAutoCalibration({ canvas, tracker, onStatus = () => {} 
   canvas.width = Math.round(w * dpr);
   canvas.height = Math.round(h * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const R = Math.max(18, Math.round(Math.min(w, h) * 0.025));
+  const R = Math.max(24, Math.round(Math.min(w, h) * 0.05)); // big enough to show on a far wall
   const paint = (dot, note) => {
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, w, h);
@@ -209,22 +252,47 @@ export async function runAutoCalibration({ canvas, tracker, onStatus = () => {} 
   const grid = autoGrid();
   const pairs = [];
   let black = null;
+  // the new spot in a camera picture, against the black picture (null: none)
+  const spotIn = (f) => {
+    const raw = new Float32Array(f.length);
+    for (let k = 0; k < f.length; k++) raw[k] = f[k] - black[k];
+    // webcams change their exposure on their own: take away the change of the whole picture
+    const off = medianOf(raw);
+    for (let k = 0; k < raw.length; k++) raw[k] = Math.max(0, raw[k] - off);
+    return findSpot(blur3(raw, W, Hh), W, Hh);
+  };
+  // wait (up to MAX_WAIT_MS) until the camera no longer shows the last dot: cameras and
+  // projectors lag, and measuring the last dot again would silently shift the whole mapping
+  const waitDark = async () => {
+    if (!black) return;
+    for (let t = 0; t < MAX_WAIT_MS && spotIn(gray()); t += STEP_MS) await wait(STEP_MS);
+  };
+  const intro = "Finding the screen automatically. Please stand clear of the wall.";
   for (let i = 0; i < grid.length; i++) {
     const dot = grid[i];
+    const note = `${intro}  ${i + 1} / ${grid.length}`;
+    onStatus(note);
+    paint(null, note);
+    await wait(GAP_MS);
+    await waitDark();
     if (dot.c === 0) {
       // a fresh black picture at the start of every row, in case the camera's exposure drifts
-      paint(null, "Finding the screen automatically. Please stand clear of the wall.");
-      await wait(i === 0 ? SETTLE_MS : 260);
+      await wait(i === 0 ? SETTLE_MS : 200);
       black = await average(3);
     }
-    const note = `Finding the screen automatically. Please stand clear of the wall.  ${i + 1} / ${grid.length}`;
-    onStatus(note);
     paint(dot, note);
-    await wait(DOT_MS);
-    const f = gray();
-    const diff = new Float32Array(f.length);
-    for (let k = 0; k < f.length; k++) diff[k] = Math.max(0, f[k] - black[k]);
-    const spot = findSpot(diff, W, Hh);
+    // wait until the camera shows the dot in the same place in two pictures running
+    let prev = null,
+      spot = null;
+    for (let t = 0; t < MAX_WAIT_MS; t += STEP_MS) {
+      await wait(STEP_MS);
+      const s2 = spotIn(gray());
+      if (s2 && prev && Math.hypot(s2.x - prev.x, s2.y - prev.y) < 1.5) {
+        spot = { x: (s2.x + prev.x) / 2, y: (s2.y + prev.y) / 2 };
+        break;
+      }
+      prev = s2;
+    }
     if (!spot) continue;
     let x = (spot.x / W) * camW;
     const y = (spot.y / Hh) * camH;
@@ -233,6 +301,9 @@ export async function runAutoCalibration({ canvas, tracker, onStatus = () => {} 
   }
   paint(null, "");
   const fit = fitCalibration(pairs);
-  if (!fit) return null;
+  console.info(`[calibration] automatic: camera saw ${pairs.length} of ${grid.length} dots`);
+  const track = video.srcObject && video.srcObject.getVideoTracks && video.srcObject.getVideoTracks()[0];
+  const camera = (track && track.label) || "";
+  if (!fit) return { failed: true, found: pairs.length, total: grid.length, camera };
   return { ...fit, pairs };
 }

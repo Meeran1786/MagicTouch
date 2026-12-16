@@ -541,7 +541,14 @@ export async function runCalibrationScreen({ canvas, statusEl, onTracker }) {
     } catch (e) {
       console.warn("[calibration] automatic calibration failed:", e);
     }
-    if (auto) {
+    if (auto && auto.failed) {
+      // say what happened before the 9 dots appear, so it is clear why
+      if (statusEl)
+        statusEl.textContent =
+          `The camera${auto.camera ? ` (${auto.camera})` : ""} saw only ${auto.found} of ${auto.total} dots, so touch the 9 dots instead. ` +
+          "Next time: check the camera sees the whole picture, and dim the room lights a little.";
+      await new Promise((r) => setTimeout(r, 4000));
+    } else if (auto) {
       try {
         localStorage.setItem(
           CAL_STORAGE_KEY,
