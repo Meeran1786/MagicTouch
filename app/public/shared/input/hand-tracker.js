@@ -3,6 +3,7 @@
 // finger_x / finger_y / finger_conf for the main hand (held through a few dropped
 // frames), and fingers[] with every fingertip seen this frame.
 import { HandLandmarker, FilesetResolver } from "/vendor/mediapipe-tasks/vision_bundle.mjs";
+import { PointFilter } from "./one-euro.js";
 
 const MODEL_URL = "/vendor/mediapipe-tasks/hand_landmarker.task";
 const WASM_URL = "/vendor/mediapipe-tasks/wasm";
@@ -10,8 +11,9 @@ const WASM_URL = "/vendor/mediapipe-tasks/wasm";
 const INDEX_FINGER_TIP = 8;
 
 export class HandTracker {
-  static FINGER_SMOOTH_N = 2;
   static FINGER_GRACE_FRAMES = 3;
+  // 1€ filter on the fingertip (camera px): steady when the hand holds still, quick when it moves
+  static FILTER = { minCutoff: 1.2, beta: 0.02, dCutoff: 1.0 };
 
   constructor({ camW = 640, camH = 480, maxHands = 1 } = {}) {
     this.camW = camW;
@@ -29,7 +31,10 @@ export class HandTracker {
     // (no grace period — a hand that drops out this frame just isn't here).
     this.fingers = [];
 
-    this._histories = Array.from({ length: maxHands }, () => []);
+    this._filters = Array.from({ length: maxHands }, () => new PointFilter(HandTracker.FILTER));
+    this.fps = 0; // camera frames analysed per second
+    this.detectMs = 0; // time the hand model takes per frame
+    this._lastFrameAt = 0;
     this._lostFrames = 0;
     this._landmarker = null;
     this._video = null;
@@ -85,6 +90,13 @@ export class HandTracker {
 
     const nowMs = performance.now();
     const result = this._landmarker.detectForVideo(this._video, nowMs);
+    const took = performance.now() - nowMs;
+    this.detectMs = this.detectMs ? this.detectMs * 0.9 + took * 0.1 : took;
+    if (this._lastFrameAt) {
+      const dt = nowMs - this._lastFrameAt;
+      if (dt > 0 && dt < 1000) this.fps = this.fps ? this.fps * 0.9 + (1000 / dt) * 0.1 : 1000 / dt;
+    }
+    this._lastFrameAt = nowMs;
 
     this.fingers = [];
     const handLandmarks = result.landmarks || [];
@@ -102,18 +114,8 @@ export class HandTracker {
       const x = (1 - lm.x) * this.camW;
       const y = lm.y * this.camH;
 
-      if (!this._histories[i]) this._histories[i] = [];
-      this._histories[i].push([x, y]);
-      if (this._histories[i].length > HandTracker.FINGER_SMOOTH_N) this._histories[i].shift();
-
-      let ax = 0,
-        ay = 0;
-      for (const p of this._histories[i]) {
-        ax += p[0];
-        ay += p[1];
-      }
-      ax /= this._histories[i].length;
-      ay /= this._histories[i].length;
+      if (!this._filters[i]) this._filters[i] = new PointFilter(HandTracker.FILTER);
+      const [ax, ay] = this._filters[i].filter(x, y, nowMs);
 
       this.fingers.push({ x: ax, y: ay, conf });
     }
@@ -135,7 +137,7 @@ export class HandTracker {
       return;
     }
 
-    this._histories = Array.from({ length: this.maxHands }, () => []);
+    this._filters.forEach((f) => f.reset());
     this.finger_x = -1;
     this.finger_y = -1;
     this.finger_conf = 0;
