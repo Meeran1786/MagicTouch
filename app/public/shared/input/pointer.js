@@ -21,7 +21,7 @@
 // that frame <iframe data-mt-input="forward">: this page keeps the one camera tracker and sends
 // taps inside the frame to the element under the pen there, in the frame's own coordinates, and
 // the page in the frame starts no tracker of its own.
-import { applyHomography } from "./homography.js";
+import { mapPoint } from "./auto-calibration.js";
 import { calStorageKey, createTracker, getInputMode } from "./config.js";
 
 const CAM_W = 640;
@@ -165,7 +165,10 @@ function releaseTracker() {
 function loadHomography() {
   try {
     const saved = JSON.parse(localStorage.getItem(calStorageKey()) || "null");
-    return saved && saved.screen ? saved.homography : null;
+    // { homography, correction }: the correction grid comes from the automatic calibration
+    return saved && saved.screen && saved.homography
+      ? { homography: saved.homography, correction: saved.correction }
+      : null;
   } catch {
     return null;
   }
@@ -173,7 +176,7 @@ function loadHomography() {
 
 function toScreen(camX, camY) {
   if (!homography || camX < 0) return null;
-  const p = applyHomography(homography, [camX, camY]);
+  const p = mapPoint(homography, [camX, camY]);
   if (!p || p[0] < -EDGE || p[0] > 1 + EDGE || p[1] < -EDGE || p[1] > 1 + EDGE) return null;
   return { x: p[0] * innerWidth, y: p[1] * innerHeight };
 }
@@ -383,6 +386,11 @@ function showNotice(text, action, onAction) {
 
 function installKeys() {
   window.addEventListener("keydown", (e) => {
+    // Hand mode: Shift+D shows how fast the camera runs (the IR pen and stick have their own Shift+D panel)
+    if (e.shiftKey && e.key === "D" && mode === "hand" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      toggleStats();
+      return;
+    }
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     if (
       (e.key === "r" || e.key === "R") &&
@@ -392,4 +400,40 @@ function installKeys() {
       requestCalibration();
     }
   });
+}
+
+let statsBox = null;
+function toggleStats() {
+  if (statsBox) {
+    clearInterval(statsBox._timer);
+    statsBox.remove();
+    statsBox = null;
+    return;
+  }
+  statsBox = document.createElement("div");
+  statsBox.setAttribute("data-no-translate", "");
+  statsBox.style.cssText =
+    "position:fixed;left:12px;top:12px;z-index:2147483601;background:rgba(61,14,55,.92);color:#fff;" +
+    "font:600 16px/1.5 Carlito,Calibri,sans-serif;padding:10px 14px;border-radius:12px;white-space:pre;pointer-events:none";
+  let cal = {};
+  try {
+    cal = JSON.parse(localStorage.getItem(calStorageKey()) || "{}") || {};
+  } catch {
+    /* ignore */
+  }
+  const calLine = cal.auto
+    ? `calibration: automatic, ${cal.pairs ? cal.pairs.length : "?"} points, ±${Math.round((cal.error || 0) * innerWidth)} px`
+    : cal.homography
+      ? `calibration: by hand, ${cal.pairs ? cal.pairs.length : "?"} points`
+      : "calibration: none";
+  const draw = () => {
+    const t = tracker || {};
+    statsBox.textContent =
+      `hand camera: ${t.fps ? Math.round(t.fps) : "-"} frames/s   (aim: 25 or more)\n` +
+      `hand model: ${t.detectMs ? Math.round(t.detectMs) : "-"} ms a frame\n` +
+      `${calLine}\nShift+D hides this`;
+  };
+  draw();
+  statsBox._timer = setInterval(draw, 500);
+  document.body.appendChild(statsBox);
 }

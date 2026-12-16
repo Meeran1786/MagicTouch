@@ -4,6 +4,7 @@
 // localStorage, one per input device (see config.js), as 0-1 of the whole window,
 // and every activity uses it through input/pointer.js.
 import { computeHomography } from "./homography.js";
+import { runAutoCalibration } from "./auto-calibration.js";
 import { calStorageKey, createTracker } from "./config.js";
 
 const CAM_W = 640,
@@ -527,6 +528,43 @@ export async function runCalibrationScreen({ canvas, statusEl, onTracker }) {
     if (statusEl) statusEl.textContent = msg;
   });
   if (onTracker) onTracker(hand);
+  // First let the camera find the projected screen by itself (needs a camera that sees the
+  // projector's light); if it cannot, fall back to touching the 9 dots. ?manual=1 skips it.
+  if (!/[?&]manual=1/.test(location.search)) {
+    let auto = null;
+    try {
+      auto = await runAutoCalibration({
+        canvas,
+        tracker: hand,
+        onStatus: (m) => statusEl && (statusEl.textContent = m),
+      });
+    } catch (e) {
+      console.warn("[calibration] automatic calibration failed:", e);
+    }
+    if (auto) {
+      try {
+        localStorage.setItem(
+          CAL_STORAGE_KEY,
+          JSON.stringify({
+            homography: auto.homography,
+            correction: auto.correction,
+            pairs: auto.pairs,
+            auto: true,
+            error: auto.error,
+            screen: true,
+          }),
+        );
+      } catch (e) {
+        console.warn("[warn] could not save calibration:", e);
+      }
+      try {
+        hand.release();
+      } catch (e) {
+        /* ignore */
+      }
+      return auto.homography;
+    }
+  }
   const H = await new Promise((resolve) => {
     new Calibrator(canvas, statusEl, hand, resolve).start();
   });
