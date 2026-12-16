@@ -1,0 +1,71 @@
+{
+  "id": "skeleton-movement",
+  "title": "Locomotion and movement",
+  "subject": "Biology",
+  "level": "Class 11",
+  "keywords": ["locomotion and movement", "biology", "skeleton", "vertebral column", "rib cage", "synovial joint"],
+  "goal": "Tap a part of the picture to zoom in, or open the mind map.",
+  "intro": "Muscles pull on bones across joints to move us; the human skeleton has 206 bones.",
+  "hero": {
+    "src": "/assets/explore/skeleton-movement/hero.webp",
+    "alt": "Locomotion and movement",
+    "kind": "cutout"
+  },
+  "nodes": [
+    {
+      "id": "skeleton",
+      "label": "Skeleton",
+      "img": "/assets/explore/skeleton-movement/skeleton.webp",
+      "fact": "The adult human skeleton has 206 bones: 80 in the axial and 126 in the appendicular skeleton."
+    },
+    {
+      "id": "spine",
+      "label": "Vertebral column",
+      "img": "/assets/explore/skeleton-movement/spine.webp",
+      "fact": "The vertebral column has 26 bones in an adult and protects the spinal cord."
+    },
+    {
+      "id": "ribcage",
+      "label": "Rib cage",
+      "img": "/assets/explore/skeleton-movement/ribcage.webp",
+      "fact": "There are 12 pairs of ribs; they guard the heart and lungs."
+    },
+    {
+      "id": "knee",
+      "label": "Synovial joint",
+      "img": "/assets/explore/skeleton-movement/knee.webp",
+      "fact": "The knee is a synovial joint: a fluid-filled cavity lets the bones move freely."
+    },
+    {
+      "id": "muscle-fibre",
+      "label": "Muscle fibre",
+      "img": "/assets/explore/skeleton-movement/muscle-fibre.webp",
+      "fact": "Skeletal muscle fibres look striped because of the repeating sarcomeres of actin and myosin."
+    },
+    {
+      "id": "jaw",
+      "label": "Skull and jaw",
+      "at": [68, 83],
+      "img": "/assets/explore/skeleton-movement/jaw.webp",
+      "fact": "The skull has 22 bones; the lower jaw is the only one that moves."
+    }
+  ],
+  "sources": [
+    {
+      "title": "NCERT Class 11 Biology (syllabus reference)",
+      "url": "https://ncert.nic.in/textbook.php"
+    }
+  ],
+  "credit": "Pictures: original MagicTouch images made with AI for Maqsusi EduTech (2026). Facts written by MagicTouch; check before approval.",
+  "model3d": {
+    "kind": "real",
+    "model": {
+      "src": "/assets/explore/skeleton-movement/skull-3d.glb",
+      "gloss": 0.3,
+      "credit": "3D human skull: original MagicTouch model made with AI from our own skull picture (Maqsusi EduTech, 2026).",
+      "parts": {
+        "jaw": [0, -1.45, 1.0]
+      }
+    }
+  }
+}
