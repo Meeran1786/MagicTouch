@@ -21,8 +21,10 @@
 //  so it can be unit-tested in Node.
 // ═══════════════════════════════════════════════════════════════
 import { getIrSettings, saveIrSettings } from "./config.js";
+import { PointFilter } from "./one-euro.js";
 
-const SMOOTH_N = 2; // average over the last N frames (same as the hand tracker)
+// 1€ filter on the pen point: steady while the pen rests, little lag while it moves
+const PEN_FILTER = { minCutoff: 1.5, beta: 0.03, dCutoff: 1.0 };
 const GRACE_FRAMES = 10; // hold position through brief dropouts (~0.33 s at 30 fps)
 const MATCH_RADIUS = 160; // px a pen may move between frames and stay "the same pen"
 
@@ -146,7 +148,7 @@ export class IRPenTracker {
   }
 
   async _openStream() {
-    const base = { width: { ideal: this.camW }, height: { ideal: this.camH } };
+    const base = { width: { ideal: this.camW }, height: { ideal: this.camH }, frameRate: { ideal: 30 } };
     const open = (extra) => navigator.mediaDevices.getUserMedia({ video: { ...base, ...extra }, audio: false });
     const curId = (s) => (s.getVideoTracks()[0].getSettings() || {}).deviceId;
 
@@ -232,17 +234,8 @@ export class IRPenTracker {
       const b = assigned[s];
       let slot = this._slots[s];
       if (b) {
-        if (!slot) slot = this._slots[s] = { hist: [], x: 0, y: 0, conf: 0, lost: 0 };
-        slot.hist.push([b.x, b.y]);
-        if (slot.hist.length > SMOOTH_N) slot.hist.shift();
-        let ax = 0,
-          ay = 0;
-        for (const p of slot.hist) {
-          ax += p[0];
-          ay += p[1];
-        }
-        slot.x = ax / slot.hist.length;
-        slot.y = ay / slot.hist.length;
+        if (!slot) slot = this._slots[s] = { filter: new PointFilter(PEN_FILTER), x: 0, y: 0, conf: 0, lost: 0 };
+        [slot.x, slot.y] = slot.filter.filter(b.x, b.y, performance.now());
         slot.conf = 1;
         slot.lost = 0;
         this.fingers.push({ x: slot.x, y: slot.y, conf: 1 });
