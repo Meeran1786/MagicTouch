@@ -1,0 +1,218 @@
+{
+  "id": "p12-social-econ-employment",
+  "level": "inter-2",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Employment: growth, informalisation and other issues",
+  "icon": "🧱",
+  "topic": "Kinds of workers, formal and informal work, jobless growth",
+  "concept": "social.economics.e12-employment",
+  "sfx": "",
+  "doneText": "Chapter complete! You understand India's workers.",
+  "steps": [
+    {
+      "label": "Formal and informal workers",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set the number of workers in a town and the share with formal jobs. Watch how many are left in informal work.",
+        "intro": "Formal workers have regular pay, social security and legal protection. Informal workers, such as daily-wage labourers and street vendors, have none of these. In India only about one worker in ten has a formal job.",
+        "sliders": [
+          {
+            "id": "W",
+            "label": "Workers",
+            "min": 20,
+            "max": 60,
+            "step": 1,
+            "value": 30,
+            "unit": ""
+          },
+          {
+            "id": "f",
+            "label": "Formal share, percent",
+            "min": 5,
+            "max": 50,
+            "step": 5,
+            "value": 10,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "inf": "round(W * (100 - f) / 100)"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"emd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"emb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#emd)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"110\" y=\"{320 - min(280, max(0, 4 * (W - inf)))}\" width=\"90\" height=\"{min(280, max(0, 4 * (W - inf)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"155.0\" y=\"{320 - min(280, max(0, 4 * (W - inf))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{W - inf}</text><text x=\"155.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">formal</text><rect x=\"270\" y=\"{320 - min(280, max(0, 4 * (inf)))}\" width=\"90\" height=\"{min(280, max(0, 4 * (inf)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"315.0\" y=\"{320 - min(280, max(0, 4 * (inf))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{inf}</text><text x=\"315.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">informal</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#emd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{W} workers</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{f}% in formal jobs</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">informal workers</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">{inf}</text></g></svg>",
+        "solution": {
+          "title": "Informal workers",
+          "lines": ["{W} × (100 − {f})% = {inf}"]
+        },
+        "goals": [
+          {
+            "text": "India today: one in ten formal. Set the workers so that 36 are informal.",
+            "inputs": [
+              {
+                "id": "f",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "inf",
+                "equals": 36,
+                "tol": 0.001
+              }
+            ],
+            "say": "40 workers, and only 4 have formal jobs."
+          },
+          {
+            "text": "With the same 40 workers, raise formal jobs until informal workers fall to 20.",
+            "inputs": [
+              {
+                "id": "W",
+                "equals": 40,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "inf",
+                "equals": 20,
+                "tol": 0.001
+              }
+            ],
+            "say": "Half the workers now have security."
+          }
+        ],
+        "doneText": "You made work more secure!"
+      }
+    },
+    {
+      "label": "Which kind of worker?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each worker.",
+        "intro": "Self-employed people work for themselves; casual workers are hired by the day; regular workers get a steady salary.",
+        "bins": [
+          {
+            "id": "se",
+            "label": "🛒 Self-employed"
+          },
+          {
+            "id": "ca",
+            "label": "🧱 Casual"
+          },
+          {
+            "id": "re",
+            "label": "🏥 Regular"
+          }
+        ],
+        "items": [
+          {
+            "text": "A farmer on her own land",
+            "bin": "se",
+            "say": "She owns the farm."
+          },
+          {
+            "text": "A vegetable seller with a cart",
+            "bin": "se",
+            "say": "Runs a tiny business."
+          },
+          {
+            "text": "A construction labourer paid daily",
+            "bin": "ca",
+            "say": "No work, no pay."
+          },
+          {
+            "text": "A farm hand at harvest time",
+            "bin": "ca",
+            "say": "Hired for a few weeks."
+          },
+          {
+            "text": "A nurse in a government hospital",
+            "bin": "re",
+            "say": "Monthly salary and benefits."
+          }
+        ],
+        "doneText": "Workers sorted!"
+      }
+    },
+    {
+      "label": "Words about work",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "Jobless growth means output rises faster than jobs.",
+        "pairs": [
+          [
+            {
+              "text": "Worker-population ratio"
+            },
+            {
+              "text": "Share of people who are working"
+            },
+            "Shows how many people take part in work."
+          ],
+          [
+            {
+              "text": "Disguised unemployment"
+            },
+            {
+              "text": "More people on a farm than the work needs"
+            },
+            "Removing some does not cut output."
+          ],
+          [
+            {
+              "text": "Jobless growth"
+            },
+            {
+              "text": "Output grows but jobs do not"
+            },
+            "Machines can replace workers."
+          ],
+          [
+            {
+              "text": "Informalisation"
+            },
+            {
+              "text": "More work moving to the informal sector"
+            },
+            "Fewer workers get social security."
+          ]
+        ],
+        "doneText": "Every word matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Who is a casual worker?",
+            "options": ["A labourer hired by the day", "A bank officer", "A shop owner", "A school teacher"],
+            "answer": 0,
+            "explain": "Casual work has no steady pay."
+          },
+          {
+            "q": "Most Indian workers are",
+            "options": ["Self-employed", "Government employees", "Factory managers", "Unemployed"],
+            "answer": 0,
+            "explain": "About half work for themselves, mostly on farms."
+          },
+          {
+            "type": "truefalse",
+            "q": "Informal workers usually get pension and paid leave.",
+            "answer": false,
+            "explain": "They usually get neither."
+          }
+        ]
+      }
+    }
+  ]
+}

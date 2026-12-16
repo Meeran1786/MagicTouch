@@ -754,7 +754,8 @@
                 ],
                 "ask": ["What changes when only c changes?"],
                 "activity": {
-                  "id": "c11-maths-straight-lines"
+                  "id": "p11-maths-straight-lines",
+                  "step": "Slope and intercept"
                 }
               },
               {
@@ -774,7 +775,11 @@
                 "minutes": 8,
                 "title": "Distance",
                 "steps": ["Find the distance of (3, 4) from 3x + 4y − 5 = 0."],
-                "ask": ["What does this distance mean geometrically?"]
+                "ask": ["What does this distance mean geometrically?"],
+                "activity": {
+                  "id": "p11-maths-straight-lines",
+                  "step": "Rise or fall?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -786,6 +791,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p11-maths-straight-lines",
+                "step": "Forms of a line"
+              }
+            },
             "recap": "The slope of a line is tan θ, the rise over run between two points. Parallel lines share a slope and perpendicular slopes multiply to −1. A line can be written in point-slope, two-point, slope-intercept, intercept or general form, and simple formulas give the angle between lines and the distance of a point from a line.",
             "homework": {
               "mcq": [
@@ -890,7 +901,11 @@
                   "Groups find the determinant and inverse of a 2 × 2 matrix and use it to solve 2x + 3y = 8, x − y = −1."
                 ],
                 "ask": ["What if the determinant were 0?"],
-                "materials": ["Worksheet"]
+                "materials": ["Worksheet"],
+                "activity": {
+                  "id": "p12-maths-determinants",
+                  "step": "Determinant as an area"
+                }
               },
               {
                 "phase": "explain",
@@ -909,7 +924,11 @@
                 "minutes": 8,
                 "title": "Collinear?",
                 "steps": ["Use determinants to check if (1, 2), (3, 6) and (5, 10) are collinear."],
-                "ask": ["What area did you get?"]
+                "ask": ["What area did you get?"],
+                "activity": {
+                  "id": "p12-maths-determinants",
+                  "step": "Solve by the matrix method"
+                }
               },
               {
                 "phase": "evaluate",
@@ -921,6 +940,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-determinants",
+                "step": "Properties of determinants"
+              }
+            },
             "recap": "A determinant is a number from a square matrix; it gives areas and tells whether the matrix has an inverse. Using minors and cofactors we form the adjoint, and A⁻¹ = adj A / |A| when |A| ≠ 0. A system AX = B then has the unique solution X = A⁻¹B; when |A| = 0 it may have none or infinitely many.",
             "homework": {
               "mcq": [
@@ -1023,7 +1048,11 @@
                 "title": "Vector practice",
                 "steps": ["Groups find a + b, a·b and a × b for a = i + 2j + 3k and b = 2i − j + k."],
                 "ask": ["Are a and b perpendicular?"],
-                "materials": ["Worksheet"]
+                "materials": ["Worksheet"],
+                "activity": {
+                  "id": "p12-maths-vectors",
+                  "step": "Dot and cross products"
+                }
               },
               {
                 "phase": "explain",
@@ -1042,7 +1071,11 @@
                 "minutes": 8,
                 "title": "Area",
                 "steps": ["Find the area of the triangle with vertices (1, 1, 1), (1, 2, 3), (2, 3, 1)."],
-                "ask": ["Which vectors did you cross?"]
+                "ask": ["Which vectors did you cross?"],
+                "activity": {
+                  "id": "p12-maths-vectors",
+                  "step": "Scalar or vector?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1054,6 +1087,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-vectors",
+                "step": "Vector facts"
+              }
+            },
             "recap": "Vectors have size and direction and are written in components along i, j and k. They add by the triangle law and divide segments by the section formula. The dot product gives angles, projections and work, and is zero for perpendicular vectors. The cross product gives a perpendicular vector whose size is the area of a parallelogram.",
             "homework": {
               "mcq": [
@@ -1302,7 +1341,8 @@
                 ],
                 "ask": ["Why does the corner matter?"],
                 "activity": {
-                  "id": "p11-maths-limits"
+                  "id": "p12-maths-continuity",
+                  "step": "Join the two pieces"
                 }
               },
               {
@@ -1322,7 +1362,11 @@
                 "minutes": 8,
                 "title": "Differentiate",
                 "steps": ["Differentiate y = sin(x²), x² + y² = 25 and y = xˣ."],
-                "ask": ["Which method did each need?"]
+                "ask": ["Which method did each need?"],
+                "activity": {
+                  "id": "p12-maths-continuity",
+                  "step": "Continuous everywhere?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1334,6 +1378,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-continuity",
+                "step": "Rules of differentiation"
+              }
+            },
             "recap": "A function is continuous where its limit equals its value. Differentiable functions are continuous, but corners like the modulus function at 0 are continuous without a derivative. The chain rule, implicit, logarithmic and parametric differentiation handle complex functions, and Rolle's and the Mean Value theorems link average and instant rates.",
             "homework": {
               "mcq": [
@@ -1438,7 +1488,11 @@
                 "title": "Method sort",
                 "steps": ["Groups sort ten integrals into substitution, parts, partial fractions or standard form."],
                 "ask": ["What clue tells you which method?"],
-                "materials": ["Integral cards"]
+                "materials": ["Integral cards"],
+                "activity": {
+                  "id": "p12-maths-integrals",
+                  "step": "Area under a parabola"
+                }
               },
               {
                 "phase": "explain",
@@ -1457,7 +1511,11 @@
                 "minutes": 8,
                 "title": "Property trick",
                 "steps": ["Evaluate ∫ from 0 to π/2 of sin x/(sin x + cos x) dx using a property."],
-                "ask": ["Why does adding the two forms help?"]
+                "ask": ["Why does adding the two forms help?"],
+                "activity": {
+                  "id": "p12-maths-integrals",
+                  "step": "Which method?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1466,6 +1524,12 @@
                 "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: Find ∫(3x² + 2x) dx."]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-integrals",
+                "step": "Standard integrals"
+              }
+            },
             "recap": "Integration reverses differentiation. Standard forms, substitution, partial fractions and integration by parts handle most integrals. A definite integral is F(b) − F(a) by the fundamental theorem, and properties of definite integrals often give quick answers.",
             "homework": {
               "mcq": [

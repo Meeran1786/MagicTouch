@@ -1,0 +1,196 @@
+{
+  "id": "p08-social-factors-of-production",
+  "level": "class-8",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Factors of production",
+  "icon": "⚙️",
+  "topic": "Land, labour, capital, entrepreneurship, their rewards and human capital",
+  "concept": "social.econ.factors",
+  "sfx": "",
+  "doneText": "Chapter complete! You know what it takes to make things.",
+  "steps": [
+    {
+      "label": "Run a chair workshop",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Hire carpenters. Each one makes 10 chairs a week, sold at ₹300 each.",
+        "intro": "Every factor earns a reward: land earns rent, labour earns wages, capital earns interest, and the entrepreneur keeps what is left as profit. Wood costs ₹100 a chair.",
+        "sliders": [
+          {
+            "id": "w",
+            "label": "Carpenters",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "c": "10 * w",
+          "P": "10 * w * 300 - 10 * w * 100 - 500 * w - 4000 - 2000"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"fpd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"fpb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#fpd)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"60\" y=\"{320 - min(280, max(0, 0.02 * (4000)))}\" width=\"70\" height=\"{min(280, max(0, 0.02 * (4000)))}\" rx=\"6\" fill=\"#6E6170\"/><text x=\"95.0\" y=\"{320 - min(280, max(0, 0.02 * (4000))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{4000}</text><text x=\"95.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">rent</text><rect x=\"155\" y=\"{320 - min(280, max(0, 0.02 * (500 * w)))}\" width=\"70\" height=\"{min(280, max(0, 0.02 * (500 * w)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"190.0\" y=\"{320 - min(280, max(0, 0.02 * (500 * w))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{500 * w}</text><text x=\"190.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">wages</text><rect x=\"250\" y=\"{320 - min(280, max(0, 0.02 * (2000)))}\" width=\"70\" height=\"{min(280, max(0, 0.02 * (2000)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"285.0\" y=\"{320 - min(280, max(0, 0.02 * (2000))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{2000}</text><text x=\"285.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">interest</text><rect x=\"345\" y=\"{320 - min(280, max(0, 0.02 * (max(0, P))))}\" width=\"70\" height=\"{min(280, max(0, 0.02 * (max(0, P))))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"380.0\" y=\"{320 - min(280, max(0, 0.02 * (max(0, P)))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{max(0, P)}</text><text x=\"380.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">profit</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#fpd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{c} chairs at ₹300</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{w} carpenters</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">profit</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">₹{P}</text></g></svg>",
+        "solution": {
+          "title": "Rewards of the factors",
+          "lines": [
+            "Sales ₹{3000 * w} − wood ₹{1000 * w}",
+            "Rent ₹4000, wages ₹{500 * w}, interest ₹2000 → profit ₹{P}"
+          ]
+        },
+        "goals": [
+          {
+            "text": "Hire enough carpenters to break even.",
+            "inputs": [
+              {
+                "id": "w",
+                "equals": 4,
+                "tol": 0.001
+              }
+            ],
+            "say": "4 carpenters: profit is exactly zero."
+          },
+          {
+            "text": "Now make a profit of ₹6000.",
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 6000,
+                "tol": 0.001
+              }
+            ],
+            "say": "8 carpenters: the entrepreneur's reward for the risk."
+          }
+        ],
+        "doneText": "Every factor got its reward!"
+      }
+    },
+    {
+      "label": "Factors and their rewards",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "Each factor of production is paid in its own way.",
+        "pairs": [
+          [
+            {
+              "text": "Land"
+            },
+            {
+              "text": "Rent"
+            },
+            "Paid to the owner of the land."
+          ],
+          [
+            {
+              "text": "Labour"
+            },
+            {
+              "text": "Wages"
+            },
+            "Paid to workers."
+          ],
+          [
+            {
+              "text": "Capital"
+            },
+            {
+              "text": "Interest"
+            },
+            "Paid for money and machines."
+          ],
+          [
+            {
+              "text": "Entrepreneurship"
+            },
+            {
+              "text": "Profit"
+            },
+            "The reward for taking the risk."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Human capital",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each card.",
+        "intro": "Education, training and health make workers more productive: this is human capital.",
+        "bins": [
+          {
+            "id": "hc",
+            "label": "🧠 Builds human capital"
+          },
+          {
+            "id": "pc",
+            "label": "⚙️ Physical capital"
+          }
+        ],
+        "items": [
+          {
+            "text": "A computer course for a young worker",
+            "bin": "hc",
+            "say": "New skills."
+          },
+          {
+            "text": "Vaccines for children",
+            "bin": "hc",
+            "say": "Healthy people work better."
+          },
+          {
+            "text": "A school education",
+            "bin": "hc",
+            "say": "The base of every skill."
+          },
+          {
+            "text": "A new loom",
+            "bin": "pc",
+            "say": "A machine."
+          },
+          {
+            "text": "A factory building",
+            "bin": "pc",
+            "say": "A physical asset."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The reward for labour is",
+            "options": ["Wages", "Rent", "Interest", "Profit"],
+            "answer": 0,
+            "explain": "Workers earn wages."
+          },
+          {
+            "type": "truefalse",
+            "q": "An entrepreneur brings land, labour and capital together.",
+            "answer": true,
+            "explain": "And takes the risk."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Education is called an investment in human capital.",
+            "reason": "It raises what a person can produce and earn.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion."
+          }
+        ]
+      }
+    }
+  ]
+}

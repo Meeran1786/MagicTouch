@@ -1,0 +1,192 @@
+{
+  "id": "p08-social-indias-urban-landscape",
+  "level": "class-8",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "India's urban landscape",
+  "icon": "🚆",
+  "topic": "Urbanisation, kinds of urban places, city problems and urban local bodies",
+  "concept": "social.geo.urban",
+  "sfx": "",
+  "doneText": "Chapter complete! You can plan a better city.",
+  "steps": [
+    {
+      "label": "How urban is India?",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set the share of people living in towns and cities.",
+        "intro": "In 1951 only about 17 percent of Indians lived in towns; by 2011 it was about 31 percent, and it keeps rising as people move to cities for work.",
+        "sliders": [
+          {
+            "id": "u",
+            "label": "Share living in towns",
+            "min": 10,
+            "max": 80,
+            "step": 1,
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "formulas": {
+          "C": "round(140 * u / 100 * 10) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"uld\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"ulb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#uld)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"110\" y=\"{320 - min(280, max(0, 2.6 * (u)))}\" width=\"90\" height=\"{min(280, max(0, 2.6 * (u)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"155.0\" y=\"{320 - min(280, max(0, 2.6 * (u))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{u}</text><text x=\"155.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">urban</text><rect x=\"270\" y=\"{320 - min(280, max(0, 2.6 * (100 - u)))}\" width=\"90\" height=\"{min(280, max(0, 2.6 * (100 - u)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"315.0\" y=\"{320 - min(280, max(0, 2.6 * (100 - u))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{100 - u}</text><text x=\"315.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">rural</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#uld)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{u}% live in towns</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">of 140 crore people</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">city dwellers</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{C} crore</text></g></svg>",
+        "solution": {
+          "title": "City dwellers",
+          "lines": ["140 crore × {u}% = {C} crore"]
+        },
+        "goals": [
+          {
+            "text": "Set India's 2011 level, about 31 percent.",
+            "inputs": [
+              {
+                "id": "u",
+                "equals": 31,
+                "tol": 0.001
+              }
+            ],
+            "say": "About 43 crore people in towns today at that share."
+          },
+          {
+            "text": "Planners expect half of India to be urban by about 2050. Set 50 percent.",
+            "inputs": [
+              {
+                "id": "u",
+                "equals": 50,
+                "tol": 0.001
+              }
+            ],
+            "say": "70 crore city dwellers need homes, water and transport."
+          }
+        ],
+        "doneText": "Cities must grow wisely!"
+      }
+    },
+    {
+      "label": "City problem or solution?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each card.",
+        "intro": "Fast-growing cities face problems, and urban local bodies work to solve them.",
+        "bins": [
+          {
+            "id": "pr",
+            "label": "⚠️ Problem"
+          },
+          {
+            "id": "so",
+            "label": "✅ Solution"
+          }
+        ],
+        "items": [
+          {
+            "text": "Traffic jams",
+            "bin": "pr",
+            "say": "Too many cars on the road."
+          },
+          {
+            "text": "Heaps of garbage",
+            "bin": "pr",
+            "say": "Waste piles up."
+          },
+          {
+            "text": "Crowded slums",
+            "bin": "pr",
+            "say": "Too few affordable homes."
+          },
+          {
+            "text": "A metro rail line",
+            "bin": "so",
+            "say": "Moves many people fast."
+          },
+          {
+            "text": "Separating wet and dry waste",
+            "bin": "so",
+            "say": "Makes recycling possible."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "Urban places",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "Towns grow into cities, and big cities into metros.",
+        "pairs": [
+          [
+            {
+              "text": "Metropolitan city"
+            },
+            {
+              "text": "A city of more than 10 lakh people"
+            },
+            "Like Hyderabad or Mumbai."
+          ],
+          [
+            {
+              "text": "Planned city"
+            },
+            {
+              "text": "Chandigarh"
+            },
+            "Designed in sectors from the start."
+          ],
+          [
+            {
+              "text": "Municipal corporation"
+            },
+            {
+              "text": "Runs a large city"
+            },
+            "Led by a mayor."
+          ],
+          [
+            {
+              "text": "Smart city"
+            },
+            {
+              "text": "Uses technology for better services"
+            },
+            "A mission begun in 2015."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Urbanisation means",
+            "options": ["More people living in towns and cities", "More forests", "More villages", "Fewer roads"],
+            "answer": 0,
+            "explain": "The share of urban people rises."
+          },
+          {
+            "type": "truefalse",
+            "q": "Chandigarh is a planned city.",
+            "answer": true,
+            "explain": "Built after independence."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Cities attract migrants from villages.",
+            "reason": "They offer more jobs, schools and hospitals.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion."
+          }
+        ]
+      }
+    }
+  ]
+}

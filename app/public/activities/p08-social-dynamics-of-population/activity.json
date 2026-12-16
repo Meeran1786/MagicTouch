@@ -1,0 +1,206 @@
+{
+  "id": "p08-social-dynamics-of-population",
+  "level": "class-8",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Dynamics of population",
+  "icon": "🧑",
+  "topic": "Births, deaths, migration, census data and the demographic dividend",
+  "concept": "social.geo.population",
+  "sfx": "",
+  "doneText": "Chapter complete! People are a country's greatest resource.",
+  "steps": [
+    {
+      "label": "Why does population grow?",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set the birth rate and death rate, and see the natural growth.",
+        "intro": "Natural growth is the birth rate minus the death rate, counted per 1000 people each year. When better health care cuts deaths, the population grows fast.",
+        "sliders": [
+          {
+            "id": "b",
+            "label": "Births per 1000",
+            "min": 5,
+            "max": 45,
+            "step": 1,
+            "value": 20,
+            "unit": ""
+          },
+          {
+            "id": "d",
+            "label": "Deaths per 1000",
+            "min": 5,
+            "max": 30,
+            "step": 1,
+            "value": 20,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "G": "b - d"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"pod\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"pob\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#pod)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"110\" y=\"{320 - min(280, max(0, 7.0 * (b)))}\" width=\"90\" height=\"{min(280, max(0, 7.0 * (b)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"155.0\" y=\"{320 - min(280, max(0, 7.0 * (b))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{b}</text><text x=\"155.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">births</text><rect x=\"270\" y=\"{320 - min(280, max(0, 7.0 * (d)))}\" width=\"90\" height=\"{min(280, max(0, 7.0 * (d)))}\" rx=\"6\" fill=\"#CC3054\"/><text x=\"315.0\" y=\"{320 - min(280, max(0, 7.0 * (d))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{d}</text><text x=\"315.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">deaths</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#pod)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">births {b} per 1000</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">deaths {d} per 1000</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">growth</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{G} per 1000</text></g></svg>",
+        "solution": {
+          "title": "Natural growth",
+          "lines": ["{b} − {d} = {G} per 1000"]
+        },
+        "goals": [
+          {
+            "text": "India in 1951: about 40 births and 27 deaths per 1000.",
+            "inputs": [
+              {
+                "id": "b",
+                "equals": 40,
+                "tol": 0.001
+              },
+              {
+                "id": "d",
+                "equals": 27,
+                "tol": 0.001
+              }
+            ],
+            "say": "Growth of 13 per 1000."
+          },
+          {
+            "text": "Today the death rate is about 7. Keep births at 20.",
+            "inputs": [
+              {
+                "id": "b",
+                "equals": 20,
+                "tol": 0.001
+              },
+              {
+                "id": "d",
+                "equals": 7,
+                "tol": 0.001
+              }
+            ],
+            "say": "Still 13 per 1000: fewer births balanced fewer deaths."
+          }
+        ],
+        "doneText": "You read the story of a population!"
+      }
+    },
+    {
+      "label": "Population words",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "The census counts India's people every ten years.",
+        "pairs": [
+          [
+            {
+              "text": "Population density"
+            },
+            {
+              "text": "People per square kilometre"
+            },
+            "Bihar is the most crowded state."
+          ],
+          [
+            {
+              "text": "Sex ratio"
+            },
+            {
+              "text": "Females per 1000 males"
+            },
+            "940 in the 2011 census."
+          ],
+          [
+            {
+              "text": "Literacy rate"
+            },
+            {
+              "text": "Share of people who can read and write"
+            },
+            "About 74 percent in 2011."
+          ],
+          [
+            {
+              "text": "Migration"
+            },
+            {
+              "text": "Moving from one place to live in another"
+            },
+            "Often from villages to cities for work."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Pushes and pulls of migration",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each card.",
+        "intro": "Push factors drive people away from a place; pull factors attract them to another.",
+        "bins": [
+          {
+            "id": "pu",
+            "label": "⬅️ Push"
+          },
+          {
+            "id": "pl",
+            "label": "➡️ Pull"
+          }
+        ],
+        "items": [
+          {
+            "text": "No jobs in the village",
+            "bin": "pu",
+            "say": "People leave to find work."
+          },
+          {
+            "text": "Floods and droughts",
+            "bin": "pu",
+            "say": "Disasters drive people away."
+          },
+          {
+            "text": "Factory jobs in the city",
+            "bin": "pl",
+            "say": "Work attracts people."
+          },
+          {
+            "text": "Good colleges and hospitals",
+            "bin": "pl",
+            "say": "Better services pull people in."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Natural growth of population equals",
+            "options": ["Birth rate minus death rate", "Births plus deaths", "Migrants only", "The area of a country"],
+            "answer": 0,
+            "explain": "Migration changes it further."
+          },
+          {
+            "type": "truefalse",
+            "q": "India's census is held every ten years.",
+            "answer": true,
+            "explain": "The 2011 census was the 15th."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A young population can be a demographic dividend.",
+            "reason": "Many people of working age can grow the economy if they are educated and skilled.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion."
+          }
+        ]
+      }
+    }
+  ]
+}

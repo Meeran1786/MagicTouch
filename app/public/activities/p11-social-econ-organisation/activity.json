@@ -1,0 +1,192 @@
+{
+  "id": "p11-social-econ-organisation",
+  "level": "inter-1",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Organisation of data",
+  "icon": "📊",
+  "topic": "Classification, variables and frequency distributions",
+  "concept": "social.economics.e11-organisation",
+  "sfx": "",
+  "doneText": "Chapter complete! Your data is in order.",
+  "steps": [
+    {
+      "label": "Make a frequency distribution",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "60 students' marks are grouped into classes. Change the class width and watch the histogram change.",
+        "intro": "Raw data is hard to read. Grouping it into classes of equal width gives a frequency distribution. Too many narrow classes look noisy; too few wide classes hide the shape.",
+        "sliders": [
+          {
+            "id": "w",
+            "label": "Class width",
+            "min": 5,
+            "max": 25,
+            "step": 5,
+            "value": 5,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "k": "round(100 / w + 0.49)",
+          "w2": "2 * w"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"eod\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"eob\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#eod)\"/><rect x=\"{60 + 3.4 * 0 * w}\" y=\"{310 - min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 0 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 0 * min(1, max(0, 1 - abs((w) - 15) * 1000)) + 0 * min(1, max(0, 1 - abs((w) - 20) * 1000)) + 0 * min(1, max(0, 1 - abs((w) - 25) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 0))}\" height=\"{min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 0 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 0 * min(1, max(0, 1 - abs((w) - 15) * 1000)) + 0 * min(1, max(0, 1 - abs((w) - 20) * 1000)) + 0 * min(1, max(0, 1 - abs((w) - 25) * 1000))) * (110 / w))}\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 1 * w}\" y=\"{310 - min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 0 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 1 * min(1, max(0, 1 - abs((w) - 15) * 1000)) + 9 * min(1, max(0, 1 - abs((w) - 20) * 1000)) + 17 * min(1, max(0, 1 - abs((w) - 25) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 1))}\" height=\"{min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 0 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 1 * min(1, max(0, 1 - abs((w) - 15) * 1000)) + 9 * min(1, max(0, 1 - abs((w) - 20) * 1000)) + 17 * min(1, max(0, 1 - abs((w) - 25) * 1000))) * (110 / w))}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 2 * w}\" y=\"{310 - min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 1 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 13 * min(1, max(0, 1 - abs((w) - 15) * 1000)) + 23 * min(1, max(0, 1 - abs((w) - 20) * 1000)) + 36 * min(1, max(0, 1 - abs((w) - 25) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 2))}\" height=\"{min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 1 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 13 * min(1, max(0, 1 - abs((w) - 15) * 1000)) + 23 * min(1, max(0, 1 - abs((w) - 20) * 1000)) + 36 * min(1, max(0, 1 - abs((w) - 25) * 1000))) * (110 / w))}\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 3 * w}\" y=\"{310 - min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 8 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 18 * min(1, max(0, 1 - abs((w) - 15) * 1000)) + 24 * min(1, max(0, 1 - abs((w) - 20) * 1000)) + 7 * min(1, max(0, 1 - abs((w) - 25) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 3))}\" height=\"{min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 8 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 18 * min(1, max(0, 1 - abs((w) - 15) * 1000)) + 24 * min(1, max(0, 1 - abs((w) - 20) * 1000)) + 7 * min(1, max(0, 1 - abs((w) - 25) * 1000))) * (110 / w))}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 4 * w}\" y=\"{310 - min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 8 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 21 * min(1, max(0, 1 - abs((w) - 15) * 1000)) + 4 * min(1, max(0, 1 - abs((w) - 20) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 4))}\" height=\"{min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 8 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 21 * min(1, max(0, 1 - abs((w) - 15) * 1000)) + 4 * min(1, max(0, 1 - abs((w) - 20) * 1000))) * (110 / w))}\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 5 * w}\" y=\"{310 - min(260, (1 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 15 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 5 * min(1, max(0, 1 - abs((w) - 15) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 5))}\" height=\"{min(260, (1 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 15 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 5 * min(1, max(0, 1 - abs((w) - 15) * 1000))) * (110 / w))}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 6 * w}\" y=\"{310 - min(260, (2 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 15 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 2 * min(1, max(0, 1 - abs((w) - 15) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 6))}\" height=\"{min(260, (2 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 15 * min(1, max(0, 1 - abs((w) - 10) * 1000)) + 2 * min(1, max(0, 1 - abs((w) - 15) * 1000))) * (110 / w))}\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 7 * w}\" y=\"{310 - min(260, (6 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 9 * min(1, max(0, 1 - abs((w) - 10) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 7))}\" height=\"{min(260, (6 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 9 * min(1, max(0, 1 - abs((w) - 10) * 1000))) * (110 / w))}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 8 * w}\" y=\"{310 - min(260, (5 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 2 * min(1, max(0, 1 - abs((w) - 10) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 8))}\" height=\"{min(260, (5 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 2 * min(1, max(0, 1 - abs((w) - 10) * 1000))) * (110 / w))}\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 9 * w}\" y=\"{310 - min(260, (3 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 2 * min(1, max(0, 1 - abs((w) - 10) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 9))}\" height=\"{min(260, (3 * min(1, max(0, 1 - abs((w) - 5) * 1000)) + 2 * min(1, max(0, 1 - abs((w) - 10) * 1000))) * (110 / w))}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 10 * w}\" y=\"{310 - min(260, (4 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 10))}\" height=\"{min(260, (4 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 11 * w}\" y=\"{310 - min(260, (11 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 11))}\" height=\"{min(260, (11 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 12 * w}\" y=\"{310 - min(260, (7 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 12))}\" height=\"{min(260, (7 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 13 * w}\" y=\"{310 - min(260, (8 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 13))}\" height=\"{min(260, (8 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 14 * w}\" y=\"{310 - min(260, (6 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 14))}\" height=\"{min(260, (6 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 15 * w}\" y=\"{310 - min(260, (3 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 15))}\" height=\"{min(260, (3 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 16 * w}\" y=\"{310 - min(260, (1 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 16))}\" height=\"{min(260, (1 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 17 * w}\" y=\"{310 - min(260, (1 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 17))}\" height=\"{min(260, (1 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 18 * w}\" y=\"{310 - min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 18))}\" height=\"{min(260, (0 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" fill=\"#631654\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"{60 + 3.4 * 19 * w}\" y=\"{310 - min(260, (2 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" width=\"{3.4 * w * min(1, max(0, 100 / w - 19))}\" height=\"{min(260, (2 * min(1, max(0, 1 - abs((w) - 5) * 1000))) * (110 / w))}\" fill=\"#E96E24\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><line x1=\"60\" y1=\"310\" x2=\"400.0\" y2=\"310\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"60.0\" y=\"332\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">0</text><text x=\"128.0\" y=\"332\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">20</text><text x=\"196.0\" y=\"332\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">40</text><text x=\"264.0\" y=\"332\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">60</text><text x=\"332.0\" y=\"332\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">80</text><text x=\"400.0\" y=\"332\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">100</text><text x=\"230\" y=\"350\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\">marks of 60 students</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#eod)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">class width {w}</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">like 0–{w}, {w}–{w2}, …</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">number of classes</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{k}</text></g></svg>",
+        "solution": {
+          "title": "Classes",
+          "lines": ["100 ÷ {w} = {k} classes"]
+        },
+        "goals": [
+          {
+            "text": "Group the marks into 10 classes.",
+            "outputs": [
+              {
+                "id": "k",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "say": "Width 10: the shape of the marks is clear."
+          },
+          {
+            "text": "Now use only 4 wide classes.",
+            "outputs": [
+              {
+                "id": "k",
+                "equals": 4,
+                "tol": 0.001
+              }
+            ],
+            "say": "Width 25: simpler, but some detail is lost."
+          }
+        ],
+        "doneText": "You organised raw data!"
+      }
+    },
+    {
+      "label": "Discrete or continuous?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each variable.",
+        "intro": "A discrete variable jumps in whole steps; a continuous one can take any value in a range.",
+        "bins": [
+          {
+            "id": "d",
+            "label": "🔢 Discrete"
+          },
+          {
+            "id": "c",
+            "label": "📏 Continuous"
+          }
+        ],
+        "items": [
+          {
+            "text": "Number of children in a family",
+            "bin": "d",
+            "say": "You cannot have two and a half children."
+          },
+          {
+            "text": "Cars passing a signal in an hour",
+            "bin": "d",
+            "say": "Counted in whole numbers."
+          },
+          {
+            "text": "Height of a student",
+            "bin": "c",
+            "say": "It can be 152.4 centimetres."
+          },
+          {
+            "text": "Weight of a bag of rice",
+            "bin": "c",
+            "say": "Any value in a range."
+          },
+          {
+            "text": "Daily rainfall in millimetres",
+            "bin": "c",
+            "say": "Measured, not counted."
+          }
+        ],
+        "doneText": "Variables sorted!"
+      }
+    },
+    {
+      "label": "Ways to classify data",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each kind of classification onto its example.",
+        "intro": "Data can be grouped by time, place, quality or quantity.",
+        "pairs": [
+          [
+            {
+              "text": "Chronological"
+            },
+            {
+              "text": "Rice output in each year from 2015 to 2025"
+            },
+            "By time."
+          ],
+          [
+            {
+              "text": "Spatial"
+            },
+            {
+              "text": "Rice output in each state"
+            },
+            "By place."
+          ],
+          [
+            {
+              "text": "Qualitative"
+            },
+            {
+              "text": "Workers grouped as men and women"
+            },
+            "By a quality, not a number."
+          ],
+          [
+            {
+              "text": "Quantitative"
+            },
+            {
+              "text": "Students grouped by marks 0 to 10, 10 to 20 …"
+            },
+            "By a measured number."
+          ]
+        ],
+        "doneText": "Every kind matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "In the class 20–30, the class mark is",
+            "options": ["25", "20", "30", "10"],
+            "answer": 0,
+            "explain": "The middle of the class: 20 plus 30, divided by 2."
+          },
+          {
+            "q": "The number of values in a class is its",
+            "options": ["Frequency", "Width", "Limit", "Mark"],
+            "answer": 0,
+            "explain": "How often values fall in it."
+          },
+          {
+            "type": "truefalse",
+            "q": "In an exclusive class 10–20, a value of exactly 20 goes in the next class.",
+            "answer": true,
+            "explain": "The upper limit is left out."
+          }
+        ]
+      }
+    }
+  ]
+}

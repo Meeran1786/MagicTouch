@@ -1,0 +1,201 @@
+{
+  "id": "p10-social-gender-religion-caste",
+  "level": "class-10",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Gender, religion and caste",
+  "icon": "⚖️",
+  "topic": "Women in politics, secularism and caste",
+  "concept": "social.civics.gender-religion-caste",
+  "sfx": "",
+  "doneText": "Chapter complete! Democracy means equal dignity for all.",
+  "steps": [
+    {
+      "label": "Women in the Lok Sabha",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "The Lok Sabha has 543 elected seats. Change the number of women members and see their share.",
+        "intro": "Women are about half of India's people, but far fewer women sit in Parliament. A law passed in 2023 reserves one-third of the seats in the Lok Sabha and state assemblies for women, to apply after the next delimitation of seats.",
+        "sliders": [
+          {
+            "id": "w",
+            "label": "Women members",
+            "min": 0,
+            "max": 272,
+            "step": 1,
+            "value": 20,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "S": "round(w / 543 * 1000) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"grd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"grb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#grd)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"110\" y=\"{320 - min(280, max(0, 1.1 * (w)))}\" width=\"90\" height=\"{min(280, max(0, 1.1 * (w)))}\" rx=\"6\" fill=\"#CC3054\"/><text x=\"155.0\" y=\"{320 - min(280, max(0, 1.1 * (w))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{w}</text><text x=\"155.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">women MPs</text><rect x=\"270\" y=\"{320 - min(280, max(0, 0.5 * (543 - w)))}\" width=\"90\" height=\"{min(280, max(0, 0.5 * (543 - w)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"315.0\" y=\"{320 - min(280, max(0, 0.5 * (543 - w))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{543 - w}</text><text x=\"315.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">other MPs</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#grd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{w} women</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">out of 543 seats</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">share of women</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{S}%</text></g></svg>",
+        "solution": {
+          "title": "Share of women",
+          "lines": ["{w} ÷ 543 = {S}%"]
+        },
+        "goals": [
+          {
+            "text": "In 2024, 74 women were elected. Set that number.",
+            "inputs": [
+              {
+                "id": "w",
+                "equals": 74,
+                "tol": 0.001
+              }
+            ],
+            "say": "Only about 14 percent."
+          },
+          {
+            "text": "Now reach one-third of the House, as the new law plans.",
+            "outputs": [
+              {
+                "id": "S",
+                "equals": 33.3,
+                "tol": 0.001
+              }
+            ],
+            "say": "181 women members."
+          }
+        ],
+        "doneText": "You made Parliament look more like India!"
+      }
+    },
+    {
+      "label": "Secular or communal?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each idea.",
+        "intro": "India's Constitution gives no religion special status and lets everyone follow their faith; communalism uses religion to divide people.",
+        "bins": [
+          {
+            "id": "se",
+            "label": "⚖️ Secular"
+          },
+          {
+            "id": "cm",
+            "label": "⛔ Communal"
+          }
+        ],
+        "items": [
+          {
+            "text": "No official religion for the state",
+            "bin": "se",
+            "say": "Written into the Constitution."
+          },
+          {
+            "text": "Freedom to follow any faith",
+            "bin": "se",
+            "say": "A fundamental right."
+          },
+          {
+            "text": "Equal rights whatever one's religion",
+            "bin": "se",
+            "say": "Discrimination by religion is banned."
+          },
+          {
+            "text": "Seeking votes by stirring fear of another religion",
+            "bin": "cm",
+            "say": "It divides citizens."
+          },
+          {
+            "text": "Claiming one religion is superior to others",
+            "bin": "cm",
+            "say": "The root of communal thinking."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "Words about social divisions",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "Gender, religion and caste shape politics, for better and for worse.",
+        "pairs": [
+          [
+            {
+              "text": "Sexual division of labour"
+            },
+            {
+              "text": "Housework seen as only women's work"
+            },
+            "Their unpaid work is often not counted."
+          ],
+          [
+            {
+              "text": "Patriarchy"
+            },
+            {
+              "text": "A system that values men more"
+            },
+            "It gives men more power."
+          ],
+          [
+            {
+              "text": "Feminist movement"
+            },
+            {
+              "text": "Movements for equal rights for women"
+            },
+            "Voting rights came first."
+          ],
+          [
+            {
+              "text": "Caste hierarchy"
+            },
+            {
+              "text": "Ranking groups by birth"
+            },
+            "The Constitution bans untouchability."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "India is a secular state. This means",
+            "options": [
+              "The state has no official religion",
+              "Religion is banned",
+              "Only one religion is allowed",
+              "Temples are run by the army"
+            ],
+            "answer": 0,
+            "explain": "And every citizen may follow any faith."
+          },
+          {
+            "q": "Which of these is an example of the sexual division of labour?",
+            "options": [
+              "Girls are expected to do all the cooking at home",
+              "Everyone shares the housework",
+              "Men and women get equal pay",
+              "Boys and girls go to the same school"
+            ],
+            "answer": 0,
+            "explain": "Work is divided by gender, not by choice."
+          },
+          {
+            "type": "truefalse",
+            "q": "Untouchability is banned by the Constitution of India.",
+            "answer": true,
+            "explain": "Article 17 abolishes it."
+          }
+        ]
+      }
+    }
+  ]
+}

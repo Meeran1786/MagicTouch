@@ -1,0 +1,207 @@
+{
+  "id": "p09-social-elections",
+  "level": "class-9",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Elections",
+  "icon": "✅",
+  "topic": "How elections run, turnout and what keeps them free and fair",
+  "concept": "social.civics.elections",
+  "sfx": "",
+  "doneText": "Chapter complete! You are ready to vote one day.",
+  "steps": [
+    {
+      "label": "Count the turnout",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set the voters on the list and how many voted, and see the turnout.",
+        "intro": "Turnout is the share of voters on the list who actually voted. In the 2024 Lok Sabha election, about 66 percent of nearly 97 crore voters voted.",
+        "sliders": [
+          {
+            "id": "e",
+            "label": "Voters on the list",
+            "min": 10,
+            "max": 30,
+            "step": 1,
+            "value": 10,
+            "unit": "lakh"
+          },
+          {
+            "id": "v",
+            "label": "People who voted",
+            "min": 0,
+            "max": 30,
+            "step": 0.5,
+            "value": 5,
+            "unit": "lakh"
+          }
+        ],
+        "formulas": {
+          "P": "round(min(v, e) / e * 1000) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"eld\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"elb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#eld)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"110\" y=\"{320 - min(280, max(0, 9.0 * (min(v, e))))}\" width=\"90\" height=\"{min(280, max(0, 9.0 * (min(v, e))))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"155.0\" y=\"{320 - min(280, max(0, 9.0 * (min(v, e)))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{min(v, e)}</text><text x=\"155.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">voted</text><rect x=\"270\" y=\"{320 - min(280, max(0, 9.0 * (max(0, e - v))))}\" width=\"90\" height=\"{min(280, max(0, 9.0 * (max(0, e - v))))}\" rx=\"6\" fill=\"#6E6170\"/><text x=\"315.0\" y=\"{320 - min(280, max(0, 9.0 * (max(0, e - v)))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{max(0, e - v)}</text><text x=\"315.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">did not vote</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#eld)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{e} lakh voters</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{v} lakh voted</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">turnout</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{P}%</text></g></svg>",
+        "solution": {
+          "title": "Turnout",
+          "lines": ["{v} ÷ {e} = {P}%"]
+        },
+        "goals": [
+          {
+            "text": "A district has 20 lakh voters. Make the turnout 65 percent.",
+            "inputs": [
+              {
+                "id": "e",
+                "equals": 20,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 65,
+                "tol": 0.001
+              }
+            ],
+            "say": "13 lakh people voted."
+          },
+          {
+            "text": "Another has 16 lakh voters. Reach a 75 percent turnout.",
+            "inputs": [
+              {
+                "id": "e",
+                "equals": 16,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 75,
+                "tol": 0.001
+              }
+            ],
+            "say": "12 lakh voters: three in every four."
+          }
+        ],
+        "doneText": "Every vote counts!"
+      }
+    },
+    {
+      "label": "How an election runs",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put these in the right order.",
+        "intro": "The Election Commission runs every step, from announcing the dates to counting the votes.",
+        "items": [
+          {
+            "icon": "📰",
+            "text": "Dates announced",
+            "say": "The code of conduct begins."
+          },
+          {
+            "icon": "📝",
+            "text": "Candidates file nominations",
+            "say": "With details of their assets and cases."
+          },
+          {
+            "icon": "🗣️",
+            "text": "Campaign",
+            "say": "Rallies, posters and promises."
+          },
+          {
+            "icon": "✅",
+            "text": "Polling day",
+            "say": "Voters press a button on the voting machine."
+          },
+          {
+            "icon": "🔢",
+            "text": "Counting and results",
+            "say": "The candidate with the most votes wins."
+          }
+        ],
+        "hintWrong": "Look again at what comes first.",
+        "doneText": "In the right order!"
+      }
+    },
+    {
+      "label": "Words of an election",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "These make Indian elections free and fair.",
+        "pairs": [
+          [
+            {
+              "text": "Election Commission"
+            },
+            {
+              "text": "Independent body that runs elections"
+            },
+            "Not under the ruling party."
+          ],
+          [
+            {
+              "text": "Model code of conduct"
+            },
+            {
+              "text": "Rules for parties during campaigns"
+            },
+            "No new schemes or appeals to religion."
+          ],
+          [
+            {
+              "text": "Voter paper slip"
+            },
+            {
+              "text": "Shows the voter whom the machine recorded"
+            },
+            "A check on the voting machine."
+          ],
+          [
+            {
+              "text": "Reserved constituency"
+            },
+            {
+              "text": "Seat where only some groups can stand"
+            },
+            "For scheduled castes and scheduled tribes."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Who runs elections in India?",
+            "options": ["The Election Commission", "The Prime Minister", "The ruling party", "The police"],
+            "answer": 0,
+            "explain": "An independent body."
+          },
+          {
+            "type": "truefalse",
+            "q": "Lok Sabha elections are normally held every five years.",
+            "answer": true,
+            "explain": "Its term is five years."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Some seats are reserved for scheduled castes and tribes.",
+            "reason": "Otherwise these groups might not get a fair share in Parliament.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion."
+          }
+        ]
+      }
+    }
+  ]
+}

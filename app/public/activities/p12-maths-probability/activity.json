@@ -1,0 +1,214 @@
+{
+  "id": "p12-maths-probability",
+  "level": "inter-2",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Probability",
+  "icon": "🎲",
+  "topic": "Conditional probability, independence, Bayes' theorem and the binomial distribution",
+  "concept": "maths.m12.probability",
+  "sfx": "",
+  "doneText": "Chapter complete! You can reason under uncertainty.",
+  "steps": [
+    {
+      "label": "Bayes and a medical test",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change how common the illness is and how accurate the test is. If a person tests positive, how likely are they really ill?",
+        "intro": "Bayes' theorem turns the chance of a positive test given illness into the chance of illness given a positive test. When an illness is rare, many positives are false alarms, even with a good test.",
+        "sliders": [
+          {
+            "id": "p",
+            "label": "Ill people in 100",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "value": 5,
+            "unit": ""
+          },
+          {
+            "id": "a",
+            "label": "Test accuracy, %",
+            "min": 80,
+            "max": 99,
+            "step": 1,
+            "value": 90,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "PP": "round(p * a / (p * a + (100 - p) * (100 - a)) * 1000) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"pbd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"pbb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#pbd)\"/><circle cx=\"66\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"46\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 0))}\"/><circle cx=\"102\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"46\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 1))}\"/><circle cx=\"138\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"46\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 2))}\"/><circle cx=\"174\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"46\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 3))}\"/><circle cx=\"210\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"46\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 4))}\"/><circle cx=\"246\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"46\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 5))}\"/><circle cx=\"282\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"46\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 6))}\"/><circle cx=\"318\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"46\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 7))}\"/><circle cx=\"354\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"46\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 8))}\"/><circle cx=\"390\" cy=\"46\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"46\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 9))}\"/><circle cx=\"66\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"76\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 10))}\"/><circle cx=\"102\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"76\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 11))}\"/><circle cx=\"138\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"76\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 12))}\"/><circle cx=\"174\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"76\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 13))}\"/><circle cx=\"210\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"76\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 14))}\"/><circle cx=\"246\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"76\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 15))}\"/><circle cx=\"282\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"76\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 16))}\"/><circle cx=\"318\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"76\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 17))}\"/><circle cx=\"354\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"76\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 18))}\"/><circle cx=\"390\" cy=\"76\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"76\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 19))}\"/><circle cx=\"66\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 20))}\"/><circle cx=\"102\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 21))}\"/><circle cx=\"138\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 22))}\"/><circle cx=\"174\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 23))}\"/><circle cx=\"210\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 24))}\"/><circle cx=\"246\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 25))}\"/><circle cx=\"282\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 26))}\"/><circle cx=\"318\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 27))}\"/><circle cx=\"354\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 28))}\"/><circle cx=\"390\" cy=\"106\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 29))}\"/><circle cx=\"66\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"136\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 30))}\"/><circle cx=\"102\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"136\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 31))}\"/><circle cx=\"138\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"136\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 32))}\"/><circle cx=\"174\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"136\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 33))}\"/><circle cx=\"210\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"136\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 34))}\"/><circle cx=\"246\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"136\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 35))}\"/><circle cx=\"282\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"136\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 36))}\"/><circle cx=\"318\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"136\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 37))}\"/><circle cx=\"354\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"136\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 38))}\"/><circle cx=\"390\" cy=\"136\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"136\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 39))}\"/><circle cx=\"66\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"166\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 40))}\"/><circle cx=\"102\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"166\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 41))}\"/><circle cx=\"138\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"166\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 42))}\"/><circle cx=\"174\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"166\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 43))}\"/><circle cx=\"210\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"166\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 44))}\"/><circle cx=\"246\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"166\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 45))}\"/><circle cx=\"282\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"166\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 46))}\"/><circle cx=\"318\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"166\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 47))}\"/><circle cx=\"354\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"166\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 48))}\"/><circle cx=\"390\" cy=\"166\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"166\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 49))}\"/><circle cx=\"66\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"196\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 50))}\"/><circle cx=\"102\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"196\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 51))}\"/><circle cx=\"138\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"196\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 52))}\"/><circle cx=\"174\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"196\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 53))}\"/><circle cx=\"210\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"196\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 54))}\"/><circle cx=\"246\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"196\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 55))}\"/><circle cx=\"282\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"196\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 56))}\"/><circle cx=\"318\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"196\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 57))}\"/><circle cx=\"354\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"196\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 58))}\"/><circle cx=\"390\" cy=\"196\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"196\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 59))}\"/><circle cx=\"66\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"226\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 60))}\"/><circle cx=\"102\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"226\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 61))}\"/><circle cx=\"138\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"226\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 62))}\"/><circle cx=\"174\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"226\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 63))}\"/><circle cx=\"210\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"226\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 64))}\"/><circle cx=\"246\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"226\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 65))}\"/><circle cx=\"282\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"226\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 66))}\"/><circle cx=\"318\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"226\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 67))}\"/><circle cx=\"354\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"226\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 68))}\"/><circle cx=\"390\" cy=\"226\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"226\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 69))}\"/><circle cx=\"66\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"256\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 70))}\"/><circle cx=\"102\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"256\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 71))}\"/><circle cx=\"138\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"256\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 72))}\"/><circle cx=\"174\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"256\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 73))}\"/><circle cx=\"210\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"256\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 74))}\"/><circle cx=\"246\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"256\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 75))}\"/><circle cx=\"282\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"256\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 76))}\"/><circle cx=\"318\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"256\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 77))}\"/><circle cx=\"354\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"256\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 78))}\"/><circle cx=\"390\" cy=\"256\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"256\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 79))}\"/><circle cx=\"66\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"286\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 80))}\"/><circle cx=\"102\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"286\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 81))}\"/><circle cx=\"138\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"286\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 82))}\"/><circle cx=\"174\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"286\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 83))}\"/><circle cx=\"210\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"286\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 84))}\"/><circle cx=\"246\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"286\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 85))}\"/><circle cx=\"282\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"286\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 86))}\"/><circle cx=\"318\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"286\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 87))}\"/><circle cx=\"354\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"286\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 88))}\"/><circle cx=\"390\" cy=\"286\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"286\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 89))}\"/><circle cx=\"66\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"66\" cy=\"316\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 90))}\"/><circle cx=\"102\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"102\" cy=\"316\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 91))}\"/><circle cx=\"138\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"138\" cy=\"316\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 92))}\"/><circle cx=\"174\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"174\" cy=\"316\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 93))}\"/><circle cx=\"210\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"210\" cy=\"316\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 94))}\"/><circle cx=\"246\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"246\" cy=\"316\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 95))}\"/><circle cx=\"282\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"282\" cy=\"316\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 96))}\"/><circle cx=\"318\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"318\" cy=\"316\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 97))}\"/><circle cx=\"354\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"354\" cy=\"316\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 98))}\"/><circle cx=\"390\" cy=\"316\" r=\"11\" fill=\"#E8DEE5\"/><circle cx=\"390\" cy=\"316\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, p - 99))}\"/><text x=\"230\" y=\"350\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\">100 people · red = has the illness</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-120.0\" width=\"270\" height=\"240\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#pbd)\"/><text y=\"-78\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">ill: {p} in 100</text><text y=\"-48\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">test right {a}% of the time</text><text y=\"-10\" font-size=\"19\" fill=\"#6E6170\" text-anchor=\"middle\">tested positive and really ill</text><text y=\"40\" font-size=\"38\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{PP}%</text><text y=\"84\" font-size=\"18\" fill=\"#6E6170\" text-anchor=\"middle\">P(ill | positive)</text></g></svg>",
+        "solution": {
+          "title": "Bayes' theorem",
+          "lines": ["P(ill | +) = {p}×{a} ÷ ({p}×{a} + (100−{p})×(100−{a})) = {PP}%"]
+        },
+        "goals": [
+          {
+            "text": "The illness strikes 1 person in 100. How accurate must the test be for a positive to mean a fifty-fifty chance?",
+            "inputs": [
+              {
+                "id": "p",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "PP",
+                "equals": 50,
+                "tol": 0.001
+              }
+            ],
+            "say": "99 percent! The 1 true positive is matched by about 1 false alarm."
+          },
+          {
+            "text": "Now with a 90 percent test, how common must the illness be for the same fifty-fifty chance?",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 90,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "PP",
+                "equals": 50,
+                "tol": 0.001
+              }
+            ],
+            "say": "10 in 100: 9 true positives and 9 false alarms."
+          }
+        ],
+        "doneText": "You think like a doctor and a statistician!"
+      }
+    },
+    {
+      "label": "Independent or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each pair of events.",
+        "intro": "Two events are independent when one happening does not change the chance of the other.",
+        "bins": [
+          {
+            "id": "ind",
+            "label": "🎲 Independent"
+          },
+          {
+            "id": "dep",
+            "label": "🔗 Dependent"
+          }
+        ],
+        "items": [
+          {
+            "text": "Two dice show sixes",
+            "bin": "ind",
+            "say": "One die does not know the other."
+          },
+          {
+            "text": "Two coin tosses both give heads",
+            "bin": "ind",
+            "say": "Each toss starts fresh."
+          },
+          {
+            "text": "Drawing two kings from a deck without putting the first back",
+            "bin": "dep",
+            "say": "The deck has changed."
+          },
+          {
+            "text": "Cloudy sky and rain today",
+            "bin": "dep",
+            "say": "Clouds make rain more likely."
+          },
+          {
+            "text": "Testing positive and having the illness",
+            "bin": "dep",
+            "say": "That is why tests are useful."
+          }
+        ],
+        "doneText": "Events sorted!"
+      }
+    },
+    {
+      "label": "Rules of probability",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each rule onto what it says.",
+        "intro": "Conditional probability, the multiplication rule, total probability and Bayes' theorem fit together.",
+        "pairs": [
+          [
+            {
+              "text": "Conditional probability"
+            },
+            {
+              "text": "Chance of A once we know B happened"
+            },
+            "Both together, divided by B."
+          ],
+          [
+            {
+              "text": "Multiplication rule"
+            },
+            {
+              "text": "Chance of both is chance of A times chance of B given A"
+            },
+            "For independent events, just multiply."
+          ],
+          [
+            {
+              "text": "Total probability"
+            },
+            {
+              "text": "Add up the chance over every possible cause"
+            },
+            "Ill and positive, plus well and positive."
+          ],
+          [
+            {
+              "text": "Bayes' theorem"
+            },
+            {
+              "text": "Work backwards from the result to the cause"
+            },
+            "Which cause made the positive?"
+          ]
+        ],
+        "doneText": "Every rule matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A fair die shows an even number. What is the chance it is a 6?",
+            "options": ["1/3", "1/6", "1/2", "2/3"],
+            "answer": 0,
+            "explain": "Only 2, 4 and 6 are left, and 6 is one of three."
+          },
+          {
+            "q": "A coin is tossed 3 times. What is the chance of exactly 2 heads?",
+            "options": ["3/8", "1/8", "1/2", "2/3"],
+            "answer": 0,
+            "explain": "3 of the 8 equally likely results have two heads: a binomial distribution."
+          },
+          {
+            "type": "truefalse",
+            "q": "With a rare illness, a positive result from a 90 percent accurate test means the person is very likely ill.",
+            "answer": false,
+            "explain": "Most positives are false alarms when the illness is rare."
+          }
+        ]
+      }
+    }
+  ]
+}

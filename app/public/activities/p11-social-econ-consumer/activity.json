@@ -1,0 +1,208 @@
+{
+  "id": "p11-social-econ-consumer",
+  "level": "inter-1",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Theory of consumer behaviour",
+  "icon": "🛒",
+  "topic": "Utility, the budget line, indifference curves and demand",
+  "concept": "social.economics.e11-consumer",
+  "sfx": "",
+  "doneText": "Chapter complete! You understand the buyer.",
+  "steps": [
+    {
+      "label": "Diminishing marginal utility",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Drink cups of tea one by one. Each cup gives less extra satisfaction. Compare it with the price.",
+        "intro": "Marginal utility is the extra satisfaction from one more unit, and it falls as we consume more. Total utility is greatest when marginal utility reaches zero. A consumer stops buying where marginal utility equals the price.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Cups of tea",
+            "min": 1,
+            "max": 7,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "p",
+            "label": "Price, in utils",
+            "min": 4,
+            "max": 16,
+            "step": 4,
+            "value": 12,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "MU": "24 - 4 * n",
+          "TU": "22 * n - 2 * n * n"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"cbd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"cbb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#cbd)\"/><line x1=\"50\" y1=\"200\" x2=\"410\" y2=\"200\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"60\" y=\"40\" width=\"38\" height=\"160\" rx=\"4\" fill=\"#631654\" opacity=\"{min(1, max(0, n - 0))}\"/><rect x=\"60\" y=\"40\" width=\"38\" height=\"160\" rx=\"4\" fill=\"none\" stroke=\"#D9CCD6\" stroke-width=\"2\"/><text x=\"79\" y=\"226\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">1</text><rect x=\"106\" y=\"72\" width=\"38\" height=\"128\" rx=\"4\" fill=\"#631654\" opacity=\"{min(1, max(0, n - 1))}\"/><rect x=\"106\" y=\"72\" width=\"38\" height=\"128\" rx=\"4\" fill=\"none\" stroke=\"#D9CCD6\" stroke-width=\"2\"/><text x=\"125\" y=\"226\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2</text><rect x=\"152\" y=\"104\" width=\"38\" height=\"96\" rx=\"4\" fill=\"#631654\" opacity=\"{min(1, max(0, n - 2))}\"/><rect x=\"152\" y=\"104\" width=\"38\" height=\"96\" rx=\"4\" fill=\"none\" stroke=\"#D9CCD6\" stroke-width=\"2\"/><text x=\"171\" y=\"226\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">3</text><rect x=\"198\" y=\"136\" width=\"38\" height=\"64\" rx=\"4\" fill=\"#631654\" opacity=\"{min(1, max(0, n - 3))}\"/><rect x=\"198\" y=\"136\" width=\"38\" height=\"64\" rx=\"4\" fill=\"none\" stroke=\"#D9CCD6\" stroke-width=\"2\"/><text x=\"217\" y=\"226\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">4</text><rect x=\"244\" y=\"168\" width=\"38\" height=\"32\" rx=\"4\" fill=\"#631654\" opacity=\"{min(1, max(0, n - 4))}\"/><rect x=\"244\" y=\"168\" width=\"38\" height=\"32\" rx=\"4\" fill=\"none\" stroke=\"#D9CCD6\" stroke-width=\"2\"/><text x=\"263\" y=\"226\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">5</text><rect x=\"290\" y=\"200\" width=\"38\" height=\"0\" rx=\"4\" fill=\"#631654\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"290\" y=\"200\" width=\"38\" height=\"0\" rx=\"4\" fill=\"none\" stroke=\"#D9CCD6\" stroke-width=\"2\"/><text x=\"309\" y=\"226\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">6</text><rect x=\"336\" y=\"200\" width=\"38\" height=\"32\" rx=\"4\" fill=\"#631654\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"336\" y=\"200\" width=\"38\" height=\"32\" rx=\"4\" fill=\"none\" stroke=\"#D9CCD6\" stroke-width=\"2\"/><text x=\"355\" y=\"226\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">7</text><line x1=\"50\" y1=\"{200 - 8 * p}\" x2=\"410\" y2=\"{200 - 8 * p}\" stroke=\"#E96E24\" stroke-width=\"4\" stroke-dasharray=\"10 6\"/><text x=\"230\" y=\"270\" font-size=\"17\" fill=\"#6E6170\" text-anchor=\"middle\">marginal utility of each cup of tea</text><text x=\"230\" y=\"296\" font-size=\"17\" fill=\"#E96E24\" text-anchor=\"middle\">— — price of a cup, in utils</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#cbd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">cups: {n}</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">last cup gives {MU} utils</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">total utility</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{TU}</text></g></svg>",
+        "solution": {
+          "title": "Utility",
+          "lines": ["MU = 24 − 4 × {n} = {MU}, TU = {TU}"]
+        },
+        "goals": [
+          {
+            "text": "Drink until total utility is as big as it can be.",
+            "outputs": [
+              {
+                "id": "MU",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "6 cups: the sixth adds nothing, total utility is 60."
+          },
+          {
+            "text": "A cup costs 8 utils. How many cups will a wise buyer take?",
+            "inputs": [
+              {
+                "id": "p",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "MU",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "say": "4 cups, where marginal utility equals the price."
+          }
+        ],
+        "doneText": "You found the consumer's equilibrium!"
+      }
+    },
+    {
+      "label": "Demand rises or falls?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each change by what it does to the demand for tea.",
+        "intro": "Demand depends on price, income, tastes and the prices of related goods.",
+        "bins": [
+          {
+            "id": "up",
+            "label": "📈 More tea bought"
+          },
+          {
+            "id": "down",
+            "label": "🔁 Less tea bought"
+          }
+        ],
+        "items": [
+          {
+            "text": "The price of tea falls",
+            "bin": "up",
+            "say": "Law of demand."
+          },
+          {
+            "text": "The price of coffee rises",
+            "bin": "up",
+            "say": "Coffee is a substitute."
+          },
+          {
+            "text": "The price of sugar rises",
+            "bin": "down",
+            "say": "Sugar is a complement."
+          },
+          {
+            "text": "Family incomes rise",
+            "bin": "up",
+            "say": "Tea is a normal good."
+          },
+          {
+            "text": "A report says tea is unhealthy",
+            "bin": "down",
+            "say": "Tastes change."
+          }
+        ],
+        "doneText": "Changes sorted!"
+      }
+    },
+    {
+      "label": "Words of consumer theory",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "These ideas explain how a consumer chooses with a fixed budget.",
+        "pairs": [
+          [
+            {
+              "text": "Budget line"
+            },
+            {
+              "text": "All bundles that cost exactly the income"
+            },
+            "What the consumer can afford."
+          ],
+          [
+            {
+              "text": "Indifference curve"
+            },
+            {
+              "text": "Bundles that give equal satisfaction"
+            },
+            "The consumer does not mind which."
+          ],
+          [
+            {
+              "text": "Consumer's equilibrium"
+            },
+            {
+              "text": "Budget line just touches the highest curve"
+            },
+            "Best choice within the budget."
+          ],
+          [
+            {
+              "text": "Marginal utility"
+            },
+            {
+              "text": "Extra satisfaction from one more unit"
+            },
+            "It falls as you consume more."
+          ]
+        ],
+        "doneText": "Every word matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "When marginal utility is zero, total utility is",
+            "options": ["At its maximum", "Zero", "Negative", "Falling fast"],
+            "answer": 0,
+            "explain": "Adding a unit adds nothing more."
+          },
+          {
+            "q": "Tea and sugar are",
+            "options": ["Complements", "Substitutes", "Inferior goods", "Unrelated"],
+            "answer": 0,
+            "explain": "They are used together."
+          },
+          {
+            "type": "truefalse",
+            "q": "Two indifference curves can cross each other.",
+            "answer": false,
+            "explain": "Crossing would mean one bundle gives two levels of satisfaction."
+          }
+        ]
+      }
+    }
+  ]
+}

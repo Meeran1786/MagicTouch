@@ -1,0 +1,193 @@
+{
+  "id": "p12-social-econ-macro-intro",
+  "level": "inter-2",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Introduction to macroeconomics",
+  "icon": "🌍",
+  "topic": "The whole economy, the Great Depression and the four sectors",
+  "concept": "social.economics.e12-macro-intro",
+  "sfx": "",
+  "doneText": "Chapter complete! You see the big picture.",
+  "steps": [
+    {
+      "label": "When spending falls",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Cut total spending in the economy, as happened in the Great Depression. Watch output and jobs.",
+        "intro": "Macroeconomics studies the whole economy: total output, employment and prices. It grew after the Great Depression of 1929, when spending collapsed, factories closed and about a quarter of American workers lost their jobs. This toy model links the three.",
+        "sliders": [
+          {
+            "id": "d",
+            "label": "Fall in spending, %",
+            "min": 0,
+            "max": 50,
+            "step": 5,
+            "value": 10,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "S": "100 - d",
+          "Y": "100 - d",
+          "U": "5 + d / 2"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"mid\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"mib\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#mid)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"80\" y=\"{320 - min(280, max(0, 2.2 * (S)))}\" width=\"80\" height=\"{min(280, max(0, 2.2 * (S)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"120.0\" y=\"{320 - min(280, max(0, 2.2 * (S))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{S}</text><text x=\"120.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">spending</text><rect x=\"200\" y=\"{320 - min(280, max(0, 2.2 * (Y)))}\" width=\"80\" height=\"{min(280, max(0, 2.2 * (Y)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"240.0\" y=\"{320 - min(280, max(0, 2.2 * (Y))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{Y}</text><text x=\"240.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">output</text><rect x=\"320\" y=\"{320 - min(280, max(0, 2.2 * (U)))}\" width=\"80\" height=\"{min(280, max(0, 2.2 * (U)))}\" rx=\"6\" fill=\"#CC3054\"/><text x=\"360.0\" y=\"{320 - min(280, max(0, 2.2 * (U))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{U}</text><text x=\"360.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">jobs lost</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#mid)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">spending falls {d}%</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">output index {Y}</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">unemployment</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{U}%</text></g></svg>",
+        "solution": {
+          "title": "The whole economy",
+          "lines": ["spending {S}, output {Y}, unemployment 5 + {d} ÷ 2 = {U}%"]
+        },
+        "goals": [
+          {
+            "text": "Push unemployment to 25 percent, as in the worst year of the Depression.",
+            "outputs": [
+              {
+                "id": "U",
+                "equals": 25,
+                "tol": 0.001
+              }
+            ],
+            "say": "Spending fell by 40 percent. Keynes said the government must spend to fill the gap."
+          },
+          {
+            "text": "Now restore spending to normal.",
+            "outputs": [
+              {
+                "id": "U",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Back to normal unemployment of about 5 percent."
+          }
+        ],
+        "doneText": "You saw the whole economy move together!"
+      }
+    },
+    {
+      "label": "Micro or macro?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each question.",
+        "intro": "Microeconomics looks at one market or firm; macroeconomics at the whole economy.",
+        "bins": [
+          {
+            "id": "mi",
+            "label": "🔍 Micro"
+          },
+          {
+            "id": "ma",
+            "label": "🌍 Macro"
+          }
+        ],
+        "items": [
+          {
+            "text": "The price of onions in Nashik",
+            "bin": "mi",
+            "say": "One market."
+          },
+          {
+            "text": "How a bakery sets its output",
+            "bin": "mi",
+            "say": "One firm."
+          },
+          {
+            "text": "India's GDP growth this year",
+            "bin": "ma",
+            "say": "The whole economy's output."
+          },
+          {
+            "text": "The rate of inflation",
+            "bin": "ma",
+            "say": "The general price level."
+          },
+          {
+            "text": "Total unemployment in the country",
+            "bin": "ma",
+            "say": "All workers together."
+          }
+        ],
+        "doneText": "Questions sorted!"
+      }
+    },
+    {
+      "label": "Four sectors of the economy",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each sector onto what it does.",
+        "intro": "Money flows in a circle between these four sectors.",
+        "pairs": [
+          [
+            {
+              "text": "Households"
+            },
+            {
+              "text": "Supply work, buy goods"
+            },
+            "They earn wages and spend them."
+          ],
+          [
+            {
+              "text": "Firms"
+            },
+            {
+              "text": "Hire workers, make goods"
+            },
+            "They pay wages and earn sales."
+          ],
+          [
+            {
+              "text": "Government"
+            },
+            {
+              "text": "Collects taxes, provides services"
+            },
+            "Roads, schools, defence."
+          ],
+          [
+            {
+              "text": "Rest of the world"
+            },
+            {
+              "text": "Exports and imports"
+            },
+            "Trade across borders."
+          ]
+        ],
+        "doneText": "Every sector matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Who is called the father of modern macroeconomics?",
+            "options": ["John Maynard Keynes", "Adam Smith", "Karl Pearson", "Alfred Marshall"],
+            "answer": 0,
+            "explain": "His General Theory came out in 1936."
+          },
+          {
+            "q": "Which is a macroeconomic variable?",
+            "options": ["National income", "Price of a shirt", "One firm's profit", "A family's budget"],
+            "answer": 0,
+            "explain": "It adds up the whole economy."
+          },
+          {
+            "type": "truefalse",
+            "q": "Macroeconomics became a separate subject after the Great Depression of 1929.",
+            "answer": true,
+            "explain": "Old theory could not explain mass unemployment."
+          }
+        ]
+      }
+    }
+  ]
+}

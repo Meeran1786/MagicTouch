@@ -1,0 +1,186 @@
+{
+  "id": "p06-social-economic-activities-around-us",
+  "level": "class-6",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Economic activities around us",
+  "icon": "⚙️",
+  "topic": "Primary, secondary and tertiary activities and how they link",
+  "concept": "social.econ.sectors",
+  "sfx": "",
+  "doneText": "Chapter complete! You can spot all three sectors now.",
+  "steps": [
+    {
+      "label": "Which sector?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each card.",
+        "intro": "Primary activities take from nature, secondary ones make things, and tertiary ones give services.",
+        "bins": [
+          {
+            "id": "pr",
+            "label": "🌾 Primary"
+          },
+          {
+            "id": "se",
+            "label": "⚙️ Secondary"
+          },
+          {
+            "id": "te",
+            "label": "🏦 Tertiary"
+          }
+        ],
+        "items": [
+          {
+            "text": "Fishing",
+            "bin": "pr",
+            "say": "Taken straight from the sea."
+          },
+          {
+            "text": "Growing cotton",
+            "bin": "pr",
+            "say": "Farming is primary."
+          },
+          {
+            "text": "Making sugar from cane",
+            "bin": "se",
+            "say": "In a sugar mill."
+          },
+          {
+            "text": "Weaving cloth",
+            "bin": "se",
+            "say": "Thread becomes fabric."
+          },
+          {
+            "text": "Teaching in a school",
+            "bin": "te",
+            "say": "A service."
+          },
+          {
+            "text": "Driving a bus",
+            "bin": "te",
+            "say": "Transport is a service."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "From cotton field to shirt",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put these in the right order.",
+        "intro": "Follow the cotton: put the steps in order.",
+        "items": [
+          {
+            "icon": "🌱",
+            "text": "A farmer grows cotton",
+            "say": "Primary activity."
+          },
+          {
+            "icon": "🧶",
+            "text": "A mill spins it into thread",
+            "say": "Secondary activity."
+          },
+          {
+            "icon": "⚙️",
+            "text": "Weavers make cloth",
+            "say": "Secondary activity."
+          },
+          {
+            "icon": "✂️",
+            "text": "A tailor stitches a shirt",
+            "say": "Making a finished good."
+          },
+          {
+            "icon": "🛒",
+            "text": "A shop sells it to you",
+            "say": "Tertiary activity."
+          }
+        ],
+        "hintWrong": "Look again at what comes first.",
+        "doneText": "In the right order!"
+      }
+    },
+    {
+      "label": "Activities around us",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "Look around your town: who does what, and which sector is it?",
+        "pairs": [
+          [
+            {
+              "text": "Miner"
+            },
+            {
+              "text": "Digs coal and iron ore"
+            },
+            "Primary: taken from the earth."
+          ],
+          [
+            {
+              "text": "Baker"
+            },
+            {
+              "text": "Turns wheat flour into bread"
+            },
+            "Secondary: making something new."
+          ],
+          [
+            {
+              "text": "Bank clerk"
+            },
+            {
+              "text": "Helps people save and borrow"
+            },
+            "Tertiary: a service."
+          ],
+          [
+            {
+              "text": "Doctor"
+            },
+            {
+              "text": "Treats the sick"
+            },
+            "Tertiary: a service."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which is a tertiary activity?",
+            "options": ["Transport by truck", "Fishing", "Making steel", "Mining coal"],
+            "answer": 0,
+            "explain": "Services help the other two sectors."
+          },
+          {
+            "type": "truefalse",
+            "q": "Farming and fishing are primary activities.",
+            "answer": true,
+            "explain": "They use nature directly."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The three sectors depend on each other.",
+            "reason": "A mill needs farmers' cotton, and trucks to carry its cloth.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion."
+          }
+        ]
+      }
+    }
+  ]
+}

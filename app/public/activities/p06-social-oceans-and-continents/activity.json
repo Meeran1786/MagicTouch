@@ -1,0 +1,182 @@
+{
+  "id": "p06-social-oceans-and-continents",
+  "level": "class-6",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Oceans and continents",
+  "icon": "🌏",
+  "topic": "Seven continents, five oceans and the lines on the globe",
+  "concept": "social.geo.continents",
+  "sfx": "",
+  "doneText": "Chapter complete! You can find your way around the world.",
+  "steps": [
+    {
+      "label": "Continent or ocean?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each card.",
+        "intro": "The earth has seven continents and five oceans.",
+        "bins": [
+          {
+            "id": "co",
+            "label": "⛰ Continent"
+          },
+          {
+            "id": "oc",
+            "label": "🌊 Ocean"
+          }
+        ],
+        "items": [
+          {
+            "text": "Asia",
+            "bin": "co",
+            "say": "India is in Asia."
+          },
+          {
+            "text": "Africa",
+            "bin": "co",
+            "say": "Home of the Sahara and the Nile."
+          },
+          {
+            "text": "Antarctica",
+            "bin": "co",
+            "say": "Covered by thick ice."
+          },
+          {
+            "text": "Pacific",
+            "bin": "oc",
+            "say": "The largest and deepest ocean."
+          },
+          {
+            "text": "Indian Ocean",
+            "bin": "oc",
+            "say": "The only ocean named after a country."
+          },
+          {
+            "text": "Atlantic",
+            "bin": "oc",
+            "say": "Between the Americas and Europe and Africa."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "Continents from largest to smallest",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put these in the right order.",
+        "intro": "Put these five continents in order of area, largest first.",
+        "items": [
+          {
+            "icon": "🐘",
+            "text": "Asia",
+            "say": "About 30 percent of all land."
+          },
+          {
+            "icon": "🐫",
+            "text": "Africa",
+            "say": "The second largest."
+          },
+          {
+            "icon": "🦌",
+            "text": "North America",
+            "say": "From the Arctic to the tropics."
+          },
+          {
+            "icon": "🌿",
+            "text": "South America",
+            "say": "Home of the Amazon rainforest."
+          },
+          {
+            "icon": "❄️",
+            "text": "Antarctica",
+            "say": "Larger than Europe and Australia."
+          }
+        ],
+        "hintWrong": "Look again at what comes first.",
+        "doneText": "In the right order!"
+      }
+    },
+    {
+      "label": "Lines on the globe",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "Imaginary lines help us find any place on the earth.",
+        "pairs": [
+          [
+            {
+              "text": "Equator"
+            },
+            {
+              "text": "Divides the earth into north and south halves"
+            },
+            "Latitude zero degrees."
+          ],
+          [
+            {
+              "text": "Tropic of Cancer"
+            },
+            {
+              "text": "Passes through the middle of India"
+            },
+            "About 23.5 degrees north."
+          ],
+          [
+            {
+              "text": "Prime Meridian"
+            },
+            {
+              "text": "Longitude zero, through Greenwich"
+            },
+            "Near London."
+          ],
+          [
+            {
+              "text": "82.5 degrees east"
+            },
+            {
+              "text": "Sets Indian Standard Time"
+            },
+            "Five and a half hours ahead of Greenwich."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which is the largest ocean?",
+            "options": ["Pacific", "Indian Ocean", "Atlantic", "Arctic"],
+            "answer": 0,
+            "explain": "It covers about a third of the earth."
+          },
+          {
+            "type": "truefalse",
+            "q": "About 71 percent of the earth's surface is covered by water.",
+            "answer": true,
+            "explain": "That is why it is called the blue planet."
+          },
+          {
+            "type": "assertion",
+            "assertion": "The Southern Hemisphere has more water than land.",
+            "reason": "Most of the continents lie north of the equator.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion."
+          }
+        ]
+      }
+    }
+  ]
+}
