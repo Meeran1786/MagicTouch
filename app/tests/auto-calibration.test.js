@@ -85,3 +85,21 @@ test("findSpot: a dim dot on a noisy, brighter picture (webcam raised its exposu
   assert.ok(s, "spot found");
   assert.ok(Math.hypot(s.x - 210.4, s.y - 60.2) < 1.5, JSON.stringify(s));
 });
+
+test("fitCalibration: the corners, outside the outer dots, are corrected too", () => {
+  const pairs = autoGrid().map((g) => ({ c: g.c, r: g.r, cam: camOf(g.x, g.y), proj: [g.x, g.y] }));
+  const fit = fitCalibration(pairs);
+  let worst = 0;
+  for (const [x, y] of [
+    [0.01, 0.01],
+    [0.99, 0.01],
+    [0.01, 0.99],
+    [0.99, 0.99],
+    [0.5, 0.01],
+    [0.01, 0.5],
+  ]) {
+    const a = mapPoint(fit, camOf(x, y));
+    worst = Math.max(worst, Math.hypot((a[0] - x) * 1600, (a[1] - y) * 900));
+  }
+  assert.ok(worst < 4, `worst corner error ${worst.toFixed(1)} px on 1600 x 900`);
+});

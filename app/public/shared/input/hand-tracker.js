@@ -13,6 +13,7 @@ const INDEX_FINGER_TIP = 8;
 export class HandTracker {
   static FINGER_GRACE_FRAMES = 3;
   // 1€ filter on the fingertip (camera px): steady when the hand holds still, quick when it moves
+  static JUMP_PX = 130; // camera px in one frame: further than this is checked against the next frame
   static FILTER = { minCutoff: 0.8, beta: 0.02, dCutoff: 1.0 }; // steadier at rest, still quick on the move
 
   constructor({ camW = 640, camH = 480, maxHands = 1 } = {}) {
@@ -52,9 +53,11 @@ export class HandTracker {
         baseOptions: { modelAssetPath: MODEL_URL, delegate: "GPU" },
         runningMode: "VIDEO",
         numHands: this.maxHands,
-        minHandDetectionConfidence: 0.3,
-        minHandPresenceConfidence: 0.3,
-        minTrackingConfidence: 0.3,
+        // 0.5 (MediaPipe's own default): a shadow, a poster or a hand in the projected picture is not
+        // taken for the teacher's hand as easily as at 0.3
+        minHandDetectionConfidence: 0.5,
+        minHandPresenceConfidence: 0.5,
+        minTrackingConfidence: 0.5,
       });
 
       statusCb("Requesting webcam access…");
@@ -114,6 +117,19 @@ export class HandTracker {
       const x = (1 - lm.x) * this.camW;
       const y = lm.y * this.camH;
 
+      // A jump across the picture in one frame is held back one frame: if the next frame agrees, the
+      // pointer goes there; a one-frame glitch (a reflection, another hand) is ignored.
+      const prev = this.fingers.length === 0 && i === 0 && this.finger_x >= 0 ? [this.finger_x, this.finger_y] : null;
+      if (prev && Math.hypot(x - prev[0], y - prev[1]) > HandTracker.JUMP_PX) {
+        const j = this._jump;
+        if (!j || Math.hypot(x - j[0], y - j[1]) > HandTracker.JUMP_PX / 2) {
+          this._jump = [x, y];
+          this.fingers.push({ x: prev[0], y: prev[1], conf });
+          continue;
+        }
+        if (this._filters[i]) this._filters[i].reset();
+      }
+      this._jump = null;
       if (!this._filters[i]) this._filters[i] = new PointFilter(HandTracker.FILTER);
       const [ax, ay] = this._filters[i].filter(x, y, nowMs);
 
