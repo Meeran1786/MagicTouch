@@ -23,7 +23,9 @@ const STEP_MS = 70; // how often the camera picture is looked at while waiting
 const MAX_WAIT_MS = 1500; // longest wait for a dot to show (or the last one to go): camera + projector lag
 
 /** Screen positions (0-1 of the window) of the auto-calibration dots. pad: share of the edge left free. */
-export function autoGrid(cols = AUTO_COLS, rows = AUTO_ROWS, padX = 0.06, padY = 0.08) {
+// the outer dots sit close to the edges (a dot is 5 % of the height across), so the lens bend is
+// measured right out to the corners, where a wide webcam bends the picture most
+export function autoGrid(cols = AUTO_COLS, rows = AUTO_ROWS, padX = 0.035, padY = 0.06) {
   const pts = [];
   for (let r = 0; r < rows; r++)
     for (let c = 0; c < cols; c++)
@@ -153,13 +155,16 @@ export function fitCalibration(pairs, cols = AUTO_COLS, rows = AUTO_ROWS, grid =
   return { homography: H, correction, error, used: use.length };
 }
 
-/** The correction (0-1 of the screen) at screen point (x, y): bilinear between the grid dots, held at the edges. */
+/**
+ * The correction (0-1 of the screen) at screen point (x, y): bilinear between the grid dots, and carried on
+ * in a straight line past the outer dots to the screen's edges (at most 60 % of a grid step out).
+ */
 export function correctionAt(cor, x, y) {
   if (!cor || !cor.xs) return [0, 0];
   const cell = (arr, v) => {
-    if (v <= arr[0]) return [0, 0];
     const n = arr.length - 1;
-    if (v >= arr[n]) return [n - 1, 1];
+    if (v <= arr[0]) return [0, Math.max(-0.6, (v - arr[0]) / (arr[1] - arr[0]))];
+    if (v >= arr[n]) return [n - 1, Math.min(1.6, 1 + (v - arr[n]) / (arr[n] - arr[n - 1]))];
     let i = 0;
     while (i < n - 1 && v > arr[i + 1]) i++;
     return [i, (v - arr[i]) / (arr[i + 1] - arr[i])];

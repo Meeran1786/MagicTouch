@@ -31,7 +31,7 @@ const PEN_UP_FRAMES = 6; // and missed this many in a row to count as lifted (pe
 const CLICK_MOVE_PX = 40; // a press that moves less than this before lifting is also a click
 const DWELL_MS = 700; // hand and stick modes: hold still this long to tap
 const DWELL_RADIUS = 0.04; // ... within this share of the screen width
-const EDGE = 0.05; // points this far outside the screen still count (calibration wobble)
+const EDGE = 0.15; // points this far outside the screen are held at its edge (so corners can be reached)
 const POINTER_ID = 7;
 
 let mode = "mouse";
@@ -178,7 +178,8 @@ function toScreen(camX, camY) {
   if (!homography || camX < 0) return null;
   const p = mapPoint(homography, [camX, camY]);
   if (!p || p[0] < -EDGE || p[0] > 1 + EDGE || p[1] < -EDGE || p[1] > 1 + EDGE) return null;
-  return { x: p[0] * innerWidth, y: p[1] * innerHeight };
+  const clamp = (v, max) => Math.max(0, Math.min(max - 1, v));
+  return { x: clamp(p[0] * innerWidth, innerWidth), y: clamp(p[1] * innerHeight, innerHeight) };
 }
 
 function frame(myRun) {
@@ -364,7 +365,7 @@ function createCursor() {
   const glide = (t) => {
     raf = 0;
     if (!shown) return;
-    const k = 1 - Math.exp(-Math.min(64, t - last) / GLIDE_MS);
+    const k = 1 - Math.exp(-Math.max(0, Math.min(64, t - last)) / GLIDE_MS);
     last = t;
     cx += (tx - cx) * k;
     cy += (ty - cy) * k;
