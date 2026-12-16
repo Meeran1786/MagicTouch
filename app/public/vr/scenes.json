@@ -1,0 +1,165 @@
+{
+  "about": "MagicTouch VR library: scenes from our syllabus that a student can step inside, on a Meta Quest 3S or Quest 3. Data only; the renderer is shared/vr.js with shared/scene3d.js and engine/js/space/space.js.",
+  "ageNote": "For Class 8 and above (age 13+). A teacher watches, students sit or stand in a clear space and take regular breaks.",
+  "groups": [
+    {
+      "title": "Space",
+      "scenes": [
+        {
+          "id": "solar",
+          "title": "Inside the solar system",
+          "classes": "Classes 8 to 10 · Science and Geography",
+          "about": "Stand among the planets as they go round the Sun. Point at a planet and pull the trigger to meet it.",
+          "space": { "build": "solar" },
+          "step": {
+            "label": "Speed",
+            "input": "speed",
+            "values": [0.25, 0.5, 1, 2, 4],
+            "names": ["Very slow", "Slow", "One year in 10 s", "Fast", "Very fast"],
+            "start": 2
+          }
+        },
+        {
+          "id": "earth",
+          "title": "Earth and Moon",
+          "classes": "Classes 8 to 10 · Science and Geography",
+          "about": "Earth turns on its tilted axis while the Moon goes round it.",
+          "space": { "build": "single", "planet": "earth" }
+        },
+        {
+          "id": "saturn",
+          "title": "Saturn and its rings",
+          "classes": "Classes 8 to 10 · Science",
+          "about": "A giant planet of gas, with rings of ice and rock.",
+          "space": { "build": "single", "planet": "saturn" }
+        },
+        {
+          "id": "sun",
+          "title": "The Sun",
+          "classes": "Classes 8 to 10 · Science",
+          "about": "Our star: a giant ball of very hot gas.",
+          "space": { "build": "single", "planet": "sun" }
+        }
+      ]
+    },
+    {
+      "title": "Human body",
+      "scenes": [
+        {
+          "id": "heart",
+          "title": "The beating heart",
+          "classes": "Class 10 Life processes · Inter Zoology",
+          "about": "A heart beating at the rate you choose, with blood flowing through it.",
+          "kit": { "kind": "heart", "inputs": { "rate": 72, "stroke": 70 } },
+          "step": {
+            "label": "Heart rate",
+            "input": "rate",
+            "values": [50, 60, 72, 90, 110, 130, 150],
+            "unit": "beats a minute",
+            "start": 2
+          }
+        },
+        {
+          "id": "lungs",
+          "title": "Breathing lungs",
+          "classes": "Class 10 Life processes · Inter Zoology",
+          "about": "Lungs breathing in and out, with air flowing through the airways.",
+          "kit": { "kind": "lungs", "inputs": { "rate": 16, "volume": 500 } },
+          "step": {
+            "label": "Breaths",
+            "input": "rate",
+            "values": [8, 12, 16, 20, 25, 30],
+            "unit": "a minute",
+            "start": 2
+          }
+        }
+      ]
+    },
+    {
+      "title": "The very small",
+      "scenes": [
+        {
+          "id": "atom",
+          "title": "Inside an atom",
+          "classes": "Class 9 Science · Inter Chemistry",
+          "about": "Protons and neutrons in the nucleus, electrons in their shells. Change the element with A and B.",
+          "kit": { "kind": "atom", "inputs": { "z": 6 } },
+          "step": {
+            "label": "Element",
+            "input": "z",
+            "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+            "names": [
+              "Hydrogen (1)",
+              "Helium (2)",
+              "Lithium (2, 1)",
+              "Beryllium (2, 2)",
+              "Boron (2, 3)",
+              "Carbon (2, 4)",
+              "Nitrogen (2, 5)",
+              "Oxygen (2, 6)",
+              "Fluorine (2, 7)",
+              "Neon (2, 8)",
+              "Sodium (2, 8, 1)",
+              "Magnesium (2, 8, 2)",
+              "Aluminium (2, 8, 3)",
+              "Silicon (2, 8, 4)",
+              "Phosphorus (2, 8, 5)",
+              "Sulfur (2, 8, 6)",
+              "Chlorine (2, 8, 7)",
+              "Argon (2, 8, 8)",
+              "Potassium (2, 8, 8, 1)",
+              "Calcium (2, 8, 8, 2)"
+            ],
+            "start": 5
+          }
+        },
+        {
+          "id": "molecule",
+          "title": "Shapes of molecules",
+          "classes": "Class 10 Science · Inter Chemistry",
+          "about": "Bond pairs and lone pairs push apart and set each molecule's shape.",
+          "kit": { "kind": "molecule", "inputs": { "bonds": 4, "lone": 0 } },
+          "step": {
+            "label": "Molecule",
+            "input": ["bonds", "lone"],
+            "values": [
+              [2, 0],
+              [3, 0],
+              [4, 0],
+              [3, 1],
+              [2, 2]
+            ],
+            "names": [
+              "Carbon dioxide: straight line, 180°",
+              "Boron trifluoride: flat triangle, 120°",
+              "Methane: tetrahedron, 109.5°",
+              "Ammonia: pyramid, about 107°",
+              "Water: bent, about 104.5°"
+            ],
+            "start": 2
+          }
+        },
+        {
+          "id": "cell",
+          "title": "A cell divides",
+          "classes": "Class 9 Science · Inter Botany and Zoology",
+          "about": "A cell grows, copies its chromosomes and divides into two.",
+          "kit": { "kind": "cell", "inputs": { "time": 4 } },
+          "step": {
+            "label": "Stage",
+            "input": "time",
+            "values": [4, 15, 21, 23, 24],
+            "names": [
+              "G1: the cell grows",
+              "S: chromosomes are copied",
+              "G2: getting ready",
+              "M: the cell divides",
+              "Two new cells"
+            ],
+            "start": 0
+          }
+        }
+      ]
+    }
+  ]
+}

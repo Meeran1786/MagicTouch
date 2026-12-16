@@ -1,0 +1,227 @@
+/* MagicTouch VR library page: Studio look (tokens.css + studio-base.css), big targets for a
+   headset laser pointer and for the IR pen. */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--mt-tint);
+  color: var(--mt-ink);
+  font-family: var(--mt-body);
+}
+.vr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: #fff;
+  box-shadow: var(--mt-shadow);
+}
+.vr-brand {
+  font: 700 30px var(--mt-head);
+  color: var(--mt-plum);
+}
+.vr-brand b {
+  color: var(--mt-magenta);
+}
+.vr-brand span {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--mt-plum);
+  color: #fff;
+  font: 700 18px var(--mt-body);
+  vertical-align: middle;
+}
+.vr-home {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px;
+}
+.vr-intro {
+  padding: 26px 32px;
+  margin-bottom: 26px;
+}
+.vr-intro h1 {
+  margin: 0 0 8px;
+  font: 700 40px var(--mt-head);
+  color: var(--mt-plum-dark);
+}
+.vr-intro p {
+  margin: 4px 0;
+  font-size: 22px;
+  color: var(--mt-mute);
+}
+.vr-status {
+  font-weight: 700;
+  color: var(--mt-plum) !important;
+}
+.vr-group h2 {
+  margin: 26px 0 14px;
+  font: 700 30px var(--mt-head);
+  color: var(--mt-plum);
+}
+.vr-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+.vr-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 150px;
+  padding: 22px 24px;
+  border: 0;
+  border-radius: var(--mt-radius);
+  background: #fff;
+  box-shadow: var(--mt-shadow);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--mt-body);
+  transition: transform 0.25s var(--mt-spring);
+}
+.vr-tile:hover {
+  transform: translateY(-4px);
+}
+.vr-tile strong {
+  font: 700 26px var(--mt-head);
+  color: var(--mt-plum-dark);
+}
+.vr-tile span {
+  font-size: 18px;
+  color: var(--mt-mute);
+}
+.vr-tile i {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--mt-magenta);
+}
+.vr-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 24px;
+  height: calc(100vh - 86px);
+  padding: 20px 24px 24px;
+  box-sizing: border-box;
+}
+.vr-view[hidden] {
+  display: none;
+}
+.vr-stage-wrap {
+  position: relative;
+  min-height: 0;
+}
+.vr-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--mt-radius);
+  background: #fff;
+  box-shadow: var(--mt-shadow);
+}
+.vr-stage > .s3d {
+  position: absolute;
+  inset: 0;
+}
+.vr-stage--space {
+  background: #05030a;
+}
+.vr-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  overflow: auto;
+}
+.vr-panel h2 {
+  margin: 0;
+  font: 700 34px var(--mt-head);
+  color: var(--mt-plum-dark);
+}
+.vr-classes {
+  margin: 0;
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--mt-magenta);
+}
+.vr-about,
+.vr-help {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.4;
+  color: var(--mt-ink);
+}
+.vr-help {
+  color: var(--mt-mute);
+  font-size: 18px;
+}
+.vr-back {
+  align-self: flex-start;
+  min-height: 56px;
+  padding: 0 22px;
+  border: 2px solid var(--mt-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mt-plum);
+  font: 700 20px var(--mt-body);
+  cursor: pointer;
+}
+.vr-step {
+  padding: 14px 16px;
+  border-radius: var(--mt-radius);
+  background: var(--mt-tint);
+}
+.vr-step[hidden] {
+  display: none;
+}
+.vr-step-label {
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--mt-mute);
+}
+.vr-step-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.vr-step-b {
+  flex: 0 0 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mt-plum);
+  color: #fff;
+  font: 700 34px var(--mt-body);
+  cursor: pointer;
+}
+.vr-step-val {
+  flex: 1;
+  text-align: center;
+  font-size: 24px !important;
+  line-height: 1.25;
+}
+.vr-go .st-vr {
+  width: 100%;
+  justify-content: center;
+  min-height: 72px;
+  font-size: 26px;
+}
+.vr-note {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--mt-radius);
+  background: #fff6e0;
+  font-size: 19px;
+  line-height: 1.4;
+}
+@media (max-width: 1000px) {
+  .vr-view {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55vh auto;
+    height: auto;
+  }
+}
