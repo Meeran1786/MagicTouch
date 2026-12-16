@@ -522,6 +522,44 @@ class Calibrator {
  * @param {(hand: object) => void} [opts.onTracker]  called once the camera is running
  * @returns {Promise<number[][]>} the homography
  */
+/** Shows lines on the black wall; resolves true if A is pressed, false on a click, another key or 20 s. */
+function askAgain(canvas, view, lines) {
+  const ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const w = innerWidth,
+    h = innerHeight;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = "#3D0E37";
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "#fff";
+  ctx.textAlign = "center";
+  lines.forEach((line, i) => {
+    ctx.font = `${i === 0 ? "bold " : ""}${Math.round(Math.max(20, h * (i === 1 ? 0.025 : 0.033)))}px Calibri, Carlito, Arial`;
+    ctx.fillText(line, w / 2, h * 0.56 + i * Math.max(30, h * 0.055));
+  });
+  if (view) {
+    // what the camera saw with the middle dot lit, so a photo of the wall shows the problem
+    const vw = Math.min(w * 0.3, 480),
+      vh = (vw * view.height) / view.width;
+    ctx.drawImage(view, (w - vw) / 2, h * 0.04, vw, vh);
+    ctx.font = "16px Calibri, Carlito, Arial";
+    ctx.fillText("What the camera saw with the middle dot lit", w / 2, h * 0.04 + vh + 20);
+  }
+  return new Promise((resolve) => {
+    const finish = (v) => {
+      clearTimeout(timer);
+      removeEventListener("keydown", onKey, true);
+      removeEventListener("pointerdown", onClick, true);
+      resolve(v);
+    };
+    const onKey = (e) => finish(e.key === "a" || e.key === "A");
+    const onClick = () => finish(false);
+    const timer = setTimeout(() => finish(false), 20000);
+    addEventListener("keydown", onKey, true);
+    addEventListener("pointerdown", onClick, true);
+  });
+}
+
 export async function runCalibrationScreen({ canvas, statusEl, onTracker }) {
   const hand = await createTracker({ camW: CAM_W, camH: CAM_H, maxHands: 1 });
   await hand.init((msg) => {
@@ -532,22 +570,47 @@ export async function runCalibrationScreen({ canvas, statusEl, onTracker }) {
   // projector's light); if it cannot, fall back to touching the 9 dots. ?manual=1 skips it.
   if (!/[?&]manual=1/.test(location.search)) {
     let auto = null;
-    try {
-      auto = await runAutoCalibration({
-        canvas,
-        tracker: hand,
-        onStatus: (m) => statusEl && (statusEl.textContent = m),
-      });
-    } catch (e) {
-      console.warn("[calibration] automatic calibration failed:", e);
+    for (;;) {
+      auto = null;
+      let error = "";
+      // the camera page must not open its live camera view on the wall while the dots flash:
+      // the camera would see its own picture changing and miss the dots
+      hand._autoCalibrating = true;
+      try {
+        auto = await runAutoCalibration({
+          canvas,
+          tracker: hand,
+          onStatus: (m) => statusEl && (statusEl.textContent = m),
+        });
+      } catch (e) {
+        console.warn("[calibration] automatic calibration failed:", e);
+        error = (e && e.message) || String(e);
+      }
+      hand._autoCalibrating = false;
+      if (auto && !auto.failed) break;
+      // say what happened, on the wall itself, before the 9 dots appear
+      const why = error
+        ? "Automatic calibration stopped with an error."
+        : !auto
+          ? "Automatic calibration got no picture from the camera."
+          : `The camera saw only ${auto.found} of ${auto.total} dots.`;
+      const detail = error
+        ? error.slice(0, 90)
+        : auto
+          ? `Camera: ${(auto.camera || "unnamed").slice(0, 40)} · strongest change ${auto.bestPeak} (needs 20) · ${auto.live}`
+          : "";
+      console.info("[calibration]", why, detail);
+      const again = await askAgain(canvas, auto && auto.view, [
+        why,
+        detail,
+        "Check that the camera sees the whole picture, and that nobody stands in front of it.",
+        "Press A to try the automatic calibration again,",
+        "or click (or wait) to touch the 9 dots instead.",
+      ]);
+      if (!again) break;
     }
     if (auto && auto.failed) {
-      // say what happened before the 9 dots appear, so it is clear why
-      if (statusEl)
-        statusEl.textContent =
-          `The camera${auto.camera ? ` (${auto.camera})` : ""} saw only ${auto.found} of ${auto.total} dots, so touch the 9 dots instead. ` +
-          "Next time: check the camera sees the whole picture, and dim the room lights a little.";
-      await new Promise((r) => setTimeout(r, 4000));
+      auto = null;
     } else if (auto) {
       try {
         localStorage.setItem(

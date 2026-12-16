@@ -252,6 +252,10 @@ export async function runAutoCalibration({ canvas, tracker, onStatus = () => {} 
   const grid = autoGrid();
   const pairs = [];
   let black = null;
+  let bestPeak = 0; // the strongest change seen for any dot (for the "why" note when it fails)
+  const view = document.createElement("canvas"); // one camera picture with a dot lit, kept for the note
+  view.width = W;
+  view.height = Hh;
   // the new spot in a camera picture, against the black picture (null: none)
   const spotIn = (f) => {
     const raw = new Float32Array(f.length);
@@ -259,7 +263,9 @@ export async function runAutoCalibration({ canvas, tracker, onStatus = () => {} 
     // webcams change their exposure on their own: take away the change of the whole picture
     const off = medianOf(raw);
     for (let k = 0; k < raw.length; k++) raw[k] = Math.max(0, raw[k] - off);
-    return findSpot(blur3(raw, W, Hh), W, Hh);
+    const b = blur3(raw, W, Hh);
+    for (let k = 0; k < b.length; k++) if (b[k] > bestPeak) bestPeak = b[k];
+    return findSpot(b, W, Hh);
   };
   // wait (up to MAX_WAIT_MS) until the camera no longer shows the last dot: cameras and
   // projectors lag, and measuring the last dot again would silently shift the whole mapping
@@ -293,6 +299,7 @@ export async function runAutoCalibration({ canvas, tracker, onStatus = () => {} 
       }
       prev = s2;
     }
+    if (i === 12) view.getContext("2d").drawImage(grab, 0, 0); // the middle dot
     if (!spot) continue;
     let x = (spot.x / W) * camW;
     const y = (spot.y / Hh) * camH;
@@ -304,6 +311,15 @@ export async function runAutoCalibration({ canvas, tracker, onStatus = () => {} 
   console.info(`[calibration] automatic: camera saw ${pairs.length} of ${grid.length} dots`);
   const track = video.srcObject && video.srcObject.getVideoTracks && video.srcObject.getVideoTracks()[0];
   const camera = (track && track.label) || "";
-  if (!fit) return { failed: true, found: pairs.length, total: grid.length, camera };
+  if (!fit)
+    return {
+      failed: true,
+      found: pairs.length,
+      total: grid.length,
+      camera,
+      bestPeak: Math.round(bestPeak),
+      view,
+      live: track ? `${track.readyState}${track.muted ? ", muted" : ""}` : "no track",
+    };
   return { ...fit, pairs };
 }
