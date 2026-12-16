@@ -1,0 +1,225 @@
+{
+  "id": "p11-social-econ-introduction",
+  "level": "inter-1",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Introduction to economics and statistics",
+  "icon": "⚖️",
+  "topic": "Scarcity, choice, opportunity cost and what statistics means",
+  "concept": "social.economics.e11-introduction",
+  "sfx": "",
+  "doneText": "Chapter complete! You think like an economist.",
+  "steps": [
+    {
+      "label": "Every choice has a cost",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Riya has 1000 rupees for the month. Choose how many books she buys. The rest goes on meals.",
+        "intro": "Money and time are scarce, so every choice gives something up. Economics studies these choices, and statistics gives us the numbers to study them.",
+        "sliders": [
+          {
+            "id": "b",
+            "label": "Books",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "f",
+            "label": "Meals",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "S": "100 * b + 50 * f",
+          "L": "1000 - 100 * b - 50 * f"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"eid\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"eib\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#eid)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"110\" y=\"{320 - min(280, max(0, 12 * (b)))}\" width=\"90\" height=\"{min(280, max(0, 12 * (b)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"155.0\" y=\"{320 - min(280, max(0, 12 * (b))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{b}</text><text x=\"155.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">books</text><rect x=\"270\" y=\"{320 - min(280, max(0, 12 * (f)))}\" width=\"90\" height=\"{min(280, max(0, 12 * (f)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"315.0\" y=\"{320 - min(280, max(0, 12 * (f))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{f}</text><text x=\"315.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">meals</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#eid)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">budget ₹1000</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">book ₹100 · meal ₹50</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">money left over</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">₹{L}</text></g></svg>",
+        "solution": {
+          "title": "Spending",
+          "lines": ["₹100 × {b} + ₹50 × {f} = ₹{S}, left ₹{L}"]
+        },
+        "goals": [
+          {
+            "text": "Buy 6 books and spend the rest on meals, with nothing left over.",
+            "inputs": [
+              {
+                "id": "b",
+                "equals": 6,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "L",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "8 meals. Each book cost 2 meals: that is the opportunity cost."
+          },
+          {
+            "text": "Now choose 20 meals. How many books can she still buy?",
+            "inputs": [
+              {
+                "id": "f",
+                "equals": 20,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "L",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "None: all the money went on meals."
+          }
+        ],
+        "doneText": "You made choices under scarcity!"
+      }
+    },
+    {
+      "label": "Consumption or production?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each activity.",
+        "intro": "Economic activities are consumption, production and distribution of income.",
+        "bins": [
+          {
+            "id": "c",
+            "label": "🛒 Consumption"
+          },
+          {
+            "id": "p",
+            "label": "🧱 Production"
+          }
+        ],
+        "items": [
+          {
+            "text": "A family buys rice for the week",
+            "bin": "c",
+            "say": "Using goods to meet a want."
+          },
+          {
+            "text": "A student pays for a bus ride",
+            "bin": "c",
+            "say": "Services are consumed too."
+          },
+          {
+            "text": "A weaver makes a saree",
+            "bin": "p",
+            "say": "Making goods for others."
+          },
+          {
+            "text": "A farmer grows cotton",
+            "bin": "p",
+            "say": "Farming is production."
+          },
+          {
+            "text": "A teacher teaches a class",
+            "bin": "p",
+            "say": "Producing a service."
+          }
+        ],
+        "doneText": "Activities sorted!"
+      }
+    },
+    {
+      "label": "Words of economics",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "These words come up in every chapter of economics.",
+        "pairs": [
+          [
+            {
+              "text": "Scarcity"
+            },
+            {
+              "text": "Wants are many, means are few"
+            },
+            "The root of every economic problem."
+          ],
+          [
+            {
+              "text": "Opportunity cost"
+            },
+            {
+              "text": "The next best thing given up"
+            },
+            "Two meals for one book."
+          ],
+          [
+            {
+              "text": "Statistics as data"
+            },
+            {
+              "text": "Numbers collected about a question"
+            },
+            "Like prices of rice in ten towns."
+          ],
+          [
+            {
+              "text": "Statistics as a method"
+            },
+            {
+              "text": "Ways to collect, show and study data"
+            },
+            "Averages, graphs and tables."
+          ]
+        ],
+        "doneText": "Every word matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Why do we have to make choices?",
+            "options": [
+              "Because resources are scarce",
+              "Because prices never change",
+              "Because wants are few",
+              "Because money is free"
+            ],
+            "answer": 0,
+            "explain": "Limited means, unlimited wants."
+          },
+          {
+            "q": "Which is a statement using statistics as data?",
+            "options": [
+              "Rice cost ₹45 a kilo in 10 towns on average",
+              "Rice is tasty",
+              "Farmers work hard",
+              "Markets are busy"
+            ],
+            "answer": 0,
+            "explain": "It is a number about a group, collected for a purpose."
+          },
+          {
+            "type": "truefalse",
+            "q": "Opportunity cost is the money price written on a product.",
+            "answer": false,
+            "explain": "It is the next best choice given up."
+          }
+        ]
+      }
+    }
+  ]
+}

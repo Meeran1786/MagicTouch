@@ -1,0 +1,217 @@
+{
+  "id": "p10-social-development",
+  "level": "class-10",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Development",
+  "icon": "📈",
+  "topic": "Goals of development, per capita income and human development",
+  "concept": "social.economics.development",
+  "sfx": "",
+  "doneText": "Chapter complete! Development is more than money.",
+  "steps": [
+    {
+      "label": "What an average hides",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "A country has five citizens. Change what four of them earn and what the richest one earns, and watch the average monthly income.",
+        "intro": "Countries are often compared by average, or per capita, income: total income divided by the number of people. But two countries with the same average can be very different if income is shared unequally.",
+        "sliders": [
+          {
+            "id": "o",
+            "label": "What each of four people earns, rupees",
+            "min": 500,
+            "max": 10000,
+            "step": 500,
+            "value": 5000,
+            "unit": ""
+          },
+          {
+            "id": "r",
+            "label": "What the richest person earns, rupees",
+            "min": 10000,
+            "max": 48000,
+            "step": 500,
+            "value": 20000,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "A": "(4 * o + r) / 5"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"dvd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"dvb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#dvd)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"60\" y=\"{320 - min(280, max(0, 0.005 * (o)))}\" width=\"50\" height=\"{min(280, max(0, 0.005 * (o)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"85.0\" y=\"{320 - min(280, max(0, 0.005 * (o))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{o}</text><text x=\"85.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">1</text><rect x=\"132\" y=\"{320 - min(280, max(0, 0.005 * (o)))}\" width=\"50\" height=\"{min(280, max(0, 0.005 * (o)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"157.0\" y=\"{320 - min(280, max(0, 0.005 * (o))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{o}</text><text x=\"157.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2</text><rect x=\"204\" y=\"{320 - min(280, max(0, 0.005 * (o)))}\" width=\"50\" height=\"{min(280, max(0, 0.005 * (o)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"229.0\" y=\"{320 - min(280, max(0, 0.005 * (o))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{o}</text><text x=\"229.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">3</text><rect x=\"276\" y=\"{320 - min(280, max(0, 0.005 * (o)))}\" width=\"50\" height=\"{min(280, max(0, 0.005 * (o)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"301.0\" y=\"{320 - min(280, max(0, 0.005 * (o))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{o}</text><text x=\"301.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">4</text><rect x=\"348\" y=\"{320 - min(280, max(0, 0.005 * (r)))}\" width=\"50\" height=\"{min(280, max(0, 0.005 * (r)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"373.0\" y=\"{320 - min(280, max(0, 0.005 * (r))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{r}</text><text x=\"373.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">5</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#dvd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">four people earn ₹{o}</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">one person earns ₹{r}</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">average income</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">₹{A}</text></g></svg>",
+        "solution": {
+          "title": "Average income",
+          "lines": ["(4 × {o} + {r}) ÷ 5 = ₹{A}"]
+        },
+        "goals": [
+          {
+            "text": "Country A: everyone earns the same, and the average is 10 thousand rupees.",
+            "inputs": [
+              {
+                "id": "o",
+                "equals": 10000,
+                "tol": 0.001
+              },
+              {
+                "id": "r",
+                "equals": 10000,
+                "tol": 0.001
+              }
+            ],
+            "say": "Everyone has 10 thousand."
+          },
+          {
+            "text": "Country B: four people earn only 500 rupees, yet the average is still 10 thousand.",
+            "inputs": [
+              {
+                "id": "o",
+                "equals": 500,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "A",
+                "equals": 10000,
+                "tol": 0.001
+              }
+            ],
+            "say": "The richest earns 48 thousand. Same average, very different lives."
+          }
+        ],
+        "doneText": "You looked behind the average!"
+      }
+    },
+    {
+      "label": "Different people, different goals",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "Development means different things to different people, and one person's goal can conflict with another's.",
+        "pairs": [
+          [
+            {
+              "text": "A landless farm worker"
+            },
+            {
+              "text": "More days of work and better wages"
+            },
+            "Steady income matters most."
+          ],
+          [
+            {
+              "text": "A prosperous farmer"
+            },
+            {
+              "text": "Higher prices for crops"
+            },
+            "And cheap farm labour."
+          ],
+          [
+            {
+              "text": "A girl from a rich city family"
+            },
+            {
+              "text": "The same freedom as her brother"
+            },
+            "Equal treatment at home."
+          ],
+          [
+            {
+              "text": "A person from the Narmada valley"
+            },
+            {
+              "text": "Keep their land and way of life"
+            },
+            "A big dam may displace them."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Measuring development",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each measure: is it about income, or about health and education?",
+        "intro": "The Human Development Index of the UNDP adds health and education to income.",
+        "bins": [
+          {
+            "id": "in",
+            "label": "💵 Income"
+          },
+          {
+            "id": "he",
+            "label": "🏥 Health and education"
+          }
+        ],
+        "items": [
+          {
+            "text": "Per capita income",
+            "bin": "in",
+            "say": "Total income divided by population."
+          },
+          {
+            "text": "Infant mortality rate",
+            "bin": "he",
+            "say": "Babies dying before age one, per thousand born."
+          },
+          {
+            "text": "Literacy rate",
+            "bin": "he",
+            "say": "Share of people who can read and write."
+          },
+          {
+            "text": "Life expectancy",
+            "bin": "he",
+            "say": "How long people live on average."
+          },
+          {
+            "text": "Total national income",
+            "bin": "in",
+            "say": "All income earned in the country."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Who publishes the Human Development Report?",
+            "options": ["UNDP", "World Bank", "Reserve Bank of India", "NITI Aayog"],
+            "answer": 0,
+            "explain": "The United Nations Development Programme."
+          },
+          {
+            "q": "Why is average income not enough to compare countries?",
+            "options": [
+              "It hides how income is shared",
+              "It is always zero",
+              "It counts only children",
+              "It is measured in metres"
+            ],
+            "answer": 0,
+            "explain": "And it says nothing about health or schooling."
+          },
+          {
+            "type": "truefalse",
+            "q": "Kerala has a lower infant mortality rate than many richer states.",
+            "answer": true,
+            "explain": "Thanks to good basic health and education."
+          }
+        ]
+      }
+    }
+  ]
+}

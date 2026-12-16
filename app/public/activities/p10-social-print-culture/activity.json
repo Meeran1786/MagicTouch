@@ -1,0 +1,206 @@
+{
+  "id": "p10-social-print-culture",
+  "level": "class-10",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Print culture and the modern world",
+  "icon": "📰",
+  "topic": "From the Diamond Sutra to Indian newspapers",
+  "concept": "social.history.print-culture",
+  "sfx": "",
+  "doneText": "Chapter complete! You saw how print changed minds.",
+  "steps": [
+    {
+      "label": "Gutenberg's press",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "A scribe copies a few pages a day; a press prints hundreds. Change the pages each worker makes in a day and see how many copies of a 100-page book come out.",
+        "intro": "Around 1448 Johannes Gutenberg built a press with movable metal type. Books became cheap, and ideas spread faster than ever. The numbers here are an illustration.",
+        "sliders": [
+          {
+            "id": "k",
+            "label": "Pages a day per worker",
+            "min": 5,
+            "max": 3600,
+            "step": 5,
+            "value": 5,
+            "unit": ""
+          },
+          {
+            "id": "n",
+            "label": "Workers",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "c": "round(n * k / 100 * 10) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"prd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"prb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#prd)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"170\" y=\"{320 - min(280, max(0, 1.5 * (c)))}\" width=\"120\" height=\"{min(280, max(0, 1.5 * (c)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"230.0\" y=\"{320 - min(280, max(0, 1.5 * (c))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{c}</text><text x=\"230.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">copies a day</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#prd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{n} printers</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">pages a day each: {k}</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">copies of a 100-page book</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{c}</text></g></svg>",
+        "solution": {
+          "title": "Copies a day",
+          "lines": ["{n} × {k} ÷ 100 = {c}"]
+        },
+        "goals": [
+          {
+            "text": "Ten scribes, each copying 10 pages a day. How many books a day?",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 10,
+                "tol": 0.001
+              },
+              {
+                "id": "k",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "say": "Just one copy a day."
+          },
+          {
+            "text": "Now one press crew of 4 printing 3600 pages each a day.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 4,
+                "tol": 0.001
+              },
+              {
+                "id": "k",
+                "equals": 3600,
+                "tol": 0.001
+              }
+            ],
+            "say": "144 copies a day: books for everyone!"
+          }
+        ],
+        "doneText": "You started a print revolution!"
+      }
+    },
+    {
+      "label": "Print reaches the world",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put these events in the order they happened.",
+        "intro": "Printing began in East Asia and reached India through Portuguese missionaries.",
+        "items": [
+          {
+            "icon": "📖",
+            "text": "868: the Diamond Sutra printed in China",
+            "say": "Among the oldest dated printed books."
+          },
+          {
+            "icon": "🔤",
+            "text": "About 1448: Gutenberg's press",
+            "say": "Movable metal type in Germany."
+          },
+          {
+            "icon": "📝",
+            "text": "1517: Martin Luther's Ninety-Five Theses",
+            "say": "Print spread the Reformation."
+          },
+          {
+            "icon": "⛵",
+            "text": "1556: first printing press in Goa",
+            "say": "Brought by Portuguese missionaries."
+          },
+          {
+            "icon": "📰",
+            "text": "1780: the Bengal Gazette",
+            "say": "James Augustus Hickey's weekly."
+          },
+          {
+            "icon": "🛑",
+            "text": "1878: the Vernacular Press Act",
+            "say": "British power to censor Indian-language papers."
+          }
+        ],
+        "hintWrong": "Look at the years again.",
+        "doneText": "Print's journey, in order!"
+      }
+    },
+    {
+      "label": "What did print do?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each example: did print spread new ideas, or did rulers fear it?",
+        "intro": "Print gave ordinary people a voice, and those in power often tried to control it.",
+        "bins": [
+          {
+            "id": "sp",
+            "label": "📚 Spread new ideas"
+          },
+          {
+            "id": "fe",
+            "label": "🛑 Rulers feared it"
+          }
+        ],
+        "items": [
+          {
+            "text": "Cheap books for women and workers",
+            "bin": "sp",
+            "say": "New readers, new ideas."
+          },
+          {
+            "text": "Reformers' tracts against social evils",
+            "bin": "sp",
+            "say": "Debates on sati and widow remarriage."
+          },
+          {
+            "text": "Nationalist newspapers like Kesari",
+            "bin": "sp",
+            "say": "Tilak wrote about the freedom struggle."
+          },
+          {
+            "text": "The Vernacular Press Act",
+            "bin": "fe",
+            "say": "Indian-language papers could be shut."
+          },
+          {
+            "text": "The Church's list of banned books",
+            "bin": "fe",
+            "say": "Kept from 1558."
+          }
+        ],
+        "doneText": "Examples sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Where was printing first developed?",
+            "options": ["China", "Germany", "India", "England"],
+            "answer": 0,
+            "explain": "Woodblock printing, then Japan and Korea."
+          },
+          {
+            "q": "Which newspaper did Bal Gangadhar Tilak edit?",
+            "options": ["Kesari", "Bengal Gazette", "Young India", "Times of India"],
+            "answer": 0,
+            "explain": "A Marathi paper."
+          },
+          {
+            "type": "truefalse",
+            "q": "Print helped spread the Reformation in Europe.",
+            "answer": true,
+            "explain": "Luther's writings were printed in thousands."
+          }
+        ]
+      }
+    }
+  ]
+}

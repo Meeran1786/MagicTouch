@@ -1,0 +1,185 @@
+{
+  "id": "p11-social-econ-statistical-tools",
+  "level": "inter-1",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Use of statistical tools",
+  "icon": "🧮",
+  "topic": "Planning a statistics project and choosing the right tool",
+  "concept": "social.economics.e11-statistical-tools",
+  "sfx": "",
+  "doneText": "Chapter complete! You can run your own project.",
+  "steps": [
+    {
+      "label": "Mean or median?",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Five friends report their weekly pocket money. Change Ezra's amount and watch the mean and the median.",
+        "intro": "In a project we choose the right tool for the data. One very large value pulls the mean up, but the median, the middle value, stays put. For incomes, the median often tells the truer story.",
+        "sliders": [
+          {
+            "id": "x",
+            "label": "Ezra's pocket money, ₹",
+            "min": 0,
+            "max": 500,
+            "step": 10,
+            "value": 40,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "M": "(120 + x) / 5",
+          "G": "abs((120 + x) / 5 - 30)",
+          "Md": "min(30, max(30, x))"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"std\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"stb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#std)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"62\" y=\"{320 - min(280, max(0, 2.4 * (20)))}\" width=\"56\" height=\"{min(280, max(0, 2.4 * (20)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"90.0\" y=\"{320 - min(280, max(0, 2.4 * (20))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{20}</text><text x=\"90.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Asha</text><rect x=\"134\" y=\"{320 - min(280, max(0, 2.4 * (30)))}\" width=\"56\" height=\"{min(280, max(0, 2.4 * (30)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"162.0\" y=\"{320 - min(280, max(0, 2.4 * (30))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{30}</text><text x=\"162.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Ben</text><rect x=\"206\" y=\"{320 - min(280, max(0, 2.4 * (30)))}\" width=\"56\" height=\"{min(280, max(0, 2.4 * (30)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"234.0\" y=\"{320 - min(280, max(0, 2.4 * (30))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{30}</text><text x=\"234.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Chitra</text><rect x=\"278\" y=\"{320 - min(280, max(0, 2.4 * (40)))}\" width=\"56\" height=\"{min(280, max(0, 2.4 * (40)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"306.0\" y=\"{320 - min(280, max(0, 2.4 * (40))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{40}</text><text x=\"306.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Dev</text><rect x=\"350\" y=\"{320 - min(280, max(0, 2.4 * (x)))}\" width=\"56\" height=\"{min(280, max(0, 2.4 * (x)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"378.0\" y=\"{320 - min(280, max(0, 2.4 * (x))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{x}</text><text x=\"378.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Ezra</text><line x1=\"50\" y1=\"{max(40, 320 - 2.4 * M)}\" x2=\"410\" y2=\"{max(40, 320 - 2.4 * M)}\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-dasharray=\"10 6\"/><line x1=\"50\" y1=\"248\" x2=\"410\" y2=\"248\" stroke=\"#2FA86A\" stroke-width=\"4\" stroke-dasharray=\"4 6\"/><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#std)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">pocket money a week (₹)</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">— — mean ₹{M}</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">··· median ₹30</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">gap ₹{G}</text></g></svg>",
+        "solution": {
+          "title": "Mean and median",
+          "lines": ["mean = (20 + 30 + 30 + 40 + {x}) ÷ 5 = ₹{M}, median = ₹30"]
+        },
+        "goals": [
+          {
+            "text": "Make the mean 40 rupees.",
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 40,
+                "tol": 0.001
+              }
+            ],
+            "say": "Ezra gets 80, but four friends get 40 or less."
+          },
+          {
+            "text": "Now make the mean 100 rupees. Does the median move?",
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "say": "No. The median is still 30: it ignores one extreme value."
+          }
+        ],
+        "doneText": "You chose the right average!"
+      }
+    },
+    {
+      "label": "Steps of a statistics project",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps in order.",
+        "intro": "A project uses every tool of this book, one after the other.",
+        "items": [
+          {
+            "icon": "🎯",
+            "text": "Pick a topic and a question",
+            "say": "Like the cost of school travel."
+          },
+          {
+            "icon": "📝",
+            "text": "Collect the data",
+            "say": "A questionnaire or a sample survey."
+          },
+          {
+            "icon": "📊",
+            "text": "Organise and present it",
+            "say": "Tables, bar diagrams, histograms."
+          },
+          {
+            "icon": "🧮",
+            "text": "Analyse with averages and correlation",
+            "say": "Choose the right tool."
+          },
+          {
+            "icon": "✅",
+            "text": "Write the conclusion",
+            "say": "Answer the question you asked."
+          }
+        ],
+        "hintWrong": "Question first, conclusion last.",
+        "doneText": "Project planned!"
+      }
+    },
+    {
+      "label": "Pick the right tool",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each question onto the tool that answers it.",
+        "intro": "Each question has a tool that suits it best.",
+        "pairs": [
+          [
+            {
+              "text": "What is a typical income in the village?"
+            },
+            {
+              "text": "Median"
+            },
+            "Not pulled by one rich family."
+          ],
+          [
+            {
+              "text": "Which shoe size sells most?"
+            },
+            {
+              "text": "Mode"
+            },
+            "The most frequent value."
+          ],
+          [
+            {
+              "text": "Do rainfall and crop output move together?"
+            },
+            {
+              "text": "Correlation"
+            },
+            "Two variables together."
+          ],
+          [
+            {
+              "text": "How fast are prices rising?"
+            },
+            {
+              "text": "Price index"
+            },
+            "Compare with a base year."
+          ]
+        ],
+        "doneText": "Every tool matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The data 2, 3, 3, 5, 100. The best average to describe it is",
+            "options": ["The median, 3", "The mean, 22.6", "The largest, 100", "The smallest, 2"],
+            "answer": 0,
+            "explain": "100 is an extreme value that pulls the mean."
+          },
+          {
+            "q": "Before the real survey, we test the questionnaire with a few people. This is a",
+            "options": ["Pilot survey", "Census", "Index number", "Histogram"],
+            "answer": 0,
+            "explain": "It finds mistakes early."
+          },
+          {
+            "type": "truefalse",
+            "q": "A project should state its conclusion before collecting any data.",
+            "answer": false,
+            "explain": "The data must lead to the conclusion."
+          }
+        ]
+      }
+    }
+  ]
+}

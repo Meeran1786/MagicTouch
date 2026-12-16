@@ -1,0 +1,235 @@
+{
+  "id": "c06-maths-data",
+  "level": "class-6",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Data handling and presentation",
+  "icon": "📊",
+  "topic": "Tally marks, pictographs and bar graphs",
+  "concept": "maths.data.graphs-6",
+  "sfx": "",
+  "doneText": "Chapter complete! Data tells a story.",
+  "steps": [
+    {
+      "label": "Favourite fruit bar graph",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set the votes for each fruit. Watch the bars grow.",
+        "intro": "In a bar graph, each bar's height shows a number. Bars of equal width make comparing easy.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Mango votes",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Banana votes",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "g",
+            "label": "Guava votes",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "a",
+            "label": "Apple votes",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "N": "m + b + g + a"
+        },
+        "picture": "<svg viewBox=\"0 0 720 360\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"dhd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"dhb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><line x1=\"90\" y1=\"300\" x2=\"560\" y2=\"300\" stroke=\"#E2D6DE\" stroke-width=\"2\"/><text x=\"80\" y=\"306\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">0</text><line x1=\"90\" y1=\"252\" x2=\"560\" y2=\"252\" stroke=\"#E2D6DE\" stroke-width=\"2\"/><text x=\"80\" y=\"258\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">2</text><line x1=\"90\" y1=\"204\" x2=\"560\" y2=\"204\" stroke=\"#E2D6DE\" stroke-width=\"2\"/><text x=\"80\" y=\"210\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">4</text><line x1=\"90\" y1=\"156\" x2=\"560\" y2=\"156\" stroke=\"#E2D6DE\" stroke-width=\"2\"/><text x=\"80\" y=\"162\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">6</text><line x1=\"90\" y1=\"108\" x2=\"560\" y2=\"108\" stroke=\"#E2D6DE\" stroke-width=\"2\"/><text x=\"80\" y=\"114\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">8</text><line x1=\"90\" y1=\"60\" x2=\"560\" y2=\"60\" stroke=\"#E2D6DE\" stroke-width=\"2\"/><text x=\"80\" y=\"66\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"end\">10</text><line x1=\"90\" y1=\"300\" x2=\"560\" y2=\"300\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"110\" y=\"{300 - 24 * m}\" width=\"70\" height=\"{24 * m}\" rx=\"6\" fill=\"#F3A328\" filter=\"url(#dhd)\"/><text x=\"145\" y=\"{290 - 24 * m}\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{m}</text><text x=\"145\" y=\"330\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Mango</text><rect x=\"220\" y=\"{300 - 24 * b}\" width=\"70\" height=\"{24 * b}\" rx=\"6\" fill=\"#E9C53A\" filter=\"url(#dhd)\"/><text x=\"255\" y=\"{290 - 24 * b}\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{b}</text><text x=\"255\" y=\"330\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Banana</text><rect x=\"330\" y=\"{300 - 24 * g}\" width=\"70\" height=\"{24 * g}\" rx=\"6\" fill=\"#2FA86A\" filter=\"url(#dhd)\"/><text x=\"365\" y=\"{290 - 24 * g}\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{g}</text><text x=\"365\" y=\"330\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Guava</text><rect x=\"440\" y=\"{300 - 24 * a}\" width=\"70\" height=\"{24 * a}\" rx=\"6\" fill=\"#CC3054\" filter=\"url(#dhd)\"/><text x=\"475\" y=\"{290 - 24 * a}\" font-size=\"22\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a}</text><text x=\"475\" y=\"330\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Apple</text><g transform=\"translate(640 160)\"><rect x=\"-70.0\" y=\"-65.0\" width=\"140\" height=\"130\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#dhd)\"/><text y=\"-20\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">Total</text><text y=\"26\" font-size=\"40\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{N}</text></g></svg>",
+        "solution": {
+          "title": "Reading the graph",
+          "lines": ["Mango {m}, Banana {b}, Guava {g}, Apple {a}", "Total votes: {N}"]
+        },
+        "goals": [
+          {
+            "text": "Thirty children voted and 10 chose mango. Show this.",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "N",
+                "equals": 30,
+                "tol": 0.001
+              }
+            ],
+            "say": "Mango 10, and 20 votes for the other three."
+          },
+          {
+            "text": "Make guava twice as popular as apple, with 4 votes for apple.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 4,
+                "tol": 0.001
+              },
+              {
+                "id": "g",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "say": "Guava's bar is twice as tall."
+          }
+        ],
+        "doneText": "You can draw and read bar graphs!"
+      }
+    },
+    {
+      "label": "Read the pictograph",
+      "activity": {
+        "template": "match",
+        "instruction": "Each apple picture stands for 5 apples. Move each row onto its number.",
+        "intro": "A pictograph uses one picture for a fixed number of things. Half a picture is half that number.",
+        "pairs": [
+          [
+            {
+              "text": "Monday: 🍎🍎🍎"
+            },
+            {
+              "text": "15 apples"
+            },
+            "3 times 5."
+          ],
+          [
+            {
+              "text": "Tuesday: 🍎🍎🍎🍎🍎"
+            },
+            {
+              "text": "25 apples"
+            },
+            "5 times 5."
+          ],
+          [
+            {
+              "text": "Wednesday: 🍎"
+            },
+            {
+              "text": "5 apples"
+            },
+            "One picture is 5."
+          ],
+          [
+            {
+              "text": "Thursday: 🍎🍎🍎🍎"
+            },
+            {
+              "text": "20 apples"
+            },
+            "4 times 5."
+          ]
+        ],
+        "doneText": "Pictograph read!"
+      }
+    },
+    {
+      "label": "Tally marks",
+      "activity": {
+        "template": "sort",
+        "instruction": "How many does each set of tally marks show?",
+        "intro": "In tally marks, four lines with a fifth line across them make a bundle of 5.",
+        "bins": [
+          {
+            "id": "l",
+            "label": "Fewer than 10"
+          },
+          {
+            "id": "m",
+            "label": "10 or more"
+          }
+        ],
+        "items": [
+          {
+            "text": "One bundle of five and 3 lines",
+            "bin": "l",
+            "say": "5 and 3 make 8."
+          },
+          {
+            "text": "Two bundles of five",
+            "bin": "m",
+            "say": "Two bundles of 5 make 10."
+          },
+          {
+            "text": "4 single lines",
+            "bin": "l",
+            "say": "Just 4."
+          },
+          {
+            "text": "Three bundles of five and 1 line",
+            "bin": "m",
+            "say": "15 and 1 make 16."
+          },
+          {
+            "text": "One bundle of five and 4 lines",
+            "bin": "l",
+            "say": "5 and 4 make 9."
+          },
+          {
+            "text": "Two bundles of five and 2 lines",
+            "bin": "m",
+            "say": "10 and 2 make 12."
+          }
+        ],
+        "doneText": "Tallies counted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "In a pictograph one book picture means 10 books. How many books do four and a half pictures show?",
+            "options": ["45", "40", "50", "4"],
+            "answer": 0,
+            "explain": "4 times 10, plus half of 10."
+          },
+          {
+            "q": "Which shows the most popular choice at a glance?",
+            "options": ["The tallest bar", "The first bar", "The widest bar", "The last bar"],
+            "answer": 0,
+            "explain": "The height shows the number."
+          },
+          {
+            "type": "truefalse",
+            "q": "All the bars in a bar graph should have the same width.",
+            "answer": true,
+            "explain": "Only the height should change."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "id": "c06-science-wonderful-world",
+  "level": "class-6",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "The wonderful world of science",
+  "icon": "🔬",
+  "topic": "Asking questions, observing, investigating",
+  "concept": "science.method.curiosity",
+  "sfx": "",
+  "doneText": "Chapter complete! Keep asking why.",
+  "steps": [
+    {
+      "label": "Steps of an investigation",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps of a science investigation in order.",
+        "intro": "Scientists do not guess and stop. They ask, predict, test fairly, record and then decide.",
+        "items": [
+          {
+            "icon": "🔍",
+            "text": "Observe and ask a question",
+            "say": "First we notice something and ask a question about it."
+          },
+          {
+            "icon": "💡",
+            "text": "Make a prediction",
+            "say": "Next we predict what we think will happen."
+          },
+          {
+            "icon": "🧪",
+            "text": "Plan a fair test",
+            "say": "We change only one thing and keep the rest the same."
+          },
+          {
+            "icon": "📏",
+            "text": "Measure and record in a table",
+            "say": "We measure carefully and write every result in a table."
+          },
+          {
+            "icon": "✅",
+            "text": "Draw a conclusion",
+            "say": "Last we check the results against the prediction."
+          }
+        ],
+        "hintWrong": "Think: what must come before you can test?",
+        "doneText": "You can plan an investigation like a scientist!"
+      }
+    },
+    {
+      "label": "Which part of science?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each question into the part of science that studies it.",
+        "intro": "Science asks questions about living things, about materials, and about forces, light and the sky.",
+        "bins": [
+          {
+            "id": "b",
+            "label": "🌿 Living things"
+          },
+          {
+            "id": "c",
+            "label": "🧪 Materials"
+          },
+          {
+            "id": "p",
+            "label": "💡 Forces, light and sky"
+          }
+        ],
+        "items": [
+          {
+            "text": "Why do leaves turn towards light?",
+            "bin": "b",
+            "say": "Plants are living things."
+          },
+          {
+            "text": "How do ants find their way home?",
+            "bin": "b",
+            "say": "Ants are living things."
+          },
+          {
+            "text": "Why does iron rust but gold does not?",
+            "bin": "c",
+            "say": "A question about materials."
+          },
+          {
+            "text": "Why does sugar disappear in water?",
+            "bin": "c",
+            "say": "It dissolves: a question about materials."
+          },
+          {
+            "text": "Why does the Moon change its shape?",
+            "bin": "p",
+            "say": "A question about light and the sky."
+          },
+          {
+            "text": "Why does a ball stop rolling?",
+            "bin": "p",
+            "say": "Friction is a force."
+          }
+        ],
+        "doneText": "Science is everywhere!"
+      }
+    },
+    {
+      "label": "Observation or inference?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Is it something you saw, or something you worked out?",
+        "intro": "Scientists keep what they see apart from what they think it means.",
+        "bins": [
+          {
+            "id": "o",
+            "label": "👀 Observation"
+          },
+          {
+            "id": "i",
+            "label": "🧠 Inference"
+          }
+        ],
+        "items": [
+          {
+            "text": "The road is wet.",
+            "bin": "o",
+            "say": "You can see it."
+          },
+          {
+            "text": "It must have rained.",
+            "bin": "i",
+            "say": "A tanker could also have wet the road."
+          },
+          {
+            "text": "The leaf is yellow.",
+            "bin": "o",
+            "say": "You can see its colour."
+          },
+          {
+            "text": "The plant needs more water.",
+            "bin": "i",
+            "say": "It is a guess to test."
+          },
+          {
+            "text": "The milk smells sour.",
+            "bin": "o",
+            "say": "You noticed it with your nose."
+          },
+          {
+            "text": "Microbes have spoilt the milk.",
+            "bin": "i",
+            "say": "That explains what you noticed."
+          }
+        ],
+        "doneText": "Observations and inferences sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is the first step of a scientific investigation?",
+            "options": ["Ask a question", "Write the result", "Draw a conclusion", "Repeat the test"],
+            "answer": 0,
+            "explain": "Every investigation starts with a question."
+          },
+          {
+            "q": "A good guess that can be tested is called",
+            "options": ["a hypothesis", "a result", "an instrument", "a fact"],
+            "answer": 0,
+            "explain": "We test a hypothesis with an experiment."
+          },
+          {
+            "type": "truefalse",
+            "q": "Scientists repeat their experiments to be sure of the result.",
+            "answer": true,
+            "explain": "One result could be a lucky chance."
+          }
+        ]
+      }
+    }
+  ]
+}

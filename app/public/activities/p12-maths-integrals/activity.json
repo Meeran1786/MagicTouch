@@ -1,0 +1,215 @@
+{
+  "id": "p12-maths-integrals",
+  "level": "inter-2",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Integrals",
+  "icon": "📊",
+  "topic": "Antiderivatives, methods of integration and definite integrals as limits of sums",
+  "concept": "maths.m12.integrals",
+  "sfx": "",
+  "doneText": "Chapter complete! You can add up the infinitely small.",
+  "steps": [
+    {
+      "label": "Area under a parabola",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the number of rectangles and the upper limit. Compare the sum with the exact area.",
+        "intro": "A definite integral is the limit of a sum of thin rectangles. For y equals x squared from 0 to b, the exact area is b cubed by 3.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Rectangles",
+            "min": 1,
+            "max": 12,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Upper limit b",
+            "min": 1,
+            "max": 3,
+            "step": 0.5,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "R": "round((b / n) ^ 3 * n * (n + 1) * (2 * n + 1) / 6 * 100) / 100",
+          "E": "round(b ^ 3 / 3 * 100) / 100"
+        },
+        "picture": "<svg viewBox=\"0 0 800 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"igd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"igb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"30\" width=\"420\" height=\"330\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#igd)\"/><rect x=\"{60 + 110 * 0 * b / n}\" y=\"{330 - 30 * ((0 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((0 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 0))}\"/><rect x=\"{60 + 110 * 1 * b / n}\" y=\"{330 - 30 * ((1 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((1 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 1))}\"/><rect x=\"{60 + 110 * 2 * b / n}\" y=\"{330 - 30 * ((2 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((2 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 2))}\"/><rect x=\"{60 + 110 * 3 * b / n}\" y=\"{330 - 30 * ((3 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((3 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 3))}\"/><rect x=\"{60 + 110 * 4 * b / n}\" y=\"{330 - 30 * ((4 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((4 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 4))}\"/><rect x=\"{60 + 110 * 5 * b / n}\" y=\"{330 - 30 * ((5 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((5 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 5))}\"/><rect x=\"{60 + 110 * 6 * b / n}\" y=\"{330 - 30 * ((6 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((6 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 6))}\"/><rect x=\"{60 + 110 * 7 * b / n}\" y=\"{330 - 30 * ((7 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((7 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 7))}\"/><rect x=\"{60 + 110 * 8 * b / n}\" y=\"{330 - 30 * ((8 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((8 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 8))}\"/><rect x=\"{60 + 110 * 9 * b / n}\" y=\"{330 - 30 * ((9 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((9 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 9))}\"/><rect x=\"{60 + 110 * 10 * b / n}\" y=\"{330 - 30 * ((10 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((10 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 10))}\"/><rect x=\"{60 + 110 * 11 * b / n}\" y=\"{330 - 30 * ((11 + 1) * b / n) ^ 2}\" width=\"{110 * b / n}\" height=\"{30 * ((11 + 1) * b / n) ^ 2}\" fill=\"#F3A328\" fill-opacity=\".45\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, n - 11))}\"/><polyline points=\"60.0,330.0 71.0,329.7 82.0,328.8 93.0,327.3 104.0,325.2 115.0,322.5 126.0,319.2 137.0,315.3 148.0,310.8 159.0,305.7 170.0,300.0 181.0,293.7 192.0,286.8 203.0,279.3 214.0,271.2 225.0,262.5 236.0,253.2 247.0,243.3 258.0,232.8 269.0,221.7 280.0,210.0 291.0,197.7 302.0,184.8 313.0,171.3 324.0,157.2 335.0,142.5 346.0,127.2 357.0,111.3 368.0,94.8 379.0,77.7 390.0,60.0\" fill=\"none\" stroke=\"#631654\" stroke-width=\"5\"/><line x1=\"60\" y1=\"330\" x2=\"440\" y2=\"330\" stroke=\"#631654\" stroke-width=\"3\"/><line x1=\"60\" y1=\"330\" x2=\"60\" y2=\"40\" stroke=\"#631654\" stroke-width=\"3\"/><text x=\"170\" y=\"352\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">1</text><text x=\"280\" y=\"352\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2</text><text x=\"390\" y=\"352\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">3</text><g transform=\"translate(640 190)\"><rect x=\"-130.0\" y=\"-110.0\" width=\"260\" height=\"220\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#igd)\"/><text y=\"-60\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{n} rectangles</text><text y=\"-20\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">sum = {R}</text><text y=\"30\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">exact area</text><text y=\"66\" font-size=\"30\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{E}</text></g></svg>",
+        "solution": {
+          "title": "Riemann sum",
+          "lines": ["sum = {R}, ∫₀^{b} x² dx = {E}"]
+        },
+        "goals": [
+          {
+            "text": "Find the exact area from 0 to 3.",
+            "outputs": [
+              {
+                "id": "E",
+                "equals": 9,
+                "tol": 0.001
+              }
+            ],
+            "say": "27 by 3 is 9."
+          },
+          {
+            "text": "Now use 12 rectangles from 0 to 3 and see the sum come close.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 12,
+                "tol": 0.001
+              },
+              {
+                "id": "b",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "say": "About 10.2: more rectangles, closer to 9."
+          }
+        ],
+        "doneText": "You see an integral as a sum!"
+      }
+    },
+    {
+      "label": "Standard integrals",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each function onto its integral.",
+        "intro": "Integration undoes differentiation. Always add the constant C.",
+        "pairs": [
+          [
+            {
+              "text": "x to the power n"
+            },
+            {
+              "text": "x to the n plus 1, over n plus 1, plus C"
+            },
+            "For n not equal to minus 1."
+          ],
+          [
+            {
+              "text": "One by x"
+            },
+            {
+              "text": "Log of x plus C"
+            },
+            "The special case n equals minus 1."
+          ],
+          [
+            {
+              "text": "Cosine of x"
+            },
+            {
+              "text": "Sine x plus C"
+            },
+            "Because the derivative of sine is cosine."
+          ],
+          [
+            {
+              "text": "e to the power x"
+            },
+            {
+              "text": "e to the x plus C"
+            },
+            "It stays the same."
+          ]
+        ],
+        "doneText": "Every integral matched!"
+      }
+    },
+    {
+      "label": "Which method?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each integral by the best method.",
+        "intro": "Substitution suits a function with its own derivative beside it. By parts suits a product of two different kinds. Partial fractions suit a ratio of polynomials.",
+        "bins": [
+          {
+            "id": "s",
+            "label": "🔁 Substitution"
+          },
+          {
+            "id": "p",
+            "label": "✂️ By parts"
+          },
+          {
+            "id": "f",
+            "label": "➗ Partial fractions"
+          }
+        ],
+        "items": [
+          {
+            "text": "2x times cosine of x squared",
+            "bin": "s",
+            "say": "Put t equal to x squared."
+          },
+          {
+            "text": "Sine x times cosine x",
+            "bin": "s",
+            "say": "Put t equal to sine x."
+          },
+          {
+            "text": "x times e to the x",
+            "bin": "p",
+            "say": "Algebraic times exponential."
+          },
+          {
+            "text": "x times log x",
+            "bin": "p",
+            "say": "Take log x as the first function."
+          },
+          {
+            "text": "One over x times x plus 1",
+            "bin": "f",
+            "say": "Split into two simple fractions."
+          },
+          {
+            "text": "One over x squared minus 1",
+            "bin": "f",
+            "say": "Factor it first."
+          }
+        ],
+        "doneText": "Methods chosen!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is the integral of x from 0 to 2?",
+            "options": ["2", "4", "1", "8"],
+            "answer": 0,
+            "explain": "x squared by 2 from 0 to 2 is 2: a triangle of base 2 and height 2."
+          },
+          {
+            "q": "The fundamental theorem of calculus links integrals with",
+            "options": ["Antiderivatives", "Matrices", "Probability", "Vectors"],
+            "answer": 0,
+            "explain": "Area equals the change in an antiderivative."
+          },
+          {
+            "type": "truefalse",
+            "q": "The integral of an odd function from minus a to a is zero.",
+            "answer": true,
+            "explain": "The two halves cancel."
+          }
+        ]
+      }
+    }
+  ]
+}

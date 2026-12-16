@@ -199,7 +199,11 @@
                   "Groups multiply a 2 × 3 matrix of quantities by a 3 × 1 matrix of prices to get each shop's takings."
                 ],
                 "ask": ["Why must the inner orders match?"],
-                "materials": ["Worksheet"]
+                "materials": ["Worksheet"],
+                "activity": {
+                  "id": "p12-maths-matrices",
+                  "step": "A matrix moves the plane"
+                }
               },
               {
                 "phase": "explain",
@@ -218,7 +222,11 @@
                 "minutes": 8,
                 "title": "Split it",
                 "steps": ["Write A = [[1, 5],[−1, 2]] as the sum of a symmetric and a skew-symmetric matrix."],
-                "ask": ["Check your answer by adding."]
+                "ask": ["Check your answer by adding."],
+                "activity": {
+                  "id": "p12-maths-matrices",
+                  "step": "Rules of matrix algebra"
+                }
               },
               {
                 "phase": "evaluate",
@@ -230,6 +238,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-matrices",
+                "step": "Name the matrix"
+              }
+            },
             "recap": "Matrices arrange numbers in rows and columns and come in many types. They add when orders match and multiply when the columns of the first equal the rows of the second; multiplication is not commutative. The transpose swaps rows and columns, and every square matrix splits into symmetric and skew-symmetric parts. Some square matrices have inverses.",
             "homework": {
               "mcq": [
@@ -334,7 +348,11 @@
                   "They spot the repeating pattern."
                 ],
                 "ask": ["How do we write all of them in one formula?"],
-                "materials": ["Unit circle sheets", "Protractor"]
+                "materials": ["Unit circle sheets", "Protractor"],
+                "activity": {
+                  "id": "p12-maths-inverse-trig",
+                  "step": "The principal value"
+                }
               },
               {
                 "phase": "explain",
@@ -356,7 +374,11 @@
                 "steps": [
                   "Pairs find the distance across a lake using two sides 80 m and 60 m with an included angle of 60 degrees."
                 ],
-                "ask": ["Which rule do you use?"]
+                "ask": ["Which rule do you use?"],
+                "activity": {
+                  "id": "p12-maths-inverse-trig",
+                  "step": "Inside the branch or not?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -368,6 +390,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-inverse-trig",
+                "step": "Principal value branches"
+              }
+            },
             "recap": "Trigonometric equations have principal and general solutions. The sine, cosine and projection rules solve any triangle, and area = (1/2) bc sin A. Inverse functions take principal values in fixed ranges.",
             "homework": {
               "mcq": [
@@ -613,7 +641,11 @@
                 "title": "Vector practice",
                 "steps": ["Groups find a + b, a·b and a × b for a = i + 2j + 3k and b = 2i − j + k."],
                 "ask": ["Are a and b perpendicular?"],
-                "materials": ["Worksheet"]
+                "materials": ["Worksheet"],
+                "activity": {
+                  "id": "p12-maths-vectors",
+                  "step": "Dot and cross products"
+                }
               },
               {
                 "phase": "explain",
@@ -632,7 +664,11 @@
                 "minutes": 8,
                 "title": "Area",
                 "steps": ["Find the area of the triangle with vertices (1, 1, 1), (1, 2, 3), (2, 3, 1)."],
-                "ask": ["Which vectors did you cross?"]
+                "ask": ["Which vectors did you cross?"],
+                "activity": {
+                  "id": "p12-maths-vectors",
+                  "step": "Scalar or vector?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -644,6 +680,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-vectors",
+                "step": "Vector facts"
+              }
+            },
             "recap": "Vectors have size and direction and are written in components along i, j and k. They add by the triangle law and divide segments by the section formula. The dot product gives angles, projections and work, and is zero for perpendicular vectors. The cross product gives a perpendicular vector whose size is the area of a parallelogram.",
             "homework": {
               "mcq": [
@@ -752,7 +794,8 @@
                 ],
                 "ask": ["How many forms can you write it in?"],
                 "activity": {
-                  "id": "p11-maths-three-d"
+                  "id": "p12-maths-three-d",
+                  "step": "A point in space"
                 }
               },
               {
@@ -772,7 +815,11 @@
                 "minutes": 8,
                 "title": "Angle",
                 "steps": ["Find the angle between the lines with direction ratios (1, 1, 2) and (√3 − 1, −√3 − 1, 4)."],
-                "ask": ["Are they perpendicular?"]
+                "ask": ["Are they perpendicular?"],
+                "activity": {
+                  "id": "p12-maths-three-d",
+                  "step": "Lines in space"
+                }
               },
               {
                 "phase": "evaluate",
@@ -784,6 +831,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-three-d",
+                "step": "Formulas of 3D geometry"
+              }
+            },
             "recap": "A line in space has direction cosines and direction ratios and can be written in vector form r = a + λb or Cartesian form. The angle between lines comes from the dot product of their directions. Skew lines never meet, and the shortest distance between them is along their common perpendicular, found with the cross product.",
             "homework": {
               "mcq": [
@@ -897,7 +950,8 @@
                 ],
                 "ask": ["How many corners did you find?"],
                 "activity": {
-                  "id": "p11-maths-inequalities"
+                  "id": "p12-maths-linear-programming",
+                  "step": "The best plan for a workshop"
                 }
               },
               {
@@ -917,7 +971,11 @@
                 "minutes": 8,
                 "title": "Solve",
                 "steps": ["Maximise Z = 3x + 2y subject to x + y ≤ 4, x + 3y ≤ 6, x, y ≥ 0."],
-                "ask": ["Which corner wins?"]
+                "ask": ["Which corner wins?"],
+                "activity": {
+                  "id": "p12-maths-linear-programming",
+                  "step": "Solving a linear programme"
+                }
               },
               {
                 "phase": "evaluate",
@@ -929,6 +987,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-linear-programming",
+                "step": "Words of linear programming"
+              }
+            },
             "recap": "A linear programming problem maximises or minimises a linear objective under linear constraints. We graph the constraints to find the feasible region, then evaluate the objective at each corner point; the best value lies at a corner. LPPs solve real problems of diet, production and transport.",
             "homework": {
               "mcq": [
@@ -1037,7 +1101,8 @@
                 ],
                 "ask": ["Why does the corner matter?"],
                 "activity": {
-                  "id": "p11-maths-limits"
+                  "id": "p12-maths-continuity",
+                  "step": "Join the two pieces"
                 }
               },
               {
@@ -1057,7 +1122,11 @@
                 "minutes": 8,
                 "title": "Differentiate",
                 "steps": ["Differentiate y = sin(x²), x² + y² = 25 and y = xˣ."],
-                "ask": ["Which method did each need?"]
+                "ask": ["Which method did each need?"],
+                "activity": {
+                  "id": "p12-maths-continuity",
+                  "step": "Continuous everywhere?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1069,6 +1138,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-continuity",
+                "step": "Rules of differentiation"
+              }
+            },
             "recap": "A function is continuous where its limit equals its value. Differentiable functions are continuous, but corners like the modulus function at 0 are continuous without a derivative. The chain rule, implicit, logarithmic and parametric differentiation handle complex functions, and Rolle's and the Mean Value theorems link average and instant rates.",
             "homework": {
               "mcq": [
@@ -1312,7 +1387,11 @@
                 "title": "Method sort",
                 "steps": ["Groups sort ten integrals into substitution, parts, partial fractions or standard form."],
                 "ask": ["What clue tells you which method?"],
-                "materials": ["Integral cards"]
+                "materials": ["Integral cards"],
+                "activity": {
+                  "id": "p12-maths-integrals",
+                  "step": "Area under a parabola"
+                }
               },
               {
                 "phase": "explain",
@@ -1331,7 +1410,11 @@
                 "minutes": 8,
                 "title": "Property trick",
                 "steps": ["Evaluate ∫ from 0 to π/2 of sin x/(sin x + cos x) dx using a property."],
-                "ask": ["Why does adding the two forms help?"]
+                "ask": ["Why does adding the two forms help?"],
+                "activity": {
+                  "id": "p12-maths-integrals",
+                  "step": "Which method?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1340,6 +1423,12 @@
                 "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: Find ∫(3x² + 2x) dx."]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-integrals",
+                "step": "Standard integrals"
+              }
+            },
             "recap": "Integration reverses differentiation. Standard forms, substitution, partial fractions and integration by parts handle most integrals. A definite integral is F(b) − F(a) by the fundamental theorem, and properties of definite integrals often give quick answers.",
             "homework": {
               "mcq": [
@@ -1444,7 +1533,11 @@
                   "They watch the sum approach a value."
                 ],
                 "ask": ["What number does the sum approach?"],
-                "materials": ["Graph paper", "Calculator"]
+                "materials": ["Graph paper", "Calculator"],
+                "activity": {
+                  "id": "p12-maths-integrals",
+                  "step": "Area under a parabola"
+                }
               },
               {
                 "phase": "explain",
@@ -1464,7 +1557,11 @@
                 "minutes": 8,
                 "title": "Property hunt",
                 "steps": ["Pairs evaluate the integral from -1 to 1 of x cubed cos x dx in one line."],
-                "ask": ["Which property saves all the work?"]
+                "ask": ["Which property saves all the work?"],
+                "activity": {
+                  "id": "p12-maths-integrals",
+                  "step": "Which method?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1476,6 +1573,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-integrals",
+                "step": "Standard integrals"
+              }
+            },
             "recap": "A definite integral is a limit of sums and equals F(b) - F(a). Properties such as f(a - x), splitting, and even/odd symmetry make hard integrals easy. Change limits when you substitute.",
             "homework": {
               "mcq": [
@@ -1581,7 +1684,11 @@
                   "Groups estimate the area under y = x² from 0 to 2 using four rectangles, then compare with ∫ x² dx."
                 ],
                 "ask": ["How close was the estimate?"],
-                "materials": ["Graph paper"]
+                "materials": ["Graph paper"],
+                "activity": {
+                  "id": "p12-maths-area",
+                  "step": "Area between a line and a parabola"
+                }
               },
               {
                 "phase": "explain",
@@ -1600,7 +1707,11 @@
                 "minutes": 8,
                 "title": "Between curves",
                 "steps": ["Find the area between y = x² and y = x."],
-                "ask": ["Where do they meet?"]
+                "ask": ["Where do they meet?"],
+                "activity": {
+                  "id": "p12-maths-area",
+                  "step": "Steps to find an area"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1612,6 +1723,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-area",
+                "step": "Famous areas"
+              }
+            },
             "recap": "Definite integrals give areas under curves using thin strips. With sketches, intersection points and symmetry, we find areas of circles, ellipses, parabolic regions and regions between curves and lines.",
             "homework": {
               "mcq": [
@@ -1716,7 +1833,11 @@
                   "Groups classify given equations as separable, homogeneous or linear, and write their order and degree."
                 ],
                 "ask": ["Which clue tells you the type?"],
-                "materials": ["Equation cards"]
+                "materials": ["Equation cards"],
+                "activity": {
+                  "id": "p12-maths-differential-equations",
+                  "step": "Radioactive decay"
+                }
               },
               {
                 "phase": "explain",
@@ -1735,7 +1856,11 @@
                 "minutes": 8,
                 "title": "Solve",
                 "steps": ["Solve dy/dx + y/x = x² and the growth equation dP/dt = kP."],
-                "ask": ["Which method did each need?"]
+                "ask": ["Which method did each need?"],
+                "activity": {
+                  "id": "p12-maths-differential-equations",
+                  "step": "Methods of solving"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1747,6 +1872,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-differential-equations",
+                "step": "Order and degree"
+              }
+            },
             "recap": "Differential equations link a function to its derivatives; their order is the highest derivative. We form them from families of curves and solve first-order ones by separating variables, by y = vx for homogeneous equations or by an integrating factor for linear ones. They model growth, decay and cooling.",
             "homework": {
               "mcq": [
@@ -1855,7 +1986,8 @@
                 ],
                 "ask": ["How does the first pick change the second?"],
                 "activity": {
-                  "id": "p11-maths-probability"
+                  "id": "p12-maths-probability",
+                  "step": "Bayes and a medical test"
                 }
               },
               {
@@ -1877,7 +2009,11 @@
                 "steps": [
                   "Bag I has 3 red, 4 black; bag II has 5 red, 6 black. A bag is chosen at random and a red ball drawn. Find the probability it came from bag II."
                 ],
-                "ask": ["Did the result surprise you?"]
+                "ask": ["Did the result surprise you?"],
+                "activity": {
+                  "id": "p12-maths-probability",
+                  "step": "Independent or not?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1889,6 +2025,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-probability",
+                "step": "Rules of probability"
+              }
+            },
             "recap": "Conditional probability updates chances when we know something has happened. Independent events multiply their probabilities. The theorem of total probability combines cases, and Bayes' theorem works backwards from a result to its likely cause. A random variable's distribution lists values with probabilities, and its mean is the expected value.",
             "homework": {
               "mcq": [
@@ -1993,7 +2135,11 @@
                   "They compare counts with 4C0 to 4C4."
                 ],
                 "ask": ["Why do combinations appear?"],
-                "materials": ["Coins", "Tally sheets"]
+                "materials": ["Coins", "Tally sheets"],
+                "activity": {
+                  "id": "p12-maths-probability",
+                  "step": "Bayes and a medical test"
+                }
               },
               {
                 "phase": "explain",
@@ -2013,7 +2159,11 @@
                 "minutes": 8,
                 "title": "Check the claim",
                 "steps": ["Pairs test: 'mean 4 and variance 5' for a binomial. Is it possible?"],
-                "ask": ["What does npq < np tell you?"]
+                "ask": ["What does npq < np tell you?"],
+                "activity": {
+                  "id": "p12-maths-probability",
+                  "step": "Independent or not?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -2025,6 +2175,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-probability",
+                "step": "Rules of probability"
+              }
+            },
             "recap": "Binomial distributions count successes in n independent two-outcome trials: P(X = r) = nCr p to the r q to the n - r, mean np, variance npq. Use complements for 'at least' questions.",
             "homework": {
               "mcq": [

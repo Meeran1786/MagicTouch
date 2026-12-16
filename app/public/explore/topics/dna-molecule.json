@@ -1,0 +1,75 @@
+{
+  "id": "dna-molecule",
+  "title": "DNA: the molecule of life",
+  "subject": "Biology",
+  "level": "Class 12",
+  "keywords": ["molecular basis of inheritance", "biology", "base pairs", "chromosome", "ribosome", "replication"],
+  "goal": "Tap a part of the picture to zoom in, or open the mind map.",
+  "intro": "DNA is a double helix: two strands held together by base pairs A–T and G–C. Its code is read to make proteins.",
+  "hero": {
+    "src": "/assets/explore/dna-molecule/hero.webp",
+    "alt": "DNA: the molecule of life",
+    "kind": "cutout"
+  },
+  "nodes": [
+    {
+      "id": "base-pairs",
+      "label": "Base pairs",
+      "at": [51, 30],
+      "img": "/assets/explore/dna-molecule/base-pairs.webp",
+      "fact": "A always pairs with T and G with C, so one strand tells you the other.",
+      "facts": ["This is Chargaff's rule."]
+    },
+    {
+      "id": "chromosome-dna",
+      "label": "Chromosome",
+      "img": "/assets/explore/dna-molecule/chromosome-dna.webp",
+      "fact": "DNA is wrapped around histone proteins into nucleosomes and packed into chromosomes."
+    },
+    {
+      "id": "ribosome",
+      "label": "Ribosome",
+      "img": "/assets/explore/dna-molecule/ribosome.webp",
+      "fact": "Ribosomes read messenger RNA three bases at a time to join amino acids into a protein.",
+      "facts": ["Each three-base word is a codon."]
+    },
+    {
+      "id": "replication",
+      "label": "Replication",
+      "img": "/assets/explore/dna-molecule/replication.webp",
+      "fact": "DNA copies itself semi-conservatively: each new molecule keeps one old strand.",
+      "facts": ["Meselson and Stahl showed this in 1958."]
+    },
+    {
+      "id": "gel",
+      "label": "DNA fingerprinting",
+      "img": "/assets/explore/dna-molecule/gel.webp",
+      "fact": "DNA fingerprinting compares repeated bits of DNA; it is used in forensics and paternity tests."
+    },
+    {
+      "id": "double-helix",
+      "label": "Double helix",
+      "img": "/assets/explore/dna-molecule/double-helix.webp",
+      "fact": "Watson and Crick proposed the double helix in 1953, using X-ray pictures by Rosalind Franklin."
+    }
+  ],
+  "sources": [
+    {
+      "title": "NCERT Class 12 Biology (syllabus reference)",
+      "url": "https://ncert.nic.in/textbook.php"
+    }
+  ],
+  "credit": "Pictures: original MagicTouch images made with AI for Maqsusi EduTech (2026). Facts written by MagicTouch; check before approval.",
+  "model3d": {
+    "kind": "real",
+    "model": {
+      "src": "/assets/explore/dna-molecule/dna-3d.glb",
+      "gloss": 0.55,
+      "credit": "3D DNA model: original MagicTouch model made with AI from our own DNA picture (Maqsusi EduTech, 2026).",
+      "parts": {
+        "base-pairs": [0, 0.84, 0.3],
+        "double-helix": [0, -0.42, 0.3]
+      }
+    }
+  }
+}

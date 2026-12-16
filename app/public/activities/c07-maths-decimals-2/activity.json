@@ -1,0 +1,232 @@
+{
+  "id": "c07-maths-decimals-2",
+  "level": "class-7",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Another peek beyond the point",
+  "icon": "🔟",
+  "topic": "Multiplying and dividing decimals, powers of ten",
+  "concept": "maths.number.decimal-operations",
+  "sfx": "",
+  "doneText": "Chapter complete! Decimals move as you command.",
+  "steps": [
+    {
+      "label": "Multiply and divide by 10, 100, 1000",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Pick a decimal, then multiply or divide by powers of ten. Watch the digits slide past the point.",
+        "intro": "Multiplying by 10 moves every digit one place to the left. Dividing by 10 moves every digit one place to the right.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Decimal, in tenths",
+            "min": 11,
+            "max": 99,
+            "step": 1,
+            "value": 23,
+            "unit": ""
+          },
+          {
+            "id": "k",
+            "label": "Power of ten",
+            "min": -2,
+            "max": 2,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "x": "m / 10",
+          "v": "round(m * 10 ^ (k + 3)) / 10000",
+          "T1": "round(m / 10 - 0.45)",
+          "O1": "m - 10 * round(m / 10 - 0.45)"
+        },
+        "picture": "<svg viewBox=\"0 0 720 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"dpd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"dpb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"40\" y=\"70\" width=\"86\" height=\"130\" rx=\"12\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\"/><text x=\"83\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">1000</text><rect x=\"132\" y=\"70\" width=\"86\" height=\"130\" rx=\"12\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\"/><text x=\"175\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">100</text><rect x=\"224\" y=\"70\" width=\"86\" height=\"130\" rx=\"12\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\"/><text x=\"267\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">10</text><rect x=\"316\" y=\"70\" width=\"86\" height=\"130\" rx=\"12\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\"/><text x=\"359\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">1</text><rect x=\"408\" y=\"70\" width=\"86\" height=\"130\" rx=\"12\" fill=\"#FFF4E6\" stroke=\"#631654\" stroke-width=\"2\"/><text x=\"451\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">1/10</text><rect x=\"500\" y=\"70\" width=\"86\" height=\"130\" rx=\"12\" fill=\"#FFF4E6\" stroke=\"#631654\" stroke-width=\"2\"/><text x=\"543\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">1/100</text><rect x=\"592\" y=\"70\" width=\"86\" height=\"130\" rx=\"12\" fill=\"#FFF4E6\" stroke=\"#631654\" stroke-width=\"2\"/><text x=\"635\" y=\"56\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">1/1000</text><circle cx=\"406\" cy=\"186\" r=\"9\" fill=\"#CC3054\"/><text x=\"{83 + 92 * (3 - k)}\" y=\"160\" font-size=\"64\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{T1}</text><text x=\"{83 + 92 * (4 - k)}\" y=\"160\" font-size=\"64\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">{O1}</text><g transform=\"translate(360 300)\"><rect x=\"-230.0\" y=\"-50.0\" width=\"460\" height=\"100\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#dpd)\"/><text y=\"-10\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{x} × 10^{k}</text><text y=\"32\" font-size=\"34\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">= {v}</text></g></svg>",
+        "solution": {
+          "title": "Digits slide",
+          "lines": ["{x} × 10^{k} = {v}"],
+          "note": "Here 10^−1 means divide by 10 and 10^−2 means divide by 100."
+        },
+        "goals": [
+          {
+            "text": "Make 4.7 times 100.",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 47,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 470,
+                "tol": 0.001
+              }
+            ],
+            "say": "The digits moved two places left: 470."
+          },
+          {
+            "text": "Now make 3.6 divided by 100.",
+            "inputs": [
+              {
+                "id": "m",
+                "equals": 36,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 0.036,
+                "tol": 0.001
+              }
+            ],
+            "say": "The digits moved two places right: 0.036."
+          }
+        ],
+        "doneText": "The point stays still; the digits move!"
+      }
+    },
+    {
+      "label": "Work it out",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each sum onto its answer.",
+        "intro": "Count the zeros: that is how many places the digits move.",
+        "pairs": [
+          [
+            {
+              "text": "3.2 × 10"
+            },
+            {
+              "text": "32"
+            },
+            "One place left."
+          ],
+          [
+            {
+              "text": "3.2 ÷ 10"
+            },
+            {
+              "text": "0.32"
+            },
+            "One place right."
+          ],
+          [
+            {
+              "text": "0.5 × 100"
+            },
+            {
+              "text": "50"
+            },
+            "Two places left."
+          ],
+          [
+            {
+              "text": "45 ÷ 1000"
+            },
+            {
+              "text": "0.045"
+            },
+            "Three places right."
+          ],
+          [
+            {
+              "text": "0.07 × 1000"
+            },
+            {
+              "text": "70"
+            },
+            "Three places left."
+          ]
+        ],
+        "doneText": "All worked out!"
+      }
+    },
+    {
+      "label": "Is the answer more than 1?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Estimate first, then sort.",
+        "intro": "Multiplying two decimals smaller than 1 always gives an answer smaller than both.",
+        "bins": [
+          {
+            "id": "m",
+            "label": "⬆️ More than 1"
+          },
+          {
+            "id": "l",
+            "label": "⬇️ Less than 1"
+          }
+        ],
+        "items": [
+          {
+            "text": "0.5 × 0.5",
+            "bin": "l",
+            "say": "It is 0.25."
+          },
+          {
+            "text": "1.5 × 1.2",
+            "bin": "m",
+            "say": "It is 1.8."
+          },
+          {
+            "text": "0.9 × 0.9",
+            "bin": "l",
+            "say": "It is 0.81."
+          },
+          {
+            "text": "2.5 × 0.8",
+            "bin": "m",
+            "say": "It is 2."
+          },
+          {
+            "text": "0.3 ÷ 0.6",
+            "bin": "l",
+            "say": "It is 0.5."
+          },
+          {
+            "text": "0.6 ÷ 0.3",
+            "bin": "m",
+            "say": "It is 2."
+          }
+        ],
+        "doneText": "Good estimating!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A pen costs ₹12.50. What do 10 pens cost?",
+            "options": ["₹125", "₹1250", "₹12.50", "₹1.25"],
+            "answer": 0,
+            "explain": "Times 10 moves the digits one place left."
+          },
+          {
+            "q": "What is 0.4 × 0.2?",
+            "options": ["0.08", "0.8", "8", "0.6"],
+            "answer": 0,
+            "explain": "4 times 2 is 8, with two decimal places: 0.08."
+          },
+          {
+            "type": "truefalse",
+            "q": "2.5 metres is 250 centimetres.",
+            "answer": true,
+            "explain": "Multiply by 100."
+          }
+        ]
+      }
+    }
+  ]
+}

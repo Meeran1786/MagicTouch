@@ -1,0 +1,214 @@
+{
+  "id": "p10-social-water",
+  "level": "class-10",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Water resources",
+  "icon": "💧",
+  "topic": "Water scarcity, dams and rainwater harvesting",
+  "concept": "social.geography.water-resources",
+  "sfx": "",
+  "doneText": "Chapter complete! Every drop counts.",
+  "steps": [
+    {
+      "label": "Rooftop rainwater harvesting",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Every millimetre of rain on one square metre of roof gives one litre of water. Change the roof area and the yearly rainfall; about 80 percent can be collected.",
+        "intro": "India gets most of its rain in a few monsoon months, so storing it matters. Rooftop harvesting is common in Shillong and is compulsory for new buildings in Tamil Nadu.",
+        "sliders": [
+          {
+            "id": "A",
+            "label": "Roof area, square metres",
+            "min": 20,
+            "max": 200,
+            "step": 10,
+            "value": 50,
+            "unit": ""
+          },
+          {
+            "id": "R",
+            "label": "Rainfall a year, millimetres",
+            "min": 200,
+            "max": 2000,
+            "step": 50,
+            "value": 600,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "L": "A * R * 0.8"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"wad\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"wab\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#wad)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"70\" y=\"{320 - min(280, max(0, 1.2 * (A)))}\" width=\"80\" height=\"{min(280, max(0, 1.2 * (A)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"110.0\" y=\"{320 - min(280, max(0, 1.2 * (A))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{A}</text><text x=\"110.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">roof m²</text><rect x=\"185\" y=\"{320 - min(280, max(0, 0.12 * (R)))}\" width=\"80\" height=\"{min(280, max(0, 0.12 * (R)))}\" rx=\"6\" fill=\"#F3A328\"/><text x=\"225.0\" y=\"{320 - min(280, max(0, 0.12 * (R))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{R}</text><text x=\"225.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">rain mm</text><rect x=\"300\" y=\"{320 - min(280, max(0, 1.6 * (L / 1000)))}\" width=\"80\" height=\"{min(280, max(0, 1.6 * (L / 1000)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"340.0\" y=\"{320 - min(280, max(0, 1.6 * (L / 1000))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{L / 1000}</text><text x=\"340.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">litres, 1000s</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#wad)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">roof {A} m²</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">rainfall {R} mm a year</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">litres collected</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{L}</text></g></svg>",
+        "solution": {
+          "title": "Water collected",
+          "lines": ["{A} × {R} × 0.8 = {L} litres"]
+        },
+        "goals": [
+          {
+            "text": "A 100 square metre roof: what rainfall gives one lakh litres?",
+            "inputs": [
+              {
+                "id": "A",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "L",
+                "equals": 100000,
+                "tol": 0.001
+              }
+            ],
+            "say": "1250 millimetres, like a rainy Indian city."
+          },
+          {
+            "text": "Dry western Rajasthan gets only about 300 millimetres. What roof collects 48 thousand litres?",
+            "inputs": [
+              {
+                "id": "R",
+                "equals": 300,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "L",
+                "equals": 48000,
+                "tol": 0.001
+              }
+            ],
+            "say": "200 square metres. That is why houses there have underground tankas."
+          }
+        ],
+        "doneText": "You saved the rain!"
+      }
+    },
+    {
+      "label": "Big dams: gains and costs",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each effect of a multipurpose river project.",
+        "intro": "Nehru called dams the temples of modern India, but they also bring serious problems.",
+        "bins": [
+          {
+            "id": "ga",
+            "label": "✅ Gain"
+          },
+          {
+            "id": "co",
+            "label": "⚠️ Cost"
+          }
+        ],
+        "items": [
+          {
+            "text": "Water for irrigation",
+            "bin": "ga",
+            "say": "More land can be farmed."
+          },
+          {
+            "text": "Hydroelectric power",
+            "bin": "ga",
+            "say": "Electricity from falling water."
+          },
+          {
+            "text": "Flood control",
+            "bin": "ga",
+            "say": "Water is held back in the rains."
+          },
+          {
+            "text": "Villagers displaced from their land",
+            "bin": "co",
+            "say": "As in the Narmada Bachao Andolan."
+          },
+          {
+            "text": "Sediment trapped behind the dam",
+            "bin": "co",
+            "say": "Downstream fields lose fertile silt."
+          }
+        ],
+        "doneText": "Effects sorted!"
+      }
+    },
+    {
+      "label": "Traditional water harvesting",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "Long before big dams, Indians built clever local systems to save water.",
+        "pairs": [
+          [
+            {
+              "text": "Guls and kuls"
+            },
+            {
+              "text": "Channels in the western Himalayas"
+            },
+            "They divert stream water to fields."
+          ],
+          [
+            {
+              "text": "Tankas"
+            },
+            {
+              "text": "Underground tanks in Rajasthan homes"
+            },
+            "Filled by rooftop rain."
+          ],
+          [
+            {
+              "text": "Bamboo drip irrigation"
+            },
+            {
+              "text": "Meghalaya"
+            },
+            "Water travels down bamboo pipes for hundreds of metres."
+          ],
+          [
+            {
+              "text": "Khadins and johads"
+            },
+            {
+              "text": "Rain-fed storage on farm land in Rajasthan"
+            },
+            "The wet soil then grows crops."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The Hirakud dam is built on which river?",
+            "options": ["Mahanadi", "Satluj", "Narmada", "Krishna"],
+            "answer": 0,
+            "explain": "In Odisha."
+          },
+          {
+            "q": "Water can be scarce in a city with rivers mainly because of",
+            "options": ["Overuse and pollution", "Too much rain", "Too many trees", "Cold weather"],
+            "answer": 0,
+            "explain": "Growing demand and dirty water make clean water scarce."
+          },
+          {
+            "type": "truefalse",
+            "q": "Rooftop rainwater harvesting is compulsory for new buildings in Tamil Nadu.",
+            "answer": true,
+            "explain": "It refills the groundwater."
+          }
+        ]
+      }
+    }
+  ]
+}

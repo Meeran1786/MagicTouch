@@ -611,7 +611,11 @@
                   "Groups find the determinant and inverse of a 2 × 2 matrix and use it to solve 2x + 3y = 8, x − y = −1."
                 ],
                 "ask": ["What if the determinant were 0?"],
-                "materials": ["Worksheet"]
+                "materials": ["Worksheet"],
+                "activity": {
+                  "id": "p12-maths-determinants",
+                  "step": "Determinant as an area"
+                }
               },
               {
                 "phase": "explain",
@@ -630,7 +634,11 @@
                 "minutes": 8,
                 "title": "Collinear?",
                 "steps": ["Use determinants to check if (1, 2), (3, 6) and (5, 10) are collinear."],
-                "ask": ["What area did you get?"]
+                "ask": ["What area did you get?"],
+                "activity": {
+                  "id": "p12-maths-determinants",
+                  "step": "Solve by the matrix method"
+                }
               },
               {
                 "phase": "evaluate",
@@ -642,6 +650,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-maths-determinants",
+                "step": "Properties of determinants"
+              }
+            },
             "recap": "A determinant is a number from a square matrix; it gives areas and tells whether the matrix has an inverse. Using minors and cofactors we form the adjoint, and A⁻¹ = adj A / |A| when |A| ≠ 0. A system AX = B then has the unique solution X = A⁻¹B; when |A| = 0 it may have none or infinitely many.",
             "homework": {
               "mcq": [
@@ -1305,7 +1319,8 @@
                 ],
                 "ask": ["What changes when only c changes?"],
                 "activity": {
-                  "id": "c11-maths-straight-lines"
+                  "id": "p11-maths-straight-lines",
+                  "step": "Slope and intercept"
                 }
               },
               {
@@ -1325,7 +1340,11 @@
                 "minutes": 8,
                 "title": "Distance",
                 "steps": ["Find the distance of (3, 4) from 3x + 4y − 5 = 0."],
-                "ask": ["What does this distance mean geometrically?"]
+                "ask": ["What does this distance mean geometrically?"],
+                "activity": {
+                  "id": "p11-maths-straight-lines",
+                  "step": "Rise or fall?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1337,6 +1356,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p11-maths-straight-lines",
+                "step": "Forms of a line"
+              }
+            },
             "recap": "The slope of a line is tan θ, the rise over run between two points. Parallel lines share a slope and perpendicular slopes multiply to −1. A line can be written in point-slope, two-point, slope-intercept, intercept or general form, and simple formulas give the angle between lines and the distance of a point from a line.",
             "homework": {
               "mcq": [
@@ -1589,7 +1614,8 @@
                 "ask": ["What stays the same along the ellipse?"],
                 "materials": ["Pins, string, chart paper"],
                 "activity": {
-                  "id": "c11-maths-parabola-journey"
+                  "id": "p11-maths-conics",
+                  "step": "Parabola journey"
                 }
               },
               {
@@ -1611,7 +1637,11 @@
                 "steps": [
                   "For y² = 12x find the focus, directrix and length of the latus rectum; for x²/25 + y²/9 = 1 find the foci and e."
                 ],
-                "ask": ["Which is longer, a or b, in the ellipse?"]
+                "ask": ["Which is longer, a or b, in the ellipse?"],
+                "activity": {
+                  "id": "p11-maths-conics",
+                  "step": "Which conic?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1623,6 +1653,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p11-maths-conics",
+                "step": "Ellipse and foci"
+              }
+            },
             "recap": "Slicing a double cone gives circles, ellipses, parabolas and hyperbolas. A circle is the set of points at a fixed distance from a centre. A parabola keeps equal distance from a focus and a directrix; an ellipse keeps a constant sum and a hyperbola a constant difference of distances to two foci. Eccentricity tells them apart.",
             "homework": {
               "mcq": [

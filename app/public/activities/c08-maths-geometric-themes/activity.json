@@ -1,0 +1,273 @@
+{
+  "id": "c08-maths-geometric-themes",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Solids, nets and Euler's formula",
+  "icon": "🧊",
+  "topic": "Prisms and pyramids, faces, vertices and edges, nets and views",
+  "concept": "maths.mensuration.solids-euler",
+  "sfx": "",
+  "doneText": "Chapter complete! You can count, unfold and check any solid.",
+  "steps": [
+    {
+      "label": "Count faces, vertices, edges",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the base and switch between a prism and a pyramid. Count, and check the green number.",
+        "intro": "Euler found that for every solid with flat faces, faces plus vertices minus edges is always 2.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Sides of the base",
+            "min": 3,
+            "max": 10,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "t",
+            "label": "Prism 0, pyramid 1",
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "value": 0,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "F": "n + 2 - t",
+          "V": "2*n - t*(n - 1)",
+          "E": "3*n - t*n",
+          "chk": "(n + 2 - t) + (2*n - t*(n - 1)) - (3*n - t*n)"
+        },
+        "picture": "<svg viewBox=\"0 0 780 400\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"eud\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"eub\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><ellipse cx=\"230\" cy=\"370\" rx=\"170\" ry=\"22\" fill=\"#3D0E37\" opacity=\".12\"/><line x1=\"{230 + 150*cos(360*(0)/n + 90)}\" y1=\"{300 + 42*sin(360*(0)/n + 90)}\" x2=\"{230 + 150*cos(360*(1)/n + 90)}\" y2=\"{300 + 42*sin(360*(1)/n + 90)}\" stroke=\"#631654\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1 - 0))}\"/><line x1=\"{230 + 150*cos(360*(0)/n + 90)}\" y1=\"{300 + 42*sin(360*(0)/n + 90) - 170}\" x2=\"{230 + 150*cos(360*(1)/n + 90)}\" y2=\"{300 + 42*sin(360*(1)/n + 90) - 170}\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{(1 - t) * min(1, max(0, n - 1 - 0))}\"/><line x1=\"{230 + 150*cos(360*(1)/n + 90)}\" y1=\"{300 + 42*sin(360*(1)/n + 90)}\" x2=\"{230 + 150*cos(360*(2)/n + 90)}\" y2=\"{300 + 42*sin(360*(2)/n + 90)}\" stroke=\"#631654\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1 - 1))}\"/><line x1=\"{230 + 150*cos(360*(1)/n + 90)}\" y1=\"{300 + 42*sin(360*(1)/n + 90) - 170}\" x2=\"{230 + 150*cos(360*(2)/n + 90)}\" y2=\"{300 + 42*sin(360*(2)/n + 90) - 170}\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{(1 - t) * min(1, max(0, n - 1 - 1))}\"/><line x1=\"{230 + 150*cos(360*(2)/n + 90)}\" y1=\"{300 + 42*sin(360*(2)/n + 90)}\" x2=\"{230 + 150*cos(360*(3)/n + 90)}\" y2=\"{300 + 42*sin(360*(3)/n + 90)}\" stroke=\"#631654\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1 - 2))}\"/><line x1=\"{230 + 150*cos(360*(2)/n + 90)}\" y1=\"{300 + 42*sin(360*(2)/n + 90) - 170}\" x2=\"{230 + 150*cos(360*(3)/n + 90)}\" y2=\"{300 + 42*sin(360*(3)/n + 90) - 170}\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{(1 - t) * min(1, max(0, n - 1 - 2))}\"/><line x1=\"{230 + 150*cos(360*(3)/n + 90)}\" y1=\"{300 + 42*sin(360*(3)/n + 90)}\" x2=\"{230 + 150*cos(360*(4)/n + 90)}\" y2=\"{300 + 42*sin(360*(4)/n + 90)}\" stroke=\"#631654\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1 - 3))}\"/><line x1=\"{230 + 150*cos(360*(3)/n + 90)}\" y1=\"{300 + 42*sin(360*(3)/n + 90) - 170}\" x2=\"{230 + 150*cos(360*(4)/n + 90)}\" y2=\"{300 + 42*sin(360*(4)/n + 90) - 170}\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{(1 - t) * min(1, max(0, n - 1 - 3))}\"/><line x1=\"{230 + 150*cos(360*(4)/n + 90)}\" y1=\"{300 + 42*sin(360*(4)/n + 90)}\" x2=\"{230 + 150*cos(360*(5)/n + 90)}\" y2=\"{300 + 42*sin(360*(5)/n + 90)}\" stroke=\"#631654\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1 - 4))}\"/><line x1=\"{230 + 150*cos(360*(4)/n + 90)}\" y1=\"{300 + 42*sin(360*(4)/n + 90) - 170}\" x2=\"{230 + 150*cos(360*(5)/n + 90)}\" y2=\"{300 + 42*sin(360*(5)/n + 90) - 170}\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{(1 - t) * min(1, max(0, n - 1 - 4))}\"/><line x1=\"{230 + 150*cos(360*(5)/n + 90)}\" y1=\"{300 + 42*sin(360*(5)/n + 90)}\" x2=\"{230 + 150*cos(360*(6)/n + 90)}\" y2=\"{300 + 42*sin(360*(6)/n + 90)}\" stroke=\"#631654\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1 - 5))}\"/><line x1=\"{230 + 150*cos(360*(5)/n + 90)}\" y1=\"{300 + 42*sin(360*(5)/n + 90) - 170}\" x2=\"{230 + 150*cos(360*(6)/n + 90)}\" y2=\"{300 + 42*sin(360*(6)/n + 90) - 170}\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{(1 - t) * min(1, max(0, n - 1 - 5))}\"/><line x1=\"{230 + 150*cos(360*(6)/n + 90)}\" y1=\"{300 + 42*sin(360*(6)/n + 90)}\" x2=\"{230 + 150*cos(360*(7)/n + 90)}\" y2=\"{300 + 42*sin(360*(7)/n + 90)}\" stroke=\"#631654\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1 - 6))}\"/><line x1=\"{230 + 150*cos(360*(6)/n + 90)}\" y1=\"{300 + 42*sin(360*(6)/n + 90) - 170}\" x2=\"{230 + 150*cos(360*(7)/n + 90)}\" y2=\"{300 + 42*sin(360*(7)/n + 90) - 170}\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{(1 - t) * min(1, max(0, n - 1 - 6))}\"/><line x1=\"{230 + 150*cos(360*(7)/n + 90)}\" y1=\"{300 + 42*sin(360*(7)/n + 90)}\" x2=\"{230 + 150*cos(360*(8)/n + 90)}\" y2=\"{300 + 42*sin(360*(8)/n + 90)}\" stroke=\"#631654\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1 - 7))}\"/><line x1=\"{230 + 150*cos(360*(7)/n + 90)}\" y1=\"{300 + 42*sin(360*(7)/n + 90) - 170}\" x2=\"{230 + 150*cos(360*(8)/n + 90)}\" y2=\"{300 + 42*sin(360*(8)/n + 90) - 170}\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{(1 - t) * min(1, max(0, n - 1 - 7))}\"/><line x1=\"{230 + 150*cos(360*(8)/n + 90)}\" y1=\"{300 + 42*sin(360*(8)/n + 90)}\" x2=\"{230 + 150*cos(360*(9)/n + 90)}\" y2=\"{300 + 42*sin(360*(9)/n + 90)}\" stroke=\"#631654\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{min(1, max(0, n - 1 - 8))}\"/><line x1=\"{230 + 150*cos(360*(8)/n + 90)}\" y1=\"{300 + 42*sin(360*(8)/n + 90) - 170}\" x2=\"{230 + 150*cos(360*(9)/n + 90)}\" y2=\"{300 + 42*sin(360*(9)/n + 90) - 170}\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{(1 - t) * min(1, max(0, n - 1 - 8))}\"/><line x1=\"{230 + 150*cos(360*(n - 1)/n + 90)}\" y1=\"{300 + 42*sin(360*(n - 1)/n + 90)}\" x2=\"{230 + 150*cos(360*(0)/n + 90)}\" y2=\"{300 + 42*sin(360*(0)/n + 90)}\" stroke=\"#631654\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"{230 + 150*cos(360*(n - 1)/n + 90)}\" y1=\"{300 + 42*sin(360*(n - 1)/n + 90) - 170}\" x2=\"{230 + 150*cos(360*(0)/n + 90)}\" y2=\"{300 + 42*sin(360*(0)/n + 90) - 170}\" stroke=\"#CC3054\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"{1 - t}\"/><line x1=\"{230 + 150*cos(360*(0)/n + 90)}\" y1=\"{300 + 42*sin(360*(0)/n + 90)}\" x2=\"{230 + 150*cos(360*(0)/n + 90)}\" y2=\"{300 + 42*sin(360*(0)/n + 90) - 170}\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{(1 - t) * min(1, max(0, n - 0))}\"/><line x1=\"{230 + 150*cos(360*(0)/n + 90)}\" y1=\"{300 + 42*sin(360*(0)/n + 90)}\" x2=\"230\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{t * min(1, max(0, n - 0))}\"/><circle cx=\"{230 + 150*cos(360*(0)/n + 90)}\" cy=\"{300 + 42*sin(360*(0)/n + 90)}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{min(1, max(0, n - 0))}\"/><circle cx=\"{230 + 150*cos(360*(0)/n + 90)}\" cy=\"{300 + 42*sin(360*(0)/n + 90) - 170}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{(1 - t) * min(1, max(0, n - 0))}\"/><line x1=\"{230 + 150*cos(360*(1)/n + 90)}\" y1=\"{300 + 42*sin(360*(1)/n + 90)}\" x2=\"{230 + 150*cos(360*(1)/n + 90)}\" y2=\"{300 + 42*sin(360*(1)/n + 90) - 170}\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{(1 - t) * min(1, max(0, n - 1))}\"/><line x1=\"{230 + 150*cos(360*(1)/n + 90)}\" y1=\"{300 + 42*sin(360*(1)/n + 90)}\" x2=\"230\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{t * min(1, max(0, n - 1))}\"/><circle cx=\"{230 + 150*cos(360*(1)/n + 90)}\" cy=\"{300 + 42*sin(360*(1)/n + 90)}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{min(1, max(0, n - 1))}\"/><circle cx=\"{230 + 150*cos(360*(1)/n + 90)}\" cy=\"{300 + 42*sin(360*(1)/n + 90) - 170}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{(1 - t) * min(1, max(0, n - 1))}\"/><line x1=\"{230 + 150*cos(360*(2)/n + 90)}\" y1=\"{300 + 42*sin(360*(2)/n + 90)}\" x2=\"{230 + 150*cos(360*(2)/n + 90)}\" y2=\"{300 + 42*sin(360*(2)/n + 90) - 170}\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{(1 - t) * min(1, max(0, n - 2))}\"/><line x1=\"{230 + 150*cos(360*(2)/n + 90)}\" y1=\"{300 + 42*sin(360*(2)/n + 90)}\" x2=\"230\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{t * min(1, max(0, n - 2))}\"/><circle cx=\"{230 + 150*cos(360*(2)/n + 90)}\" cy=\"{300 + 42*sin(360*(2)/n + 90)}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{min(1, max(0, n - 2))}\"/><circle cx=\"{230 + 150*cos(360*(2)/n + 90)}\" cy=\"{300 + 42*sin(360*(2)/n + 90) - 170}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{(1 - t) * min(1, max(0, n - 2))}\"/><line x1=\"{230 + 150*cos(360*(3)/n + 90)}\" y1=\"{300 + 42*sin(360*(3)/n + 90)}\" x2=\"{230 + 150*cos(360*(3)/n + 90)}\" y2=\"{300 + 42*sin(360*(3)/n + 90) - 170}\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{(1 - t) * min(1, max(0, n - 3))}\"/><line x1=\"{230 + 150*cos(360*(3)/n + 90)}\" y1=\"{300 + 42*sin(360*(3)/n + 90)}\" x2=\"230\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{t * min(1, max(0, n - 3))}\"/><circle cx=\"{230 + 150*cos(360*(3)/n + 90)}\" cy=\"{300 + 42*sin(360*(3)/n + 90)}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{min(1, max(0, n - 3))}\"/><circle cx=\"{230 + 150*cos(360*(3)/n + 90)}\" cy=\"{300 + 42*sin(360*(3)/n + 90) - 170}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{(1 - t) * min(1, max(0, n - 3))}\"/><line x1=\"{230 + 150*cos(360*(4)/n + 90)}\" y1=\"{300 + 42*sin(360*(4)/n + 90)}\" x2=\"{230 + 150*cos(360*(4)/n + 90)}\" y2=\"{300 + 42*sin(360*(4)/n + 90) - 170}\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{(1 - t) * min(1, max(0, n - 4))}\"/><line x1=\"{230 + 150*cos(360*(4)/n + 90)}\" y1=\"{300 + 42*sin(360*(4)/n + 90)}\" x2=\"230\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{t * min(1, max(0, n - 4))}\"/><circle cx=\"{230 + 150*cos(360*(4)/n + 90)}\" cy=\"{300 + 42*sin(360*(4)/n + 90)}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{min(1, max(0, n - 4))}\"/><circle cx=\"{230 + 150*cos(360*(4)/n + 90)}\" cy=\"{300 + 42*sin(360*(4)/n + 90) - 170}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{(1 - t) * min(1, max(0, n - 4))}\"/><line x1=\"{230 + 150*cos(360*(5)/n + 90)}\" y1=\"{300 + 42*sin(360*(5)/n + 90)}\" x2=\"{230 + 150*cos(360*(5)/n + 90)}\" y2=\"{300 + 42*sin(360*(5)/n + 90) - 170}\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{(1 - t) * min(1, max(0, n - 5))}\"/><line x1=\"{230 + 150*cos(360*(5)/n + 90)}\" y1=\"{300 + 42*sin(360*(5)/n + 90)}\" x2=\"230\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{t * min(1, max(0, n - 5))}\"/><circle cx=\"{230 + 150*cos(360*(5)/n + 90)}\" cy=\"{300 + 42*sin(360*(5)/n + 90)}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{min(1, max(0, n - 5))}\"/><circle cx=\"{230 + 150*cos(360*(5)/n + 90)}\" cy=\"{300 + 42*sin(360*(5)/n + 90) - 170}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{(1 - t) * min(1, max(0, n - 5))}\"/><line x1=\"{230 + 150*cos(360*(6)/n + 90)}\" y1=\"{300 + 42*sin(360*(6)/n + 90)}\" x2=\"{230 + 150*cos(360*(6)/n + 90)}\" y2=\"{300 + 42*sin(360*(6)/n + 90) - 170}\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{(1 - t) * min(1, max(0, n - 6))}\"/><line x1=\"{230 + 150*cos(360*(6)/n + 90)}\" y1=\"{300 + 42*sin(360*(6)/n + 90)}\" x2=\"230\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{t * min(1, max(0, n - 6))}\"/><circle cx=\"{230 + 150*cos(360*(6)/n + 90)}\" cy=\"{300 + 42*sin(360*(6)/n + 90)}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{min(1, max(0, n - 6))}\"/><circle cx=\"{230 + 150*cos(360*(6)/n + 90)}\" cy=\"{300 + 42*sin(360*(6)/n + 90) - 170}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{(1 - t) * min(1, max(0, n - 6))}\"/><line x1=\"{230 + 150*cos(360*(7)/n + 90)}\" y1=\"{300 + 42*sin(360*(7)/n + 90)}\" x2=\"{230 + 150*cos(360*(7)/n + 90)}\" y2=\"{300 + 42*sin(360*(7)/n + 90) - 170}\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{(1 - t) * min(1, max(0, n - 7))}\"/><line x1=\"{230 + 150*cos(360*(7)/n + 90)}\" y1=\"{300 + 42*sin(360*(7)/n + 90)}\" x2=\"230\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{t * min(1, max(0, n - 7))}\"/><circle cx=\"{230 + 150*cos(360*(7)/n + 90)}\" cy=\"{300 + 42*sin(360*(7)/n + 90)}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{min(1, max(0, n - 7))}\"/><circle cx=\"{230 + 150*cos(360*(7)/n + 90)}\" cy=\"{300 + 42*sin(360*(7)/n + 90) - 170}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{(1 - t) * min(1, max(0, n - 7))}\"/><line x1=\"{230 + 150*cos(360*(8)/n + 90)}\" y1=\"{300 + 42*sin(360*(8)/n + 90)}\" x2=\"{230 + 150*cos(360*(8)/n + 90)}\" y2=\"{300 + 42*sin(360*(8)/n + 90) - 170}\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{(1 - t) * min(1, max(0, n - 8))}\"/><line x1=\"{230 + 150*cos(360*(8)/n + 90)}\" y1=\"{300 + 42*sin(360*(8)/n + 90)}\" x2=\"230\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{t * min(1, max(0, n - 8))}\"/><circle cx=\"{230 + 150*cos(360*(8)/n + 90)}\" cy=\"{300 + 42*sin(360*(8)/n + 90)}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{min(1, max(0, n - 8))}\"/><circle cx=\"{230 + 150*cos(360*(8)/n + 90)}\" cy=\"{300 + 42*sin(360*(8)/n + 90) - 170}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{(1 - t) * min(1, max(0, n - 8))}\"/><line x1=\"{230 + 150*cos(360*(9)/n + 90)}\" y1=\"{300 + 42*sin(360*(9)/n + 90)}\" x2=\"{230 + 150*cos(360*(9)/n + 90)}\" y2=\"{300 + 42*sin(360*(9)/n + 90) - 170}\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{(1 - t) * min(1, max(0, n - 9))}\"/><line x1=\"{230 + 150*cos(360*(9)/n + 90)}\" y1=\"{300 + 42*sin(360*(9)/n + 90)}\" x2=\"230\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"3\" opacity=\"{t * min(1, max(0, n - 9))}\"/><circle cx=\"{230 + 150*cos(360*(9)/n + 90)}\" cy=\"{300 + 42*sin(360*(9)/n + 90)}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{min(1, max(0, n - 9))}\"/><circle cx=\"{230 + 150*cos(360*(9)/n + 90)}\" cy=\"{300 + 42*sin(360*(9)/n + 90) - 170}\" r=\"7\" fill=\"url(#eub)\" opacity=\"{(1 - t) * min(1, max(0, n - 9))}\"/><circle cx=\"230\" cy=\"80\" r=\"8\" fill=\"url(#eub)\" opacity=\"{t}\"/><g transform=\"translate(610 200)\"><rect x=\"-140\" y=\"-140\" width=\"280\" height=\"280\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#eud)\"/><g font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\"><text y=\"-92\" fill=\"#631654\">Faces F = {F}</text><text y=\"-50\" fill=\"#CC3054\">Vertices V = {V}</text><text y=\"-8\" fill=\"#E96E24\">Edges E = {E}</text><line x1=\"-110\" y1=\"16\" x2=\"110\" y2=\"16\" stroke=\"#E6D9E3\" stroke-width=\"2\"/><text y=\"58\" fill=\"#3D0E37\">F + V − E</text><text y=\"106\" font-size=\"40\" fill=\"#2FA86A\">= {chk}</text></g></g></svg>",
+        "solution": {
+          "title": "Euler's formula",
+          "lines": ["F + V − E = {F} + {V} − {E}", "= {chk}"]
+        },
+        "goals": [
+          {
+            "text": "Build a prism with 12 vertices.",
+            "inputs": [
+              {
+                "id": "t",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "V",
+                "equals": 12,
+                "tol": 0.001
+              }
+            ],
+            "say": "A six-sided prism has 6 vertices below and 6 above."
+          },
+          {
+            "text": "Build a pyramid with 10 edges.",
+            "inputs": [
+              {
+                "id": "t",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "E",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "say": "A five-sided base gives 5 edges round it and 5 up to the top."
+          }
+        ],
+        "doneText": "Euler's 2 never changes!"
+      }
+    },
+    {
+      "label": "Cone, cylinder and sphere",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the radius and the height. Compare the three volumes.",
+        "intro": "A cone holds exactly one third of the cylinder with the same base and height. Watch the water: three cones fill it.",
+        "sliders": [
+          {
+            "id": "r",
+            "label": "Radius, r",
+            "min": 1,
+            "max": 7,
+            "step": 1,
+            "value": 3,
+            "unit": "cm"
+          },
+          {
+            "id": "h",
+            "label": "Height, h",
+            "min": 2,
+            "max": 14,
+            "step": 1,
+            "value": 8,
+            "unit": "cm"
+          }
+        ],
+        "formulas": {
+          "Vy": "22 / 7 * r * r * h",
+          "Vc": "Vy / 3",
+          "Vs": "4 / 3 * 22 / 7 * r * r * r",
+          "gap": "h - 2 * r"
+        },
+        "picture": "<svg viewBox=\"0 0 800 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"sod\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"sob\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><line x1=\"30\" y1=\"330\" x2=\"560\" y2=\"330\" stroke=\"#9A8A96\" stroke-width=\"3\"/><path d=\"M{130 - 14*r} 330 L130 {330 - 14*h} L{130 + 14*r} 330 Z\" fill=\"#F3A328\" stroke=\"#3D0E37\" stroke-width=\"3\" filter=\"url(#sod)\"/><rect x=\"{290 - 14*r}\" y=\"{330 - 14*h}\" width=\"{2*14*r}\" height=\"{14*h}\" fill=\"#D8EEF7\" stroke=\"#4D9CC8\" stroke-width=\"3\" filter=\"url(#sod)\"/><rect x=\"{290 - 14*r}\" y=\"{330 - 14*h/3}\" width=\"{2*14*r}\" height=\"{14*h/3}\" fill=\"#4D9CC8\" opacity=\".75\"/><circle cx=\"{450 + 14*(r - 3)}\" cy=\"{330 - 14*r}\" r=\"{14*r}\" fill=\"#2FA86A\" stroke=\"#3D0E37\" stroke-width=\"3\" filter=\"url(#sod)\"/><g font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\"><text x=\"130\" y=\"356\">cone</text><text x=\"290\" y=\"356\">cylinder</text><text x=\"{450 + 14*(r - 3)}\" y=\"356\">sphere</text></g><g transform=\"translate(680 150)\"><rect x=\"-110\" y=\"-100\" width=\"220\" height=\"200\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#sod)\"/><g font-size=\"21\" font-weight=\"800\" text-anchor=\"middle\"><text y=\"-50\" fill=\"#E96E24\">Cone {Vc:0}</text><text y=\"-6\" fill=\"#4D9CC8\">Cylinder {Vy:0}</text><text y=\"38\" fill=\"#2FA86A\">Sphere {Vs:0}</text><text y=\"78\" font-size=\"17\" fill=\"#631654\">cubic cm, π = 22/7</text></g></g></svg>",
+        "solution": {
+          "title": "Volumes",
+          "lines": ["Cylinder πr²h = {Vy:1}; cone ⅓πr²h = {Vc:1}", "Sphere ⁴⁄₃πr³ = {Vs:1}"]
+        },
+        "goals": [
+          {
+            "text": "Make the sphere fit exactly inside the cylinder.",
+            "outputs": [
+              {
+                "id": "gap",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Height equals the diameter. Now cone, sphere and cylinder are in the ratio 1 to 2 to 3, as Archimedes found."
+          },
+          {
+            "text": "Make a cylinder that holds 1232 cubic centimetres.",
+            "outputs": [
+              {
+                "id": "Vy",
+                "equals": 1232,
+                "tol": 0.001
+              }
+            ],
+            "say": "22 over 7, times 7 times 7, times 8 is 1232."
+          },
+          {
+            "text": "Make a cone of 308 cubic centimetres.",
+            "outputs": [
+              {
+                "id": "Vc",
+                "equals": 308,
+                "tol": 0.001
+              }
+            ],
+            "say": "Radius 7 and height 6: one third of 924."
+          }
+        ],
+        "doneText": "One cone, three cones, one cylinder!",
+        "scene3d": {
+          "kind": "solids",
+          "bind": {
+            "r": "r",
+            "h": "h"
+          },
+          "readouts": [
+            {
+              "show": "Cone = ⅓ × cylinder = {Vc:0} cm³",
+              "color": "#E96E24"
+            },
+            {
+              "show": "Sphere = {Vs:0} cm³",
+              "color": "#2FA86A"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Solids and their nets",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each solid onto the flat net that folds into it.",
+        "intro": "A net is a flat pattern that folds up into a solid.",
+        "pairs": [
+          [
+            {
+              "text": "Cube"
+            },
+            {
+              "text": "6 squares"
+            },
+            "Six equal square faces."
+          ],
+          [
+            {
+              "text": "Triangular prism"
+            },
+            {
+              "text": "2 triangles and 3 rectangles"
+            },
+            "Two triangle ends joined by three rectangles."
+          ],
+          [
+            {
+              "text": "Square pyramid"
+            },
+            {
+              "text": "1 square and 4 triangles"
+            },
+            "A square base with four triangles that meet at the top."
+          ],
+          [
+            {
+              "text": "Cylinder"
+            },
+            {
+              "text": "2 circles and 1 rectangle"
+            },
+            "The curved side unrolls into a rectangle."
+          ],
+          [
+            {
+              "text": "Cone"
+            },
+            {
+              "text": "1 circle and 1 sector"
+            },
+            "The curved side unrolls into a fan shape."
+          ]
+        ],
+        "doneText": "Nets folded!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A cube has 6 faces and 8 vertices. How many edges?",
+            "options": ["12", "14", "10", "16"],
+            "answer": 0,
+            "explain": "6 plus 8 minus edges is 2, so there are 12 edges."
+          },
+          {
+            "q": "What do you see looking down on a cone from the top?",
+            "options": ["A circle with a dot in the middle", "A triangle", "A square", "A rectangle"],
+            "answer": 0,
+            "explain": "The base is a circle and the tip is right above its centre."
+          },
+          {
+            "type": "truefalse",
+            "q": "A pyramid with an 8-sided base has 9 faces.",
+            "answer": true,
+            "explain": "8 triangles round it and 1 base."
+          }
+        ]
+      }
+    }
+  ]
+}

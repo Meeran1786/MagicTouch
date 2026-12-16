@@ -150,6 +150,9 @@ function mount(host, opts) {
   tieDot.setAttribute("class", "xp-tie-dot");
   tieDot.setAttribute("r", "9");
   tieSvg.append(tiePath, tieDot);
+  // kits that bring their own labels (the heart); the others take the topic's branch names
+  const KIT_LABELS = ["heart", "lungs", "eye", "cell", "atom", "molecule"];
+  const TAG_COLORS = ["#631654", "#CC3054", "#E96E24", "#2FA86A", "#4D6FD0", "#9A6A1E"];
   const partOf = (node) => (node && topic && topic.model3d ? topic.model3d.parts[node.id] || node.id : null);
   function ensure3d() {
     const m = topic && topic.model3d;
@@ -169,6 +172,18 @@ function mount(host, opts) {
           {
             kind: m.kind,
             ...(m.model ? { model: m.model } : {}),
+            // our own model names its parts: its labels are the topic's own branch names
+            ...(m.model && m.model.parts && !KIT_LABELS.includes(m.kind)
+              ? {
+                  labels: flatNodes(topic)
+                    .filter((f) => m.model.parts[partOf(f.node)])
+                    .map((f, i) => ({
+                      text: f.node.label,
+                      part: partOf(f.node),
+                      color: TAG_COLORS[i % TAG_COLORS.length],
+                    })),
+                }
+              : {}),
           },
           {
             onPart: (part) => {
@@ -662,6 +677,10 @@ function mount(host, opts) {
     ui.goal.hidden = false;
     size();
     buildPicture();
+    if (index.length) {
+      chipSubject = topic.subject || chipSubject;
+      drawChips();
+    }
     const hasPicture = !!topic.hero && flatNodes(topic).some((f) => f.node.at);
     if (!topic.model3d || (s3dKind && s3dKind !== topic.model3d.kind)) drop3d();
     view.el.querySelector('[data-id="picture"]').hidden = !hasPicture;
@@ -669,6 +688,48 @@ function mount(host, opts) {
     view.el.style.display = hasPicture || topic.model3d ? "" : "none";
     setMode(hasPicture ? "picture" : "map");
     tell(null);
+  }
+  // the library grows chapter by chapter, so its chips come one subject at a time: a row of
+  // subjects, then that subject's topics (the open topic's subject first)
+  let chipSubject = null;
+  function drawChips() {
+    const subjects = [...new Set(index.map((t) => t.subject || "More"))];
+    if (!subjects.includes(chipSubject)) chipSubject = (topic && topic.subject) || subjects[0];
+    const chip = (label, cls, on, fn) => {
+      const b = el("button", "xp-chip" + cls + (on ? " xp-on" : ""), label);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        MagicAudio.playSfx("tap");
+        fn();
+      });
+      return b;
+    };
+    const row = (kids, cls) => {
+      const r = el("div", "xp-chip-row" + cls);
+      r.replaceChildren(...kids);
+      return r;
+    };
+    chips.replaceChildren(
+      ...(subjects.length > 1
+        ? [
+            row(
+              subjects.map((sj) =>
+                chip(sj, " xp-subject", sj === chipSubject, () => {
+                  chipSubject = sj;
+                  drawChips();
+                }),
+              ),
+              " xp-subjects",
+            ),
+          ]
+        : []),
+      row(
+        index
+          .filter((t) => (t.subject || "More") === chipSubject)
+          .map((t) => chip(t.short || t.title, "", topic && topic.id === t.id, () => openTopic(t.id))),
+        "",
+      ),
+    );
   }
   async function loadIndex() {
     if (index.length) return index;
@@ -678,17 +739,7 @@ function mount(host, opts) {
     } catch {
       index = [];
     }
-    chips.replaceChildren(
-      ...index.map((t) => {
-        const b = el("button", "xp-chip", t.short || t.title);
-        b.type = "button";
-        b.addEventListener("click", () => {
-          MagicAudio.playSfx("tap");
-          openTopic(t.id);
-        });
-        return b;
-      }),
-    );
+    drawChips();
     return index;
   }
   async function openTopic(id) {

@@ -1,0 +1,233 @@
+{
+  "id": "c08-maths-proportion-2",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Inverse proportion",
+  "icon": "🧱",
+  "topic": "Direct and inverse proportion, work and time, speed and time",
+  "concept": "maths.ratio.inverse-proportion",
+  "sfx": "",
+  "doneText": "Chapter complete! You can tell direct from inverse proportion.",
+  "steps": [
+    {
+      "label": "More hands, fewer days",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the number of workers. Watch the days needed to build the wall.",
+        "intro": "When one amount doubles and the other halves, they are in inverse proportion. Their product stays the same.",
+        "sliders": [
+          {
+            "id": "w",
+            "label": "Workers",
+            "min": 1,
+            "max": 12,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "J",
+            "label": "Size of the job",
+            "min": 12,
+            "max": 36,
+            "step": 6,
+            "value": 24,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "days": "J / w",
+          "ds": "round(J / w * 10) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 680 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ipd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"ipb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><g transform=\"translate(52 70)\" opacity=\"{min(1, max(0, w - 0))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><g transform=\"translate(104 70)\" opacity=\"{min(1, max(0, w - 1))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><g transform=\"translate(156 70)\" opacity=\"{min(1, max(0, w - 2))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><g transform=\"translate(208 70)\" opacity=\"{min(1, max(0, w - 3))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><g transform=\"translate(260 70)\" opacity=\"{min(1, max(0, w - 4))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><g transform=\"translate(312 70)\" opacity=\"{min(1, max(0, w - 5))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><g transform=\"translate(364 70)\" opacity=\"{min(1, max(0, w - 6))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><g transform=\"translate(416 70)\" opacity=\"{min(1, max(0, w - 7))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><g transform=\"translate(468 70)\" opacity=\"{min(1, max(0, w - 8))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><g transform=\"translate(520 70)\" opacity=\"{min(1, max(0, w - 9))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><g transform=\"translate(572 70)\" opacity=\"{min(1, max(0, w - 10))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><g transform=\"translate(624 70)\" opacity=\"{min(1, max(0, w - 11))}\"><circle cy=\"-22\" r=\"11\" fill=\"#E96E24\"/><rect x=\"-13\" y=\"-8\" width=\"26\" height=\"34\" rx=\"10\" fill=\"#631654\"/><rect x=\"-16\" y=\"-36\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#F3A328\"/></g><text x=\"30\" y=\"135\" font-size=\"17\" font-weight=\"800\" fill=\"#6E6170\">Days of work</text><rect x=\"30\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 0))}\"/><rect x=\"82\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 1))}\"/><rect x=\"134\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 2))}\"/><rect x=\"186\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 3))}\"/><rect x=\"238\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 4))}\"/><rect x=\"290\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 5))}\"/><rect x=\"342\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 6))}\"/><rect x=\"394\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 7))}\"/><rect x=\"446\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 8))}\"/><rect x=\"498\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 9))}\"/><rect x=\"550\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 10))}\"/><rect x=\"602\" y=\"150\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 11))}\"/><rect x=\"30\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 12))}\"/><rect x=\"82\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 13))}\"/><rect x=\"134\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 14))}\"/><rect x=\"186\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 15))}\"/><rect x=\"238\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 16))}\"/><rect x=\"290\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 17))}\"/><rect x=\"342\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 18))}\"/><rect x=\"394\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 19))}\"/><rect x=\"446\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 20))}\"/><rect x=\"498\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 21))}\"/><rect x=\"550\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 22))}\"/><rect x=\"602\" y=\"200\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 23))}\"/><rect x=\"30\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 24))}\"/><rect x=\"82\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 25))}\"/><rect x=\"134\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 26))}\"/><rect x=\"186\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 27))}\"/><rect x=\"238\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 28))}\"/><rect x=\"290\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 29))}\"/><rect x=\"342\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 30))}\"/><rect x=\"394\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 31))}\"/><rect x=\"446\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 32))}\"/><rect x=\"498\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 33))}\"/><rect x=\"550\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 34))}\"/><rect x=\"602\" y=\"250\" width=\"44\" height=\"40\" rx=\"7\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"2\" opacity=\"{min(1, max(0, days - 35))}\"/><text x=\"340\" y=\"350\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{w} workers × {ds} days = {J} worker-days</text></svg>",
+        "solution": {
+          "title": "Workers × days stays the same",
+          "lines": ["{w} × {ds} = {J}", "Days = {J} ÷ {w} = {ds}"]
+        },
+        "goals": [
+          {
+            "text": "The job needs 24 worker-days. Finish it in 3 days.",
+            "inputs": [
+              {
+                "id": "J",
+                "equals": 24,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "days",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "say": "8 workers for 3 days: 8 times 3 is 24."
+          },
+          {
+            "text": "A bigger job of 36 worker-days must end in 4 days.",
+            "inputs": [
+              {
+                "id": "J",
+                "equals": 36,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "days",
+                "equals": 4,
+                "tol": 0.001
+              }
+            ],
+            "say": "36 divided by 4 is 9 workers."
+          }
+        ],
+        "doneText": "You can reason with inverse proportion!"
+      }
+    },
+    {
+      "label": "Direct, inverse or neither?",
+      "activity": {
+        "template": "sort",
+        "instruction": "How do the two amounts change together?",
+        "intro": "Direct: both grow together, and the ratio stays the same. Inverse: one grows as the other shrinks, and the product stays the same.",
+        "bins": [
+          {
+            "id": "d",
+            "label": "📈 Direct"
+          },
+          {
+            "id": "i",
+            "label": "🔄 Inverse"
+          },
+          {
+            "id": "n",
+            "label": "➖ Neither"
+          }
+        ],
+        "items": [
+          {
+            "text": "Number of pens and their total cost",
+            "bin": "d",
+            "say": "Twice the pens cost twice as much."
+          },
+          {
+            "text": "Distance driven and petrol used",
+            "bin": "d",
+            "say": "Double the distance, double the petrol."
+          },
+          {
+            "text": "Speed and time for the same trip",
+            "bin": "i",
+            "say": "Go twice as fast and the trip takes half the time."
+          },
+          {
+            "text": "Pipes filling a tank and the time taken",
+            "bin": "i",
+            "say": "More pipes fill it sooner."
+          },
+          {
+            "text": "Children sharing a box of sweets and sweets each",
+            "bin": "i",
+            "say": "More children, fewer sweets each."
+          },
+          {
+            "text": "A child's age and height",
+            "bin": "n",
+            "say": "Height grows with age, but not in a fixed ratio."
+          }
+        ],
+        "doneText": "Proportions sorted!"
+      }
+    },
+    {
+      "label": "Speed and time",
+      "activity": {
+        "template": "match",
+        "instruction": "A bus travels 240 kilometres. Move each speed onto the time it takes.",
+        "intro": "Speed times time is always 240.",
+        "pairs": [
+          [
+            {
+              "text": "80 km per hour"
+            },
+            {
+              "text": "3 hours"
+            },
+            "80 times 3 is 240."
+          ],
+          [
+            {
+              "text": "60 km per hour"
+            },
+            {
+              "text": "4 hours"
+            },
+            "60 times 4 is 240."
+          ],
+          [
+            {
+              "text": "40 km per hour"
+            },
+            {
+              "text": "6 hours"
+            },
+            "40 times 6 is 240."
+          ],
+          [
+            {
+              "text": "30 km per hour"
+            },
+            {
+              "text": "8 hours"
+            },
+            "30 times 8 is 240."
+          ],
+          [
+            {
+              "text": "20 km per hour"
+            },
+            {
+              "text": "12 hours"
+            },
+            "20 times 12 is 240."
+          ]
+        ],
+        "doneText": "Every trip is 240 kilometres!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A hostel's food lasts 30 days for 40 students. How long will it last for 60 students?",
+            "options": ["20 days", "45 days", "30 days", "15 days"],
+            "answer": 0,
+            "explain": "40 times 30 is 1,200 student-days, and 1,200 divided by 60 is 20."
+          },
+          {
+            "q": "In inverse proportion, what stays the same?",
+            "options": ["The product", "The sum", "The ratio", "The difference"],
+            "answer": 0,
+            "explain": "The two amounts always multiply to the same number."
+          },
+          {
+            "type": "truefalse",
+            "q": "If 6 taps fill a tank in 2 hours, 3 taps fill it in 1 hour.",
+            "answer": false,
+            "explain": "Half the taps take twice the time: 4 hours."
+          }
+        ]
+      }
+    }
+  ]
+}

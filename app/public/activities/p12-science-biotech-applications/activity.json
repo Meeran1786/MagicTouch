@@ -1,0 +1,232 @@
+{
+  "id": "p12-science-biotech-applications",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Biotechnology and its applications",
+  "icon": "🌽",
+  "topic": "Bt crops, RNA interference, insulin, gene therapy, diagnosis, ethics and biopiracy",
+  "concept": "science.bio12.biotech-applications",
+  "sfx": "",
+  "doneText": "Chapter complete! Genes at work for people.",
+  "steps": [
+    {
+      "label": "Bt cotton and the bollworm",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change how much of the farm grows Bt cotton and how many bollworms come.",
+        "intro": "Bt cotton carries a gene from Bacillus thuringiensis. Its cry protein turns toxic only in the gut of the insect, so bollworms die and farmers spray less.",
+        "sliders": [
+          {
+            "id": "f",
+            "label": "Bt cotton, % of fields",
+            "min": 0,
+            "max": 100,
+            "step": 10,
+            "value": 0,
+            "unit": "%"
+          },
+          {
+            "id": "k",
+            "label": "Bollworms arriving per plant",
+            "min": 10,
+            "max": 20,
+            "step": 2,
+            "value": 12,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "S": "round(k * (1 - 0.9 * f / 100))",
+          "Sp": "round(6 * f / 100)"
+        },
+        "picture": "<svg viewBox=\"0 0 780 350\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"bad\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"bab\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"20\" y=\"40\" width=\"370\" height=\"290\" rx=\"18\" fill=\"#F4FAF2\" stroke=\"#E2D6DE\" stroke-width=\"3\" filter=\"url(#bad)\"/><rect x=\"20\" y=\"300\" width=\"370\" height=\"30\" fill=\"#C9A27A\"/><rect x=\"67\" y=\"150\" width=\"6\" height=\"150\" fill=\"#2FA86A\"/><ellipse cx=\"56\" cy=\"200\" rx=\"16\" ry=\"8\" fill=\"#2FA86A\"/><ellipse cx=\"84\" cy=\"240\" rx=\"16\" ry=\"8\" fill=\"#2FA86A\"/><circle cx=\"70\" cy=\"140\" r=\"16\" fill=\"#FFFFFF\" stroke=\"#C9B3C3\" stroke-width=\"3\"/><rect x=\"129\" y=\"150\" width=\"6\" height=\"150\" fill=\"#2FA86A\"/><ellipse cx=\"118\" cy=\"200\" rx=\"16\" ry=\"8\" fill=\"#2FA86A\"/><ellipse cx=\"146\" cy=\"240\" rx=\"16\" ry=\"8\" fill=\"#2FA86A\"/><circle cx=\"132\" cy=\"140\" r=\"16\" fill=\"#FFFFFF\" stroke=\"#C9B3C3\" stroke-width=\"3\"/><rect x=\"191\" y=\"150\" width=\"6\" height=\"150\" fill=\"#2FA86A\"/><ellipse cx=\"180\" cy=\"200\" rx=\"16\" ry=\"8\" fill=\"#2FA86A\"/><ellipse cx=\"208\" cy=\"240\" rx=\"16\" ry=\"8\" fill=\"#2FA86A\"/><circle cx=\"194\" cy=\"140\" r=\"16\" fill=\"#FFFFFF\" stroke=\"#C9B3C3\" stroke-width=\"3\"/><rect x=\"253\" y=\"150\" width=\"6\" height=\"150\" fill=\"#2FA86A\"/><ellipse cx=\"242\" cy=\"200\" rx=\"16\" ry=\"8\" fill=\"#2FA86A\"/><ellipse cx=\"270\" cy=\"240\" rx=\"16\" ry=\"8\" fill=\"#2FA86A\"/><circle cx=\"256\" cy=\"140\" r=\"16\" fill=\"#FFFFFF\" stroke=\"#C9B3C3\" stroke-width=\"3\"/><rect x=\"315\" y=\"150\" width=\"6\" height=\"150\" fill=\"#2FA86A\"/><ellipse cx=\"304\" cy=\"200\" rx=\"16\" ry=\"8\" fill=\"#2FA86A\"/><ellipse cx=\"332\" cy=\"240\" rx=\"16\" ry=\"8\" fill=\"#2FA86A\"/><circle cx=\"318\" cy=\"140\" r=\"16\" fill=\"#FFFFFF\" stroke=\"#C9B3C3\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"90\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 0))}\"/><ellipse cx=\"84\" cy=\"98\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 1))}\"/><ellipse cx=\"118\" cy=\"106\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 2))}\"/><ellipse cx=\"152\" cy=\"90\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 3))}\"/><ellipse cx=\"186\" cy=\"98\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 4))}\"/><ellipse cx=\"220\" cy=\"106\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 5))}\"/><ellipse cx=\"254\" cy=\"90\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 6))}\"/><ellipse cx=\"288\" cy=\"98\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 7))}\"/><ellipse cx=\"322\" cy=\"106\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 8))}\"/><ellipse cx=\"356\" cy=\"90\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 9))}\"/><ellipse cx=\"50\" cy=\"298\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 10))}\"/><ellipse cx=\"84\" cy=\"306\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 11))}\"/><ellipse cx=\"118\" cy=\"290\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 12))}\"/><ellipse cx=\"152\" cy=\"298\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 13))}\"/><ellipse cx=\"186\" cy=\"306\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 14))}\"/><ellipse cx=\"220\" cy=\"290\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 15))}\"/><ellipse cx=\"254\" cy=\"298\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 16))}\"/><ellipse cx=\"288\" cy=\"306\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 17))}\"/><ellipse cx=\"322\" cy=\"290\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 18))}\"/><ellipse cx=\"356\" cy=\"298\" rx=\"12\" ry=\"6\" fill=\"#E96E24\" opacity=\"{min(1, max(0, S - 19))}\"/><g transform=\"translate(600 185)\"><rect x=\"-150.0\" y=\"-120.0\" width=\"300\" height=\"240\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#bad)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">Bt cotton in {f}% of fields</text><text y=\"-20\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">bollworms per plant</text><text y=\"26\" font-size=\"38\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">{S}</text><text y=\"70\" font-size=\"20\" fill=\"#2FA86A\" font-weight=\"800\" text-anchor=\"middle\">sprays saved: {Sp}</text></g></svg>",
+        "solution": {
+          "title": "Pest level",
+          "lines": ["{k} × (1 − 0.9 × {f}/100) = {S} per plant"]
+        },
+        "goals": [
+          {
+            "text": "Twenty bollworms arrive. Bring them down to 2 per plant.",
+            "inputs": [
+              {
+                "id": "k",
+                "equals": 20,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "S",
+                "equals": 2,
+                "tol": 0.001
+              }
+            ],
+            "say": "All fields with Bt cotton stop nine in ten bollworms."
+          },
+          {
+            "text": "Now save three sprays a season.",
+            "outputs": [
+              {
+                "id": "Sp",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "say": "Half the fields with Bt cotton save half the sprays."
+          }
+        ],
+        "doneText": "You see how a gene protects a crop!"
+      }
+    },
+    {
+      "label": "What each product does",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each biotech product onto what it does.",
+        "intro": "Genetic engineering helps farms, medicine and diagnosis.",
+        "pairs": [
+          [
+            {
+              "text": "Human insulin from bacteria"
+            },
+            {
+              "text": "Treats diabetes safely"
+            },
+            "Chains A and B are made apart, then joined."
+          ],
+          [
+            {
+              "text": "RNA interference tobacco"
+            },
+            {
+              "text": "Resists root-knot nematodes"
+            },
+            "The worm's own message is silenced."
+          ],
+          [
+            {
+              "text": "Gene therapy for ADA deficiency"
+            },
+            {
+              "text": "Gives a working gene to immune cells"
+            },
+            "The first gene therapy, in 1990."
+          ],
+          [
+            {
+              "text": "Golden rice"
+            },
+            {
+              "text": "Rich in provitamin A"
+            },
+            "It fights night blindness."
+          ],
+          [
+            {
+              "text": "Transgenic cow Rosie"
+            },
+            {
+              "text": "Milk with human alpha-lactalbumin"
+            },
+            "Its milk was closer to human milk."
+          ]
+        ],
+        "doneText": "Every product matched!"
+      }
+    },
+    {
+      "label": "Farm or clinic?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each use of biotechnology.",
+        "intro": "Biotechnology grows better crops and finds and treats disease.",
+        "bins": [
+          {
+            "id": "a",
+            "label": "🌾 Agriculture"
+          },
+          {
+            "id": "m",
+            "label": "🩺 Medicine"
+          }
+        ],
+        "items": [
+          {
+            "text": "Bt brinjal and Bt cotton",
+            "bin": "a",
+            "say": "Pest-resistant crops."
+          },
+          {
+            "text": "Drought-tolerant crops",
+            "bin": "a",
+            "say": "Less water needed."
+          },
+          {
+            "text": "Nematode-resistant tobacco",
+            "bin": "a",
+            "say": "Made by RNA interference."
+          },
+          {
+            "text": "ELISA test for infection",
+            "bin": "m",
+            "say": "It detects antigens or antibodies."
+          },
+          {
+            "text": "PCR to find a virus early",
+            "bin": "m",
+            "say": "Even a few copies can be found."
+          },
+          {
+            "text": "Gene therapy",
+            "bin": "m",
+            "say": "Fixing a faulty gene."
+          },
+          {
+            "text": "Recombinant insulin",
+            "bin": "m",
+            "say": "Made in bacteria for diabetics."
+          }
+        ],
+        "doneText": "Uses sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which Indian body decides whether genetically modified organisms may be released?",
+            "options": [
+              "Genetic Engineering Appraisal Committee",
+              "The Election Commission",
+              "The Reserve Bank",
+              "The Planning Commission"
+            ],
+            "answer": 0,
+            "explain": "It checks that research and release are safe."
+          },
+          {
+            "q": "Using a country's bio-resources without permission or fair payment is called",
+            "options": ["Biopiracy", "Bioremediation", "Biofortification", "Biogas"],
+            "answer": 0,
+            "explain": "Patents on basmati and turmeric raised this issue."
+          },
+          {
+            "type": "truefalse",
+            "q": "The Bt toxin is active in the plant and harms the plant itself.",
+            "answer": false,
+            "explain": "It is an inactive protoxin until the alkaline insect gut activates it."
+          }
+        ]
+      }
+    }
+  ]
+}

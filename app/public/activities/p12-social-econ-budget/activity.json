@@ -1,0 +1,201 @@
+{
+  "id": "p12-social-econ-budget",
+  "level": "inter-2",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Government budget and the economy",
+  "icon": "🧮",
+  "topic": "Receipts, spending, revenue and capital accounts, and deficits",
+  "concept": "social.economics.e12-budget",
+  "sfx": "",
+  "doneText": "Chapter complete! You can read a budget.",
+  "steps": [
+    {
+      "label": "Balance the budget",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "You are the finance minister. Set the government's spending and its receipts from taxes, in thousand crore rupees.",
+        "intro": "The fiscal deficit is total spending minus receipts other than borrowing: it is how much the government must borrow. Take away interest payments and you get the primary deficit, the borrowing for this year's own needs.",
+        "sliders": [
+          {
+            "id": "E",
+            "label": "Spending",
+            "min": 500,
+            "max": 1500,
+            "step": 50,
+            "value": 1200,
+            "unit": ""
+          },
+          {
+            "id": "R",
+            "label": "Receipts",
+            "min": 300,
+            "max": 1200,
+            "step": 50,
+            "value": 800,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "FD": "E - R",
+          "PD": "E - R - 100"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"bgd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"bgb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#bgd)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"80\" y=\"{320 - min(280, max(0, 0.17 * (R)))}\" width=\"80\" height=\"{min(280, max(0, 0.17 * (R)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"120.0\" y=\"{320 - min(280, max(0, 0.17 * (R))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{R}</text><text x=\"120.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">receipts</text><rect x=\"200\" y=\"{320 - min(280, max(0, 0.17 * (E)))}\" width=\"80\" height=\"{min(280, max(0, 0.17 * (E)))}\" rx=\"6\" fill=\"#CC3054\"/><text x=\"240.0\" y=\"{320 - min(280, max(0, 0.17 * (E))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{E}</text><text x=\"240.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">spending</text><rect x=\"320\" y=\"{320 - min(280, max(0, 0.17 * (max(0, E - R))))}\" width=\"80\" height=\"{min(280, max(0, 0.17 * (max(0, E - R))))}\" rx=\"6\" fill=\"#F3A328\"/><text x=\"360.0\" y=\"{320 - min(280, max(0, 0.17 * (max(0, E - R)))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{max(0, E - R)}</text><text x=\"360.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">borrowing</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#bgd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">spending ₹{E} · receipts ₹{R}</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">interest ₹100 of spending</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">fiscal deficit</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">₹{FD}</text></g></svg>",
+        "solution": {
+          "title": "Deficits",
+          "lines": ["fiscal deficit = {E} − {R} = {FD}; primary deficit = {FD} − 100 = {PD}"]
+        },
+        "goals": [
+          {
+            "text": "Balance the budget: no borrowing at all.",
+            "outputs": [
+              {
+                "id": "FD",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Spending equals receipts."
+          },
+          {
+            "text": "Now borrow only enough to pay the interest: a primary deficit of zero.",
+            "outputs": [
+              {
+                "id": "PD",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "The fiscal deficit is 100, all of it old interest."
+          }
+        ],
+        "doneText": "You balanced a nation's books!"
+      }
+    },
+    {
+      "label": "Revenue or capital?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each item of government spending.",
+        "intro": "Capital spending creates assets or reduces debt; revenue spending keeps the government running.",
+        "bins": [
+          {
+            "id": "rev",
+            "label": "🧮 Revenue spending"
+          },
+          {
+            "id": "cap",
+            "label": "🧱 Capital spending"
+          }
+        ],
+        "items": [
+          {
+            "text": "Salaries of government teachers",
+            "bin": "rev",
+            "say": "Paid every month, no asset made."
+          },
+          {
+            "text": "Interest on old loans",
+            "bin": "rev",
+            "say": "A running cost."
+          },
+          {
+            "text": "Subsidy on cooking gas",
+            "bin": "rev",
+            "say": "Helps families now."
+          },
+          {
+            "text": "Building a new highway",
+            "bin": "cap",
+            "say": "Creates an asset."
+          },
+          {
+            "text": "Repaying an old loan",
+            "bin": "cap",
+            "say": "Reduces what is owed."
+          }
+        ],
+        "doneText": "Spending sorted!"
+      }
+    },
+    {
+      "label": "Three deficits",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each deficit onto its meaning.",
+        "intro": "The budget measures shortfalls in three ways.",
+        "pairs": [
+          [
+            {
+              "text": "Revenue deficit"
+            },
+            {
+              "text": "Revenue spending above revenue receipts"
+            },
+            "Borrowing to pay running costs."
+          ],
+          [
+            {
+              "text": "Fiscal deficit"
+            },
+            {
+              "text": "Total borrowing the government needs"
+            },
+            "The headline number in the budget."
+          ],
+          [
+            {
+              "text": "Primary deficit"
+            },
+            {
+              "text": "Fiscal deficit minus interest payments"
+            },
+            "This year's own shortfall."
+          ],
+          [
+            {
+              "text": "Balanced budget"
+            },
+            {
+              "text": "Receipts equal spending"
+            },
+            "No new borrowing."
+          ]
+        ],
+        "doneText": "Every deficit matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which is a direct tax?",
+            "options": ["Income tax", "Goods and services tax", "Customs duty", "Excise duty"],
+            "answer": 0,
+            "explain": "It is paid by the person who earns the income."
+          },
+          {
+            "q": "Spending 900, receipts 700, interest 150. The primary deficit is",
+            "options": ["50", "200", "150", "350"],
+            "answer": 0,
+            "explain": "Fiscal deficit 200, minus 150 interest."
+          },
+          {
+            "type": "truefalse",
+            "q": "Building a new highway is revenue spending.",
+            "answer": false,
+            "explain": "It creates an asset, so it is capital spending."
+          }
+        ]
+      }
+    }
+  ]
+}

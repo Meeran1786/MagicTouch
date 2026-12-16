@@ -1,0 +1,200 @@
+{
+  "id": "p10-social-industrialisation",
+  "level": "class-10",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "The age of industrialisation",
+  "icon": "🧶",
+  "topic": "Proto-industry, machines, and Indian weavers and mills",
+  "concept": "social.history.industrialisation",
+  "sfx": "",
+  "doneText": "Chapter complete! You saw how factories changed work.",
+  "steps": [
+    {
+      "label": "The spinning jenny",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "A hand spinner turns one spindle. The spinning jenny of 1764 let one worker turn several. Change the spindles per worker and the number of workers.",
+        "intro": "James Hargreaves' spinning jenny speeded up spinning and reduced the need for workers. Many poor women who spun by hand lost their work, and some attacked the new machines.",
+        "sliders": [
+          {
+            "id": "w",
+            "label": "Spinners",
+            "min": 1,
+            "max": 24,
+            "step": 1,
+            "value": 12,
+            "unit": ""
+          },
+          {
+            "id": "s",
+            "label": "Spindles per spinner",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {},
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ind\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"inb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#ind)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"70\" y=\"{320 - min(280, max(0, 1.0 * (w)))}\" width=\"80\" height=\"{min(280, max(0, 1.0 * (w)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"110.0\" y=\"{320 - min(280, max(0, 1.0 * (w))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{w}</text><text x=\"110.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">hand spinners</text><rect x=\"185\" y=\"{320 - min(280, max(0, 10.0 * (s)))}\" width=\"80\" height=\"{min(280, max(0, 10.0 * (s)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"225.0\" y=\"{320 - min(280, max(0, 10.0 * (s))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{s}</text><text x=\"225.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">spindles each</text><rect x=\"300\" y=\"{320 - min(280, max(0, 1.0 * (w * s)))}\" width=\"80\" height=\"{min(280, max(0, 1.0 * (w * s)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"340.0\" y=\"{320 - min(280, max(0, 1.0 * (w * s))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{w * s}</text><text x=\"340.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">threads spun</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#ind)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{w} spinners</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{s} spindles each</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">threads at once</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{w * s}</text></g></svg>",
+        "solution": {
+          "title": "Threads spun at once",
+          "lines": ["{w} × {s} = {w * s}"]
+        },
+        "goals": [
+          {
+            "text": "Give each spinner a jenny with 8 spindles.",
+            "inputs": [
+              {
+                "id": "s",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "say": "Eight threads at once from one worker."
+          },
+          {
+            "text": "Keep the 12 threads of the old village, but with jennies. How few spinners are needed?",
+            "inputs": [
+              {
+                "id": "w",
+                "equals": 2,
+                "tol": 0.001
+              },
+              {
+                "id": "s",
+                "equals": 6,
+                "tol": 0.001
+              }
+            ],
+            "say": "Two spinners with six spindles do the work of twelve."
+          }
+        ],
+        "doneText": "You saw why machines worried workers!"
+      }
+    },
+    {
+      "label": "Indian weavers and the Company",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put these events in the order they happened.",
+        "intro": "Indian cloth once ruled world markets. Under the East India Company, weavers lost their freedom and their markets.",
+        "items": [
+          {
+            "icon": "⛵",
+            "text": "Indian silk and cotton sell worldwide",
+            "say": "Before 1750, through Surat and Hooghly."
+          },
+          {
+            "icon": "👮",
+            "text": "The Company appoints gomasthas to control weavers",
+            "say": "Paid servants who supervised weavers."
+          },
+          {
+            "icon": "🧶",
+            "text": "Weavers are tied by advance loans",
+            "say": "They could not sell to other buyers."
+          },
+          {
+            "icon": "🚂",
+            "text": "Cheap Manchester cloth floods India",
+            "say": "From the 1830s onward."
+          },
+          {
+            "icon": "🧱",
+            "text": "1854: the first cotton mill in Bombay",
+            "say": "Indian factories begin to grow."
+          }
+        ],
+        "hintWrong": "Think about cause and effect.",
+        "doneText": "The weavers' story, in order!"
+      }
+    },
+    {
+      "label": "Words of industrialisation",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "Before factories, merchants paid families in villages to produce at home.",
+        "pairs": [
+          [
+            {
+              "text": "Proto-industrialisation"
+            },
+            {
+              "text": "Large-scale production at home for merchants"
+            },
+            "It came before the factory age."
+          ],
+          [
+            {
+              "text": "Jobber"
+            },
+            {
+              "text": "Person who found workers for mills"
+            },
+            "Often from the mill owner's village network."
+          ],
+          [
+            {
+              "text": "Gomastha"
+            },
+            {
+              "text": "Company agent who supervised weavers"
+            },
+            "Weavers often clashed with them."
+          ],
+          [
+            {
+              "text": "Fly shuttle"
+            },
+            {
+              "text": "Tool that let weavers make wider cloth faster"
+            },
+            "Used widely by Indian weavers by the 1940s."
+          ]
+        ],
+        "doneText": "Every word matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Who invented the spinning jenny?",
+            "options": ["James Hargreaves", "James Watt", "Richard Arkwright", "Henry Ford"],
+            "answer": 0,
+            "explain": "In 1764."
+          },
+          {
+            "q": "Why did many British industrialists prefer hand labour in the nineteenth century?",
+            "options": [
+              "Labour was cheap and plentiful",
+              "Machines were banned",
+              "Workers refused wages",
+              "There was no demand"
+            ],
+            "answer": 0,
+            "explain": "Machines were costly and needed repairs."
+          },
+          {
+            "type": "truefalse",
+            "q": "Indian textiles lost their export markets as cheap British cloth arrived.",
+            "answer": true,
+            "explain": "Many weavers were left without work."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "id": "c07-maths-arithmetic-expressions",
+  "level": "class-7",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Arithmetic expressions",
+  "icon": "🧮",
+  "topic": "Writing and evaluating expressions, brackets and order of operations, properties",
+  "concept": "maths.number.expressions",
+  "sfx": "",
+  "doneText": "Chapter complete! You can evaluate any expression.",
+  "steps": [
+    {
+      "label": "Brackets change the answer",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the three numbers. Compare the two expressions.",
+        "intro": "Without brackets, multiplication comes before addition. Brackets tell us what to do first.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "First number",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Second number",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Third number",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "X": "a + b * c",
+          "Y": "(a + b) * c",
+          "d": "(a + b) * c - (a + b * c)"
+        },
+        "picture": "<svg viewBox=\"0 0 720 300\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"aed\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"aeb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><g transform=\"translate(190 110)\"><rect x=\"-165.0\" y=\"-75.0\" width=\"330\" height=\"150\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#aed)\"/><text y=\"-30\" font-size=\"30\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{a} + {b} × {c}</text><text y=\"12\" font-size=\"20\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">multiply first: {a} + {b * c}</text><text y=\"54\" font-size=\"34\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">= {X}</text></g><g transform=\"translate(530 110)\"><rect x=\"-165.0\" y=\"-75.0\" width=\"330\" height=\"150\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#aed)\"/><text y=\"-30\" font-size=\"30\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">({a} + {b}) × {c}</text><text y=\"12\" font-size=\"20\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">brackets first: {a + b} × {c}</text><text y=\"54\" font-size=\"34\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">= {Y}</text></g><text x=\"360\" y=\"270\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Difference: {d}</text></svg>",
+        "solution": {
+          "title": "Why they differ",
+          "lines": ["({a} + {b}) × {c} − ({a} + {b} × {c}) = {a} × {c} − {a}", "= {d}"]
+        },
+        "goals": [
+          {
+            "text": "Make the two answers differ by 20.",
+            "outputs": [
+              {
+                "id": "d",
+                "equals": 20,
+                "tol": 0.001
+              }
+            ],
+            "say": "The first number is multiplied too when it sits inside the brackets."
+          },
+          {
+            "text": "Now make both answers the same, without making the first number 0.",
+            "inputs": [
+              {
+                "id": "c",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "d",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Multiplying by 1 changes nothing."
+          }
+        ],
+        "doneText": "Brackets mastered!"
+      }
+    },
+    {
+      "label": "Work it out",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each expression onto its value.",
+        "intro": "Brackets first, then multiply and divide, then add and subtract, left to right.",
+        "pairs": [
+          [
+            {
+              "text": "8 + 2 × 5"
+            },
+            {
+              "text": "18"
+            },
+            "2 times 5 first, then add 8."
+          ],
+          [
+            {
+              "text": "(8 + 2) × 5"
+            },
+            {
+              "text": "50"
+            },
+            "The bracket makes 10 first."
+          ],
+          [
+            {
+              "text": "20 − 12 ÷ 4"
+            },
+            {
+              "text": "17"
+            },
+            "12 divided by 4 is 3."
+          ],
+          [
+            {
+              "text": "(20 − 12) ÷ 4"
+            },
+            {
+              "text": "2"
+            },
+            "8 divided by 4."
+          ],
+          [
+            {
+              "text": "15 − 6 − 4"
+            },
+            {
+              "text": "5"
+            },
+            "Subtract left to right."
+          ]
+        ],
+        "doneText": "All worked out!"
+      }
+    },
+    {
+      "label": "Does the order matter?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Swap or regroup the numbers. Is the answer the same?",
+        "intro": "Addition and multiplication can be swapped and regrouped. Subtraction and division cannot.",
+        "bins": [
+          {
+            "id": "s",
+            "label": "✅ Same answer"
+          },
+          {
+            "id": "d",
+            "label": "❌ Different answer"
+          }
+        ],
+        "items": [
+          {
+            "text": "7 + 5 and 5 + 7",
+            "bin": "s",
+            "say": "Both are 12."
+          },
+          {
+            "text": "4 × 9 and 9 × 4",
+            "bin": "s",
+            "say": "Both are 36."
+          },
+          {
+            "text": "(2 + 3) + 4 and 2 + (3 + 4)",
+            "bin": "s",
+            "say": "Both are 9."
+          },
+          {
+            "text": "10 − 4 and 4 − 10",
+            "bin": "d",
+            "say": "6 and negative 6."
+          },
+          {
+            "text": "12 ÷ 3 and 3 ÷ 12",
+            "bin": "d",
+            "say": "4 and one quarter."
+          },
+          {
+            "text": "(20 − 5) − 3 and 20 − (5 − 3)",
+            "bin": "d",
+            "say": "12 and 18."
+          }
+        ],
+        "doneText": "Properties sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Ravi buys 3 pens at ₹10 each and a notebook for ₹25. Which expression gives the total?",
+            "options": ["3 × 10 + 25", "3 × (10 + 25)", "3 + 10 + 25", "(3 + 10) × 25"],
+            "answer": 0,
+            "explain": "30 for the pens plus 25 is 55."
+          },
+          {
+            "q": "What is 6 × (10 − 1)?",
+            "options": ["54", "59", "60", "50"],
+            "answer": 0,
+            "explain": "60 minus 6 is 54."
+          },
+          {
+            "type": "truefalse",
+            "q": "In 5 + 3 × 2, you add first.",
+            "answer": false,
+            "explain": "Multiply first: 5 plus 6 is 11."
+          }
+        ]
+      }
+    }
+  ]
+}

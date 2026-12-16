@@ -148,6 +148,31 @@ const AT = [((540 + 100) / 1280) * CAM.w, ((300 + 60) / 720) * CAM.h];
     await t.page.close();
   });
 
+  await check("Hand: stopInput frees the camera and ends taps; startInput brings them back", async () => {
+    const t = await open(browser, "hand");
+    await t.page.evaluate(() => {
+      window.__released = 0;
+      const rel = window.MAGICTOUCH_FAKE_TRACKER.release;
+      window.MAGICTOUCH_FAKE_TRACKER.release = function () {
+        window.__released++;
+        return rel.call(this);
+      };
+    });
+    await t.page.evaluate(async () => (await import("/shared/input/pointer.js")).stopInput());
+    assert.equal(await t.page.evaluate(() => window.__released), 1);
+    await t.see([AT]);
+    await t.page.waitForTimeout(1200);
+    let got = await t.log();
+    assert.ok(!got.includes("click:touch"), "stopped, yet: " + got.join());
+    await t.page.evaluate(async () => (await import("/shared/input/pointer.js")).startInput());
+    await t.see([[AT[0] + 2, AT[1]]]);
+    await t.page.waitForTimeout(1500);
+    got = await t.log();
+    assert.equal(got.filter((x) => x === "click:touch").length, 1, got.join());
+    assert.deepEqual(t.errors, []);
+    await t.page.close();
+  });
+
   await check("Several pens: onPoints reports every point in screen pixels", async () => {
     const t = await open(browser, "irpen");
     await t.see([

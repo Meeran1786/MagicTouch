@@ -1,0 +1,192 @@
+{
+  "id": "p12-social-econ-money-banking",
+  "level": "inter-2",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Money and banking",
+  "icon": "🏦",
+  "topic": "Functions of money, credit creation and the Reserve Bank",
+  "concept": "social.economics.e12-money-banking",
+  "sfx": "",
+  "doneText": "Chapter complete! You know where money comes from.",
+  "steps": [
+    {
+      "label": "How banks create money",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Someone deposits 1000 rupees. The bank keeps a reserve and lends the rest, which comes back as new deposits. Change the reserve ratio.",
+        "intro": "Each loan is spent and deposited again, so one deposit grows into many. The money multiplier is 1 divided by the reserve ratio. The Reserve Bank of India controls money supply partly through this ratio.",
+        "sliders": [
+          {
+            "id": "r",
+            "label": "Reserve ratio, %",
+            "min": 5,
+            "max": 50,
+            "step": 5,
+            "value": 50,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "M": "round(1000 / (r / 100))",
+          "K": "round(100 / r * 10) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"mbd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"mbb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#mbd)\"/><line x1=\"55\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"70\" y=\"{320 - min(260, 26 * 10 * (1 - r / 100) ^ 0)}\" width=\"32\" height=\"{min(260, 26 * 10 * (1 - r / 100) ^ 0)}\" rx=\"4\" fill=\"#631654\"/><text x=\"86\" y=\"342\" font-size=\"15\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">1</text><rect x=\"112\" y=\"{320 - min(260, 26 * 10 * (1 - r / 100) ^ 1)}\" width=\"32\" height=\"{min(260, 26 * 10 * (1 - r / 100) ^ 1)}\" rx=\"4\" fill=\"#E96E24\"/><text x=\"128\" y=\"342\" font-size=\"15\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2</text><rect x=\"154\" y=\"{320 - min(260, 26 * 10 * (1 - r / 100) ^ 2)}\" width=\"32\" height=\"{min(260, 26 * 10 * (1 - r / 100) ^ 2)}\" rx=\"4\" fill=\"#E96E24\"/><text x=\"170\" y=\"342\" font-size=\"15\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">3</text><rect x=\"196\" y=\"{320 - min(260, 26 * 10 * (1 - r / 100) ^ 3)}\" width=\"32\" height=\"{min(260, 26 * 10 * (1 - r / 100) ^ 3)}\" rx=\"4\" fill=\"#E96E24\"/><text x=\"212\" y=\"342\" font-size=\"15\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">4</text><rect x=\"238\" y=\"{320 - min(260, 26 * 10 * (1 - r / 100) ^ 4)}\" width=\"32\" height=\"{min(260, 26 * 10 * (1 - r / 100) ^ 4)}\" rx=\"4\" fill=\"#E96E24\"/><text x=\"254\" y=\"342\" font-size=\"15\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">5</text><rect x=\"280\" y=\"{320 - min(260, 26 * 10 * (1 - r / 100) ^ 5)}\" width=\"32\" height=\"{min(260, 26 * 10 * (1 - r / 100) ^ 5)}\" rx=\"4\" fill=\"#E96E24\"/><text x=\"296\" y=\"342\" font-size=\"15\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">6</text><rect x=\"322\" y=\"{320 - min(260, 26 * 10 * (1 - r / 100) ^ 6)}\" width=\"32\" height=\"{min(260, 26 * 10 * (1 - r / 100) ^ 6)}\" rx=\"4\" fill=\"#E96E24\"/><text x=\"338\" y=\"342\" font-size=\"15\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">7</text><rect x=\"364\" y=\"{320 - min(260, 26 * 10 * (1 - r / 100) ^ 7)}\" width=\"32\" height=\"{min(260, 26 * 10 * (1 - r / 100) ^ 7)}\" rx=\"4\" fill=\"#E96E24\"/><text x=\"380\" y=\"342\" font-size=\"15\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">8</text><text x=\"230\" y=\"44\" font-size=\"16\" fill=\"#6E6170\" text-anchor=\"middle\">new deposits in each round of lending</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#mbd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">first deposit ₹1000</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">reserve ratio {r}%</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">total deposits created</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">₹{M}</text></g></svg>",
+        "solution": {
+          "title": "Money multiplier",
+          "lines": ["1 ÷ {r}% = {K}; ₹1000 × {K} = ₹{M}"]
+        },
+        "goals": [
+          {
+            "text": "Turn 1000 rupees into 10,000 rupees of deposits.",
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 10000,
+                "tol": 0.001
+              }
+            ],
+            "say": "A 10 percent reserve gives a multiplier of 10."
+          },
+          {
+            "text": "The Reserve Bank wants less lending. Make total deposits 5000 rupees.",
+            "outputs": [
+              {
+                "id": "M",
+                "equals": 5000,
+                "tol": 0.001
+              }
+            ],
+            "say": "A 20 percent reserve halves the money created."
+          }
+        ],
+        "doneText": "You saw credit creation!"
+      }
+    },
+    {
+      "label": "Function of money",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each use of money.",
+        "intro": "Money solves the problems of barter: it is a medium of exchange and a store of value, among other things.",
+        "bins": [
+          {
+            "id": "ex",
+            "label": "🤝 Medium of exchange"
+          },
+          {
+            "id": "st",
+            "label": "🏦 Store of value"
+          }
+        ],
+        "items": [
+          {
+            "text": "Paying the vegetable seller",
+            "bin": "ex",
+            "say": "Swapping money for goods."
+          },
+          {
+            "text": "Getting a salary for your work",
+            "bin": "ex",
+            "say": "Work exchanged for money."
+          },
+          {
+            "text": "Buying a bus ticket",
+            "bin": "ex",
+            "say": "Money for a service."
+          },
+          {
+            "text": "Saving for college in a bank account",
+            "bin": "st",
+            "say": "Value kept for later."
+          },
+          {
+            "text": "Keeping cash for an emergency",
+            "bin": "st",
+            "say": "Ready to use later."
+          }
+        ],
+        "doneText": "Uses sorted!"
+      }
+    },
+    {
+      "label": "Tools of the Reserve Bank",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each tool onto what it does.",
+        "intro": "The central bank uses these tools to control the money supply.",
+        "pairs": [
+          [
+            {
+              "text": "Cash reserve ratio"
+            },
+            {
+              "text": "Share of deposits banks must keep with the Reserve Bank"
+            },
+            "Higher ratio, less lending."
+          ],
+          [
+            {
+              "text": "Repo rate"
+            },
+            {
+              "text": "Interest when banks borrow from the Reserve Bank"
+            },
+            "Raised to fight inflation."
+          ],
+          [
+            {
+              "text": "Open market operations"
+            },
+            {
+              "text": "Buying and selling government bonds"
+            },
+            "Selling bonds takes money out."
+          ],
+          [
+            {
+              "text": "Lender of last resort"
+            },
+            {
+              "text": "Helps banks in a crisis"
+            },
+            "Keeps people's savings safe."
+          ]
+        ],
+        "doneText": "Every tool matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The main problem of barter is",
+            "options": ["Double coincidence of wants", "Too much money", "High interest", "Bank failures"],
+            "answer": 0,
+            "explain": "You must find someone who wants what you have and has what you want."
+          },
+          {
+            "q": "If the reserve ratio is 25 percent, the money multiplier is",
+            "options": ["4", "25", "0.25", "75"],
+            "answer": 0,
+            "explain": "1 divided by one quarter is 4."
+          },
+          {
+            "type": "truefalse",
+            "q": "Raising the repo rate makes loans cheaper.",
+            "answer": false,
+            "explain": "It makes borrowing dearer and slows lending."
+          }
+        ]
+      }
+    }
+  ]
+}

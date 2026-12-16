@@ -1,0 +1,231 @@
+{
+  "id": "p12-science-organisms-populations",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Organisms and populations",
+  "icon": "🦌",
+  "topic": "Adaptations, population growth, carrying capacity and interactions",
+  "concept": "science.bio12.populations",
+  "sfx": "",
+  "doneText": "Chapter complete! Every population has its limits.",
+  "steps": [
+    {
+      "label": "Logistic growth",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the growth rate and the year. Watch the population fill its habitat.",
+        "intro": "With unlimited food a population grows exponentially, the dashed J-curve. Real habitats have a carrying capacity K, so growth slows into an S-curve.",
+        "sliders": [
+          {
+            "id": "r",
+            "label": "Growth rate, % a year",
+            "min": 5,
+            "max": 50,
+            "step": 5,
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "id": "t",
+            "label": "Year",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 5,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "N": "round(1000 / (1 + 9 * (1 + r / 100) ^ (-t)))",
+          "pct": "round(100 / (1 + 9 * (1 + r / 100) ^ (-t)))"
+        },
+        "picture": "<svg viewBox=\"0 0 790 360\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"opd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"opb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"20\" y=\"20\" width=\"420\" height=\"320\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#E2D6DE\" stroke-width=\"3\" filter=\"url(#opd)\"/><line x1=\"70\" y1=\"290\" x2=\"400\" y2=\"290\" stroke=\"#631654\" stroke-width=\"3\"/><line x1=\"70\" y1=\"290\" x2=\"70\" y2=\"40\" stroke=\"#631654\" stroke-width=\"3\"/><line x1=\"70\" y1=\"90\" x2=\"400\" y2=\"90\" stroke=\"#2FA86A\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><text x=\"396\" y=\"80\" font-size=\"18\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"end\">K = 1000</text><polyline points=\"70,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 0))} 86,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 1))} 102,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 2))} 118,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 3))} 134,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 4))} 150,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 5))} 166,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 6))} 182,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 7))} 198,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 8))} 214,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 9))} 230,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 10))} 246,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 11))} 262,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 12))} 278,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 13))} 294,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 14))} 310,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 15))} 326,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 16))} 342,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 17))} 358,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 18))} 374,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 19))} 390,{290 - 0.2 * (min(1250, 100 * (1 + r / 100) ^ 20))}\" fill=\"none\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-dasharray=\"6 6\"/><polyline points=\"70,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-0)))} 86,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-1)))} 102,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-2)))} 118,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-3)))} 134,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-4)))} 150,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-5)))} 166,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-6)))} 182,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-7)))} 198,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-8)))} 214,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-9)))} 230,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-10)))} 246,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-11)))} 262,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-12)))} 278,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-13)))} 294,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-14)))} 310,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-15)))} 326,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-16)))} 342,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-17)))} 358,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-18)))} 374,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-19)))} 390,{290 - 0.2 * (1000 / (1 + 9 * (1 + r / 100) ^ (-20)))}\" fill=\"none\" stroke=\"#631654\" stroke-width=\"5\"/><circle cx=\"{70 + t * 16}\" cy=\"{290 - 0.2 * N}\" r=\"10\" fill=\"#F3A328\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"235\" y=\"322\" font-size=\"18\" fill=\"#3D0E37\" text-anchor=\"middle\">years →</text><g transform=\"translate(620 180)\"><rect x=\"-140.0\" y=\"-120.0\" width=\"280\" height=\"240\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#opd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">year {t}</text><text y=\"-20\" font-size=\"38\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{N}</text><text y=\"20\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{pct}% of carrying capacity</text><text y=\"70\" font-size=\"18\" fill=\"#CC3054\" text-anchor=\"middle\">dashed: growth without limits</text></g></svg>",
+        "solution": {
+          "title": "Population",
+          "lines": ["N = K ÷ (1 + 9 × (1 + r)^−t) = {N}"]
+        },
+        "goals": [
+          {
+            "text": "Let the population fill its habitat: reach 100 percent of K.",
+            "outputs": [
+              {
+                "id": "pct",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "say": "Fast growth for many years levels off at the carrying capacity."
+          },
+          {
+            "text": "With 20 percent growth, find the year the population reaches half of K.",
+            "inputs": [
+              {
+                "id": "r",
+                "equals": 20,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "pct",
+                "equals": 50,
+                "tol": 0.001
+              }
+            ],
+            "say": "Year 12: growth is fastest at half the carrying capacity."
+          }
+        ],
+        "doneText": "You can read a growth curve!"
+      }
+    },
+    {
+      "label": "Living together",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each pair by who gains and who loses.",
+        "intro": "In mutualism both gain. In predation and parasitism one gains and one loses. In commensalism one gains and the other is not affected.",
+        "bins": [
+          {
+            "id": "m",
+            "label": "🤝 Both gain"
+          },
+          {
+            "id": "p",
+            "label": "🐅 One gains, one loses"
+          },
+          {
+            "id": "c",
+            "label": "🌳 One gains, other unaffected"
+          }
+        ],
+        "items": [
+          {
+            "text": "Lichen: a fungus and an alga",
+            "bin": "m",
+            "say": "Food for shelter."
+          },
+          {
+            "text": "Fig tree and its wasp",
+            "bin": "m",
+            "say": "The wasp pollinates; the fig feeds its young."
+          },
+          {
+            "text": "Tiger and deer",
+            "bin": "p",
+            "say": "Predation."
+          },
+          {
+            "text": "Cuscuta on a hedge plant",
+            "bin": "p",
+            "say": "A plant parasite."
+          },
+          {
+            "text": "Cuckoo laying eggs in a crow's nest",
+            "bin": "p",
+            "say": "Brood parasitism."
+          },
+          {
+            "text": "Orchid growing on a mango branch",
+            "bin": "c",
+            "say": "The mango tree is not harmed."
+          },
+          {
+            "text": "Cattle egret near grazing cattle",
+            "bin": "c",
+            "say": "It catches insects the cattle stir up."
+          }
+        ],
+        "doneText": "Interactions sorted!"
+      }
+    },
+    {
+      "label": "Adapted to survive",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each organism onto its adaptation.",
+        "intro": "Body form, body working and behaviour all help organisms survive harsh places.",
+        "pairs": [
+          [
+            {
+              "text": "Kangaroo rat in the desert"
+            },
+            {
+              "text": "Makes water from fat, passes little urine"
+            },
+            "It may never drink water."
+          ],
+          [
+            {
+              "text": "Opuntia cactus"
+            },
+            {
+              "text": "Spines and a green, food-making stem"
+            },
+            "Leaves became spines to save water."
+          ],
+          [
+            {
+              "text": "Seal in polar seas"
+            },
+            {
+              "text": "Thick blubber under the skin"
+            },
+            "It keeps the heat in."
+          ],
+          [
+            {
+              "text": "People going to high mountains"
+            },
+            {
+              "text": "Make more red blood cells"
+            },
+            "More cells carry the thin oxygen."
+          ],
+          [
+            {
+              "text": "Desert lizard"
+            },
+            {
+              "text": "Basks in the sun, hides when too hot"
+            },
+            "A behavioural adaptation."
+          ]
+        ],
+        "doneText": "Every adaptation matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which shape does an age pyramid of a growing population have?",
+            "options": ["A wide base", "A narrow base", "Like a bell", "A perfect square"],
+            "answer": 0,
+            "explain": "Many young people means the population will grow."
+          },
+          {
+            "q": "Gause's principle says two species competing for the same resource",
+            "options": ["Cannot live together for long", "Always help each other", "Become one species", "Stop eating"],
+            "answer": 0,
+            "explain": "The weaker one is pushed out: competitive exclusion."
+          },
+          {
+            "type": "truefalse",
+            "q": "Births and immigration increase population density.",
+            "answer": true,
+            "explain": "Deaths and emigration lower it."
+          }
+        ]
+      }
+    }
+  ]
+}

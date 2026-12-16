@@ -1,0 +1,239 @@
+{
+  "id": "c08-maths-area",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Area of polygons",
+  "icon": "🟩",
+  "topic": "Trapezium, rhombus, kite and splitting polygons",
+  "concept": "maths.mensuration.area-polygons",
+  "sfx": "",
+  "doneText": "Chapter complete! You can find the area of many shapes.",
+  "steps": [
+    {
+      "label": "Area of a trapezium",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the two parallel sides and the height. A copy turned round makes a parallelogram.",
+        "intro": "Two equal trapeziums make a parallelogram with base a plus b. So one trapezium is half of a plus b, times the height.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "Top side a",
+            "min": 2,
+            "max": 10,
+            "step": 1,
+            "value": 3,
+            "unit": "m"
+          },
+          {
+            "id": "b",
+            "label": "Bottom side b",
+            "min": 4,
+            "max": 12,
+            "step": 1,
+            "value": 8,
+            "unit": "m"
+          },
+          {
+            "id": "h",
+            "label": "Height h",
+            "min": 2,
+            "max": 8,
+            "step": 1,
+            "value": 6,
+            "unit": "m"
+          }
+        ],
+        "formulas": {
+          "A": "(a + b) * h / 2"
+        },
+        "picture": "<svg viewBox=\"0 0 900 400\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ard\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"arb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><polygon points=\"70,340 {70 + 25*b},340 {70 + 25*(b - a)/2 + 25*a},{340 - 25*h} {70 + 25*(b - a)/2},{340 - 25*h}\" fill=\"#631654\" fill-opacity=\".85\" stroke=\"#3D0E37\" stroke-width=\"3\" filter=\"url(#ard)\"/><polygon points=\"{70 + 25*b},340 {70 + 25*(b - a)/2 + 25*a},{340 - 25*h} {70 + 25*(b - a)/2 + 25*a + 25*b},{340 - 25*h} {70 + 25*b + 25*a},340\" fill=\"#F3A328\" fill-opacity=\".35\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"10 7\"/><line x1=\"{70 + 25*(b - a)/2}\" y1=\"{340 - 25*h}\" x2=\"{70 + 25*(b - a)/2}\" y2=\"340\" stroke=\"#CC3054\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/><g font-size=\"20\" font-weight=\"800\" text-anchor=\"middle\"><text x=\"{70 + 25*(b - a)/2 + 25*a/2}\" y=\"{340 - 25*h - 12}\" fill=\"#631654\">a = {a}</text><text x=\"{70 + 25*b/2}\" y=\"368\" fill=\"#631654\">b = {b}</text><text x=\"64\" y=\"{340 - 25*h/2 + 6}\" fill=\"#CC3054\" text-anchor=\"end\">h = {h}</text><text x=\"{70 + 25*(a + b)/2 + 25*b/2}\" y=\"368\" fill=\"#E96E24\" font-size=\"17\">copy turned round</text></g><g transform=\"translate(770 190)\"><rect x=\"-120\" y=\"-120\" width=\"240\" height=\"240\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#ard)\"/><text y=\"-72\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">A = ½ (a + b) h</text><text y=\"-22\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\" text-anchor=\"middle\">½ × {a + b} × {h}</text><text y=\"44\" font-size=\"40\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">= {A}</text></g></svg>",
+        "solution": {
+          "title": "Half the parallelogram",
+          "lines": ["A = ½ × ({a} + {b}) × {h}", "= {A} m²"]
+        },
+        "goals": [
+          {
+            "text": "A field 5 m deep has a top side of 4 m. Make its area 30 square metres.",
+            "inputs": [
+              {
+                "id": "h",
+                "equals": 5,
+                "tol": 0.001
+              },
+              {
+                "id": "a",
+                "equals": 4,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "A",
+                "equals": 30,
+                "tol": 0.001
+              }
+            ],
+            "say": "4 plus 8 is 12, half of 12 is 6, and 6 times 5 is 30."
+          },
+          {
+            "text": "Height 4 m and top 6 m: make the area 24 square metres. What shape is it?",
+            "inputs": [
+              {
+                "id": "h",
+                "equals": 4,
+                "tol": 0.001
+              },
+              {
+                "id": "a",
+                "equals": 6,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "A",
+                "equals": 24,
+                "tol": 0.001
+              }
+            ],
+            "say": "Both sides are 6, so it is a rectangle: 6 times 4."
+          }
+        ],
+        "doneText": "You can find the area of a trapezium!"
+      }
+    },
+    {
+      "label": "Shapes and their area rules",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each shape onto the rule for its area.",
+        "intro": "Most area rules come from cutting a shape and rearranging it into a rectangle.",
+        "pairs": [
+          [
+            {
+              "text": "Rectangle"
+            },
+            {
+              "text": "Length × breadth"
+            },
+            "Rows of unit squares."
+          ],
+          [
+            {
+              "text": "Parallelogram"
+            },
+            {
+              "text": "Base × height"
+            },
+            "Cut off a triangle and move it across to make a rectangle."
+          ],
+          [
+            {
+              "text": "Triangle"
+            },
+            {
+              "text": "½ × base × height"
+            },
+            "Two equal triangles make a parallelogram."
+          ],
+          [
+            {
+              "text": "Trapezium"
+            },
+            {
+              "text": "½ × sum of parallel sides × height"
+            },
+            "Two trapeziums make a parallelogram."
+          ],
+          [
+            {
+              "text": "Rhombus or kite"
+            },
+            {
+              "text": "½ × product of the diagonals"
+            },
+            "It is half of the rectangle drawn round its diagonals."
+          ]
+        ],
+        "doneText": "Area rules matched!"
+      }
+    },
+    {
+      "label": "Smallest area first",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Work out each area and put them in order, smallest first.",
+        "intro": "Use the right rule for each shape.",
+        "items": [
+          {
+            "icon": "🟩",
+            "text": "Rectangle 5 by 4",
+            "say": "20 square units."
+          },
+          {
+            "icon": "🔷",
+            "text": "Rhombus with diagonals 8 and 6",
+            "say": "Half of 48 is 24 square units."
+          },
+          {
+            "icon": "📐",
+            "text": "Trapezium with sides 4 and 6, height 5",
+            "say": "Half of 10, times 5, is 25 square units."
+          },
+          {
+            "icon": "🔺",
+            "text": "Triangle with base 10, height 6",
+            "say": "Half of 60 is 30 square units."
+          },
+          {
+            "icon": "🧱",
+            "text": "Parallelogram with base 7, height 5",
+            "say": "35 square units."
+          }
+        ],
+        "hintWrong": "Not quite. Work out each area with its own rule.",
+        "doneText": "20, 24, 25, 30, 35: in order!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A rhombus has diagonals of 10 cm and 12 cm. What is its area?",
+            "options": ["60 cm²", "120 cm²", "22 cm²", "44 cm²"],
+            "answer": 0,
+            "explain": "Half of 10 times 12 is 60."
+          },
+          {
+            "q": "How do you find the area of an odd-shaped field?",
+            "options": [
+              "Split it into triangles and trapeziums, then add",
+              "Multiply all its sides",
+              "Add all its sides",
+              "It cannot be found"
+            ],
+            "answer": 0,
+            "explain": "Break it into shapes you know."
+          },
+          {
+            "type": "truefalse",
+            "q": "Adding the four sides of a shape gives its area.",
+            "answer": false,
+            "explain": "That gives the perimeter, not the area."
+          }
+        ]
+      }
+    }
+  ]
+}

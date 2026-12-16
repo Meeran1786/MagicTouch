@@ -60,7 +60,11 @@
                   "Groups sort questions into micro and macro: price of onions, India's GDP, a firm's cost, unemployment rate, inflation, a consumer's choice."
                 ],
                 "ask": ["Which ones need the whole economy?"],
-                "materials": ["Question cards"]
+                "materials": ["Question cards"],
+                "activity": {
+                  "id": "p12-social-econ-macro-intro",
+                  "step": "When spending falls"
+                }
               },
               {
                 "phase": "explain",
@@ -79,7 +83,11 @@
                 "minutes": 8,
                 "title": "Headline hunt",
                 "steps": ["Groups write three macro headlines from recent news and say which sector they involve."],
-                "ask": ["Which sector appears most often?"]
+                "ask": ["Which sector appears most often?"],
+                "activity": {
+                  "id": "p12-social-econ-macro-intro",
+                  "step": "Micro or macro?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -91,6 +99,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-social-econ-macro-intro",
+                "step": "Four sectors of the economy"
+              }
+            },
             "recap": "Macroeconomics looks at the whole economy: total output, employment and the general price level. It grew after the Great Depression, when Keynes showed markets may not fix unemployment by themselves. The economy has four sectors, households, firms, government and the external sector, linked by flows of goods and money.",
             "homework": {
               "mcq": [
@@ -207,7 +221,11 @@
                   "Groups compute GDP by the value added method for the bread chain and check that it equals the final sale."
                 ],
                 "ask": ["Why does adding all sales count twice?"],
-                "materials": ["Worksheet"]
+                "materials": ["Worksheet"],
+                "activity": {
+                  "id": "p12-social-econ-national-income",
+                  "step": "Value added along the chain"
+                }
               },
               {
                 "phase": "explain",
@@ -226,7 +244,11 @@
                 "minutes": 8,
                 "title": "Real vs nominal",
                 "steps": ["Nominal GDP is ₹200 lakh crore and the deflator is 125. Find real GDP."],
-                "ask": ["Did output really grow as much as nominal GDP?"]
+                "ask": ["Did output really grow as much as nominal GDP?"],
+                "activity": {
+                  "id": "p12-social-econ-national-income",
+                  "step": "Counted in GDP or not?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -238,6 +260,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-social-econ-national-income",
+                "step": "National income words"
+              }
+            },
             "recap": "National income measures a country's output. GDP counts final goods and services made inside the country; adding NFIA gives GNP, and subtracting depreciation and net indirect taxes gives national income. It is measured by value added, income and expenditure methods, which agree. Real GDP removes price changes, and GDP alone does not measure welfare.",
             "homework": {
               "mcq": [
@@ -349,7 +377,11 @@
                   "Groups trace five rounds of spending with MPC 0.8 starting from ₹100 of investment and add them up."
                 ],
                 "ask": ["What total does it approach?"],
-                "materials": ["Worksheet"]
+                "materials": ["Worksheet"],
+                "activity": {
+                  "id": "p12-social-econ-income-determination",
+                  "step": "The investment multiplier"
+                }
               },
               {
                 "phase": "explain",
@@ -370,7 +402,11 @@
                 "steps": [
                   "C = 100 + 0.75Y and I = 200. Find equilibrium income and the effect of investment rising by 50."
                 ],
-                "ask": ["What is the multiplier here?"]
+                "ask": ["What is the multiplier here?"],
+                "activity": {
+                  "id": "p12-social-econ-income-determination",
+                  "step": "Rounds of the multiplier"
+                }
               },
               {
                 "phase": "evaluate",
@@ -382,6 +418,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-social-econ-income-determination",
+                "step": "Words of income determination"
+              }
+            },
             "recap": "Aggregate demand is total planned spending. Households consume a fraction of extra income, the MPC, and save the rest. Income settles where aggregate demand equals output, or saving equals investment. New investment raises income by a multiple, k = 1/(1 − MPC). Excess or deficient demand causes inflation or unemployment, which policy can correct.",
             "homework": {
               "mcq": [
@@ -486,7 +528,11 @@
                   "They add up the rounds."
                 ],
                 "ask": ["Where does the chain stop?"],
-                "materials": ["Calculator", "Flow chart"]
+                "materials": ["Calculator", "Flow chart"],
+                "activity": {
+                  "id": "p12-social-econ-income-determination",
+                  "step": "The investment multiplier"
+                }
               },
               {
                 "phase": "explain",
@@ -506,7 +552,11 @@
                 "minutes": 8,
                 "title": "Policy test",
                 "steps": ["Pairs explain how a government road project boosts income through the multiplier."],
-                "ask": ["What leakages could reduce it?"]
+                "ask": ["What leakages could reduce it?"],
+                "activity": {
+                  "id": "p12-social-econ-income-determination",
+                  "step": "Rounds of the multiplier"
+                }
               },
               {
                 "phase": "evaluate",
@@ -518,6 +568,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-social-econ-income-determination",
+                "step": "Words of income determination"
+              }
+            },
             "recap": "Consumption rises with income but less than proportionately; MPC and MPS add to one. Investment follows MEC and the interest rate, and the multiplier spreads new investment into larger income.",
             "homework": {
               "mcq": [
@@ -623,7 +679,11 @@
                   "Groups model ₹1,000 deposited with CRR 20%: each bank keeps 20% and lends the rest; track deposits for five rounds."
                 ],
                 "ask": ["What total will deposits reach?"],
-                "materials": ["Worksheet"]
+                "materials": ["Worksheet"],
+                "activity": {
+                  "id": "p12-social-econ-money-banking",
+                  "step": "How banks create money"
+                }
               },
               {
                 "phase": "explain",
@@ -642,7 +702,11 @@
                 "minutes": 8,
                 "title": "Policy choice",
                 "steps": ["Inflation is high. Groups decide which RBI tools to change and in which direction."],
-                "ask": ["Why might the RBI raise the repo rate?"]
+                "ask": ["Why might the RBI raise the repo rate?"],
+                "activity": {
+                  "id": "p12-social-econ-money-banking",
+                  "step": "Function of money"
+                }
               },
               {
                 "phase": "evaluate",
@@ -654,6 +718,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-social-econ-money-banking",
+                "step": "Tools of the Reserve Bank"
+              }
+            },
             "recap": "Money solves the problems of barter by serving as a medium of exchange, unit of account and store of value. Money supply is measured as M1 and M3. Commercial banks create credit by lending most of their deposits, limited by the reserve ratio. The RBI issues currency and controls credit with tools like the repo rate, CRR, SLR and open market operations.",
             "homework": {
               "mcq": [
@@ -758,7 +828,11 @@
                   "Groups model ₹1,000 deposited with CRR 20%: each bank keeps 20% and lends the rest; track deposits for five rounds."
                 ],
                 "ask": ["What total will deposits reach?"],
-                "materials": ["Worksheet"]
+                "materials": ["Worksheet"],
+                "activity": {
+                  "id": "p12-social-econ-money-banking",
+                  "step": "How banks create money"
+                }
               },
               {
                 "phase": "explain",
@@ -777,7 +851,11 @@
                 "minutes": 8,
                 "title": "Policy choice",
                 "steps": ["Inflation is high. Groups decide which RBI tools to change and in which direction."],
-                "ask": ["Why might the RBI raise the repo rate?"]
+                "ask": ["Why might the RBI raise the repo rate?"],
+                "activity": {
+                  "id": "p12-social-econ-money-banking",
+                  "step": "Function of money"
+                }
               },
               {
                 "phase": "evaluate",
@@ -789,6 +867,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-social-econ-money-banking",
+                "step": "Tools of the Reserve Bank"
+              }
+            },
             "recap": "Money solves the problems of barter by serving as a medium of exchange, unit of account and store of value. Money supply is measured as M1 and M3. Commercial banks create credit by lending most of their deposits, limited by the reserve ratio. The RBI issues currency and controls credit with tools like the repo rate, CRR, SLR and open market operations.",
             "homework": {
               "mcq": [
@@ -897,7 +981,8 @@
                 ],
                 "ask": ["Which ones are capital account?"],
                 "activity": {
-                  "id": "c12-social-supply-demand"
+                  "id": "p12-social-econ-open-economy",
+                  "step": "The rupee–dollar market"
                 }
               },
               {
@@ -919,7 +1004,11 @@
                 "steps": [
                   "Exports ₹500 crore, imports ₹650 crore, net invisibles +₹100 crore. Find the trade balance and current account balance."
                 ],
-                "ask": ["Is there a deficit?"]
+                "ask": ["Is there a deficit?"],
+                "activity": {
+                  "id": "p12-social-econ-open-economy",
+                  "step": "Current or capital account?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -931,6 +1020,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-social-econ-open-economy",
+                "step": "Exchange rate systems"
+              }
+            },
             "recap": "An open economy trades goods, services and assets with the world. The balance of payments records these in the current and capital accounts. Exchange rates are set by demand and supply of foreign exchange in a flexible system, by the government in a fixed system, or with central bank help in a managed float. A depreciating currency makes exports cheaper and imports dearer.",
             "homework": {
               "mcq": [
@@ -1174,7 +1269,11 @@
                   "Groups classify items: income tax, loan from World Bank, salaries, building a dam, disinvestment, interest payment, grants to states."
                 ],
                 "ask": ["Which ones are capital items?"],
-                "materials": ["Item cards"]
+                "materials": ["Item cards"],
+                "activity": {
+                  "id": "p12-social-econ-budget",
+                  "step": "Balance the budget"
+                }
               },
               {
                 "phase": "explain",
@@ -1195,7 +1294,11 @@
                 "steps": [
                   "Revenue expenditure 80, revenue receipts 60, capital expenditure 40, non-debt capital receipts 10, interest 15 (₹ thousand crore). Find the three deficits."
                 ],
-                "ask": ["What does a large revenue deficit mean?"]
+                "ask": ["What does a large revenue deficit mean?"],
+                "activity": {
+                  "id": "p12-social-econ-budget",
+                  "step": "Revenue or capital?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1204,6 +1307,12 @@
                 "steps": ["Run the class quiz on the wall (Class mastery tab).", "Exit ticket: Define fiscal deficit."]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-social-econ-budget",
+                "step": "Three deficits"
+              }
+            },
             "recap": "A government budget states expected receipts and spending to allocate resources, reduce inequality and stabilise the economy. Receipts and spending are revenue or capital. A budget may be balanced, surplus or deficit; revenue, fiscal and primary deficits show different strains. Fiscal policy uses taxes and spending, and large deficits increase public debt.",
             "homework": {
               "mcq": [
@@ -1308,7 +1417,11 @@
                   "Groups list one environmental problem for air, water, land and forests in their state, with a cause."
                 ],
                 "ask": ["Which problem affects your town most?"],
-                "materials": ["Chart paper"]
+                "materials": ["Chart paper"],
+                "activity": {
+                  "id": "p12-social-econ-environment",
+                  "step": "Using a forest sustainably"
+                }
               },
               {
                 "phase": "explain",
@@ -1327,7 +1440,11 @@
                 "minutes": 8,
                 "title": "Our pledge",
                 "steps": ["Each group writes three actions the school can take to save water and energy."],
-                "ask": ["Which is easiest to start tomorrow?"]
+                "ask": ["Which is easiest to start tomorrow?"],
+                "activity": {
+                  "id": "p12-social-econ-environment",
+                  "step": "Renewable or not?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1339,6 +1456,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-social-econ-environment",
+                "step": "Words for a greener economy"
+              }
+            },
             "recap": "The environment supplies resources, absorbs waste, supports life and gives beauty, but overuse is damaging land, water, air and forests in India and the world. Sustainable development meets today's needs without harming future generations, using strategies like renewable energy, cleaner fuels, traditional knowledge and organic methods.",
             "homework": {
               "mcq": [
@@ -1445,7 +1568,11 @@
                   "Groups make a timeline: 1950 Planning Commission, 1956 industrial policy, mid-1960s Green Revolution, 1969 bank nationalisation."
                 ],
                 "ask": ["Which event changed farming most?"],
-                "materials": ["Chart paper"]
+                "materials": ["Chart paper"],
+                "activity": {
+                  "id": "p12-social-econ-planning",
+                  "step": "Planning for growth"
+                }
               },
               {
                 "phase": "explain",
@@ -1464,7 +1591,11 @@
                 "minutes": 8,
                 "title": "Weigh it",
                 "steps": ["Groups list two achievements and two problems of 1950-1990 planning."],
-                "ask": ["Was planning a success overall?"]
+                "ask": ["Was planning a success overall?"],
+                "activity": {
+                  "id": "p12-social-econ-planning",
+                  "step": "Goals of the five-year plans"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1476,6 +1607,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p12-social-econ-planning",
+                "step": "The Green Revolution"
+              }
+            },
             "recap": "From 1950 India followed planned development in a mixed economy, aiming at growth, modernisation, self-reliance and equity. Land reforms and the Green Revolution raised food output. The public sector led heavy industry under licensing, and small industries were protected. Import substitution built domestic industry but also caused inefficiency, setting the stage for reforms in 1991.",
             "homework": {
               "mcq": [
@@ -1585,7 +1722,11 @@
                   "They compute the correlation and draw a best-fit line."
                 ],
                 "ask": ["How strong is the link?"],
-                "materials": ["Data sheets", "Graph paper", "Calculator"]
+                "materials": ["Data sheets", "Graph paper", "Calculator"],
+                "activity": {
+                  "id": "p11-social-econ-correlation",
+                  "step": "Scatter and correlation"
+                }
               },
               {
                 "phase": "explain",
@@ -1605,7 +1746,11 @@
                 "minutes": 8,
                 "title": "Forecast",
                 "steps": ["Pairs use a regression line to predict next year's sales of a local shop."],
-                "ask": ["How confident are you?"]
+                "ask": ["How confident are you?"],
+                "activity": {
+                  "id": "p11-social-econ-correlation",
+                  "step": "Positive or negative?"
+                }
               },
               {
                 "phase": "evaluate",
@@ -1617,6 +1762,12 @@
                 ]
               }
             ],
+            "wall": {
+              "diagram": {
+                "id": "p11-social-econ-correlation",
+                "step": "Measuring correlation"
+              }
+            },
             "recap": "Statistics organises economic data; correlation shows how variables move together, regression fits a line to estimate one from another, and econometrics tests economic theories with data.",
             "homework": {
               "mcq": [

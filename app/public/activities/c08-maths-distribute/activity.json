@@ -1,0 +1,223 @@
+{
+  "id": "c08-maths-distribute",
+  "level": "class-8",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "We distribute, yet things multiply",
+  "icon": "✖️",
+  "topic": "Distributive property, multiplying binomials and algebraic identities",
+  "concept": "maths.algebra.distributive",
+  "sfx": "",
+  "doneText": "Chapter complete! You can multiply by distributing.",
+  "steps": [
+    {
+      "label": "Multiply by distributing",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose two numbers between 11 and 19. Split each into 10 and the rest.",
+        "intro": "Multiplying a sum means multiplying each part and adding. A rectangle 10 plus a by 10 plus b splits into four pieces.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "First number: 10 plus",
+            "min": 1,
+            "max": 9,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Second number: 10 plus",
+            "min": 1,
+            "max": 9,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "P": "(10 + a) * (10 + b)"
+        },
+        "picture": "<svg viewBox=\"0 0 760 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"dsd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"dsb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><g filter=\"url(#dsd)\"><rect x=\"50\" y=\"30\" width=\"180\" height=\"180\" fill=\"#631654\" stroke=\"#FFF\" stroke-width=\"3\"/><rect x=\"230\" y=\"30\" width=\"{18*b}\" height=\"180\" fill=\"#CC3054\" stroke=\"#FFF\" stroke-width=\"3\"/><rect x=\"50\" y=\"210\" width=\"180\" height=\"{18*a}\" fill=\"#E96E24\" stroke=\"#FFF\" stroke-width=\"3\"/><rect x=\"230\" y=\"210\" width=\"{18*b}\" height=\"{18*a}\" fill=\"#F3A328\" stroke=\"#FFF\" stroke-width=\"3\"/></g><g font-size=\"20\" font-weight=\"800\" fill=\"#FFF\" text-anchor=\"middle\"><text x=\"140\" y=\"127\">100</text><text x=\"{230 + 18*b/2}\" y=\"127\">{10*b}</text><text x=\"140\" y=\"{210 + 18*a/2 + 7}\">{10*a}</text><text x=\"{230 + 18*b/2}\" y=\"{210 + 18*a/2 + 7}\" fill=\"#3D0E37\">{a*b}</text></g><g transform=\"translate(580 160)\"><rect x=\"-150\" y=\"-100\" width=\"300\" height=\"200\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#dsd)\"/><text y=\"-50\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">{10 + a} × {10 + b}</text><text y=\"0\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\" text-anchor=\"middle\">100 + {10*a} + {10*b} + {a*b}</text><text y=\"58\" font-size=\"40\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">= {P}</text></g></svg>",
+        "solution": {
+          "title": "Four pieces",
+          "lines": ["({10 + a}) × ({10 + b}) = 10 × 10 + 10 × {a} + 10 × {b} + {a} × {b}", "= {P}"]
+        },
+        "goals": [
+          {
+            "text": "Work out 13 times 17.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 3,
+                "tol": 0.001
+              },
+              {
+                "id": "b",
+                "equals": 7,
+                "tol": 0.001
+              }
+            ],
+            "say": "100 plus 30 plus 70 plus 21 is 221."
+          },
+          {
+            "text": "Find two numbers between 11 and 19 whose product is 252.",
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 252,
+                "tol": 0.001
+              }
+            ],
+            "say": "14 times 18: 100 plus 40 plus 80 plus 32."
+          }
+        ],
+        "doneText": "You can multiply by distributing!"
+      }
+    },
+    {
+      "label": "Quick sums",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each calculation onto the identity that makes it easy.",
+        "intro": "Split each number near a round number, like 100.",
+        "bins": [
+          {
+            "id": "s",
+            "label": "(a + b)²"
+          },
+          {
+            "id": "d",
+            "label": "(a − b)²"
+          },
+          {
+            "id": "p",
+            "label": "(a + b)(a − b)"
+          }
+        ],
+        "items": [
+          {
+            "text": "102²",
+            "bin": "s",
+            "say": "100 plus 2, squared: 10,000 plus 400 plus 4 is 10,404."
+          },
+          {
+            "text": "51²",
+            "bin": "s",
+            "say": "50 plus 1, squared: 2,500 plus 100 plus 1 is 2,601."
+          },
+          {
+            "text": "99²",
+            "bin": "d",
+            "say": "100 minus 1, squared: 10,000 minus 200 plus 1 is 9,801."
+          },
+          {
+            "text": "48²",
+            "bin": "d",
+            "say": "50 minus 2, squared: 2,500 minus 200 plus 4 is 2,304."
+          },
+          {
+            "text": "103 × 97",
+            "bin": "p",
+            "say": "100 plus 3 times 100 minus 3: 10,000 minus 9 is 9,991."
+          },
+          {
+            "text": "52 × 48",
+            "bin": "p",
+            "say": "50 plus 2 times 50 minus 2: 2,500 minus 4 is 2,496."
+          }
+        ],
+        "doneText": "Mental maths made easy!"
+      }
+    },
+    {
+      "label": "Multiply the brackets",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each product onto its answer.",
+        "intro": "Multiply every term in the first bracket by every term in the second, then add like terms.",
+        "pairs": [
+          [
+            {
+              "text": "3(x + 4)"
+            },
+            {
+              "text": "3x + 12"
+            },
+            "3 times x and 3 times 4."
+          ],
+          [
+            {
+              "text": "(x + 2)(x + 5)"
+            },
+            {
+              "text": "x² + 7x + 10"
+            },
+            "2 plus 5 is 7, 2 times 5 is 10."
+          ],
+          [
+            {
+              "text": "(x + 3)²"
+            },
+            {
+              "text": "x² + 6x + 9"
+            },
+            "Twice 3 is 6 and 3 squared is 9."
+          ],
+          [
+            {
+              "text": "(x − 4)²"
+            },
+            {
+              "text": "x² − 8x + 16"
+            },
+            "The middle term is subtracted."
+          ],
+          [
+            {
+              "text": "(x + 6)(x − 6)"
+            },
+            {
+              "text": "x² − 36"
+            },
+            "The middle terms cancel."
+          ]
+        ],
+        "doneText": "Brackets multiplied!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is 7 × 103 using the distributive property?",
+            "options": ["721", "710", "703", "7,021"],
+            "answer": 0,
+            "explain": "7 times 100 is 700 and 7 times 3 is 21."
+          },
+          {
+            "q": "Which is the same as 25² − 15²?",
+            "options": ["40 × 10", "10²", "40²", "25 × 15"],
+            "answer": 0,
+            "explain": "The sum times the difference: 40 times 10 is 400."
+          },
+          {
+            "type": "truefalse",
+            "q": "(a + b)² is the same as a² + b².",
+            "answer": false,
+            "explain": "It leaves out the two rectangles: 2ab."
+          }
+        ]
+      }
+    }
+  ]
+}

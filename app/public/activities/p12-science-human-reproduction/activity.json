@@ -1,0 +1,201 @@
+{
+  "id": "p12-science-human-reproduction",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Human reproduction",
+  "icon": "👶",
+  "topic": "Gametes, the menstrual cycle, fertilisation, pregnancy and birth",
+  "concept": "science.bio12.human-reproduction",
+  "sfx": "",
+  "doneText": "Chapter complete! You traced life from one cell.",
+  "steps": [
+    {
+      "label": "The menstrual cycle",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move through the 28 days of the cycle. Watch the hormones and the uterus lining.",
+        "intro": "Pituitary hormones FSH and LH grow a follicle in the ovary. A surge of LH in the middle of the cycle releases the egg. Then progesterone keeps the uterus lining ready.",
+        "sliders": [
+          {
+            "id": "d",
+            "label": "Day of the cycle",
+            "min": 1,
+            "max": 28,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "F": "max(8, 40 - 4 * abs(d - 13))",
+          "L": "max(5, 100 - 18 * abs(d - 14))",
+          "E": "max(10, 90 - 9 * abs(d - 12))",
+          "P": "max(5, 85 - 10 * abs(d - 21))",
+          "L2": "round(30 * min(1, max(0, d - 5)) + 40 * min(1, max(0, (d - 14) / 7)))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 360\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"hrd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"hrb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"20\" y=\"60\" width=\"420\" height=\"270\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#E2D6DE\" stroke-width=\"3\" filter=\"url(#hrd)\"/><line x1=\"40\" y1=\"290\" x2=\"420\" y2=\"290\" stroke=\"#631654\" stroke-width=\"3\"/><rect x=\"60\" y=\"{290 - F * 2}\" width=\"58\" height=\"{F * 2}\" rx=\"8\" fill=\"#2FA86A\"/><text x=\"89\" y=\"318\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">FSH</text><rect x=\"150\" y=\"{290 - L * 2}\" width=\"58\" height=\"{L * 2}\" rx=\"8\" fill=\"#CC3054\"/><text x=\"179\" y=\"318\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">LH</text><rect x=\"240\" y=\"{290 - E * 2}\" width=\"58\" height=\"{E * 2}\" rx=\"8\" fill=\"#F3A328\"/><text x=\"269\" y=\"318\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Oestrogen</text><rect x=\"330\" y=\"{290 - P * 2}\" width=\"58\" height=\"{P * 2}\" rx=\"8\" fill=\"#631654\"/><text x=\"359\" y=\"318\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">Progest.</text><text x=\"230\" y=\"44\" font-size=\"26\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 6 - d))}\">Menstrual phase</text><text x=\"230\" y=\"44\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(1, max(0, d - 5)) * min(1, max(0, 14 - d))}\">Follicular phase</text><text x=\"230\" y=\"44\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - abs((d) - 14) * 1000))}\">Ovulation!</text><text x=\"230\" y=\"44\" font-size=\"26\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\" opacity=\"{min(1, max(0, d - 14))}\">Luteal phase</text><g transform=\"translate(600 190)\"><rect x=\"-125.0\" y=\"-130.0\" width=\"250\" height=\"260\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#hrd)\"/><text y=\"-80\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Day {d}</text><rect x=\"-90\" y=\"-50\" width=\"180\" height=\"{20 + L2}\" rx=\"10\" fill=\"#F6C8D2\" stroke=\"#CC3054\" stroke-width=\"2\"/><text y=\"-58\" font-size=\"16\" fill=\"#3D0E37\" text-anchor=\"middle\">uterus lining</text><circle cx=\"0\" cy=\"90\" r=\"{8 + 18 * min(1, max(0, 1 - abs((d) - 14) * 1000))}\" fill=\"#FBD064\" stroke=\"#E96E24\" stroke-width=\"3\"/><text y=\"125\" font-size=\"16\" fill=\"#3D0E37\" text-anchor=\"middle\">egg</text></g></svg>",
+        "solution": {
+          "title": "Hormones today",
+          "lines": ["Day {d}: LH {L}, oestrogen {E}, progesterone {P}"]
+        },
+        "goals": [
+          {
+            "text": "Find the day the egg is released.",
+            "inputs": [
+              {
+                "id": "d",
+                "equals": 14,
+                "tol": 0.001
+              }
+            ],
+            "say": "Day 14: the LH surge causes ovulation."
+          },
+          {
+            "text": "Now find the day progesterone is highest.",
+            "inputs": [
+              {
+                "id": "d",
+                "equals": 21,
+                "tol": 0.001
+              }
+            ],
+            "say": "Around day 21 the corpus luteum makes the most progesterone."
+          }
+        ],
+        "doneText": "You can read the whole cycle!"
+      }
+    },
+    {
+      "label": "From egg to baby",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps in order, from ovulation to birth.",
+        "intro": "Fertilisation happens in the fallopian tube. The embryo travels to the uterus and implants there.",
+        "items": [
+          {
+            "icon": "🥚",
+            "text": "Ovulation: the egg leaves the ovary",
+            "say": "The egg is caught by the fallopian tube."
+          },
+          {
+            "icon": "🧬",
+            "text": "Fertilisation in the fallopian tube",
+            "say": "A sperm joins the egg to make a zygote."
+          },
+          {
+            "icon": "🔬",
+            "text": "Cleavage makes a ball of cells",
+            "say": "The zygote divides again and again."
+          },
+          {
+            "icon": "🩸",
+            "text": "The blastocyst implants in the uterus",
+            "say": "This is implantation."
+          },
+          {
+            "icon": "🤰",
+            "text": "The placenta forms and the foetus grows",
+            "say": "The placenta brings food and oxygen."
+          },
+          {
+            "icon": "👶",
+            "text": "Birth after about nine months",
+            "say": "Oxytocin makes the uterus contract."
+          }
+        ],
+        "hintWrong": "Think about where each step happens.",
+        "doneText": "From one cell to a baby!"
+      }
+    },
+    {
+      "label": "Hormones and their jobs",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each hormone onto its job.",
+        "intro": "Hormones from the brain, the ovary and the placenta control the cycle and pregnancy.",
+        "pairs": [
+          [
+            {
+              "text": "FSH"
+            },
+            {
+              "text": "Grows the follicle"
+            },
+            "Follicle stimulating hormone."
+          ],
+          [
+            {
+              "text": "LH"
+            },
+            {
+              "text": "Releases the egg"
+            },
+            "The mid-cycle surge of LH."
+          ],
+          [
+            {
+              "text": "Progesterone"
+            },
+            {
+              "text": "Keeps the uterus lining ready"
+            },
+            "Made by the corpus luteum."
+          ],
+          [
+            {
+              "text": "Human chorionic gonadotropin"
+            },
+            {
+              "text": "Made by the placenta in pregnancy"
+            },
+            "Pregnancy tests look for it."
+          ],
+          [
+            {
+              "text": "Oxytocin"
+            },
+            {
+              "text": "Contractions at birth"
+            },
+            "It also helps milk flow."
+          ]
+        ],
+        "doneText": "Every hormone has its job!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Where does fertilisation take place in humans?",
+            "options": ["In the fallopian tube", "In the uterus", "In the ovary", "In the vagina"],
+            "answer": 0,
+            "explain": "It happens in the ampulla of the fallopian tube."
+          },
+          {
+            "q": "How many sperm come from one primary spermatocyte?",
+            "options": ["Four", "One", "Two", "Eight"],
+            "answer": 0,
+            "explain": "Meiosis gives four sperm, but only one egg from an oocyte."
+          },
+          {
+            "type": "truefalse",
+            "q": "The corpus luteum makes progesterone after ovulation.",
+            "answer": true,
+            "explain": "It forms from the empty follicle."
+          }
+        ]
+      }
+    }
+  ]
+}

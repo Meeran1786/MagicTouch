@@ -1,0 +1,197 @@
+{
+  "id": "p12-maths-vectors",
+  "level": "inter-2",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Vector algebra",
+  "icon": "➡️",
+  "topic": "Vectors, components, addition, dot and cross products",
+  "concept": "maths.m12.vectors",
+  "sfx": "",
+  "doneText": "Chapter complete! Size and direction together.",
+  "steps": [
+    {
+      "label": "Dot and cross products",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Turn vector b. Watch the dot product and the area of the parallelogram.",
+        "intro": "The dot product a dot b equals the lengths times cosine theta; it is zero when the vectors are perpendicular. The cross product has size lengths times sine theta, the area of the parallelogram.",
+        "sliders": [
+          {
+            "id": "t",
+            "label": "Angle between a and b, degrees",
+            "min": 0,
+            "max": 180,
+            "step": 15,
+            "value": 60,
+            "unit": "°"
+          }
+        ],
+        "formulas": {
+          "dt": "round(12 * cos(t) * 100) / 100",
+          "cr": "round(12 * sin(t) * 100) / 100"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"vcd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"vcb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#vcd)\"/><polygon points=\"200,260 360,260 {200 + 160 + 120 * cos(t)},{260 - 120 * sin(t)} {200 + 120 * cos(t)},{260 - 120 * sin(t)}\" fill=\"#F3A328\" opacity=\".3\"/><line x1=\"200\" y1=\"260\" x2=\"360\" y2=\"260\" stroke=\"#CC3054\" stroke-width=\"7\"/><polygon points=\"372,260 352,250 352,270\" fill=\"#CC3054\"/><line x1=\"200\" y1=\"260\" x2=\"{200 + 120 * cos(t)}\" y2=\"{260 - 120 * sin(t)}\" stroke=\"#631654\" stroke-width=\"7\"/><circle cx=\"{200 + 120 * cos(t)}\" cy=\"{260 - 120 * sin(t)}\" r=\"10\" fill=\"#631654\"/><line x1=\"200\" y1=\"260\" x2=\"{200 + 120 * cos(t)}\" y2=\"260\" stroke=\"#2FA86A\" stroke-width=\"10\" opacity=\".7\"/><text x=\"350\" y=\"290\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\">a</text><text x=\"{200 + 135 * cos(t) - 8}\" y=\"{260 - 135 * sin(t)}\" font-size=\"22\" font-weight=\"800\" fill=\"#631654\">b</text><text x=\"230\" y=\"340\" font-size=\"16\" fill=\"#2FA86A\" text-anchor=\"middle\">green: projection of b on a</text><g transform=\"translate(630 190)\"><rect x=\"-140.0\" y=\"-115.0\" width=\"280\" height=\"230\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#vcd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">|a| = 4, |b| = 3, θ = {t}°</text><text y=\"-20\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">a · b = {dt}</text><text y=\"30\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\">|a × b| = {cr}</text><text y=\"70\" font-size=\"18\" fill=\"#3D0E37\" text-anchor=\"middle\">area of the parallelogram</text></g></svg>",
+        "solution": {
+          "title": "Products",
+          "lines": ["a · b = 4 × 3 × cos {t}° = {dt}", "|a × b| = 4 × 3 × sin {t}° = {cr}"]
+        },
+        "goals": [
+          {
+            "text": "Make the vectors perpendicular: dot product zero.",
+            "outputs": [
+              {
+                "id": "dt",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "At 90 degrees cosine is zero."
+          },
+          {
+            "text": "Now make the parallelogram area 6.",
+            "outputs": [
+              {
+                "id": "cr",
+                "equals": 6,
+                "tol": 0.001
+              }
+            ],
+            "say": "Sine of 30 degrees is one half."
+          }
+        ],
+        "doneText": "You can multiply vectors!"
+      }
+    },
+    {
+      "label": "Scalar or vector?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each quantity.",
+        "intro": "A scalar has only size. A vector has size and direction.",
+        "bins": [
+          {
+            "id": "s",
+            "label": "🔢 Scalar"
+          },
+          {
+            "id": "v",
+            "label": "➡️ Vector"
+          }
+        ],
+        "items": [
+          {
+            "text": "Mass",
+            "bin": "s",
+            "say": "Five kilograms has no direction."
+          },
+          {
+            "text": "Temperature",
+            "bin": "s",
+            "say": "Only a number."
+          },
+          {
+            "text": "Work done",
+            "bin": "s",
+            "say": "A dot product of force and displacement."
+          },
+          {
+            "text": "Velocity",
+            "bin": "v",
+            "say": "Speed with a direction."
+          },
+          {
+            "text": "Force",
+            "bin": "v",
+            "say": "A push in a direction."
+          },
+          {
+            "text": "Torque",
+            "bin": "v",
+            "say": "A cross product."
+          }
+        ],
+        "doneText": "Quantities sorted!"
+      }
+    },
+    {
+      "label": "Vector facts",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto its meaning.",
+        "intro": "Vectors can be added, scaled and multiplied in two ways.",
+        "pairs": [
+          [
+            {
+              "text": "Unit vector"
+            },
+            {
+              "text": "Length 1"
+            },
+            "Divide a vector by its length."
+          ],
+          [
+            {
+              "text": "Triangle law"
+            },
+            {
+              "text": "Join head to tail to add"
+            },
+            "The third side is the sum."
+          ],
+          [
+            {
+              "text": "Collinear vectors"
+            },
+            {
+              "text": "Cross product is zero"
+            },
+            "Sine of 0 or 180 degrees is 0."
+          ],
+          [
+            {
+              "text": "Perpendicular vectors"
+            },
+            {
+              "text": "Dot product is zero"
+            },
+            "Cosine of 90 degrees is 0."
+          ]
+        ],
+        "doneText": "Every fact matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "What is the length of the vector 3i + 4j?",
+            "options": ["5", "7", "12", "1"],
+            "answer": 0,
+            "explain": "Square root of 9 plus 16."
+          },
+          {
+            "q": "i cross j equals",
+            "options": ["k", "0", "−k", "1"],
+            "answer": 0,
+            "explain": "By the right-hand rule."
+          },
+          {
+            "type": "truefalse",
+            "q": "a cross b equals b cross a.",
+            "answer": false,
+            "explain": "Swapping them flips the sign."
+          }
+        ]
+      }
+    }
+  ]
+}

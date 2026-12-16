@@ -1,0 +1,220 @@
+{
+  "id": "c07-maths-congruence",
+  "level": "class-7",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Geometric twins",
+  "icon": "🪞",
+  "topic": "Congruent figures and triangles: side, angle and right-angle rules",
+  "concept": "maths.geometry.congruence",
+  "sfx": "",
+  "doneText": "Chapter complete! You can spot geometric twins.",
+  "steps": [
+    {
+      "label": "Make a twin triangle",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the side and the angle between the sides until your triangle sits exactly on the dashed one.",
+        "intro": "Two triangles are congruent, or twins, when one fits exactly on the other. Two sides and the angle between them are enough to fix a triangle.",
+        "sliders": [
+          {
+            "id": "b",
+            "label": "Second side",
+            "min": 2,
+            "max": 8,
+            "step": 0.5,
+            "value": 4,
+            "unit": "cm"
+          },
+          {
+            "id": "g",
+            "label": "Angle between the sides",
+            "min": 30,
+            "max": 120,
+            "step": 5,
+            "value": 80,
+            "unit": "°"
+          }
+        ],
+        "formulas": {
+          "c": "round(10 * sqrt(36 + b * b - 12 * b * cos(g))) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 720 360\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"cgd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"cgb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><polygon points=\"120,300 324,300 {120 + 170 * cos(60)},{300 - 170 * sin(60)}\" fill=\"none\" stroke=\"#2FA86A\" stroke-width=\"4\" stroke-dasharray=\"10 8\"/><polygon points=\"120,300 324,300 {120 + 34 * b * cos(g)},{300 - 34 * b * sin(g)}\" fill=\"#631654\" fill-opacity=\".18\" stroke=\"#631654\" stroke-width=\"5\" stroke-linejoin=\"round\"/><text x=\"222\" y=\"330\" font-size=\"20\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">6 cm</text><text x=\"{120 + 17.0 * b * cos(g) - 16}\" y=\"{300 - 17.0 * b * sin(g)}\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">{b} cm</text><text x=\"150\" y=\"290\" font-size=\"18\" font-weight=\"800\" fill=\"#CC3054\">{g}°</text><text x=\"222\" y=\"70\" font-size=\"26\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - abs((b) - 5) * 1000)) * min(1, max(0, 1 - abs((g) - 60) * 1000))}\">Twins!</text><g transform=\"translate(560 190)\"><rect x=\"-130.0\" y=\"-95.0\" width=\"260\" height=\"190\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#cgd)\"/><text y=\"-50\" font-size=\"20\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">Target triangle</text><text y=\"-14\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\" text-anchor=\"middle\">6 cm, 5 cm, 60°</text><text y=\"30\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">Yours: 6, {b}, {g}°</text><text y=\"66\" font-size=\"20\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">third side {c} cm</text></g></svg>",
+        "solution": {
+          "title": "Side, angle, side",
+          "lines": ["6 cm, {b} cm and {g}° between them", "Third side: {c} cm"]
+        },
+        "goals": [
+          {
+            "text": "Make your triangle a twin of the dashed one.",
+            "inputs": [
+              {
+                "id": "b",
+                "equals": 5,
+                "tol": 0.001
+              },
+              {
+                "id": "g",
+                "equals": 60,
+                "tol": 0.001
+              }
+            ],
+            "say": "Same two sides and the same angle between them: the triangles are congruent."
+          },
+          {
+            "text": "Now make an equilateral triangle: all sides 6 centimetres.",
+            "inputs": [
+              {
+                "id": "b",
+                "equals": 6,
+                "tol": 0.001
+              },
+              {
+                "id": "g",
+                "equals": 60,
+                "tol": 0.001
+              }
+            ],
+            "say": "Two sides of 6 with 60 degrees between them make the third side 6 too."
+          }
+        ],
+        "doneText": "You can build twin triangles!"
+      }
+    },
+    {
+      "label": "Are they sure to be twins?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Two triangles share these equal parts. Are they surely congruent?",
+        "intro": "Three sides, two sides with the angle between them, two angles with the side between them, or a right angle with the longest side and one other side, all fix a triangle. Three angles alone do not.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "👯 Surely twins"
+          },
+          {
+            "id": "n",
+            "label": "🤔 Not sure"
+          }
+        ],
+        "items": [
+          {
+            "text": "All three sides equal",
+            "bin": "y",
+            "say": "Side, side, side."
+          },
+          {
+            "text": "Two sides and the angle between them",
+            "bin": "y",
+            "say": "Side, angle, side."
+          },
+          {
+            "text": "Two angles and the side between them",
+            "bin": "y",
+            "say": "Angle, side, angle."
+          },
+          {
+            "text": "Right angle, longest side and one more side",
+            "bin": "y",
+            "say": "Right angle, hypotenuse, side."
+          },
+          {
+            "text": "All three angles equal",
+            "bin": "n",
+            "say": "A big and a small triangle can have the same angles."
+          },
+          {
+            "text": "Two sides and an angle not between them",
+            "bin": "n",
+            "say": "Sometimes two different triangles fit."
+          }
+        ],
+        "doneText": "You know the congruence rules!"
+      }
+    },
+    {
+      "label": "Twins around us",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each object onto why its parts are congruent.",
+        "intro": "Congruent shapes have the same shape and the same size.",
+        "pairs": [
+          [
+            {
+              "text": "Two halves of a kite"
+            },
+            {
+              "text": "Mirror images across the long stick"
+            },
+            "Fold along the stick and they fit."
+          ],
+          [
+            {
+              "text": "Tiles of a floor"
+            },
+            {
+              "text": "Made from one mould"
+            },
+            "Every tile is the same shape and size."
+          ],
+          [
+            {
+              "text": "Two triangles in a bridge truss"
+            },
+            {
+              "text": "Same three bar lengths"
+            },
+            "Side, side, side makes them rigid twins."
+          ],
+          [
+            {
+              "text": "Two copies from a photocopier"
+            },
+            {
+              "text": "Copied at the same size"
+            },
+            "A copy at the same size is congruent."
+          ]
+        ],
+        "doneText": "Twins spotted everywhere!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which information does NOT fix a triangle?",
+            "options": [
+              "Three angles",
+              "Three sides",
+              "Two sides and the included angle",
+              "Two angles and the included side"
+            ],
+            "answer": 0,
+            "explain": "Equal angles can come in any size."
+          },
+          {
+            "q": "Triangles ABC and PQR are congruent with A matching P. If angle A is 50 degrees, angle P is",
+            "options": ["50°", "130°", "40°", "We cannot tell"],
+            "answer": 0,
+            "explain": "Matching parts of congruent triangles are equal."
+          },
+          {
+            "type": "truefalse",
+            "q": "Two squares with equal sides are congruent.",
+            "answer": true,
+            "explain": "One fits exactly on the other."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -37,7 +37,8 @@ test("library topics are found by name or keyword, whole words only", () => {
   assert.equal(matchTopic("Explain the human heart", index), "heart");
   assert.equal(matchTopic("show me the ganges", index), "ganga");
   assert.equal(matchTopic("show me haathi", index), "elephant");
-  assert.equal(matchTopic("show me the eye", index), null, "no topic: the AI is asked instead");
+  assert.equal(matchTopic("show me the eye", index), "human-eye");
+  assert.equal(matchTopic("show me a volcano", index), null, "no topic: the AI is asked instead");
   assert.equal(matchTopic("show me the heartwood of a tree", index), null);
 });
 
@@ -200,13 +201,18 @@ test("POST /api/ai/explore: logged-in wall, AI add-on, mind map with library pic
     "/assets/explore/heart/heart-valve.webp",
     "a part named like one of ours gets our picture",
   );
-  assert.equal(r.body.topic.nodes[0].img, undefined);
+  const cornea = r.body.topic.nodes[0].img;
+  assert.equal(
+    cornea && (cornea.src || cornea),
+    "/assets/explore/human-eye/cornea.webp",
+    "the Class 10 pictures feed AI maps too",
+  );
   assert.match(client.calls[0].messages[0].content, /"human eye"/);
   assert.equal((await call("/api/ai/explore", { q: "   " }, token)).status, 400);
 });
 
 test("a topic may carry a live 3D model, and an asked subject finds its kit", async () => {
-  const { normalizeTopic, kitFor } = await import("../public/shared/explore-schema.js");
+  const { normalizeTopic, kitFor, flatNodes } = await import("../public/shared/explore-schema.js");
   const base = { title: "T", nodes: [{ label: "Aorta", fact: "x" }] };
   assert.deepEqual(
     normalizeTopic({ ...base, model3d: { kind: "heart", parts: { Coronary: "coronary-artery" } } }).model3d,
@@ -221,6 +227,30 @@ test("a topic may carry a live 3D model, and an asked subject finds its kit", as
   assert.equal(kitFor("kidney"), null);
   const heart = JSON.parse(fs.readFileSync(new URL("../public/explore/topics/heart.json", import.meta.url)));
   assert.equal(normalizeTopic(heart).model3d.kind, "heart");
+  assert.equal(kitFor("the human brain"), "brain");
+  // our own real models: every part they name is a branch of the topic, and the file is there
+  for (const id of [
+    "human-eye",
+    "human-brain",
+    "heart",
+    "flower-reproduction",
+    "digestive-system",
+    "magnetism",
+    "kidney",
+    "elephant",
+    "mendel-peas",
+    "electric-circuit",
+  ]) {
+    const t = normalizeTopic(
+      JSON.parse(fs.readFileSync(new URL(`../public/explore/topics/${id}.json`, import.meta.url))),
+    );
+    const m = t.model3d.model;
+    assert.ok(fs.existsSync(new URL("../public" + m.src, import.meta.url)), m.src);
+    if (id !== "heart") {
+      const ids = new Set(flatNodes(t).map((f) => f.node.id));
+      for (const k of Object.keys(m.parts)) assert.ok(ids.has(k), `${id}: ${k}`);
+    }
+  }
 });
 
 test("the 3D stage offers focus, where and tappable part names", () => {

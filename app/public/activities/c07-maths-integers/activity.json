@@ -1,0 +1,227 @@
+{
+  "id": "c07-maths-integers",
+  "level": "class-7",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Operations with integers",
+  "icon": "🌡️",
+  "topic": "Adding, subtracting, multiplying and dividing integers",
+  "concept": "maths.number.integer-operations",
+  "sfx": "",
+  "doneText": "Chapter complete! Negative numbers hold no fear.",
+  "steps": [
+    {
+      "label": "Integers on the number line",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose a start and a move. A negative move goes left.",
+        "intro": "Adding a positive number moves right; adding a negative number moves left.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "Start",
+            "min": -10,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Move",
+            "min": -10,
+            "max": 10,
+            "step": 1,
+            "value": -2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "s": "a + b",
+          "m": "a * b"
+        },
+        "picture": "<svg viewBox=\"0 0 720 360\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ind\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"inb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><line x1=\"40\" y1=\"190\" x2=\"680\" y2=\"190\" stroke=\"#3D0E37\" stroke-width=\"4\"/><line x1=\"40\" y1=\"190\" x2=\"40\" y2=\"214\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"40\" y=\"238\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">-20</text><line x1=\"56\" y1=\"190\" x2=\"56\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"72\" y1=\"190\" x2=\"72\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"88\" y1=\"190\" x2=\"88\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"104\" y1=\"190\" x2=\"104\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"120\" y1=\"190\" x2=\"120\" y2=\"214\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"120\" y=\"238\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">-15</text><line x1=\"136\" y1=\"190\" x2=\"136\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"152\" y1=\"190\" x2=\"152\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"168\" y1=\"190\" x2=\"168\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"184\" y1=\"190\" x2=\"184\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"200\" y1=\"190\" x2=\"200\" y2=\"214\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"200\" y=\"238\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">-10</text><line x1=\"216\" y1=\"190\" x2=\"216\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"232\" y1=\"190\" x2=\"232\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"248\" y1=\"190\" x2=\"248\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"264\" y1=\"190\" x2=\"264\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"280\" y1=\"190\" x2=\"280\" y2=\"214\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"280\" y=\"238\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">-5</text><line x1=\"296\" y1=\"190\" x2=\"296\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"312\" y1=\"190\" x2=\"312\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"328\" y1=\"190\" x2=\"328\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"344\" y1=\"190\" x2=\"344\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"360\" y1=\"190\" x2=\"360\" y2=\"214\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"360\" y=\"238\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">0</text><line x1=\"376\" y1=\"190\" x2=\"376\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"392\" y1=\"190\" x2=\"392\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"408\" y1=\"190\" x2=\"408\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"424\" y1=\"190\" x2=\"424\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"440\" y1=\"190\" x2=\"440\" y2=\"214\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"440\" y=\"238\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">5</text><line x1=\"456\" y1=\"190\" x2=\"456\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"472\" y1=\"190\" x2=\"472\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"488\" y1=\"190\" x2=\"488\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"504\" y1=\"190\" x2=\"504\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"520\" y1=\"190\" x2=\"520\" y2=\"214\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"520\" y=\"238\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">10</text><line x1=\"536\" y1=\"190\" x2=\"536\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"552\" y1=\"190\" x2=\"552\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"568\" y1=\"190\" x2=\"568\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"584\" y1=\"190\" x2=\"584\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"600\" y1=\"190\" x2=\"600\" y2=\"214\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"600\" y=\"238\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">15</text><line x1=\"616\" y1=\"190\" x2=\"616\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"632\" y1=\"190\" x2=\"632\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"648\" y1=\"190\" x2=\"648\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"664\" y1=\"190\" x2=\"664\" y2=\"204\" stroke=\"#3D0E37\" stroke-width=\"2\"/><line x1=\"680\" y1=\"190\" x2=\"680\" y2=\"214\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"680\" y=\"238\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">20</text><line x1=\"360\" y1=\"150\" x2=\"{360 + 16 * a}\" y2=\"150\" stroke=\"#631654\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"{360 + 16 * a}\" y1=\"120\" x2=\"{360 + 16 * s}\" y2=\"120\" stroke=\"#E96E24\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"{360 + 16 * s}\" cy=\"190\" r=\"12\" fill=\"#CC3054\"/><text x=\"{360 + 16 * s}\" y=\"100\" font-size=\"24\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{s}</text><g transform=\"translate(360 310)\"><rect x=\"-230.0\" y=\"-40.0\" width=\"460\" height=\"80\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#ind)\"/><text y=\"-6\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">({a}) + ({b}) = {s}</text><text y=\"28\" font-size=\"22\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">({a}) × ({b}) = {m}</text></g></svg>",
+        "solution": {
+          "title": "Sum and product",
+          "lines": ["({a}) + ({b}) = {s}", "({a}) × ({b}) = {m}"]
+        },
+        "goals": [
+          {
+            "text": "Start at minus 8 and land on minus 3.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": -8,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "s",
+                "equals": -3,
+                "tol": 0.001
+              }
+            ],
+            "say": "A move of plus 5 takes you from minus 8 to minus 3."
+          },
+          {
+            "text": "Find two integers whose sum is 1 and whose product is minus 12.",
+            "outputs": [
+              {
+                "id": "s",
+                "equals": 1,
+                "tol": 0.001
+              },
+              {
+                "id": "m",
+                "equals": -12,
+                "tol": 0.001
+              }
+            ],
+            "say": "4 and minus 3: one positive and one negative make a negative product."
+          }
+        ],
+        "doneText": "You can move along the number line!"
+      }
+    },
+    {
+      "label": "Work it out",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each sum onto its answer.",
+        "intro": "Subtracting a negative number is the same as adding a positive one.",
+        "pairs": [
+          [
+            {
+              "text": "(−3) + (−5)"
+            },
+            {
+              "text": "−8"
+            },
+            "Two steps left make 8 left."
+          ],
+          [
+            {
+              "text": "(−3) × (−5)"
+            },
+            {
+              "text": "15"
+            },
+            "Negative times negative is positive."
+          ],
+          [
+            {
+              "text": "7 − (−2)"
+            },
+            {
+              "text": "9"
+            },
+            "Subtracting minus 2 adds 2."
+          ],
+          [
+            {
+              "text": "(−12) ÷ 4"
+            },
+            {
+              "text": "−3"
+            },
+            "Negative divided by positive is negative."
+          ],
+          [
+            {
+              "text": "(−6) + 10"
+            },
+            {
+              "text": "4"
+            },
+            "Ten right from minus 6 is 4."
+          ]
+        ],
+        "doneText": "All worked out!"
+      }
+    },
+    {
+      "label": "Positive or negative?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Without working it out, is the answer positive or negative?",
+        "intro": "Count the negative signs: an even number of them gives a positive product, an odd number gives a negative one.",
+        "bins": [
+          {
+            "id": "p",
+            "label": "➕ Positive"
+          },
+          {
+            "id": "n",
+            "label": "➖ Negative"
+          }
+        ],
+        "items": [
+          {
+            "text": "(−2) × (−3)",
+            "bin": "p",
+            "say": "Two negative signs."
+          },
+          {
+            "text": "(−2) × 3",
+            "bin": "n",
+            "say": "One negative sign."
+          },
+          {
+            "text": "(−1) × (−1) × (−1)",
+            "bin": "n",
+            "say": "Three negative signs."
+          },
+          {
+            "text": "(−8) ÷ (−2)",
+            "bin": "p",
+            "say": "Division follows the same sign rule."
+          },
+          {
+            "text": "5 × (−5)",
+            "bin": "n",
+            "say": "It is minus 25."
+          },
+          {
+            "text": "(−3) × (−3) × (−3) × (−3)",
+            "bin": "p",
+            "say": "Four negative signs: it is 81."
+          }
+        ],
+        "doneText": "Sign rules mastered!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The temperature in Leh was minus 4 degrees at night and rose by 9 degrees in the day. What was it in the day?",
+            "options": ["5°", "13°", "−13°", "−5°"],
+            "answer": 0,
+            "explain": "Minus 4 plus 9 is 5."
+          },
+          {
+            "q": "What is (−7) × (−8)?",
+            "options": ["56", "−56", "−15", "15"],
+            "answer": 0,
+            "explain": "Negative times negative is positive."
+          },
+          {
+            "type": "truefalse",
+            "q": "Subtracting minus 5 is the same as adding 5.",
+            "answer": true,
+            "explain": "Taking away a debt makes you richer."
+          }
+        ]
+      }
+    }
+  ]
+}

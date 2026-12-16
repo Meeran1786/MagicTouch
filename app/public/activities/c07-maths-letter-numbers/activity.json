@@ -1,0 +1,205 @@
+{
+  "id": "c07-maths-letter-numbers",
+  "level": "class-7",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Expressions using letter-numbers",
+  "icon": "🧩",
+  "topic": "Letters for numbers, patterns and rules, like terms, simplifying and evaluating",
+  "concept": "maths.algebra.expressions-7",
+  "sfx": "",
+  "doneText": "Chapter complete! Letters now work for you.",
+  "steps": [
+    {
+      "label": "A matchstick rule",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the number of squares. How many matchsticks do you need?",
+        "intro": "A letter-number like n can stand for any number. Each new square adds 3 sticks, so n squares need 3n plus 1.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Squares, n",
+            "min": 1,
+            "max": 12,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "s": "3 * n + 1"
+        },
+        "picture": "<svg viewBox=\"0 0 720 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ltd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"ltb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><line x1=\"60\" y1=\"80\" x2=\"60\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/><g opacity=\"{min(1, max(0, n - 0))}\"><line x1=\"60\" y1=\"80\" x2=\"112\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"132\" x2=\"112\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"112\" y1=\"80\" x2=\"112\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"112\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g opacity=\"{min(1, max(0, n - 1))}\"><line x1=\"112\" y1=\"80\" x2=\"164\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"112\" y1=\"132\" x2=\"164\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"164\" y1=\"80\" x2=\"164\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"164\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g opacity=\"{min(1, max(0, n - 2))}\"><line x1=\"164\" y1=\"80\" x2=\"216\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"164\" y1=\"132\" x2=\"216\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"216\" y1=\"80\" x2=\"216\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"216\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g opacity=\"{min(1, max(0, n - 3))}\"><line x1=\"216\" y1=\"80\" x2=\"268\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"216\" y1=\"132\" x2=\"268\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"268\" y1=\"80\" x2=\"268\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"268\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g opacity=\"{min(1, max(0, n - 4))}\"><line x1=\"268\" y1=\"80\" x2=\"320\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"268\" y1=\"132\" x2=\"320\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"320\" y1=\"80\" x2=\"320\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"320\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g opacity=\"{min(1, max(0, n - 5))}\"><line x1=\"320\" y1=\"80\" x2=\"372\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"320\" y1=\"132\" x2=\"372\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"372\" y1=\"80\" x2=\"372\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"372\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g opacity=\"{min(1, max(0, n - 6))}\"><line x1=\"372\" y1=\"80\" x2=\"424\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"372\" y1=\"132\" x2=\"424\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"424\" y1=\"80\" x2=\"424\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"424\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g opacity=\"{min(1, max(0, n - 7))}\"><line x1=\"424\" y1=\"80\" x2=\"476\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"424\" y1=\"132\" x2=\"476\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"476\" y1=\"80\" x2=\"476\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"476\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g opacity=\"{min(1, max(0, n - 8))}\"><line x1=\"476\" y1=\"80\" x2=\"528\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"476\" y1=\"132\" x2=\"528\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"528\" y1=\"80\" x2=\"528\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"528\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g opacity=\"{min(1, max(0, n - 9))}\"><line x1=\"528\" y1=\"80\" x2=\"580\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"528\" y1=\"132\" x2=\"580\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"580\" y1=\"80\" x2=\"580\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"580\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g opacity=\"{min(1, max(0, n - 10))}\"><line x1=\"580\" y1=\"80\" x2=\"632\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"580\" y1=\"132\" x2=\"632\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"632\" y1=\"80\" x2=\"632\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"632\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g opacity=\"{min(1, max(0, n - 11))}\"><line x1=\"632\" y1=\"80\" x2=\"684\" y2=\"80\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"632\" y1=\"132\" x2=\"684\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"684\" y1=\"80\" x2=\"684\" y2=\"132\" stroke=\"#E96E24\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"684\" cy=\"80\" r=\"5\" fill=\"#CC3054\"/></g><g transform=\"translate(360 260)\"><rect x=\"-230.0\" y=\"-65.0\" width=\"460\" height=\"130\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#ltd)\"/><text y=\"-26\" font-size=\"22\" font-weight=\"700\" fill=\"#3D0E37\" text-anchor=\"middle\">{n} squares need 3 × {n} + 1 sticks</text><text y=\"30\" font-size=\"38\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">= {s} matchsticks</text></g></svg>",
+        "solution": {
+          "title": "The rule",
+          "lines": ["sticks = 3n + 1", "= 3 × {n} + 1 = {s}"]
+        },
+        "goals": [
+          {
+            "text": "You have 31 matchsticks. How many squares can you make?",
+            "outputs": [
+              {
+                "id": "s",
+                "equals": 31,
+                "tol": 0.001
+              }
+            ],
+            "say": "3 times 10 plus 1 is 31: ten squares."
+          },
+          {
+            "text": "Now use exactly 22 matchsticks.",
+            "outputs": [
+              {
+                "id": "s",
+                "equals": 22,
+                "tol": 0.001
+              }
+            ],
+            "say": "7 squares: 21 plus 1."
+          }
+        ],
+        "doneText": "You found the rule!"
+      }
+    },
+    {
+      "label": "Words into expressions",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each sentence onto its expression.",
+        "intro": "Let the letter stand for the unknown number.",
+        "pairs": [
+          [
+            {
+              "text": "5 more than a number"
+            },
+            {
+              "text": "x + 5"
+            },
+            "Add 5."
+          ],
+          [
+            {
+              "text": "Twice a number"
+            },
+            {
+              "text": "2x"
+            },
+            "Multiply by 2."
+          ],
+          [
+            {
+              "text": "3 less than a number"
+            },
+            {
+              "text": "x − 3"
+            },
+            "Take away 3."
+          ],
+          [
+            {
+              "text": "A number divided into 4 equal parts"
+            },
+            {
+              "text": "x/4"
+            },
+            "Divide by 4."
+          ],
+          [
+            {
+              "text": "Perimeter of a square of side a"
+            },
+            {
+              "text": "4a"
+            },
+            "Four equal sides."
+          ]
+        ],
+        "doneText": "Words turned into algebra!"
+      }
+    },
+    {
+      "label": "Like terms or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Can these two terms be added into one?",
+        "intro": "Like terms have exactly the same letters. Only like terms can be combined.",
+        "bins": [
+          {
+            "id": "y",
+            "label": "✅ Like terms"
+          },
+          {
+            "id": "n",
+            "label": "❌ Unlike terms"
+          }
+        ],
+        "items": [
+          {
+            "text": "3x and 5x",
+            "bin": "y",
+            "say": "Together they make 8x."
+          },
+          {
+            "text": "7a and a",
+            "bin": "y",
+            "say": "Together they make 8a."
+          },
+          {
+            "text": "2xy and 9xy",
+            "bin": "y",
+            "say": "Same letters x and y."
+          },
+          {
+            "text": "4x and 4y",
+            "bin": "n",
+            "say": "Different letters."
+          },
+          {
+            "text": "5a and 5",
+            "bin": "n",
+            "say": "One has a letter, one does not."
+          },
+          {
+            "text": "x and x²",
+            "bin": "n",
+            "say": "x squared is not like x."
+          }
+        ],
+        "doneText": "Terms sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Simplify 4x + 3 + 2x − 1.",
+            "options": ["6x + 2", "8x", "6x + 4", "2x + 2"],
+            "answer": 0,
+            "explain": "Add the x terms and the numbers separately."
+          },
+          {
+            "q": "What is 2n + 5 when n is 4?",
+            "options": ["13", "11", "29", "9"],
+            "answer": 0,
+            "explain": "2 times 4 is 8, plus 5 is 13."
+          },
+          {
+            "type": "truefalse",
+            "q": "In 3n + 1, the letter n can only stand for one number.",
+            "answer": false,
+            "explain": "It stands for any number of squares."
+          }
+        ]
+      }
+    }
+  ]
+}

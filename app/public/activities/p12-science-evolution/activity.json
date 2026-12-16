@@ -1,0 +1,205 @@
+{
+  "id": "p12-science-evolution",
+  "level": "inter-2",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Evolution",
+  "icon": "🐒",
+  "topic": "Origin of life, evidence, natural selection, Hardy–Weinberg and human evolution",
+  "concept": "science.bio12.evolution",
+  "sfx": "",
+  "doneText": "Chapter complete! Life keeps changing.",
+  "steps": [
+    {
+      "label": "Hardy–Weinberg balance",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change how common allele a is. Watch 100 people of the population.",
+        "intro": "If nothing disturbs a population, allele frequencies stay the same: p squared plus 2 p q plus q squared equals 1. Evolution is a change in these frequencies.",
+        "sliders": [
+          {
+            "id": "q",
+            "label": "Frequency of allele a",
+            "min": 0.1,
+            "max": 0.9,
+            "step": 0.1,
+            "value": 0.7,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "p": "round((1 - q) * 10) / 10",
+          "AA": "round(100 * (1 - q) ^ 2)",
+          "aa": "round(100 * q ^ 2)",
+          "Aa": "100 - round(100 * (1 - q) ^ 2) - round(100 * q ^ 2)"
+        },
+        "picture": "<svg viewBox=\"0 0 800 345\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"evd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"evb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"20\" y=\"22\" width=\"400\" height=\"300\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#E2D6DE\" stroke-width=\"3\" filter=\"url(#evd)\"/><circle cx=\"50\" cy=\"50\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 0))}\"/><circle cx=\"50\" cy=\"50\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 0)) * min(1, max(0, 0 + 1 - AA))}\"/><circle cx=\"50\" cy=\"50\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 0 + 1 - AA - Aa))}\"/><circle cx=\"84\" cy=\"50\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 1))}\"/><circle cx=\"84\" cy=\"50\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 1)) * min(1, max(0, 1 + 1 - AA))}\"/><circle cx=\"84\" cy=\"50\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 1 + 1 - AA - Aa))}\"/><circle cx=\"118\" cy=\"50\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 2))}\"/><circle cx=\"118\" cy=\"50\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 2)) * min(1, max(0, 2 + 1 - AA))}\"/><circle cx=\"118\" cy=\"50\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 2 + 1 - AA - Aa))}\"/><circle cx=\"152\" cy=\"50\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 3))}\"/><circle cx=\"152\" cy=\"50\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 3)) * min(1, max(0, 3 + 1 - AA))}\"/><circle cx=\"152\" cy=\"50\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 3 + 1 - AA - Aa))}\"/><circle cx=\"186\" cy=\"50\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 4))}\"/><circle cx=\"186\" cy=\"50\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 4)) * min(1, max(0, 4 + 1 - AA))}\"/><circle cx=\"186\" cy=\"50\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 4 + 1 - AA - Aa))}\"/><circle cx=\"220\" cy=\"50\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 5))}\"/><circle cx=\"220\" cy=\"50\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 5)) * min(1, max(0, 5 + 1 - AA))}\"/><circle cx=\"220\" cy=\"50\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 5 + 1 - AA - Aa))}\"/><circle cx=\"254\" cy=\"50\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 6))}\"/><circle cx=\"254\" cy=\"50\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 6)) * min(1, max(0, 6 + 1 - AA))}\"/><circle cx=\"254\" cy=\"50\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 6 + 1 - AA - Aa))}\"/><circle cx=\"288\" cy=\"50\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 7))}\"/><circle cx=\"288\" cy=\"50\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 7)) * min(1, max(0, 7 + 1 - AA))}\"/><circle cx=\"288\" cy=\"50\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 7 + 1 - AA - Aa))}\"/><circle cx=\"322\" cy=\"50\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 8))}\"/><circle cx=\"322\" cy=\"50\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 8)) * min(1, max(0, 8 + 1 - AA))}\"/><circle cx=\"322\" cy=\"50\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 8 + 1 - AA - Aa))}\"/><circle cx=\"356\" cy=\"50\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 9))}\"/><circle cx=\"356\" cy=\"50\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 9)) * min(1, max(0, 9 + 1 - AA))}\"/><circle cx=\"356\" cy=\"50\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 9 + 1 - AA - Aa))}\"/><circle cx=\"50\" cy=\"78\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 10))}\"/><circle cx=\"50\" cy=\"78\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 10)) * min(1, max(0, 10 + 1 - AA))}\"/><circle cx=\"50\" cy=\"78\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 10 + 1 - AA - Aa))}\"/><circle cx=\"84\" cy=\"78\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 11))}\"/><circle cx=\"84\" cy=\"78\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 11)) * min(1, max(0, 11 + 1 - AA))}\"/><circle cx=\"84\" cy=\"78\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 11 + 1 - AA - Aa))}\"/><circle cx=\"118\" cy=\"78\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 12))}\"/><circle cx=\"118\" cy=\"78\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 12)) * min(1, max(0, 12 + 1 - AA))}\"/><circle cx=\"118\" cy=\"78\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 12 + 1 - AA - Aa))}\"/><circle cx=\"152\" cy=\"78\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 13))}\"/><circle cx=\"152\" cy=\"78\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 13)) * min(1, max(0, 13 + 1 - AA))}\"/><circle cx=\"152\" cy=\"78\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 13 + 1 - AA - Aa))}\"/><circle cx=\"186\" cy=\"78\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 14))}\"/><circle cx=\"186\" cy=\"78\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 14)) * min(1, max(0, 14 + 1 - AA))}\"/><circle cx=\"186\" cy=\"78\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 14 + 1 - AA - Aa))}\"/><circle cx=\"220\" cy=\"78\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 15))}\"/><circle cx=\"220\" cy=\"78\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 15)) * min(1, max(0, 15 + 1 - AA))}\"/><circle cx=\"220\" cy=\"78\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 15 + 1 - AA - Aa))}\"/><circle cx=\"254\" cy=\"78\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 16))}\"/><circle cx=\"254\" cy=\"78\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 16)) * min(1, max(0, 16 + 1 - AA))}\"/><circle cx=\"254\" cy=\"78\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 16 + 1 - AA - Aa))}\"/><circle cx=\"288\" cy=\"78\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 17))}\"/><circle cx=\"288\" cy=\"78\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 17)) * min(1, max(0, 17 + 1 - AA))}\"/><circle cx=\"288\" cy=\"78\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 17 + 1 - AA - Aa))}\"/><circle cx=\"322\" cy=\"78\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 18))}\"/><circle cx=\"322\" cy=\"78\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 18)) * min(1, max(0, 18 + 1 - AA))}\"/><circle cx=\"322\" cy=\"78\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 18 + 1 - AA - Aa))}\"/><circle cx=\"356\" cy=\"78\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 19))}\"/><circle cx=\"356\" cy=\"78\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 19)) * min(1, max(0, 19 + 1 - AA))}\"/><circle cx=\"356\" cy=\"78\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 19 + 1 - AA - Aa))}\"/><circle cx=\"50\" cy=\"106\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 20))}\"/><circle cx=\"50\" cy=\"106\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 20)) * min(1, max(0, 20 + 1 - AA))}\"/><circle cx=\"50\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 20 + 1 - AA - Aa))}\"/><circle cx=\"84\" cy=\"106\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 21))}\"/><circle cx=\"84\" cy=\"106\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 21)) * min(1, max(0, 21 + 1 - AA))}\"/><circle cx=\"84\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 21 + 1 - AA - Aa))}\"/><circle cx=\"118\" cy=\"106\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 22))}\"/><circle cx=\"118\" cy=\"106\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 22)) * min(1, max(0, 22 + 1 - AA))}\"/><circle cx=\"118\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 22 + 1 - AA - Aa))}\"/><circle cx=\"152\" cy=\"106\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 23))}\"/><circle cx=\"152\" cy=\"106\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 23)) * min(1, max(0, 23 + 1 - AA))}\"/><circle cx=\"152\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 23 + 1 - AA - Aa))}\"/><circle cx=\"186\" cy=\"106\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 24))}\"/><circle cx=\"186\" cy=\"106\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 24)) * min(1, max(0, 24 + 1 - AA))}\"/><circle cx=\"186\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 24 + 1 - AA - Aa))}\"/><circle cx=\"220\" cy=\"106\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 25))}\"/><circle cx=\"220\" cy=\"106\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 25)) * min(1, max(0, 25 + 1 - AA))}\"/><circle cx=\"220\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 25 + 1 - AA - Aa))}\"/><circle cx=\"254\" cy=\"106\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 26))}\"/><circle cx=\"254\" cy=\"106\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 26)) * min(1, max(0, 26 + 1 - AA))}\"/><circle cx=\"254\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 26 + 1 - AA - Aa))}\"/><circle cx=\"288\" cy=\"106\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 27))}\"/><circle cx=\"288\" cy=\"106\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 27)) * min(1, max(0, 27 + 1 - AA))}\"/><circle cx=\"288\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 27 + 1 - AA - Aa))}\"/><circle cx=\"322\" cy=\"106\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 28))}\"/><circle cx=\"322\" cy=\"106\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 28)) * min(1, max(0, 28 + 1 - AA))}\"/><circle cx=\"322\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 28 + 1 - AA - Aa))}\"/><circle cx=\"356\" cy=\"106\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 29))}\"/><circle cx=\"356\" cy=\"106\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 29)) * min(1, max(0, 29 + 1 - AA))}\"/><circle cx=\"356\" cy=\"106\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 29 + 1 - AA - Aa))}\"/><circle cx=\"50\" cy=\"134\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 30))}\"/><circle cx=\"50\" cy=\"134\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 30)) * min(1, max(0, 30 + 1 - AA))}\"/><circle cx=\"50\" cy=\"134\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 30 + 1 - AA - Aa))}\"/><circle cx=\"84\" cy=\"134\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 31))}\"/><circle cx=\"84\" cy=\"134\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 31)) * min(1, max(0, 31 + 1 - AA))}\"/><circle cx=\"84\" cy=\"134\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 31 + 1 - AA - Aa))}\"/><circle cx=\"118\" cy=\"134\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 32))}\"/><circle cx=\"118\" cy=\"134\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 32)) * min(1, max(0, 32 + 1 - AA))}\"/><circle cx=\"118\" cy=\"134\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 32 + 1 - AA - Aa))}\"/><circle cx=\"152\" cy=\"134\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 33))}\"/><circle cx=\"152\" cy=\"134\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 33)) * min(1, max(0, 33 + 1 - AA))}\"/><circle cx=\"152\" cy=\"134\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 33 + 1 - AA - Aa))}\"/><circle cx=\"186\" cy=\"134\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 34))}\"/><circle cx=\"186\" cy=\"134\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 34)) * min(1, max(0, 34 + 1 - AA))}\"/><circle cx=\"186\" cy=\"134\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 34 + 1 - AA - Aa))}\"/><circle cx=\"220\" cy=\"134\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 35))}\"/><circle cx=\"220\" cy=\"134\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 35)) * min(1, max(0, 35 + 1 - AA))}\"/><circle cx=\"220\" cy=\"134\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 35 + 1 - AA - Aa))}\"/><circle cx=\"254\" cy=\"134\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 36))}\"/><circle cx=\"254\" cy=\"134\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 36)) * min(1, max(0, 36 + 1 - AA))}\"/><circle cx=\"254\" cy=\"134\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 36 + 1 - AA - Aa))}\"/><circle cx=\"288\" cy=\"134\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 37))}\"/><circle cx=\"288\" cy=\"134\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 37)) * min(1, max(0, 37 + 1 - AA))}\"/><circle cx=\"288\" cy=\"134\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 37 + 1 - AA - Aa))}\"/><circle cx=\"322\" cy=\"134\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 38))}\"/><circle cx=\"322\" cy=\"134\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 38)) * min(1, max(0, 38 + 1 - AA))}\"/><circle cx=\"322\" cy=\"134\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 38 + 1 - AA - Aa))}\"/><circle cx=\"356\" cy=\"134\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 39))}\"/><circle cx=\"356\" cy=\"134\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 39)) * min(1, max(0, 39 + 1 - AA))}\"/><circle cx=\"356\" cy=\"134\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 39 + 1 - AA - Aa))}\"/><circle cx=\"50\" cy=\"162\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 40))}\"/><circle cx=\"50\" cy=\"162\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 40)) * min(1, max(0, 40 + 1 - AA))}\"/><circle cx=\"50\" cy=\"162\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 40 + 1 - AA - Aa))}\"/><circle cx=\"84\" cy=\"162\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 41))}\"/><circle cx=\"84\" cy=\"162\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 41)) * min(1, max(0, 41 + 1 - AA))}\"/><circle cx=\"84\" cy=\"162\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 41 + 1 - AA - Aa))}\"/><circle cx=\"118\" cy=\"162\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 42))}\"/><circle cx=\"118\" cy=\"162\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 42)) * min(1, max(0, 42 + 1 - AA))}\"/><circle cx=\"118\" cy=\"162\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 42 + 1 - AA - Aa))}\"/><circle cx=\"152\" cy=\"162\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 43))}\"/><circle cx=\"152\" cy=\"162\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 43)) * min(1, max(0, 43 + 1 - AA))}\"/><circle cx=\"152\" cy=\"162\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 43 + 1 - AA - Aa))}\"/><circle cx=\"186\" cy=\"162\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 44))}\"/><circle cx=\"186\" cy=\"162\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 44)) * min(1, max(0, 44 + 1 - AA))}\"/><circle cx=\"186\" cy=\"162\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 44 + 1 - AA - Aa))}\"/><circle cx=\"220\" cy=\"162\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 45))}\"/><circle cx=\"220\" cy=\"162\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 45)) * min(1, max(0, 45 + 1 - AA))}\"/><circle cx=\"220\" cy=\"162\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 45 + 1 - AA - Aa))}\"/><circle cx=\"254\" cy=\"162\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 46))}\"/><circle cx=\"254\" cy=\"162\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 46)) * min(1, max(0, 46 + 1 - AA))}\"/><circle cx=\"254\" cy=\"162\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 46 + 1 - AA - Aa))}\"/><circle cx=\"288\" cy=\"162\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 47))}\"/><circle cx=\"288\" cy=\"162\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 47)) * min(1, max(0, 47 + 1 - AA))}\"/><circle cx=\"288\" cy=\"162\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 47 + 1 - AA - Aa))}\"/><circle cx=\"322\" cy=\"162\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 48))}\"/><circle cx=\"322\" cy=\"162\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 48)) * min(1, max(0, 48 + 1 - AA))}\"/><circle cx=\"322\" cy=\"162\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 48 + 1 - AA - Aa))}\"/><circle cx=\"356\" cy=\"162\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 49))}\"/><circle cx=\"356\" cy=\"162\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 49)) * min(1, max(0, 49 + 1 - AA))}\"/><circle cx=\"356\" cy=\"162\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 49 + 1 - AA - Aa))}\"/><circle cx=\"50\" cy=\"190\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 50))}\"/><circle cx=\"50\" cy=\"190\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 50)) * min(1, max(0, 50 + 1 - AA))}\"/><circle cx=\"50\" cy=\"190\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 50 + 1 - AA - Aa))}\"/><circle cx=\"84\" cy=\"190\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 51))}\"/><circle cx=\"84\" cy=\"190\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 51)) * min(1, max(0, 51 + 1 - AA))}\"/><circle cx=\"84\" cy=\"190\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 51 + 1 - AA - Aa))}\"/><circle cx=\"118\" cy=\"190\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 52))}\"/><circle cx=\"118\" cy=\"190\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 52)) * min(1, max(0, 52 + 1 - AA))}\"/><circle cx=\"118\" cy=\"190\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 52 + 1 - AA - Aa))}\"/><circle cx=\"152\" cy=\"190\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 53))}\"/><circle cx=\"152\" cy=\"190\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 53)) * min(1, max(0, 53 + 1 - AA))}\"/><circle cx=\"152\" cy=\"190\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 53 + 1 - AA - Aa))}\"/><circle cx=\"186\" cy=\"190\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 54))}\"/><circle cx=\"186\" cy=\"190\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 54)) * min(1, max(0, 54 + 1 - AA))}\"/><circle cx=\"186\" cy=\"190\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 54 + 1 - AA - Aa))}\"/><circle cx=\"220\" cy=\"190\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 55))}\"/><circle cx=\"220\" cy=\"190\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 55)) * min(1, max(0, 55 + 1 - AA))}\"/><circle cx=\"220\" cy=\"190\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 55 + 1 - AA - Aa))}\"/><circle cx=\"254\" cy=\"190\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 56))}\"/><circle cx=\"254\" cy=\"190\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 56)) * min(1, max(0, 56 + 1 - AA))}\"/><circle cx=\"254\" cy=\"190\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 56 + 1 - AA - Aa))}\"/><circle cx=\"288\" cy=\"190\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 57))}\"/><circle cx=\"288\" cy=\"190\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 57)) * min(1, max(0, 57 + 1 - AA))}\"/><circle cx=\"288\" cy=\"190\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 57 + 1 - AA - Aa))}\"/><circle cx=\"322\" cy=\"190\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 58))}\"/><circle cx=\"322\" cy=\"190\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 58)) * min(1, max(0, 58 + 1 - AA))}\"/><circle cx=\"322\" cy=\"190\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 58 + 1 - AA - Aa))}\"/><circle cx=\"356\" cy=\"190\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 59))}\"/><circle cx=\"356\" cy=\"190\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 59)) * min(1, max(0, 59 + 1 - AA))}\"/><circle cx=\"356\" cy=\"190\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 59 + 1 - AA - Aa))}\"/><circle cx=\"50\" cy=\"218\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 60))}\"/><circle cx=\"50\" cy=\"218\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 60)) * min(1, max(0, 60 + 1 - AA))}\"/><circle cx=\"50\" cy=\"218\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 60 + 1 - AA - Aa))}\"/><circle cx=\"84\" cy=\"218\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 61))}\"/><circle cx=\"84\" cy=\"218\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 61)) * min(1, max(0, 61 + 1 - AA))}\"/><circle cx=\"84\" cy=\"218\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 61 + 1 - AA - Aa))}\"/><circle cx=\"118\" cy=\"218\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 62))}\"/><circle cx=\"118\" cy=\"218\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 62)) * min(1, max(0, 62 + 1 - AA))}\"/><circle cx=\"118\" cy=\"218\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 62 + 1 - AA - Aa))}\"/><circle cx=\"152\" cy=\"218\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 63))}\"/><circle cx=\"152\" cy=\"218\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 63)) * min(1, max(0, 63 + 1 - AA))}\"/><circle cx=\"152\" cy=\"218\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 63 + 1 - AA - Aa))}\"/><circle cx=\"186\" cy=\"218\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 64))}\"/><circle cx=\"186\" cy=\"218\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 64)) * min(1, max(0, 64 + 1 - AA))}\"/><circle cx=\"186\" cy=\"218\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 64 + 1 - AA - Aa))}\"/><circle cx=\"220\" cy=\"218\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 65))}\"/><circle cx=\"220\" cy=\"218\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 65)) * min(1, max(0, 65 + 1 - AA))}\"/><circle cx=\"220\" cy=\"218\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 65 + 1 - AA - Aa))}\"/><circle cx=\"254\" cy=\"218\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 66))}\"/><circle cx=\"254\" cy=\"218\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 66)) * min(1, max(0, 66 + 1 - AA))}\"/><circle cx=\"254\" cy=\"218\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 66 + 1 - AA - Aa))}\"/><circle cx=\"288\" cy=\"218\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 67))}\"/><circle cx=\"288\" cy=\"218\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 67)) * min(1, max(0, 67 + 1 - AA))}\"/><circle cx=\"288\" cy=\"218\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 67 + 1 - AA - Aa))}\"/><circle cx=\"322\" cy=\"218\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 68))}\"/><circle cx=\"322\" cy=\"218\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 68)) * min(1, max(0, 68 + 1 - AA))}\"/><circle cx=\"322\" cy=\"218\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 68 + 1 - AA - Aa))}\"/><circle cx=\"356\" cy=\"218\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 69))}\"/><circle cx=\"356\" cy=\"218\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 69)) * min(1, max(0, 69 + 1 - AA))}\"/><circle cx=\"356\" cy=\"218\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 69 + 1 - AA - Aa))}\"/><circle cx=\"50\" cy=\"246\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 70))}\"/><circle cx=\"50\" cy=\"246\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 70)) * min(1, max(0, 70 + 1 - AA))}\"/><circle cx=\"50\" cy=\"246\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 70 + 1 - AA - Aa))}\"/><circle cx=\"84\" cy=\"246\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 71))}\"/><circle cx=\"84\" cy=\"246\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 71)) * min(1, max(0, 71 + 1 - AA))}\"/><circle cx=\"84\" cy=\"246\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 71 + 1 - AA - Aa))}\"/><circle cx=\"118\" cy=\"246\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 72))}\"/><circle cx=\"118\" cy=\"246\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 72)) * min(1, max(0, 72 + 1 - AA))}\"/><circle cx=\"118\" cy=\"246\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 72 + 1 - AA - Aa))}\"/><circle cx=\"152\" cy=\"246\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 73))}\"/><circle cx=\"152\" cy=\"246\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 73)) * min(1, max(0, 73 + 1 - AA))}\"/><circle cx=\"152\" cy=\"246\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 73 + 1 - AA - Aa))}\"/><circle cx=\"186\" cy=\"246\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 74))}\"/><circle cx=\"186\" cy=\"246\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 74)) * min(1, max(0, 74 + 1 - AA))}\"/><circle cx=\"186\" cy=\"246\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 74 + 1 - AA - Aa))}\"/><circle cx=\"220\" cy=\"246\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 75))}\"/><circle cx=\"220\" cy=\"246\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 75)) * min(1, max(0, 75 + 1 - AA))}\"/><circle cx=\"220\" cy=\"246\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 75 + 1 - AA - Aa))}\"/><circle cx=\"254\" cy=\"246\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 76))}\"/><circle cx=\"254\" cy=\"246\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 76)) * min(1, max(0, 76 + 1 - AA))}\"/><circle cx=\"254\" cy=\"246\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 76 + 1 - AA - Aa))}\"/><circle cx=\"288\" cy=\"246\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 77))}\"/><circle cx=\"288\" cy=\"246\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 77)) * min(1, max(0, 77 + 1 - AA))}\"/><circle cx=\"288\" cy=\"246\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 77 + 1 - AA - Aa))}\"/><circle cx=\"322\" cy=\"246\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 78))}\"/><circle cx=\"322\" cy=\"246\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 78)) * min(1, max(0, 78 + 1 - AA))}\"/><circle cx=\"322\" cy=\"246\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 78 + 1 - AA - Aa))}\"/><circle cx=\"356\" cy=\"246\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 79))}\"/><circle cx=\"356\" cy=\"246\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 79)) * min(1, max(0, 79 + 1 - AA))}\"/><circle cx=\"356\" cy=\"246\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 79 + 1 - AA - Aa))}\"/><circle cx=\"50\" cy=\"274\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 80))}\"/><circle cx=\"50\" cy=\"274\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 80)) * min(1, max(0, 80 + 1 - AA))}\"/><circle cx=\"50\" cy=\"274\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 80 + 1 - AA - Aa))}\"/><circle cx=\"84\" cy=\"274\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 81))}\"/><circle cx=\"84\" cy=\"274\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 81)) * min(1, max(0, 81 + 1 - AA))}\"/><circle cx=\"84\" cy=\"274\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 81 + 1 - AA - Aa))}\"/><circle cx=\"118\" cy=\"274\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 82))}\"/><circle cx=\"118\" cy=\"274\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 82)) * min(1, max(0, 82 + 1 - AA))}\"/><circle cx=\"118\" cy=\"274\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 82 + 1 - AA - Aa))}\"/><circle cx=\"152\" cy=\"274\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 83))}\"/><circle cx=\"152\" cy=\"274\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 83)) * min(1, max(0, 83 + 1 - AA))}\"/><circle cx=\"152\" cy=\"274\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 83 + 1 - AA - Aa))}\"/><circle cx=\"186\" cy=\"274\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 84))}\"/><circle cx=\"186\" cy=\"274\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 84)) * min(1, max(0, 84 + 1 - AA))}\"/><circle cx=\"186\" cy=\"274\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 84 + 1 - AA - Aa))}\"/><circle cx=\"220\" cy=\"274\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 85))}\"/><circle cx=\"220\" cy=\"274\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 85)) * min(1, max(0, 85 + 1 - AA))}\"/><circle cx=\"220\" cy=\"274\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 85 + 1 - AA - Aa))}\"/><circle cx=\"254\" cy=\"274\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 86))}\"/><circle cx=\"254\" cy=\"274\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 86)) * min(1, max(0, 86 + 1 - AA))}\"/><circle cx=\"254\" cy=\"274\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 86 + 1 - AA - Aa))}\"/><circle cx=\"288\" cy=\"274\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 87))}\"/><circle cx=\"288\" cy=\"274\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 87)) * min(1, max(0, 87 + 1 - AA))}\"/><circle cx=\"288\" cy=\"274\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 87 + 1 - AA - Aa))}\"/><circle cx=\"322\" cy=\"274\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 88))}\"/><circle cx=\"322\" cy=\"274\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 88)) * min(1, max(0, 88 + 1 - AA))}\"/><circle cx=\"322\" cy=\"274\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 88 + 1 - AA - Aa))}\"/><circle cx=\"356\" cy=\"274\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 89))}\"/><circle cx=\"356\" cy=\"274\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 89)) * min(1, max(0, 89 + 1 - AA))}\"/><circle cx=\"356\" cy=\"274\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 89 + 1 - AA - Aa))}\"/><circle cx=\"50\" cy=\"302\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 90))}\"/><circle cx=\"50\" cy=\"302\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 90)) * min(1, max(0, 90 + 1 - AA))}\"/><circle cx=\"50\" cy=\"302\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 90 + 1 - AA - Aa))}\"/><circle cx=\"84\" cy=\"302\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 91))}\"/><circle cx=\"84\" cy=\"302\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 91)) * min(1, max(0, 91 + 1 - AA))}\"/><circle cx=\"84\" cy=\"302\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 91 + 1 - AA - Aa))}\"/><circle cx=\"118\" cy=\"302\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 92))}\"/><circle cx=\"118\" cy=\"302\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 92)) * min(1, max(0, 92 + 1 - AA))}\"/><circle cx=\"118\" cy=\"302\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 92 + 1 - AA - Aa))}\"/><circle cx=\"152\" cy=\"302\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 93))}\"/><circle cx=\"152\" cy=\"302\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 93)) * min(1, max(0, 93 + 1 - AA))}\"/><circle cx=\"152\" cy=\"302\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 93 + 1 - AA - Aa))}\"/><circle cx=\"186\" cy=\"302\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 94))}\"/><circle cx=\"186\" cy=\"302\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 94)) * min(1, max(0, 94 + 1 - AA))}\"/><circle cx=\"186\" cy=\"302\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 94 + 1 - AA - Aa))}\"/><circle cx=\"220\" cy=\"302\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 95))}\"/><circle cx=\"220\" cy=\"302\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 95)) * min(1, max(0, 95 + 1 - AA))}\"/><circle cx=\"220\" cy=\"302\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 95 + 1 - AA - Aa))}\"/><circle cx=\"254\" cy=\"302\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 96))}\"/><circle cx=\"254\" cy=\"302\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 96)) * min(1, max(0, 96 + 1 - AA))}\"/><circle cx=\"254\" cy=\"302\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 96 + 1 - AA - Aa))}\"/><circle cx=\"288\" cy=\"302\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 97))}\"/><circle cx=\"288\" cy=\"302\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 97)) * min(1, max(0, 97 + 1 - AA))}\"/><circle cx=\"288\" cy=\"302\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 97 + 1 - AA - Aa))}\"/><circle cx=\"322\" cy=\"302\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 98))}\"/><circle cx=\"322\" cy=\"302\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 98)) * min(1, max(0, 98 + 1 - AA))}\"/><circle cx=\"322\" cy=\"302\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 98 + 1 - AA - Aa))}\"/><circle cx=\"356\" cy=\"302\" r=\"11\" fill=\"#2FA86A\" opacity=\"{min(1, max(0, AA - 99))}\"/><circle cx=\"356\" cy=\"302\" r=\"11\" fill=\"#F3A328\" opacity=\"{min(1, max(0, AA + Aa - 99)) * min(1, max(0, 99 + 1 - AA))}\"/><circle cx=\"356\" cy=\"302\" r=\"11\" fill=\"#CC3054\" opacity=\"{min(1, max(0, 99 + 1 - AA - Aa))}\"/><g transform=\"translate(610 172)\"><rect x=\"-145.0\" y=\"-130.0\" width=\"290\" height=\"260\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#evd)\"/><text y=\"-80\" font-size=\"22\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">AA  {AA} in 100</text><text y=\"-40\" font-size=\"22\" font-weight=\"800\" fill=\"#B9770E\" text-anchor=\"middle\">Aa  {Aa} in 100</text><text y=\"0\" font-size=\"22\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">aa  {aa} in 100</text><text y=\"50\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">p = {p}, q = {q}</text></g></svg>",
+        "solution": {
+          "title": "Genotypes in 100 people",
+          "lines": ["AA {AA}, Aa {Aa}, aa {aa}", "p² + 2pq + q² = 1"]
+        },
+        "goals": [
+          {
+            "text": "9 people in 100 show the recessive trait. Find the frequency of allele a.",
+            "outputs": [
+              {
+                "id": "aa",
+                "equals": 9,
+                "tol": 0.001
+              }
+            ],
+            "say": "q squared is 0.09, so q is 0.3."
+          },
+          {
+            "text": "Now make carriers, the Aa people, as many as they can be.",
+            "outputs": [
+              {
+                "id": "Aa",
+                "equals": 50,
+                "tol": 0.001
+              }
+            ],
+            "say": "Half the people are carriers when p and q are both 0.5."
+          }
+        ],
+        "doneText": "You can do population genetics!"
+      }
+    },
+    {
+      "label": "The human family",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put our ancestors in order, oldest first.",
+        "intro": "Over millions of years the brain grew larger and our ancestors began to walk upright, make tools and use fire.",
+        "items": [
+          {
+            "icon": "🐵",
+            "text": "Dryopithecus, an ape-like ancestor",
+            "say": "About fifteen million years ago."
+          },
+          {
+            "icon": "🌳",
+            "text": "Australopithecines in the grasslands",
+            "say": "They walked on two legs in East Africa."
+          },
+          {
+            "icon": "🪨",
+            "text": "Homo habilis, the first toolmaker",
+            "say": "Brain about 650 to 800 cubic centimetres."
+          },
+          {
+            "icon": "🔥",
+            "text": "Homo erectus, who used fire",
+            "say": "Brain about 900 cubic centimetres."
+          },
+          {
+            "icon": "🧊",
+            "text": "Neanderthal man in the ice age",
+            "say": "Brain about 1400 cubic centimetres; buried their dead."
+          },
+          {
+            "icon": "🧑",
+            "text": "Homo sapiens, modern humans",
+            "say": "We arose in Africa and spread across the world."
+          }
+        ],
+        "hintWrong": "Look at the brain size and the tools.",
+        "doneText": "Our long family story!"
+      }
+    },
+    {
+      "label": "Homologous or analogous?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each pair of organs.",
+        "intro": "Homologous organs share a plan but do different jobs: divergent evolution. Analogous organs do the same job with different plans: convergent evolution.",
+        "bins": [
+          {
+            "id": "h",
+            "label": "🦴 Homologous"
+          },
+          {
+            "id": "a",
+            "label": "🦋 Analogous"
+          }
+        ],
+        "items": [
+          {
+            "text": "Forelimbs of a whale, a bat and a human",
+            "bin": "h",
+            "say": "The same bones, different jobs."
+          },
+          {
+            "text": "Bougainvillea thorn and cucurbit tendril",
+            "bin": "h",
+            "say": "Both grow from the axil."
+          },
+          {
+            "text": "Hearts of a fish, a frog and a bird",
+            "bin": "h",
+            "say": "One plan, changed over time."
+          },
+          {
+            "text": "Wings of a butterfly and a bird",
+            "bin": "a",
+            "say": "Both fly, but are built differently."
+          },
+          {
+            "text": "Eye of an octopus and a mammal",
+            "bin": "a",
+            "say": "Similar eyes from different origins."
+          },
+          {
+            "text": "Flippers of a penguin and a dolphin",
+            "bin": "a",
+            "say": "Both swim; one is a bird, one a mammal."
+          },
+          {
+            "text": "Sweet potato and potato",
+            "bin": "a",
+            "say": "A root and a stem, both storing food."
+          }
+        ],
+        "doneText": "Organs sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Dark moths became common near factories in England because",
+            "options": [
+              "Birds could not see them on sooty trees",
+              "Soot painted them black",
+              "They wanted to hide",
+              "White moths moved away"
+            ],
+            "answer": 0,
+            "explain": "Natural selection favoured the moths that were hidden."
+          },
+          {
+            "q": "Darwin's finches with different beaks are an example of",
+            "options": ["Adaptive radiation", "Convergent evolution", "Mutation only", "Artificial selection"],
+            "answer": 0,
+            "explain": "One ancestor spread into many forms for different foods."
+          },
+          {
+            "type": "truefalse",
+            "q": "Miller's experiment made amino acids from simple gases and electric sparks.",
+            "answer": true,
+            "explain": "It supported the idea of chemical evolution."
+          }
+        ]
+      }
+    }
+  ]
+}

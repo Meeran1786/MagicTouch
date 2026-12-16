@@ -1,0 +1,223 @@
+{
+  "id": "p10-social-minerals-energy",
+  "level": "class-10",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Minerals and energy resources",
+  "icon": "⛏️",
+  "topic": "Kinds of minerals, where they are found, and energy sources",
+  "concept": "social.geography.minerals-energy",
+  "sfx": "",
+  "doneText": "Chapter complete! Use energy wisely.",
+  "steps": [
+    {
+      "label": "Solar power on a school roof",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Each panel makes 0.4 units of electricity in an hour of strong sun. Change the panels and the sunny hours.",
+        "intro": "Coal, oil and gas are conventional sources that will run out and pollute the air. Solar, wind, tidal and geothermal energy are non-conventional sources that renew themselves. India gets plenty of sunshine for most of the year.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Solar panels",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "id": "h",
+            "label": "Hours of strong sun",
+            "min": 2,
+            "max": 8,
+            "step": 0.5,
+            "value": 4,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "E": "round(n * 0.4 * h * 10) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"med\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"meb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#med)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"70\" y=\"{320 - min(280, max(0, 12.0 * (n)))}\" width=\"80\" height=\"{min(280, max(0, 12.0 * (n)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"110.0\" y=\"{320 - min(280, max(0, 12.0 * (n))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{n}</text><text x=\"110.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">panels</text><rect x=\"185\" y=\"{320 - min(280, max(0, 25.0 * (h)))}\" width=\"80\" height=\"{min(280, max(0, 25.0 * (h)))}\" rx=\"6\" fill=\"#F3A328\"/><text x=\"225.0\" y=\"{320 - min(280, max(0, 25.0 * (h))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{h}</text><text x=\"225.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">sun hours</text><rect x=\"300\" y=\"{320 - min(280, max(0, 15.0 * (E)))}\" width=\"80\" height=\"{min(280, max(0, 15.0 * (E)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"340.0\" y=\"{320 - min(280, max(0, 15.0 * (E))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{E}</text><text x=\"340.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">units a day</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#med)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{n} panels of 400 watts</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{h} hours of strong sun</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">units of electricity a day</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">{E}</text></g></svg>",
+        "solution": {
+          "title": "Electricity a day",
+          "lines": ["{n} × 0.4 × {h} = {E} units"]
+        },
+        "goals": [
+          {
+            "text": "The school needs 8 units a day and gets 5 hours of sun. How many panels?",
+            "inputs": [
+              {
+                "id": "h",
+                "equals": 5,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "E",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "say": "Four panels."
+          },
+          {
+            "text": "A cloudy week: only 2.5 hours of sun. Still make 8 units.",
+            "inputs": [
+              {
+                "id": "h",
+                "equals": 2.5,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "E",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "say": "Eight panels: half the sun needs twice the panels."
+          }
+        ],
+        "doneText": "You powered the school with sunlight!"
+      }
+    },
+    {
+      "label": "Kinds of minerals",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each mineral.",
+        "intro": "Ferrous minerals contain iron; non-ferrous metals do not; non-metallic minerals give no metal at all.",
+        "bins": [
+          {
+            "id": "fe",
+            "label": "🔩 Ferrous"
+          },
+          {
+            "id": "nf",
+            "label": "🪙 Non-ferrous"
+          },
+          {
+            "id": "nm",
+            "label": "🪨 Non-metallic"
+          }
+        ],
+        "items": [
+          {
+            "text": "Iron ore",
+            "bin": "fe",
+            "say": "The base of steel."
+          },
+          {
+            "text": "Manganese",
+            "bin": "fe",
+            "say": "Used to make steel."
+          },
+          {
+            "text": "Bauxite",
+            "bin": "nf",
+            "say": "The ore of aluminium."
+          },
+          {
+            "text": "Copper",
+            "bin": "nf",
+            "say": "Used in electric wires."
+          },
+          {
+            "text": "Mica",
+            "bin": "nm",
+            "say": "Splits into thin sheets for electrical goods."
+          },
+          {
+            "text": "Limestone",
+            "bin": "nm",
+            "say": "The raw material of cement."
+          }
+        ],
+        "doneText": "Minerals sorted!"
+      }
+    },
+    {
+      "label": "Where India finds them",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "Most of India's minerals lie in the old rocks of the peninsular plateau.",
+        "pairs": [
+          [
+            {
+              "text": "Coal"
+            },
+            {
+              "text": "Jharia in Jharkhand"
+            },
+            "India's main source of energy."
+          ],
+          [
+            {
+              "text": "Iron ore"
+            },
+            {
+              "text": "Bailadila hills in Chhattisgarh"
+            },
+            "Very high-grade haematite."
+          ],
+          [
+            {
+              "text": "Mica"
+            },
+            {
+              "text": "Koderma in Jharkhand"
+            },
+            "A leading mica belt."
+          ],
+          [
+            {
+              "text": "Petroleum"
+            },
+            {
+              "text": "Mumbai High, offshore"
+            },
+            "India's biggest oil field."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which is a non-conventional source of energy?",
+            "options": ["Wind", "Coal", "Petroleum", "Natural gas"],
+            "answer": 0,
+            "explain": "It renews itself."
+          },
+          {
+            "q": "Which state is a leading producer of bauxite?",
+            "options": ["Odisha", "Punjab", "Kerala", "Haryana"],
+            "answer": 0,
+            "explain": "The Panchpatmali deposits in Koraput."
+          },
+          {
+            "type": "truefalse",
+            "q": "Minerals take millions of years to form, so they must be conserved.",
+            "answer": true,
+            "explain": "Recycling metals helps."
+          }
+        ]
+      }
+    }
+  ]
+}

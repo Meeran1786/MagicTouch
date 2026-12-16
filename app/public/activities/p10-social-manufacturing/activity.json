@@ -1,0 +1,217 @@
+{
+  "id": "p10-social-manufacturing",
+  "level": "class-10",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Manufacturing industries",
+  "icon": "⚙️",
+  "topic": "Value addition, kinds of industries and pollution",
+  "concept": "social.geography.manufacturing",
+  "sfx": "",
+  "doneText": "Chapter complete! Factories turn raw materials into wealth.",
+  "steps": [
+    {
+      "label": "Adding value to cotton",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "A farmer sells raw cotton worth 100 rupees. Mills spin it into yarn and weave it into cloth. Change the value each step adds.",
+        "intro": "Manufacturing turns raw materials into more valuable goods. This adds value, creates jobs and earns foreign exchange. The amounts are an illustration.",
+        "sliders": [
+          {
+            "id": "s",
+            "label": "Value added by spinning, rupees",
+            "min": 0,
+            "max": 200,
+            "step": 10,
+            "value": 50,
+            "unit": ""
+          },
+          {
+            "id": "w",
+            "label": "Value added by weaving, rupees",
+            "min": 0,
+            "max": 300,
+            "step": 10,
+            "value": 50,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "V": "100 + s + w"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"mfd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"mfb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#mfd)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"60\" y=\"{320 - min(280, max(0, 0.45 * (100)))}\" width=\"70\" height=\"{min(280, max(0, 0.45 * (100)))}\" rx=\"6\" fill=\"#F3A328\"/><text x=\"95.0\" y=\"{320 - min(280, max(0, 0.45 * (100))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{100}</text><text x=\"95.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">raw cotton</text><rect x=\"150\" y=\"{320 - min(280, max(0, 0.45 * (s)))}\" width=\"70\" height=\"{min(280, max(0, 0.45 * (s)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"185.0\" y=\"{320 - min(280, max(0, 0.45 * (s))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{s}</text><text x=\"185.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">+ spinning</text><rect x=\"240\" y=\"{320 - min(280, max(0, 0.45 * (w)))}\" width=\"70\" height=\"{min(280, max(0, 0.45 * (w)))}\" rx=\"6\" fill=\"#CC3054\"/><text x=\"275.0\" y=\"{320 - min(280, max(0, 0.45 * (w))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{w}</text><text x=\"275.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">+ weaving</text><rect x=\"330\" y=\"{320 - min(280, max(0, 0.45 * (V)))}\" width=\"70\" height=\"{min(280, max(0, 0.45 * (V)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"365.0\" y=\"{320 - min(280, max(0, 0.45 * (V))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{V}</text><text x=\"365.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">cloth</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#mfd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">raw cotton ₹100</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">value added ₹{s + w}</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">value of the cloth</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">₹{V}</text></g></svg>",
+        "solution": {
+          "title": "Value of the cloth",
+          "lines": ["100 + {s} + {w} = ₹{V}"]
+        },
+        "goals": [
+          {
+            "text": "Sell only raw cotton, with no mills at home.",
+            "inputs": [
+              {
+                "id": "s",
+                "equals": 0,
+                "tol": 0.001
+              },
+              {
+                "id": "w",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "Just 100 rupees, like colonial India exporting raw cotton."
+          },
+          {
+            "text": "Spin and weave at home until the cloth is worth 400 rupees, with 100 from spinning.",
+            "inputs": [
+              {
+                "id": "s",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "V",
+                "equals": 400,
+                "tol": 0.001
+              }
+            ],
+            "say": "Four times the value, and jobs at every step."
+          }
+        ],
+        "doneText": "You added value at home!"
+      }
+    },
+    {
+      "label": "Agro-based or mineral-based?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each industry by its raw material.",
+        "intro": "Agro-based industries use crops; mineral-based industries use minerals and metals.",
+        "bins": [
+          {
+            "id": "ag",
+            "label": "🌾 Agro-based"
+          },
+          {
+            "id": "mi",
+            "label": "⛏️ Mineral-based"
+          }
+        ],
+        "items": [
+          {
+            "text": "Cotton textiles",
+            "bin": "ag",
+            "say": "Raw cotton from farms."
+          },
+          {
+            "text": "Sugar",
+            "bin": "ag",
+            "say": "Made from sugarcane."
+          },
+          {
+            "text": "Jute goods",
+            "bin": "ag",
+            "say": "Mostly along the Hooghly."
+          },
+          {
+            "text": "Iron and steel",
+            "bin": "mi",
+            "say": "Iron ore, coal and limestone."
+          },
+          {
+            "text": "Cement",
+            "bin": "mi",
+            "say": "Limestone and gypsum."
+          },
+          {
+            "text": "Aluminium smelting",
+            "bin": "mi",
+            "say": "Made from bauxite."
+          }
+        ],
+        "doneText": "Industries sorted!"
+      }
+    },
+    {
+      "label": "Industry facts",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "Industries grow where raw materials, power, labour and markets come together.",
+        "pairs": [
+          [
+            {
+              "text": "Iron and steel"
+            },
+            {
+              "text": "A basic industry for all others"
+            },
+            "Machines are made of steel."
+          ],
+          [
+            {
+              "text": "Information technology"
+            },
+            {
+              "text": "Bengaluru, India's silicon valley"
+            },
+            "Also Hyderabad, Pune and Chennai."
+          ],
+          [
+            {
+              "text": "First cotton mill"
+            },
+            {
+              "text": "Mumbai, 1854"
+            },
+            "Close to cotton fields and a port."
+          ],
+          [
+            {
+              "text": "Industrial pollution"
+            },
+            {
+              "text": "Smoke, dirty water and noise"
+            },
+            "Treated water and filters help."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which industry uses bauxite as its raw material?",
+            "options": ["Aluminium smelting", "Cotton textiles", "Sugar", "Cement"],
+            "answer": 0,
+            "explain": "Aluminium is light and strong."
+          },
+          {
+            "q": "An industry owned jointly by the government and private firms is in the",
+            "options": ["Joint sector", "Public sector", "Cooperative sector", "Private sector"],
+            "answer": 0,
+            "explain": "Oil India Limited is an example."
+          },
+          {
+            "type": "truefalse",
+            "q": "Manufacturing helps a country earn foreign exchange through exports.",
+            "answer": true,
+            "explain": "Finished goods sell for more than raw materials."
+          }
+        ]
+      }
+    }
+  ]
+}

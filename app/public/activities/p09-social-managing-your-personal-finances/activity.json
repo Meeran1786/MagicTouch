@@ -1,0 +1,212 @@
+{
+  "id": "p09-social-managing-your-personal-finances",
+  "level": "class-9",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Managing your personal finances",
+  "icon": "🏦",
+  "topic": "Budgets, needs and wants, compound interest and safe digital money",
+  "concept": "social.econ.personal-finance",
+  "sfx": "",
+  "doneText": "Chapter complete! You are smart with money.",
+  "steps": [
+    {
+      "label": "Watch your savings grow",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Save ₹1000. Set the yearly interest rate and the number of years.",
+        "intro": "With compound interest, you earn interest on your interest too, so money grows faster the longer you leave it.",
+        "sliders": [
+          {
+            "id": "r",
+            "label": "Interest rate",
+            "min": 1,
+            "max": 12,
+            "step": 1,
+            "value": 4,
+            "unit": "%"
+          },
+          {
+            "id": "n",
+            "label": "Years",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 5,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "A": "round(1000 * (1 + r / 100) ^ n)"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"pfd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"pfb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#pfd)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"110\" y=\"{320 - min(280, max(0, 0.06 * (1000)))}\" width=\"90\" height=\"{min(280, max(0, 0.06 * (1000)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"155.0\" y=\"{320 - min(280, max(0, 0.06 * (1000))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{1000}</text><text x=\"155.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">saved</text><rect x=\"270\" y=\"{320 - min(280, max(0, 0.06 * (A)))}\" width=\"90\" height=\"{min(280, max(0, 0.06 * (A)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"315.0\" y=\"{320 - min(280, max(0, 0.06 * (A))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{A}</text><text x=\"315.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">grew to</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#pfd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">₹1000 at {r}% a year</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">for {n} years</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">grows to</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">₹{A}</text></g></svg>",
+        "solution": {
+          "title": "Compound interest",
+          "lines": ["1000 × (1 + {r}/100) ^ {n} = ₹{A}"]
+        },
+        "goals": [
+          {
+            "text": "A bank gives 6 percent a year. Leave the money for 12 years.",
+            "inputs": [
+              {
+                "id": "r",
+                "equals": 6,
+                "tol": 0.001
+              },
+              {
+                "id": "n",
+                "equals": 12,
+                "tol": 0.001
+              }
+            ],
+            "say": "₹2012: your money doubled."
+          },
+          {
+            "text": "At 8 percent, how many years to reach ₹2159?",
+            "inputs": [
+              {
+                "id": "r",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "A",
+                "equals": 2159,
+                "tol": 0.001
+              }
+            ],
+            "say": "10 years: a higher rate doubles money sooner."
+          }
+        ],
+        "doneText": "Start saving early and let time work for you!"
+      }
+    },
+    {
+      "label": "Need or want?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each card.",
+        "intro": "A budget pays for needs first, then saves, then spends on wants.",
+        "bins": [
+          {
+            "id": "ne",
+            "label": "🏠 Need"
+          },
+          {
+            "id": "wa",
+            "label": "🍕 Want"
+          }
+        ],
+        "items": [
+          {
+            "text": "School fees",
+            "bin": "ne",
+            "say": "Education comes first."
+          },
+          {
+            "text": "Rent and electricity",
+            "bin": "ne",
+            "say": "A home must be kept."
+          },
+          {
+            "text": "Rice, dal and vegetables",
+            "bin": "ne",
+            "say": "Daily food."
+          },
+          {
+            "text": "A new video game",
+            "bin": "wa",
+            "say": "Nice, but it can wait."
+          },
+          {
+            "text": "Pizza every weekend",
+            "bin": "wa",
+            "say": "A treat, not a need."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "Safe or unsafe with money online?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each card.",
+        "intro": "Digital payments are quick, but fraudsters try to trick people into sharing secret codes.",
+        "bins": [
+          {
+            "id": "sa",
+            "label": "✅ Safe"
+          },
+          {
+            "id": "un",
+            "label": "⚠️ Unsafe"
+          }
+        ],
+        "items": [
+          {
+            "text": "Keeping your PIN to yourself",
+            "bin": "sa",
+            "say": "Your bank never asks for it."
+          },
+          {
+            "text": "Checking the name before paying",
+            "bin": "sa",
+            "say": "Make sure it goes to the right person."
+          },
+          {
+            "text": "Sharing a one-time password on a phone call",
+            "bin": "un",
+            "say": "A common trick by fraudsters."
+          },
+          {
+            "text": "Clicking a prize link from a stranger",
+            "bin": "un",
+            "say": "If it sounds too good, it is a trap."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which is the best first step in making a budget?",
+            "options": [
+              "List your income and needs",
+              "Buy what you want first",
+              "Borrow money",
+              "Spend all your savings"
+            ],
+            "answer": 0,
+            "explain": "Then you know what is left to save."
+          },
+          {
+            "type": "truefalse",
+            "q": "A bank will never ask for your PIN or one-time password on a call.",
+            "answer": true,
+            "explain": "Anyone who asks is likely a fraudster."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Saving early gives more money later.",
+            "reason": "Compound interest grows on itself year after year.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "sound",
+  "title": "Sound waves",
+  "subject": "Physics",
+  "level": "Class 9",
+  "keywords": ["sound waves characteristics and applications", "physics", "vibration", "eardrum", "cochlea", "echo"],
+  "goal": "Tap a part of the picture to zoom in, or open the mind map.",
+  "intro": "Sound is made by vibrations and travels as a wave through solids, liquids and gases, but not through empty space.",
+  "hero": {
+    "src": "/assets/explore/sound/hero.webp",
+    "alt": "Sound waves",
+    "kind": "cutout"
+  },
+  "nodes": [
+    {
+      "id": "tuning-fork",
+      "label": "Vibration",
+      "img": "/assets/explore/sound/tuning-fork.webp",
+      "fact": "Every sound comes from something vibrating, like a tuning fork or our vocal cords."
+    },
+    {
+      "id": "eardrum",
+      "label": "Eardrum",
+      "at": [53, 59],
+      "img": "/assets/explore/sound/eardrum.webp",
+      "fact": "Sound waves make the eardrum vibrate; three tiny bones pass the vibration inward.",
+      "facts": ["The stirrup is the smallest bone in the body."]
+    },
+    {
+      "id": "cochlea",
+      "label": "Cochlea",
+      "at": [88, 61],
+      "img": "/assets/explore/sound/cochlea.webp",
+      "fact": "In the cochlea the vibrations become nerve signals that go to the brain."
+    },
+    {
+      "id": "echo",
+      "label": "Echo",
+      "img": "/assets/explore/sound/echo.webp",
+      "fact": "An echo is sound reflected from a far surface; we hear it if it returns after at least 0.1 s.",
+      "facts": ["So the wall must be at least about 17 m away."]
+    },
+    {
+      "id": "bat",
+      "label": "Ultrasound",
+      "img": "/assets/explore/sound/bat.webp",
+      "fact": "Bats use ultrasound, too high for us to hear, to find their way in the dark.",
+      "facts": ["We hear from about 20 Hz to 20,000 Hz."]
+    },
+    {
+      "id": "sonar",
+      "label": "SONAR",
+      "img": "/assets/explore/sound/sonar.webp",
+      "fact": "SONAR sends sound pulses into the sea and times the echo to find the depth.",
+      "facts": ["Sound travels about 1,500 m/s in sea water."]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NCERT Class 9 Science (syllabus reference)",
+      "url": "https://ncert.nic.in/textbook.php"
+    }
+  ],
+  "credit": "Pictures: original MagicTouch images made with AI for Maqsusi EduTech (2026). Facts written by MagicTouch; check before approval.",
+  "model3d": {
+    "kind": "real",
+    "model": {
+      "src": "/assets/explore/sound/ear-3d.glb",
+      "gloss": 0.4,
+      "credit": "3D human ear: original MagicTouch model made with AI from our own ear picture (Maqsusi EduTech, 2026).",
+      "parts": {
+        "eardrum": [0.13, -0.34, 0.3],
+        "cochlea": [1.55, -0.42, 0.3]
+      }
+    }
+  }
+}

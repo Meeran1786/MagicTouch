@@ -1,0 +1,207 @@
+{
+  "id": "p09-social-from-ideas-to-startups",
+  "level": "class-9",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "From ideas to startups",
+  "icon": "💡",
+  "topic": "Entrepreneurs, the startup journey, costs, profit and break-even",
+  "concept": "social.econ.entrepreneurship",
+  "sfx": "",
+  "doneText": "Chapter complete! Your idea could be India's next startup.",
+  "steps": [
+    {
+      "label": "Run a lemonade startup",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Choose how many bottles to sell and the price of each.",
+        "intro": "Each bottle costs ₹20 to make, and the stall rent is ₹2000 a month. Profit is sales minus all costs. The point where profit is zero is the break-even point.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Bottles sold",
+            "min": 0,
+            "max": 400,
+            "step": 10,
+            "value": 100,
+            "unit": ""
+          },
+          {
+            "id": "p",
+            "label": "Price per bottle",
+            "min": 20,
+            "max": 80,
+            "step": 5,
+            "value": 25,
+            "unit": "₹"
+          }
+        ],
+        "formulas": {
+          "P": "n * (p - 20) - 2000"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"std\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"stb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#std)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"110\" y=\"{320 - min(280, max(0, 0.012 * (n * p)))}\" width=\"90\" height=\"{min(280, max(0, 0.012 * (n * p)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"155.0\" y=\"{320 - min(280, max(0, 0.012 * (n * p))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{n * p}</text><text x=\"155.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">sales ₹</text><rect x=\"270\" y=\"{320 - min(280, max(0, 0.012 * (2000 + 20 * n)))}\" width=\"90\" height=\"{min(280, max(0, 0.012 * (2000 + 20 * n)))}\" rx=\"6\" fill=\"#CC3054\"/><text x=\"315.0\" y=\"{320 - min(280, max(0, 0.012 * (2000 + 20 * n))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{2000 + 20 * n}</text><text x=\"315.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">costs ₹</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#std)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">{n} bottles at ₹{p}</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">cost ₹20 each + ₹2000 rent</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">profit</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\">₹{P}</text></g></svg>",
+        "solution": {
+          "title": "Profit",
+          "lines": ["{n} × ({p} − 20) − 2000 = ₹{P}"]
+        },
+        "goals": [
+          {
+            "text": "Sell at ₹30. How many bottles to break even?",
+            "inputs": [
+              {
+                "id": "p",
+                "equals": 30,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "200 bottles cover all the costs."
+          },
+          {
+            "text": "You can sell only 100 bottles. What price makes ₹2000 profit?",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 100,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "P",
+                "equals": 2000,
+                "tol": 0.001
+              }
+            ],
+            "say": "₹60, but will buyers pay that much?"
+          }
+        ],
+        "doneText": "You are thinking like an entrepreneur!"
+      }
+    },
+    {
+      "label": "From idea to startup",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put these in the right order.",
+        "intro": "Every startup begins with a problem worth solving.",
+        "items": [
+          {
+            "icon": "🔍",
+            "text": "Spot a problem",
+            "say": "Farmers cannot find cold storage."
+          },
+          {
+            "icon": "💡",
+            "text": "Find an idea",
+            "say": "A small solar cold room."
+          },
+          {
+            "icon": "🧪",
+            "text": "Test a prototype",
+            "say": "Try it with a few farmers."
+          },
+          {
+            "icon": "🏦",
+            "text": "Raise money",
+            "say": "From savings, a bank loan or investors."
+          },
+          {
+            "icon": "📈",
+            "text": "Launch and grow",
+            "say": "Sell to more villages."
+          }
+        ],
+        "hintWrong": "Look again at what comes first.",
+        "doneText": "In the right order!"
+      }
+    },
+    {
+      "label": "Startup words",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "Entrepreneurs take risks to turn ideas into businesses.",
+        "pairs": [
+          [
+            {
+              "text": "Entrepreneur"
+            },
+            {
+              "text": "Starts a business and takes the risk"
+            },
+            "The driver of a startup."
+          ],
+          [
+            {
+              "text": "Prototype"
+            },
+            {
+              "text": "A first, simple version to test"
+            },
+            "Learn before spending a lot."
+          ],
+          [
+            {
+              "text": "Investor"
+            },
+            {
+              "text": "Gives money for a share of the business"
+            },
+            "Shares both risk and reward."
+          ],
+          [
+            {
+              "text": "Break-even point"
+            },
+            {
+              "text": "Where sales just cover costs"
+            },
+            "No profit, no loss."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "India's Startup India programme began in",
+            "options": ["2016", "1991", "2005", "2022"],
+            "answer": 0,
+            "explain": "It helps new businesses get started."
+          },
+          {
+            "type": "truefalse",
+            "q": "At the break-even point, a business makes a large profit.",
+            "answer": false,
+            "explain": "Profit is zero there."
+          },
+          {
+            "type": "assertion",
+            "assertion": "A startup tests a prototype before selling widely.",
+            "reason": "Mistakes are cheaper to fix early.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion."
+          }
+        ]
+      }
+    }
+  ]
+}

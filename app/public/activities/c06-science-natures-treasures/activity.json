@@ -1,0 +1,203 @@
+{
+  "id": "c06-science-natures-treasures",
+  "level": "class-6",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Nature's treasures",
+  "icon": "🌍",
+  "topic": "Natural resources: air, water, soil, forests, sunlight and minerals; renewable and non-renewable; saving them",
+  "concept": "science.earth.natural-resources",
+  "sfx": "",
+  "doneText": "Chapter complete! Guard nature's treasures.",
+  "steps": [
+    {
+      "label": "Renewable or not?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Move each resource into Renewable or Non-renewable.",
+        "intro": "Renewable resources are made again by nature quickly. Non-renewable ones took millions of years to form and will run out.",
+        "bins": [
+          {
+            "id": "r",
+            "label": "🌞 Renewable"
+          },
+          {
+            "id": "n",
+            "label": "⛏️ Non-renewable"
+          }
+        ],
+        "items": [
+          {
+            "text": "Sunlight",
+            "bin": "r",
+            "say": "The Sun shines every day."
+          },
+          {
+            "text": "Wind",
+            "bin": "r",
+            "say": "Winds keep blowing as the Sun heats the air."
+          },
+          {
+            "text": "Forests, if we replant",
+            "bin": "r",
+            "say": "Trees grow back when we plant and protect them."
+          },
+          {
+            "text": "Coal",
+            "bin": "n",
+            "say": "Coal formed from plants buried millions of years ago."
+          },
+          {
+            "text": "Petroleum",
+            "bin": "n",
+            "say": "Oil formed from tiny sea creatures long ago."
+          },
+          {
+            "text": "Natural gas",
+            "bin": "n",
+            "say": "It is found with petroleum and will run out."
+          }
+        ],
+        "doneText": "Resources sorted!"
+      }
+    },
+    {
+      "label": "Gifts of nature",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each natural resource onto one of its uses.",
+        "intro": "Air, water, soil, forests, sunlight and minerals are nature's treasures. We must use them wisely.",
+        "pairs": [
+          [
+            {
+              "text": "Air"
+            },
+            {
+              "text": "Turns windmills"
+            },
+            "Moving air makes electricity."
+          ],
+          [
+            {
+              "text": "Sunlight"
+            },
+            {
+              "text": "Powers solar panels"
+            },
+            "Plants use it to make food too."
+          ],
+          [
+            {
+              "text": "Soil"
+            },
+            {
+              "text": "Grows our crops"
+            },
+            "Fertile soil takes hundreds of years to form."
+          ],
+          [
+            {
+              "text": "Forests"
+            },
+            {
+              "text": "Give wood, fruit and medicines"
+            },
+            "They also give homes to animals."
+          ],
+          [
+            {
+              "text": "Coal"
+            },
+            {
+              "text": "Burnt in power stations"
+            },
+            "Once used, it is gone."
+          ]
+        ],
+        "doneText": "Nature's treasures matched!"
+      }
+    },
+    {
+      "label": "Saves or wastes?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Does each habit save nature's treasures or waste them?",
+        "intro": "Reduce, reuse and recycle to make nature's treasures last.",
+        "bins": [
+          {
+            "id": "s",
+            "label": "💚 Saves"
+          },
+          {
+            "id": "w",
+            "label": "🗑️ Wastes"
+          }
+        ],
+        "items": [
+          {
+            "text": "Turning off the tap while brushing",
+            "bin": "s",
+            "say": "Saves many litres of water."
+          },
+          {
+            "text": "Using a cloth bag for shopping",
+            "bin": "s",
+            "say": "It can be used again and again."
+          },
+          {
+            "text": "Switching off fans in an empty room",
+            "bin": "s",
+            "say": "Saves electricity and coal."
+          },
+          {
+            "text": "Leaving lights on all day",
+            "bin": "w",
+            "say": "Wastes electricity."
+          },
+          {
+            "text": "Cutting trees without planting new ones",
+            "bin": "w",
+            "say": "Forests shrink."
+          },
+          {
+            "text": "Throwing plastic into rivers",
+            "bin": "w",
+            "say": "It pollutes water and harms fish."
+          }
+        ],
+        "doneText": "You are a guardian of nature!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which is a renewable resource?",
+            "options": ["Sunlight", "Coal", "Petrol", "Natural gas"],
+            "answer": 0,
+            "explain": "The Sun shines every day."
+          },
+          {
+            "q": "Which gas in the air do we need to breathe?",
+            "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Smoke"],
+            "answer": 0,
+            "explain": "We breathe in oxygen."
+          },
+          {
+            "type": "truefalse",
+            "q": "Most of the air around us is nitrogen.",
+            "answer": true,
+            "explain": "About 78 parts in 100 are nitrogen."
+          }
+        ]
+      }
+    }
+  ]
+}

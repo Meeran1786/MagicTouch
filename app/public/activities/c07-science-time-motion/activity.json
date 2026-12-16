@@ -1,0 +1,279 @@
+{
+  "id": "c07-science-time-motion",
+  "level": "class-7",
+  "subject": "science",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Measurement of time and motion",
+  "icon": "⏱️",
+  "topic": "Pendulums and clocks, speed, and uniform and non-uniform motion",
+  "concept": "science.physics.time-speed",
+  "sfx": "",
+  "doneText": "Chapter complete! You can time and measure motion.",
+  "steps": [
+    {
+      "label": "Simple pendulum",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the length of the pendulum and the mass of its bob. Watch the time for one swing.",
+        "intro": "For small swings, a simple pendulum moves in simple harmonic motion with period T = 2π √(L ÷ g). Here g = 9.8 metres per second squared.",
+        "sliders": [
+          {
+            "id": "L",
+            "label": "Length, L",
+            "min": 0.25,
+            "max": 4,
+            "step": 0.25,
+            "value": 0.5,
+            "unit": "m"
+          },
+          {
+            "id": "m",
+            "label": "Mass of the bob, m",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.1,
+            "value": 0.2,
+            "unit": "kg"
+          }
+        ],
+        "formulas": {
+          "T": "2 * pi * sqrt(L / 9.8)",
+          "f": "1 / (2 * pi * sqrt(L / 9.8))"
+        },
+        "picture": "<svg viewBox=\"0 0 760 420\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"osgl\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D8EEF7\"/><stop offset=\".45\" stop-color=\"#F4FBFE\"/><stop offset=\"1\" stop-color=\"#BFE0EE\"/></linearGradient><linearGradient id=\"osmt\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8E8A99\"/><stop offset=\".5\" stop-color=\"#F2F0F5\"/><stop offset=\"1\" stop-color=\"#7C7788\"/></linearGradient><radialGradient id=\"ossh\"><stop offset=\"0\" stop-color=\"#3D0E37\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#3D0E37\" stop-opacity=\"0\"/></radialGradient><filter id=\"osds\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter></defs><rect width=\"760\" height=\"420\" fill=\"#FFFFFF\"/><rect x=\"120\" y=\"14\" width=\"220\" height=\"18\" rx=\"4\" fill=\"url(#osmt)\" stroke=\"#5E5A68\" stroke-width=\"2.5\" filter=\"url(#osds)\"/><line x1=\"230\" y1=\"32\" x2=\"230\" y2=\"{32 + (60 + 70*L) + 30}\" stroke=\"#C9B6C4\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><path d=\"M{230 - (60 + 70*L)*sin(16)} {32 + (60 + 70*L)*cos(16)} A {(60 + 70*L)} {(60 + 70*L)} 0 0 0 {230 + (60 + 70*L)*sin(16)} {32 + (60 + 70*L)*cos(16)}\" fill=\"none\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/><line x1=\"230\" y1=\"32\" x2=\"{230 - (60 + 70*L)*sin(16)}\" y2=\"{32 + (60 + 70*L)*cos(16)}\" stroke=\"#C9B6C4\" stroke-width=\"2.5\"/><circle cx=\"{230 - (60 + 70*L)*sin(16)}\" cy=\"{32 + (60 + 70*L)*cos(16)}\" r=\"{10 + 18*m}\" fill=\"#CC3054\" opacity=\".25\"/><line x1=\"230\" y1=\"32\" x2=\"{230 + (60 + 70*L)*sin(16)}\" y2=\"{32 + (60 + 70*L)*cos(16)}\" stroke=\"#5E5A68\" stroke-width=\"3\"/><circle cx=\"{230 + (60 + 70*L)*sin(16)}\" cy=\"{32 + (60 + 70*L)*cos(16)}\" r=\"{10 + 18*m}\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"3\" filter=\"url(#osds)\"/><circle cx=\"230\" cy=\"32\" r=\"6\" fill=\"#3D0E37\"/><text x=\"214\" y=\"{40 + 30 + 35*L}\" font-size=\"20\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"end\">L = {L} m</text><text x=\"40\" y=\"404\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">string not drawn to scale</text><text x=\"480\" y=\"70\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\">Period T = {T:2} s</text><text x=\"480\" y=\"122\" font-size=\"26\" font-weight=\"800\" fill=\"#E96E24\">Frequency f = {f:2} Hz</text><text x=\"480\" y=\"174\" font-size=\"24\" font-weight=\"800\" fill=\"#631654\">Bob mass = {m} kg</text><rect x=\"480\" y=\"240\" width=\"250\" height=\"30\" rx=\"8\" fill=\"#F7F1F5\" stroke=\"#EADBE5\" stroke-width=\"2\"/><rect x=\"480\" y=\"240\" width=\"{min(250, T*60)}\" height=\"30\" rx=\"8\" fill=\"#CC3054\"/><text x=\"480\" y=\"300\" font-size=\"17\" font-weight=\"700\" fill=\"#6E6170\">one bar mark = 1 s</text><g stroke=\"#FFFFFF\" stroke-width=\"2\"><line x1=\"540\" y1=\"240\" x2=\"540\" y2=\"270\"/><line x1=\"600\" y1=\"240\" x2=\"600\" y2=\"270\"/><line x1=\"660\" y1=\"240\" x2=\"660\" y2=\"270\"/><line x1=\"720\" y1=\"240\" x2=\"720\" y2=\"270\"/></g></svg>",
+        "scene3d": {
+          "kind": "pendulum",
+          "bind": {
+            "length": "L",
+            "mass": "m"
+          },
+          "readouts": [
+            {
+              "show": "Period T = {T:2} s",
+              "color": "#CC3054"
+            },
+            {
+              "show": "Frequency f = {f:2} Hz",
+              "color": "#2FA86A"
+            },
+            {
+              "show": "string not drawn to scale",
+              "color": "#6E6170"
+            }
+          ]
+        },
+        "solution": {
+          "title": "Period of a simple pendulum",
+          "lines": ["T = 2π √(L ÷ g) = 2π √({L} ÷ 9.8) = {T:2} s", "f = 1 ÷ T = {f:2} Hz"],
+          "note": "The period depends on the length and on g, but not on the mass of the bob or, for small swings, on how wide it swings."
+        },
+        "predict": [
+          {
+            "text": "A pendulum with a 0.2 kilogram bob takes 1.42 seconds for one swing. Change the bob to 0.8 kilogram. The period will…",
+            "set": {
+              "L": 0.5,
+              "m": 0.2
+            },
+            "then": {
+              "m": 0.8
+            },
+            "options": ["stay the same", "double", "halve"],
+            "answer": 0,
+            "explain": "The mass cancels out. The period depends only on the length and on g."
+          }
+        ],
+        "goals": [
+          {
+            "text": "Make a seconds pendulum, with a period of 2 s.",
+            "outputs": [
+              {
+                "id": "T",
+                "equals": 2,
+                "tol": 0.02
+              }
+            ],
+            "say": "About 1 metre. A seconds pendulum ticks once every second, at each end of its swing."
+          },
+          {
+            "text": "Make the period 4 s.",
+            "outputs": [
+              {
+                "id": "T",
+                "equals": 4,
+                "tol": 0.02
+              }
+            ],
+            "say": "4 metres. Twice the period needs four times the length."
+          },
+          {
+            "text": "Make the bob swing once every second: f = 1 Hz.",
+            "outputs": [
+              {
+                "id": "f",
+                "equals": 1,
+                "tol": 0.01
+              }
+            ],
+            "say": "25 centimetres. A short pendulum swings quickly."
+          }
+        ],
+        "doneText": "You can time any pendulum!"
+      }
+    },
+    {
+      "label": "How fast is the bus?",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Change the distance and the time. Read the speed.",
+        "intro": "Speed is the distance covered in one unit of time: speed equals distance divided by time.",
+        "sliders": [
+          {
+            "id": "d",
+            "label": "Distance",
+            "min": 0,
+            "max": 300,
+            "step": 10,
+            "value": 100,
+            "unit": "km"
+          },
+          {
+            "id": "t",
+            "label": "Time",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 4,
+            "unit": "h"
+          }
+        ],
+        "formulas": {
+          "v": "d / t",
+          "vr": "round(d / t * 10) / 10"
+        },
+        "picture": "<svg viewBox=\"0 0 720 340\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"tmd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"tmb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"200\" width=\"660\" height=\"70\" rx=\"10\" fill=\"#3D0E37\"/><line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"266\" stroke=\"#FFF\" stroke-width=\"3\"/><text x=\"60\" y=\"292\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">0</text><line x1=\"120\" y1=\"250\" x2=\"120\" y2=\"266\" stroke=\"#FFF\" stroke-width=\"3\"/><text x=\"120\" y=\"292\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">30</text><line x1=\"180\" y1=\"250\" x2=\"180\" y2=\"266\" stroke=\"#FFF\" stroke-width=\"3\"/><text x=\"180\" y=\"292\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">60</text><line x1=\"240\" y1=\"250\" x2=\"240\" y2=\"266\" stroke=\"#FFF\" stroke-width=\"3\"/><text x=\"240\" y=\"292\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">90</text><line x1=\"300\" y1=\"250\" x2=\"300\" y2=\"266\" stroke=\"#FFF\" stroke-width=\"3\"/><text x=\"300\" y=\"292\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">120</text><line x1=\"360\" y1=\"250\" x2=\"360\" y2=\"266\" stroke=\"#FFF\" stroke-width=\"3\"/><text x=\"360\" y=\"292\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">150</text><line x1=\"420\" y1=\"250\" x2=\"420\" y2=\"266\" stroke=\"#FFF\" stroke-width=\"3\"/><text x=\"420\" y=\"292\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">180</text><line x1=\"480\" y1=\"250\" x2=\"480\" y2=\"266\" stroke=\"#FFF\" stroke-width=\"3\"/><text x=\"480\" y=\"292\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">210</text><line x1=\"540\" y1=\"250\" x2=\"540\" y2=\"266\" stroke=\"#FFF\" stroke-width=\"3\"/><text x=\"540\" y=\"292\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">240</text><line x1=\"600\" y1=\"250\" x2=\"600\" y2=\"266\" stroke=\"#FFF\" stroke-width=\"3\"/><text x=\"600\" y=\"292\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">270</text><line x1=\"660\" y1=\"250\" x2=\"660\" y2=\"266\" stroke=\"#FFF\" stroke-width=\"3\"/><text x=\"660\" y=\"292\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">300</text><line x1=\"40\" y1=\"235\" x2=\"680\" y2=\"235\" stroke=\"#FBD064\" stroke-width=\"3\" stroke-dasharray=\"20 14\"/><g transform=\"translate({60 + 2 * d} 196)\" filter=\"url(#tmd)\"><rect x=\"-56\" y=\"-44\" width=\"112\" height=\"40\" rx=\"12\" fill=\"#CC3054\"/><path d=\"M-36 -44 L-20 -66 L24 -66 L40 -44 Z\" fill=\"#E96E24\"/><rect x=\"-14\" y=\"-62\" width=\"30\" height=\"16\" rx=\"3\" fill=\"#DFF1FF\"/><circle cx=\"-32\" cy=\"-2\" r=\"12\" fill=\"#242430\"/><circle cx=\"32\" cy=\"-2\" r=\"12\" fill=\"#242430\"/></g><text x=\"60\" y=\"320\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\">km</text><g transform=\"translate(360 90)\"><rect x=\"-220\" y=\"-60\" width=\"440\" height=\"110\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#tmd)\"/><text y=\"-18\" font-size=\"22\" font-weight=\"700\" fill=\"#3D0E37\" text-anchor=\"middle\">{d} km in {t} h</text><text y=\"30\" font-size=\"34\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">speed = {vr} km/h</text></g></svg>",
+        "solution": {
+          "title": "Speed = distance ÷ time",
+          "lines": ["{d} km ÷ {t} h", "= {vr} km/h"]
+        },
+        "goals": [
+          {
+            "text": "The bus takes 3 hours. Make its speed 60 km per hour.",
+            "inputs": [
+              {
+                "id": "t",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 60,
+                "tol": 0.001
+              }
+            ],
+            "say": "180 kilometres in 3 hours is 60 an hour."
+          },
+          {
+            "text": "Cover 250 km at 50 km per hour. How long does it take?",
+            "inputs": [
+              {
+                "id": "d",
+                "equals": 250,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 50,
+                "tol": 0.001
+              }
+            ],
+            "say": "250 divided by 50 is 5 hours."
+          }
+        ],
+        "doneText": "You can work out speed!"
+      }
+    },
+    {
+      "label": "Uniform or non-uniform?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Does it cover equal distances in equal times?",
+        "intro": "In uniform motion, speed stays the same. In non-uniform motion, it keeps changing.",
+        "bins": [
+          {
+            "id": "u",
+            "label": "➡️ Uniform"
+          },
+          {
+            "id": "n",
+            "label": "〰️ Non-uniform"
+          }
+        ],
+        "items": [
+          {
+            "text": "A train on a straight track at a steady 80 km per hour",
+            "bin": "u",
+            "say": "Its speed does not change."
+          },
+          {
+            "text": "The hands of a clock",
+            "bin": "u",
+            "say": "They move at a steady rate."
+          },
+          {
+            "text": "A bus in city traffic",
+            "bin": "n",
+            "say": "It stops and starts."
+          },
+          {
+            "text": "A ball rolling to a stop",
+            "bin": "n",
+            "say": "It slows down."
+          },
+          {
+            "text": "A runner sprinting at the end of a race",
+            "bin": "n",
+            "say": "The speed goes up."
+          }
+        ],
+        "doneText": "Motion sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A pendulum makes 20 swings in 40 seconds. What is its time period?",
+            "options": ["2 s", "20 s", "0.5 s", "40 s"],
+            "answer": 0,
+            "explain": "40 divided by 20 is 2 seconds per swing."
+          },
+          {
+            "q": "What is the basic unit of time?",
+            "options": ["Second", "Hour", "Minute", "Day"],
+            "answer": 0,
+            "explain": "The second is the international unit."
+          },
+          {
+            "type": "truefalse",
+            "q": "On a distance-time graph, a straight sloping line shows uniform motion.",
+            "answer": true,
+            "explain": "Equal distance is added every second."
+          }
+        ]
+      }
+    }
+  ]
+}

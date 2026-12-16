@@ -1,0 +1,203 @@
+{
+  "id": "p12-maths-linear-programming",
+  "level": "inter-2",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Linear programming",
+  "icon": "📈",
+  "topic": "Constraints, feasible region and the corner point method",
+  "concept": "maths.m12.linear-programming",
+  "sfx": "",
+  "doneText": "Chapter complete! You plan like a manager.",
+  "steps": [
+    {
+      "label": "The best plan for a workshop",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "A workshop makes x tables and y chairs a day. Move the plan around. Green means it fits the limits; red means it does not.",
+        "intro": "The limits make a green feasible region. The best value of a linear profit is always at a corner of this region, so we only need to check the corners.",
+        "sliders": [
+          {
+            "id": "x",
+            "label": "Tables a day",
+            "min": 0,
+            "max": 6,
+            "step": 0.5,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "id": "y",
+            "label": "Chairs a day",
+            "min": 0,
+            "max": 4,
+            "step": 0.5,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "Z": "3 * x + 2 * y",
+          "F": "min(1, max(0, 2 * (4.5 - x - y))) * min(1, max(0, 2 * (6.5 - x - 3 * y)))"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"lpd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"lpb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#lpd)\"/><line x1=\"122\" y1=\"330\" x2=\"122\" y2=\"44.0\" stroke=\"#F0E8EE\" stroke-width=\"2\"/><line x1=\"174\" y1=\"330\" x2=\"174\" y2=\"44.0\" stroke=\"#F0E8EE\" stroke-width=\"2\"/><line x1=\"226\" y1=\"330\" x2=\"226\" y2=\"44.0\" stroke=\"#F0E8EE\" stroke-width=\"2\"/><line x1=\"278\" y1=\"330\" x2=\"278\" y2=\"44.0\" stroke=\"#F0E8EE\" stroke-width=\"2\"/><line x1=\"330\" y1=\"330\" x2=\"330\" y2=\"44.0\" stroke=\"#F0E8EE\" stroke-width=\"2\"/><line x1=\"382\" y1=\"330\" x2=\"382\" y2=\"44.0\" stroke=\"#F0E8EE\" stroke-width=\"2\"/><line x1=\"70\" y1=\"278\" x2=\"408.0\" y2=\"278\" stroke=\"#F0E8EE\" stroke-width=\"2\"/><line x1=\"70\" y1=\"226\" x2=\"408.0\" y2=\"226\" stroke=\"#F0E8EE\" stroke-width=\"2\"/><line x1=\"70\" y1=\"174\" x2=\"408.0\" y2=\"174\" stroke=\"#F0E8EE\" stroke-width=\"2\"/><line x1=\"70\" y1=\"122\" x2=\"408.0\" y2=\"122\" stroke=\"#F0E8EE\" stroke-width=\"2\"/><line x1=\"70\" y1=\"70\" x2=\"408.0\" y2=\"70\" stroke=\"#F0E8EE\" stroke-width=\"2\"/><polygon points=\"70,330 278,330 226,278 70,226\" fill=\"#2FA86A\" opacity=\".28\" stroke=\"#2FA86A\" stroke-width=\"3\"/><line x1=\"70\" y1=\"122\" x2=\"278\" y2=\"330\" stroke=\"#E96E24\" stroke-width=\"4\"/><line x1=\"70\" y1=\"226\" x2=\"382\" y2=\"330\" stroke=\"#631654\" stroke-width=\"4\"/><line x1=\"70\" y1=\"330\" x2=\"413.2\" y2=\"330\" stroke=\"#3D0E37\" stroke-width=\"3\"/><line x1=\"70\" y1=\"330\" x2=\"70\" y2=\"38.80000000000001\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"122\" y=\"352\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">1</text><text x=\"174\" y=\"352\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2</text><text x=\"226\" y=\"352\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">3</text><text x=\"278\" y=\"352\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">4</text><text x=\"330\" y=\"352\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">5</text><text x=\"382\" y=\"352\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">6</text><text x=\"56\" y=\"284\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">1</text><text x=\"56\" y=\"232\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">2</text><text x=\"56\" y=\"180\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">3</text><text x=\"56\" y=\"128\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">4</text><text x=\"56\" y=\"76\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">5</text><text x=\"189.6\" y=\"226.0\" font-size=\"17\" font-weight=\"700\" fill=\"#E96E24\">x + y = 4</text><text x=\"298.8\" y=\"291.0\" font-size=\"17\" font-weight=\"700\" fill=\"#631654\">x + 3y = 6</text><circle cx=\"{70 + 52 * x}\" cy=\"{330 - 52 * y}\" r=\"13\" fill=\"#2FA86A\" stroke=\"#3D0E37\" stroke-width=\"3\" opacity=\"{F}\"/><circle cx=\"{70 + 52 * x}\" cy=\"{330 - 52 * y}\" r=\"13\" fill=\"#CC3054\" stroke=\"#3D0E37\" stroke-width=\"3\" opacity=\"{1 - F}\"/><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-115.0\" width=\"270\" height=\"230\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#lpd)\"/><text y=\"-72\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">x + y ≤ 4</text><text y=\"-44\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">x + 3y ≤ 6</text><text y=\"-4\" font-size=\"20\" fill=\"#6E6170\" text-anchor=\"middle\">profit Z = 3x + 2y</text><text y=\"44\" font-size=\"36\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\">₹{Z}k</text><text y=\"82\" font-size=\"20\" font-weight=\"700\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{1 - F}\">not allowed</text></g></svg>",
+        "solution": {
+          "title": "Profit",
+          "lines": ["Z = 3 × {x} + 2 × {y} = {Z}"]
+        },
+        "goals": [
+          {
+            "text": "Find the biggest profit that stays inside the limits.",
+            "outputs": [
+              {
+                "id": "F",
+                "equals": 1,
+                "tol": 0.001
+              },
+              {
+                "id": "Z",
+                "equals": 12,
+                "tol": 0.001
+              }
+            ],
+            "say": "4 tables and no chairs: a corner of the region."
+          },
+          {
+            "text": "Now try the corner where both limits meet.",
+            "inputs": [
+              {
+                "id": "x",
+                "equals": 3,
+                "tol": 0.001
+              },
+              {
+                "id": "y",
+                "equals": 1,
+                "tol": 0.001
+              }
+            ],
+            "say": "3 tables and 1 chair give 11, a little less than 12."
+          }
+        ],
+        "doneText": "You found the optimal plan!"
+      }
+    },
+    {
+      "label": "Solving a linear programme",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put the steps in order.",
+        "intro": "This is the corner point method.",
+        "items": [
+          {
+            "icon": "📝",
+            "text": "Write the objective and the limits",
+            "say": "What to maximise, and what holds us back."
+          },
+          {
+            "icon": "📐",
+            "text": "Draw each limit as a line",
+            "say": "Shade the side that is allowed."
+          },
+          {
+            "icon": "🟩",
+            "text": "Find the feasible region",
+            "say": "Where all the shadings overlap."
+          },
+          {
+            "icon": "📍",
+            "text": "List its corner points",
+            "say": "Where the lines cross."
+          },
+          {
+            "icon": "🎯",
+            "text": "Check the objective at every corner",
+            "say": "The best corner is the answer."
+          }
+        ],
+        "hintWrong": "Corners hold the answer.",
+        "doneText": "Method mastered!"
+      }
+    },
+    {
+      "label": "Words of linear programming",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "These four words describe every linear programming problem.",
+        "pairs": [
+          [
+            {
+              "text": "Objective function"
+            },
+            {
+              "text": "The profit or cost to make best"
+            },
+            "Maximise profit or minimise cost."
+          ],
+          [
+            {
+              "text": "Constraints"
+            },
+            {
+              "text": "The limits on time, wood or money"
+            },
+            "Written as inequalities."
+          ],
+          [
+            {
+              "text": "Feasible region"
+            },
+            {
+              "text": "All the plans that obey every limit"
+            },
+            "The green region."
+          ],
+          [
+            {
+              "text": "Optimal solution"
+            },
+            {
+              "text": "The best corner of the region"
+            },
+            "Found by checking corners."
+          ]
+        ],
+        "doneText": "Every word matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The maximum of a linear objective over a bounded feasible region occurs",
+            "options": ["At a corner point", "At the centre", "Outside the region", "Anywhere at random"],
+            "answer": 0,
+            "explain": "This is the corner point theorem."
+          },
+          {
+            "q": "Which point is inside the region x + y ≤ 4, x + 3y ≤ 6, x ≥ 0, y ≥ 0?",
+            "options": ["(2, 1)", "(4, 1)", "(0, 3)", "(5, 0)"],
+            "answer": 0,
+            "explain": "2 plus 1 is 3 and 2 plus 3 is 5: both limits are kept."
+          },
+          {
+            "type": "truefalse",
+            "q": "In linear programming the number of tables made can be negative.",
+            "answer": false,
+            "explain": "Quantities are never negative: x and y are at least 0."
+          }
+        ]
+      }
+    }
+  ]
+}

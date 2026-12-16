@@ -1,0 +1,174 @@
+{
+  "id": "c06-maths-fractions",
+  "level": "class-6",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Fractions",
+  "icon": "🍕",
+  "topic": "Fractions as equal shares, equivalent fractions, comparing with a half",
+  "concept": "maths.number.fractions-6",
+  "sfx": "",
+  "doneText": "Chapter complete! You can share fairly.",
+  "steps": [
+    {
+      "label": "Share the roti",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Cut the roti into equal parts and shade some of them.",
+        "intro": "The bottom number tells how many equal parts the whole is cut into. The top number tells how many parts we take.",
+        "sliders": [
+          {
+            "id": "d",
+            "label": "Equal parts",
+            "min": 2,
+            "max": 12,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "n",
+            "label": "Parts shaded",
+            "min": 0,
+            "max": 12,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "v": "round(100 * min(n, d) / d) / 100"
+        },
+        "picture": "<svg viewBox=\"0 0 720 380\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"fcd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"fcb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><circle cx=\"220\" cy=\"190\" r=\"148\" fill=\"#FFFFFF\" filter=\"url(#fcd)\"/><g transform=\"translate(220 190)\"><path d=\"M0 0 L{140 * cos(90 - 360 * 0 / d)} {-140 * sin(90 - 360 * 0 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (0 + 1) / d)} {-140 * sin(90 - 360 * (0 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 0))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 0 / d)} {-140 * sin(90 - 360 * 0 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (0 + 1) / d)} {-140 * sin(90 - 360 * (0 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 0)) * min(1, max(0, d - 0))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 1 / d)} {-140 * sin(90 - 360 * 1 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (1 + 1) / d)} {-140 * sin(90 - 360 * (1 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 1))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 1 / d)} {-140 * sin(90 - 360 * 1 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (1 + 1) / d)} {-140 * sin(90 - 360 * (1 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 1)) * min(1, max(0, d - 1))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 2 / d)} {-140 * sin(90 - 360 * 2 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (2 + 1) / d)} {-140 * sin(90 - 360 * (2 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 2))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 2 / d)} {-140 * sin(90 - 360 * 2 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (2 + 1) / d)} {-140 * sin(90 - 360 * (2 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 2)) * min(1, max(0, d - 2))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 3 / d)} {-140 * sin(90 - 360 * 3 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (3 + 1) / d)} {-140 * sin(90 - 360 * (3 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 3))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 3 / d)} {-140 * sin(90 - 360 * 3 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (3 + 1) / d)} {-140 * sin(90 - 360 * (3 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 3)) * min(1, max(0, d - 3))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 4 / d)} {-140 * sin(90 - 360 * 4 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (4 + 1) / d)} {-140 * sin(90 - 360 * (4 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 4))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 4 / d)} {-140 * sin(90 - 360 * 4 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (4 + 1) / d)} {-140 * sin(90 - 360 * (4 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 4)) * min(1, max(0, d - 4))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 5 / d)} {-140 * sin(90 - 360 * 5 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (5 + 1) / d)} {-140 * sin(90 - 360 * (5 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 5))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 5 / d)} {-140 * sin(90 - 360 * 5 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (5 + 1) / d)} {-140 * sin(90 - 360 * (5 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 5)) * min(1, max(0, d - 5))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 6 / d)} {-140 * sin(90 - 360 * 6 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (6 + 1) / d)} {-140 * sin(90 - 360 * (6 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 6))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 6 / d)} {-140 * sin(90 - 360 * 6 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (6 + 1) / d)} {-140 * sin(90 - 360 * (6 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 6)) * min(1, max(0, d - 6))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 7 / d)} {-140 * sin(90 - 360 * 7 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (7 + 1) / d)} {-140 * sin(90 - 360 * (7 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 7))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 7 / d)} {-140 * sin(90 - 360 * 7 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (7 + 1) / d)} {-140 * sin(90 - 360 * (7 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 7)) * min(1, max(0, d - 7))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 8 / d)} {-140 * sin(90 - 360 * 8 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (8 + 1) / d)} {-140 * sin(90 - 360 * (8 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 8))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 8 / d)} {-140 * sin(90 - 360 * 8 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (8 + 1) / d)} {-140 * sin(90 - 360 * (8 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 8)) * min(1, max(0, d - 8))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 9 / d)} {-140 * sin(90 - 360 * 9 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (9 + 1) / d)} {-140 * sin(90 - 360 * (9 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 9))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 9 / d)} {-140 * sin(90 - 360 * 9 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (9 + 1) / d)} {-140 * sin(90 - 360 * (9 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 9)) * min(1, max(0, d - 9))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 10 / d)} {-140 * sin(90 - 360 * 10 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (10 + 1) / d)} {-140 * sin(90 - 360 * (10 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 10))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 10 / d)} {-140 * sin(90 - 360 * 10 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (10 + 1) / d)} {-140 * sin(90 - 360 * (10 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 10)) * min(1, max(0, d - 10))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 11 / d)} {-140 * sin(90 - 360 * 11 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (11 + 1) / d)} {-140 * sin(90 - 360 * (11 + 1) / d)} Z\" fill=\"#F3A328\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, d - 11))}\"/><path d=\"M0 0 L{140 * cos(90 - 360 * 11 / d)} {-140 * sin(90 - 360 * 11 / d)} A140 140 0 0 1 {140 * cos(90 - 360 * (11 + 1) / d)} {-140 * sin(90 - 360 * (11 + 1) / d)} Z\" fill=\"#CC3054\" stroke=\"#FFFFFF\" stroke-width=\"4\" opacity=\"{min(1, max(0, n - 11)) * min(1, max(0, d - 11))}\"/></g><g transform=\"translate(540 190)\"><rect x=\"-120.0\" y=\"-100.0\" width=\"240\" height=\"200\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#fcd)\"/><text y=\"-30\" font-size=\"56\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{n}</text><line x1=\"-40\" y1=\"-12\" x2=\"40\" y2=\"-12\" stroke=\"#3D0E37\" stroke-width=\"5\"/><text y=\"44\" font-size=\"56\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{d}</text><text y=\"84\" font-size=\"20\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">≈ {v}</text></g></svg>",
+        "solution": {
+          "title": "The fraction",
+          "lines": ["{n} out of {d} equal parts = {n}/{d}"]
+        },
+        "goals": [
+          {
+            "text": "Show three quarters of the roti.",
+            "inputs": [
+              {
+                "id": "n",
+                "equals": 3,
+                "tol": 0.001
+              },
+              {
+                "id": "d",
+                "equals": 4,
+                "tol": 0.001
+              }
+            ],
+            "say": "Four equal parts, three of them shaded."
+          },
+          {
+            "text": "Now show one half, using eighths.",
+            "inputs": [
+              {
+                "id": "d",
+                "equals": 8,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "v",
+                "equals": 0.5,
+                "tol": 0.001
+              }
+            ],
+            "say": "Four eighths is the same as one half."
+          }
+        ],
+        "doneText": "You can show any fraction!"
+      }
+    },
+    {
+      "label": "Equivalent fractions",
+      "ref": "c06-maths-equivalent-fractions"
+    },
+    {
+      "label": "More or less than a half?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each fraction.",
+        "intro": "Double the top number. If it is bigger than the bottom number, the fraction is more than a half.",
+        "bins": [
+          {
+            "id": "m",
+            "label": "⬆️ More than a half"
+          },
+          {
+            "id": "l",
+            "label": "⬇️ Less than a half"
+          }
+        ],
+        "items": [
+          {
+            "text": "3/4",
+            "bin": "m",
+            "say": "Three quarters is more than two quarters."
+          },
+          {
+            "text": "5/8",
+            "bin": "m",
+            "say": "Half would be 4 eighths."
+          },
+          {
+            "text": "7/10",
+            "bin": "m",
+            "say": "Half would be 5 tenths."
+          },
+          {
+            "text": "1/3",
+            "bin": "l",
+            "say": "A third is smaller than a half."
+          },
+          {
+            "text": "2/5",
+            "bin": "l",
+            "say": "Half would be two and a half fifths."
+          },
+          {
+            "text": "3/7",
+            "bin": "l",
+            "say": "Double 3 is 6, less than 7."
+          }
+        ],
+        "doneText": "Great fraction sense!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A pizza is cut into 8 equal slices and you eat 3. What fraction is left?",
+            "options": ["5/8", "3/8", "3/5", "1/2"],
+            "answer": 0,
+            "explain": "8 minus 3 is 5 slices left."
+          },
+          {
+            "q": "Which fraction equals 2/3?",
+            "options": ["4/6", "3/4", "2/6", "3/2"],
+            "answer": 0,
+            "explain": "Multiply top and bottom by 2."
+          },
+          {
+            "type": "truefalse",
+            "q": "The parts of a fraction must be equal in size.",
+            "answer": true,
+            "explain": "Unequal pieces are not halves or thirds."
+          }
+        ]
+      }
+    }
+  ]
+}

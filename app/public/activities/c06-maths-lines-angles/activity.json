@@ -1,0 +1,201 @@
+{
+  "id": "c06-maths-lines-angles",
+  "level": "class-6",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Lines and angles",
+  "icon": "📐",
+  "topic": "Points, lines, rays and segments; measuring and naming angles",
+  "concept": "maths.geometry.angles-6",
+  "sfx": "",
+  "doneText": "Chapter complete! You see angles everywhere.",
+  "steps": [
+    {
+      "label": "Open the angle",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Turn the red arm. Watch the name of the angle change.",
+        "intro": "An angle is the amount of turn between two arms. A full turn is 360 degrees.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "Turn",
+            "min": 10,
+            "max": 350,
+            "step": 5,
+            "value": 40,
+            "unit": "°"
+          }
+        ],
+        "formulas": {},
+        "picture": "<svg viewBox=\"0 0 720 400\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"lad\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"lab\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><g transform=\"translate(220 200)\"><path d=\"M0 0 L70 0 A70 70 0 {round(a / 360)} 0 {70 * cos(a)} {-70 * sin(a)} Z\" fill=\"#F3A328\" fill-opacity=\".35\" stroke=\"#E96E24\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"180\" y2=\"0\" stroke=\"#631654\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"0\" y1=\"0\" x2=\"{180 * cos(a)}\" y2=\"{-180 * sin(a)}\" stroke=\"#CC3054\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle r=\"10\" fill=\"#3D0E37\"/><text x=\"{105 * cos(a / 2)}\" y=\"{-105 * sin(a / 2) + 10}\" font-size=\"26\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{a}°</text></g><g transform=\"translate(560 200)\"><rect x=\"-130.0\" y=\"-70.0\" width=\"260\" height=\"140\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#lad)\"/><text y=\"-16\" font-size=\"22\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">This is a</text><text y=\"44\" font-size=\"30\" font-weight=\"800\" fill=\"#2FA86A\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1000 * (90 - a) - 0.5))}\">Acute angle</text><text y=\"44\" font-size=\"30\" font-weight=\"800\" fill=\"#631654\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - abs((a) - 90) * 1000))}\">Right angle</text><text y=\"44\" font-size=\"30\" font-weight=\"800\" fill=\"#E96E24\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1000 * (a - 90) - 0.5)) * min(1, max(0, 1000 * (180 - a) - 0.5))}\">Obtuse angle</text><text y=\"44\" font-size=\"30\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1 - abs((a) - 180) * 1000))}\">Straight angle</text><text y=\"44\" font-size=\"30\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\" opacity=\"{min(1, max(0, 1000 * (a - 180) - 0.5))}\">Reflex angle</text></g></svg>",
+        "solution": {
+          "title": "Kinds of angles",
+          "lines": [
+            "Acute: less than 90°. Right: 90°. Obtuse: between 90° and 180°.",
+            "Straight: 180°. Reflex: more than 180°."
+          ]
+        },
+        "goals": [
+          {
+            "text": "Make a right angle, a quarter turn.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 90,
+                "tol": 0.001
+              }
+            ],
+            "say": "A right angle is 90 degrees, like the corner of a book."
+          },
+          {
+            "text": "Now make a straight angle.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 180,
+                "tol": 0.001
+              }
+            ],
+            "say": "Half a turn makes a straight line."
+          }
+        ],
+        "doneText": "You can name every angle!"
+      }
+    },
+    {
+      "label": "Name the angle",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each angle from everyday life.",
+        "intro": "Compare each angle with a right angle, the corner of a page.",
+        "bins": [
+          {
+            "id": "a",
+            "label": "Acute"
+          },
+          {
+            "id": "r",
+            "label": "Right"
+          },
+          {
+            "id": "o",
+            "label": "Obtuse"
+          }
+        ],
+        "items": [
+          {
+            "text": "Clock hands at 1 o'clock",
+            "bin": "a",
+            "say": "30 degrees."
+          },
+          {
+            "text": "A slice of pizza cut into 8",
+            "bin": "a",
+            "say": "45 degrees."
+          },
+          {
+            "text": "Clock hands at 3 o'clock",
+            "bin": "r",
+            "say": "A quarter turn."
+          },
+          {
+            "text": "Corner of a window",
+            "bin": "r",
+            "say": "Exactly 90 degrees."
+          },
+          {
+            "text": "Clock hands at 4 o'clock",
+            "bin": "o",
+            "say": "120 degrees."
+          },
+          {
+            "text": "A laptop opened wide",
+            "bin": "o",
+            "say": "More than a right angle."
+          }
+        ],
+        "doneText": "Angles named!"
+      }
+    },
+    {
+      "label": "Points and lines",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each word onto its meaning.",
+        "intro": "A point marks a place. Lines, rays and segments are made of points.",
+        "pairs": [
+          [
+            {
+              "text": "Line segment"
+            },
+            {
+              "text": "Has two end points"
+            },
+            "Like the edge of a ruler."
+          ],
+          [
+            {
+              "text": "Ray"
+            },
+            {
+              "text": "One end point, goes on forever"
+            },
+            "Like a beam from a torch."
+          ],
+          [
+            {
+              "text": "Line"
+            },
+            {
+              "text": "Goes on forever both ways"
+            },
+            "It has no end points."
+          ],
+          [
+            {
+              "text": "Vertex"
+            },
+            {
+              "text": "Where the two arms of an angle meet"
+            },
+            "The corner point."
+          ]
+        ],
+        "doneText": "Geometry words matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "How many degrees in a full turn?",
+            "options": ["360", "180", "90", "100"],
+            "answer": 0,
+            "explain": "Four right angles make a full turn."
+          },
+          {
+            "q": "An angle of 200 degrees is",
+            "options": ["reflex", "obtuse", "acute", "straight"],
+            "answer": 0,
+            "explain": "It is more than 180 degrees."
+          },
+          {
+            "type": "truefalse",
+            "q": "A ray has two end points.",
+            "answer": false,
+            "explain": "A ray has only one end point."
+          }
+        ]
+      }
+    }
+  ]
+}

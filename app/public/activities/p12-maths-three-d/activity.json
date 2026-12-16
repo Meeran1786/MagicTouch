@@ -1,0 +1,213 @@
+{
+  "id": "p12-maths-three-d",
+  "level": "inter-2",
+  "subject": "maths",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Three-dimensional geometry",
+  "icon": "🧊",
+  "topic": "Points, distance, direction cosines and lines in space",
+  "concept": "maths.m12.three-d",
+  "sfx": "",
+  "doneText": "Chapter complete! You think in three dimensions.",
+  "steps": [
+    {
+      "label": "A point in space",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move the point P along x and y. Its height stays 2. Watch its distance from O and its direction cosines.",
+        "intro": "The distance of a point from the origin is the square root of x squared plus y squared plus z squared. Dividing each coordinate by this distance gives the direction cosines l, m and n, and l squared plus m squared plus n squared is always 1.",
+        "sliders": [
+          {
+            "id": "a",
+            "label": "x coordinate",
+            "min": -4,
+            "max": 4,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "y coordinate",
+            "min": -4,
+            "max": 4,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          }
+        ],
+        "formulas": {
+          "r": "round(sqrt(a ^ 2 + b ^ 2 + 4) * 100) / 100",
+          "l": "round(a / sqrt(a ^ 2 + b ^ 2 + 4) * 100) / 100",
+          "m": "round(b / sqrt(a ^ 2 + b ^ 2 + 4) * 100) / 100",
+          "n": "round(2 / sqrt(a ^ 2 + b ^ 2 + 4) * 100) / 100"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"tdd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"tdb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#tdd)\"/><line x1=\"200\" y1=\"250\" x2=\"308.0\" y2=\"169.0\" stroke=\"#D9CCD6\" stroke-width=\"3\"/><line x1=\"200\" y1=\"250\" x2=\"92.0\" y2=\"331.0\" stroke=\"#631654\" stroke-width=\"4\"/><line x1=\"38.0\" y1=\"250\" x2=\"398.0\" y2=\"250\" stroke=\"#631654\" stroke-width=\"4\"/><line x1=\"200\" y1=\"290\" x2=\"200\" y2=\"40\" stroke=\"#631654\" stroke-width=\"4\"/><text x=\"86.0\" y=\"353.0\" font-size=\"20\" font-weight=\"700\" fill=\"#631654\">x</text><text x=\"394.0\" y=\"240\" font-size=\"20\" font-weight=\"700\" fill=\"#631654\">y</text><text x=\"210\" y=\"50\" font-size=\"20\" font-weight=\"700\" fill=\"#631654\">z</text><line x1=\"{200 - 24 * a + 36 * 0}\" y1=\"{250 + 18 * a - 40 * 0}\" x2=\"{200 - 24 * a + 36 * b}\" y2=\"{250 + 18 * a - 40 * 0}\" stroke=\"#F3A328\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/><line x1=\"{200 - 24 * 0 + 36 * b}\" y1=\"{250 + 18 * 0 - 40 * 0}\" x2=\"{200 - 24 * a + 36 * b}\" y2=\"{250 + 18 * a - 40 * 0}\" stroke=\"#F3A328\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/><line x1=\"{200 - 24 * a + 36 * b}\" y1=\"{250 + 18 * a - 40 * 0}\" x2=\"{200 - 24 * a + 36 * b}\" y2=\"{250 + 18 * a - 40 * 2}\" stroke=\"#E96E24\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/><line x1=\"200\" y1=\"250\" x2=\"{200 - 24 * a + 36 * b}\" y2=\"{250 + 18 * a - 40 * 2}\" stroke=\"#CC3054\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"{200 - 24 * a + 36 * b}\" cy=\"{250 + 18 * a - 40 * 0}\" r=\"6\" fill=\"#F3A328\"/><circle cx=\"{200 - 24 * a + 36 * b}\" cy=\"{250 + 18 * a - 40 * 2}\" r=\"13\" fill=\"#CC3054\" stroke=\"#3D0E37\" stroke-width=\"3\"/><text x=\"178\" y=\"256\" font-size=\"20\" font-weight=\"700\" fill=\"#3D0E37\">O</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-115.0\" width=\"270\" height=\"230\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#tdd)\"/><text y=\"-70\" font-size=\"22\" fill=\"#3D0E37\" text-anchor=\"middle\">P = ({a}, {b}, 2)</text><text y=\"-32\" font-size=\"20\" fill=\"#6E6170\" text-anchor=\"middle\">distance OP</text><text y=\"12\" font-size=\"34\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{r}</text><text y=\"52\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">l = {l}   m = {m}</text><text y=\"84\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">n = {n}</text></g></svg>",
+        "solution": {
+          "title": "Distance and direction",
+          "lines": ["OP = √({a}² + {b}² + 2²) = {r}", "l, m, n = {l}, {m}, {n}"]
+        },
+        "goals": [
+          {
+            "text": "Put P exactly 3 units from the origin.",
+            "outputs": [
+              {
+                "id": "r",
+                "equals": 3,
+                "tol": 0.001
+              }
+            ],
+            "say": "1, 4 and 4 add up to 9, and the square root of 9 is 3."
+          },
+          {
+            "text": "Now put P straight above the origin, on the z axis.",
+            "inputs": [
+              {
+                "id": "a",
+                "equals": 0,
+                "tol": 0.001
+              },
+              {
+                "id": "b",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "On the z axis, l and m are 0 and n is 1."
+          }
+        ],
+        "doneText": "You can place points in space!",
+        "backdrop": "math-grid"
+      }
+    },
+    {
+      "label": "Lines in space",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each pair of lines.",
+        "intro": "In space two lines can meet, run parallel, or be skew: neither parallel nor meeting.",
+        "bins": [
+          {
+            "id": "par",
+            "label": "🔗 Parallel"
+          },
+          {
+            "id": "skew",
+            "label": "🧭 Skew"
+          }
+        ],
+        "items": [
+          {
+            "text": "Two rails of a straight railway track",
+            "bin": "par",
+            "say": "Same direction, never meet."
+          },
+          {
+            "text": "Two vertical edges of a box",
+            "bin": "par",
+            "say": "Both point straight up."
+          },
+          {
+            "text": "A flyover road and the road under it, crossing at an angle",
+            "bin": "skew",
+            "say": "Different heights and directions."
+          },
+          {
+            "text": "A top front edge and a bottom side edge of a box",
+            "bin": "skew",
+            "say": "They never meet and are not parallel."
+          },
+          {
+            "text": "Lines with direction ratios 1, 2, 3 and 2, 4, 6",
+            "bin": "par",
+            "say": "Ratios in proportion."
+          }
+        ],
+        "doneText": "Lines sorted!",
+        "backdrop": "math-grid"
+      }
+    },
+    {
+      "label": "Formulas of 3D geometry",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each idea onto what it means.",
+        "intro": "Direction cosines, direction ratios and the angle between lines all come from vectors.",
+        "pairs": [
+          [
+            {
+              "text": "Direction cosines"
+            },
+            {
+              "text": "Their squares add up to 1"
+            },
+            "Cosines of the angles with the axes."
+          ],
+          [
+            {
+              "text": "Direction ratios"
+            },
+            {
+              "text": "Any numbers in proportion to the direction cosines"
+            },
+            "Like 2, 4, 6 for 1, 2, 3."
+          ],
+          [
+            {
+              "text": "Perpendicular lines"
+            },
+            {
+              "text": "Dot product of directions is zero"
+            },
+            "The angle is 90 degrees."
+          ],
+          [
+            {
+              "text": "Shortest distance between skew lines"
+            },
+            {
+              "text": "Along the line perpendicular to both"
+            },
+            "Found with the vector product."
+          ]
+        ],
+        "doneText": "Every formula matched!",
+        "backdrop": "math-grid"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "The distance of the point (2, 3, 6) from the origin is",
+            "options": ["7", "11", "49", "6"],
+            "answer": 0,
+            "explain": "4 plus 9 plus 36 is 49; its square root is 7."
+          },
+          {
+            "q": "The direction cosines of the x axis are",
+            "options": ["1, 0, 0", "0, 1, 0", "1, 1, 1", "0, 0, 1"],
+            "answer": 0,
+            "explain": "It makes 0 degrees with x and 90 degrees with y and z."
+          },
+          {
+            "type": "truefalse",
+            "q": "Two lines in space that do not meet must be parallel.",
+            "answer": false,
+            "explain": "They can also be skew."
+          }
+        ],
+        "backdrop": "math-grid"
+      }
+    }
+  ],
+  "backdrop": "math-grid"
+}
