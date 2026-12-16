@@ -83,6 +83,26 @@ function readParam(name) {
   return null;
 }
 
+/** Removes ?name= from this page's address (and the top page's, when it is ours) without reloading. */
+function dropParam(name) {
+  const wins = [window];
+  try {
+    if (window.top && window.top !== window) wins.push(window.top);
+  } catch (e) {
+    /* cross-origin */
+  }
+  for (const w of wins) {
+    try {
+      const url = new URL(w.location.href);
+      if (!url.searchParams.has(name)) continue;
+      url.searchParams.delete(name);
+      w.history.replaceState(w.history.state, "", url.pathname + url.search + url.hash);
+    } catch (e) {
+      /* cross-origin or no history */
+    }
+  }
+}
+
 export function getInputMode() {
   try {
     const raw = (readParam("input") || "").toLowerCase();
@@ -90,6 +110,9 @@ export function getInputMode() {
     if (MODES.includes(p)) {
       localStorage.setItem(MODE_KEY, p);
       if (raw === "led") saveTipSettings({ preset: "led", ...TIP_PRESETS.led });
+      // The choice is saved now. Take ?input= out of the address bar, so a reload does not undo a
+      // later change in Wall settings by switching back to the mode in the old link.
+      dropParam("input");
       return p;
     }
     const saved = localStorage.getItem(MODE_KEY);
@@ -123,7 +146,10 @@ function readJson(key) {
 /** Colour-tip settings: defaults, then what was tuned on this wall, then ?tip= / ?tipdebug=. */
 export function getTipSettings() {
   const tip = (readParam("tip") || "").toLowerCase();
-  if (TIP_PRESETS[tip]) saveTipSettings({ preset: tip, ...TIP_PRESETS[tip] });
+  if (TIP_PRESETS[tip]) {
+    saveTipSettings({ preset: tip, ...TIP_PRESETS[tip] });
+    dropParam("tip"); // saved: a reload must not undo colour tuning done later (Shift+D)
+  }
   const s = { ...TIP_DEFAULTS, ...readJson(TIP_SETTINGS_KEY) };
   const dbg = readParam("tipdebug");
   if (dbg !== null) s.debug = dbg === "1" || dbg === "true";
