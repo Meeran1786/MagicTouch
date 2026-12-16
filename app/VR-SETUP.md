@@ -11,7 +11,9 @@ browser through WebXR, so there is no app to install and no store approval.
      the first time, choose _Advanced → Proceed_, because the school server uses its own certificate);
    - online: `https://<your school address>/vr/`.
      VR needs https. The plain http address shows the previews but cannot start VR.
-3. Pick a scene, then press **View in VR** and allow VR when the headset asks.
+3. On a school MagicTouch hosts online, sign in first at `/wall/` (like the wall, VR never
+   opens without a login), then open `/vr/` again.
+4. Pick a scene, then press **View in VR** and allow VR when the headset asks.
 
 ## In VR
 
