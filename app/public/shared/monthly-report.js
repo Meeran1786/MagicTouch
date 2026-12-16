@@ -28,6 +28,8 @@ export const REPORT_SUBJECTS = {
   social: "Social Science",
   economics: "Economics",
   english: "English",
+  hindi: "Hindi",
+  sanskrit: "Sanskrit",
   accountancy: "Accountancy",
   "business-studies": "Business Studies",
   history: "History",
