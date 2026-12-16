@@ -39,6 +39,8 @@ let tracker = null;
 let homography = null;
 let cursor = null;
 let started = false;
+let run = 0; // bumped by every start and stop, so an old camera loop knows to end
+let keysInstalled = false;
 let paused = false;
 let largeSpot = false;
 let normalMaxArea = 2500;
@@ -93,37 +95,71 @@ export function requestCalibration() {
 export async function startInput({ maxPoints = 1 } = {}) {
   if (started) return mode;
   started = true;
+  const myRun = ++run;
   if (forwardedHere()) return "mouse"; // the page around this frame turns the pen into events here
   mode = getInputMode();
   document.documentElement.dataset.input = mode;
-  installKeys();
+  if (!keysInstalled) {
+    keysInstalled = true;
+    installKeys();
+    window.addEventListener("storage", (e) => {
+      if (e.key === calStorageKey()) homography = loadHomography();
+    });
+    window.addEventListener("pagehide", releaseTracker);
+  }
   if (mode === "mouse") return mode;
 
   homography = loadHomography();
-  window.addEventListener("storage", (e) => {
-    if (e.key === calStorageKey()) homography = loadHomography();
-  });
-  cursor = createCursor();
+  if (!cursor) cursor = createCursor();
   if (!homography) showNotice("This wall is not calibrated yet.", "Calibrate now", requestCalibration);
 
+  let t;
   try {
-    tracker = await createTracker({ camW: CAM_W, camH: CAM_H, maxHands: maxPoints });
-    await tracker.init(() => {});
-    if (tracker.settings) normalMaxArea = tracker.settings.maxArea;
-    setLargeSpot(largeSpot);
+    t = await createTracker({ camW: CAM_W, camH: CAM_H, maxHands: maxPoints });
+    await t.init(() => {});
   } catch (e) {
-    showNotice("The camera did not start, so use the mouse or touch screen. " + ((e && e.message) || ""));
+    if (myRun === run)
+      showNotice("The camera did not start, so use the mouse or touch screen. " + ((e && e.message) || ""));
     return mode;
   }
-  window.addEventListener("pagehide", () => {
+  if (myRun !== run) {
+    // stopInput() was called while the camera was starting
     try {
-      tracker.release();
+      t.release();
     } catch {
       /* already released */
     }
-  });
-  requestAnimationFrame(frame);
+    return mode;
+  }
+  tracker = t;
+  if (tracker.settings) normalMaxArea = tracker.settings.maxArea;
+  setLargeSpot(largeSpot);
+  requestAnimationFrame(() => frame(myRun));
   return mode;
+}
+
+/**
+ * Stops the camera input and frees the camera, so another page (an activity or the calibration in the
+ * wall's frame) can use it. startInput() starts it again, reading the input mode and calibration afresh.
+ */
+export function stopInput() {
+  if (!started) return;
+  started = false;
+  run++;
+  releaseTracker();
+  tracker = null;
+  if (cursor) cursor.hide();
+  pen.down = false;
+  pen.seen = pen.miss = 0;
+  dwell.anchor = null;
+}
+
+function releaseTracker() {
+  try {
+    if (tracker) tracker.release();
+  } catch {
+    /* already released */
+  }
 }
 
 function loadHomography() {
@@ -142,13 +178,14 @@ function toScreen(camX, camY) {
   return { x: p[0] * innerWidth, y: p[1] * innerHeight };
 }
 
-function frame() {
+function frame(myRun) {
+  if (myRun !== run || !tracker) return; // stopped, or started again with a new loop
   tracker.update();
   const points = (tracker.fingers || []).map((f) => toScreen(f.x, f.y)).filter(Boolean);
   pointListeners.forEach((fn) => fn(points, mode));
   if (mode === "irpen") penSample(points[0] || null);
   else handSample(toScreen(tracker.finger_x, tracker.finger_y));
-  requestAnimationFrame(frame);
+  requestAnimationFrame(() => frame(myRun));
 }
 
 // ── events ──────────────────────────────────────────────────────
