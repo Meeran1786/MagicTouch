@@ -11,6 +11,7 @@ import { parseLessonRef } from "/shared/curriculum-schema.js";
 import { railFor, boardsFor, pickBoard, boardName, lessonInfo, packsFor, BOARD_KEY } from "/shared/wall-chapters.js";
 import { showBranding } from "/shared/branding.js";
 import { getInputMode, getTipSettings } from "/shared/input/config.js";
+import { startInput, stopInput } from "/shared/input/pointer.js";
 
 // A link such as /wall/?input=hand&tip=red sets the input device once: save it now and take it out
 // of the address bar, so a reload keeps what is chosen later in Wall settings.
@@ -483,6 +484,13 @@ function startWall() {
   }
 
   // ── activities ──
+  // The wall's own screens (home, class lists, Wall settings) follow the hand, pen or stick too.
+  // The camera is handed over while an activity or the calibration runs in the frame, because
+  // that page starts its own camera input; it comes back when the menu shows again.
+  function syncInput() {
+    if (frame.classList.contains("hidden")) startInput();
+    else stopInput();
+  }
   function closeApp() {
     document.body.classList.remove("app-open");
     frame.classList.add("hidden");
@@ -490,12 +498,14 @@ function startWall() {
     home.classList.add("hidden");
     $("lockBadge").classList.add("hidden");
     currentApp = "menu";
+    syncInput();
   }
   function startCalibration() {
     if (inputMode() === "mouse") return;
     calibrating = true;
-    frame.src = "/calibrate/index.html";
     frame.classList.remove("hidden");
+    syncInput(); // free the camera before the calibration page asks for it
+    frame.src = "/calibrate/index.html";
     home.classList.add("hidden");
     frame.addEventListener("load", () => frame.focus(), { once: true });
   }
@@ -513,8 +523,9 @@ function startWall() {
     } // opens the activity afterwards
     calibrating = false;
     if (!item.lesson) remember(id);
-    frame.src = item.path;
     frame.classList.remove("hidden");
+    syncInput(); // free the camera before the activity asks for it
+    frame.src = item.path;
     document.body.classList.add("app-open");
     home.classList.toggle("hidden", locked);
     $("lockBadge").classList.toggle("hidden", !locked);
@@ -616,6 +627,8 @@ function startWall() {
     localStorage.setItem("wallInputMode", b.dataset.mode);
     drawSettings();
     drawPenChip();
+    stopInput(); // start again with the new device
+    syncInput();
   });
   $("calibrateBtn").addEventListener("click", () => {
     $("settings").classList.add("hidden");
@@ -666,6 +679,7 @@ function startWall() {
   }
   drawPenChip();
   renderHome();
+  syncInput();
   getState()
     .then((s) => applyState(s, true))
     .catch(() => {});
