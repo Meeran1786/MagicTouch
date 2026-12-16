@@ -1,0 +1,245 @@
+{
+  "id": "p07-social-understanding-markets",
+  "level": "class-7",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Understanding markets",
+  "icon": "🛒",
+  "topic": "Kinds of markets, buyers and sellers, and the chain from farm to shop",
+  "concept": "social.econ.markets",
+  "sfx": "",
+  "doneText": "Chapter complete! You can read a market now.",
+  "steps": [
+    {
+      "label": "From farm to shop",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Set what each person in the chain earns on a kilo of tomatoes, and see the price the buyer pays.",
+        "intro": "Tomatoes travel from the farmer to a transporter, a wholesaler in the mandi and a retailer. Each adds a share to the price.",
+        "sliders": [
+          {
+            "id": "f",
+            "label": "Farmer's price",
+            "min": 5,
+            "max": 30,
+            "step": 1,
+            "value": 10,
+            "unit": "₹"
+          },
+          {
+            "id": "t",
+            "label": "Transport",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 4,
+            "unit": "₹"
+          },
+          {
+            "id": "w",
+            "label": "Wholesaler's margin",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 3,
+            "unit": "₹"
+          },
+          {
+            "id": "r",
+            "label": "Retailer's margin",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "value": 6,
+            "unit": "₹"
+          }
+        ],
+        "formulas": {
+          "P": "f + t + w + r",
+          "F": "round(100 * f / (f + t + w + r))"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"umd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"umb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#umd)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"60\" y=\"{320 - min(280, max(0, 8 * (f)))}\" width=\"60\" height=\"{min(280, max(0, 8 * (f)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"90.0\" y=\"{320 - min(280, max(0, 8 * (f))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{f}</text><text x=\"90.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">farmer</text><rect x=\"150\" y=\"{320 - min(280, max(0, 8 * (t)))}\" width=\"60\" height=\"{min(280, max(0, 8 * (t)))}\" rx=\"6\" fill=\"#6E6170\"/><text x=\"180.0\" y=\"{320 - min(280, max(0, 8 * (t))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{t}</text><text x=\"180.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">transport</text><rect x=\"240\" y=\"{320 - min(280, max(0, 8 * (w)))}\" width=\"60\" height=\"{min(280, max(0, 8 * (w)))}\" rx=\"6\" fill=\"#631654\"/><text x=\"270.0\" y=\"{320 - min(280, max(0, 8 * (w))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{w}</text><text x=\"270.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">wholesale</text><rect x=\"330\" y=\"{320 - min(280, max(0, 8 * (r)))}\" width=\"60\" height=\"{min(280, max(0, 8 * (r)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"360.0\" y=\"{320 - min(280, max(0, 8 * (r))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{r}</text><text x=\"360.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">retail</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#umd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">tomatoes, per kg</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">farmer gets {F} %</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">buyer pays</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">₹{P}</text></g></svg>",
+        "solution": {
+          "title": "The price chain",
+          "lines": ["Buyer pays {f} + {t} + {w} + {r} = {P} rupees", "Farmer's share {F} percent"]
+        },
+        "goals": [
+          {
+            "text": "A town market: farmer 12, transport 3, wholesaler 5, retailer 10.",
+            "inputs": [
+              {
+                "id": "f",
+                "equals": 12,
+                "tol": 0.001
+              },
+              {
+                "id": "t",
+                "equals": 3,
+                "tol": 0.001
+              },
+              {
+                "id": "w",
+                "equals": 5,
+                "tol": 0.001
+              },
+              {
+                "id": "r",
+                "equals": 10,
+                "tol": 0.001
+              }
+            ],
+            "say": "The buyer pays 30, but the farmer gets only 40 percent."
+          },
+          {
+            "text": "A farmers' market: the farmer sells directly for 18, transport 2, no middlemen.",
+            "inputs": [
+              {
+                "id": "f",
+                "equals": 18,
+                "tol": 0.001
+              },
+              {
+                "id": "t",
+                "equals": 2,
+                "tol": 0.001
+              },
+              {
+                "id": "w",
+                "equals": 0,
+                "tol": 0.001
+              },
+              {
+                "id": "r",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "The buyer pays only 20 and the farmer keeps 90 percent!"
+          }
+        ],
+        "doneText": "You followed the money from farm to shop!"
+      }
+    },
+    {
+      "label": "Kinds of markets",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "We buy and sell in many kinds of markets, near and far.",
+        "pairs": [
+          [
+            {
+              "text": "Weekly haat"
+            },
+            {
+              "text": "Held on one fixed day each week"
+            },
+            "Sellers pack up and move to the next village."
+          ],
+          [
+            {
+              "text": "Mandi"
+            },
+            {
+              "text": "Wholesale market for farm produce"
+            },
+            "Goods are sold in large amounts."
+          ],
+          [
+            {
+              "text": "Neighbourhood shop"
+            },
+            {
+              "text": "Daily needs close to home"
+            },
+            "Often gives credit to known buyers."
+          ],
+          [
+            {
+              "text": "Online market"
+            },
+            {
+              "text": "Order on a phone, delivered home"
+            },
+            "Buyer and seller never meet."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Buyer or seller?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each card.",
+        "intro": "A market is any place where buyers and sellers meet to trade.",
+        "bins": [
+          {
+            "id": "bu",
+            "label": "🛒 Buyer"
+          },
+          {
+            "id": "se",
+            "label": "🌾 Seller"
+          }
+        ],
+        "items": [
+          {
+            "text": "A family buying vegetables",
+            "bin": "bu",
+            "say": "They pay the price."
+          },
+          {
+            "text": "A farmer at the mandi with onions",
+            "bin": "se",
+            "say": "Selling the harvest."
+          },
+          {
+            "text": "A shopkeeper buying stock in bulk",
+            "bin": "bu",
+            "say": "At the mandi he is a buyer."
+          },
+          {
+            "text": "A potter at the weekly haat",
+            "bin": "se",
+            "say": "Selling pots she made."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "A wholesale market for farm produce is called a",
+            "options": ["Mandi", "Mall", "Haat", "Bank"],
+            "answer": 0,
+            "explain": "Traders buy in bulk there."
+          },
+          {
+            "type": "truefalse",
+            "q": "When there are fewer middlemen, the farmer usually gets a bigger share of the price.",
+            "answer": true,
+            "explain": "That is the idea behind farmers' markets."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Prices at a weekly haat are often lower than at a big shop.",
+            "reason": "Haat sellers have no shop rent or electricity bills to pay.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion."
+          }
+        ]
+      }
+    }
+  ]
+}
