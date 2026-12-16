@@ -37,7 +37,7 @@ async function start() {
             clearInterval(timer);
             return;
           }
-          if (hand.finger_x >= 0) {
+          if (hand.finger_x >= 0 || hand._autoCalibrating) {
             unseenSince = performance.now();
             return;
           }
