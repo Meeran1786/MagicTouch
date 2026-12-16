@@ -54,6 +54,14 @@ export function askSubject(text) {
   return s.trim();
 }
 
+/** The Explore topics a lesson chapter opens (/explore/chapters.json): its pack's file name, e.g.
+ *  "class-10-science", and the chapter's id. The board's own map comes first, then the shared one. */
+export function chapterTopics(map, board, pack, chapterId) {
+  const packs = (map && map.packs) || {};
+  const list = (packs[board + "/" + pack] || packs[pack] || {})[chapterId];
+  return Array.isArray(list) ? list.filter((t) => typeof t === "string" && t) : [];
+}
+
 /** Picks the library topic a request names: its id, title or one of its keywords, whole words only. */
 export function matchTopic(text, index) {
   const want = ` ${askSubject(text)} `;

@@ -5,7 +5,9 @@
 // Four tabs: Lesson (the current 5E phase, its step and the questions to ask, in big projector
 // text, with the key words and a phase timer beside it), Diagram (the phase's wall activity, or the
 // plan's "wall.diagram") and 3D (the plan's "wall.model3d", a realistic 3D activity). Diagram and
-// 3D are the real activity pages in a frame; the frame is emptied when its tab is hidden, so its
+// 3D are the real activity pages in a frame; Real pictures (when /explore/chapters.json maps this
+// chapter to Explore topics) opens Explore with the chapter's real pictures, mind maps and real 3D
+// models. Every frame is emptied when its tab is hidden, so its
 // loops, sounds and camera stop. This page keeps the one pen tracker and forwards taps into the
 // frame (data-mt-input="forward", shared/input/pointer.js). Class mastery (mastery-wall.js) runs the
 // class quiz and shows the class's level for every period of the subject.
@@ -17,6 +19,7 @@ import { levelLabel } from "/shared/levels.js";
 import { PHASES, parseLessonRef, boardLevelName } from "/shared/curriculum-schema.js";
 import { applyPlanEdit } from "/shared/plan-edit.js";
 import { mountMastery } from "./mastery-wall.js";
+import { chapterTopics } from "/shared/explore-schema.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -48,6 +51,16 @@ async function teacherEdit() {
   }
 }
 
+// Which Explore topics each chapter opens (pack -> chapter -> topic ids); none when it is missing.
+async function exploreChapters() {
+  try {
+    const r = await fetch("/explore/chapters.json");
+    return r.ok ? await r.json() : null;
+  } catch {
+    return null;
+  }
+}
+
 function fail(text) {
   const box = el("div", "lw-fail st-card");
   box.append(el("b", null, "Lesson not found"), el("p", null, text));
@@ -62,7 +75,9 @@ async function main() {
   const chapter = pack.chapters[ref.chapter - 1];
   const topic = chapter && chapter.topics[ref.topic - 1];
   if (!topic) return fail("This chapter has no period plan " + ref.topic + " yet.");
-  const plan = applyPlanEdit(topic.plan, await teacherEdit());
+  const [edit, exploreMap] = await Promise.all([teacherEdit(), exploreChapters()]);
+  const plan = applyPlanEdit(topic.plan, edit);
+  const explore = chapterTopics(exploreMap, ref.board, ref.pack, chapter.id);
   const wall = plan.wall || {};
   const stageInfo = { level: pack.level, subject: pack.subject, title: chapter.title + " " + topic.title };
 
@@ -247,6 +262,7 @@ async function main() {
   const tabs = [{ id: "lesson", label: "Lesson" }];
   if (diagramOf() || plan.phases.some((p) => p.activity)) tabs.push({ id: "diagram", label: "Diagram" });
   if (wall.model3d) tabs.push({ id: "model3d", label: "3D model" });
+  if (explore.length) tabs.push({ id: "explore", label: "Real pictures" });
   tabs.push({ id: "mastery", label: "Class mastery" });
   const toggle = ME.toggle($("lwTabs"), tabs, "lesson", (id) => show(id));
   toggle.el.classList.add("lw-tab-row");
@@ -254,7 +270,13 @@ async function main() {
     const b = toggle.el.querySelector('[data-id="diagram"]');
     if (b) b.disabled = !diagramOf();
   }
-  const views = { lesson: $("lwLesson"), diagram: $("lwDiagram"), model3d: $("lw3d"), mastery: $("lwMastery") };
+  const views = {
+    lesson: $("lwLesson"),
+    diagram: $("lwDiagram"),
+    model3d: $("lw3d"),
+    explore: $("lwExplore"),
+    mastery: $("lwMastery"),
+  };
   let mastery = null;
   function show(id) {
     tab = id;
@@ -271,13 +293,13 @@ async function main() {
     }
   }
   function emptyFrames() {
-    [views.diagram, views.model3d].forEach((v) => v.replaceChildren());
+    [views.diagram, views.model3d, views.explore].forEach((v) => v.replaceChildren());
   }
   function showFrame(id) {
-    const a = id === "diagram" ? diagramOf() : wall.model3d;
     const view = views[id];
-    const other = id === "diagram" ? views.model3d : views.diagram;
-    other.replaceChildren();
+    ["diagram", "model3d", "explore"].forEach((k) => k !== id && views[k].replaceChildren());
+    if (id === "explore") return frame(view, exploreSrc(), "Real pictures");
+    const a = id === "diagram" ? diagramOf() : wall.model3d;
     if (!a) return view.replaceChildren(el("p", "lw-none", "This phase has no wall activity."));
     const src =
       `/engine/?a=${encodeURIComponent(a.id)}&wall=1` +
@@ -287,10 +309,17 @@ async function main() {
       (id === "diagram" && wall.model3d && wall.model3d.id === a.id && wall.model3d.step === a.step
         ? "&look=diagram"
         : "");
+    frame(view, src, id === "diagram" ? "Diagram" : "3D model");
+  }
+  // the chapter's Explore topics: the first opens, the others are chips beside it
+  function exploreSrc() {
+    return `/explore/?t=${encodeURIComponent(explore[0])}&only=${explore.map(encodeURIComponent).join(",")}&wall=1`;
+  }
+  function frame(view, src, name) {
     const old = view.querySelector("iframe");
     if (old && old.dataset.src === src) return;
     const f = el("iframe", "lw-frame");
-    f.title = id === "diagram" ? "Diagram" : "3D model";
+    f.title = name;
     f.dataset.mtInput = "forward";
     f.dataset.src = src;
     f.allow = "autoplay; fullscreen";

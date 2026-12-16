@@ -691,24 +691,38 @@ function mount(host, opts) {
   }
   // the library grows chapter by chapter, so its chips come one subject at a time: a row of
   // subjects, then that subject's topics (the open topic's subject first)
+  const chip = (label, cls, on, fn) => {
+    const b = el("button", "xp-chip" + cls + (on ? " xp-on" : ""), label);
+    b.type = "button";
+    b.addEventListener("click", () => {
+      MagicAudio.playSfx("tap");
+      fn();
+    });
+    return b;
+  };
+  const row = (kids, cls) => {
+    const r = el("div", "xp-chip-row" + cls);
+    r.replaceChildren(...kids);
+    return r;
+  };
+  // opts.only (a lesson chapter's topics): just those chips, in that order, and no subject row;
+  // "Ask the wall" still searches the whole library
   let chipSubject = null;
+  const only = Array.isArray(opts.only) && opts.only.length ? opts.only : null;
   function drawChips() {
+    if (only) {
+      const mine = only.map((id) => index.find((t) => t.id === id)).filter(Boolean);
+      chips.style.display = mine.length < 2 ? "none" : ""; // one topic: no chip row
+      chips.replaceChildren(
+        row(
+          mine.map((t) => chip(t.short || t.title, "", topic && topic.id === t.id, () => openTopic(t.id))),
+          "",
+        ),
+      );
+      return;
+    }
     const subjects = [...new Set(index.map((t) => t.subject || "More"))];
     if (!subjects.includes(chipSubject)) chipSubject = (topic && topic.subject) || subjects[0];
-    const chip = (label, cls, on, fn) => {
-      const b = el("button", "xp-chip" + cls + (on ? " xp-on" : ""), label);
-      b.type = "button";
-      b.addEventListener("click", () => {
-        MagicAudio.playSfx("tap");
-        fn();
-      });
-      return b;
-    };
-    const row = (kids, cls) => {
-      const r = el("div", "xp-chip-row" + cls);
-      r.replaceChildren(...kids);
-      return r;
-    };
     chips.replaceChildren(
       ...(subjects.length > 1
         ? [
