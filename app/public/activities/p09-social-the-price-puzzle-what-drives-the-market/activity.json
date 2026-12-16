@@ -1,0 +1,212 @@
+{
+  "id": "p09-social-the-price-puzzle-what-drives-the-market",
+  "level": "class-9",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "The price puzzle",
+  "icon": "🛒",
+  "topic": "Demand, supply, the market price and what changes it",
+  "concept": "social.econ.markets",
+  "sfx": "",
+  "doneText": "Chapter complete! You can read a market.",
+  "steps": [
+    {
+      "label": "Find the market price",
+      "activity": {
+        "template": "simulate",
+        "model": "formula",
+        "instruction": "Move the price of tomatoes until buyers want exactly what sellers bring.",
+        "intro": "When the price rises, buyers want less but sellers bring more. The price where the two meet is the market price. A drought cuts supply and pushes that price up.",
+        "sliders": [
+          {
+            "id": "P",
+            "label": "Price of tomatoes",
+            "min": 10,
+            "max": 50,
+            "step": 1,
+            "value": 20,
+            "unit": "₹/kg"
+          },
+          {
+            "id": "f",
+            "label": "Supply lost to drought",
+            "min": 0,
+            "max": 30,
+            "step": 5,
+            "value": 10,
+            "unit": "kg"
+          }
+        ],
+        "formulas": {
+          "Q": "120 - 2 * P",
+          "S": "max(0, 3 * P - 30 - f)",
+          "G": "120 - 2 * P - max(0, 3 * P - 30 - f)"
+        },
+        "picture": "<svg viewBox=\"0 0 790 370\" xmlns=\"http://www.w3.org/2000/svg\"><defs><filter id=\"ppd\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#3D0E37\" flood-opacity=\".22\"/></filter><radialGradient id=\"ppb\" cx=\".35\" cy=\".35\"><stop offset=\"0\" stop-color=\"#FF8A9E\"/><stop offset=\"1\" stop-color=\"#CC3054\"/></radialGradient></defs><rect x=\"30\" y=\"20\" width=\"400\" height=\"340\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E6D9E3\" stroke-width=\"2\" filter=\"url(#ppd)\"/><line x1=\"50\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#3D0E37\" stroke-width=\"3\"/><rect x=\"110\" y=\"{320 - min(280, max(0, 2.2 * (Q)))}\" width=\"90\" height=\"{min(280, max(0, 2.2 * (Q)))}\" rx=\"6\" fill=\"#E96E24\"/><text x=\"155.0\" y=\"{320 - min(280, max(0, 2.2 * (Q))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{Q}</text><text x=\"155.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">buyers want</text><rect x=\"270\" y=\"{320 - min(280, max(0, 2.2 * (S)))}\" width=\"90\" height=\"{min(280, max(0, 2.2 * (S)))}\" rx=\"6\" fill=\"#2FA86A\"/><text x=\"315.0\" y=\"{320 - min(280, max(0, 2.2 * (S))) - 8}\" font-size=\"18\" font-weight=\"800\" fill=\"#3D0E37\" text-anchor=\"middle\">{S}</text><text x=\"315.0\" y=\"342\" font-size=\"16\" font-weight=\"700\" fill=\"#6E6170\" text-anchor=\"middle\">sellers bring</text><g transform=\"translate(630 190)\"><rect x=\"-135.0\" y=\"-125.0\" width=\"270\" height=\"250\" rx=\"18\" fill=\"#F7F1F5\" stroke=\"#631654\" stroke-width=\"2\" filter=\"url(#ppd)\"/><text y=\"-70\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">price ₹{P} a kg</text><text y=\"-38\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">want {Q} · bring {S}</text><text y=\"-6\" font-size=\"20\" fill=\"#3D0E37\" text-anchor=\"middle\">gap</text><text y=\"48\" font-size=\"36\" font-weight=\"800\" fill=\"#CC3054\" text-anchor=\"middle\">{G}</text></g></svg>",
+        "solution": {
+          "title": "Buyers and sellers",
+          "lines": ["Want 120 − 2 × {P} = {Q} kg", "Bring 3 × {P} − 30 − {f} = {S} kg"]
+        },
+        "goals": [
+          {
+            "text": "A normal season, with no drought. Close the gap.",
+            "inputs": [
+              {
+                "id": "f",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "G",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "₹30 a kilo: 60 kilos bought and sold."
+          },
+          {
+            "text": "A drought takes away 30 kilos. Find the new market price.",
+            "inputs": [
+              {
+                "id": "f",
+                "equals": 30,
+                "tol": 0.001
+              }
+            ],
+            "outputs": [
+              {
+                "id": "G",
+                "equals": 0,
+                "tol": 0.001
+              }
+            ],
+            "say": "₹36 a kilo: scarcity raised the price."
+          }
+        ],
+        "doneText": "You solved the price puzzle!"
+      }
+    },
+    {
+      "label": "Will the price rise or fall?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each card.",
+        "intro": "More buyers or fewer goods push prices up; fewer buyers or more goods pull them down.",
+        "bins": [
+          {
+            "id": "up",
+            "label": "📈 Price rises"
+          },
+          {
+            "id": "dn",
+            "label": "⬇️ Price falls"
+          }
+        ],
+        "items": [
+          {
+            "text": "Floods destroy the onion crop",
+            "bin": "up",
+            "say": "Less supply."
+          },
+          {
+            "text": "Everyone buys sweets before Diwali",
+            "bin": "up",
+            "say": "More demand."
+          },
+          {
+            "text": "A bumper mango harvest",
+            "bin": "dn",
+            "say": "More supply."
+          },
+          {
+            "text": "Winter ends and fewer people buy sweaters",
+            "bin": "dn",
+            "say": "Less demand."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "Words of the market",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "A market is any place where buyers and sellers meet to trade.",
+        "pairs": [
+          [
+            {
+              "text": "Demand"
+            },
+            {
+              "text": "What buyers want at each price"
+            },
+            "Falls as the price rises."
+          ],
+          [
+            {
+              "text": "Supply"
+            },
+            {
+              "text": "What sellers bring at each price"
+            },
+            "Rises as the price rises."
+          ],
+          [
+            {
+              "text": "Equilibrium price"
+            },
+            {
+              "text": "Where demand equals supply"
+            },
+            "Nothing is left over or short."
+          ],
+          [
+            {
+              "text": "Minimum support price"
+            },
+            {
+              "text": "Price the government promises farmers"
+            },
+            "For crops like wheat and rice."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "If the price of a good rises, the quantity demanded usually",
+            "options": ["Falls", "Rises", "Stays the same", "Becomes zero"],
+            "answer": 0,
+            "explain": "This is the law of demand."
+          },
+          {
+            "type": "truefalse",
+            "q": "A drought that ruins crops tends to push food prices up.",
+            "answer": true,
+            "explain": "Less supply at every price."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Mango prices fall in the peak season.",
+            "reason": "Supply is much larger then.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion."
+          }
+        ]
+      }
+    }
+  ]
+}

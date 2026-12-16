@@ -1,0 +1,181 @@
+{
+  "id": "p09-social-life-on-earth",
+  "level": "class-9",
+  "subject": "social",
+  "status": "draft",
+  "template": "pack",
+  "instruction": "Work through the chapter one step at a time.",
+  "title": "Life on earth",
+  "icon": "🐅",
+  "topic": "Ecosystems, food chains, roles of living things and conservation",
+  "concept": "social.geo.biosphere",
+  "sfx": "",
+  "doneText": "Chapter complete! Every living thing matters.",
+  "steps": [
+    {
+      "label": "A food chain in the forest",
+      "activity": {
+        "template": "order",
+        "arrows": true,
+        "instruction": "Put these in the right order.",
+        "intro": "Energy flows from the sun to plants, then to the animals that eat them.",
+        "items": [
+          {
+            "icon": "☀️",
+            "text": "Sun",
+            "say": "The source of all energy."
+          },
+          {
+            "icon": "🌿",
+            "text": "Grass",
+            "say": "Makes food from sunlight."
+          },
+          {
+            "icon": "🦌",
+            "text": "Deer",
+            "say": "Eats the grass."
+          },
+          {
+            "icon": "🐅",
+            "text": "Tiger",
+            "say": "Hunts the deer."
+          }
+        ],
+        "hintWrong": "Look again at what comes first.",
+        "doneText": "In the right order!"
+      }
+    },
+    {
+      "label": "Producer, consumer or decomposer?",
+      "activity": {
+        "template": "sort",
+        "instruction": "Sort each card.",
+        "intro": "Every living thing has a role in its ecosystem.",
+        "bins": [
+          {
+            "id": "pr",
+            "label": "🌱 Producer"
+          },
+          {
+            "id": "co",
+            "label": "🐅 Consumer"
+          },
+          {
+            "id": "de",
+            "label": "🍄 Decomposer"
+          }
+        ],
+        "items": [
+          {
+            "text": "Mango tree",
+            "bin": "pr",
+            "say": "Makes its own food."
+          },
+          {
+            "text": "Algae in a pond",
+            "bin": "pr",
+            "say": "Tiny water plants."
+          },
+          {
+            "text": "Elephant",
+            "bin": "co",
+            "say": "Eats plants."
+          },
+          {
+            "text": "Eagle",
+            "bin": "co",
+            "say": "Eats other animals."
+          },
+          {
+            "text": "Mushroom",
+            "bin": "de",
+            "say": "Breaks down dead leaves."
+          },
+          {
+            "text": "Bacteria in the soil",
+            "bin": "de",
+            "say": "Return nutrients to the soil."
+          }
+        ],
+        "doneText": "All sorted!"
+      }
+    },
+    {
+      "label": "Protecting life",
+      "activity": {
+        "template": "match",
+        "instruction": "Move each item onto its match.",
+        "intro": "India protects its wildlife in special places and through special projects.",
+        "pairs": [
+          [
+            {
+              "text": "Project Tiger"
+            },
+            {
+              "text": "Saving tigers since 1973"
+            },
+            "India now has over 3,000 wild tigers."
+          ],
+          [
+            {
+              "text": "Kaziranga"
+            },
+            {
+              "text": "Home of the one-horned rhino"
+            },
+            "A national park in Assam."
+          ],
+          [
+            {
+              "text": "Gir forest"
+            },
+            {
+              "text": "The last home of the Asiatic lion"
+            },
+            "In Gujarat."
+          ],
+          [
+            {
+              "text": "Biosphere reserve"
+            },
+            {
+              "text": "Protects a whole ecosystem and its people"
+            },
+            "Like the Nilgiri Biosphere Reserve."
+          ]
+        ],
+        "doneText": "Every pair matched!"
+      }
+    },
+    {
+      "label": "Quiz",
+      "activity": {
+        "template": "quiz",
+        "instruction": "Tap the best answer. Read why after each question.",
+        "intro": "Time for a quick quiz on this chapter.",
+        "passPercent": 60,
+        "questions": [
+          {
+            "q": "Which of these is a decomposer?",
+            "options": ["Mushroom", "Grass", "Lion", "Cow"],
+            "answer": 0,
+            "explain": "Fungi break down dead matter."
+          },
+          {
+            "type": "truefalse",
+            "q": "If all the tigers disappeared, the number of deer would likely rise.",
+            "answer": true,
+            "explain": "Then too many deer would eat up the grass."
+          },
+          {
+            "type": "assertion",
+            "assertion": "Plants are called producers.",
+            "reason": "They make food from sunlight, water and air.",
+            "answer": 0,
+            "explain": "Both are true, and the reason explains the assertion."
+          }
+        ]
+      }
+    }
+  ]
+}
