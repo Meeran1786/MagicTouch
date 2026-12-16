@@ -12,6 +12,7 @@ export const DEFAULT_BOARD = "cbse";
 const ORDER = [
   "maths",
   "science",
+  "evs",
   "physics",
   "chemistry",
   "biology",
