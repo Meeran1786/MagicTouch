@@ -42,10 +42,28 @@ test("an Inter science activity a plan opens sits under that plan's subject", ()
 });
 
 test("a class with no chapters keeps its activities", () => {
+  // Pre-KG has activities but no CBSE chapters: every activity stays on its own subject's rail
+  const rail = railFor({ index, board: "cbse", level: "prekg", items: items("prekg") });
+  assert.ok(rail.length >= 1);
+  rail.forEach((r) => assert.equal(r.pack, null));
+  assert.equal(
+    rail.reduce((n, r) => n + r.items.length, 0),
+    items("prekg").length,
+  );
+});
+
+test("CBSE Classes 1 to 5 have chapters on the wall, EVS beside Maths from Class 3", () => {
+  for (let n = 1; n <= 5; n++) {
+    const subjects = packsFor(index, "cbse", `class-${n}`).map((p) => p.subject);
+    assert.deepEqual(subjects, n >= 3 ? ["maths", "evs", "english"] : ["maths", "english"], `class-${n}`);
+  }
+  // Class 1's counting activity sits under its Maths chapters
   const rail = railFor({ index, board: "cbse", level: "class-1", items: items("class-1") });
-  assert.equal(rail.length, 1);
-  assert.equal(rail[0].pack, null);
-  assert.equal(rail[0].items.length, items("class-1").length);
+  assert.equal(rail[0].key, "maths");
+  assert.equal(
+    rail.reduce((n, r) => n + r.items.length, 0),
+    items("class-1").length,
+  );
 });
 
 test("chapter tiles open the lesson screen and name their chapter", () => {
@@ -57,5 +75,5 @@ test("chapter tiles open the lesson screen and name their chapter", () => {
   assert.equal(info.title, pack.chapters[1].title);
   assert.equal(info.subject, pack.subject);
   assert.ok(boardsFor(index, "class-10").includes("cbse"));
-  assert.equal(boardsFor(index, "class-1").length, 0);
+  assert.equal(boardsFor(index, "prekg").length, 0);
 });
