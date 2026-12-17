@@ -192,7 +192,7 @@ function mount(host, opts) {
       };
       requestAnimationFrame(sweep);
     }
-    if (c.note) MagicAudio.speak({ text: c.note, lang: "en-IN" });
+    if (c.note) MagicAudio.speak({ text: c.note, lang: "en-IN", clipOnly: true });
   }
 
   // ---------- the panel ----------
@@ -448,7 +448,8 @@ function mount(host, opts) {
     const line = node ? [node.label + ".", node.fact].join(" ") : topic.intro;
     if (line) {
       MagicAudio.stop && MagicAudio.stop();
-      MagicAudio.speak({ text: line, lang: "en-IN" });
+      // recorded Kore clips only: until Explore lines are recorded, no robotic voice (Meeran, 2026-12-17)
+      MagicAudio.speak({ text: line, lang: "en-IN", clipOnly: true });
     }
   }
   function mark(id) {
