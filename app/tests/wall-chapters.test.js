@@ -66,6 +66,28 @@ test("CBSE Classes 1 to 5 have chapters on the wall, EVS beside Maths from Class
   );
 });
 
+test("CBSE Nursery, LKG and UKG have English, Maths and My World on the wall", async () => {
+  const { LEVEL_KEYS } = await import("../public/shared/levels.js");
+  assert.deepEqual(LEVEL_KEYS.slice(0, 5), ["nursery", "prekg", "lkg", "ukg", "class-1"]);
+  for (const level of ["nursery", "lkg", "ukg"]) {
+    const packs = packsFor(index, "cbse", level);
+    assert.deepEqual(packs.map((p) => p.subject).sort(), ["english", "evs", "maths"], level);
+    const rail = railFor({ index, board: "cbse", level, items: items(level) });
+    packs.forEach((p) =>
+      assert.ok(
+        rail.find((r) => r.pack === p),
+        `${level} ${p.subject}`,
+      ),
+    );
+    // the early years' own activities all stay on the rail
+    const shown = rail.flatMap((r) => r.items.map((i) => i.id));
+    assert.equal(shown.length, items(level).length, level);
+  }
+  // early-years plans are 30-minute periods
+  const pack = JSON.parse(fs.readFileSync(new URL("../public/curriculum/cbse/ukg-maths.json", import.meta.url)));
+  assert.ok(pack.chapters.every((c) => c.topics[0].plan.minutes === 30));
+});
+
 test("chapter tiles open the lesson screen and name their chapter", () => {
   const [pack] = packsFor(index, "cbse", "class-10");
   const id = lessonId(pack, 2);
