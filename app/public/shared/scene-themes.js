@@ -45,7 +45,7 @@ export const THEMES = {
 
 export const THEME_NAMES = Object.keys(THEMES);
 
-/** The tier of a class level key ("nursery", "prekg", "lkg", "class-1" … "class-10", "inter-1", "inter-2"). */
+/** The tier of a class level key ("nursery", "prekg", "lkg", "ukg", "class-1" … "class-10", "inter-1", "inter-2"). */
 export function tierOf(level) {
   const l = String(level || "").toLowerCase();
   if (l === "nursery" || l === "prekg" || l === "lkg" || l === "ukg") return "early";

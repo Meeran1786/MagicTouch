@@ -195,7 +195,7 @@ function deep(f, a, where, allActs) {
 const CLASS_SUBJECTS = ["maths", "science", "social", "evs"];
 const EARLY_SUBJECTS = ["letters", "numbers", "colours", "nature", "play", "world"];
 const STATUS = ["draft", "review", "approved"];
-const early = (a) => ["nursery", "prekg", "lkg"].includes(a.level);
+const early = (a) => ["nursery", "prekg", "lkg", "ukg"].includes(a.level);
 
 // Every media file an activity names must be in its own folder (or be a shared file).
 function files(f, dir, a) {

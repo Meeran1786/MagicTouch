@@ -115,7 +115,7 @@ const levelLabel = (key) => (CAT.levels.find((l) => l.key === key) || { label: k
 function lessonItem(id) {
   if (typeof id !== "string" || !id.startsWith("lesson:")) return null;
   const ref = parseLessonRef(id.slice(7));
-  const level = ref && (/^(class-\d+|inter-\d)-/.exec(ref.pack) || [])[1];
+  const level = ref && (/^(nursery|prekg|lkg|ukg|class-\d+|inter-\d)-/.exec(ref.pack) || [])[1];
   if (!level) return null;
   const info = lessonInfo(CUR, ref);
   return {

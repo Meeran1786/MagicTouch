@@ -3,6 +3,7 @@ export const LEVELS = [
   { key: "nursery", label: "Nursery", group: "early", art: "sun" },
   { key: "prekg", label: "Pre-KG", group: "early", art: "abc" },
   { key: "lkg", label: "LKG", group: "early", art: "kite" },
+  { key: "ukg", label: "UKG", group: "early", art: "star" },
   ...Array.from({ length: 10 }, (_, i) => ({
     key: `class-${i + 1}`,
     label: `Class ${i + 1}`,

@@ -75,7 +75,7 @@ let days = [1, 7, 30, 90].includes(+localStorage.getItem(DAYS_KEY)) ? +localStor
 const wallName = (w) => (w ? w.label || w.username : "Removed login");
 // MagicTeacher lesson screens are "lesson:<board>.<level>-<subject>.<chapter>.<period>"
 const lessonOf = (id) => {
-  const m = /^lesson:[a-z0-9-]+\.(class-\d+|inter-[12])-([a-z]+)\.(\d+)\./.exec(id);
+  const m = /^lesson:[a-z0-9-]+\.(nursery|prekg|lkg|ukg|class-\d+|inter-[12])-([a-z]+)\.(\d+)\./.exec(id);
   return m && { level: m[1], subject: m[2], chapter: +m[3] };
 };
 const item = (id) => (CAT && CAT.byId[id]) || lessonOf(id);
