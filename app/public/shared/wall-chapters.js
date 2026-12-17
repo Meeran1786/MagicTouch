@@ -18,6 +18,8 @@ const ORDER = [
   "biology",
   "social",
   "english",
+  "hindi",
+  "sanskrit",
   "economics",
   "accountancy",
   "business-studies",

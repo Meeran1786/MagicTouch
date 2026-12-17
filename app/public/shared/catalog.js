@@ -21,6 +21,8 @@ const SUBJECTS = {
   biology: ["Biology", "leaf"],
   economics: ["Economics", "grid"],
   english: ["English", "abc"],
+  hindi: ["Hindi", "abc"],
+  sanskrit: ["Sanskrit", "abc"],
   accountancy: ["Accountancy", "grid"],
   "business-studies": ["Business Studies", "target"],
   history: ["History", "globe"],
