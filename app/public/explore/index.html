@@ -3,6 +3,8 @@
   MagicTouch Explore (pilot): real pictures you zoom into, and a mind map that grows out of them.
     /explore/?t=heart        open a topic from /explore/topics/ (heart, kidney, elephant, ganga)
     /explore/?q=show+me+the+kidney   the same request a teacher types or says
+    /explore/?t=heart&only=heart,kidney&wall=1   inside a lesson screen: only that chapter's topics as
+                             chips, and no top bar (the lesson screen has its own)
   The engine is /shared/explore-engine.js; topics are data (/shared/explore-schema.js).
 -->
 <html lang="en">
@@ -50,6 +52,9 @@
         font-weight: 700;
         text-decoration: none;
       }
+      body.xp-wall .xp-top {
+        display: none;
+      }
       #app {
         flex: 1;
         min-height: 0;
@@ -66,7 +71,9 @@
     <script type="module">
       import { Explore } from "/shared/explore-engine.js";
       const q = new URLSearchParams(location.search);
-      const x = Explore.mount(document.getElementById("app"), { level: q.get("level") || "" });
+      const only = (q.get("only") || "").split(",").filter(Boolean);
+      if (q.get("wall") === "1") document.body.classList.add("xp-wall");
+      const x = Explore.mount(document.getElementById("app"), { level: q.get("level") || "", only });
       window.__explore = x;
       if (q.get("q")) x.ask(q.get("q"));
       else x.open(q.get("t") || "heart");
