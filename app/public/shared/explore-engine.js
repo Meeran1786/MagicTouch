@@ -17,6 +17,10 @@
 // to the class as the camera moves in (zoom-in whoosh) and its real picture pops up. In the mind
 // map the live model is the middle: a branch tapped turns the model to its part and a glowing tie
 // runs from the branch to the very spot on the model.
+// Cut open (3D view): a slider peels the front of the model away, down to its middle, so the class
+// sees inside; the cut follows the view as the model is turned.
+// Compare (a topic with compare pairs): two parts' real pictures share the stage and the class
+// drags a wipe across from one to the other (a slider tick as it moves); the panel says how they differ.
 // Motion is transform and opacity only; prefers-reduced-motion cuts straight to each view; sounds
 // and voice go through MagicAudio (CLAUDE.md §8); IR-pen targets are 56 px or more.
 import { ME } from "/shared/motion-engine.js";
@@ -100,6 +104,96 @@ function mount(host, opts) {
   stage.appendChild(busy);
   const credit = el("div", "xp-credit");
   stage.appendChild(credit);
+  // the Compare view: picture b is wiped in over picture a from the bar to the right
+  const cmp = el("div", "xp-cmp");
+  cmp.innerHTML =
+    '<div class="xp-cmp-side xp-cmp-a"></div><div class="xp-cmp-side xp-cmp-b"></div>' +
+    '<div class="xp-cmp-bar"><span class="xp-cmp-knob" aria-hidden="true">' +
+    '<svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>' +
+    '<span class="xp-cmp-tag xp-cmp-ta"></span><span class="xp-cmp-tag xp-cmp-tb"></span><div class="xp-cmp-pairs"></div>';
+  cmp.hidden = true;
+  stage.appendChild(cmp);
+  const cmpA = cmp.querySelector(".xp-cmp-a"),
+    cmpB = cmp.querySelector(".xp-cmp-b"),
+    cmpBar = cmp.querySelector(".xp-cmp-bar"),
+    cmpTa = cmp.querySelector(".xp-cmp-ta"),
+    cmpTb = cmp.querySelector(".xp-cmp-tb"),
+    cmpPairs = cmp.querySelector(".xp-cmp-pairs");
+  let wipe = 50,
+    wipeTick = 50,
+    wiping = false,
+    pair = 0;
+  function setWipe(v, user) {
+    wipe = Math.max(0, Math.min(100, v));
+    cmpB.style.clipPath = `inset(0 0 0 ${wipe}%)`;
+    cmpBar.style.transform = `translateX(${(wipe / 100) * cmp.clientWidth}px)`;
+    cmpTa.style.opacity = wipe < 12 ? 0 : 1;
+    cmpTb.style.opacity = wipe > 88 ? 0 : 1;
+    if (user && Math.abs(wipe - wipeTick) >= 5) {
+      wipeTick = wipe;
+      MagicAudio.playSfx("tick", { pitch: wipe / 100 });
+    }
+  }
+  const wipeAt = (e) => {
+    const r = cmp.getBoundingClientRect();
+    setWipe(((e.clientX - r.left) / r.width) * 100, true);
+  };
+  cmp.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".xp-cmp-pairs")) return;
+    wiping = true;
+    wipeAt(e);
+  });
+  document.addEventListener("pointermove", (e) => wiping && wipeAt(e));
+  document.addEventListener("pointerup", () => (wiping = false));
+  function findNode(id) {
+    const f = flatNodes(topic).find((x) => x.node.id === id);
+    return f && f.node;
+  }
+  function buildCompare(i) {
+    const list = topic.compare || [];
+    if (!list.length) return;
+    pair = Math.max(0, Math.min(list.length - 1, i || 0));
+    const c = list[pair],
+      a = findNode(c.a),
+      b = findNode(c.b);
+    paint(cmpA, a.img, a.label);
+    paint(cmpB, b.img, b.label);
+    cmpTa.textContent = a.label;
+    cmpTb.textContent = b.label;
+    cmpPairs.replaceChildren(
+      ...(list.length > 1
+        ? list.map((p, k) => {
+            const btn = el("button", "xp-chip" + (k === pair ? " xp-on" : ""), p.title || `${k + 1}`);
+            btn.type = "button";
+            btn.addEventListener("click", () => {
+              MagicAudio.playSfx("tap");
+              buildCompare(k);
+            });
+            return btn;
+          })
+        : []),
+    );
+    cmpPairs.hidden = list.length < 2;
+    // the panel: what to look for
+    cardK.textContent = "Compare";
+    cardName.textContent = c.title || `${a.label} and ${b.label}`;
+    cardFact.textContent = c.note || "";
+    cardFacts.replaceChildren();
+    paint(cardPic, a.img, a.label);
+    setWipe(50);
+    if (!still) {
+      // a short sweep so the class sees there are two pictures: right, then back to the middle
+      const t0 = performance.now();
+      const sweep = (t) => {
+        if (mode !== "compare" || wiping) return;
+        const u = Math.min(1, (t - t0) / 1400);
+        setWipe(50 + 30 * Math.sin(u * Math.PI * 2) * (1 - u));
+        if (u < 1) requestAnimationFrame(sweep);
+      };
+      requestAnimationFrame(sweep);
+    }
+    if (c.note) MagicAudio.speak({ text: c.note, lang: "en-IN" });
+  }
 
   // ---------- the panel ----------
   const title = el("h1", "xp-title");
@@ -110,11 +204,19 @@ function mount(host, opts) {
       { id: "picture", label: "Real picture" },
       { id: "3d", label: "3D model" },
       { id: "map", label: "Mind map" },
+      { id: "compare", label: "Compare" },
     ],
     "picture",
     (id) => setMode(id),
   );
   view.el.classList.add("xp-view");
+  // Cut open: shown in the 3D view only
+  const cutBox = el("div", "xp-cut");
+  ui.panel.appendChild(cutBox);
+  const cutSlider = ME.slider(cutBox, { label: "Cut open", min: 0, max: 100, step: 10, value: 0, unit: "%" }, (v) => {
+    if (s3d && s3d.cut) s3d.cut(v / 100);
+  });
+  cutBox.hidden = true;
   const askBox = el("form", "xp-ask");
   askBox.innerHTML =
     '<label class="xp-ask-k" for="xpAsk">Ask the wall</label>' +
@@ -638,11 +740,23 @@ function mount(host, opts) {
   // ---------- modes and topics ----------
   function setMode(m) {
     if (m === "3d" && !(topic && topic.model3d)) m = "picture";
+    if (m === "compare" && !(topic && topic.compare && topic.compare.length)) m = "picture";
     const from = mode;
     mode = m;
     view.set(m);
     untie();
     stage.classList.toggle("xp-3dmode", m === "3d");
+    stage.classList.toggle("xp-cmpmode", m === "compare");
+    cmp.hidden = m !== "compare";
+    cutBox.hidden = m !== "3d";
+    if (m !== "3d") {
+      cutSlider.set(0);
+      if (s3d && s3d.cut) s3d.cut(0);
+    }
+    if (m === "compare") {
+      place3d(null);
+      buildCompare(pair);
+    }
     if (m === "3d") {
       if (from === "picture") MagicAudio.playSfx("zoom-in"); // the picture flies into the model
       ensure3d().then(() => mode === "3d" && place3d("full"));
@@ -662,8 +776,10 @@ function mount(host, opts) {
           ? "Tap a branch: the model turns to that part. Drag the model to turn it all the way round."
           : "Tap a branch to zoom in. A branch with + opens into smaller parts."
         : m === "3d"
-          ? "Drag to turn it all the way round. Tap a name to zoom in on that part."
-          : topic.goal || "Tap a part to zoom in.";
+          ? "Drag to turn it all the way round. Tap a name to zoom in on that part. Slide Cut open to see inside."
+          : m === "compare"
+            ? "Drag the line across to compare the two. What is the same, and what is different?"
+            : topic.goal || "Tap a part to zoom in.";
   }
   function show(t) {
     topic = normalizeTopic(t);
@@ -685,7 +801,9 @@ function mount(host, opts) {
     if (!topic.model3d || (s3dKind && s3dKind !== topic.model3d.kind)) drop3d();
     view.el.querySelector('[data-id="picture"]').hidden = !hasPicture;
     view.el.querySelector('[data-id="3d"]').hidden = !topic.model3d;
-    view.el.style.display = hasPicture || topic.model3d ? "" : "none";
+    view.el.querySelector('[data-id="compare"]').hidden = !(topic.compare && topic.compare.length);
+    pair = 0;
+    view.el.style.display = hasPicture || topic.model3d || (topic.compare && topic.compare.length) ? "" : "none";
     setMode(hasPicture ? "picture" : "map");
     tell(null);
   }

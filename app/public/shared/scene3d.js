@@ -2965,6 +2965,7 @@ function mount(holder, spec, opts) {
       kit.beat.add(wrap);
       kit.root.add(kit.beat);
       kit.flows.length = 0; // a drop-in model brings its own vessels
+      if (cutArmed) armCut();
       pose.rotation.set(0, 0, 0);
       pose.position.y = 0;
       box = null; // refit to the new model
@@ -3048,6 +3049,34 @@ function mount(holder, spec, opts) {
     focusPart = null,
     fz = 0, // 0 = the whole object, 1 = close on the part
     zk = 1; // the host's own closeness (Explore's round mind-map middle sits closer)
+  // Cut open (peel away the front): a clipping plane that faces the camera, moved from in front
+  // of the object to its middle by cut(k), k 0 → 1. The inside of the cut shell is shaded darker
+  // so the class reads it as the inside. Off (and the materials untouched) until first used.
+  const cutPlane = new THREE.Plane(V(0, 0, -1), 1e6);
+  let cutK = 0,
+    cutArmed = false;
+  function armCut() {
+    R.localClippingEnabled = true;
+    kit.root.traverse((o) => {
+      if (!o.isMesh || !o.material || o.userData.cutArmed) return;
+      o.userData.cutArmed = true;
+      [].concat(o.material).forEach((m) => {
+        m.clippingPlanes = [cutPlane];
+        m.clipShadows = true;
+        m.side = THREE.DoubleSide;
+        const prev = m.onBeforeCompile;
+        m.onBeforeCompile = (sh, r) => {
+          if (prev) prev(sh, r);
+          sh.fragmentShader = sh.fragmentShader.replace(
+            "#include <dithering_fragment>",
+            "#include <dithering_fragment>\n  if (!gl_FrontFacing) gl_FragColor.rgb *= 0.5;",
+          );
+        };
+        m.needsUpdate = true;
+      });
+    });
+    cutArmed = true;
+  }
   const camBase = { pos: V(0, 0, 10), look: V(0, 0, 0) };
   const anchorOf = (part) => {
     const a = kit.parts[part];
@@ -3189,6 +3218,16 @@ function mount(holder, spec, opts) {
     size();
     if (!W) return;
     const m = motion(dt);
+    if (cutArmed && box) {
+      const c = box.getCenter(V(0, 0, 0)),
+        d = cam.position.clone().sub(c).normalize(),
+        sz = box.getSize(V(0, 0, 0)),
+        // the object's half-depth along the view, so the cut starts at its nearest face
+        r = (Math.abs(d.x) * sz.x + Math.abs(d.y) * sz.y + Math.abs(d.z) * sz.z) / 2;
+      // points nearer the camera than the plane are cut away: d·p > d·c + r(1 − k)
+      cutPlane.normal.copy(d).negate();
+      cutPlane.constant = cutK > 0 ? d.dot(c) + r * (1 - cutK) : 1e6;
+    }
     R.render(S, cam);
     S.updateMatrixWorld();
     // labels follow their anchors; anchors on the far side fade; a pill that would touch one
@@ -3467,6 +3506,11 @@ function mount(holder, spec, opts) {
     },
     closer(k) {
       zk = Math.max(0.4, Math.min(1.5, Number(k) || 1));
+    },
+    // cut the object open from the front: 0 whole, 1 cut to its middle
+    cut(k) {
+      cutK = Math.max(0, Math.min(1, Number(k) || 0));
+      if (cutK > 0 && !cutArmed) armCut();
     },
     where(part) {
       const a = anchorOf(part);

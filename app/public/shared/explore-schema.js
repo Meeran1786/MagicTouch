@@ -12,6 +12,8 @@
 //     model3d?: { kind: "heart", parts?: { nodeId: kitPart },      a live 3D model (/shared/scene3d.js kit)
 //                 model?: { src: "/assets/….glb", gloss, parts: { kitPart: [x, y, z] }, credit } },
 //                 our own model of the real thing: it replaces the kit's drawing and keeps its motion
+//     compare?: [{ a: nodeId, b: nodeId, title, note }],  up to 3 pairs for the Compare view: the
+//                 two parts' real pictures on one stage with a wipe the class drags across
 //     sources: [{ title, url }], credit }
 // With model3d the topic also has a 3D view, and the middle of its mind map is the live model: a
 // branch tapped turns the model to that part (a node's id is its kit part unless parts says else).
@@ -148,10 +150,23 @@ export function normalizeTopic(raw) {
       : null,
     nodes,
     model3d: cleanModel(raw.model3d),
+    compare: cleanCompare(raw.compare, nodes),
     sources: (Array.isArray(raw.sources) ? raw.sources : []).slice(0, 8),
     credit: clip(raw.credit, 200),
     ai: !!raw.ai,
   };
+}
+
+/** Compare pairs: both ends must be parts of this topic that have a picture; at most 3. */
+function cleanCompare(list, nodes) {
+  if (!Array.isArray(list)) return [];
+  const imgs = new Map();
+  const walk = (ns) => ns.forEach((n) => (n.img && imgs.set(n.id, n), walk(n.children || [])));
+  walk(nodes);
+  return list
+    .filter((c) => c && imgs.has(c.a) && imgs.has(c.b) && c.a !== c.b)
+    .slice(0, 3)
+    .map((c) => ({ a: c.a, b: c.b, title: clip(c.title, 60), note: clip(c.note, EXPLORE.factMax + 60) }));
 }
 
 // the 3D kits a topic may name (the code-built ones in /shared/scene3d.js that suit exploring)
