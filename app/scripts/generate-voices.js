@@ -186,7 +186,9 @@ function want(text, lang, from, id) {
 }
 const actDir = path.join(PUB, "activities");
 let activities = 0;
-for (const name of fs.readdirSync(actDir).sort()) {
+// --explore: only the Explore lines (a quick run for a new batch of topics)
+const EXPLORE_ONLY = flag("--explore");
+for (const name of EXPLORE_ONLY ? [] : fs.readdirSync(actDir).sort()) {
   const f = path.join(actDir, name, "activity.json");
   if (!fs.existsSync(f)) continue;
   activities++;
@@ -202,7 +204,7 @@ for (const name of fs.readdirSync(actDir).sort()) {
         else want(t, l, name + " (translations)");
       }
 }
-const phrases = readJson(PHRASES, {});
+const phrases = EXPLORE_ONLY ? {} : readJson(PHRASES, {});
 for (const [lang, list] of Object.entries(phrases)) {
   if (Array.isArray(list)) list.forEach((t) => want(t, LANGS.includes(lang) ? lang : null, "phrases"));
 }
@@ -211,7 +213,22 @@ for (const l of SECOND_LANGS)
   for (const v of Object.values((phrases.translations && phrases.translations[l]) || {})) want(v, l, "phrases");
 // numbers said in parts (MagicAudio.speakTemplate: read-outs filled in at run time): 0 to 100 in
 // every language (a bigger number is said digit by digit); "point" and "minus" come from the phrases
-for (const l of LANGS) for (let n = 0; n <= 100; n++) want(String(n), l, "numbers");
+if (!EXPLORE_ONLY) for (const l of LANGS) for (let n = 0; n <= 100; n++) want(String(n), l, "numbers");
+// Explore (/explore/topics/*.json): the lines the explorer says, exactly as it builds them: a
+// topic's intro, each part's "Label. Fact" (children too) and each compare pair's note, in English
+const { normalizeTopic, flatNodes } = await import(pathToFileURL(path.join(PUB, "shared", "explore-schema.js")).href);
+const xpDir = path.join(PUB, "explore", "topics");
+let exploreTopics = 0;
+for (const f of fs.existsSync(xpDir) ? fs.readdirSync(xpDir).sort() : []) {
+  if (!f.endsWith(".json") || f === "index.json") continue;
+  const t = normalizeTopic(readJson(path.join(xpDir, f), null));
+  if (!t) continue;
+  exploreTopics++;
+  const from = "explore/" + t.id;
+  if (t.intro) want(t.intro, "en-IN", from);
+  for (const { node } of flatNodes(t)) if (node.fact) want([node.label + ".", node.fact].join(" "), "en-IN", from);
+  for (const c of t.compare || []) if (c.note) want(c.note, "en-IN", from);
+}
 if (opt("--lines")) {
   const extra = readJson(path.resolve(opt("--lines")), []);
   (Array.isArray(extra) ? extra : []).forEach((x) => x && want(x.text, x.lang, "lines"));
@@ -283,7 +300,7 @@ function summary(made, madeChars, failed) {
     per[w.lang].lines++;
     per[w.lang].chars += w.text.length;
   }
-  console.log(`\nActivities scanned: ${activities}. Lines found: ${wanted.size}.`);
+  console.log(`\nActivities scanned: ${activities}, Explore topics: ${exploreTopics}. Lines found: ${wanted.size}.`);
   for (const [l, p] of Object.entries(per))
     console.log(`  ${l}: ${p.lines} lines, ${p.chars} characters (voice ${voiceFor(l)})`);
   console.log(`Skipped (clip already on disk): ${skipped} clips, ${skippedChars} characters.`);

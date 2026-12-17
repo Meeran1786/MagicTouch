@@ -860,7 +860,8 @@ function asItem(x) {
  * fallback voice for that item only, so nothing is ever skipped.
  *   items  ["A", "M", "B", …, "Ambulance"] or [{ text, src, clipId, lang }]
  *   opt    { lang, gap: ms between items (default 120), onPart(i) as item i starts, rate,
- *            queue: true to wait for what is speaking now instead of stopping it }
+ *            queue: true to wait for what is speaking now instead of stopping it,
+ *            clipOnly: true to say only recorded clips, never the offline fallback voice }
  * Resolves true when every item was said, false when it was stopped or muted.
  */
 function speakSequence(items, opt = {}) {
@@ -912,7 +913,8 @@ function speakSequence(items, opt = {}) {
         } else {
           if (!it.src) noteMiss(it.text, lang);
           // UAT: no robotic fallback voice, so the gap is heard and the red note says why
-          ok = it.text && !uat() ? await sayOne(it.text, lang, my, opt, start, wait) : true;
+          // clipOnly (a page whose lines have no recordings yet): no robotic voice either
+          ok = it.text && !uat() && !opt.clipOnly ? await sayOne(it.text, lang, my, opt, start, wait) : true;
         }
         if (!ok || my !== token) return false;
       }
@@ -942,6 +944,7 @@ function speak(opts, lang2) {
     onPart: o.onPart,
     rate: o.rate,
     queue: o.queue,
+    clipOnly: o.clipOnly,
     gap: o.gap == null ? PART_GAP_MS : o.gap,
   });
 }

@@ -51,3 +51,12 @@ test("the 3D stage can be cut open, and Explore offers it in the 3D view", () =>
   assert.match(xp, /label: "Cut open"/);
   assert.match(xp, /id: "compare", label: "Compare"/);
 });
+
+test("Explore never falls back to the robotic voice (recorded clips only)", () => {
+  const xp = fs.readFileSync(new URL("../public/shared/explore-engine.js", import.meta.url), "utf8");
+  const calls = xp.match(/MagicAudio\.speak\(\{[^}]*\}\)/g) || [];
+  assert.ok(calls.length >= 2);
+  for (const c of calls) assert.match(c, /clipOnly: true/);
+  const ae = fs.readFileSync(new URL("../public/shared/audio-engine.js", import.meta.url), "utf8");
+  assert.match(ae, /!opt\.clipOnly \? await sayOne/);
+});
