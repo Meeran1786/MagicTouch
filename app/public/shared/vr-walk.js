@@ -25,6 +25,8 @@
 //         an arc shows where you land; let go to jump there · click the ground (screen)
 //   Turn  right thumbstick (snap 30°, or smooth) · drag (screen)
 //   Stand or sit  X: sitting lifts your eyes to a standing person's height
+//   Comfort mode (menu, on by default): slower walking that starts and stops gently, a darker
+//         edge while moving, a blink on each snap turn, steps eased, snap turning only
 //   Auto tour (menu, or the page's button): the guide moves you on by itself after each stop.
 //   Tour  the guide's voice (MagicAudio, the locked Kore voice) says each stop; A next, B back;
 //         with the guide on, a glowing light waits at the next stop and the voice starts when you
@@ -160,7 +162,7 @@ function makePill(text, color) {
 // (controller or hand). Meeran's first headset test (2026-12-18): the ways to move must be
 // choices you can see and press: Walk or Jump, Standing or Sitting.
 function makeMenu() {
-  const p = canvasPlane(1200, 1312, 0.95);
+  const p = canvasPlane(1200, 1444, 0.95);
   p.buttons = [];
   const button = (g, b, label, { on = false, hover = false, color = PLUM, big = false } = {}) => {
     roundRect(g, b.x, b.y, b.w, b.h, b.h / 2);
@@ -206,19 +208,20 @@ function makeMenu() {
     rows.push(["prev", L, 674, "◀ " + shown("Previous stop")]);
     rows.push(["next", R2, 674, shown("Next stop") + " ▶"]);
     rows.push(["guide", L, 806, shown("Guide voice") + ": " + shown(st.guide ? "On" : "Off"), st.guide]);
-    rows.push(["turn", R2, 806, shown("Turn") + ": " + shown(st.smooth ? "Smooth" : "Snap")]);
+    rows.push(["turn", R2, 806, shown("Turn") + ": " + shown(st.smooth && !st.comfort ? "Smooth" : "Snap")]);
     rows.push(["auto", L, 938, shown("Auto tour") + ": " + shown(st.auto ? "On" : "Off"), st.auto]);
     rows.push(["restart", R2, 938, shown("Start again")]);
+    rows.push(["comfort", L, 1070, shown("Comfort mode") + ": " + shown(st.comfort ? "On" : "Off"), st.comfort, true]);
     p.buttons = [];
-    rows.forEach(([id, x, y, t, on]) => {
-      const bx = { x, y, w: W, h: H };
+    rows.forEach(([id, x, y, t, on, wide]) => {
+      const bx = { x, y, w: wide ? 2 * W + 30 : W, h: H };
       button(g, bx, t, { on: !!on, hover: st.hover === id });
       p.buttons.push({ id, ...bx });
     });
-    const close = { x: L, y: 1092, w: W, h: 150 };
+    const close = { x: L, y: 1224, w: W, h: 150 };
     button(g, close, shown("Close menu"), { on: true, hover: st.hover === "close", color: GREEN, big: true });
     p.buttons.push({ id: "close", ...close });
-    const ex = { x: R2, y: 1092, w: W, h: 150 };
+    const ex = { x: R2, y: 1224, w: W, h: 150 };
     button(g, ex, shown("Leave VR"), { hover: st.hover === "exit", color: MAGENTA, big: true });
     p.buttons.push({ id: "exit", ...ex });
     p.tex.needsUpdate = true;
@@ -337,6 +340,7 @@ export function mountWalk(holder, world, opts = {}) {
   const fade = fader();
   camera.add(fade);
   const vig = vignette();
+  vig.scale.setScalar(0.8); // Comfort mode starts on: a tighter edge
   camera.add(vig);
   const caption = makeCaption();
   caption.mesh.visible = false;
@@ -423,9 +427,12 @@ export function mountWalk(holder, world, opts = {}) {
     }
   }
   let seat = 0; // extra height while sitting (VR)
-  function setFeet(y) {
+  // smooth: ease up and down steps instead of popping (Comfort mode)
+  let easeFeet = false;
+  function setFeet(y, smooth = false) {
     floorY = y;
-    player.position.y = y + seat;
+    easeFeet = smooth;
+    if (!smooth) player.position.y = y + seat;
   }
   // put the eyes over (x, z) on the floor there
   function placeAt(x, z) {
@@ -636,6 +643,11 @@ export function mountWalk(holder, world, opts = {}) {
   function common(dt) {
     t += still ? 0 : dt;
     if (world.tick) world.tick(still ? 0 : dt, t);
+    if (easeFeet) {
+      const want = floorY + seat,
+        py = player.position.y;
+      player.position.y = Math.abs(want - py) < 0.005 ? want : py + (want - py) * Math.min(1, dt * 9);
+    }
     // the room the visitor stands in: its echo (the domed hall rings for seconds)
     if (world.zones) {
       const ey = player.position.y + (camera.position.y || EYE);
@@ -699,7 +711,7 @@ export function mountWalk(holder, world, opts = {}) {
     if (!m) return false;
     player.position.x += m.dx;
     player.position.z += m.dz;
-    setFeet(m.y);
+    setFeet(m.y, state.comfort);
     return true;
   }
 
@@ -745,6 +757,15 @@ export function mountWalk(holder, world, opts = {}) {
       hover: state.hover,
     });
   }
+  // Comfort mode (Meeran, 2026-12-19: some people feel a little sick walking with the stick):
+  // slower walking that starts and stops gently, a tighter, darker edge while moving, a short blink
+  // on each snap turn, steps eased, and snap turning only. On by default.
+  function setComfort(on) {
+    state.comfort = !!on;
+    if (on) state.smooth = false;
+    vig.scale.setScalar(on ? 0.8 : 1);
+    drawMenu();
+  }
   function setSeated(on) {
     state.seated = on;
     if (on) {
@@ -785,7 +806,11 @@ export function mountWalk(holder, world, opts = {}) {
       go(0);
     } else if (id === "next") go(Math.min(stops.length - 1, cur + 1));
     else if (id === "prev") go(Math.max(0, cur - 1));
-    else if (id === "turn") state.smooth = !state.smooth;
+    else if (id === "turn") {
+      // smooth turning is the hardest on the stomach: choosing it leaves Comfort mode
+      state.smooth = state.comfort ? true : !state.smooth;
+      if (state.smooth) setComfort(false);
+    } else if (id === "comfort") setComfort(!state.comfort);
     else if (id === "close") openMenu(false);
     else if (id === "exit") session && session.end();
     drawMenu();
@@ -998,6 +1023,7 @@ export function mountWalk(holder, world, opts = {}) {
   }
   let last = 0;
   const snapReady = { l: true, r: true };
+  let blink = 0;
   function vrFrame(now) {
     const raw = last ? (now - last) / 1000 : 1 / 72;
     const dt = Math.min(0.05, raw);
@@ -1021,7 +1047,7 @@ export function mountWalk(holder, world, opts = {}) {
         const f = new THREE.Vector3(0, 0, -1).applyQuaternion(st.c.getWorldQuaternion(new THREE.Quaternion()));
         f.y = 0;
         if (f.lengthSq() > 1e-4) {
-          f.normalize().multiplyScalar(1.4 * dt);
+          f.normalize().multiplyScalar((state.comfort ? 1 : 1.4) * dt);
           if (walk(f.x, f.z)) moving = 1;
         }
       }
@@ -1033,11 +1059,19 @@ export function mountWalk(holder, world, opts = {}) {
       if (st.hand === "left") {
         // walk where you look (Walk), or push forward to aim a jump (Jump)
         if (state.move === "jump") stickJump(st, ay);
-        else if (Math.hypot(ax, ay) > 0.15) {
-          const y = headYaw(),
-            sp = (btn(1) ? 3 : 1.6) * dt; // hold the grip to walk faster
-          if (walk((-Math.sin(y) * -ay + Math.cos(y) * ax) * sp, (-Math.cos(y) * -ay - Math.sin(y) * ax) * sp))
-            moving = Math.hypot(ax, ay);
+        else {
+          // Comfort mode: slower, no running, and the pace builds up and dies away gently
+          const on = Math.hypot(ax, ay) > 0.15;
+          const top = state.comfort ? 1.1 : btn(1) ? 3 : 1.6; // hold the grip to walk faster
+          st.pace = state.comfort ? (st.pace || 0) + ((on ? 1 : 0) - (st.pace || 0)) * Math.min(1, dt * 4) : on ? 1 : 0;
+          if (on) st.dir = [ax, ay];
+          if (st.pace > 0.02 && st.dir) {
+            const [dx, dy] = st.dir,
+              y = headYaw(),
+              sp = top * st.pace * dt;
+            if (walk((-Math.sin(y) * -dy + Math.cos(y) * dx) * sp, (-Math.cos(y) * -dy - Math.sin(y) * dx) * sp))
+              moving = Math.hypot(dx, dy) * st.pace;
+          }
         }
         if (pressed(4)) setSeated(!state.seated); // X
         if (pressed(5)) {
@@ -1046,13 +1080,14 @@ export function mountWalk(holder, world, opts = {}) {
         }
       } else {
         // turn: snap 30° or smooth
-        if (state.smooth) {
+        if (state.smooth && !state.comfort) {
           if (Math.abs(ax) > 0.2) {
             turnBy(-ax * dt * 1.8);
             moving = Math.max(moving, Math.abs(ax) * 0.8);
           }
         } else if (Math.abs(ax) > 0.7 && snapReady.r) {
           turnBy(ax > 0 ? -Math.PI / 6 : Math.PI / 6);
+          if (state.comfort) blink = 0.12; // a blink hides the turn
           snapReady.r = false;
           MagicAudio.playSfx("tick", { pitch: 0.5 });
         } else if (Math.abs(ax) < 0.3) snapReady.r = true;
@@ -1064,9 +1099,17 @@ export function mountWalk(holder, world, opts = {}) {
       st.was = { 1: btn(1), 4: btn(4), 5: btn(5) };
     });
     if (!ctrls.some((s) => s.aiming || s.stickAim)) arc.visible = false;
-    vig.material.opacity = state.comfort
-      ? Math.min(0.85, vig.material.opacity + (moving * 0.85 - vig.material.opacity) * Math.min(1, dt * 8))
-      : 0;
+    // the dark edge while moving: always a little, stronger and tighter in Comfort mode
+    const edge = state.comfort ? 0.95 : 0.6;
+    vig.material.opacity = Math.min(
+      edge,
+      vig.material.opacity +
+        (Math.min(1, moving) * edge - vig.material.opacity) * Math.min(1, dt * (state.comfort ? 10 : 6)),
+    );
+    if (blink > 0) {
+      blink -= dt;
+      if (!fading) fade.material.opacity = Math.max(0, blink / 0.12) * 0.9;
+    }
     if (menu && state.hover !== menu.lastHover) {
       menu.lastHover = state.hover;
       drawMenu();
