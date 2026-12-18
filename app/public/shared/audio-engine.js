@@ -146,7 +146,53 @@ function voiceOut() {
   voiceBus = audioCtx().createGain();
   voiceBus.gain.value = 1;
   voiceBus.connect(audioCtx().destination);
+  voiceBus.connect(roomIn());
   return voiceBus;
+}
+
+// ── the room the listener stands in (VR walk-throughs): an echo made in code ──
+// MagicAudio.setRoom("hall") sends the voice and the sounds through a long, soft echo (the Taj
+// Mahal's domed hall rings for seconds); setRoom(null) takes it away again.
+const ROOMS = { hall: { decay: 5.5, wet: 0.5, pre: 0.06 }, arch: { decay: 1.6, wet: 0.25, pre: 0.02 } };
+let roomSend = null,
+  roomVerb = null,
+  roomName = null;
+function roomIn() {
+  if (roomSend) return roomSend;
+  const c = audioCtx();
+  roomSend = c.createGain();
+  roomSend.gain.value = 0;
+  roomVerb = c.createConvolver();
+  const tone = c.createBiquadFilter(); // marble rings bright, but the tail darkens
+  tone.type = "lowpass";
+  tone.frequency.value = 4200;
+  roomSend.connect(roomVerb).connect(tone).connect(c.destination);
+  return roomSend;
+}
+function impulse(c, { decay, pre }) {
+  const rate = c.sampleRate,
+    len = Math.floor(rate * (decay + pre)),
+    buf = c.createBuffer(2, len, rate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    let lp = 0;
+    for (let i = Math.floor(rate * pre); i < len; i++) {
+      const t = i / rate - pre;
+      lp += 0.35 * (Math.random() * 2 - 1 - lp); // soften the noise a little
+      d[i] = lp * Math.pow(1 - t / decay, 2.2) * Math.exp(-t * 1.1);
+    }
+  }
+  return buf;
+}
+function setRoom(name) {
+  if ((name || null) === roomName) return;
+  roomName = name || null;
+  if (!ctx && !roomName) return;
+  const c = audioCtx(),
+    room = ROOMS[roomName];
+  roomIn();
+  if (room) roomVerb.buffer = impulse(c, room);
+  roomSend.gain.setTargetAtTime(room ? room.wet : 0, c.currentTime, 0.4);
 }
 // decoding needs no running context (and so no autoplay warning before the first tap)
 let decoder = null;
@@ -670,6 +716,7 @@ function themeOut() {
   themeBus = audioCtx().createGain();
   themeBus.gain.value = on ? (talking ? THEME_DUCK : 1) : 0;
   themeBus.connect(fx());
+  themeBus.connect(roomIn());
   return themeBus;
 }
 function talk(d) {
@@ -1269,6 +1316,9 @@ export const MagicAudio = {
   playSfx,
   playSound,
   playTheme,
+  /** The room the listener is in, for an echo: "hall" (a domed marble hall), "arch", or null. */
+  setRoom,
+  room: () => roomName,
   /** Resolves the names of the recorded theme sounds present: { cat: "cat.ogg", … } */
   themes: () => themes().then((m) => ({ ...m })),
   /** Whether a theme name has a sound made in code (used when no recording is there). */

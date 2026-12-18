@@ -12,7 +12,7 @@
 //   w.stop()         end and free everything
 //
 // world (from a /vr/worlds/<name>.js build()): { root, proxies { walk, noWalk, solid }, spawn,
-// fog, tick(dt, t), zones, dispose() }. Proxies are simple invisible boxes: floors and steps
+// fog, tick(dt, t), zones { room: (x, y, z) => inside? } (its echo), prepare(renderer, scene)?, dispose() }. Proxies are simple invisible boxes: floors and steps
 // (walk), water (noWalk) and walls (solid), so moving is cheap on a headset.
 //
 // Ways to move (Meeran, 2026-12-18: give them all):
@@ -319,6 +319,8 @@ export function mountWalk(holder, world, opts = {}) {
     scene.environment = pm.fromScene(env, 0.02, 0.1, 2000).texture;
     pm.dispose();
   }
+  // a world may finish itself with the renderer (its water's reflection, made once)
+  if (world.prepare) world.prepare(R, scene);
 
   const player = new THREE.Group(); // its position is the feet; the camera (eyes) is inside it
   scene.add(player);
@@ -598,6 +600,12 @@ export function mountWalk(holder, world, opts = {}) {
   function common(dt) {
     t += still ? 0 : dt;
     if (world.tick) world.tick(still ? 0 : dt, t);
+    // the room the visitor stands in: its echo (the domed hall rings for seconds)
+    if (world.zones) {
+      const ey = player.position.y + (camera.position.y || EYE);
+      const room = Object.keys(world.zones).find((n) => world.zones[n](player.position.x, ey, player.position.z));
+      MagicAudio.setRoom(room || null);
+    }
     // the fade of a jump
     if (fading) {
       fading.t += dt;
@@ -1050,6 +1058,7 @@ export function mountWalk(holder, world, opts = {}) {
       window.removeEventListener("keydown", kd);
       window.removeEventListener("keyup", ku);
       MagicAudio.stop();
+      MagicAudio.setRoom(null);
       ambience(false);
       world.dispose && world.dispose();
       if (scene.environment) scene.environment.dispose();
