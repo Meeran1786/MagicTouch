@@ -127,7 +127,7 @@ function open(s) {
   $("classes").textContent = s.classes;
   $("about").textContent = s.about;
   $("help").textContent = s.world
-    ? "In VR: walk with the left stick, or really walk. Point and hold the trigger, or push the right stick forward, to jump where the arc lands. Right stick turns. A next stop, B back, X sit or stand, Y the menu. Here: drag to look, click the ground to jump, W A S D or the arrows to walk."
+    ? "In VR a menu opens in front of you: choose Walk or Jump, Standing or Sitting (point and pull the trigger, or pinch). Walk: left stick, or pinch and hold with hands. Jump: point and hold the trigger, let go to land. Right stick turns. A next stop, B back, Y opens the menu again. Here: drag to look, click the ground to jump, W A S D or the arrows to walk."
     : "In VR: pull the trigger and move your hand to turn it. Thumbstick: turn and zoom. Press the thumbstick to bring it back in front of you." +
       (s.step ? " A and B change the " + s.step.label.toLowerCase() + "." : "") +
       (s.tour || s.map ? " A goes to the next stop, B goes back." : "") +

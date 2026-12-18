@@ -16,16 +16,20 @@
 // (walk), water (noWalk) and walls (solid), so moving is cheap on a headset.
 //
 // Ways to move (Meeran, 2026-12-18: give them all):
-//   Walk  left thumbstick (VR) · W A S D or the arrow pad (screen) · or really walk, room-scale
-//   Jump  point and hold the trigger (or pinch, with hands) or push the right stick forward:
+//   Walk  (Walk mode) left thumbstick, or with hands pinch and hold to walk where the hand
+//         points · W A S D or the arrow pad (screen) · or really walk
+//   Jump  (Jump mode) point and hold the trigger (or pinch, with hands); in either mode push the
+//         right stick forward:
 //         an arc shows where you land; let go to jump there · click the ground (screen)
 //   Turn  right thumbstick (snap 30°, or smooth) · drag (screen)
 //   Stand or sit  X: sitting lifts your eyes to a standing person's height
 //   Tour  the guide's voice (MagicAudio, the locked Kore voice) says each stop; A next, B back;
 //         with the guide on, a glowing light waits at the next stop and the voice starts when you
 //         get there, however you came
-//   Menu  Y shows or hides the wrist menu: guide on or off, next and previous stop, sit or stand,
-//         snap or smooth turn, comfort view (a soft dark edge while moving), leave VR
+//   Menu  a big panel in front of you (it opens as you enter; Y shows or hides it): Walk or Jump
+//         (what the left stick and the trigger do), Standing or Sitting, previous and next stop,
+//         guide voice on or off, snap or smooth turn, close, leave VR. Point and pull the trigger
+//         (or pinch) on a button
 // Design rules: Studio palette and fonts on panels, sounds only through MagicAudio, LOW_SPEC
 // draws fewer trees and no shadows, the shadows are drawn once (the sun does not move),
 // prefers-reduced-motion keeps the fountains and the guide light still, the loop pauses while
@@ -37,6 +41,7 @@ import { MagicAudio } from "/shared/audio-engine.js";
 const PLUM = "#631654",
   PLUM_DARK = "#3D0E37",
   MAGENTA = "#CC3054",
+  GREEN = "#2FA86A",
   MUTE = "#5D5464";
 const BODY = 'Carlito, Calibri, "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif';
 const HEAD = 'Cambria, Caladea, Georgia, "Noto Sans Devanagari", "Noto Sans Telugu", serif';
@@ -148,49 +153,75 @@ function makePill(text, color) {
   return p;
 }
 
-// the wrist menu: big buttons for a laser pointer
+// the menu: a big panel that floats in front of the student, with buttons for a laser pointer
+// (controller or hand). Meeran's first headset test (2026-12-18): the ways to move must be
+// choices you can see and press: Walk or Jump, Standing or Sitting.
 function makeMenu() {
-  const p = canvasPlane(800, 900, 0.3);
+  const p = canvasPlane(1200, 1180, 0.95);
   p.buttons = [];
-  p.draw = (state) => {
+  const button = (g, b, label, { on = false, hover = false, color = PLUM, big = false } = {}) => {
+    roundRect(g, b.x, b.y, b.w, b.h, b.h / 2);
+    g.fillStyle = on ? color : hover ? "#F7F1F5" : "#fff";
+    g.fill();
+    g.lineWidth = hover ? 9 : 5;
+    g.strokeStyle = color;
+    g.stroke();
+    g.fillStyle = on ? "#fff" : color === PLUM ? PLUM_DARK : color;
+    g.font = "700 " + (big ? 52 : 46) + "px " + BODY;
+    const w = g.measureText(label).width;
+    g.fillText(label, b.x + (b.w - w) / 2, b.y + b.h / 2 + 16);
+  };
+  p.draw = (st) => {
     const { g, c } = p;
     g.clearRect(0, 0, c.width, c.height);
-    roundRect(g, 0, 0, c.width, c.height, 40);
-    g.fillStyle = "rgba(255,255,255,0.96)";
+    roundRect(g, 0, 0, c.width, c.height, 48);
+    g.fillStyle = "rgba(255,255,255,0.97)";
     g.fill();
     g.fillStyle = PLUM;
-    g.font = "700 46px " + HEAD;
-    g.fillText(shown(state.title), 40, 70);
+    g.font = "700 58px " + HEAD;
+    g.fillText(shown(st.title), 56, 90);
     g.fillStyle = MUTE;
-    g.font = "600 32px " + BODY;
-    g.fillText(shown(state.where), 40, 118);
-    const rows = [
-      ["guide", shown("Guide voice") + ": " + shown(state.guide ? "On" : "Off")],
-      ["next", "▶  " + shown("Next stop")],
-      ["prev", "◀  " + shown("Previous stop")],
-      ["seat", shown(state.seated ? "Sitting" : "Standing") + "  ·  " + shown("change")],
-      ["turn", shown("Turn") + ": " + shown(state.smooth ? "Smooth" : "Snap")],
-      ["comfort", shown("Comfort view") + ": " + shown(state.comfort ? "On" : "Off")],
-      ["exit", shown("Leave VR")],
-    ];
-    p.buttons = rows.map(([id, label], i) => {
-      const y = 150 + i * 104;
-      roundRect(g, 30, y, c.width - 60, 88, 44);
-      g.fillStyle = id === state.hover ? "#F7F1F5" : "#fff";
-      g.fill();
-      g.lineWidth = 4;
-      g.strokeStyle = id === "exit" ? MAGENTA : PLUM;
-      g.stroke();
-      g.fillStyle = id === "exit" ? MAGENTA : PLUM_DARK;
+    g.font = "600 38px " + BODY;
+    g.fillText(shown(st.where), 56, 146);
+    const L = 56,
+      W = (c.width - 2 * L - 30) / 2,
+      R2 = L + W + 30,
+      H = 112;
+    const rows = [];
+    const label = (y, t) => {
+      g.fillStyle = PLUM_DARK;
       g.font = "700 40px " + BODY;
-      g.fillText(label, 70, y + 58);
-      return { id, y0: y / c.height, y1: (y + 88) / c.height };
+      g.fillText(shown(t), L, y);
+    };
+    label(222, "How do you want to move?");
+    rows.push(["walk", L, 246, shown("Walk"), st.move === "walk"]);
+    rows.push(["jump", R2, 246, shown("Jump"), st.move === "jump"]);
+    label(436, "Your body");
+    rows.push(["stand", L, 460, shown("Standing"), !st.seated]);
+    rows.push(["sit", R2, 460, shown("Sitting"), st.seated]);
+    label(650, "Tour");
+    rows.push(["prev", L, 674, "◀ " + shown("Previous stop")]);
+    rows.push(["next", R2, 674, shown("Next stop") + " ▶"]);
+    rows.push(["guide", L, 806, shown("Guide voice") + ": " + shown(st.guide ? "On" : "Off"), st.guide]);
+    rows.push(["turn", R2, 806, shown("Turn") + ": " + shown(st.smooth ? "Smooth" : "Snap")]);
+    p.buttons = [];
+    rows.forEach(([id, x, y, t, on]) => {
+      const bx = { x, y, w: W, h: H };
+      button(g, bx, t, { on: !!on, hover: st.hover === id });
+      p.buttons.push({ id, ...bx });
     });
+    const close = { x: L, y: 960, w: W, h: 150 };
+    button(g, close, shown("Close menu"), { on: true, hover: st.hover === "close", color: GREEN, big: true });
+    p.buttons.push({ id: "close", ...close });
+    const ex = { x: R2, y: 960, w: W, h: 150 };
+    button(g, ex, shown("Leave VR"), { hover: st.hover === "exit", color: MAGENTA, big: true });
+    p.buttons.push({ id: "exit", ...ex });
     p.tex.needsUpdate = true;
   };
   p.hit = (uv) => {
-    const y = 1 - uv.y;
-    const b = p.buttons.find((x) => y >= x.y0 && y <= x.y1);
+    const x = uv.x * p.c.width,
+      y = (1 - uv.y) * p.c.height;
+    const b = p.buttons.find((q) => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h);
     return b && b.id;
   };
   p.mesh.material.depthTest = false;
@@ -655,13 +686,14 @@ export function mountWalk(holder, world, opts = {}) {
   let session = null,
     menu = null,
     ctrls = [];
-  const state = { seated: false, smooth: false, comfort: true, hover: null };
+  const state = { move: "walk", seated: false, smooth: false, comfort: true, hover: null };
   function drawMenu() {
     if (!menu) return;
     menu.draw({
       title: opts.title || "",
       where: cur >= 0 ? cur + 1 + " / " + stops.length + ": " + stops[cur].title : "",
       guide: guideOn,
+      move: state.move,
       seated: state.seated,
       smooth: state.smooth,
       comfort: state.comfort,
@@ -678,17 +710,33 @@ export function mountWalk(holder, world, opts = {}) {
     MagicAudio.playSfx("toggle");
     drawMenu();
   }
+  // the menu floats 1.1 m in front of the eyes, a little low, facing you; it moves with you
+  function openMenu(on) {
+    if (!menu) return;
+    menu.mesh.visible = on;
+    if (!on) return;
+    player.updateMatrixWorld(true);
+    const e = camera.position,
+      q = new THREE.Quaternion();
+    camera.getWorldQuaternion(q);
+    const yaw = headYaw() - player.rotation.y;
+    menu.mesh.position.set(e.x - Math.sin(yaw) * 1.1, e.y - 0.2, e.z - Math.cos(yaw) * 1.1);
+    menu.mesh.rotation.set(-0.12, yaw, 0, "YXZ");
+    drawMenu();
+  }
   function press(id) {
     MagicAudio.playSfx("tap");
-    if (id === "guide") {
+    if (id === "walk" || id === "jump") state.move = id;
+    else if (id === "stand") state.seated && setSeated(false);
+    else if (id === "sit") !state.seated && setSeated(true);
+    else if (id === "guide") {
       guideOn = !guideOn;
       if (!guideOn) MagicAudio.stop();
       showGuide();
     } else if (id === "next") go(Math.min(stops.length - 1, cur + 1));
     else if (id === "prev") go(Math.max(0, cur - 1));
-    else if (id === "seat") setSeated(!state.seated);
     else if (id === "turn") state.smooth = !state.smooth;
-    else if (id === "comfort") state.comfort = !state.comfort;
+    else if (id === "close") openMenu(false);
     else if (id === "exit") session && session.end();
     drawMenu();
   }
@@ -765,6 +813,14 @@ export function mountWalk(holder, world, opts = {}) {
     line.position.z = -0.5;
     g.add(line);
     g.userData.line = line;
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.012, 10, 8),
+      new THREE.MeshBasicMaterial({ color: 0xcc3054, depthTest: false }),
+    );
+    dot.renderOrder = 1001;
+    dot.visible = false;
+    g.add(dot);
+    g.userData.dot = dot;
     return g;
   }
 
@@ -786,6 +842,8 @@ export function mountWalk(holder, world, opts = {}) {
     camera.position.set(0, 0, 0);
     camera.rotation.set(0, 0, 0);
     menu = makeMenu();
+    menu.mesh.visible = false;
+    player.add(menu.mesh);
     ctrls = [0, 1].map((i) => {
       const c = xr.getController(i);
       const p = pointer();
@@ -795,13 +853,6 @@ export function mountWalk(holder, world, opts = {}) {
       c.addEventListener("connected", (e) => {
         st.src = e.data;
         st.hand = e.data.handedness;
-        if (st.hand === "left") {
-          // the menu rides on the left wrist, tilted to be read
-          menu.mesh.position.set(0.02, 0.06, -0.12);
-          menu.mesh.rotation.set(-0.9, 0, 0);
-          c.add(menu.mesh);
-          drawMenu();
-        }
       });
       c.addEventListener("disconnected", () => (st.src = null));
       c.addEventListener("selectstart", () => {
@@ -811,10 +862,14 @@ export function mountWalk(holder, world, opts = {}) {
           st.menuPress = true;
           return;
         }
-        st.aiming = true;
+        if (menu && menu.mesh.visible && st.onMenu) return (st.menuPress = true); // between buttons
+        // hands have no stick: in Walk mode, pinch and hold to walk where the hand points
+        if (state.move === "walk" && st.src && st.src.hand) st.handWalk = true;
+        else st.aiming = state.move === "jump" || !st.src || !st.src.gamepad;
       });
       c.addEventListener("selectend", () => {
         if (st.menuPress) return (st.menuPress = false);
+        st.handWalk = false;
         st.aiming = false;
         const to = st.target;
         arc.visible = false;
@@ -835,20 +890,34 @@ export function mountWalk(holder, world, opts = {}) {
     if (cur < 0 && stops.length) arrive(0, true);
     else showGuide();
     R.setAnimationLoop(vrFrame);
+    // the menu greets you once the headset has placed your eyes
+    setTimeout(() => session && openMenu(true), 600);
     return true;
   }
   const uv = new THREE.Vector2();
   function menuHit(st) {
-    if (!menu || !menu.mesh.parent || !menu.mesh.visible) return null;
+    st.onMenu = null;
+    if (!menu || !menu.mesh.visible) return null;
     const c = st.c;
-    if (menu.mesh.parent === c) return null; // the hand that carries the menu does not point at it
     const q = c.getWorldQuaternion(new THREE.Quaternion());
     rc.set(c.getWorldPosition(new THREE.Vector3()), new THREE.Vector3(0, 0, -1).applyQuaternion(q));
-    rc.far = 3;
+    rc.far = 4;
     const h = rc.intersectObject(menu.mesh, false)[0];
     if (!h) return null;
+    st.onMenu = h.distance;
     uv.copy(h.uv);
     return menu.hit(uv);
+  }
+  function stickJump(st, ay) {
+    if (ay < -0.7) {
+      st.stickAim = true;
+      st.target = aimArc(st.c);
+    } else if (st.stickAim && ay > -0.3) {
+      st.stickAim = false;
+      arc.visible = false;
+      if (st.target) jump(st.target.x, st.target.z);
+      st.target = null;
+    }
   }
   let last = 0;
   const snapReady = { l: true, r: true };
@@ -862,16 +931,30 @@ export function mountWalk(holder, world, opts = {}) {
       // pointing at the menu lights its button; aiming shows the arc
       const hov = menuHit(st);
       if (hov) state.hover = hov;
-      st.p.userData.line.scale.y = hov ? 0.4 : 1;
-      if (st.aiming && !hov) st.target = aimArc(st.c);
+      // the laser stops on the menu, with a dot where it points
+      const d = st.onMenu || 1;
+      st.p.userData.line.scale.y = d;
+      st.p.userData.line.position.z = -d / 2;
+      st.p.userData.dot.visible = !!st.onMenu;
+      st.p.userData.dot.position.z = -d;
+      if (st.aiming && !st.onMenu) st.target = aimArc(st.c);
+      if (st.handWalk) {
+        const f = new THREE.Vector3(0, 0, -1).applyQuaternion(st.c.getWorldQuaternion(new THREE.Quaternion()));
+        f.y = 0;
+        if (f.lengthSq() > 1e-4) {
+          f.normalize().multiplyScalar(1.4 * dt);
+          if (walk(f.x, f.z)) moving = 1;
+        }
+      }
       if (!gp) return;
       const ax = gp.axes.length >= 4 ? gp.axes[2] : gp.axes[0] || 0,
         ay = gp.axes.length >= 4 ? gp.axes[3] : gp.axes[1] || 0;
       const btn = (i) => !!(gp.buttons[i] && gp.buttons[i].pressed);
       const pressed = (i) => btn(i) && !st.was[i];
       if (st.hand === "left") {
-        // walk where you look
-        if (Math.hypot(ax, ay) > 0.15) {
+        // walk where you look (Walk), or push forward to aim a jump (Jump)
+        if (state.move === "jump") stickJump(st, ay);
+        else if (Math.hypot(ax, ay) > 0.15) {
           const y = headYaw(),
             sp = (btn(1) ? 3 : 1.6) * dt; // hold the grip to walk faster
           if (walk((-Math.sin(y) * -ay + Math.cos(y) * ax) * sp, (-Math.cos(y) * -ay - Math.sin(y) * ax) * sp))
@@ -879,7 +962,7 @@ export function mountWalk(holder, world, opts = {}) {
         }
         if (pressed(4)) setSeated(!state.seated); // X
         if (pressed(5)) {
-          menu.mesh.visible = !menu.mesh.visible; // Y
+          openMenu(!menu.mesh.visible); // Y
           MagicAudio.playSfx("tap");
         }
       } else {
@@ -894,16 +977,8 @@ export function mountWalk(holder, world, opts = {}) {
           snapReady.r = false;
           MagicAudio.playSfx("tick", { pitch: 0.5 });
         } else if (Math.abs(ax) < 0.3) snapReady.r = true;
-        // push the stick forward to aim a jump, let go to land
-        if (ay < -0.7) {
-          st.stickAim = true;
-          st.target = aimArc(st.c);
-        } else if (st.stickAim && ay > -0.3) {
-          st.stickAim = false;
-          arc.visible = false;
-          if (st.target) jump(st.target.x, st.target.z);
-          st.target = null;
-        }
+        // push the stick forward to aim a jump, let go to land (in either mode)
+        stickJump(st, ay);
         if (pressed(4)) go(Math.min(stops.length - 1, cur + 1)); // A
         if (pressed(5)) go(Math.max(0, cur - 1)); // B
       }
@@ -984,3 +1059,6 @@ export function mountWalk(holder, world, opts = {}) {
     },
   };
 }
+
+// the VR menu panel, for its own check (tests and the authoring view)
+export { makeMenu as menuPanel };
