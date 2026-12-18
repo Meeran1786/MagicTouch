@@ -1,5 +1,5 @@
 {
-  "about": "MagicTouch VR library: scenes from our syllabus that a student can step inside, on a Meta Quest 3S or Quest 3. Data only; the renderer is shared/vr.js with shared/scene3d.js and engine/js/space/space.js.",
+  "about": "MagicTouch VR library: scenes from our syllabus that a student can step inside, on a Meta Quest 3S or Quest 3. Data only; the renderer is shared/vr.js with shared/vr-map.js (journeys on a table map), shared/scene3d.js and engine/js/space/space.js.",
   "ageNote": "For Class 8 and above (age 13+). A teacher watches, students sit or stand in a clear space and take regular breaks.",
   "groups": [
     {
@@ -10,7 +10,9 @@
           "title": "Inside the solar system",
           "classes": "Classes 8 to 10 · Science and Geography",
           "about": "Stand among the planets as they go round the Sun. Point at a planet and pull the trigger to meet it.",
-          "space": { "build": "solar" },
+          "space": {
+            "build": "solar"
+          },
           "step": {
             "label": "Speed",
             "input": "speed",
@@ -24,21 +26,30 @@
           "title": "Earth and Moon",
           "classes": "Classes 8 to 10 · Science and Geography",
           "about": "Earth turns on its tilted axis while the Moon goes round it.",
-          "space": { "build": "single", "planet": "earth" }
+          "space": {
+            "build": "single",
+            "planet": "earth"
+          }
         },
         {
           "id": "saturn",
           "title": "Saturn and its rings",
           "classes": "Classes 8 to 10 · Science",
           "about": "A giant planet of gas, with rings of ice and rock.",
-          "space": { "build": "single", "planet": "saturn" }
+          "space": {
+            "build": "single",
+            "planet": "saturn"
+          }
         },
         {
           "id": "sun",
           "title": "The Sun",
           "classes": "Classes 8 to 10 · Science",
           "about": "Our star: a giant ball of very hot gas.",
-          "space": { "build": "single", "planet": "sun" }
+          "space": {
+            "build": "single",
+            "planet": "sun"
+          }
         }
       ]
     },
@@ -50,7 +61,13 @@
           "title": "The beating heart",
           "classes": "Class 10 Life processes · Inter Zoology",
           "about": "A heart beating at the rate you choose, with blood flowing through it.",
-          "kit": { "kind": "heart", "inputs": { "rate": 72, "stroke": 70 } },
+          "kit": {
+            "kind": "heart",
+            "inputs": {
+              "rate": 72,
+              "stroke": 70
+            }
+          },
           "step": {
             "label": "Heart rate",
             "input": "rate",
@@ -64,13 +81,341 @@
           "title": "Breathing lungs",
           "classes": "Class 10 Life processes · Inter Zoology",
           "about": "Lungs breathing in and out, with air flowing through the airways.",
-          "kit": { "kind": "lungs", "inputs": { "rate": 16, "volume": 500 } },
+          "kit": {
+            "kind": "lungs",
+            "inputs": {
+              "rate": 16,
+              "volume": 500
+            }
+          },
           "step": {
             "label": "Breaths",
             "input": "rate",
             "values": [8, 12, 16, 20, 25, 30],
             "unit": "a minute",
             "start": 2
+          }
+        }
+      ]
+    },
+    {
+      "title": "Inside the body: our real models",
+      "scenes": [
+        {
+          "id": "tour-heart",
+          "title": "Tour the real heart",
+          "classes": "Class 10 Life processes · Inter Zoology",
+          "about": "Follow the blood through our real 3D heart, stop by stop, while it beats.",
+          "kit": {
+            "kind": "heart",
+            "model": {
+              "src": "/assets/explore/heart/heart-3d.glb",
+              "gloss": 0.6,
+              "credit": "3D heart: original MagicTouch model made with AI from our own heart pictures (Maqsusi EduTech, 2026).",
+              "parts": {
+                "aorta": [0, 1.54, 0.26],
+                "vena-cava": [-0.91, 1.38, 0.18],
+                "pulmonary-artery": [0.71, 1.13, 0.43],
+                "right-ventricle": [-0.55, -0.44, 1.26],
+                "left-ventricle": [0.88, -0.66, 1.17],
+                "coronary-artery": [0.29, -0.39, 1.21],
+                "right-atrium": [-1.1, 0.39, 0.52]
+              }
+            },
+            "inputs": {
+              "rate": 72,
+              "stroke": 70
+            }
+          },
+          "tour": [
+            {
+              "title": "Vena cava",
+              "part": "vena-cava",
+              "say": "Blood that has given its oxygen to the body comes back to the heart through the vena cava, the body's biggest vein."
+            },
+            {
+              "title": "Right atrium",
+              "part": "right-atrium",
+              "say": "It enters the right atrium, the upper chamber on the right side. From here it is pushed down into the right ventricle."
+            },
+            {
+              "title": "Right ventricle",
+              "part": "right-ventricle",
+              "say": "The right ventricle squeezes and sends this blood towards the lungs to pick up fresh oxygen."
+            },
+            {
+              "title": "Pulmonary artery",
+              "part": "pulmonary-artery",
+              "say": "The pulmonary artery carries the blood to the lungs. It is the only artery that carries blood low in oxygen."
+            },
+            {
+              "title": "Left ventricle",
+              "part": "left-ventricle",
+              "say": "Blood full of oxygen returns from the lungs to the left side. The left ventricle has the thickest wall, because it pumps blood to the whole body."
+            },
+            {
+              "title": "Aorta",
+              "part": "aorta",
+              "say": "The left ventricle pushes the blood into the aorta, the body's biggest artery, which carries it to every part of the body."
+            },
+            {
+              "title": "Coronary arteries",
+              "part": "coronary-artery",
+              "say": "The heart is a muscle too. The coronary arteries on its surface bring it its own supply of oxygen."
+            }
+          ]
+        },
+        {
+          "id": "tour-cell",
+          "title": "Walk round a living cell",
+          "classes": "Class 8 and Class 9 Science · Inter Botany and Zoology",
+          "about": "Our real 3D animal cell, part by part.",
+          "kit": {
+            "kind": "real",
+            "model": {
+              "src": "/assets/explore/cell-life/cell-3d.glb",
+              "gloss": 0.45,
+              "credit": "3D animal cell: original MagicTouch model made with AI from our own cell picture (Maqsusi EduTech, 2026).",
+              "parts": {
+                "nucleus": [-0.2, 0.7, 0.3],
+                "mitochondria": [-1.43, 0.84, 0.4],
+                "cell-membrane": [1.68, -0.92, 0.3]
+              }
+            },
+            "labels": [
+              {
+                "text": "Nucleus",
+                "part": "nucleus",
+                "color": "#631654"
+              },
+              {
+                "text": "Mitochondria",
+                "part": "mitochondria",
+                "color": "#CC3054"
+              },
+              {
+                "text": "Cell membrane",
+                "part": "cell-membrane",
+                "color": "#E96E24"
+              }
+            ]
+          },
+          "tour": [
+            {
+              "title": "The whole cell",
+              "part": null,
+              "say": "Every living thing is made of cells. This is an animal cell, made many thousands of times bigger, so you can walk round it."
+            },
+            {
+              "title": "Cell membrane",
+              "part": "cell-membrane",
+              "say": "The cell membrane is the thin outer skin. It lets water, food and oxygen in, and waste out."
+            },
+            {
+              "title": "Nucleus",
+              "part": "nucleus",
+              "say": "The nucleus is the control centre. It holds the chromosomes that carry the cell's instructions."
+            },
+            {
+              "title": "Mitochondria",
+              "part": "mitochondria",
+              "say": "Mitochondria are the powerhouses of the cell. They release energy from food."
+            }
+          ]
+        },
+        {
+          "id": "tour-eye",
+          "title": "Inside the human eye",
+          "classes": "Class 10 Human eye · Class 8 Light",
+          "about": "Follow light into our real 3D eye, from the cornea to the retina.",
+          "kit": {
+            "kind": "eyeball",
+            "model": {
+              "src": "/assets/explore/human-eye/eye-3d.glb",
+              "gloss": 0.5,
+              "credit": "3D eye: original MagicTouch model made with AI from our own eye pictures (Maqsusi EduTech, 2026).",
+              "parts": {
+                "cornea": [-2.0, 0.1, 0.3],
+                "iris": [-1.45, 0.35, 0.3],
+                "lens": [-1.15, -0.35, 0.3],
+                "retina": [1.0, 0.6, 0.9]
+              }
+            },
+            "labels": [
+              {
+                "text": "Cornea",
+                "part": "cornea",
+                "color": "#631654"
+              },
+              {
+                "text": "Iris and pupil",
+                "part": "iris",
+                "color": "#CC3054"
+              },
+              {
+                "text": "Eye lens",
+                "part": "lens",
+                "color": "#E96E24"
+              },
+              {
+                "text": "Retina",
+                "part": "retina",
+                "color": "#2FA86A"
+              }
+            ]
+          },
+          "tour": [
+            {
+              "title": "Cornea",
+              "part": "cornea",
+              "say": "Light enters the eye through the cornea, a clear window at the front. Most of the bending of light happens here."
+            },
+            {
+              "title": "Iris and pupil",
+              "part": "iris",
+              "say": "The iris is the coloured ring. It makes the pupil smaller in bright light and bigger in dim light."
+            },
+            {
+              "title": "Eye lens",
+              "part": "lens",
+              "say": "The eye lens changes its shape to focus near and far objects. This is called accommodation."
+            },
+            {
+              "title": "Retina",
+              "part": "retina",
+              "say": "The lens forms an image on the retina at the back of the eye. Its cells send signals to the brain through the optic nerve."
+            }
+          ]
+        },
+        {
+          "id": "tour-lungs",
+          "title": "The lungs, from the windpipe in",
+          "classes": "Class 10 Life processes · Inter Zoology",
+          "about": "Follow a breath of air into our real 3D lungs.",
+          "kit": {
+            "kind": "real",
+            "model": {
+              "src": "/assets/explore/breathing-lungs/lungs-3d.glb",
+              "gloss": 0.45,
+              "credit": "3D human lungs: original MagicTouch model made with AI from our own lungs picture (Maqsusi EduTech, 2026).",
+              "parts": {
+                "trachea": [0, 1.55, 0.4],
+                "bronchi": [-0.25, 0.5, 0.5],
+                "alveoli": [1.3, -0.95, 0.4]
+              }
+            },
+            "labels": [
+              {
+                "text": "Trachea",
+                "part": "trachea",
+                "color": "#631654"
+              },
+              {
+                "text": "Bronchi",
+                "part": "bronchi",
+                "color": "#CC3054"
+              },
+              {
+                "text": "Alveoli",
+                "part": "alveoli",
+                "color": "#E96E24"
+              }
+            ]
+          },
+          "tour": [
+            {
+              "title": "Trachea",
+              "part": "trachea",
+              "say": "Air goes down the trachea, the windpipe. Rings of cartilage keep it open."
+            },
+            {
+              "title": "Bronchi",
+              "part": "bronchi",
+              "say": "The trachea divides into two bronchi, one for each lung, and they branch again and again into tiny tubes."
+            },
+            {
+              "title": "Alveoli",
+              "part": "alveoli",
+              "say": "The tubes end in millions of tiny air sacs called alveoli. Here oxygen passes into the blood and carbon dioxide comes out."
+            }
+          ]
+        },
+        {
+          "id": "tour-brain",
+          "title": "Around the human brain",
+          "classes": "Class 10 Control and coordination · Inter Zoology",
+          "about": "Our real 3D brain and what each part controls.",
+          "kit": {
+            "kind": "brain",
+            "model": {
+              "src": "/assets/explore/human-brain/brain-3d.glb",
+              "gloss": 0.45,
+              "credit": "3D brain: original MagicTouch model made with AI from our own brain pictures (Maqsusi EduTech, 2026).",
+              "parts": {
+                "cerebrum": [0, 1.2, 0.6],
+                "cerebellum": [1.0, -0.6, 0.5],
+                "medulla": [0.4, -1.3, 0.3]
+              }
+            },
+            "labels": [
+              {
+                "text": "Cerebrum",
+                "part": "cerebrum",
+                "color": "#631654"
+              },
+              {
+                "text": "Cerebellum",
+                "part": "cerebellum",
+                "color": "#CC3054"
+              },
+              {
+                "text": "Medulla",
+                "part": "medulla",
+                "color": "#E96E24"
+              }
+            ]
+          },
+          "tour": [
+            {
+              "title": "Cerebrum",
+              "part": "cerebrum",
+              "say": "The cerebrum is the biggest part of the brain. It thinks, remembers, and makes sense of what we see, hear and touch."
+            },
+            {
+              "title": "Cerebellum",
+              "part": "cerebellum",
+              "say": "The cerebellum keeps our balance and makes our movements smooth, like walking in a straight line or picking up a pencil."
+            },
+            {
+              "title": "Medulla",
+              "part": "medulla",
+              "say": "The medulla controls actions we do not think about, such as the heartbeat, breathing and swallowing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Rivers of India",
+      "scenes": [
+        {
+          "id": "river-ganga",
+          "title": "The Ganga, from glacier to sea",
+          "classes": "Class 9 Geography · Class 10 Water resources",
+          "about": "Lean over a big table map as the Ganga draws itself, from Gaumukh to the Sundarbans, stop by stop.",
+          "map": {
+            "activity": "c09-social-rivers-journey",
+            "journey": "ganga"
+          }
+        },
+        {
+          "id": "river-godavari",
+          "title": "The Godavari, across the Deccan",
+          "classes": "Class 9 Geography · Class 10 Water resources",
+          "about": "Follow the Godavari from Trimbakeshwar through Telangana and Andhra Pradesh to its delta.",
+          "map": {
+            "activity": "c09-social-rivers-journey",
+            "journey": "godavari"
           }
         }
       ]
@@ -83,7 +428,12 @@
           "title": "Inside an atom",
           "classes": "Class 9 Science · Inter Chemistry",
           "about": "Protons and neutrons in the nucleus, electrons in their shells. Change the element with A and B.",
-          "kit": { "kind": "atom", "inputs": { "z": 6 } },
+          "kit": {
+            "kind": "atom",
+            "inputs": {
+              "z": 6
+            }
+          },
           "step": {
             "label": "Element",
             "input": "z",
@@ -118,7 +468,13 @@
           "title": "Shapes of molecules",
           "classes": "Class 10 Science · Inter Chemistry",
           "about": "Bond pairs and lone pairs push apart and set each molecule's shape.",
-          "kit": { "kind": "molecule", "inputs": { "bonds": 4, "lone": 0 } },
+          "kit": {
+            "kind": "molecule",
+            "inputs": {
+              "bonds": 4,
+              "lone": 0
+            }
+          },
           "step": {
             "label": "Molecule",
             "input": ["bonds", "lone"],
@@ -144,7 +500,12 @@
           "title": "A cell divides",
           "classes": "Class 9 Science · Inter Botany and Zoology",
           "about": "A cell grows, copies its chromosomes and divides into two.",
-          "kit": { "kind": "cell", "inputs": { "time": 4 } },
+          "kit": {
+            "kind": "cell",
+            "inputs": {
+              "time": 4
+            }
+          },
           "step": {
             "label": "Stage",
             "input": "time",

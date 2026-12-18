@@ -1,5 +1,6 @@
 // MagicTouch VR (Meta Quest 3S / Quest 3): the scene list is valid data, every scene names a
-// renderer that exists, steps are well formed, and the frozen reference page never loads VR.
+// renderer that exists (a scene3d kit, a space build or a journey's table map), tours name real
+// parts of our own models, steps are well formed, and the frozen reference page never loads VR.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -19,9 +20,29 @@ test("VR scenes are complete and point at real renderers", () => {
     assert.ok(s.id && !ids.has(s.id), "unique id " + s.id);
     ids.add(s.id);
     ["title", "classes", "about"].forEach((k) => assert.ok(s[k], s.id + " needs " + k));
-    assert.ok(!!s.kit !== !!s.space, s.id + ": one renderer, kit or space");
+    assert.equal([s.kit, s.space, s.map].filter(Boolean).length, 1, s.id + ": one renderer, kit, space or map");
     if (s.kit) assert.ok(kits.includes(s.kit.kind), s.id + ": unknown kit " + s.kit.kind);
     if (s.space) assert.ok(["solar", "single"].includes(s.space.build), s.id + ": unknown space build");
+    if (s.kit && s.kit.model) {
+      const f = path.join(PUB, s.kit.model.src);
+      assert.ok(fs.existsSync(f), s.id + ": model file " + s.kit.model.src);
+      assert.ok(s.kit.model.credit, s.id + ": the model needs its credit");
+    }
+    if (s.tour) {
+      assert.ok(s.kit && s.tour.length >= 2 && !s.step, s.id + ": a tour is two or more stops on a kit, no step");
+      const parts = Object.keys((s.kit.model && s.kit.model.parts) || {});
+      s.tour.forEach((t, i) => {
+        assert.ok(t.title && t.say, s.id + " stop " + i + ": title and say");
+        if (t.part) assert.ok(!s.kit.model || parts.includes(t.part), s.id + ": unknown part " + t.part);
+      });
+    }
+    if (s.map) {
+      const a = JSON.parse(fs.readFileSync(path.join(PUB, "activities", s.map.activity, "activity.json"), "utf8"));
+      const j = (a.journeys || []).find((x) => x.id === s.map.journey);
+      assert.ok(j && j.steps.length >= 2, s.id + ": journey " + s.map.journey);
+      const bm = j.baseMap || a.baseMap;
+      assert.ok(bm && bm.svg && bm.geo, s.id + ": the map needs a code-drawn base map with a geo box");
+    }
     if (s.step) {
       const n = s.step.values.length;
       assert.ok(n >= 2 && s.step.label, s.id + ": step needs a label and two values");

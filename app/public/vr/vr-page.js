@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { ME } from "/shared/motion-engine.js";
 import { MagicAudio } from "/shared/audio-engine.js";
 import { MagicVR } from "/shared/vr.js";
+import { mountMapTable } from "/shared/vr-map.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -70,8 +71,7 @@ function close() {
 }
 
 // the value the student changes (heart rate, element, speed …): − / + here, A / B in VR
-function stepper(s, apply) {
-  const st = s.step;
+function stepper(st, apply) {
   if (!st) {
     $("step").hidden = true;
     return null;
@@ -92,9 +92,30 @@ function stepper(s, apply) {
     return true;
   };
   $("down").onclick = () => move(-1) && MagicAudio.playSfx("tick", { pitch: 0.3 });
+  $("down").setAttribute("aria-label", st.tour ? "Previous stop" : "Less");
+  $("up").setAttribute("aria-label", st.tour ? "Next stop" : "More");
   $("up").onclick = () => move(1) && MagicAudio.playSfx("tick", { pitch: 0.7 });
   show();
   return { label: st.label, get: name, set: move };
+}
+
+// a guided tour: stops the student moves through with − / + here (A / B in VR); each stop turns
+// the model to its part (or draws the route to it) and is said by the locked voice
+function tourStep(stops, titleOf, onStop) {
+  let first = true;
+  return stepper(
+    {
+      tour: true,
+      label: "Tour stop",
+      values: stops.map((_, i) => i),
+      names: stops.map((t, i) => i + 1 + " of " + stops.length + ": " + titleOf(t)),
+      start: 0,
+    },
+    (i) => {
+      onStop(i, !first);
+      first = false;
+    },
+  );
 }
 
 function open(s) {
@@ -107,9 +128,10 @@ function open(s) {
   $("help").textContent =
     "In VR: pull the trigger and move your hand to turn it. Thumbstick: turn and zoom. Press the thumbstick to bring it back in front of you." +
     (s.step ? " A and B change the " + s.step.label.toLowerCase() + "." : "") +
+    (s.tour || s.map ? " A goes to the next stop, B goes back." : "") +
     (s.space && s.space.build === "solar" ? " Point at a planet and pull the trigger to meet it." : "");
   history.replaceState(null, "", "?scene=" + s.id);
-  cur = s.space ? openSpace(s) : openKit(s);
+  cur = s.space ? openSpace(s) : s.map ? openMap(s) : openKit(s);
   const go = MagicVR.button($("go"), () => cur && cur.enterVR(), { label: "View in VR" });
   MagicVR.supported().then((ok) => {
     if (!ok) $("go").appendChild(el("p", "vr-note", "Open this page in the Meta Quest browser to step inside."));
@@ -124,13 +146,33 @@ function openKit(s) {
   let mounted = null,
     step = null;
   const ready = import("/shared/scene3d.js").then(({ Scene3D }) => {
-    mounted = Scene3D.mount(holder, { kind: s.kit.kind, title: s.title }, { noVrButton: true });
+    const spec = { kind: s.kit.kind, title: s.title };
+    // our own real model (the same file the wall's Explore page shows), with its part names
+    if (s.kit.model) spec.model = s.kit.model;
+    if (s.kit.labels) spec.labels = s.kit.labels;
+    mounted = Scene3D.mount(holder, spec, { noVrButton: true });
     Object.entries(s.kit.inputs || {}).forEach(([k, v]) => mounted.set(k, v));
-    step = stepper(s, (v) => {
-      const keys = [].concat(s.step.input),
-        vals = [].concat(v);
-      keys.forEach((k, j) => mounted.set(k, vals[j]));
-    });
+    if (s.tour)
+      step = tourStep(
+        s.tour,
+        (t) => t.title,
+        (i, speak) => {
+          const t = s.tour[i];
+          mounted.focus(t.part || null);
+          if (mounted.closer) mounted.closer(t.closer || 1);
+          $("about").textContent = t.say;
+          if (speak) {
+            MagicAudio.stop();
+            MagicAudio.speak({ text: t.say });
+          }
+        },
+      );
+    else
+      step = stepper(s.step, (v) => {
+        const keys = [].concat(s.step.input),
+          vals = [].concat(v);
+        keys.forEach((k, j) => mounted.set(k, vals[j]));
+      });
   });
   return {
     stop: () => ready.then(() => mounted && mounted.stop()),
@@ -139,7 +181,7 @@ function openKit(s) {
         mounted.enterVR({
           title: s.title,
           step,
-          lines: () => [{ text: s.about, color: "#5D5464" }],
+          lines: () => [{ text: s.tour ? $("about").textContent : s.about, color: "#5D5464" }],
         }),
       ),
   };
@@ -157,10 +199,10 @@ function openSpace(s) {
     if (s.space.build === "solar") {
       S = sp.buildSolar(stage, { overview: 95 });
       bodies = S.bodies;
-      step = stepper(s, (v) => (S.speed = v));
+      step = stepper(s.step, (v) => (S.speed = v));
     } else {
       S = sp.buildSingle(stage, s.space.planet);
-      step = stepper(s, () => {});
+      step = stepper(s.step, () => {});
     }
     stage.tick = (dt) => S.update(dt);
   });
@@ -222,4 +264,31 @@ function openSpace(s) {
     }
   }
   return { stop: () => ready.then(() => stage && stage.dispose()), enterVR };
+}
+
+// ── a journey on a table map (rivers, routes): /shared/vr-map.js ─────────
+function openMap(s) {
+  let t = null,
+    step = null,
+    dead = false;
+  const ready = mountMapTable($("stage"), s.map).then((m) => {
+    t = m;
+    if (dead) return m.stop();
+    step = tourStep(
+      m.steps,
+      (x) => (x.title && x.title.en) || x.short || "",
+      (i, speak) => {
+        m.go(i, speak);
+        const st = m.steps[i];
+        $("about").textContent = (st.narration && st.narration.en) || s.about;
+      },
+    );
+  });
+  return {
+    stop: () => {
+      dead = true;
+      return ready.then(() => t && t.stop());
+    },
+    enterVR: () => ready.then(() => t && t.enterVR({ step, title: s.title })),
+  };
 }

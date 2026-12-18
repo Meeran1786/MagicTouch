@@ -148,7 +148,7 @@ export function createServer({
   // so a login also gets an HttpOnly cookie with the same session token, and the server checks it
   // before it sends one of those pages.
   const COOKIE = "mt_session";
-  const LOCKED = /^\/(engine|calibrate)\//;
+  const LOCKED = /^\/(engine|calibrate|vr)\//;
   const cookieOf = (req) => {
     const m = new RegExp("(?:^|;\\s*)" + COOKIE + "=([a-f0-9]{64})").exec(req.headers.cookie || "");
     return m ? m[1] : null;
