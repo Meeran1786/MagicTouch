@@ -43,6 +43,7 @@ const RIVER_Y = -6;
 const GATE_Z = G; // the gate stands in the south wall
 const MOSQUE_X = 115;
 const ASSET = "/assets/vr/taj/";
+const CELL = 120; // the blocks the world is merged in (metres), for frustum culling
 
 // ── textures, drawn once on canvases ────────────────────────────────────
 function canvasTex(size, draw, repeat = true) {
@@ -318,6 +319,13 @@ class Kit {
       g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
     (this.parts[mat] = this.parts[mat] || []).push(g);
   }
+  // which block of the world a piece stands in (pieces are merged per material AND per block, so
+  // the headset skips whole blocks behind you or out of view: frustum culling)
+  static cell(g) {
+    g.computeBoundingBox();
+    const c = g.boundingBox.getCenter(new THREE.Vector3());
+    return Math.floor(c.x / CELL) + ":" + Math.floor(c.z / CELL);
+  }
   box(mat, w, h, d, pos, rotY = 0) {
     this.add(mat, new THREE.BoxGeometry(w, h, d), [pos[0], pos[1] + h / 2, pos[2]], rotY);
   }
@@ -327,19 +335,21 @@ class Kit {
   build(materials, uvScale) {
     const group = new THREE.Group();
     for (const [k, list] of Object.entries(this.parts)) {
-      const g = mergeGeometries(
-        list.map((x) => {
-          ["color", "uv1", "uv2"].forEach((a) => x.deleteAttribute(a));
-          return x;
-        }),
-      );
-      if (uvScale[k]) worldUV(g, uvScale[k]);
-      g.computeBoundingSphere();
-      const mesh = new THREE.Mesh(g, materials[k]);
-      mesh.castShadow = k !== "water" && k !== "river" && k !== "glow";
-      mesh.receiveShadow = true;
-      mesh.name = k;
-      group.add(mesh);
+      const blocks = {};
+      list.forEach((x) => {
+        ["color", "uv1", "uv2"].forEach((a) => x.deleteAttribute(a));
+        (blocks[Kit.cell(x)] = blocks[Kit.cell(x)] || []).push(x);
+      });
+      Object.values(blocks).forEach((parts) => {
+        const g = mergeGeometries(parts);
+        if (uvScale[k]) worldUV(g, uvScale[k]);
+        g.computeBoundingSphere();
+        const mesh = new THREE.Mesh(g, materials[k]);
+        mesh.castShadow = k !== "water" && k !== "river" && k !== "glow";
+        mesh.receiveShadow = true;
+        mesh.name = k;
+        group.add(mesh);
+      });
     }
     return group;
   }
@@ -1011,6 +1021,150 @@ function treeMeshes(trees, cypress, extra, mats) {
   return out;
 }
 
+// ── visitors: simple figures for scale (a person is about 1.6 m; the arch is 33 m) ──
+// Most stand and look; some stroll up and down the walkways beside the channels.
+function groundAt(px, x, z) {
+  const rc = new THREE.Raycaster(new THREE.Vector3(x, 80, z), new THREE.Vector3(0, -1, 0), 0, 140);
+  const hit = rc.intersectObjects(px.walk.concat(px.noWalk, px.solid), false)[0];
+  return hit && hit.object.userData.kind === "walk" ? hit.point.y : null;
+}
+function visitors(px, n) {
+  seed = 41;
+  const body = new THREE.CylinderGeometry(0.17, 0.24, 1.42, 8);
+  body.translate(0, 0.71, 0);
+  const head = new THREE.SphereGeometry(0.11, 10, 8);
+  head.translate(0, 1.55, 0);
+  const hair = new THREE.SphereGeometry(0.115, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2);
+  hair.translate(0, 1.57, 0);
+  const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.85, ...o });
+  const meshes = [
+    new THREE.InstancedMesh(body, std({ color: 0xffffff }), n),
+    new THREE.InstancedMesh(head, std({ color: 0x9a6a4a }), n),
+    new THREE.InstancedMesh(hair, std({ color: 0x1c1512 }), n),
+  ];
+  const clothes = [0xcc3054, 0xe96e24, 0xf3a328, 0x2fa86a, 0x2f6fb0, 0x631654, 0xf2f0ea, 0x7a4a9a, 0xd94f8a, 0x3a8a8a];
+  // where people are: [x0, x1, z0, z1, walking?]
+  const areas = [
+    [-50, 50, 165, 230, false], // the forecourt
+    [-9, -3.6, -140, -18, true], // the walkways beside the north–south channel
+    [3.6, 9, -140, -18, true],
+    [-9, -3.6, 18, 140, true],
+    [3.6, 9, 18, 140, true],
+    [-140, 140, -150, -146, false], // the path along the terrace
+    [-42, 42, -181, -167, false], // the platform, in front of the tomb
+    [-14, 14, -16, 16, false], // round the tank
+  ];
+  const stopsAvoid = [
+    [0, 215],
+    [0, 155],
+    [6, 70],
+    [0, 12],
+    [0, -150.5],
+    [0, -175],
+  ];
+  const list = [];
+  for (let tries = 0; list.length < n && tries < n * 30; tries++) {
+    const a = areas[Math.floor(rnd() * areas.length)];
+    const x = a[0] + rnd() * (a[1] - a[0]),
+      z = a[2] + rnd() * (a[3] - a[2]);
+    if (stopsAvoid.some(([sx, sz]) => Math.hypot(x - sx, z - sz) < 4)) continue;
+    const y = groundAt(px, x, z);
+    if (y === null) continue;
+    const walking = a[4] && rnd() < 0.6;
+    list.push({
+      x,
+      z,
+      y,
+      yaw: rnd() * Math.PI * 2,
+      s: 0.92 + rnd() * 0.16,
+      v: walking ? (rnd() < 0.5 ? -1 : 1) * (0.6 + rnd() * 0.5) : 0,
+      z0: a[2],
+      z1: a[3],
+    });
+    meshes[0].setColorAt(list.length - 1, new THREE.Color(clothes[Math.floor(rnd() * clothes.length)]));
+  }
+  meshes.forEach((m) => {
+    m.count = list.length;
+    m.castShadow = true;
+    m.receiveShadow = true;
+  });
+  const m4 = new THREE.Matrix4(),
+    q = new THREE.Quaternion(),
+    up = new THREE.Vector3(0, 1, 0),
+    pos = new THREE.Vector3(),
+    sc = new THREE.Vector3();
+  const place = (i, p, bob) => {
+    q.setFromAxisAngle(up, p.v ? (p.v > 0 ? 0 : Math.PI) : p.yaw);
+    pos.set(p.x, p.y + bob, p.z);
+    sc.set(p.s, p.s, p.s);
+    m4.compose(pos, q, sc);
+    meshes.forEach((m) => m.setMatrixAt(i, m4));
+  };
+  list.forEach((p, i) => place(i, p, 0));
+  return {
+    meshes,
+    thin(k) {
+      meshes.forEach((m) => (m.count = Math.floor(list.length * k)));
+    },
+    tick(dt, t) {
+      if (!dt) return;
+      let moved = false;
+      const shown = meshes[0].count;
+      for (let i = 0; i < shown; i++) {
+        const p = list[i];
+        if (!p.v) continue;
+        p.z += p.v * dt;
+        if (p.z < p.z0 + 1 || p.z > p.z1 - 1) p.v = -p.v; // turn round at the end of the walk
+        place(i, p, Math.abs(Math.sin(t * 6 + i)) * 0.03);
+        moved = true;
+      }
+      if (moved) meshes.forEach((m) => (m.instanceMatrix.needsUpdate = true));
+    },
+  };
+}
+// birds wheeling round the great dome, flapping
+function birds(n) {
+  const g = new THREE.BufferGeometry();
+  // a body and two wings (triangles), 0.7 m across
+  g.setAttribute(
+    "position",
+    new THREE.BufferAttribute(
+      new Float32Array([0, 0, -0.2, -0.35, 0.05, 0.05, 0, 0, 0.12, 0, 0, -0.2, 0, 0, 0.12, 0.35, 0.05, 0.05]),
+      3,
+    ),
+  );
+  g.computeVertexNormals();
+  const mesh = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0x3a3438, side: THREE.DoubleSide }), n);
+  mesh.frustumCulled = false;
+  const m4 = new THREE.Matrix4(),
+    q = new THREE.Quaternion(),
+    e = new THREE.Euler(),
+    pos = new THREE.Vector3(),
+    sc = new THREE.Vector3();
+  seed = 57;
+  const list = Array.from({ length: n }, () => ({
+    r: 28 + rnd() * 40,
+    h: PY + 48 + rnd() * 30,
+    a: rnd() * Math.PI * 2,
+    w: (0.12 + rnd() * 0.08) * (rnd() < 0.5 ? -1 : 1),
+    f: rnd() * 6,
+  }));
+  const tick = (dt, t) => {
+    list.forEach((b, i) => {
+      b.a += b.w * dt;
+      pos.set(Math.cos(b.a) * b.r, b.h + Math.sin(t * 0.4 + i) * 3, PZ + Math.sin(b.a) * b.r);
+      e.set(0, -b.a + (b.w > 0 ? 0 : Math.PI), Math.sin(t * 0.8 + i) * 0.25);
+      q.setFromEuler(e);
+      sc.set(1, Math.sin(t * 9 + b.f) * 1.6, 1); // the wings beat
+      m4.compose(pos, q, sc);
+      mesh.setMatrixAt(i, m4);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  };
+  tick(0, 0);
+  return { mesh, tick };
+}
+
 // ── the sky: a gradient dome with a soft sun, and the light that matches it ──
 function sky(sunDir) {
   const mat = new THREE.ShaderMaterial({
@@ -1194,17 +1348,25 @@ export function build(opts = {}) {
     leaf: std({ color: 0x4f7d35, roughness: 0.9, flatShading: true }),
     trunk: std({ color: 0x5a4030, roughness: 1 }),
   };
-  treeMeshes(low ? trees.slice(0, 80) : trees, cypress, low ? extra.slice(0, 60) : extra, treeMats).forEach((m) =>
-    root.add(m),
-  );
+  const treeParts = treeMeshes(low ? trees.slice(0, 80) : trees, cypress, low ? extra.slice(0, 60) : extra, treeMats);
+  treeParts.forEach((m) => root.add(m));
+  const gardenTrees = low ? Math.min(80, trees.length) : trees.length;
+
+  // visitors for scale (standing, strolling along the walkways) and birds round the dome
+  const people = visitors(px, low ? 28 : 64);
+  people.meshes.forEach((m) => root.add(m));
+  const flock = birds(low ? 6 : 14);
+  root.add(flock.mesh);
+  const movers = [...people.meshes, flock.mesh];
 
   // fountain jets: thin water plumes that rise and fall (no particles)
   const jetGeo = new THREE.ConeGeometry(0.22, 1, 8, 1, true);
   jetGeo.translate(0, 0.5, 0);
   const jetMat = new THREE.MeshStandardMaterial({
-    color: 0xeaf6ff,
+    color: 0xffffff,
+    emissive: 0x9fb8c4,
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.42,
     roughness: 0.1,
     depthWrite: false,
   });
@@ -1260,14 +1422,14 @@ export function build(opts = {}) {
       const cam = new THREE.CubeCamera(0.5, 2200, rt);
       cam.position.set(0, 0.45, 0);
       reflect = rt;
-      const water = root.getObjectByName("water");
+      const water = [];
+      root.traverse((o) => o.name === "water" && water.push(o));
       const take = () => {
         if (renderer.xr.isPresenting) return; // never mid-headset: the first one stays
-        if (water) water.visible = false;
-        jetMesh.visible = false;
+        const hide = [...water, jetMesh, ...movers];
+        hide.forEach((o) => (o.visible = false));
         cam.update(renderer, scene);
-        if (water) water.visible = true;
-        jetMesh.visible = true;
+        hide.forEach((o) => (o.visible = true));
         renderer.shadowMap.needsUpdate = true;
       };
       take();
@@ -1282,7 +1444,24 @@ export function build(opts = {}) {
       materials.water.needsUpdate = true;
       loaded.then(take);
     },
+    // the sounds of the place, quiet under the guide's voice (played by the walk layer in VR)
+    ambience: [
+      { name: "bird", volume: 0.1 },
+      { name: "wind", volume: 0.05 },
+      { name: "fountain", volume: 0.05 },
+    ],
+    // a headset that can't keep up: 1 (the walk layer has turned the shadows off) fewer visitors;
+    // 2 no trees outside the walls, no birds
+    quality(level) {
+      if (level >= 1) people.thin(0.5);
+      if (level >= 2) {
+        treeParts[1].count = treeParts[2].count = gardenTrees;
+        flock.mesh.visible = false;
+      }
+    },
     tick(dt, t) {
+      people.tick(dt, t);
+      flock.tick(dt, t);
       jets.forEach(([x, z], i) => {
         const big = Math.abs(x) < 5 && Math.abs(z) < 5;
         const h = (big ? 2.6 : 1.4) * (0.85 + 0.15 * Math.sin(t * 3 + i * 1.3));

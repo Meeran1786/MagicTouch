@@ -12,8 +12,10 @@
 //   w.stop()         end and free everything
 //
 // world (from a /vr/worlds/<name>.js build()): { root, proxies { walk, noWalk, solid }, spawn,
-// fog, tick(dt, t), zones { room: (x, y, z) => inside? } (its echo), prepare(renderer, scene)?, dispose() }. Proxies are simple invisible boxes: floors and steps
-// (walk), water (noWalk) and walls (solid), so moving is cheap on a headset.
+// fog, tick(dt, t), zones { room: (x, y, z) => inside? } (its echo), ambience [{ name, volume }],
+// prepare(renderer, scene)?, quality(level)? (1, 2: lighter, when a headset can't keep up),
+// dispose() }. Proxies are simple invisible boxes: floors and steps (walk), water (noWalk) and
+// walls (solid), so moving is cheap on a headset.
 //
 // Ways to move (Meeran, 2026-12-18: give them all):
 //   Walk  (Walk mode) left thumbstick, or with hands pinch and hold to walk where the hand
@@ -23,6 +25,7 @@
 //         an arc shows where you land; let go to jump there · click the ground (screen)
 //   Turn  right thumbstick (snap 30°, or smooth) · drag (screen)
 //   Stand or sit  X: sitting lifts your eyes to a standing person's height
+//   Auto tour (menu, or the page's button): the guide moves you on by itself after each stop.
 //   Tour  the guide's voice (MagicAudio, the locked Kore voice) says each stop; A next, B back;
 //         with the guide on, a glowing light waits at the next stop and the voice starts when you
 //         get there, however you came
@@ -157,7 +160,7 @@ function makePill(text, color) {
 // (controller or hand). Meeran's first headset test (2026-12-18): the ways to move must be
 // choices you can see and press: Walk or Jump, Standing or Sitting.
 function makeMenu() {
-  const p = canvasPlane(1200, 1180, 0.95);
+  const p = canvasPlane(1200, 1312, 0.95);
   p.buttons = [];
   const button = (g, b, label, { on = false, hover = false, color = PLUM, big = false } = {}) => {
     roundRect(g, b.x, b.y, b.w, b.h, b.h / 2);
@@ -204,16 +207,18 @@ function makeMenu() {
     rows.push(["next", R2, 674, shown("Next stop") + " ▶"]);
     rows.push(["guide", L, 806, shown("Guide voice") + ": " + shown(st.guide ? "On" : "Off"), st.guide]);
     rows.push(["turn", R2, 806, shown("Turn") + ": " + shown(st.smooth ? "Smooth" : "Snap")]);
+    rows.push(["auto", L, 938, shown("Auto tour") + ": " + shown(st.auto ? "On" : "Off"), st.auto]);
+    rows.push(["restart", R2, 938, shown("Start again")]);
     p.buttons = [];
     rows.forEach(([id, x, y, t, on]) => {
       const bx = { x, y, w: W, h: H };
       button(g, bx, t, { on: !!on, hover: st.hover === id });
       p.buttons.push({ id, ...bx });
     });
-    const close = { x: L, y: 960, w: W, h: 150 };
+    const close = { x: L, y: 1092, w: W, h: 150 };
     button(g, close, shown("Close menu"), { on: true, hover: st.hover === "close", color: GREEN, big: true });
     p.buttons.push({ id: "close", ...close });
-    const ex = { x: R2, y: 960, w: W, h: 150 };
+    const ex = { x: R2, y: 1092, w: W, h: 150 };
     button(g, ex, shown("Leave VR"), { hover: st.hover === "exit", color: MAGENTA, big: true });
     p.buttons.push({ id: "exit", ...ex });
     p.tex.needsUpdate = true;
@@ -293,7 +298,9 @@ function fader() {
 // ── the walk layer ──────────────────────────────────────────────────────
 export function mountWalk(holder, world, opts = {}) {
   const low = ME.lowSpec(),
-    still = ME.calm();
+    still = ME.calm(),
+    // a Meta Quest (or another standalone headset): a phone's GPU drawing two eyes at 72 Hz
+    quest = /OculusBrowser|Quest|Pico|Wolvic/i.test(navigator.userAgent || "");
   const stops = opts.stops || [];
   const R = new THREE.WebGLRenderer({ antialias: !low, powerPreference: "high-performance" });
   R.setPixelRatio(low ? 1 : Math.min(2, window.devicePixelRatio || 1));
@@ -301,7 +308,7 @@ export function mountWalk(holder, world, opts = {}) {
   R.toneMapping = THREE.ACESFilmicToneMapping;
   R.toneMappingExposure = 0.9;
   R.shadowMap.enabled = !low;
-  R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.shadowMap.type = quest ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; // soft shadows cost too much there
   R.shadowMap.autoUpdate = false; // the sun stands still: draw the shadows once
   R.shadowMap.needsUpdate = true;
   holder.classList.add("vw-stage");
@@ -449,6 +456,31 @@ export function mountWalk(holder, world, opts = {}) {
     speakingSay = "",
     captionUntil = 0;
   const visited = new Set();
+  // Auto tour (for students who would rather not steer): when the guide has finished a stop,
+  // a short pause, then on to the next one, to the end of the tour
+  let autoOn = false,
+    autoTimer = 0;
+  function autoNext(i, wait, tries = 0) {
+    clearTimeout(autoTimer);
+    if (!autoOn) return;
+    autoTimer = setTimeout(() => {
+      if (!autoOn || cur !== i) return;
+      if (MagicAudio.speaking() && tries < 60) return autoNext(i, 1000, tries + 1); // let the guide finish
+      if (i + 1 < stops.length) go(i + 1);
+      else setAuto(false);
+    }, wait);
+  }
+  function setAuto(on) {
+    autoOn = !!on;
+    clearTimeout(autoTimer);
+    // from the start (or again from the start at the end); else on from here once the guide is done
+    if (autoOn) {
+      if (cur < 0 || cur >= stops.length - 1) go(0);
+      else autoNext(cur, 1500);
+    }
+    if (opts.onAuto) opts.onAuto(autoOn);
+    if (menu) drawMenu();
+  }
   function sayStop(i) {
     const s = stops[i];
     if (!s) return;
@@ -457,13 +489,17 @@ export function mountWalk(holder, world, opts = {}) {
     captionUntil = Infinity;
     MagicAudio.stop();
     MagicAudio.speak({ text: s.say }).then(() => {
-      if (speakingSay === s.say) captionUntil = performance.now() + 2500;
+      if (speakingSay !== s.say) return;
+      captionUntil = performance.now() + 2500;
+      if (cur === i) autoNext(i, 2500); // (a stop said on the way past is not where you are)
     });
   }
   function arrive(i, speak) {
     cur = i;
     visited.add(i);
     if (speak && guideOn) sayStop(i);
+    // with the voice off, a reading pause instead
+    else if (autoOn) autoNext(i, 4000 + (stops[i].say || "").length * 45);
     showGuide();
     if (opts.onStop) opts.onStop(i);
     if (menu) drawMenu();
@@ -701,6 +737,7 @@ export function mountWalk(holder, world, opts = {}) {
       title: opts.title || "",
       where: cur >= 0 ? cur + 1 + " / " + stops.length + ": " + stops[cur].title : "",
       guide: guideOn,
+      auto: autoOn,
       move: state.move,
       seated: state.seated,
       smooth: state.smooth,
@@ -741,6 +778,11 @@ export function mountWalk(holder, world, opts = {}) {
       guideOn = !guideOn;
       if (!guideOn) MagicAudio.stop();
       showGuide();
+    } else if (id === "auto") setAuto(!autoOn);
+    else if (id === "restart") {
+      autoOn = false;
+      clearTimeout(autoTimer);
+      go(0);
     } else if (id === "next") go(Math.min(stops.length - 1, cur + 1));
     else if (id === "prev") go(Math.max(0, cur - 1));
     else if (id === "turn") state.smooth = !state.smooth;
@@ -847,6 +889,14 @@ export function mountWalk(holder, world, opts = {}) {
     xr.setReferenceSpaceType("local-floor");
     if (xr.setFramebufferScaleFactor) xr.setFramebufferScaleFactor(low ? 0.75 : 1);
     if (xr.setFoveation) xr.setFoveation(1);
+    // a steady 72 Hz (the Quest may offer 90 or 120, which halves the time for each frame)
+    try {
+      const rates = session.supportedFrameRates;
+      if (session.updateTargetFrameRate && rates && [...rates].includes(72)) session.updateTargetFrameRate(72);
+    } catch {
+      /* not offered */
+    }
+    qSlow = 0;
     camera.position.set(0, 0, 0);
     camera.rotation.set(0, 0, 0);
     menu = makeMenu();
@@ -902,6 +952,25 @@ export function mountWalk(holder, world, opts = {}) {
     setTimeout(() => session && openMenu(true), 600);
     return true;
   }
+  // ── keeping up on the headset: if frames take too long for a few seconds, step the quality
+  // down (shadows off, then a shorter view distance through the world's own quality(level)),
+  // never back up in the same visit, so the picture does not flicker between the two
+  let qLevel = 0,
+    qSlow = 0,
+    qAvg = 1 / 72;
+  function keepPace(raw) {
+    if (raw <= 0 || raw > 0.5) return; // a pause (the menu of the headset), not a slow frame
+    qAvg += (raw - qAvg) * 0.05;
+    qSlow = qAvg > 1 / 58 ? qSlow + raw : Math.max(0, qSlow - raw);
+    if (qSlow < 3 || qLevel >= 2) return;
+    qSlow = 0;
+    qLevel++;
+    if (qLevel === 1 && R.shadowMap.enabled) {
+      R.shadowMap.enabled = false;
+      scene.traverse((o) => o.material && (o.material.needsUpdate = true));
+    }
+    if (world.quality) world.quality(qLevel);
+  }
   const uv = new THREE.Vector2();
   function menuHit(st) {
     st.onMenu = null;
@@ -930,8 +999,10 @@ export function mountWalk(holder, world, opts = {}) {
   let last = 0;
   const snapReady = { l: true, r: true };
   function vrFrame(now) {
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 72;
+    const raw = last ? (now - last) / 1000 : 1 / 72;
+    const dt = Math.min(0.05, raw);
     last = now;
+    keepPace(raw);
     let moving = 0;
     state.hover = null;
     ctrls.forEach((st) => {
@@ -1045,6 +1116,16 @@ export function mountWalk(holder, world, opts = {}) {
       guideOn = !!on;
       showGuide();
     },
+    get auto() {
+      return autoOn;
+    },
+    set auto(on) {
+      setAuto(on);
+    },
+    // the quality step the headset has settled on (0 = full; see vrFrame)
+    get quality() {
+      return qLevel;
+    },
     renderer: R,
     // where the student is (for the authoring view and tests)
     where() {
@@ -1052,6 +1133,8 @@ export function mountWalk(holder, world, opts = {}) {
       return { x: e.x, y: e.y, z: e.z, floor: floorY, yaw: player.rotation.y };
     },
     stop() {
+      clearTimeout(autoTimer);
+      autoOn = false;
       if (session) session.end().catch(() => {});
       stopLoop();
       ro.disconnect();

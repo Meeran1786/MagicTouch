@@ -316,16 +316,27 @@ function openWorld(s) {
   $("down").onclick = () => w && at > 0 && (MagicAudio.playSfx("tick", { pitch: 0.3 }), w.go(at - 1));
   $("up").onclick = () => w && at < stops.length - 1 && (MagicAudio.playSfx("tick", { pitch: 0.7 }), w.go(at + 1));
   show(-1);
+  // Auto tour: the guide takes the class from stop to stop by itself
+  const auto = el("button", "vr-auto", "▶ Auto tour");
+  auto.type = "button";
+  auto.setAttribute("aria-pressed", "false");
+  auto.onclick = () => w && (MagicAudio.playSfx("toggle"), (w.auto = !w.auto));
+  const onAuto = (on) => {
+    auto.textContent = on ? "❚❚ Stop the auto tour" : "▶ Auto tour";
+    auto.setAttribute("aria-pressed", on ? "true" : "false");
+  };
+  $("step").appendChild(auto);
   const ready = Promise.all([import("/shared/vr-walk.js"), import("/vr/worlds/" + s.world.build + ".js")]).then(
     ([{ mountWalk }, W]) => {
       if (dead) return;
-      w = mountWalk(holder, W.build({ low: ME.lowSpec() }), { stops, title: s.title, onStop: show });
+      w = mountWalk(holder, W.build({ low: ME.lowSpec() }), { stops, title: s.title, onStop: show, onAuto });
       window.MagicWalk = w; // for authoring stops in the console: MagicWalk.where()
     },
   );
   return {
     stop: () => {
       dead = true;
+      auto.remove();
       return ready.then(() => w && w.stop());
     },
     enterVR: () => ready.then(() => w && w.enterVR()),

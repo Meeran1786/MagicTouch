@@ -198,6 +198,22 @@ body {
   font: 700 34px var(--mt-body);
   cursor: pointer;
 }
+.vr-auto {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  margin-top: 14px;
+  border: 3px solid var(--mt-plum);
+  border-radius: 32px;
+  background: #fff;
+  color: var(--mt-plum-dark, #3d0e37);
+  font: 700 22px var(--mt-body);
+  cursor: pointer;
+}
+.vr-auto[aria-pressed="true"] {
+  background: var(--mt-plum);
+  color: #fff;
+}
 .vr-step-val {
   flex: 1;
   text-align: center;
