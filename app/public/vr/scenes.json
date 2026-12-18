@@ -1,7 +1,88 @@
 {
-  "about": "MagicTouch VR library: scenes from our syllabus that a student can step inside, on a Meta Quest 3S or Quest 3. Data only; the renderer is shared/vr.js with shared/vr-map.js (journeys on a table map), shared/scene3d.js and engine/js/space/space.js.",
+  "about": "MagicTouch VR library: scenes from our syllabus that a student can step inside, on a Meta Quest 3S or Quest 3. Data only; the renderer is shared/vr.js with shared/vr-map.js (journeys on a table map), shared/vr-walk.js (life-size places to walk through, built in /vr/worlds/), shared/scene3d.js and engine/js/space/space.js.",
   "ageNote": "For Class 8 and above (age 13+). A teacher watches, students sit or stand in a clear space and take regular breaks.",
   "groups": [
+    {
+      "title": "Walk inside a place",
+      "scenes": [
+        {
+          "id": "walk-taj",
+          "title": "Walk through the Taj Mahal",
+          "classes": "Class 8 · A Journey Through Indian Architecture",
+          "about": "Stand in the forecourt of the Taj Mahal, life-size. Walk through the great gate, along the garden and its fountains, up the steps and into the main hall, with a guide who tells you about each place.",
+          "world": {
+            "build": "taj-mahal"
+          },
+          "sources": [
+            {
+              "title": "Origins and architecture of the Taj Mahal (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Origins_and_architecture_of_the_Taj_Mahal"
+            },
+            {
+              "title": "Taj Mahal, UNESCO World Heritage List",
+              "url": "https://whc.unesco.org/en/list/252"
+            }
+          ],
+          "tour": [
+            {
+              "title": "The great gate",
+              "at": [0, 215],
+              "look": [0, 14, 148],
+              "say": "Welcome to the Taj Mahal in Agra. You are standing in the forecourt, in front of the great gate. It is built of red sandstone and edged with white marble. Walk through its arch, or press A to jump, and the tomb will appear."
+            },
+            {
+              "title": "The first view",
+              "at": [0, 155],
+              "look": [0, 35, -212],
+              "say": "From inside the gate you see the Taj Mahal, framed by the arch. Everything here is planned in symmetry: the left side is a mirror of the right."
+            },
+            {
+              "title": "The garden",
+              "at": [6, 70],
+              "look": [0, 30, -212],
+              "say": "The emperor Shah Jahan built the Taj Mahal as a tomb for his wife, Mumtaz Mahal, who died in 1631. Work began in 1632, and the main buildings were finished by about 1648. The garden is a charbagh, a garden in four parts, divided by water channels with fountains."
+            },
+            {
+              "title": "The marble tank",
+              "at": [0, 12],
+              "look": [0, 30, -212],
+              "say": "This raised marble tank stands at the centre of the garden. On a still day, the whole tomb is reflected in its water."
+            },
+            {
+              "title": "The marble platform",
+              "at": [0, -150.5],
+              "look": [0, 40, -212],
+              "say": "The tomb stands on a square platform of white marble. The marble came from Makrana in Rajasthan, about 400 kilometres away. At each corner rises a minaret, more than 40 metres tall. Climb the steps to the platform."
+            },
+            {
+              "title": "The great arch",
+              "at": [0, -175],
+              "look": [0, 20, -184],
+              "say": "Look up at the great arch. The black letters framing it are verses from the Quran, set into the white marble in black stone. The letters higher up are made larger, so that from below they all look the same size. Flowers of coloured stone are inlaid in the marble too. This inlay work is called pietra dura."
+            },
+            {
+              "title": "The main hall",
+              "at": [0, -203.5],
+              "look": [0, 1, -212],
+              "radius": 4,
+              "say": "This is the main hall. It has eight sides. Behind the marble screen are the cenotaphs of Mumtaz Mahal, in the exact centre, and of Shah Jahan beside her. Their real graves are in a quiet room below. Shah Jahan's cenotaph is the only thing in the whole Taj Mahal that breaks the symmetry."
+            },
+            {
+              "title": "The Yamuna river",
+              "at": [0, -257],
+              "look": [0, -4, -420],
+              "say": "Behind the tomb flows the Yamuna river. Across the water lies the Mehtab Bagh, the Moonlight Garden, from where the Taj Mahal can be seen across the river."
+            },
+            {
+              "title": "The mosque and the jawab",
+              "at": [-75, -212],
+              "look": [-115, 10, -212],
+              "say": "On the west side stands a mosque of red sandstone with three marble domes. On the east side is a matching building, the jawab, built so that the two sides balance. This is the end of our tour. Walk anywhere you like."
+            }
+          ]
+        }
+      ]
+    },
     {
       "title": "Space",
       "scenes": [

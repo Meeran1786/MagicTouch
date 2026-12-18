@@ -225,3 +225,71 @@ body {
     height: auto;
   }
 }
+
+/* a life-size place to walk through (shared/vr-walk.js): the view fills the stage, the walking
+   pad is big enough for the IR pen (≥ 64 px) */
+.vw-holder {
+  position: absolute;
+  inset: 0;
+}
+.vw-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.vw-pad {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 68px);
+  grid-template-rows: repeat(2, 68px);
+  gap: 8px;
+}
+.vw-pad-b {
+  width: 68px;
+  height: 68px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--mt-plum);
+  font-size: 26px;
+  box-shadow: var(--mt-shadow);
+  cursor: pointer;
+  touch-action: none;
+}
+.vw-pad-b:active {
+  background: var(--mt-plum);
+  color: #fff;
+}
+.vw-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+.vw-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.vw-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+.vw-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+.vw-hint {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(61, 14, 55, 0.78);
+  color: #fff;
+  font: 600 18px var(--mt-body);
+  white-space: nowrap;
+  pointer-events: none;
+}
