@@ -1,5 +1,5 @@
 // Explore inside lessons: every chapter that /explore/chapters.json maps is a real chapter of its
-// CBSE pack, and every topic it opens is in the Explore library.
+// pack (CBSE or another board), and every topic it opens is in the Explore library.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -13,7 +13,9 @@ test("every mapped chapter exists and opens only library topics", () => {
   const used = new Set();
   let n = 0;
   for (const [pack, chapters] of Object.entries(map.packs)) {
-    const file = new URL(`../public/curriculum/cbse/${pack}.json`, import.meta.url);
+    // CBSE packs by file name, every other board as "<board>/<pack>"
+    const rel = pack.includes("/") ? pack : "cbse/" + pack;
+    const file = new URL(`../public/curriculum/${rel}.json`, import.meta.url);
     assert.ok(fs.existsSync(file), `pack ${pack}`);
     const have = new Set(JSON.parse(fs.readFileSync(file, "utf8")).chapters.map((c) => c.id));
     for (const [ch, topics] of Object.entries(chapters)) {
@@ -27,6 +29,12 @@ test("every mapped chapter exists and opens only library topics", () => {
     }
   }
   assert.ok(n >= 60, "chapters mapped");
+  // every board has its chapters mapped, not CBSE only
+  for (const board of ["bse-tg", "bse-ap", "upmsp", "kseab", "dge-tn", "msbshse", "mpbse", "bseb"])
+    assert.ok(
+      Object.keys(map.packs).some((k) => k.startsWith(board + "/")),
+      `board ${board}`,
+    );
   // every Class 9 to 12 library topic opens from at least one lesson
   const unused = [...ids].filter((t) => !used.has(t) && !["elephant", "ganga"].includes(t));
   assert.deepEqual(unused, []);
