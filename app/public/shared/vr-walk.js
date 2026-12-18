@@ -651,7 +651,7 @@ export function mountWalk(holder, world, opts = {}) {
   const fwd = new THREE.Vector3();
   function common(dt) {
     t += still ? 0 : dt;
-    if (world.tick) world.tick(still ? 0 : dt, t);
+    if (world.tick) world.tick(still ? 0 : dt, t, player.position);
     if (easeFeet) {
       const want = floorY + seat,
         py = player.position.y;
@@ -1179,6 +1179,11 @@ export function mountWalk(holder, world, opts = {}) {
       return qLevel;
     },
     renderer: R,
+    // stand somewhere and look at a point (for the authoring view and tests)
+    view(x, z, look) {
+      placeAt(x, z);
+      if (look) faceTo(look);
+    },
     // where the student is (for the authoring view and tests)
     where() {
       const e = eyes();
