@@ -13,6 +13,12 @@
 // tomb 56.9 m square at its base, about 68 m high from its platform, dome about 35 m on a 7 m
 // drum; minarets a little over 40 m; mosque 56.6 × 23.4 m. Our own drawing: simplified, not a
 // survey, and the inside of the tomb is our reconstruction from published plans and descriptions.
+//
+// Surfaces (step 2, 2026-12-18): our own AI-made pictures in /assets/vr/taj/ (white marble,
+// pietra dura inlay, the black inlay band round the great arches, carved flower dado panels, red
+// sandstone with white inlay, paving, lawn, the hall's star floor, the marble jali and the sky),
+// listed in credits.json. Each one replaces a drawing made in code as soon as it has loaded, so
+// the world works without them. The pools reflect the tomb (a cube map taken once).
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
@@ -36,6 +42,7 @@ const PHALF = 47.5; // half its width
 const RIVER_Y = -6;
 const GATE_Z = G; // the gate stands in the south wall
 const MOSQUE_X = 115;
+const ASSET = "/assets/vr/taj/";
 
 // ── textures, drawn once on canvases ────────────────────────────────────
 function canvasTex(size, draw, repeat = true) {
@@ -329,7 +336,7 @@ class Kit {
       if (uvScale[k]) worldUV(g, uvScale[k]);
       g.computeBoundingSphere();
       const mesh = new THREE.Mesh(g, materials[k]);
-      mesh.castShadow = k !== "water" && k !== "glow";
+      mesh.castShadow = k !== "water" && k !== "river" && k !== "glow";
       mesh.receiveShadow = true;
       mesh.name = k;
       group.add(mesh);
@@ -409,13 +416,29 @@ function finial(k, x, y, z, h) {
   k.cyl("gold", h * 0.035, h * 0.01, h * 0.45, [x, y + h * 0.55, z], 8);
 }
 
-// the black-stone band of Quran verses framing a great arch (a frame of thin strips)
+// a box whose picture repeats along its length every `tile` metres (its own UVs, not world ones):
+// the inlay band round an arch, a row of carved dado panels. `vertical` runs it up the box.
+function stripBox(k, mat, w, h, d, pos, tile, vertical = false) {
+  const g = new THREE.BoxGeometry(w, h, d);
+  const uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) {
+    const u = uv.getX(i),
+      v = uv.getY(i);
+    if (vertical) uv.setXY(i, (v * h) / tile, u);
+    else uv.setXY(i, (u * w) / tile, v);
+  }
+  k.add(mat, g, [pos[0], pos[1] + h / 2, pos[2]]);
+}
+const BAND_TILE = 0.9 * (1024 / 440); // the band picture is 1024 × 440, shown 0.9 m high
+const DADO_H = 1.1; // the carved flower panels at the foot of the walls (square pictures)
+
+// the black-stone band of Quran verses framing a great arch (shown as black inlay scrollwork)
 function callFrame(k, w, h, y0, z, rotY, x0 = 0) {
   const b = 0.9;
   k.push([x0, 0, 0], rotY);
-  k.box("ink", w, b, 0.12, [0, y0 + h - b, z]);
-  k.box("ink", b, h - b, 0.12, [-w / 2 + b / 2, y0, z]);
-  k.box("ink", b, h - b, 0.12, [w / 2 - b / 2, y0, z]);
+  stripBox(k, "ink", w, b, 0.12, [0, y0 + h - b, z], BAND_TILE);
+  stripBox(k, "ink", b, h - b, 0.12, [-w / 2 + b / 2, y0, z], BAND_TILE, true);
+  stripBox(k, "ink", b, h - b, 0.12, [w / 2 - b / 2, y0, z], BAND_TILE, true);
   k.pop();
 }
 
@@ -444,6 +467,8 @@ function tomb(k, px) {
     ]);
     [-1, 1].forEach((sx) => {
       k.add("marble", extrude(side, T), [sx * (11 + sideW / 2), 0, A]);
+      stripBox(k, "dado", sideW, DADO_H, 0.08, [sx * (11 + sideW / 2), 0.25, A + 0.04], DADO_H);
+      stripBox(k, "dado", 4, DADO_H, 0.08, [sx * 9, 0.25, A + 0.64], DADO_H);
       // the niche backs, 1.6 m in
       [1.5, 14].forEach((ny) =>
         k.add("marbleShade", extrude(wallShape(sideW * 0.62, 10.6, []), 0.4), [sx * (11 + sideW / 2), ny, A - T - 1.6]),
@@ -484,6 +509,7 @@ function tomb(k, px) {
       { x: 0, y: 14, w: cham * 0.6, spring: 7, apex: 10.5 },
     ]);
     k.add("marble", extrude(cs, T), [0, 0, 0]);
+    stripBox(k, "dado", cham, DADO_H, 0.08, [0, 0.25, 0.04], DADO_H);
     [1.5, 14].forEach((ny) => k.add("marbleShade", extrude(wallShape(cham * 0.6, 10.6, []), 0.4), [0, ny, -T - 1.4]));
     k.pop();
     // a pinnacle on each cut corner
@@ -563,7 +589,11 @@ function tomb(k, px) {
     k.add("jali", new THREE.PlaneGeometry(side8 * 0.55, 7), [0, 14.5, -0.6]);
     k.add("marbleShade", new THREE.PlaneGeometry(side8 * 0.55, 7), [0, 14.5, -1.4]);
     // inlaid flower band at the base
-    k.box("inlay", side8, 1.1, 0.06, [0, 0.4, 0.85]);
+    if (i === 0) {
+      // the south side has the door: a panel row each side of it
+      const dw = (side8 - 4.4) / 2;
+      [-1, 1].forEach((sx) => stripBox(k, "dado", dw, DADO_H, 0.06, [sx * (2.2 + dw / 2), 0.3, 0.85], DADO_H));
+    } else stripBox(k, "dado", side8, DADO_H, 0.06, [0, 0.3, 0.85], DADO_H);
     k.pop();
   }
   // the hall's false dome (with its sun at the top) and the floor
@@ -932,7 +962,7 @@ function terrace(k, px) {
 }
 
 function river(k) {
-  k.add("water", new THREE.PlaneGeometry(1600, 330), [0, RIVER_Y, TERRACE_BACK - 165], 0, -Math.PI / 2);
+  k.add("river", new THREE.PlaneGeometry(1600, 330), [0, RIVER_Y, TERRACE_BACK - 165], 0, -Math.PI / 2);
   // the far bank (the Mehtab Bagh side): sand, then trees
   k.add("bank", new THREE.PlaneGeometry(1600, 900), [0, RIVER_Y + 0.6, TERRACE_BACK - 330 - 450], 0, -Math.PI / 2);
   // the ground outside the walls, out to the horizon
@@ -987,16 +1017,29 @@ function sky(sunDir) {
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
-    uniforms: { sun: { value: sunDir.clone().normalize() } },
+    uniforms: {
+      sun: { value: sunDir.clone().normalize() },
+      map: { value: null },
+      has: { value: 0 },
+      turn: { value: 0.78 }, // puts the picture's warm side under the sun (south-west)
+    },
     vertexShader:
       "varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-    fragmentShader: `varying vec3 vDir; uniform vec3 sun;
+    fragmentShader: `varying vec3 vDir; uniform vec3 sun; uniform sampler2D map; uniform float has, turn;
       void main(){
-        float h = clamp(vDir.y, -0.1, 1.0);
+        vec3 dir = normalize(vDir);
+        float h = clamp(dir.y, -0.1, 1.0);
         vec3 top = vec3(0.30, 0.52, 0.80), mid = vec3(0.62, 0.77, 0.92), hor = vec3(0.93, 0.88, 0.80);
         vec3 c = mix(hor, mid, smoothstep(0.0, 0.18, h));
         c = mix(c, top, smoothstep(0.18, 0.75, h));
-        float d = max(dot(normalize(vDir), sun), 0.0);
+        if (has > 0.5) {
+          // the painted sky (clouds) over the upper half; the haze at the horizon stays drawn
+          float u = fract(atan(dir.x, -dir.z) / 6.2831853 + 0.5 + turn);
+          float v = clamp(asin(clamp(dir.y, 0.0, 1.0)) / 1.5707963, 0.0, 0.999);
+          vec3 p = pow(texture2D(map, vec2(u, v)).rgb, vec3(0.4545));
+          c = mix(c, p, smoothstep(0.02, 0.12, h) * 0.9);
+        }
+        float d = max(dot(dir, sun), 0.0);
         c += vec3(1.0, 0.85, 0.6) * (pow(d, 600.0) * 4.0 + pow(d, 12.0) * 0.25);
         gl_FragColor = vec4(c, 1.0);
       }`,
@@ -1029,12 +1072,15 @@ export function build(opts = {}) {
     floorIn: std({ map: tex.marble, roughness: 0.25, color: 0xa99d8c, envMapIntensity: 0.3 }),
     inlay: std({ color: 0x8a4a3a, roughness: 0.4, emissive: 0x220a06 }),
     ink: std({ color: 0x1d1a1c, roughness: 0.35 }),
+    dado: std({ map: tex.marble, roughness: 0.4, color: 0xe8e2d8, envMapIntensity: 0.5 }),
     gold: std({ color: 0xc8a050, roughness: 0.3, metalness: 0.85 }),
     sandstone: std({ map: tex.sandstone, roughness: 0.85 }),
     sandstoneShade: std({ map: tex.sandstone, roughness: 0.9, color: 0xb8a39a }),
     paving: std({ map: tex.paving, roughness: 0.9 }),
     grass: std({ map: tex.grass, roughness: 1 }),
     water: std({ map: tex.water, roughness: 0.08, metalness: 0.2, color: 0xbcd8e6, transparent: true, opacity: 0.92 }),
+    // the Yamuna keeps the sky's reflection only (the pools' cube map sees the garden)
+    river: std({ map: tex.water, roughness: 0.1, metalness: 0.2, color: 0xa9c6d2 }),
     jali: std({ map: tex.jali, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.4, color: 0xd9d0c2 }),
     bank: std({ map: tex.bank, roughness: 1 }),
     glow: new THREE.MeshBasicMaterial({ color: 0xffd58a }),
@@ -1043,16 +1089,18 @@ export function build(opts = {}) {
     marble: 4,
     marbleShade: 4,
     marbleIn: 4,
-    floorIn: 3,
+    floorIn: 2.4,
     sandstone: 16,
     sandstoneShade: 16,
-    paving: 3,
-    grass: 6,
+    paving: 2,
+    grass: 5,
     water: 10,
+    river: 10,
     bank: 40,
     jali: 0,
   };
 
+  let reflect = null;
   const k = new Kit(),
     px = new Proxies();
   const trees = [],
@@ -1076,6 +1124,60 @@ export function build(opts = {}) {
   const root = new THREE.Group();
   root.add(k.build(materials, uvScale));
   tex.jali.repeat.set(2, 1);
+
+  // the pictures: each replaces its drawing (and the plain colours) once it has loaded
+  const loader = new THREE.TextureLoader();
+  const pic = (name, then) =>
+    new Promise((done) =>
+      loader.load(
+        ASSET + name + ".webp",
+        (t) => {
+          t.colorSpace = THREE.SRGBColorSpace;
+          t.wrapS = t.wrapT = THREE.RepeatWrapping;
+          t.anisotropy = low ? 2 : 8;
+          extraTex.push(t);
+          then(t);
+          done(true);
+        },
+        undefined,
+        () => done(false),
+      ),
+    );
+  const extraTex = [];
+  const useMap = (mats, t, color) =>
+    mats.forEach((m) => {
+      m.map = t;
+      if (color !== undefined) m.color.set(color);
+      m.needsUpdate = true;
+    });
+  const skyMesh = sky(new THREE.Vector3(-0.45, 0.62, 0.64));
+  const loaded = Promise.all([
+    pic("marble", (t) => {
+      useMap([materials.marble], t, 0xe4ded5);
+      useMap([materials.marbleShade], t, 0xcbc2b6);
+      useMap([materials.marbleIn], t, 0xb3a898);
+    }),
+    pic("hall-floor", (t) => useMap([materials.floorIn], t, 0x9d9284)),
+    pic("pietra-dura", (t) => useMap([materials.inlay], t, 0xffffff)),
+    pic("calligraphy-band", (t) => useMap([materials.ink], t, 0xf0ece6)),
+    pic("dado", (t) => useMap([materials.dado], t, 0xe2dbd0)),
+    pic("sandstone", (t) => {
+      useMap([materials.sandstone], t, 0xf0e4dc);
+      useMap([materials.sandstoneShade], t, 0xb8a49a);
+    }),
+    pic("paving", (t) => useMap([materials.paving], t, 0xffffff)),
+    pic("grass", (t) => useMap([materials.grass], t, 0xffffff)),
+    pic("jali", (t) => {
+      t.repeat.set(2, 3);
+      useMap([materials.jali], t, 0xe6ddd0);
+    }),
+    pic("sky", (t) => {
+      t.generateMipmaps = false; // no seam where the picture's two ends meet
+      t.minFilter = THREE.LinearFilter;
+      skyMesh.material.uniforms.map.value = t;
+      skyMesh.material.uniforms.has.value = 1;
+    }),
+  ]);
 
   // trees: the garden's, the forecourt's, the far bank's (the Mehtab Bagh) and outside the walls
   seed = 23;
@@ -1114,8 +1216,8 @@ export function build(opts = {}) {
     pos = new THREE.Vector3();
 
   // light: an afternoon sun from the south-west, a warm sky fill, the hall's lamp
-  const sunDir = new THREE.Vector3(-0.45, 0.62, 0.64);
-  root.add(sky(sunDir));
+  const sunDir = skyMesh.material.uniforms.sun.value;
+  root.add(skyMesh);
   const hemi = new THREE.HemisphereLight(0xd8e8f8, 0xb79f7c, 0.75);
   root.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff1dc, 2.1);
@@ -1151,6 +1253,35 @@ export function build(opts = {}) {
         return Math.hypot(x, z - PZ) < 12 && y > PY - 1 && y < PY + 22;
       },
     },
+    // the pools' reflection: a cube map of the world taken once from the middle tank (again when
+    // the pictures have come), with the water and the jets hidden while it is taken
+    prepare(renderer, scene) {
+      const rt = new THREE.WebGLCubeRenderTarget(low ? 128 : 512);
+      const cam = new THREE.CubeCamera(0.5, 2200, rt);
+      cam.position.set(0, 0.45, 0);
+      reflect = rt;
+      const water = root.getObjectByName("water");
+      const take = () => {
+        if (renderer.xr.isPresenting) return; // never mid-headset: the first one stays
+        if (water) water.visible = false;
+        jetMesh.visible = false;
+        cam.update(renderer, scene);
+        if (water) water.visible = true;
+        jetMesh.visible = true;
+        renderer.shadowMap.needsUpdate = true;
+      };
+      take();
+      Object.assign(materials.water, {
+        envMap: rt.texture,
+        envMapIntensity: 1.1,
+        roughness: 0.05,
+        metalness: 0.55,
+        opacity: 0.96,
+      });
+      materials.water.color.set(0x9fbfcc);
+      materials.water.needsUpdate = true;
+      loaded.then(take);
+    },
     tick(dt, t) {
       jets.forEach(([x, z], i) => {
         const big = Math.abs(x) < 5 && Math.abs(z) < 5;
@@ -1165,6 +1296,8 @@ export function build(opts = {}) {
     },
     dispose() {
       Object.values(tex).forEach((x) => x.dispose());
+      extraTex.forEach((x) => x.dispose());
+      if (reflect) reflect.dispose();
       root.traverse((x) => {
         if (x.geometry) x.geometry.dispose();
         if (x.material) x.material.dispose();
