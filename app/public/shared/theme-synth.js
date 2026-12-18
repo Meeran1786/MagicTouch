@@ -273,6 +273,21 @@ const SOUNDS = {
     },
     { loop: true },
   ],
+  // fountain jets splashing into a pool (loops): a bright, steady patter that breathes a little, 6 s
+  fountain: [
+    6,
+    (c) => {
+      const n = noise(c, 6),
+        hp = filter(c, "highpass", 1600),
+        bp = filter(c, "bandpass", 4200, 0.5),
+        g = gain(c, 0.3);
+      lfo(c, g.gain, 0.6, 0.06, 6);
+      lfo(c, bp.frequency, 0.35, 900, 6);
+      n.connect(hp).connect(bp).connect(g).connect(c.destination);
+      n.start(0);
+    },
+    { loop: true },
+  ],
   // sea waves rolling in and drawing back (loops), 8 s
   waves: [
     8,
