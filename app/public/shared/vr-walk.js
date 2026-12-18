@@ -5,7 +5,9 @@
 //
 //   import { mountWalk } from "/shared/vr-walk.js";
 //   const w = mountWalk(holder, world, {
-//     stops: [{ title, say, at: [x, z], look: [x, y, z] }],   the guided tour (world metres)
+//     stops: [{ title, say, at: [x, z], look: [x, y, z], radius?, ride? }],   the guided tour
+//            (world metres; ride: a part of a ride, in a cabin that stays put while the world moves:
+//            no guide light, the world's onStop(i) plays it, Next / A / the auto tour moves on)
 //     onStop(i),                                            a stop was reached (by jump, walk or A/B)
 //   });
 //   w.go(i, speak)   jump to stop i (and say it)        w.enterVR()   step inside (Quest browser)
@@ -13,7 +15,7 @@
 //
 // world (from a /vr/worlds/<name>.js build()): { root, proxies { walk, noWalk, solid }, spawn,
 // fog, tick(dt, t), zones { room: (x, y, z) => inside? } (its echo), ambience [{ name, volume }],
-// prepare(renderer, scene)?, quality(level)? (1, 2: lighter, when a headset can't keep up),
+// prepare(renderer, scene)?, onStop(i, stop)? (a stop was reached: a ride plays its part), quality(level)? (1, 2: lighter, when a headset can't keep up),
 // dispose() }. Proxies are simple invisible boxes: floors and steps (walk), water (noWalk) and
 // walls (solid), so moving is cheap on a headset.
 //
@@ -508,12 +510,18 @@ export function mountWalk(holder, world, opts = {}) {
     // with the voice off, a reading pause instead
     else if (autoOn) autoNext(i, 4000 + (stops[i].say || "").length * 45);
     showGuide();
+    if (world.onStop) world.onStop(i, stops[i]);
     if (opts.onStop) opts.onStop(i);
     if (menu) drawMenu();
   }
   function go(i, speak = true) {
     const s = stops[i];
     if (!s) return;
+    // a ride (a rocket's cabin): the next part of the ride starts where you sit, no jump
+    if (s.ride && cur >= 0 && stops[cur] && stops[cur].ride) {
+      MagicAudio.playSfx("toggle");
+      return arrive(i, speak);
+    }
     jump(s.at[0], s.at[1], s.look, () => arrive(i, speak));
   }
   function nextIndex() {
@@ -521,7 +529,8 @@ export function mountWalk(holder, world, opts = {}) {
   }
   function showGuide() {
     const n = nextIndex();
-    guide.visible = guideOn && n >= 0;
+    // no light for the parts of a ride (they start with Next, A or the auto tour)
+    guide.visible = guideOn && n >= 0 && !stops[n].ride;
     if (!guide.visible) return;
     const s = stops[n];
     const f = floorAt(s.at[0], s.at[1], 200);
