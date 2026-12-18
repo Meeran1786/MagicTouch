@@ -180,6 +180,7 @@ function openKit(s) {
       ready.then(() =>
         mounted.enterVR({
           title: s.title,
+          height: s.vrHeight,
           step,
           lines: () => [{ text: s.tour ? $("about").textContent : s.about, color: "#5D5464" }],
         }),
