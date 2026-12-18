@@ -65,6 +65,7 @@ function close() {
   cur = null;
   $("stage").innerHTML = "";
   $("stage").classList.remove("vr-stage--space");
+  $("step").hidden = true;
   $("go").innerHTML = "";
   $("view").hidden = true;
   $("home").hidden = false;
@@ -125,13 +126,14 @@ function open(s) {
   $("title").textContent = s.title;
   $("classes").textContent = s.classes;
   $("about").textContent = s.about;
-  $("help").textContent =
-    "In VR: pull the trigger and move your hand to turn it. Thumbstick: turn and zoom. Press the thumbstick to bring it back in front of you." +
-    (s.step ? " A and B change the " + s.step.label.toLowerCase() + "." : "") +
-    (s.tour || s.map ? " A goes to the next stop, B goes back." : "") +
-    (s.space && s.space.build === "solar" ? " Point at a planet and pull the trigger to meet it." : "");
+  $("help").textContent = s.world
+    ? "In VR: walk with the left stick, or really walk. Point and hold the trigger, or push the right stick forward, to jump where the arc lands. Right stick turns. A next stop, B back, X sit or stand, Y the menu. Here: drag to look, click the ground to jump, W A S D or the arrows to walk."
+    : "In VR: pull the trigger and move your hand to turn it. Thumbstick: turn and zoom. Press the thumbstick to bring it back in front of you." +
+      (s.step ? " A and B change the " + s.step.label.toLowerCase() + "." : "") +
+      (s.tour || s.map ? " A goes to the next stop, B goes back." : "") +
+      (s.space && s.space.build === "solar" ? " Point at a planet and pull the trigger to meet it." : "");
   history.replaceState(null, "", "?scene=" + s.id);
-  cur = s.space ? openSpace(s) : s.map ? openMap(s) : openKit(s);
+  cur = s.world ? openWorld(s) : s.space ? openSpace(s) : s.map ? openMap(s) : openKit(s);
   const go = MagicVR.button($("go"), () => cur && cur.enterVR(), { label: "View in VR" });
   MagicVR.supported().then((ok) => {
     if (!ok) $("go").appendChild(el("p", "vr-note", "Open this page in the Meta Quest browser to step inside."));
@@ -291,5 +293,41 @@ function openMap(s) {
       return ready.then(() => t && t.stop());
     },
     enterVR: () => ready.then(() => t && t.enterVR({ step, title: s.title })),
+  };
+}
+
+// ── a life-size place to walk through (Taj Mahal …): /shared/vr-walk.js + /vr/worlds/<build>.js ──
+function openWorld(s) {
+  const holder = el("div", "vw-holder");
+  $("stage").appendChild(holder);
+  const stops = s.tour || [];
+  let w = null,
+    dead = false,
+    at = -1;
+  const show = (i) => {
+    at = i;
+    $("stepVal").textContent = i < 0 ? "Start here" : i + 1 + " of " + stops.length + ": " + stops[i].title;
+    $("about").textContent = i < 0 ? s.about : stops[i].say;
+  };
+  $("step").hidden = !stops.length;
+  $("stepLabel").textContent = "Tour stop";
+  $("down").setAttribute("aria-label", "Previous stop");
+  $("up").setAttribute("aria-label", "Next stop");
+  $("down").onclick = () => w && at > 0 && (MagicAudio.playSfx("tick", { pitch: 0.3 }), w.go(at - 1));
+  $("up").onclick = () => w && at < stops.length - 1 && (MagicAudio.playSfx("tick", { pitch: 0.7 }), w.go(at + 1));
+  show(-1);
+  const ready = Promise.all([import("/shared/vr-walk.js"), import("/vr/worlds/" + s.world.build + ".js")]).then(
+    ([{ mountWalk }, W]) => {
+      if (dead) return;
+      w = mountWalk(holder, W.build({ low: ME.lowSpec() }), { stops, title: s.title, onStop: show });
+      window.MagicWalk = w; // for authoring stops in the console: MagicWalk.where()
+    },
+  );
+  return {
+    stop: () => {
+      dead = true;
+      return ready.then(() => w && w.stop());
+    },
+    enterVR: () => ready.then(() => w && w.enterVR()),
   };
 }

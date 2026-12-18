@@ -188,7 +188,10 @@ const actDir = path.join(PUB, "activities");
 let activities = 0;
 // --explore: only the Explore lines (a quick run for a new batch of topics)
 const EXPLORE_ONLY = flag("--explore");
-for (const name of EXPLORE_ONLY ? [] : fs.readdirSync(actDir).sort()) {
+// --vr: only the VR tour guide's lines (/vr/scenes.json)
+const VR_ONLY = flag("--vr");
+const QUICK = EXPLORE_ONLY || VR_ONLY;
+for (const name of QUICK ? [] : fs.readdirSync(actDir).sort()) {
   const f = path.join(actDir, name, "activity.json");
   if (!fs.existsSync(f)) continue;
   activities++;
@@ -204,7 +207,7 @@ for (const name of EXPLORE_ONLY ? [] : fs.readdirSync(actDir).sort()) {
         else want(t, l, name + " (translations)");
       }
 }
-const phrases = EXPLORE_ONLY ? {} : readJson(PHRASES, {});
+const phrases = QUICK ? {} : readJson(PHRASES, {});
 for (const [lang, list] of Object.entries(phrases)) {
   if (Array.isArray(list)) list.forEach((t) => want(t, LANGS.includes(lang) ? lang : null, "phrases"));
 }
@@ -213,13 +216,13 @@ for (const l of SECOND_LANGS)
   for (const v of Object.values((phrases.translations && phrases.translations[l]) || {})) want(v, l, "phrases");
 // numbers said in parts (MagicAudio.speakTemplate: read-outs filled in at run time): 0 to 100 in
 // every language (a bigger number is said digit by digit); "point" and "minus" come from the phrases
-if (!EXPLORE_ONLY) for (const l of LANGS) for (let n = 0; n <= 100; n++) want(String(n), l, "numbers");
+if (!QUICK) for (const l of LANGS) for (let n = 0; n <= 100; n++) want(String(n), l, "numbers");
 // Explore (/explore/topics/*.json): the lines the explorer says, exactly as it builds them: a
 // topic's intro, each part's "Label. Fact" (children too) and each compare pair's note, in English
 const { normalizeTopic, flatNodes } = await import(pathToFileURL(path.join(PUB, "shared", "explore-schema.js")).href);
 const xpDir = path.join(PUB, "explore", "topics");
 let exploreTopics = 0;
-for (const f of fs.existsSync(xpDir) ? fs.readdirSync(xpDir).sort() : []) {
+for (const f of fs.existsSync(xpDir) && !VR_ONLY ? fs.readdirSync(xpDir).sort() : []) {
   if (!f.endsWith(".json") || f === "index.json") continue;
   const t = normalizeTopic(readJson(path.join(xpDir, f), null));
   if (!t) continue;
@@ -228,6 +231,18 @@ for (const f of fs.existsSync(xpDir) ? fs.readdirSync(xpDir).sort() : []) {
   if (t.intro) want(t.intro, "en-IN", from);
   for (const { node } of flatNodes(t)) if (node.fact) want([node.label + ".", node.fact].join(" "), "en-IN", from);
   for (const c of t.compare || []) if (c.note) want(c.note, "en-IN", from);
+}
+// VR (/vr/scenes.json): each tour stop's line, said by the tour guide, in English
+let vrLines = 0;
+if (!EXPLORE_ONLY) {
+  const vr = readJson(path.join(PUB, "vr", "scenes.json"), { groups: [] });
+  for (const g of vr.groups || [])
+    for (const sc of g.scenes || [])
+      for (const st of sc.tour || [])
+        if (st.say) {
+          want(st.say, "en-IN", "vr/" + sc.id);
+          vrLines++;
+        }
 }
 if (opt("--lines")) {
   const extra = readJson(path.resolve(opt("--lines")), []);
@@ -300,7 +315,9 @@ function summary(made, madeChars, failed) {
     per[w.lang].lines++;
     per[w.lang].chars += w.text.length;
   }
-  console.log(`\nActivities scanned: ${activities}, Explore topics: ${exploreTopics}. Lines found: ${wanted.size}.`);
+  console.log(
+    `\nActivities scanned: ${activities}, Explore topics: ${exploreTopics}, VR lines: ${vrLines}. Lines found: ${wanted.size}.`,
+  );
   for (const [l, p] of Object.entries(per))
     console.log(`  ${l}: ${p.lines} lines, ${p.chars} characters (voice ${voiceFor(l)})`);
   console.log(`Skipped (clip already on disk): ${skipped} clips, ${skippedChars} characters.`);
