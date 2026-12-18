@@ -1,5 +1,5 @@
 {
-  "about": "Which Explore topics open from a chapter's lesson screen: pack file name -> chapter id -> topic ids (the first opens first). Packs are matched by file name, so a board whose pack and chapter ids are the same as CBSE's gets them too.",
+  "about": "Which Explore topics open from a chapter's lesson screen: pack -> chapter id -> topic ids (the first opens first). CBSE packs are keyed by file name (\"class-10-science\"), every other board by \"<board>/<pack>\" (\"bse-tg/class-10-biology\"). A board pack with no entry of its own falls back to the CBSE one with the same file name.",
   "packs": {
     "class-9-science": {
       "cell-the-building-block-of-life": ["cell-life"],
@@ -46,7 +46,11 @@
       "thermal-properties-of-matter": ["heat-thermo"],
       "thermodynamics": ["heat-thermo"],
       "oscillations": ["oscillations-waves"],
-      "waves": ["oscillations-waves"]
+      "waves": ["oscillations-waves"],
+      "motion-in-a-straight-line": ["motion"],
+      "motion-in-a-plane": ["motion"],
+      "laws-of-motion": ["forces"],
+      "work-energy-and-power": ["work-energy"]
     },
     "inter-2-physics": {
       "electric-charges-and-fields": ["electrostatics"],
@@ -57,12 +61,18 @@
       "dual-nature-of-radiation-and-matter": ["modern-physics"],
       "atoms": ["modern-physics"],
       "nuclei": ["modern-physics"],
-      "semiconductor-electronics-materials-devices-and-simple-circu": ["semiconductors"]
+      "semiconductor-electronics-materials-devices-and-simple-circu": ["semiconductors"],
+      "current-electricity": ["electric-circuit"],
+      "moving-charges-and-magnetism": ["magnetism"],
+      "magnetism-and-matter": ["magnetism"],
+      "wave-optics": ["optical-instruments"]
     },
     "inter-1-chemistry": {
       "chemical-bonding-and-molecular-structure": ["chemical-bonding"],
       "organic-chemistry-some-basic-principles-and-techniques": ["hydrocarbons"],
-      "hydrocarbons": ["hydrocarbons"]
+      "hydrocarbons": ["hydrocarbons"],
+      "structure-of-atom": ["atom-inside"],
+      "thermodynamics": ["heat-thermo"]
     },
     "inter-2-chemistry": {
       "electrochemistry": ["electrochemistry"],
@@ -81,7 +91,9 @@
       "excretory-products-and-their-elimination": ["kidney"],
       "locomotion-and-movement": ["skeleton-movement"],
       "neural-control-and-coordination": ["human-brain"],
-      "chemical-coordination-and-integration": ["hormones"]
+      "chemical-coordination-and-integration": ["hormones"],
+      "biological-classification": ["diversity"],
+      "anatomy-of-flowering-plants": ["plant-morphology"]
     },
     "inter-2-biology": {
       "sexual-reproduction-in-flowering-plants": ["flower-reproduction"],
@@ -93,7 +105,920 @@
       "biotechnology-principles-and-processes": ["biotechnology"],
       "biotechnology-and-its-applications": ["biotechnology"],
       "ecosystem": ["ecosystem"],
+      "biodiversity-and-conservation": ["biodiversity"],
+      "organisms-and-populations": ["ecosystem"]
+    },
+    "bse-ap/class-10-biology": {
+      "life-processes": ["heart", "digestive-system", "kidney"],
+      "control-and-coordination": ["human-brain"],
+      "how-do-organisms-reproduce": ["flower-reproduction"],
+      "heredity": ["mendel-peas"],
+      "our-environment": ["food-chain"]
+    },
+    "bse-ap/class-10-maths": {
+      "triangles": ["similar-triangles"],
+      "some-applications-of-trigonometry": ["heights-distances"],
+      "circles": ["circles-areas"],
+      "areas-related-to-circles": ["circles-areas"],
+      "surface-areas-and-volumes": ["surface-volume"],
+      "probability": ["probability"]
+    },
+    "bse-ap/class-10-science": {
+      "chemical-reactions-and-equations": ["chemical-reactions"],
+      "light-reflection-and-refraction": ["mirrors-lenses"],
+      "acids-bases-and-salts": ["acids-bases"],
+      "the-human-eye-and-the-colourful-world": ["human-eye"],
+      "metals-and-non-metals": ["metals-non-metals"],
+      "electricity": ["electric-circuit"],
+      "carbon-and-its-compounds": ["carbon-compounds"],
+      "magnetic-effects-of-electric-current": ["magnetism"]
+    },
+    "bse-ap/class-9-maths": {
+      "the-mathematics-of-maybe-introduction-to-probability": ["probability"],
+      "math-of-space-surface-area-and-volume": ["surface-volume"]
+    },
+    "bse-ap/class-9-science": {
+      "cell-the-building-block-of-life": ["cell-life"],
+      "tissues-in-action": ["tissues"],
+      "describing-motion-around-us": ["motion"],
+      "exploring-mixtures-and-their-separation": ["mixtures"],
+      "how-forces-affect-motion": ["forces"],
+      "work-energy-and-simple-machines": ["work-energy"],
+      "journey-inside-the-atom": ["atom-inside"],
+      "atomic-foundations-of-matter": ["matter-atoms"],
+      "sound-waves-characteristics-and-applications": ["sound"],
+      "reproduction-how-life-continues": ["reproduction"],
+      "patterns-in-life-diversity-and-classification": ["diversity"],
+      "earth-as-a-system-energy-matter-and-life": ["earth-system"]
+    },
+    "bse-ap/inter-1-biology": {
+      "biological-classification": ["diversity"],
+      "plant-kingdom": ["plant-kingdom"],
+      "animal-kingdom": ["animal-kingdom"],
+      "morphology-of-flowering-plants": ["plant-morphology"],
+      "anatomy-of-flowering-plants": ["plant-morphology"],
+      "cell-the-unit-of-life": ["cell-life"],
+      "cell-cycle-and-cell-division": ["cell-division"],
+      "photosynthesis-in-higher-plants": ["photosynthesis"],
+      "breathing-and-exchange-of-gases": ["breathing-lungs"],
+      "body-fluids-and-circulation": ["heart"],
+      "excretory-products-and-their-elimination": ["kidney"],
+      "locomotion-and-movement": ["skeleton-movement"],
+      "neural-control-and-coordination": ["human-brain"],
+      "chemical-coordination-and-integration": ["hormones"]
+    },
+    "bse-ap/inter-1-chemistry": {
+      "structure-of-atom": ["atom-inside"],
+      "chemical-bonding-and-molecular-structure": ["chemical-bonding"],
+      "thermodynamics": ["heat-thermo"],
+      "organic-chemistry-some-basic-principles-and-techniques": ["hydrocarbons"],
+      "hydrocarbons": ["hydrocarbons"]
+    },
+    "bse-ap/inter-1-maths": {
+      "probability": ["probability"]
+    },
+    "bse-ap/inter-1-physics": {
+      "units-and-measurements": ["measurement"],
+      "motion-in-a-straight-line": ["motion"],
+      "motion-in-a-plane": ["motion"],
+      "laws-of-motion": ["forces"],
+      "work-energy-and-power": ["work-energy"],
+      "system-of-particles-and-rotational-motion": ["rotation"],
+      "gravitation": ["gravitation"],
+      "mechanical-properties-of-fluids": ["fluids"],
+      "thermal-properties-of-matter": ["heat-thermo"],
+      "thermodynamics": ["heat-thermo"],
+      "oscillations": ["oscillations-waves"],
+      "waves": ["oscillations-waves"]
+    },
+    "bse-ap/inter-2-biology": {
+      "sexual-reproduction-in-flowering-plants": ["flower-reproduction"],
+      "principles-of-inheritance-and-variation": ["mendel-peas"],
+      "molecular-basis-of-inheritance": ["dna-molecule"],
+      "evolution": ["evolution"],
+      "human-health-and-disease": ["health-disease"],
+      "microbes-in-human-welfare": ["microbes-welfare"],
+      "biotechnology-principles-and-processes": ["biotechnology"],
+      "biotechnology-and-its-applications": ["biotechnology"],
+      "organisms-and-populations": ["ecosystem"],
+      "ecosystem": ["ecosystem"],
       "biodiversity-and-conservation": ["biodiversity"]
+    },
+    "bse-ap/inter-2-chemistry": {
+      "electrochemistry": ["electrochemistry"],
+      "the-d-and-f-block-elements": ["transition-metals"],
+      "coordination-compounds": ["transition-metals"]
+    },
+    "bse-ap/inter-2-maths": {
+      "probability": ["probability"]
+    },
+    "bse-ap/inter-2-physics": {
+      "electric-charges-and-fields": ["electrostatics"],
+      "electrostatic-potential-and-capacitance": ["electrostatics"],
+      "current-electricity": ["electric-circuit"],
+      "moving-charges-and-magnetism": ["magnetism"],
+      "magnetism-and-matter": ["magnetism"],
+      "electromagnetic-induction": ["em-induction"],
+      "alternating-current": ["em-induction"],
+      "ray-optics-and-optical-instruments": ["optical-instruments"],
+      "wave-optics": ["optical-instruments"],
+      "dual-nature-of-radiation-and-matter": ["modern-physics"],
+      "atoms": ["modern-physics"],
+      "nuclei": ["modern-physics"],
+      "semiconductor-electronics-materials-devices-and-simple-circu": ["semiconductors"]
+    },
+    "bse-tg/class-10-biology": {
+      "nutrition": ["digestive-system"],
+      "respiration": ["breathing-lungs"],
+      "excretion": ["kidney"],
+      "coordination": ["human-brain"],
+      "reproduction": ["reproduction"],
+      "coordination-in-life-processes": ["digestive-system", "human-brain"],
+      "heredity-and-evolution": ["mendel-peas", "evolution"],
+      "our-environment": ["food-chain"],
+      "transportation": ["heart"]
+    },
+    "bse-tg/class-10-maths": {
+      "similar-triangles": ["similar-triangles"],
+      "tangents-and-secants-to-a-circle": ["circles-areas"],
+      "mensuration": ["surface-volume"],
+      "applications-of-trigonometry": ["heights-distances"],
+      "probability": ["probability"]
+    },
+    "bse-tg/class-10-science": {
+      "reflection-of-light-at-curved-surfaces": ["mirrors-lenses"],
+      "acids-bases-and-salts": ["acids-bases"],
+      "refraction-of-light-at-curved-surfaces": ["mirrors-lenses"],
+      "human-eye-and-colourful-world": ["human-eye"],
+      "structure-of-atom": ["atom-inside"],
+      "chemical-bonding": ["chemical-bonding"],
+      "electric-current": ["electric-circuit"],
+      "electromagnetism": ["magnetism"],
+      "principles-of-metallurgy": ["metals-non-metals"],
+      "carbon-and-its-compounds": ["carbon-compounds"]
+    },
+    "bse-tg/class-10-social": {
+      "indian-rivers-and-water-resources": ["ganga"]
+    },
+    "bse-tg/class-9-biology": {
+      "cell-structure-and-functions": ["cell-life"],
+      "plant-tissues": ["tissues"],
+      "animal-tissues": ["tissues"],
+      "diversity-in-living-organisms": ["diversity"],
+      "adaptations-in-different-ecosystems": ["ecosystem"],
+      "sense-organs": ["human-eye", "sound"],
+      "transportation-through-plasma-membrane": ["cell-life"],
+      "biogeochemical-cycles": ["earth-system"]
+    },
+    "bse-tg/class-9-maths": {
+      "triangles": ["similar-triangles"],
+      "surface-areas-and-volumes": ["surface-volume"],
+      "circles": ["circles-areas"],
+      "probability": ["probability"]
+    },
+    "bse-tg/class-9-science": {
+      "matter-around-us": ["mixtures"],
+      "motion": ["motion"],
+      "laws-of-motion": ["forces"],
+      "refraction-of-light-at-plane-surfaces": ["mirrors-lenses"],
+      "gravitation": ["gravitation"],
+      "is-matter-pure": ["mixtures"],
+      "atoms-and-molecules-and-chemical-reactions": ["matter-atoms", "chemical-reactions"],
+      "work-and-energy": ["work-energy"],
+      "heat": ["heat-thermo"],
+      "sound": ["sound"]
+    },
+    "bseb/class-10-maths": {
+      "triangles": ["similar-triangles"],
+      "some-applications-of-trigonometry": ["heights-distances"],
+      "circles": ["circles-areas"],
+      "areas-related-to-circles": ["circles-areas"],
+      "surface-areas-and-volumes": ["surface-volume"],
+      "probability": ["probability"]
+    },
+    "bseb/class-10-science": {
+      "chemical-reactions-and-equations": ["chemical-reactions"],
+      "acids-bases-and-salts": ["acids-bases"],
+      "metals-and-non-metals": ["metals-non-metals"],
+      "carbon-and-its-compounds": ["carbon-compounds"],
+      "life-processes": ["heart", "digestive-system", "kidney"],
+      "control-and-coordination": ["human-brain"],
+      "how-do-organisms-reproduce": ["flower-reproduction"],
+      "heredity": ["mendel-peas"],
+      "light-reflection-and-refraction": ["mirrors-lenses"],
+      "the-human-eye-and-the-colourful-world": ["human-eye"],
+      "electricity": ["electric-circuit"],
+      "magnetic-effects-of-electric-current": ["magnetism"],
+      "our-environment": ["food-chain"]
+    },
+    "bseb/class-9-maths": {
+      "the-mathematics-of-maybe-introduction-to-probability": ["probability"],
+      "math-of-space-surface-area-and-volume": ["surface-volume"]
+    },
+    "bseb/class-9-science": {
+      "cell-the-building-block-of-life": ["cell-life"],
+      "tissues-in-action": ["tissues"],
+      "describing-motion-around-us": ["motion"],
+      "exploring-mixtures-and-their-separation": ["mixtures"],
+      "how-forces-affect-motion": ["forces"],
+      "work-energy-and-simple-machines": ["work-energy"],
+      "journey-inside-the-atom": ["atom-inside"],
+      "atomic-foundations-of-matter": ["matter-atoms"],
+      "sound-waves-characteristics-and-applications": ["sound"],
+      "reproduction-how-life-continues": ["reproduction"],
+      "patterns-in-life-diversity-and-classification": ["diversity"],
+      "earth-as-a-system-energy-matter-and-life": ["earth-system"]
+    },
+    "bseb/class-9-social": {
+      "drainage-system": ["ganga"]
+    },
+    "bseb/inter-1-biology": {
+      "biological-classification": ["diversity"],
+      "plant-kingdom": ["plant-kingdom"],
+      "animal-kingdom": ["animal-kingdom"],
+      "morphology-of-flowering-plants": ["plant-morphology"],
+      "anatomy-of-flowering-plants": ["plant-morphology"],
+      "cell-the-unit-of-life": ["cell-life"],
+      "cell-cycle-and-cell-division": ["cell-division"],
+      "photosynthesis-in-higher-plants": ["photosynthesis"],
+      "breathing-and-exchange-of-gases": ["breathing-lungs"],
+      "body-fluids-and-circulation": ["heart"],
+      "excretory-products-and-their-elimination": ["kidney"],
+      "locomotion-and-movement": ["skeleton-movement"],
+      "neural-control-and-coordination": ["human-brain"],
+      "chemical-coordination-and-integration": ["hormones"]
+    },
+    "bseb/inter-1-chemistry": {
+      "structure-of-atom": ["atom-inside"],
+      "chemical-bonding-and-molecular-structure": ["chemical-bonding"],
+      "thermodynamics": ["heat-thermo"],
+      "organic-chemistry-some-basic-principles-and-techniques": ["hydrocarbons"],
+      "hydrocarbons": ["hydrocarbons"]
+    },
+    "bseb/inter-1-maths": {
+      "probability": ["probability"]
+    },
+    "bseb/inter-1-physics": {
+      "units-and-measurements": ["measurement"],
+      "motion-in-a-straight-line": ["motion"],
+      "motion-in-a-plane": ["motion"],
+      "laws-of-motion": ["forces"],
+      "work-energy-and-power": ["work-energy"],
+      "system-of-particles-and-rotational-motion": ["rotation"],
+      "gravitation": ["gravitation"],
+      "mechanical-properties-of-fluids": ["fluids"],
+      "thermal-properties-of-matter": ["heat-thermo"],
+      "thermodynamics": ["heat-thermo"],
+      "oscillations": ["oscillations-waves"],
+      "waves": ["oscillations-waves"]
+    },
+    "bseb/inter-2-biology": {
+      "sexual-reproduction-in-flowering-plants": ["flower-reproduction"],
+      "principles-of-inheritance-and-variation": ["mendel-peas"],
+      "molecular-basis-of-inheritance": ["dna-molecule"],
+      "evolution": ["evolution"],
+      "human-health-and-disease": ["health-disease"],
+      "microbes-in-human-welfare": ["microbes-welfare"],
+      "biotechnology-principles-and-processes": ["biotechnology"],
+      "biotechnology-and-its-applications": ["biotechnology"],
+      "organisms-and-populations": ["ecosystem"],
+      "ecosystem": ["ecosystem"],
+      "biodiversity-and-conservation": ["biodiversity"]
+    },
+    "bseb/inter-2-chemistry": {
+      "electrochemistry": ["electrochemistry"],
+      "the-d-and-f-block-elements": ["transition-metals"],
+      "coordination-compounds": ["transition-metals"]
+    },
+    "bseb/inter-2-maths": {
+      "probability": ["probability"]
+    },
+    "bseb/inter-2-physics": {
+      "electric-charges-and-fields": ["electrostatics"],
+      "electrostatic-potential-and-capacitance": ["electrostatics"],
+      "current-electricity": ["electric-circuit"],
+      "moving-charges-and-magnetism": ["magnetism"],
+      "magnetism-and-matter": ["magnetism"],
+      "electromagnetic-induction": ["em-induction"],
+      "alternating-current": ["em-induction"],
+      "ray-optics-and-optical-instruments": ["optical-instruments"],
+      "wave-optics": ["optical-instruments"],
+      "dual-nature-of-radiation-and-matter": ["modern-physics"],
+      "atoms": ["modern-physics"],
+      "nuclei": ["modern-physics"],
+      "semiconductor-electronics-materials-devices-and-simple-circu": ["semiconductors"]
+    },
+    "class-9-maths": {
+      "the-mathematics-of-maybe-introduction-to-probability": ["probability"],
+      "math-of-space-surface-area-and-volume": ["surface-volume"]
+    },
+    "inter-1-geography": {
+      "drainage-system": ["ganga"]
+    },
+    "inter-1-maths": {
+      "probability": ["probability"]
+    },
+    "inter-2-maths": {
+      "probability": ["probability"]
+    },
+    "inter-2-political-science": {
+      "environment-and-natural-resources": ["ecosystem"]
+    },
+    "dge-tn/class-10-maths": {
+      "mensuration": ["surface-volume"],
+      "statistics-and-probability": ["probability"]
+    },
+    "dge-tn/class-10-science": {
+      "laws-of-motion": ["forces"],
+      "optics": ["optical-instruments"],
+      "thermal-physics": ["heat-thermo"],
+      "electricity": ["electric-circuit"],
+      "atoms-and-molecules": ["matter-atoms"],
+      "types-of-chemical-reactions": ["chemical-reactions"],
+      "carbon-and-its-compounds": ["carbon-compounds"],
+      "transportation-in-plants-and-circulation-in-animals": ["heart"],
+      "nervous-system": ["human-brain"],
+      "plant-and-animal-hormones": ["hormones"],
+      "reproduction-in-plants-and-animals": ["flower-reproduction", "reproduction"],
+      "genetics": ["mendel-peas"],
+      "origin-and-evolution-of-life": ["evolution"],
+      "breeding-and-biotechnology": ["biotechnology"],
+      "health-and-diseases": ["health-disease"],
+      "environmental-management": ["ecosystem"],
+      "acoustics": ["sound"],
+      "nuclear-physics": ["modern-physics"],
+      "plant-anatomy-and-plant-physiology": ["photosynthesis", "plant-morphology"]
+    },
+    "dge-tn/class-10-social": {
+      "india-location-relief-and-drainage": ["ganga"]
+    },
+    "dge-tn/class-9-maths": {
+      "mensuration": ["surface-volume"],
+      "probability": ["probability"]
+    },
+    "dge-tn/class-9-science": {
+      "measurement": ["measurement"],
+      "motion": ["motion"],
+      "fluids": ["fluids"],
+      "electric-charge-and-electric-current": ["electrostatics", "electric-circuit"],
+      "magnetism-and-electromagnetism": ["magnetism"],
+      "light": ["mirrors-lenses"],
+      "heat": ["heat-thermo"],
+      "sound": ["sound"],
+      "matter-around-us": ["mixtures"],
+      "atomic-structure": ["atom-inside"],
+      "chemical-bonding": ["chemical-bonding"],
+      "acids-bases-and-salts": ["acids-bases"],
+      "carbon-and-its-compounds": ["carbon-compounds"],
+      "animal-kingdom": ["animal-kingdom"],
+      "organisation-of-tissues": ["tissues"],
+      "nutrition-and-health": ["digestive-system", "health-disease"],
+      "world-of-microbes": ["microbes-welfare"],
+      "environmental-science": ["ecosystem"]
+    },
+    "dge-tn/inter-1-biology": {
+      "plant-kingdom": ["plant-kingdom"],
+      "vegetative-morphology-of-angiosperm": ["plant-morphology"],
+      "reproductive-morphology-of-angiosperm": ["plant-morphology"],
+      "cell-the-unit-of-life": ["cell-life"],
+      "cell-cycle": ["cell-division"],
+      "tissue-and-tissue-system": ["tissues"],
+      "photosynthesis": ["photosynthesis"],
+      "tissue-level-of-organisation": ["tissues"],
+      "digestion-and-absorption": ["digestive-system"],
+      "respiration": ["breathing-lungs"],
+      "body-fluids-and-circulation": ["heart"],
+      "excretion": ["kidney"],
+      "locomotion-and-movement": ["skeleton-movement"],
+      "neural-control-and-coordination": ["human-brain"],
+      "chemical-coordination-and-integration": ["hormones"]
+    },
+    "dge-tn/inter-1-chemistry": {
+      "thermodynamics": ["heat-thermo"],
+      "chemical-bonding": ["chemical-bonding"],
+      "fundamentals-of-organic-chemistry": ["hydrocarbons"],
+      "hydrocarbons": ["hydrocarbons"],
+      "environmental-chemistry": ["ecosystem"]
+    },
+    "dge-tn/inter-1-maths": {
+      "introduction-to-probability-theory": ["probability"]
+    },
+    "dge-tn/inter-1-physics": {
+      "nature-of-physical-world-and-measurement": ["measurement"],
+      "kinematics": ["motion"],
+      "laws-of-motion": ["forces"],
+      "work-energy-and-power": ["work-energy"],
+      "motion-of-system-of-particles-and-rigid-bodies": ["rotation"],
+      "gravitation": ["gravitation"],
+      "heat-and-thermodynamics": ["heat-thermo"],
+      "oscillations": ["oscillations-waves"],
+      "waves": ["oscillations-waves"]
+    },
+    "dge-tn/inter-2-biology": {
+      "asexual-and-sexual-reproduction-in-plants": ["flower-reproduction"],
+      "classical-genetics": ["mendel-peas"],
+      "chromosomal-basis-of-inheritance": ["mendel-peas"],
+      "principles-and-processes-of-biotechnology": ["biotechnology"],
+      "plant-tissue-culture": ["biotechnology"],
+      "principles-of-plant-ecology": ["ecosystem"],
+      "ecosystem": ["ecosystem"],
+      "environmental-issues": ["ecosystem"],
+      "reproduction-in-organisms": ["reproduction"],
+      "zoology-principles-of-inheritance-and-variation": ["mendel-peas"],
+      "molecular-genetics": ["mendel-peas"],
+      "evolution": ["evolution"],
+      "human-health-and-diseases": ["health-disease"],
+      "microbes-in-human-welfare": ["microbes-welfare"],
+      "applications-of-biotechnology": ["biotechnology"],
+      "organisms-and-populations": ["ecosystem"],
+      "biodiversity-and-its-conservation": ["biodiversity"],
+      "zoology-environmental-issues": ["ecosystem"]
+    },
+    "dge-tn/inter-2-chemistry": {
+      "metallurgy": ["metals-non-metals"],
+      "transition-and-inner-transition-elements": ["transition-metals"],
+      "coordination-chemistry": ["transition-metals"],
+      "electrochemistry": ["electrochemistry"]
+    },
+    "dge-tn/inter-2-maths": {
+      "probability-distributions": ["probability"]
+    },
+    "dge-tn/inter-2-physics": {
+      "electrostatics": ["electrostatics"],
+      "current-electricity": ["electric-circuit"],
+      "magnetism-and-magnetic-effects-of-electric-current": ["magnetism"],
+      "electromagnetic-induction-and-alternating-current": ["em-induction"],
+      "ray-optics": ["optical-instruments"],
+      "wave-optics": ["optical-instruments"],
+      "dual-nature-of-radiation-and-matter": ["modern-physics"],
+      "electronics-and-communication": ["semiconductors"]
+    },
+    "kseab/class-10-maths": {
+      "triangles": ["similar-triangles"],
+      "circles": ["circles-areas"],
+      "areas-related-to-circles": ["circles-areas"],
+      "some-applications-of-trigonometry": ["heights-distances"],
+      "probability": ["probability"],
+      "surface-areas-and-volumes": ["surface-volume"]
+    },
+    "kseab/class-10-science": {
+      "chemical-reactions-and-equations": ["chemical-reactions"],
+      "acids-bases-and-salts": ["acids-bases"],
+      "metals-and-non-metals": ["metals-non-metals"],
+      "carbon-and-its-compounds": ["carbon-compounds"],
+      "life-processes": ["heart", "digestive-system", "kidney"],
+      "control-and-coordination": ["human-brain"],
+      "how-do-organisms-reproduce": ["flower-reproduction"],
+      "heredity": ["mendel-peas"],
+      "light-reflection-and-refraction": ["mirrors-lenses"],
+      "the-human-eye-and-the-colourful-world": ["human-eye"],
+      "electricity": ["electric-circuit"],
+      "magnetic-effects-of-electric-current": ["magnetism"],
+      "our-environment": ["food-chain"]
+    },
+    "kseab/class-9-maths": {
+      "triangles": ["similar-triangles"],
+      "circles": ["circles-areas"],
+      "surface-areas-and-volumes": ["surface-volume"]
+    },
+    "kseab/class-9-science": {
+      "matter-in-our-surroundings": ["matter-atoms"],
+      "is-matter-around-us-pure": ["mixtures"],
+      "atoms-and-molecules": ["matter-atoms"],
+      "structure-of-the-atom": ["atom-inside"],
+      "the-fundamental-unit-of-life": ["cell-life"],
+      "tissues": ["tissues"],
+      "motion": ["motion"],
+      "force-and-laws-of-motion": ["forces"],
+      "gravitation": ["gravitation"],
+      "work-and-energy": ["work-energy"],
+      "sound": ["sound"]
+    },
+    "kseab/inter-1-biology": {
+      "biological-classification": ["diversity"],
+      "plant-kingdom": ["plant-kingdom"],
+      "animal-kingdom": ["animal-kingdom"],
+      "morphology-of-flowering-plants": ["plant-morphology"],
+      "anatomy-of-flowering-plants": ["plant-morphology"],
+      "cell-the-unit-of-life": ["cell-life"],
+      "cell-cycle-and-cell-division": ["cell-division"],
+      "photosynthesis-in-higher-plants": ["photosynthesis"],
+      "breathing-and-exchange-of-gases": ["breathing-lungs"],
+      "body-fluids-and-circulation": ["heart"],
+      "excretory-products-and-their-elimination": ["kidney"],
+      "locomotion-and-movement": ["skeleton-movement"],
+      "neural-control-and-coordination": ["human-brain"],
+      "chemical-coordination-and-integration": ["hormones"]
+    },
+    "kseab/inter-1-chemistry": {
+      "structure-of-atom": ["atom-inside"],
+      "chemical-bonding-and-molecular-structure": ["chemical-bonding"],
+      "thermodynamics": ["heat-thermo"],
+      "organic-chemistry-some-basic-principles-and-techniques": ["hydrocarbons"],
+      "hydrocarbons": ["hydrocarbons"]
+    },
+    "kseab/inter-1-maths": {
+      "probability": ["probability"]
+    },
+    "kseab/inter-1-physics": {
+      "units-and-measurements": ["measurement"],
+      "motion-in-a-straight-line": ["motion"],
+      "motion-in-a-plane": ["motion"],
+      "laws-of-motion": ["forces"],
+      "work-energy-and-power": ["work-energy"],
+      "system-of-particles-and-rotational-motion": ["rotation"],
+      "gravitation": ["gravitation"],
+      "mechanical-properties-of-fluids": ["fluids"],
+      "thermal-properties-of-matter": ["heat-thermo"],
+      "thermodynamics": ["heat-thermo"],
+      "oscillations": ["oscillations-waves"],
+      "waves": ["oscillations-waves"]
+    },
+    "kseab/inter-2-biology": {
+      "sexual-reproduction-in-flowering-plants": ["flower-reproduction"],
+      "principles-of-inheritance-and-variation": ["mendel-peas"],
+      "molecular-basis-of-inheritance": ["dna-molecule"],
+      "evolution": ["evolution"],
+      "human-health-and-disease": ["health-disease"],
+      "microbes-in-human-welfare": ["microbes-welfare"],
+      "biotechnology-principles-and-processes": ["biotechnology"],
+      "biotechnology-and-its-applications": ["biotechnology"],
+      "organisms-and-populations": ["ecosystem"],
+      "ecosystem": ["ecosystem"],
+      "biodiversity-and-conservation": ["biodiversity"]
+    },
+    "kseab/inter-2-chemistry": {
+      "electrochemistry": ["electrochemistry"],
+      "the-d-and-f-block-elements": ["transition-metals"],
+      "coordination-compounds": ["transition-metals"]
+    },
+    "kseab/inter-2-maths": {
+      "probability": ["probability"]
+    },
+    "kseab/inter-2-physics": {
+      "electric-charges-and-fields": ["electrostatics"],
+      "electrostatic-potential-and-capacitance": ["electrostatics"],
+      "current-electricity": ["electric-circuit"],
+      "moving-charges-and-magnetism": ["magnetism"],
+      "magnetism-and-matter": ["magnetism"],
+      "electromagnetic-induction": ["em-induction"],
+      "alternating-current": ["em-induction"],
+      "ray-optics-and-optical-instruments": ["optical-instruments"],
+      "wave-optics": ["optical-instruments"],
+      "dual-nature-of-radiation-and-matter": ["modern-physics"],
+      "atoms": ["modern-physics"],
+      "nuclei": ["modern-physics"],
+      "semiconductor-electronics-materials-devices-and-simple-circu": ["semiconductors"]
+    },
+    "mpbse/class-10-maths": {
+      "triangles": ["similar-triangles"],
+      "some-applications-of-trigonometry": ["heights-distances"],
+      "circles": ["circles-areas"],
+      "areas-related-to-circles": ["circles-areas"],
+      "surface-areas-and-volumes": ["surface-volume"],
+      "probability": ["probability"]
+    },
+    "mpbse/class-10-science": {
+      "chemical-reactions-and-equations": ["chemical-reactions"],
+      "acids-bases-and-salts": ["acids-bases"],
+      "metals-and-non-metals": ["metals-non-metals"],
+      "carbon-and-its-compounds": ["carbon-compounds"],
+      "life-processes": ["heart", "digestive-system", "kidney"],
+      "control-and-coordination": ["human-brain"],
+      "how-do-organisms-reproduce": ["flower-reproduction"],
+      "heredity": ["mendel-peas"],
+      "light-reflection-and-refraction": ["mirrors-lenses"],
+      "the-human-eye-and-the-colourful-world": ["human-eye"],
+      "electricity": ["electric-circuit"],
+      "magnetic-effects-of-electric-current": ["magnetism"],
+      "our-environment": ["food-chain"]
+    },
+    "mpbse/class-9-maths": {
+      "the-mathematics-of-maybe-introduction-to-probability": ["probability"],
+      "math-of-space-surface-area-and-volume": ["surface-volume"]
+    },
+    "mpbse/class-9-science": {
+      "cell-the-building-block-of-life": ["cell-life"],
+      "tissues-in-action": ["tissues"],
+      "describing-motion-around-us": ["motion"],
+      "exploring-mixtures-and-their-separation": ["mixtures"],
+      "how-forces-affect-motion": ["forces"],
+      "work-energy-and-simple-machines": ["work-energy"],
+      "journey-inside-the-atom": ["atom-inside"],
+      "atomic-foundations-of-matter": ["matter-atoms"],
+      "sound-waves-characteristics-and-applications": ["sound"],
+      "reproduction-how-life-continues": ["reproduction"],
+      "patterns-in-life-diversity-and-classification": ["diversity"],
+      "earth-as-a-system-energy-matter-and-life": ["earth-system"]
+    },
+    "mpbse/inter-1-biology": {
+      "biological-classification": ["diversity"],
+      "plant-kingdom": ["plant-kingdom"],
+      "animal-kingdom": ["animal-kingdom"],
+      "morphology-of-flowering-plants": ["plant-morphology"],
+      "anatomy-of-flowering-plants": ["plant-morphology"],
+      "cell-the-unit-of-life": ["cell-life"],
+      "cell-cycle-and-cell-division": ["cell-division"],
+      "photosynthesis-in-higher-plants": ["photosynthesis"],
+      "breathing-and-exchange-of-gases": ["breathing-lungs"],
+      "body-fluids-and-circulation": ["heart"],
+      "excretory-products-and-their-elimination": ["kidney"],
+      "locomotion-and-movement": ["skeleton-movement"],
+      "neural-control-and-coordination": ["human-brain"],
+      "chemical-coordination-and-integration": ["hormones"]
+    },
+    "mpbse/inter-1-chemistry": {
+      "structure-of-atom": ["atom-inside"],
+      "chemical-bonding-and-molecular-structure": ["chemical-bonding"],
+      "thermodynamics": ["heat-thermo"],
+      "organic-chemistry-some-basic-principles-and-techniques": ["hydrocarbons"],
+      "hydrocarbons": ["hydrocarbons"]
+    },
+    "mpbse/inter-1-maths": {
+      "probability": ["probability"]
+    },
+    "mpbse/inter-1-physics": {
+      "units-and-measurements": ["measurement"],
+      "motion-in-a-straight-line": ["motion"],
+      "motion-in-a-plane": ["motion"],
+      "laws-of-motion": ["forces"],
+      "work-energy-and-power": ["work-energy"],
+      "system-of-particles-and-rotational-motion": ["rotation"],
+      "gravitation": ["gravitation"],
+      "mechanical-properties-of-fluids": ["fluids"],
+      "thermal-properties-of-matter": ["heat-thermo"],
+      "thermodynamics": ["heat-thermo"],
+      "oscillations": ["oscillations-waves"],
+      "waves": ["oscillations-waves"]
+    },
+    "mpbse/inter-2-biology": {
+      "sexual-reproduction-in-flowering-plants": ["flower-reproduction"],
+      "principles-of-inheritance-and-variation": ["mendel-peas"],
+      "molecular-basis-of-inheritance": ["dna-molecule"],
+      "evolution": ["evolution"],
+      "human-health-and-disease": ["health-disease"],
+      "microbes-in-human-welfare": ["microbes-welfare"],
+      "biotechnology-principles-and-processes": ["biotechnology"],
+      "biotechnology-and-its-applications": ["biotechnology"],
+      "organisms-and-populations": ["ecosystem"],
+      "ecosystem": ["ecosystem"],
+      "biodiversity-and-conservation": ["biodiversity"]
+    },
+    "mpbse/inter-2-chemistry": {
+      "electrochemistry": ["electrochemistry"],
+      "the-d-and-f-block-elements": ["transition-metals"],
+      "coordination-compounds": ["transition-metals"]
+    },
+    "mpbse/inter-2-maths": {
+      "probability": ["probability"]
+    },
+    "mpbse/inter-2-physics": {
+      "electric-charges-and-fields": ["electrostatics"],
+      "electrostatic-potential-and-capacitance": ["electrostatics"],
+      "current-electricity": ["electric-circuit"],
+      "moving-charges-and-magnetism": ["magnetism"],
+      "magnetism-and-matter": ["magnetism"],
+      "electromagnetic-induction": ["em-induction"],
+      "alternating-current": ["em-induction"],
+      "ray-optics-and-optical-instruments": ["optical-instruments"],
+      "wave-optics": ["optical-instruments"],
+      "dual-nature-of-radiation-and-matter": ["modern-physics"],
+      "atoms": ["modern-physics"],
+      "nuclei": ["modern-physics"],
+      "semiconductor-electronics-materials-devices-and-simple-circu": ["semiconductors"]
+    },
+    "msbshse/class-10-maths": {
+      "probability": ["probability"],
+      "similarity": ["similar-triangles"],
+      "circle": ["circles-areas"],
+      "mensuration": ["surface-volume"]
+    },
+    "msbshse/class-10-science": {
+      "gravitation": ["gravitation"],
+      "chemical-reactions-and-equations": ["chemical-reactions"],
+      "effects-of-electric-current": ["electric-circuit"],
+      "heat": ["heat-thermo"],
+      "refraction-of-light": ["mirrors-lenses"],
+      "lenses": ["mirrors-lenses"],
+      "metallurgy": ["metals-non-metals"],
+      "carbon-compounds": ["carbon-compounds"],
+      "heredity-and-evolution": ["mendel-peas", "evolution"],
+      "environmental-management": ["ecosystem"],
+      "cell-biology-and-biotechnology": ["cell-life", "biotechnology"],
+      "social-health": ["health-disease"]
+    },
+    "msbshse/class-10-social": {
+      "physiography-and-drainage": ["ganga"]
+    },
+    "msbshse/class-9-maths": {
+      "triangles": ["similar-triangles"],
+      "circle": ["circles-areas"],
+      "surface-area-and-volume": ["surface-volume"]
+    },
+    "msbshse/class-9-science": {
+      "laws-of-motion": ["forces"],
+      "work-and-energy": ["work-energy"],
+      "current-electricity": ["electric-circuit"],
+      "measurement-of-matter": ["matter-atoms"],
+      "acids-bases-and-salts": ["acids-bases"],
+      "energy-flow-in-an-ecosystem": ["ecosystem"],
+      "useful-and-harmful-microbes": ["microbes-welfare"],
+      "environmental-management": ["ecosystem"],
+      "reflection-of-light": ["mirrors-lenses"],
+      "carbon-an-important-element": ["carbon-compounds"],
+      "heredity-and-variation": ["mendel-peas"],
+      "introduction-to-biotechnology": ["biotechnology"]
+    },
+    "msbshse/inter-1-biology": {
+      "plant-tissues-and-anatomy": ["tissues"],
+      "morphology-of-flowering-plants": ["plant-morphology"],
+      "photosynthesis": ["photosynthesis"],
+      "cell-structure-and-organization": ["cell-life"],
+      "cell-cycle-and-cell-division": ["cell-division"],
+      "animal-tissues": ["tissues"],
+      "human-nutrition": ["digestive-system"],
+      "excretion-and-osmoregulation": ["kidney"],
+      "skeleton-and-movement": ["skeleton-movement"]
+    },
+    "msbshse/inter-1-chemistry": {
+      "structure-of-atom": ["atom-inside"],
+      "chemical-bonding": ["chemical-bonding"],
+      "states-of-matter": ["matter-atoms"],
+      "nuclear-chemistry-and-radioactivity": ["modern-physics"],
+      "basic-principles-of-organic-chemistry": ["hydrocarbons"],
+      "hydrocarbons": ["hydrocarbons"]
+    },
+    "msbshse/inter-1-maths": {
+      "circle": ["circles-areas"],
+      "probability": ["probability"]
+    },
+    "msbshse/inter-1-physics": {
+      "units-and-measurements": ["measurement"],
+      "motion-in-a-plane": ["motion"],
+      "laws-of-motion": ["forces"],
+      "gravitation": ["gravitation"],
+      "thermal-properties-of-matter": ["heat-thermo"],
+      "sound": ["sound"],
+      "optics": ["optical-instruments"],
+      "electrostatics": ["electrostatics"],
+      "electric-current-through-conductors": ["electric-circuit"],
+      "magnetism": ["magnetism"],
+      "semiconductors": ["semiconductors"]
+    },
+    "msbshse/inter-2-biology": {
+      "reproduction-in-lower-and-higher-plants": ["reproduction"],
+      "inheritance-and-variation": ["mendel-peas"],
+      "molecular-basis-of-inheritance": ["dna-molecule"],
+      "origin-and-evolution-of-life": ["evolution"],
+      "respiration-and-circulation": ["heart", "breathing-lungs"],
+      "control-and-co-ordination": ["human-brain"],
+      "human-health-and-diseases": ["health-disease"],
+      "biotechnology": ["biotechnology"],
+      "organisms-and-populations": ["ecosystem"],
+      "ecosystems-and-energy-flow": ["ecosystem"],
+      "biodiversity-conservation-and-environmental-issues": ["biodiversity", "ecosystem"]
+    },
+    "msbshse/inter-2-chemistry": {
+      "chemical-thermodynamics": ["heat-thermo"],
+      "electrochemistry": ["electrochemistry"],
+      "transition-and-inner-transition-elements": ["transition-metals"],
+      "coordination-compounds": ["transition-metals"]
+    },
+    "msbshse/inter-2-maths": {
+      "probability-distributions": ["probability"]
+    },
+    "msbshse/inter-2-physics": {
+      "rotational-dynamics": ["rotation"],
+      "mechanical-properties-of-fluids": ["fluids"],
+      "thermodynamics": ["heat-thermo"],
+      "oscillations": ["oscillations-waves"],
+      "superposition-of-waves": ["oscillations-waves"],
+      "wave-optics": ["optical-instruments"],
+      "electrostatics": ["electrostatics"],
+      "current-electricity": ["electric-circuit"],
+      "magnetic-fields-due-to-electric-current": ["magnetism"],
+      "magnetic-materials": ["magnetism"],
+      "electromagnetic-induction": ["em-induction"],
+      "dual-nature-of-radiation-and-matter": ["modern-physics"],
+      "structure-of-atoms-and-nuclei": ["atom-inside", "modern-physics"],
+      "semiconductor-devices": ["semiconductors"]
+    },
+    "upmsp/class-10-maths": {
+      "triangles": ["similar-triangles"],
+      "some-applications-of-trigonometry": ["heights-distances"],
+      "circles": ["circles-areas"],
+      "areas-related-to-circles": ["circles-areas"],
+      "surface-areas-and-volumes": ["surface-volume"],
+      "probability": ["probability"]
+    },
+    "upmsp/class-10-science": {
+      "chemical-reactions-and-equations": ["chemical-reactions"],
+      "acids-bases-and-salts": ["acids-bases"],
+      "metals-and-non-metals": ["metals-non-metals"],
+      "carbon-and-its-compounds": ["carbon-compounds"],
+      "life-processes": ["heart", "digestive-system", "kidney"],
+      "control-and-coordination": ["human-brain"],
+      "how-do-organisms-reproduce": ["flower-reproduction"],
+      "heredity": ["mendel-peas"],
+      "light-reflection-and-refraction": ["mirrors-lenses"],
+      "the-human-eye-and-the-colourful-world": ["human-eye"],
+      "electricity": ["electric-circuit"],
+      "magnetic-effects-of-electric-current": ["magnetism"],
+      "our-environment": ["food-chain"]
+    },
+    "upmsp/class-9-maths": {
+      "the-mathematics-of-maybe-introduction-to-probability": ["probability"],
+      "math-of-space-surface-area-and-volume": ["surface-volume"]
+    },
+    "upmsp/class-9-science": {
+      "cell-the-building-block-of-life": ["cell-life"],
+      "tissues-in-action": ["tissues"],
+      "describing-motion-around-us": ["motion"],
+      "exploring-mixtures-and-their-separation": ["mixtures"],
+      "how-forces-affect-motion": ["forces"],
+      "work-energy-and-simple-machines": ["work-energy"],
+      "journey-inside-the-atom": ["atom-inside"],
+      "atomic-foundations-of-matter": ["matter-atoms"],
+      "sound-waves-characteristics-and-applications": ["sound"],
+      "reproduction-how-life-continues": ["reproduction"],
+      "patterns-in-life-diversity-and-classification": ["diversity"],
+      "earth-as-a-system-energy-matter-and-life": ["earth-system"]
+    },
+    "upmsp/inter-1-biology": {
+      "biological-classification": ["diversity"],
+      "plant-kingdom": ["plant-kingdom"],
+      "animal-kingdom": ["animal-kingdom"],
+      "morphology-of-flowering-plants": ["plant-morphology"],
+      "anatomy-of-flowering-plants": ["plant-morphology"],
+      "cell-the-unit-of-life": ["cell-life"],
+      "cell-cycle-and-cell-division": ["cell-division"],
+      "photosynthesis-in-higher-plants": ["photosynthesis"],
+      "breathing-and-exchange-of-gases": ["breathing-lungs"],
+      "body-fluids-and-circulation": ["heart"],
+      "excretory-products-and-their-elimination": ["kidney"],
+      "locomotion-and-movement": ["skeleton-movement"],
+      "neural-control-and-coordination": ["human-brain"],
+      "chemical-coordination-and-integration": ["hormones"]
+    },
+    "upmsp/inter-1-chemistry": {
+      "structure-of-atom": ["atom-inside"],
+      "chemical-bonding-and-molecular-structure": ["chemical-bonding"],
+      "thermodynamics": ["heat-thermo"],
+      "organic-chemistry-some-basic-principles-and-techniques": ["hydrocarbons"],
+      "hydrocarbons": ["hydrocarbons"]
+    },
+    "upmsp/inter-1-maths": {
+      "probability": ["probability"]
+    },
+    "upmsp/inter-1-physics": {
+      "units-and-measurements": ["measurement"],
+      "motion-in-a-straight-line": ["motion"],
+      "motion-in-a-plane": ["motion"],
+      "laws-of-motion": ["forces"],
+      "work-energy-and-power": ["work-energy"],
+      "system-of-particles-and-rotational-motion": ["rotation"],
+      "gravitation": ["gravitation"],
+      "mechanical-properties-of-fluids": ["fluids"],
+      "thermal-properties-of-matter": ["heat-thermo"],
+      "thermodynamics": ["heat-thermo"],
+      "oscillations": ["oscillations-waves"],
+      "waves": ["oscillations-waves"]
+    },
+    "upmsp/inter-2-biology": {
+      "sexual-reproduction-in-flowering-plants": ["flower-reproduction"],
+      "principles-of-inheritance-and-variation": ["mendel-peas"],
+      "molecular-basis-of-inheritance": ["dna-molecule"],
+      "evolution": ["evolution"],
+      "human-health-and-disease": ["health-disease"],
+      "microbes-in-human-welfare": ["microbes-welfare"],
+      "biotechnology-principles-and-processes": ["biotechnology"],
+      "biotechnology-and-its-applications": ["biotechnology"],
+      "organisms-and-populations": ["ecosystem"],
+      "ecosystem": ["ecosystem"],
+      "biodiversity-and-conservation": ["biodiversity"]
+    },
+    "upmsp/inter-2-chemistry": {
+      "electrochemistry": ["electrochemistry"],
+      "the-d-and-f-block-elements": ["transition-metals"],
+      "coordination-compounds": ["transition-metals"]
+    },
+    "upmsp/inter-2-maths": {
+      "probability": ["probability"]
+    },
+    "upmsp/inter-2-physics": {
+      "electric-charges-and-fields": ["electrostatics"],
+      "electrostatic-potential-and-capacitance": ["electrostatics"],
+      "current-electricity": ["electric-circuit"],
+      "moving-charges-and-magnetism": ["magnetism"],
+      "magnetism-and-matter": ["magnetism"],
+      "electromagnetic-induction": ["em-induction"],
+      "alternating-current": ["em-induction"],
+      "ray-optics-and-optical-instruments": ["optical-instruments"],
+      "wave-optics": ["optical-instruments"],
+      "dual-nature-of-radiation-and-matter": ["modern-physics"],
+      "atoms": ["modern-physics"],
+      "nuclei": ["modern-physics"],
+      "semiconductor-electronics-materials-devices-and-simple-circu": ["semiconductors"]
     }
   }
 }
