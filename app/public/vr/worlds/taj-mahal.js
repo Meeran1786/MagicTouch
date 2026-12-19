@@ -21,6 +21,8 @@
 // the world works without them. The pools reflect the tomb (a cube map taken once).
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { Real } from "/shared/vr-real.js";
+import { People } from "/shared/vr-people.js";
 
 export const SOURCES = [
   {
@@ -983,8 +985,33 @@ function river(k) {
 function treeMeshes(trees, cypress, extra, mats) {
   const out = [];
   const cy = new THREE.Group();
-  const cone = new THREE.ConeGeometry(1.3, 9, 10);
-  cone.translate(0, 5.5, 0);
+  // a cypress: a slim flame of dense foliage, its outline a little uneven
+  const cone = new THREE.LatheGeometry(
+    [
+      [0.01, 0],
+      [0.9, 0.6],
+      [1.35, 2.6],
+      [1.3, 4.6],
+      [1.05, 6.6],
+      [0.6, 8.3],
+      [0.05, 9.4],
+    ].map(([x, y]) => new THREE.Vector2(x, y)),
+    14,
+  );
+  {
+    const p = cone.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i),
+        y = p.getY(i),
+        z = p.getZ(i);
+      const k = 1 + 0.12 * Math.sin(y * 3.1 + Math.atan2(z, x) * 5) + 0.06 * Math.sin(y * 7.3);
+      p.setXYZ(i, x * k, y, z * k);
+    }
+    cone.computeVertexNormals();
+    const uv = cone.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 4, uv.getY(i) * 3);
+  }
+  cone.translate(0, 1.0, 0);
   const trunk = new THREE.CylinderGeometry(0.2, 0.3, 1.5, 6);
   trunk.translate(0, 0.75, 0);
   const m4 = new THREE.Matrix4();
@@ -997,22 +1024,14 @@ function treeMeshes(trees, cypress, extra, mats) {
   });
   cy.add(ci, ct);
   out.push(cy);
+  // shade trees: a trunk with boughs and a crown of leaf cards (our own neem-leaf picture)
   const all = trees.concat(extra);
-  const crown = new THREE.IcosahedronGeometry(3.6, 1);
-  crown.translate(0, 6.2, 0);
-  const tr2 = new THREE.CylinderGeometry(0.35, 0.5, 4.5, 6);
-  tr2.translate(0, 2.25, 0);
-  const ti = new THREE.InstancedMesh(crown, mats.leaf, all.length);
-  const tt = new THREE.InstancedMesh(tr2, mats.trunk, all.length);
-  const q = new THREE.Quaternion(),
-    sc = new THREE.Vector3();
-  all.forEach(([x, z, s, y = 0], i) => {
-    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), i * 1.7);
-    sc.set(s, s * (0.9 + (i % 5) * 0.06), s);
-    m4.compose(new THREE.Vector3(x, y, z), q, sc);
-    ti.setMatrixAt(i, m4);
-    tt.setMatrixAt(i, m4);
-  });
+  const leafy = Real.trees(
+    all.map(([x, z, s, y = 0]) => [x, y, z, s]),
+    { shape: { height: 8.5, crown: 3.8, cards: 30, trunk: 0.3 }, tint: 0xd8e6c8 },
+  );
+  const ti = leafy.crown,
+    tt = leafy.wood;
   [ci, ct, ti, tt].forEach((m) => {
     m.castShadow = true;
     m.receiveShadow = true;
@@ -1021,106 +1040,11 @@ function treeMeshes(trees, cypress, extra, mats) {
   return out;
 }
 
-// ── visitors: simple figures for scale (a person is about 1.6 m; the arch is 33 m) ──
-// Most stand and look; some stroll up and down the walkways beside the channels.
+// the floor under a point (the visitors stand on it)
 function groundAt(px, x, z) {
   const rc = new THREE.Raycaster(new THREE.Vector3(x, 80, z), new THREE.Vector3(0, -1, 0), 0, 140);
   const hit = rc.intersectObjects(px.walk.concat(px.noWalk, px.solid), false)[0];
   return hit && hit.object.userData.kind === "walk" ? hit.point.y : null;
-}
-function visitors(px, n) {
-  seed = 41;
-  const body = new THREE.CylinderGeometry(0.17, 0.24, 1.42, 8);
-  body.translate(0, 0.71, 0);
-  const head = new THREE.SphereGeometry(0.11, 10, 8);
-  head.translate(0, 1.55, 0);
-  const hair = new THREE.SphereGeometry(0.115, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2);
-  hair.translate(0, 1.57, 0);
-  const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.85, ...o });
-  const meshes = [
-    new THREE.InstancedMesh(body, std({ color: 0xffffff }), n),
-    new THREE.InstancedMesh(head, std({ color: 0x9a6a4a }), n),
-    new THREE.InstancedMesh(hair, std({ color: 0x1c1512 }), n),
-  ];
-  const clothes = [0xcc3054, 0xe96e24, 0xf3a328, 0x2fa86a, 0x2f6fb0, 0x631654, 0xf2f0ea, 0x7a4a9a, 0xd94f8a, 0x3a8a8a];
-  // where people are: [x0, x1, z0, z1, walking?]
-  const areas = [
-    [-50, 50, 165, 230, false], // the forecourt
-    [-9, -3.6, -140, -18, true], // the walkways beside the north–south channel
-    [3.6, 9, -140, -18, true],
-    [-9, -3.6, 18, 140, true],
-    [3.6, 9, 18, 140, true],
-    [-140, 140, -150, -146, false], // the path along the terrace
-    [-42, 42, -181, -167, false], // the platform, in front of the tomb
-    [-14, 14, -16, 16, false], // round the tank
-  ];
-  const stopsAvoid = [
-    [0, 215],
-    [0, 155],
-    [6, 70],
-    [0, 12],
-    [0, -150.5],
-    [0, -175],
-  ];
-  const list = [];
-  for (let tries = 0; list.length < n && tries < n * 30; tries++) {
-    const a = areas[Math.floor(rnd() * areas.length)];
-    const x = a[0] + rnd() * (a[1] - a[0]),
-      z = a[2] + rnd() * (a[3] - a[2]);
-    if (stopsAvoid.some(([sx, sz]) => Math.hypot(x - sx, z - sz) < 4)) continue;
-    const y = groundAt(px, x, z);
-    if (y === null) continue;
-    const walking = a[4] && rnd() < 0.6;
-    list.push({
-      x,
-      z,
-      y,
-      yaw: rnd() * Math.PI * 2,
-      s: 0.92 + rnd() * 0.16,
-      v: walking ? (rnd() < 0.5 ? -1 : 1) * (0.6 + rnd() * 0.5) : 0,
-      z0: a[2],
-      z1: a[3],
-    });
-    meshes[0].setColorAt(list.length - 1, new THREE.Color(clothes[Math.floor(rnd() * clothes.length)]));
-  }
-  meshes.forEach((m) => {
-    m.count = list.length;
-    m.castShadow = true;
-    m.receiveShadow = true;
-  });
-  const m4 = new THREE.Matrix4(),
-    q = new THREE.Quaternion(),
-    up = new THREE.Vector3(0, 1, 0),
-    pos = new THREE.Vector3(),
-    sc = new THREE.Vector3();
-  const place = (i, p, bob) => {
-    q.setFromAxisAngle(up, p.v ? (p.v > 0 ? 0 : Math.PI) : p.yaw);
-    pos.set(p.x, p.y + bob, p.z);
-    sc.set(p.s, p.s, p.s);
-    m4.compose(pos, q, sc);
-    meshes.forEach((m) => m.setMatrixAt(i, m4));
-  };
-  list.forEach((p, i) => place(i, p, 0));
-  return {
-    meshes,
-    thin(k) {
-      meshes.forEach((m) => (m.count = Math.floor(list.length * k)));
-    },
-    tick(dt, t) {
-      if (!dt) return;
-      let moved = false;
-      const shown = meshes[0].count;
-      for (let i = 0; i < shown; i++) {
-        const p = list[i];
-        if (!p.v) continue;
-        p.z += p.v * dt;
-        if (p.z < p.z0 + 1 || p.z > p.z1 - 1) p.v = -p.v; // turn round at the end of the walk
-        place(i, p, Math.abs(Math.sin(t * 6 + i)) * 0.03);
-        moved = true;
-      }
-      if (moved) meshes.forEach((m) => (m.instanceMatrix.needsUpdate = true));
-    },
-  };
 }
 // birds wheeling round the great dome, flapping
 function birds(n) {
@@ -1304,6 +1228,20 @@ export function build(opts = {}) {
       if (color !== undefined) m.color.set(color);
       m.needsUpdate = true;
     });
+  // relief (normal) pictures made from the surfaces themselves: carved joints, worn paving
+  const relief = (name, mats, k) => {
+    const t = Real.load(ASSET + name + "-n.webp", false);
+    mats.forEach((m) => {
+      m.normalMap = t;
+      m.normalScale.set(k, k);
+      m.needsUpdate = true;
+    });
+  };
+  relief("marble", [materials.marble, materials.marbleShade, materials.marbleIn], 0.6);
+  relief("sandstone", [materials.sandstone, materials.sandstoneShade], 1.0);
+  relief("paving", [materials.paving], 1.2);
+  relief("dado", [materials.dado], 1.6);
+  relief("grass", [materials.grass], 0.8);
   const skyMesh = sky(new THREE.Vector3(-0.45, 0.62, 0.64));
   const loaded = Promise.all([
     pic("marble", (t) => {
@@ -1344,7 +1282,7 @@ export function build(opts = {}) {
   }
   for (let i = 0; i < 10; i++) extra.push([(i < 5 ? -1 : 1) * (40 + (i % 5) * 8), GATE_Z + 40 + (i % 3) * 25, 0.9]);
   const treeMats = {
-    cypress: std({ color: 0x2f5a2c, roughness: 0.9 }),
+    cypress: Real.surface(std({ color: 0xb4c4aa, roughness: 0.95 }), "/assets/vr/common/cypress", { normalScale: 1.5 }),
     leaf: std({ color: 0x4f7d35, roughness: 0.9, flatShading: true }),
     trunk: std({ color: 0x5a4030, roughness: 1 }),
   };
@@ -1353,11 +1291,123 @@ export function build(opts = {}) {
   const gardenTrees = low ? Math.min(80, trees.length) : trees.length;
 
   // visitors for scale (standing, strolling along the walkways) and birds round the dome
-  const people = visitors(px, low ? 28 : 64);
-  people.meshes.forEach((m) => root.add(m));
+  // visitors: real-looking people (assets/vr/people/) who stroll, look about and take photos
+  const P = "/assets/vr/people/";
+  let people = null,
+    qLevel = 0;
+  const at = (x, z) => groundAt(px, x, z) ?? 0;
+  People.crowd({
+    kinds: {
+      man: P + "taj-man.glb",
+      elder: P + "taj-elder.glb",
+      woman: P + "taj-woman.glb",
+      woman2: P + "taj-woman2.glb",
+      boy: P + "taj-boy.glb",
+      girl: P + "taj-girl.glb",
+    },
+    groundAt: at,
+    far: 110,
+    people: [
+      // a family in the forecourt, taking a photo of the gate
+      { kind: "man", at: [9, 198], yaw: Math.PI, clip: "take_picture" },
+      { kind: "woman", at: [7.4, 199.4], yaw: Math.PI },
+      { kind: "girl", at: [8.2, 200.6], yaw: Math.PI + 0.3 },
+      {
+        kind: "elder",
+        path: [
+          [-20, 225],
+          [-4, 170],
+        ],
+        start: 0.3,
+        speed: 0.9,
+      },
+      // strolling along the walkways beside the water channel
+      {
+        kind: "elder",
+        path: [
+          [-7.5, 135],
+          [-7.5, 24],
+        ],
+        start: 0.2,
+        speed: 0.95,
+      },
+      {
+        kind: "woman2",
+        path: [
+          [8, 24],
+          [8, 135],
+        ],
+        start: 0.6,
+        speed: 1.0,
+      },
+      {
+        kind: "boy",
+        path: [
+          [-7, -24],
+          [-7, -138],
+        ],
+        start: 0.4,
+        speed: 1.3,
+      },
+      {
+        kind: "girl",
+        path: [
+          [7.5, -138],
+          [7.5, -24],
+        ],
+        start: 0.1,
+        speed: 1.2,
+      },
+      {
+        kind: "woman",
+        path: [
+          [-8, 60],
+          [-8, 100],
+        ],
+        start: 0.8,
+        speed: 1.0,
+      },
+      // round the marble tank, looking at the tomb
+      { kind: "man", at: [8.5, -11], yaw: Math.PI + 0.4 },
+      { kind: "elder", at: [-9.5, -12.5], yaw: Math.PI - 0.3, clip: "look_around" },
+      // on the platform and the terrace
+      { kind: "woman2", at: [-13, -171], yaw: Math.PI, clip: "look_around" },
+      {
+        kind: "boy",
+        path: [
+          [15, -170],
+          [-15, -170],
+        ],
+        start: 0.5,
+        speed: 1.2,
+      },
+      {
+        kind: "man",
+        path: [
+          [-100, -148],
+          [-22, -148],
+        ],
+        start: 0.5,
+        speed: 1.2,
+      },
+      {
+        kind: "woman",
+        path: [
+          [22, -148],
+          [100, -148],
+        ],
+        start: 0.2,
+        speed: 1.0,
+      },
+    ],
+  }).then((c) => {
+    people = c;
+    if (qLevel >= 1) c.thin(0.5);
+    root.add(c.group);
+  });
   const flock = birds(low ? 6 : 14);
   root.add(flock.mesh);
-  const movers = [...people.meshes, flock.mesh];
+  const movers = [flock.mesh];
 
   // fountain jets: thin water plumes that rise and fall (no particles)
   const jetGeo = new THREE.ConeGeometry(0.22, 1, 8, 1, true);
@@ -1453,14 +1503,15 @@ export function build(opts = {}) {
     // a headset that can't keep up: 1 (the walk layer has turned the shadows off) fewer visitors;
     // 2 no trees outside the walls, no birds
     quality(level) {
-      if (level >= 1) people.thin(0.5);
+      qLevel = level;
+      if (level >= 1 && people) people.thin(0.5);
       if (level >= 2) {
         treeParts[1].count = treeParts[2].count = gardenTrees;
         flock.mesh.visible = false;
       }
     },
-    tick(dt, t) {
-      people.tick(dt, t);
+    tick(dt, t, viewer) {
+      if (people) people.tick(dt, viewer);
       flock.tick(dt, t);
       jets.forEach(([x, z], i) => {
         const big = Math.abs(x) < 5 && Math.abs(z) < 5;

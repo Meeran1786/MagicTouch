@@ -14,6 +14,8 @@
 // /assets/vr/moon/ (credits.json). Everything else is drawn in code.
 import * as THREE from "three";
 import { MagicAudio } from "/shared/audio-engine.js";
+import { Real } from "/shared/vr-real.js";
+import { People } from "/shared/vr-people.js";
 
 export const SOURCES = [
   { title: "ISRO: Chandrayaan-3", url: "https://www.isro.gov.in/Chandrayaan3_Details.html" },
@@ -471,61 +473,121 @@ export function build(opts = {}) {
   const rt = regolithTex();
   rt.repeat.set(60, 60);
   texs.push(rt);
-  const lg = new THREE.Mesh(new THREE.CircleGeometry(1400, 64), std({ map: rt, roughness: 1, color: 0xd8d6d2 }));
+  const groundMat = std({ map: rt, roughness: 1, color: 0xd8d6d2 });
+  // our own photographic Moon dust with relief (assets/vr/moon/regolith), when it has loaded
+  Real.surface(groundMat, "/assets/vr/moon/regolith", { normalScale: 1.6 });
+  rt.repeat.set(330, 330);
+  const lg = new THREE.Mesh(new THREE.CircleGeometry(1400, 64), groundMat);
   lg.rotation.x = -Math.PI / 2;
   lunar.add(lg);
-  const craterMat = std({ map: rt, color: 0xb7b5b1, roughness: 1 });
+  // craters: a bowl with a raised rim (planar picture coordinates, so the dust runs on)
+  const crater = new THREE.LatheGeometry(
+    [
+      [0, -0.2],
+      [0.35, -0.18],
+      [0.7, -0.08],
+      [0.92, 0.04],
+      [1.0, 0.07],
+      [1.15, 0.03],
+      [1.5, 0],
+    ].map(([x, y]) => new THREE.Vector2(x, y)),
+    36,
+  );
+  {
+    const p = crater.attributes.position,
+      uv = crater.attributes.uv;
+    for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) * 0.003, p.getZ(i) * 0.003);
+  }
+  const craterMat = std({ map: rt, color: 0xc4c2be, roughness: 1 });
+  Real.surface(craterMat, "/assets/vr/moon/regolith", { normalScale: 1.6 });
   for (let i = 0; i < (low ? 18 : 40); i++) {
-    const r = 3 + rnd() * 26;
-    const c = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.12, 6, 32), craterMat);
-    c.rotation.x = -Math.PI / 2;
-    c.scale.set(1, 1, 0.45);
+    const r = 3 + rnd() * rnd() * 30;
+    const c = new THREE.Mesh(crater, craterMat);
+    c.scale.set(r, r, r);
     const a = rnd() * Math.PI * 2,
-      d = 22 + rnd() * 360;
-    c.position.set(Math.cos(a) * d, 0, Math.sin(a) * d);
+      d = 26 + rnd() * 360;
+    c.position.set(Math.cos(a) * d, 0.01, Math.sin(a) * d);
+    c.receiveShadow = true;
     lunar.add(c);
   }
-  const rocks = new THREE.InstancedMesh(
-    new THREE.DodecahedronGeometry(0.5, 0),
-    std({ color: 0x7c7a76, roughness: 1, flatShading: true }),
-    low ? 60 : 160,
-  );
+  // a few small fresh craters near the lander (kept off the walking stops)
+  [
+    [-9, 18, 2.2],
+    [10, 12, 1.4],
+    [-14, 4, 3],
+    [6, 30, 2.6],
+  ].forEach(([x, z, r]) => {
+    const c = new THREE.Mesh(crater, craterMat);
+    c.scale.set(r, r * 0.8, r);
+    c.position.set(x, 0.01, z);
+    lunar.add(c);
+  });
+  // boulders: lumpy rocks with our own basalt picture
+  const rockGeo = new THREE.IcosahedronGeometry(0.5, 2);
+  {
+    const p = rockGeo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const v = new THREE.Vector3(p.getX(i), p.getY(i), p.getZ(i));
+      const k = 1 + 0.22 * Math.sin(v.x * 9 + v.y * 4) * Math.cos(v.z * 7) + 0.1 * Math.sin(v.y * 17);
+      v.multiplyScalar(k);
+      p.setXYZ(i, v.x, v.y, v.z);
+    }
+    rockGeo.computeVertexNormals();
+  }
+  const rockMat = std({ color: 0x9a9894, roughness: 1 });
+  Real.surface(rockMat, "/assets/vr/moon/rock", { normalScale: 1.8 });
+  const rocks = new THREE.InstancedMesh(rockGeo, rockMat, low ? 60 : 160);
   for (let i = 0; i < rocks.count; i++) {
     const a = rnd() * Math.PI * 2,
       d = 5 + rnd() * 120,
       s = 0.3 + rnd() * rnd() * 2.2;
     m4.compose(
-      new THREE.Vector3(Math.cos(a) * d, s * 0.2, Math.sin(a) * d),
+      new THREE.Vector3(Math.cos(a) * d, s * 0.12, Math.sin(a) * d),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 3, rnd() * 3, 0)),
       new THREE.Vector3(s, s * 0.7, s),
     );
     rocks.setMatrixAt(i, m4);
   }
+  rocks.castShadow = true;
+  rocks.receiveShadow = true;
   lunar.add(rocks);
   // the far rim of a big crater, low hills on the horizon
   const hills = new THREE.Mesh(
     new THREE.CylinderGeometry(1300, 1350, 60, 64, 1, true),
-    std({ map: rt, color: 0x9a9894, side: THREE.BackSide, roughness: 1 }),
+    std({ map: rt, color: 0xb9b7b3, side: THREE.BackSide, roughness: 1 }),
   );
   hills.position.y = 20;
   lunar.add(hills);
-  // footprints leading from the lander (our own: the ones the student would leave)
-  const prints = new THREE.InstancedMesh(
-    new THREE.CircleGeometry(0.16, 10),
-    new THREE.MeshBasicMaterial({ color: 0x4d4b48 }),
-    24,
-  );
-  for (let i = 0; i < 24; i++) {
-    const z = 4 + i * 0.75,
-      x = 2.5 + Math.sin(i * 0.3) * 1.2 + (i % 2 ? 0.25 : -0.25);
-    m4.compose(
-      new THREE.Vector3(x, 0.02, z),
-      new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)),
-      new THREE.Vector3(1, 1.7, 1),
-    );
-    prints.setMatrixAt(i, m4);
-  }
-  lunar.add(prints);
+  // two astronauts at work near the lander (our own model, rigged and walking)
+  let crew = null;
+  People.crowd({
+    kinds: { astro: "/assets/vr/moon/astronaut.glb" },
+    walkSpeed: 1.1,
+    people: [
+      {
+        kind: "astro",
+        path: [
+          [-8, 6],
+          [-9, 30],
+          [-16, 36],
+        ],
+        start: 0.2,
+        speed: 0.6,
+      },
+      {
+        kind: "astro",
+        path: [
+          [13, 3],
+          [18, 24],
+        ],
+        start: 0.7,
+        speed: 0.55,
+      },
+    ],
+  }).then((c) => {
+    crew = c;
+    lunar.add(c.group);
+  });
   lunar.visible = false;
   root.add(lunar);
   // the walkable Moon: one floor, moved under the lander only once it has landed
@@ -706,8 +768,9 @@ export function build(opts = {}) {
         bush.visible = false;
       }
     },
-    tick(dt) {
+    tick(dt, t, viewer) {
       clock += dt;
+      if (crew && lunar.visible) crew.tick(dt, viewer);
       show(part, clock - pt0);
       moon.rotation.y += dt * 0.01;
     },

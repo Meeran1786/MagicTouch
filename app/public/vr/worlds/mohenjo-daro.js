@@ -11,6 +11,10 @@
 // (about 12 × 7 m, 2.4 m deep, steps at both ends).
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { Real } from "/shared/vr-real.js";
+import { MagicAudio } from "/shared/audio-engine.js";
+import { People } from "/shared/vr-people.js";
 
 export const SOURCES = [
   {
@@ -404,93 +408,6 @@ function citadel(k, px) {
     }
 }
 
-// people of the city (instanced figures, cotton in white, madder red, indigo, ochre); some walk
-function townsfolk(px, n) {
-  const body = new THREE.CylinderGeometry(0.17, 0.26, 1.4, 8);
-  body.translate(0, 0.7, 0);
-  const head = new THREE.SphereGeometry(0.11, 10, 8);
-  head.translate(0, 1.53, 0);
-  const hair = new THREE.SphereGeometry(0.115, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2);
-  hair.translate(0, 1.56, 0);
-  const meshes = [
-    new THREE.InstancedMesh(body, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), n),
-    new THREE.InstancedMesh(head, new THREE.MeshStandardMaterial({ color: 0x8a5a3c, roughness: 0.8 }), n),
-    new THREE.InstancedMesh(hair, new THREE.MeshStandardMaterial({ color: 0x1a1410, roughness: 0.9 }), n),
-  ];
-  const cloth = [0xefe4cf, 0xefe4cf, 0xb3472f, 0x2f4f7f, 0xc99a3a, 0xe6d8b8];
-  const spots = [
-    // [x0, x1, z0, z1, walks along z?]
-    [MAIN_X - 2.6, MAIN_X + 2.6, -100, 100, true],
-    [8, 135, -1.8, 1.8, false],
-    [MAIN_X - 8, MAIN_X + 8, -7, 7, false], // the market crossing
-    [CIT.x0 + 4, CIT.x1 - 4, CIT.z0 + 30, CIT.z1 - 4, false],
-  ];
-  const avoid = [
-    [40, 70],
-    [36, 40],
-    [44, 25],
-    [MAIN_X, 4],
-    [-30, 0],
-  ];
-  const list = [];
-  const m4 = new THREE.Matrix4(),
-    q = new THREE.Quaternion(),
-    up = new THREE.Vector3(0, 1, 0),
-    pos = new THREE.Vector3(),
-    sc = new THREE.Vector3();
-  const rc = new THREE.Raycaster();
-  for (let tries = 0; list.length < n && tries < n * 30; tries++) {
-    const s = spots[Math.floor(rnd() * spots.length)];
-    const x = s[0] + rnd() * (s[1] - s[0]),
-      z = s[2] + rnd() * (s[3] - s[2]);
-    if (avoid.some(([ax, az]) => Math.hypot(x - ax, z - az) < 3.5)) continue;
-    rc.set(new THREE.Vector3(x, 40, z), new THREE.Vector3(0, -1, 0));
-    rc.far = 80;
-    const hit = rc.intersectObjects(px.walk.concat(px.solid, px.noWalk), false)[0];
-    if (!hit || hit.object.userData.kind !== "walk") continue;
-    const walking = s[4] && rnd() < 0.7;
-    list.push({
-      x,
-      z,
-      y: hit.point.y,
-      yaw: rnd() * Math.PI * 2,
-      s: 0.9 + rnd() * 0.15,
-      v: walking ? (rnd() < 0.5 ? -1 : 1) * (0.6 + rnd() * 0.5) : 0,
-      z0: s[2],
-      z1: s[3],
-    });
-    meshes[0].setColorAt(list.length - 1, new THREE.Color(cloth[Math.floor(rnd() * cloth.length)]));
-  }
-  meshes.forEach((m) => {
-    m.count = list.length;
-    m.castShadow = true;
-  });
-  const place = (i, p, bob) => {
-    q.setFromAxisAngle(up, p.v ? (p.v > 0 ? 0 : Math.PI) : p.yaw);
-    m4.compose(pos.set(p.x, p.y + bob, p.z), q, sc.set(p.s, p.s, p.s));
-    meshes.forEach((m) => m.setMatrixAt(i, m4));
-  };
-  list.forEach((p, i) => place(i, p, 0));
-  return {
-    meshes,
-    thin(k) {
-      meshes.forEach((m) => (m.count = Math.floor(list.length * k)));
-    },
-    tick(dt, t) {
-      if (!dt) return;
-      const shown = meshes[0].count;
-      for (let i = 0; i < shown; i++) {
-        const p = list[i];
-        if (!p.v) continue;
-        p.z += p.v * dt;
-        if (p.z < p.z0 + 1 || p.z > p.z1 - 1) p.v = -p.v;
-        place(i, p, Math.abs(Math.sin(t * 6 + i)) * 0.03);
-      }
-      meshes.forEach((m) => (m.instanceMatrix.needsUpdate = true));
-    },
-  };
-}
-
 // a bullock cart (like the toy carts found at Indus sites): two bullocks, a yoke, two solid wheels
 function cart(std) {
   const g = new THREE.Group();
@@ -542,13 +459,23 @@ function sky() {
     fog: false,
     vertexShader:
       "varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-    fragmentShader: `varying vec3 vDir;
+    uniforms: { map: { value: null }, has: { value: 0 } },
+    fragmentShader: `varying vec3 vDir; uniform sampler2D map; uniform float has;
       void main(){
         float h = clamp(vDir.y, -0.1, 1.0);
         vec3 c = mix(vec3(0.95, 0.86, 0.72), vec3(0.55, 0.72, 0.90), smoothstep(0.0, 0.25, h));
         c = mix(c, vec3(0.33, 0.52, 0.80), smoothstep(0.25, 0.8, h));
+        // the painted sky (haze at the horizon, thin clouds) round the lower half of the dome
+        float u = atan(vDir.z, vDir.x) / 6.2831853 + 0.5;
+        vec3 p = texture2D(map, vec2(u, clamp(h / 0.6, 0.0, 1.0))).rgb;
+        c = mix(c, p, has * (1.0 - smoothstep(0.45, 0.75, h)));
         gl_FragColor = vec4(c, 1.0);
       }`,
+  });
+  new THREE.TextureLoader().load("/assets/vr/harappa/sky.webp", (t) => {
+    t.wrapS = THREE.RepeatWrapping;
+    mat.uniforms.map.value = t;
+    mat.uniforms.has.value = 1;
   });
   const m = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), mat);
   m.renderOrder = -1;
@@ -579,7 +506,28 @@ export function build(opts = {}) {
     ground: std({ map: tex.ground, roughness: 1 }),
     water: std({ map: tex.water, roughness: 0.1, metalness: 0.2, color: 0xb9cfc8 }),
   };
-  const uvScale = { brick: 1, brickB: 1, mud: 2, slab: 1, paving: 2, ground: 6, water: 4 };
+  // photographic surfaces with relief (our own pictures, assets/vr/harappa/), and dust where the
+  // walls meet the streets and the citadel's top; the code-drawn pictures stay as the fallback
+  const H = "/assets/vr/harappa/";
+  Real.surface(materials.brick, H + "brick", { normalScale: 1.4 });
+  Real.surface(materials.brickB, H + "brick", { normalScale: 1.4 });
+  materials.brickB.color.set(0xd2b6a2);
+  Real.surface(materials.mud, H + "mud", { normalScale: 1.6 });
+  Real.surface(materials.paving, H + "floor", { normalScale: 1.2 });
+  materials.paving.color.set(0xffffff);
+  Real.surface(materials.slab, H + "floor", { normalScale: 1.2 });
+  Real.surface(materials.ground, H + "street", { normalScale: 1.2 });
+  materials.ground.color.set(0xdcc3a0);
+  Real.surface(materials.roof, H + "roof", { normalScale: 1.2 });
+  materials.roof.color.set(0xffffff);
+  // the time machine: the city starts as today's ruins (walls cut down to a metre or so) and
+  // rises as the years roll back (see intro below)
+  const ruin = { value: 1.0 };
+  const f = (v) => v.toFixed(2);
+  const onCitadel = `(vWP.x < ${f(CIT.x1 + 0.5)} && vWP.x > ${f(CIT.x0 - 0.5)} && abs(vWP.z) < ${f(CIT.z1 + 0.5)} ? ${f(CIT_Y - 1.5)} : 0.0)`;
+  ["brick", "brickB", "mud"].forEach((m) => Real.dirt(materials[m], [0, CIT_Y], 0.9, 0.42, ruin, onCitadel));
+  // metres per picture
+  const uvScale = { brick: 1.2, brickB: 1.2, mud: 2.2, slab: 1.4, paving: 1.6, ground: 3.5, water: 4, roof: 2 };
 
   const k = new Kit(),
     px = new Proxies();
@@ -662,8 +610,204 @@ export function build(opts = {}) {
     return { c, dir: i ? 1 : -1 };
   });
 
-  const folk = townsfolk(px, low ? 40 : 90);
-  folk.meshes.forEach((m) => root.add(m));
+  // real 3D props made for us (assets/vr/harappa/*.glb): bullock carts standing in the streets and
+  // painted storage jars at the stalls and in the house. When the carts arrive, the code-drawn
+  // ones (which move) make way for them.
+  const gl = new GLTFLoader();
+  const prop = (file, places, then) =>
+    gl.load(
+      H + file,
+      (g) => {
+        g.scene.traverse((o) => {
+          if (o.isMesh) {
+            o.castShadow = true;
+            o.receiveShadow = true;
+            if (o.material) o.material.roughness = Math.max(o.material.roughness || 0.8, 0.8);
+          }
+        });
+        places.forEach(([x, y, z, sc, yaw]) => {
+          const o = g.scene.clone();
+          o.position.set(x, y, z);
+          o.scale.setScalar(sc);
+          o.rotation.y = yaw;
+          o.userData.prop = true;
+          o.visible = intro >= 99 || intro > 6.6;
+          root.add(o);
+        });
+        if (then) then();
+      },
+      undefined,
+      () => null,
+    );
+  prop(
+    "cart.glb",
+    [
+      [MAIN_X + 2.2, 0, -24, 4.2, 0],
+      [72, 0, 1.6, 4.2, Math.PI / 2],
+      [MAIN_X - 2.4, 0, 44, 4.2, Math.PI],
+    ],
+    () =>
+      carts.forEach((o) => {
+        o.c.visible = false;
+        o.parked = true;
+      }),
+  );
+  prop("jars.glb", [
+    [31.6, 0, -11.2, 1.1, 0.4],
+    [49, 0, 10.4, 1.1, 2.2],
+    [29.4, 0, 7, 1.0, 1.2],
+    [57.6, 0, 20.4, 1.0, 0.6],
+    [-80, CIT_Y, 22, 1.2, 0.3],
+  ]);
+
+  // trees (neem) round the edges, by the wells and at the corners of the market; dry grass
+  const treeSpots = [
+    [27, -14, 1],
+    [53, 14, 1.1],
+    [27, 14, 0.9],
+    [MAIN_X - 6, 70, 1],
+    [104, 10, 1],
+  ];
+  for (let i = 0; i < (low ? 14 : 30); i++) {
+    const a = rnd() * Math.PI * 2,
+      r = 150 + rnd() * 90;
+    treeSpots.push([20 + Math.cos(a) * r, Math.sin(a) * r * 0.8, 0.8 + rnd() * 0.6]);
+  }
+  const grove = Real.trees(
+    treeSpots.map(([x, z, s]) => [x, 0, z, s]),
+    { shape: { height: 8, crown: 3.4, cards: 28 } },
+  );
+  grove.meshes.forEach((m) => root.add(m));
+  const tuftSpots = [];
+  for (let i = 0; i < (low ? 150 : 420); i++) {
+    const a = rnd() * Math.PI * 2,
+      r = 125 + rnd() * 150;
+    tuftSpots.push([20 + Math.cos(a) * r, 0, Math.sin(a) * r * 0.85, 0.7 + rnd() * 0.8]);
+  }
+  // along the foot of the citadel mound
+  for (let i = 0; i < 60; i++) {
+    const side = i % 3;
+    const x = side === 0 ? CIT.x1 + 0.6 + rnd() * 2 : CIT.x0 + rnd() * (CIT.x1 - CIT.x0),
+      z =
+        side === 0
+          ? CIT.z0 + rnd() * (CIT.z1 - CIT.z0)
+          : side === 1
+            ? CIT.z0 - 0.6 - rnd() * 2
+            : CIT.z1 + 0.6 + rnd() * 2;
+    if (Math.abs(z) < 5 && side === 0) continue;
+    tuftSpots.push([x, 0, z, 0.6 + rnd() * 0.6]);
+  }
+  const grass = Real.tufts(tuftSpots);
+  root.add(grass);
+
+  // the townsfolk: real-looking people (assets/vr/people/), loaded after the city is up
+  const ground = (x, z) => (x > CIT.x0 && x < CIT.x1 && z > CIT.z0 && z < CIT.z1 ? CIT_Y : 0);
+  const P = "/assets/vr/people/";
+  const R = Math.PI / 2;
+  let folk = null;
+  People.crowd({
+    kinds: {
+      man: P + "harappa-man.glb",
+      elder: P + "harappa-elder.glb",
+      woman: P + "harappa-woman.glb",
+      woman2: P + "harappa-woman2.glb",
+      boy: P + "harappa-boy.glb",
+    },
+    groundAt: ground,
+    people: [
+      // at the market: vendors behind their stalls, talking with buyers
+      { kind: "elder", at: [31.8, -9], yaw: R, clip: "talk_gestures" },
+      { kind: "woman2", at: [48.2, 8], yaw: -R, clip: "talk_gestures" },
+      { kind: "man", at: [48.2, -9], yaw: -R },
+      { kind: "woman", at: [35.6, -8.6], yaw: -R },
+      { kind: "boy", at: [44.6, 8.4], yaw: R },
+      // walking along the main street and the cross street
+      {
+        kind: "man",
+        path: [
+          [39, 96],
+          [39, -96],
+        ],
+        start: 0.25,
+        speed: 1.25,
+      },
+      {
+        kind: "woman",
+        path: [
+          [41.6, -92],
+          [41.6, 92],
+        ],
+        start: 0.55,
+        speed: 1.0,
+        clip: "head_load_walk",
+      },
+      {
+        kind: "boy",
+        path: [
+          [38.2, 18],
+          [38.2, 60],
+        ],
+        start: 0.1,
+        speed: 1.5,
+      },
+      {
+        kind: "elder",
+        path: [
+          [60, 1.2],
+          [96, 1.2],
+        ],
+        start: 0.4,
+        speed: 0.9,
+      },
+      {
+        kind: "woman2",
+        path: [
+          [6, -1.2],
+          [30, -1.2],
+        ],
+        start: 0.7,
+        speed: 1.05,
+      },
+      {
+        kind: "man",
+        path: [
+          [42, -30],
+          [42, -80],
+        ],
+        start: 0.8,
+        speed: 1.3,
+      },
+      // at the wells
+      { kind: "woman", at: [47.6, -8], yaw: -R },
+      { kind: "woman2", at: [51.4, 25], yaw: -R },
+      // on the citadel: by the Great Bath, and walking past the Great Hall
+      { kind: "elder", at: [-72, -18.6], yaw: 0, clip: "talk_gestures" },
+      {
+        kind: "man",
+        path: [
+          [-60, 16],
+          [-60, -26],
+        ],
+        start: 0.3,
+        speed: 1.1,
+      },
+      {
+        kind: "woman2",
+        path: [
+          [-52, 34],
+          [-86, 34],
+        ],
+        start: 0.6,
+        speed: 1.0,
+      },
+    ],
+  }).then((c) => {
+    folk = c;
+    if (quality > 0) folk.thin(0.5);
+    c.group.visible = intro > 6.6;
+    root.add(c.group);
+  });
+  let quality = 0;
 
   // light: a warm, high sun (the Indus plain is hot and bright)
   root.add(new THREE.HemisphereLight(0xe8eefa, 0xb48a5e, 0.9));
@@ -679,6 +823,82 @@ export function build(opts = {}) {
     sun.shadow.normalBias = 0.4;
   }
 
+  // ── the time machine ──
+  // A panel before the student counts the years back from today to about 2500 BCE while the
+  // ruins rise into the living city; roofs, doors, carts, jars and people appear at the end.
+  const panelCanvas = document.createElement("canvas");
+  panelCanvas.width = 1024;
+  panelCanvas.height = 300;
+  const panelTex = new THREE.CanvasTexture(panelCanvas);
+  panelTex.colorSpace = THREE.SRGBColorSpace;
+  const panel = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.2, 1.52),
+    new THREE.MeshBasicMaterial({ map: panelTex, transparent: true, depthWrite: false, fog: false }),
+  );
+  panel.position.set(MAIN_X, 2.7, 63);
+  panel.renderOrder = 10;
+  root.add(panel);
+  const drawYear = (year, note) => {
+    const g = panelCanvas.getContext("2d");
+    g.clearRect(0, 0, 1024, 300);
+    g.fillStyle = "rgba(61,14,55,0.78)";
+    g.beginPath();
+    g.roundRect(8, 8, 1008, 284, 40);
+    g.fill();
+    g.fillStyle = "#F3A328";
+    g.font = "bold 64px Carlito, Calibri, sans-serif";
+    g.textAlign = "center";
+    g.fillText(note, 512, 92);
+    g.fillStyle = "#ffffff";
+    g.font = "bold 128px Carlito, Calibri, sans-serif";
+    const y = Math.round(year);
+    g.fillText(y > 0 ? `${y} CE` : `${Math.max(1, -y)} BCE`, 512, 240);
+    panelTex.needsUpdate = true;
+  };
+  const late = []; // what only the living city has
+  root.traverse((o) => {
+    if (o.name === "roof" || o.name === "door") late.push(o);
+  });
+  let intro = -1; // seconds since the time machine started; -1 not yet; 99 done
+  const living = (on) => {
+    late.forEach((o) => (o.visible = on));
+    if (folk) folk.group.visible = on;
+    root.children.forEach((o) => {
+      if (o.userData.prop) o.visible = on;
+    });
+  };
+  const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+  const startIntro = () => {
+    intro = 0;
+    ruin.value = 1.0;
+    living(false);
+    panel.visible = true;
+    drawYear(2026, "Today: the ruins of Mohenjo-daro");
+    MagicAudio.playTheme({ name: "whoosh", now: true, volume: 0.7 });
+  };
+  const endIntro = () => {
+    intro = 99;
+    ruin.value = 99;
+    living(true);
+    panel.visible = false;
+  };
+  const runIntro = (dt) => {
+    if (intro < 0 || intro >= 99) return;
+    intro += dt;
+    const k = Math.min(1, Math.max(0, (intro - 1.6) / 5));
+    const e = ease(k);
+    ruin.value = 1.0 + e * 13;
+    if (intro > 1.6 && intro < 6.6) drawYear(2026 - e * 4526, "Travelling back in time …");
+    if (k >= 1 && intro < 6.7) {
+      drawYear(-2500, "About 4,500 years ago");
+      living(true);
+      MagicAudio.playTheme({ name: "magic", now: true, volume: 0.6 });
+    }
+    if (intro > 9.5) endIntro();
+  };
+  drawYear(2026, "Today: the ruins of Mohenjo-daro");
+  living(false);
+
   return {
     root,
     proxies: px,
@@ -690,11 +910,24 @@ export function build(opts = {}) {
       { name: "wind", volume: 0.05 },
     ],
     quality(level) {
-      if (level >= 1) folk.thin(0.5);
+      quality = level;
+      if (level >= 1 && folk) folk.thin(0.5);
+      if (level >= 2) grass.visible = false;
     },
-    tick(dt, t) {
-      folk.tick(dt, t);
+    // the time machine plays when the tour begins (stop 1); any other stop finds the city alive
+    onStop(i) {
+      if (i === 0 && (intro < 0 || intro >= 99)) startIntro();
+      else if (intro < 99) endIntro();
+    },
+    tick(dt, t, viewer) {
+      if (intro < 0 && t > 4) startIntro(); // nobody started the tour: play it anyway
+      runIntro(dt);
+      if (folk) {
+        folk.group.visible = intro >= 99 || intro > 6.6;
+        if (folk.group.visible) folk.tick(dt, viewer);
+      }
       carts.forEach((o) => {
+        if (o.parked) return;
         o.c.position.z += o.dir * dt * 0.9;
         if (o.c.position.z < -95 || o.c.position.z > 95) {
           o.dir = -o.dir;
